@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Reader } from "@/components/reader";
+import { getCitationMap } from "@/lib/load-citation-map";
 import { getPaper, papers, papersNewestFirst, toBrief } from "@/lib/papers";
 
 export function generateStaticParams() {
@@ -35,5 +36,5 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     .slice(0, 4)
     .map(toBrief);
 
-  return <Reader paper={paper} newer={newer} older={older} related={related} />;
+  return <Reader paper={paper} newer={newer} older={older} related={related} citationMap={getCitationMap(paper.id)} />;
 }

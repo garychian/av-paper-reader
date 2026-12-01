@@ -41,13 +41,14 @@ Mac 版应在目标 Mac 上构建；支持 Electron 的平台和 CPU 架构。�
 - **文库**可以按标题、作者、会议、arXiv、要点搜索，并按主题、年份、会议筛选，按最新、最早或标题排序。
 - 打开一篇论文后，可以看到中文标题、英文原标题、作者、会议与年份，以及摘要页、PDF、代码或项目页（有链接才显示）。
 - 摘要可以中英对照，也可以只看中文或只看英文。宽屏并排，窄屏先显示中文译文。
+- 论文页有「引用图谱」。有地图数据时，以当前论文为中心画出它直接引用的文献，可拖动、平移、缩放，并按引用角色筛选。目前只有 OccDriver（p121）；其中 CorrectAD 可打开文库中的 p132，其余被引文献不在这批文库里，不能跳转。没有地图的论文显示「暂无引用图谱」。
 - 页头可以在浅色和深色之间切换。这个选择记在当前浏览器里。
 
 「中文译文」和「一句话要点」随论文数据提供，页面上标了「数据集提供」。论文页面可将来源 PDF 保存到本机或导入已有 PDF，并在页面内阅读。PDF 按原始版式显示，支持适应宽度、缩放、翻页和页码跳转；译文可按需展开。中文全文可以导入已有 PDF 或 UTF-8 文本，原文和译文并排显示；应用不会自动翻译全文。
 
 ## 数据
 
-论文元数据在 `data/papers.json`，应用直接导入这份文件。每条记录包含：`id`、`title`、`title_zh`、`authors`、`year`、`date`、`venue`、`arxiv_id`、`abs_url`、`pdf_url`、`official_pdf_url`、`code_url`、`project_url`、`topic`、`topic_secondary`、`abstract`、`abstract_zh`、`summary_zh`、`key_idea_zh`、`doi`、`source`。
+论文元数据在 `data/papers.json`，应用直接导入这份文件。引用图谱在 `data/citation-maps/<论文 id>.json`，按论文 id 读取；图中的边只从当前论文连到被引文献。每条论文记录包含：`id`、`title`、`title_zh`、`authors`、`year`、`date`、`venue`、`arxiv_id`、`abs_url`、`pdf_url`、`official_pdf_url`、`code_url`、`project_url`、`topic`、`topic_secondary`、`abstract`、`abstract_zh`、`summary_zh`、`key_idea_zh`、`doi`、`source`。
 
 这批种子里，`official_pdf_url`、`topic_secondary`、`summary_zh`、`doi`、`source` 为空。界面只在有内容时显示它们。中文译文在 `abstract_zh`，一句话要点在 `key_idea_zh`。
 

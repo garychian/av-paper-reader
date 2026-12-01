@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { CitationGraphSection } from "@/components/citation-graph";
 import { FullTextReader } from "@/components/full-text-reader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import type { CitationGraphData } from "@/lib/citation-map";
 import { paperLinks } from "@/lib/papers";
 import { READING_STORAGE_KEY } from "@/lib/prefs";
 import type { Paper, PaperBrief } from "@/lib/types";
@@ -62,11 +64,13 @@ export function Reader({
   newer,
   older,
   related,
+  citationMap,
 }: {
   paper: Paper;
   newer: PaperBrief | null;
   older: PaperBrief | null;
   related: PaperBrief[];
+  citationMap: CitationGraphData | null;
 }) {
   const storedView = useSyncExternalStore(subscribeReading, readReading, () => "both");
   const view: View = storedView === "zh" || storedView === "en" ? storedView : "both";
@@ -168,6 +172,8 @@ export function Reader({
             </div>
           ) : null}
         </div>
+
+        <CitationGraphSection map={citationMap} />
 
         {related.length > 0 ? (
           <section className="mt-8">
