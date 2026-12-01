@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Locally saved original PDFs and translations
+/data/local-documents/
+
+# Desktop packaging output
+/.desktop-build/
+/dist/
+
+# Desktop build artifacts
+/.desktop-build/
+/dist/

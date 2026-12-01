@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { FullTextReader } from "@/components/full-text-reader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { paperLinks } from "@/lib/papers";
@@ -69,7 +70,7 @@ export function Reader({
 }) {
   const storedView = useSyncExternalStore(subscribeReading, readReading, () => "both");
   const view: View = storedView === "zh" || storedView === "en" ? storedView : "both";
-  const links = paperLinks(paper);
+  const links = paperLinks(paper).filter((link) => !link.label.includes("PDF"));
 
   function chooseView(next: View) {
     localStorage.setItem(READING_STORAGE_KEY, next);
@@ -77,7 +78,7 @@ export function Reader({
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
       <article>
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
           <Link href="/" className="text-muted-foreground hover:text-foreground">
@@ -120,6 +121,8 @@ export function Reader({
             </Button>
           ))}
         </div>
+
+        <FullTextReader paperId={paper.id} hasSource={Boolean(paper.pdf_url || paper.official_pdf_url)} />
 
         <aside className="mt-6 rounded-2xl border border-translation/30 bg-translation-soft px-4 py-3">
           <p className="text-xs font-medium text-translation">一句话要点 · 数据集提供</p>

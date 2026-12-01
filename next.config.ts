@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  experimental: { useTypeScriptCli: false },
+  outputFileTracingExcludes: { "/*": ["./data/local-documents/**/*", "./.desktop-build/**/*", "./dist/**/*"] },
+  outputFileTracingIncludes: {
+    "/api/papers/**/*": ["./node_modules/sql.js/dist/sql-wasm.wasm"],
+    "/api/pdf-worker": ["./node_modules/pdfjs-dist/build/pdf.worker.min.mjs"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   allowedDevOrigins: ["127.0.0.1", "localhost"],
