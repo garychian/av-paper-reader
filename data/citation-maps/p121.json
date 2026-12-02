@@ -1,0 +1,585 @@
+{
+  "paperId": "p121",
+  "title": "OccDriver: Future Occupancy Guided Dual-branch Trajectory Planner",
+  "titleZh": "未来占用引导的双分支轨迹规划",
+  "authors": "Huang, Zhang, Li, Lin",
+  "venue": "ICLR 2026",
+  "absUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e59bf9a9077c361ed57180fc79c5b8d8-Abstract-Conference.html",
+  "note": "Only include works OccDriver actually cites in intro, related work, experiments, or Appendix A. Do not add papers not listed here. UniAD and PARA-Drive appear in a NavSim table but are not in the bibliography; omit them. Do not invent edges between cited works; edges are from OccDriver to each cited node.",
+  "groups": [
+    {
+      "id": "occupancy_flow",
+      "label": "占用与流场表示",
+      "colorHint": "teal"
+    },
+    {
+      "id": "occupancy_planning",
+      "label": "占用辅助规划（附录 A.2）",
+      "colorHint": "cyan"
+    },
+    {
+      "id": "world_model_3d",
+      "label": "三维占用世界模型（附录 A.1）",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "world_model_video",
+      "label": "视频生成世界模型（附录 A.1）",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "world_model_latent",
+      "label": "潜空间世界模型（附录 A.1）",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "world_model_planning",
+      "label": "世界模型直接用于规划（附录 A.1）",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "contingency",
+      "label": "应急规划",
+      "colorHint": "orange"
+    },
+    {
+      "id": "vectorized",
+      "label": "向量化规划",
+      "colorHint": "purple"
+    },
+    {
+      "id": "dataset",
+      "label": "数据集与划分",
+      "colorHint": "rose"
+    },
+    {
+      "id": "baseline",
+      "label": "评测对照基线",
+      "colorHint": "rose"
+    },
+    {
+      "id": "background",
+      "label": "相关背景（非方法主脊）",
+      "colorHint": "slate"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p121",
+      "role": "center",
+      "label": "OccDriver",
+      "subtitle": "ICLR 2026",
+      "title": "OccDriver: Future Occupancy Guided Dual-branch Trajectory Planner",
+      "authors": "Huang et al.",
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "libraryId": "p121"
+    },
+    {
+      "id": "mahjourian2022",
+      "group": "occupancy_flow",
+      "label": "Occupancy Flow Fields",
+      "title": "Occupancy flow fields for motion forecasting",
+      "authors": "Mahjourian et al.",
+      "year": 2022,
+      "venue": "IEEE RA-L 2022",
+      "noteZh": "用占用流场刻画运动，是栅格化联合未来状态的重要来源。"
+    },
+    {
+      "id": "liu2023a",
+      "group": "occupancy_flow",
+      "label": "Occupancy Flow Transformer",
+      "title": "Multi-modal hierarchical transformer for occupancy flow field prediction",
+      "authors": "Liu et al.",
+      "year": 2023,
+      "venue": "ICRA 2023",
+      "noteZh": "占用流场的 Transformer 预测，与 Occupancy Flow Fields 一并作为栅格化联合建模的代表。"
+    },
+    {
+      "id": "stopnet",
+      "group": "occupancy_flow",
+      "label": "StopNet",
+      "title": "StopNet",
+      "authors": "Kim et al.",
+      "year": 2022,
+      "venue": "ICRA 2022",
+      "noteZh": "把场景做成鸟瞰栅格或占用表示的规划与预测路线。"
+    },
+    {
+      "id": "fiery",
+      "group": "occupancy_flow",
+      "label": "FIERY",
+      "title": "FIERY",
+      "authors": "Hu et al.",
+      "year": 2021,
+      "venue": "ICCV 2021",
+      "noteZh": "鸟瞰栅格上的未来实例预测。"
+    },
+    {
+      "id": "stheatmap",
+      "group": "occupancy_flow",
+      "label": "ST Heatmap",
+      "title": "Imitation with spatial-temporal heatmap",
+      "authors": "Hu et al.",
+      "year": 2023,
+      "venue": "arXiv 2023",
+      "noteZh": "nuPlan Challenge 第二名方案，使用时空热力图。"
+    },
+    {
+      "id": "driveoccworld",
+      "group": "occupancy_planning",
+      "label": "Drive-OccWorld",
+      "title": "Driving in the occupancy world",
+      "authors": "Yang et al.",
+      "year": 2025,
+      "venue": "AAAI 2025",
+      "noteZh": "用三维占用世界模型评估轨迹，但世界模型与规划器是分开的。OccDriver 强调占用分支就在规划器内部。"
+    },
+    {
+      "id": "liu2023b",
+      "group": "occupancy_planning",
+      "label": "Occ-guided Planner",
+      "title": "Occupancy prediction-guided neural planner",
+      "authors": "Liu et al.",
+      "year": 2023,
+      "venue": "ITSC 2023",
+      "noteZh": "主要利用历史占用作为感知补充。OccDriver 进一步用未来占用来建模未来交互。"
+    },
+    {
+      "id": "occworld",
+      "group": "world_model_3d",
+      "label": "OccWorld",
+      "title": "OccWorld",
+      "authors": "Zheng et al.",
+      "year": 2024,
+      "venue": "ECCV 2024"
+    },
+    {
+      "id": "copilot4d",
+      "group": "world_model_3d",
+      "label": "Copilot4D",
+      "title": "Copilot4D",
+      "authors": "Zhang et al.",
+      "year": 2023,
+      "venue": "arXiv 2023"
+    },
+    {
+      "id": "li2025occwm",
+      "group": "world_model_3d",
+      "label": "Occupancy WM",
+      "title": "Semi-supervised vision-centric 3D occupancy world model",
+      "authors": "Li et al.",
+      "year": 2025,
+      "venue": "arXiv 2025"
+    },
+    {
+      "id": "gaia1",
+      "group": "world_model_video",
+      "label": "GAIA-1",
+      "title": "GAIA-1",
+      "authors": "Hu et al.",
+      "year": 2023,
+      "venue": "arXiv 2023"
+    },
+    {
+      "id": "drivedreamer",
+      "group": "world_model_video",
+      "label": "DriveDreamer",
+      "title": "DriveDreamer",
+      "authors": "Wang et al.",
+      "year": 2024,
+      "venue": "ECCV 2024"
+    },
+    {
+      "id": "drivedreamer2",
+      "group": "world_model_video",
+      "label": "DriveDreamer-2",
+      "title": "DriveDreamer-2",
+      "authors": "Zhao et al.",
+      "year": 2025,
+      "venue": "AAAI 2025"
+    },
+    {
+      "id": "genad",
+      "group": "world_model_video",
+      "label": "GenAD",
+      "title": "Generalized predictive model for autonomous driving",
+      "authors": "Yang et al.",
+      "year": 2024,
+      "venue": "CVPR 2024"
+    },
+    {
+      "id": "driveworld",
+      "group": "world_model_latent",
+      "label": "DriveWorld",
+      "title": "DriveWorld",
+      "authors": "Min et al.",
+      "year": 2024,
+      "venue": "CVPR 2024"
+    },
+    {
+      "id": "law",
+      "group": "world_model_latent",
+      "label": "LAW",
+      "title": "Enhancing end-to-end autonomous driving with latent world model",
+      "authors": "Li et al.",
+      "year": 2024,
+      "venue": "arXiv 2024"
+    },
+    {
+      "id": "mile",
+      "group": "world_model_planning",
+      "label": "MILE",
+      "title": "Model-based imitation learning for urban driving",
+      "authors": "Hu et al.",
+      "year": 2022,
+      "venue": "NeurIPS 2022"
+    },
+    {
+      "id": "drivewm",
+      "group": "world_model_planning",
+      "label": "DriveWM",
+      "title": "Driving into the Future",
+      "authors": "Wang et al.",
+      "year": 2024,
+      "venue": "CVPR 2024"
+    },
+    {
+      "id": "latentdriver",
+      "group": "world_model_planning",
+      "label": "LatentDriver",
+      "title": "Learning multiple probabilistic decisions from latent world model",
+      "authors": "Xiao et al.",
+      "year": 2025,
+      "venue": "ICRA 2025"
+    },
+    {
+      "id": "world4drive",
+      "group": "world_model_planning",
+      "label": "World4Drive",
+      "title": "World4Drive",
+      "authors": "Zheng et al.",
+      "year": 2025,
+      "venue": "ICCV 2025"
+    },
+    {
+      "id": "lookout",
+      "group": "contingency",
+      "label": "LookOut",
+      "title": "LookOut",
+      "authors": "Cui et al.",
+      "year": 2021,
+      "venue": "ICCV 2021",
+      "noteZh": "传统应急规划常用场景树。OccDriver 改在概率占用空间里做应急规划。"
+    },
+    {
+      "id": "marc",
+      "group": "contingency",
+      "label": "MARC",
+      "title": "MARC",
+      "authors": "Li et al.",
+      "year": 2023,
+      "venue": "IEEE RA-L 2023"
+    },
+    {
+      "id": "betopnet",
+      "group": "contingency",
+      "label": "BeTopNet",
+      "title": "Reasoning multi-agent behavioral topology for interactive autonomous driving",
+      "authors": "Liu et al.",
+      "year": 2024,
+      "venue": "arXiv 2024",
+      "noteZh": "也是 nuPlan 表中的对照方法：用拓扑关系建模多智能体交互。OccDriver 认为显式空间占用比隐式拓扑更细。"
+    },
+    {
+      "id": "vectornet",
+      "group": "vectorized",
+      "label": "VectorNet",
+      "title": "VectorNet",
+      "authors": "Gao et al.",
+      "year": 2020,
+      "venue": "CVPR 2020",
+      "noteZh": "向量化交通场景表示的基础。"
+    },
+    {
+      "id": "vad",
+      "group": "vectorized",
+      "label": "VAD",
+      "title": "VAD",
+      "authors": "Jiang et al.",
+      "year": 2023,
+      "venue": "ICCV 2023"
+    },
+    {
+      "id": "vadv2",
+      "group": "vectorized",
+      "label": "VADv2",
+      "title": "VADv2",
+      "authors": "Chen et al.",
+      "year": 2024,
+      "venue": "arXiv 2024"
+    },
+    {
+      "id": "hivt",
+      "group": "vectorized",
+      "label": "HiVT",
+      "title": "HiVT",
+      "authors": "Zhou et al.",
+      "year": 2022,
+      "venue": "CVPR 2022",
+      "noteZh": "与 Query-centric trajectory prediction (Zhou et al., CVPR 2023) 同属查询式多智能体轨迹预测。"
+    },
+    {
+      "id": "qcnet",
+      "group": "vectorized",
+      "label": "QCNet",
+      "title": "Query-centric trajectory prediction",
+      "authors": "Zhou et al.",
+      "year": 2023,
+      "venue": "CVPR 2023"
+    },
+    {
+      "id": "nuplan",
+      "group": "dataset",
+      "label": "nuPlan",
+      "title": "nuPlan",
+      "authors": "Caesar et al.",
+      "year": 2021,
+      "venue": "arXiv 2021",
+      "noteZh": "主评测数据集。训练约 100 万帧；闭环指标 CLS-NR / CLS-R。RasterModel 也来自这篇论文。"
+    },
+    {
+      "id": "dauner2023",
+      "group": "dataset",
+      "label": "Val14 / PDM-Open",
+      "title": "Parting with misconceptions about learning-based vehicle motion planning",
+      "authors": "Dauner et al.",
+      "year": 2023,
+      "venue": "CoRL 2023",
+      "noteZh": "Val14 验证集划分，以及表中的 PDM-Open 基线。"
+    },
+    {
+      "id": "plantf",
+      "group": "baseline",
+      "label": "PlanTF",
+      "title": "Rethinking imitation-based planners for autonomous driving",
+      "authors": "Cheng et al.",
+      "year": 2024,
+      "venue": "ICRA 2024",
+      "noteZh": "Test14-Hard 困难集来源，同时也是表中的对照方法。"
+    },
+    {
+      "id": "navsim",
+      "group": "dataset",
+      "label": "NavSim",
+      "title": "NAVSIM",
+      "authors": "Dauner et al.",
+      "year": 2024,
+      "venue": "NeurIPS 2024",
+      "noteZh": "附录中的端到端实验。感知骨干跟随 Transfuser。"
+    },
+    {
+      "id": "pluto",
+      "group": "baseline",
+      "label": "PLUTO",
+      "title": "PLUTO",
+      "authors": "Cheng et al.",
+      "year": 2024,
+      "venue": "arXiv 2024",
+      "noteZh": "纯向量化模仿规划，文中最主要的对照之一。"
+    },
+    {
+      "id": "diffusionplanner",
+      "group": "baseline",
+      "label": "Diffusion Planner",
+      "title": "Diffusion-based planning for autonomous driving with flexible guidance",
+      "authors": "Zheng et al.",
+      "year": 2025,
+      "venue": "arXiv 2025"
+    },
+    {
+      "id": "urbandriver",
+      "group": "baseline",
+      "label": "Urban Driver",
+      "title": "Urban Driver",
+      "authors": "Scheel et al.",
+      "year": 2022,
+      "venue": "CoRL 2022"
+    },
+    {
+      "id": "rastermodel",
+      "group": "baseline",
+      "label": "RasterModel",
+      "title": "RasterModel",
+      "authors": "Caesar et al.",
+      "year": 2021,
+      "venue": "nuPlan paper",
+      "noteZh": "来自 nuPlan 论文中的栅格基线，不是一篇独立新论文。"
+    },
+    {
+      "id": "transfuser",
+      "group": "baseline",
+      "label": "Transfuser",
+      "title": "Transfuser",
+      "authors": "Chitta et al.",
+      "year": 2022,
+      "venue": "IEEE TPAMI 2022",
+      "noteZh": "NavSim 实验的感知融合骨干，同时也是该基准上的对照方法。"
+    },
+    {
+      "id": "gameformer",
+      "group": "background",
+      "label": "GameFormer",
+      "title": "GameFormer",
+      "authors": "Huang et al.",
+      "year": 2023,
+      "venue": "ICCV 2023"
+    },
+    {
+      "id": "dtpp",
+      "group": "background",
+      "label": "DTPP",
+      "title": "DTPP",
+      "authors": "Huang et al.",
+      "year": 2024,
+      "venue": "ICRA 2024"
+    },
+    {
+      "id": "wang2021game",
+      "group": "background",
+      "label": "Game-theoretic Planning",
+      "title": "Game-theoretic planning for self-driving cars",
+      "authors": "Wang et al.",
+      "year": 2021,
+      "venue": "IEEE T-RO 2021"
+    },
+    {
+      "id": "liu2024b",
+      "group": "background",
+      "label": "Hybrid-prediction IPP",
+      "title": "Hybrid-prediction integrated planning for autonomous driving",
+      "authors": "Liu et al.",
+      "year": 2024,
+      "venue": "arXiv 2024"
+    },
+    {
+      "id": "think2drive",
+      "group": "background",
+      "label": "Think2Drive",
+      "title": "Think2Drive",
+      "authors": "Li et al.",
+      "year": 2024,
+      "venue": "ECCV 2024"
+    },
+    {
+      "id": "rad",
+      "group": "background",
+      "label": "RAD",
+      "title": "RAD",
+      "authors": "Gao et al.",
+      "year": 2025,
+      "venue": "arXiv 2025"
+    },
+    {
+      "id": "chauffeurnet",
+      "group": "background",
+      "label": "ChauffeurNet",
+      "title": "ChauffeurNet",
+      "authors": "Bansal et al.",
+      "year": 2018,
+      "venue": "arXiv 2018"
+    },
+    {
+      "id": "ccil",
+      "group": "background",
+      "label": "CCIL",
+      "title": "CCIL",
+      "authors": "Guo et al.",
+      "year": 2023,
+      "venue": "arXiv 2023"
+    },
+    {
+      "id": "stp3",
+      "group": "background",
+      "label": "ST-P3",
+      "title": "ST-P3",
+      "authors": "Hu et al.",
+      "year": 2022,
+      "venue": "ECCV 2022"
+    },
+    {
+      "id": "plant",
+      "group": "background",
+      "label": "PlanT",
+      "title": "PlanT",
+      "authors": "Renz et al.",
+      "year": 2022,
+      "venue": "arXiv 2022"
+    },
+    {
+      "id": "p132",
+      "group": "background",
+      "label": "CorrectAD",
+      "title": "CorrectAD",
+      "authors": "Ma et al.",
+      "year": 2025,
+      "venue": "arXiv 2025",
+      "libraryId": "p132",
+      "noteZh": "附录中作为世界模型用作数据生成器的例子。这是文库里目前能对上的被引论文。"
+    },
+    {
+      "id": "swin",
+      "group": "tool",
+      "label": "Swin Transformer",
+      "title": "Swin Transformer",
+      "authors": "Liu et al.",
+      "year": 2021,
+      "venue": "ICCV 2021",
+      "noteZh": "方法里占用和流场分支使用 Swin-Transformer 块。"
+    },
+    {
+      "id": "vit",
+      "group": "tool",
+      "label": "ViT",
+      "title": "An Image is Worth 16x16 Words",
+      "authors": "Dosovitskiy et al.",
+      "year": 2020,
+      "venue": "arXiv 2020"
+    },
+    {
+      "id": "bevformer",
+      "group": "tool",
+      "label": "BEVFormer",
+      "title": "BEVFormer",
+      "authors": "Li et al.",
+      "year": 2024,
+      "venue": "IEEE TPAMI 2024",
+      "noteZh": "相关工作里作为栅格化 BEV 表征的例子。"
+    },
+    {
+      "id": "focalloss",
+      "group": "tool",
+      "label": "Focal Loss",
+      "title": "Focal Loss",
+      "authors": "Lin, Goyal, Girshick, He, and Dollár",
+      "year": 2017,
+      "venue": "CVPR 2017",
+      "noteZh": "用于监督占用预测。原论文参考文献里作者姓名印错。"
+    },
+    {
+      "id": "teacherforcing",
+      "group": "tool",
+      "label": "Teacher forcing",
+      "title": "A learning algorithm for continually running fully recurrent neural networks",
+      "authors": "Williams and Zipser",
+      "year": 1989,
+      "venue": "1989",
+      "noteZh": "轨迹训练中的 teacher forcing。"
+    }
+  ]
+}
