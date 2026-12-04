@@ -1,0 +1,112 @@
+of evaluation outcomes.
+Metrics. We also reevaluate existing metric designs crit-
+ically. Language-driven interactions in driving applications
+are often assessed using traditional pattern-matching met-
+rics such as ROUGE [40], BLEU [54], and CIDEr [65],
+which were originally developed for summarization and
+translation tasks. However, as noted in [3, 4, 18, 63], these
+metrics face significant limitations in evaluating nuanced
+language-based driving decisions. Even modern evaluators
+like GPT-based scoring [10, 22, 45, 59] provide limited in-
+sights without task-specific rubrics. These constraints un-
+derscore the need for metrics that effectively capture rea-
+soning, contextual understanding, and safety-critical as-
+pects. We advocate for the development of advanced eval-
+uation metrics that incorporate task-specific rubrics, struc-
+tured question formats, and contextual driving information
+to more accurately assess VLMs in the real world.
+Through a series of comprehensive experiments, we de-
+rive several key insights from our analysis, spanning 17 set-
+tings (i.e., clean, text-only, and various corrupted inputs),
+12 VLMs (including both open-sourced and commercial
+models), 5 tasks (perception, prediction, planning, behav-
+ior, and corruption identification), and 3 evaluation met-
+rics (accuracy scores, traditional language metrics [40, 54],
+and GPT scores). These findings shed light on the current
+challenges in integrating VLMs into driving scenarios:
+1 Fabricated responses under degradation: VLMs of-
+ten produce plausible yet fabricated responses under de-
+graded visual conditions, including scenarios where no vi-
+sual cues exist. This raises concerns about their reliability
+and trustworthiness, as such behaviors are difficult to detect
+using existing datasets and evaluation protocols.
+2 Awareness of visual corruptions: While VLMs exhibit
+some awareness of visual corruptions, they only explicitly
+acknowledge these issues when directly prompted.
+This
+highlights the models’ limited capacity to autonomously as-
+sess the reliability of visual inputs and provide scenario-
+specific, safety-focused responses.
+3 Impact of dataset biases: Highly biased datasets and
+suboptimal evaluation protocols can create misleading per-
+ceptions of VLM performance.
+In many cases, VLMs
+rely on general knowledge rather than actual visual cues to
+generate responses, which can unexpectedly achieve high
+scores with existing metrics.
+4 Need for tailored metrics: Current evaluation metrics,
+including traditional language-based metrics [40, 54] and
+GPT scores [10, 59], fail to capture the nuanced require-
+ments of autonomous driving tasks. There is an urgent need
+for the development of specialized metrics that account for
+reasoning, contextual understanding, and safety-critical as-
+pects to evaluate VLMs more effectively.
+Our findings through DriveBench not only highlight the
+need for improved datasets and evaluation protocols but also
+pave the way for developing safer, more interpretable VLMs
+for real-world autonomous systems.
+2. Related Work
+Driving with Language.
+VLMs [1, 5, 42–44, 67] have
+demonstrated remarkable human-level reasoning and un-
+derstanding across diverse domains [6, 8, 11, 15, 17, 25, 41,
+47, 60, 62, 73, 75]. This capability has raised the prospect
+of utilizing VLMs to manage complex and unpredictable
+scenarios in autonomous driving [76].
+Additionally, the
+language-based interaction that VLMs offer can help mit-
+igate the black-box nature of deep neural networks by pro-
+viding explanatory feedback that accompanies their deci-
+sions. Driven by these advantages, a growing body of re-
+search has begun investigating the deployment of VLMs in
+autonomous driving [20, 48, 59, 62, 69, 74]. Early works
+[20, 69] leveraged LLMs for decision-making in simpli-
+fied driving simulators (e.g., HighwayEnv [34]) by offer-
+ing context-driven descriptions. More recent advancements
+in VLM architectures [48, 59, 62, 74] enable these models
+to interact directly with environments through multimodal
+(visual and language) inputs. However, despite these ad-
+vancements, the robustness and reliability of VLMs in com-
+plex, real-world autonomous driving tasks remain largely
+untested, especially given that reliable performance across
+diverse driving situations is a fundamental requirement for
+their application in autonomous driving.
+Datasets & Metrics. To support the integration of VLMs
+in autonomous driving, several multimodal datasets have
+been proposed [16, 29, 55, 59, 70, 72].
+These datasets
+typically augment established driving benchmarks, such as
+BDD [78] and nuScenes [55], with language-based annota-
+tions that enable language-driven perception and decision-
+making.
+Certain datasets, such as DriveLM [59], incor-
+porate advanced structures like graphs [55, 59] to further
+support the reasoning capabilities of VLMs, thus offering a
+richer context for nuanced decision-making. DriveLM [59]
+is notable for its extensive, human-annotated language data
+based on the nuScenes dataset, covering the full range of
+autonomous driving tasks, including perception, prediction,
+planning, and control. Nonetheless, despite these advances,
+current datasets and metrics may still lack the comprehen-
+sive scope needed to capture the full spectrum of real-world
+driving complexities, particularly in evaluating open-ended
+questions generated by VLMs, where responses require a
+detailed understanding of diverse scenarios.
+VLM Reliability. Deep neural networks have historically
+struggled with out-of-distribution (OoD) data, a limitation
+of particular concern in autonomous driving, where failing
+to handle rare or unexpected scenarios could result in se-
+vere safety risks [30, 31, 71]. Large-scale models such as
+CLIP [56], trained on extensive internet-sourced datasets,
+have shown enhanced robustness to such challenging corner
+3

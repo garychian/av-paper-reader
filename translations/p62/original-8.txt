@@ -1,0 +1,73 @@
+         Table 1. Driving performance in InterDrive Benchmark. CoLMDriver achieves the highest success rate in all scenarios.
+
+
+                            InterDrive-total              InterDrive-IC              InterDrive-LM               InterDrive-LC
+     Method
+                 DS↑  RC↑   IS↑  SR↑  DS↑  RC↑   IS↑  SR↑  DS↑   RC↑    IS↑  SR↑  DS↑   RC↑    IS↑   SR↑
+
+     VAD[4]        25.37   75.00   0.33   0.02   15.49   54.72   0.29   0.00   37.24   92.85   0.40   0.05   17.93   76.00    0.26   0.00
+     UniAD[3]       35.17   88.30   0.38   0.11   37.24   91.63   0.41   0.11   42.50   84.41   0.47   0.15   12.19   90.57    0.12   0.00
+    TCP [34]       73.68   90.54   0.82   0.50   77.64   82.83   0.94   0.50   82.18   95.18   0.86   0.70   43.52   96.30    0.45   0.00
+   LMDrive [27]     48.83   58.02   0.85   0.20   44.72   57.94   0.79   0.17   60.88   69.43   0.86   0.30   27.96   29.70    0.95   0.00
+
+    CoDriving [8]     74.13   96.31   0.76   0.57   66.32   90.57   0.71   0.61   96.18   100.00   0.96   0.75   36.57   100.00   0.37   0.00
+     Rule-based      78.38   91.85   0.80   0.72   80.06   95.93   0.81   0.72   94.44   100.00   0.94   0.90   34.43   62.29    0.42   0.25
+ CoLMDriver(Ours)   88.53   94.05   0.90   0.80   82.07   88.78   0.86   0.72   98.27   99.93   0.98   0.92   59.21   82.50   0.597   0.50
+
+
+
+Table 2. Ablation study of system components. Nego : negotia-
+tion, S/E :safety/efficiency score, Cons: consensus score.
+
+
+                               Critic
+ ID  Nego  Grouping             DS↑  RC↑    IS↑   SR↑
+                       S/E  Cons
+
+ 1                                     47.64   96.43   0.485   0.130
+ 2   ✓                               9.33   10.37   0.935   0.000
+ 3   ✓    ✓                    77.29   95.22   0.784   0.652
+ 4   ✓    ✓    ✓           83.46   91.93   0.860   0.739
+ 5   ✓    ✓    ✓   ✓    88.53   94.05   0.903   0.804
+
+
+
+                                                                  Figure  6.   The  driving performance with/without (Latency-
+                                                                      aware/Ideal) accounting for inference latency.
+
+                                                               gate the general navigation capability of CoLMDriver on
+                                                                the public Town05 benchmark [2]. To enable V2V commu-
+                                                                nication in this single-vehicle driving benchmark, we en-
+                                                              able the surrounding vehicles to transmit their driving in-
+Figure 5. Experiment of negotiation convergence guided by Actor-      tention to the ego vehicle but do not change their own be-
+Critic paradigm.                                                                 haviors.  Tab. 3 compares the driving CoLMDriver with
+                                                    two SOTA single-vehicle driving methods baseline meth-tion quality score fluctuates randomly across rounds. How-
+                                                               ods. We can see that CoLMDriver achieves a superior Driv-ever, when guided by evaluator feedback, the score exhibits
+                                                             ing Score in both long and short routes, and surpasses Rea-a steady increase as negotiation iterates.
+                                                       sonNet by 11% in Town05 Long. This is because CoLM-
+System Component Ablation. Tab. 2 evaluates the impact
+                                                             Driver receives driving intention from neighbors, thereby
+of different system components on performance. A system
+                                                           reducing the uncertainty in planning.
+without negotiation (ID 1) performs closely to LMDrive on
+DS, demonstrating solid baseline performance. However,          Table 3. Driving performance on Town05 benchmark [2]
+negotiation without the dynamic grouping mechanism leads
+to continuous stopping, resulting in lower route completion.                            Town05 Short  Town05 Long
+                                                                     Method
+Incorporating the Actor-Critic paradigm into the negotiation                         DS↑   RC↑   DS↑   RC↑
+module further enhances the driving score.                                    InterFuser [1]     94.95   95.19   68.31   94.97
+Real-time Performance.  We compare the performance              ReasonNet [5]     95.71   96.23   73.22   95.88
+in ideal computing situation(no inference latency) and sit-            CoLMDriver(Ours)   96.14   96.45   81.49   96.72
+uation with inference latency in Fig. 6 on the InterDrive-
+LM. Our CoLMDriver experiences only a 6.62% drop in
+                                                          7. Conclusion and limitation
+driving score and still keeps driving score over 90, demon-
+strating the inference efficiency of the proposed system. In     In this paper, we present CoLMDriver, an innovative au-
+our framework, the low-level planning pipeline can contin-     tonomous driving system that leverages multimodal LLMs
+uously generate precise execution based on intention guid-      for effective language-based cooperative planning in end-
+ance within varying environment.  TCP, operating faster     to-end driving.  CoLMDriver employs high-level driving
+than our ideal simulation, slightly increase its performance.      intention to guide low-level waypoints generation, and uti-
+Performance on public benchmark. We further investi-      lizes multi-round negotiation to achieve consensus in highly
+
+
+                                                 8

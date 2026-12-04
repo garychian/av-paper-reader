@@ -1,0 +1,68 @@
+                                                                                                     (a) UniAD:                          (b) CorrectAD:
+                 L2 (m) ↓            Collision (%) ↓                  Front                                              Front
+ Method
+                1s    2s    3s   Avg.   1s    2s    3s   Avg.
+
+ UniAD metrics
+                                                                                   Off the road
+ NMP              -       -   2.31     -       -       -   1.92     -                                                              Stop ✅
+ SA-NMP          -       -   2.05     -       -       -   1.59     -
+ FF            0.55  1.20  2.54  1.43  0.06  0.17  1.07  0.43             Front                                              Front
+ EO           0.67  1.36  2.78  1.60  0.04  0.09  0.88  0.33
+                                                                       Bypass when                     Bypass ✅
+ UniAD        0.48  0.96  1.65  1.03  0.05  0.17  0.71  0.31                                                                             approaching closely                      in advance
+ AIDE∗        0.51  0.96  1.60  1.02  0.05  0.16  0.64  0.28
+ CorrectAD∗  0.50  0.92  1.53  0.98  0.02  0.14  0.42  0.19
+
+ ST-P3 Metrics
+
+ ST-P3         1.33  2.11  2.90  2.11  0.23  0.62  1.27  0.71
+                                                                   Figure 4: Visualization of two examples before and after self-
+ VAD          0.41  0.70  1.05  0.72  0.07  0.17  0.41  0.22
+                                                                   correction on nuScenes validation set. (a) We show two hard
+ AIDE†        0.39  0.68  1.01  0.69  0.06  0.17  0.42  0.22                                                               examples from the validation set, “a low-visibility night”, “bypass
+ CorrectAD†   0.34  0.60  0.94  0.62  0.05  0.14  0.40  0.20        in dense traffic flow”. (b) Our framework can fix these examples.
+
+Table      1: E2E planning comparison on nuScenes validation set. ∗and         (a) Baseline (in-house E2E model):            (b) CorrectAD:†
+  denotes frameworks initialized by UniAD and VAD, respectively.            Front                                              Front
+
+
+                L2 (m) ↓            Hit Rate (%) ↑                     Collision Method
+               1s    3s    8s    Avg.  1s    3s    8s    Avg.
+
+ Baseline      0.10  0.54  1.91  0.85  0.98  0.80  0.53  0.77                                                      Car-following ✅
+ AIDE‡        0.09  0.50  1.79  0.79  0.98  0.81  0.54  0.78          Back right                                   Back right
+ CorrectAD‡  0.08  0.44  1.33  0.62  0.99  0.83  0.63  0.82
+                                                                                                             Collision                        Safe ✅
+Table 2: E2E planning comparison on a large in-house validation set.
+“Hit Rate” indicates the recall rate of the planned trajectory relative
+to the real trajectory at different timesteps. ‡ denotes framework
+initialized by Baseline (our in-house E2E model).
+                                                                   Figure 5: Visualization of two examples before and after self-
+                                                                   correction on our in-house validation set. Results are rendered
+same rate. During inference, the process is formulated as:          via a proprietary closed-loop simulator based on Gaussian splatting.
+
+ ˜Gθ(zin, efore, cR, c) = Gθ(zin, ϕ, ϕ, ϕ)
+   + λtext · (Gθ(zin, ϕ, ϕ, c) −Gθ(zin, ϕ, ϕ, ϕ))             FID (Heusel et al. 2017), FVD (Unterthiner et al. 2018), and
+                                                 CLIP score (Yang et al. 2023a)), and detection score (using
+   + λback · (Gθ(zin, ϕ, eback, c) −Gθ(zin, ϕ, ϕ, c))                                        NDS (Wang et al. 2023a)) to measure the sim-to-real gap.
+   + λfore · (Gθ(zin, efore, eback, c) −Gθ(zin, ϕ, eback, c)).      Methods for Comparison. To our knowledge, little work
+                                                      (12)      focuses on automated data pipeline for self-correcting failures
+                                                                      in autonomous driving E2E models, making it difficult to find
+               Experiments                          a fully comparable counterpart for CorrectAD. However, we
+                                                                 noticed AIDE (Liang et al. 2024), a closed-source method forExperimental Setting
+                                                             novel object detection tasks, which shares a similar process:
+Dataset. We evaluate on two datasets: (1) the real-world       identifying issues, curating data, updating the model, and
+nuScenes (Caesar et al. 2020) dataset with 700 training and      verifying results. Key differences include: 1) AIDE targets
+150 validation scenes of 20s 6-view videos at 12Hz; (2) a       detection tasks, while our method focuses on E2E planning
+more challenging in-house E2E dataset with diverse driv-       tasks; 2) AIDE retrieves data from existing dataset, while
+ing behaviors, containing 3M training and 0.6M validation     we generate new data using a generative model. To ensure a
+scenes of 15s 6-view videos at 10Hz. Behavior distribution        fair comparison, we re-implemented AIDE’s process for the
+is detailed in the Appendix.                                    planning task in this paper. Details are in the Appendix.
+Metrics.  We evaluate CorrectAD in three E2E models:
+                                           Main ResultsUniAD (Hu et al. 2023b), VAD (Jiang et al. 2023) (using L2
+error and collision rate), and our in-house E2E model (using      Evaluating CorrectAD against state-of-the-art methods on
+L2 error and hit rate). For PM-Agent, we assess its analysis       the nuScenes validation set, our framework achieves supe-
+ability using the accuracy of the failure category and the se-       rior performance in both L2 and collision rate metrics (see
+mantic distance of the descriptions. For DriveSora, we assess      Tab. 1). In contrast to AIDE, which only retrieves training
+the fidelity and consistency of the generated videos (using       data, CorrectAD improves safety metrics by analyzing failure

@@ -1,0 +1,582 @@
+{
+  "paperId": "p142",
+  "title": "ViLaD: A Large Vision Language Diffusion Framework for End-to-End Autonomous Driving",
+  "titleZh": "ViLaD：面向端到端自动驾驶的大规模视觉语言扩散框架",
+  "authors": "Can Cui, Jiaru Zhang, Yupeng Zhou, Juntong Peng, Sung‐Yeon Park, Zichong Yang, Ruqi Zhang, Ziran Wang",
+  "venue": "IROS 2026",
+  "absUrl": "https://arxiv.org/abs/2508.12603",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p142",
+      "role": "center",
+      "label": "ViLaD",
+      "title": "ViLaD: A Large Vision Language Diffusion Framework for End-to-End Autonomous Driving",
+      "authors": "Can Cui, Jiaru Zhang, Yupeng Zhou, Juntong Peng, Sung‐Yeon Park, Zichong Yang, Ruqi Zhang, Ziran Wang",
+      "year": 2026,
+      "venue": "IROS 2026",
+      "libraryId": "p142",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "ViLaD: A Large Vision Language Diffusion Framework for End-to-End\nAutonomous Driving\nCan Cui, Yupeng Zhou, Juntong Peng, Sung-Yeon Park, Zichong Yang, Prashanth Sankaranarayanan,\nJiaru Zhang, Ruqi Zhang, and Ziran Wang\nAbstract— End-to-end autonomous driving systems built\non Vision Language Models (VLMs) have shown significant\npromise, yet their reliance on autoregressive architectures\nintroduces some limitations for real-world applications. The\nsequential, token-by-token generation process of these models\nresults in high inference latency and cannot perform bidirec-\ntional reasoning, making them unsuitable for dynamic, safety-\ncritical environments. To overcome these challenges, we intro-\nduce ViLaD, a novel Large Vision Language Diffusion (LVLD)\nframework for end-to-end autonomous driving that represents\na paradigm shift. ViLaD leverages a masked diffusion model\nthat enables parallel generation of entire driving decision\nsequences, significantly reducing computational latency. More-\nover, its architecture supports bidirectional reasoning, allowing\nthe model to consider both past and future simultaneously, and\nsupports progressive easy-first generation to iteratively improve\ndecision quality. We conduct comprehensive experiments on\nthe nuScenes dataset, where ViLaD outperforms state-of-the-\nart autoregressive VLM baselines in both planning accuracy\nand inference speed, while achieving a near-zero failure rate.\nFurthermore, we demonstrate the framework’s practical viabil-\nity through a real-world deployment on an autonomous vehicle\nfor an interactive parking task, confirming its effectiveness and\nsoundness for practical applications.\nI. INTRODUCTION\nAutonomous driving represents one of the most chal-\nlenging applications of artificial intelligence, requiring real-\ntime perception, reasoning, and decision-making in dy-\nnamic, safety-critical environments [1]. As an alternative to\ntraditional module-based pipelines, end-to-end autonomous\ndriving aims to use a single model to directly map raw\nsensor data to driving commands, which has become a\npopular autonomous driving paradigm. Recent advances have\nshown remarkable promise for end-to-end autonomous driv-\ning by enabling vehicles to process multimodal sensory\ninputs and generate human-interpretable driving decisions\nthrough Vision Language Models (VLMs) [2], [3], [4]. These\napproaches leverage the powerful reasoning capabilities of\nVLMs to bridge the gap between raw sensor data and high-\nlevel driving commands, offering better interpretability and\nflexibility in autonomous driving systems.\nHowever, current VLM-based end-to-end autonomous\ndriving systems significantly rely on autoregressive architec-\ntures that generate decisions through sequential next-token\nC. Cui, Y. Zhou, J. Peng, S.-Y. Park, Z. Yang, P. Sankaranarayanan, J.\nZhang, R. Zhang, and Z. Wang are with the College of Engineering, Purdue\nUniversity, West Lafayette, IN 47907, USA.\nR. Zhang is with the Computer Science Department, Purdue University,\nWest Lafayette, IN 47907, USA.\nCorresponding author: J. Zhang, email: jiaru@purdue.edu.\nprediction. This autoregressive paradigm, while successful\nfor many natural language processing tasks, presents some\nfundamental limitations when applied to the time-sensitive\nand spatially complex domain of real-world driving scenar-\nios. These models generate decisions sequentially, token-by-\ntoken, which is computationally inefficient and conceptually\ninflexible: First, the sequential generation process creates\nsignificant inference latency, as each token must be generated\none by one, making real-time decision-making challeng-\ning for safety-critical scenarios; Second, the left-to-right\ngeneration paradigm limits the model’s ability to consider\nglobal spatial relationships and future trajectory implications\nsimultaneously, potentially leading to suboptimal driving\ndecisions that lack comprehensive scene understanding. In\nthe dynamic and unpredictable environment of the road, this\nlack of foresight and adaptability may cause a significant\nchallenge to safety and reliability; Moreover, autoregressive\nVLMs suffer from the “reversal curse” phenomenon [5],\nwhere models trained on sequential patterns struggle with\ntasks requiring bidirectional reasoning or reverse inference.\nIn autonomous driving, this limitation causes difficulty in\nreasoning backward from desired outcomes (e.g., “To avoid\nthe congested traffic flow, I should exit the highway at the\nnext exit”) or integrating future planning constraints into\ncurrent decisions (e.g., “Stop at the next intersection”).\nTo address these fundamental limitations, we propose a\nfundamental paradigm shift for end-to-end autonomous driv-\ning from autoregressive VLMs to the Large Vision Language\nDiffusion (LVLD) models [6]. These kinds of models rely\non a masked diffusion generation paradigm. Specifically, the\ntext is generated by starting with a fully masked sequence,\nwhich is then iteratively filled in with tokens predicted by a\nmodel trained to reverse this masking process. Therefore, it\noffers several advantages in end-to-end autonomous driving:\n• Efficient Parallel Generation. Unlike sequential token\nprediction, diffusion models generate the decision se-\nquences simultaneously, significantly reducing inference\nlatency.\n• Bidirectional Reasoning. The iterative bidirectional\ngeneration process enables models to consider both past\ncontext and future influences comprehensively.\n• Easy-First Generation Patterns. The model can adap-\ntively focus on easier aspects of the driving task first,\nthen progressively address more complex aspects.\nWith the utilization of LVLD models, we introduce\nViLaD (Vision Language Diffusion), a novel end-to-end\narXiv:2508.12603v1  [cs.CV]  18 Aug 2025\n"
+      }
+    },
+    {
+      "id": "p142-ref-1",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on multimodal large language models for autonomous driving",
+      "title": "A survey on multimodal large language models for autonomous driving",
+      "authors": "C. Cui, Y. Ma, X. Cao, W. Ye, Y. Zhou, K. Liang, J. Chen, J. Lu, Z. Yang, K.-D. Liao, et al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.12320",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[1] C. Cui, Y. Ma, X. Cao, W. Ye, Y. Zhou, K. Liang, J. Chen, J. Lu, Z. Yang, K.-D. Liao, et al., “A survey on multimodal large language models for autonomous driving,” arXiv preprint arXiv:2311.12320, 2023."
+      }
+    },
+    {
+      "id": "p142-ref-2",
+      "role": "cited",
+      "group": "foundation",
+      "label": "DriveVLM",
+      "title": "DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models",
+      "authors": "X. Tian, J. Gu, B. Li, Y. Liu, C. Hu, Y. Wang, K. Zhan, P. Jia, X. Lang, and H. Zhao",
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[2] X. Tian, J. Gu, B. Li, Y. Liu, C. Hu, Y. Wang, K. Zhan, P. Jia, X. Lang, and H. Zhao, “DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models,” arXiv, 2024."
+      }
+    },
+    {
+      "id": "p142-ref-3",
+      "role": "cited",
+      "group": "foundation",
+      "label": "DriveGPT4",
+      "title": "DriveGPT4: Interpretable End-to-end Autonomous Driving via Large Language Model",
+      "authors": "Z. Xu, Y. Zhang, E. Xie, Z. Zhao, Y. Guo, K. K. Y. Wong, Z. Li, and H. Zhao",
+      "year": 2023,
+      "venue": "Oct",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[3] Z. Xu, Y. Zhang, E. Xie, Z. Zhao, Y. Guo, K. K. Y. Wong, Z. Li, and H. Zhao, “DriveGPT4: Interpretable End-to-end Autonomous Driving via Large Language Model,” Oct. 2023, arXiv:2310.01412."
+      }
+    },
+    {
+      "id": "p142-ref-4",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Drive as You Speak",
+      "title": "Drive as You Speak: Enabling Human-Like Interaction with Large Language Models in Autonomous Vehicles",
+      "authors": "C. Cui, Y. Ma, X. Cao, W. Ye, and Z. Wang",
+      "year": 2024,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[4] C. Cui, Y. Ma, X. Cao, W. Ye, and Z. Wang, “Drive as You Speak: Enabling Human-Like Interaction with Large Language Models in Autonomous Vehicles,” in 2024 IEEE/CVF Winter Conference on Applications of Computer Vision Workshops (WACVW). Waikoloa, HI, USA: IEEE, Jan. 2024, pp. 902–909. [Online]. Available: https://ieeexplore.ieee.org/document/10495655/"
+      }
+    },
+    {
+      "id": "p142-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "The reversal curse",
+      "title": "The reversal curse: Llms trained on \"a is b\" fail to learn \"b is a\"",
+      "authors": "L. Berglund, M. Tong, M. Kaufmann, M. Balesni, A. C. Stickland, T. Korbak, and O. Evans",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[5] L. Berglund, M. Tong, M. Kaufmann, M. Balesni, A. C. Stickland, T. Korbak, and O. Evans, “The reversal curse: Llms trained on \"a is b\" fail to learn \"b is a\",” 2024. [Online]. Available: https://arxiv.org/abs/2309.12288"
+      }
+    },
+    {
+      "id": "p142-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Llada-v",
+      "title": "Llada-v: Large language diffusion models with visual instruction tuning",
+      "authors": "Z. You, S. Nie, X. Zhang, J. Hu, J. Zhou, Z. Lu, J.-R. Wen, and C. Li",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[6] Z. You, S. Nie, X. Zhang, J. Hu, J. Zhou, Z. Lu, J.-R. Wen, and C. Li, “Llada-v: Large language diffusion models with visual instruction tuning,” 2025. [Online]. Available: https://arxiv.org/abs/2505.16933"
+      }
+    },
+    {
+      "id": "p142-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivegpt",
+      "title": "Drivegpt: Scaling autoregressive behavior models for driving",
+      "authors": "X. Huang, E. M. Wolff, P. Vernaza, T. Phan-Minh, H. Chen, D. S. Hayden, M. Edmonds, B. Pierce, X. Chen, P. E. Jacob, et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.14415",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[7] X. Huang, E. M. Wolff, P. Vernaza, T. Phan-Minh, H. Chen, D. S. Hayden, M. Edmonds, B. Pierce, X. Chen, P. E. Jacob, et al., “Drivegpt: Scaling autoregressive behavior models for driving,” arXiv preprint arXiv:2412.14415, 2024."
+      }
+    },
+    {
+      "id": "p142-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Trajectory-guided control prediction for end-to-end autonomous driving",
+      "title": "Trajectory-guided control prediction for end-to-end autonomous driving: A simple yet strong baseline",
+      "authors": "P. Wu, X. Jia, L. Chen, J. Yan, H. Li, and Y. Qiao",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, vol. 35",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[8] P. Wu, X. Jia, L. Chen, J. Yan, H. Li, and Y. Qiao, “Trajectory-guided control prediction for end-to-end autonomous driving: A simple yet strong baseline,” Advances in Neural Information Processing Systems, vol. 35, pp. 6119–6132, 2022."
+      }
+    },
+    {
+      "id": "p142-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "DriveCoT",
+      "title": "DriveCoT: Integrating Chain-of-Thought Reasoning with End-to-End Driving",
+      "authors": "T. Wang, E. Xie, R. Chu, Z. Li, and P. Luo",
+      "year": 2024,
+      "venue": "Mar",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[10] T. Wang, E. Xie, R. Chu, Z. Li, and P. Luo, “DriveCoT: Integrating Chain-of-Thought Reasoning with End-to-End Driving,” Mar. 2024, arXiv:2403.16996. [Online]. Available: http://arxiv.org/ abs/2403.16996"
+      }
+    },
+    {
+      "id": "p142-ref-11",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Emma",
+      "title": "Emma: End-to-end multimodal model for autonomous driving",
+      "authors": "J.-J. Hwang, R. Xu, H. Lin, W.-C. Hung, J. Ji, K. Choi, D. Huang, T. He, P. Covington, B. Sapp, et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.23262",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[11] J.-J. Hwang, R. Xu, H. Lin, W.-C. Hung, J. Ji, K. Choi, D. Huang, T. He, P. Covington, B. Sapp, et al., “Emma: End-to-end multimodal model for autonomous driving,” arXiv preprint arXiv:2410.23262, 2024."
+      }
+    },
+    {
+      "id": "p142-ref-12",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Openemma",
+      "title": "Openemma: Open-source multimodal model for end-to-end autonomous driving",
+      "authors": "S. Xing, C. Qian, Y. Wang, H. Hua, K. Tian, Y. Zhou, and Z. Tu",
+      "year": 2025,
+      "venue": "in Proceedings of the Winter Conference on Applications of Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[12] S. Xing, C. Qian, Y. Wang, H. Hua, K. Tian, Y. Zhou, and Z. Tu, “Openemma: Open-source multimodal model for end-to-end autonomous driving,” in Proceedings of the Winter Conference on Applications of Computer Vision, 2025, pp. 1001–1009."
+      }
+    },
+    {
+      "id": "p142-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Continuously Learning, Adapting, and Improving",
+      "title": "Continuously Learning, Adapting, and Improving: A Dual-Process Approach to Autonomous Driving",
+      "authors": "J. Mei, Y. Ma, X. Yang, L. Wen, X. Cai, X. Li, D. Fu, B. Zhang, P. Cai, M. Dou, B. Shi, L. He, Y. Liu, and Y. Qiao",
+      "year": 2024,
+      "venue": "Oct",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[13] J. Mei, Y. Ma, X. Yang, L. Wen, X. Cai, X. Li, D. Fu, B. Zhang, P. Cai, M. Dou, B. Shi, L. He, Y. Liu, and Y. Qiao, “Continuously Learning, Adapting, and Improving: A Dual-Process Approach to Autonomous Driving,” Oct. 2024, arXiv:2405.15324 [cs]. [Online]. Available: http://arxiv.org/abs/2405.15324"
+      }
+    },
+    {
+      "id": "p142-ref-14",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Senna",
+      "title": "Senna: Bridging large visionlanguage models and end-to-end autonomous driving",
+      "authors": "B. Jiang, S. Chen, B. Liao, X. Zhang, W. Yin, Q. Zhang, C. Huang, W. Liu, and X. Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.22313",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[14] B. Jiang, S. Chen, B. Liao, X. Zhang, W. Yin, Q. Zhang, C. Huang, W. Liu, and X. Wang, “Senna: Bridging large visionlanguage models and end-to-end autonomous driving,” arXiv preprint arXiv:2410.22313, 2024."
+      }
+    },
+    {
+      "id": "p142-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "Vdt-auto",
+      "title": "Vdt-auto: End-to-end autonomous driving with vlm-guided diffusion transformers",
+      "authors": "Z. Guo, K. Gubernatorov, S. Asfaw, Z. Yagudin, and D. Tsetserukou",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.20108",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[15] Z. Guo, K. Gubernatorov, S. Asfaw, Z. Yagudin, and D. Tsetserukou, “Vdt-auto: End-to-end autonomous driving with vlm-guided diffusion transformers,” arXiv preprint arXiv:2502.20108, 2025."
+      }
+    },
+    {
+      "id": "p142-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Orion",
+      "title": "Orion: A holistic end-to-end autonomous driving framework by vision-language instructed action generation",
+      "authors": "H. Fu, D. Zhang, Z. Zhao, J. Cui, D. Liang, C. Zhang, D. Zhang, H. Xie, B. Wang, and X. Bai",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.19755",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[16] H. Fu, D. Zhang, Z. Zhao, J. Cui, D. Liang, C. Zhang, D. Zhang, H. Xie, B. Wang, and X. Bai, “Orion: A holistic end-to-end autonomous driving framework by vision-language instructed action generation,” arXiv preprint arXiv:2503.19755, 2025."
+      }
+    },
+    {
+      "id": "p142-ref-18",
+      "role": "cited",
+      "group": "method",
+      "label": "Denoising diffusion probabilistic models",
+      "title": "Denoising diffusion probabilistic models",
+      "authors": "J. Ho, A. Jain, and P. Abbeel",
+      "year": 2020,
+      "venue": "Advances in neural information processing systems, vol. 33",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[19] J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” Advances in neural information processing systems, vol. 33, pp. 6840–6851, 2020."
+      }
+    },
+    {
+      "id": "p142-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "Large language diffusion models",
+      "title": "Large language diffusion models",
+      "authors": "S. Nie, F. Zhu, Z. You, X. Zhang, J. Ou, J. Hu, J. Zhou, Y. Lin, J.-R. Wen, and C. Li",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.09992",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[21] S. Nie, F. Zhu, Z. You, X. Zhang, J. Ou, J. Hu, J. Zhou, Y. Lin, J.-R. Wen, and C. Li, “Large language diffusion models,” arXiv preprint arXiv:2502.09992, 2025."
+      }
+    },
+    {
+      "id": "p142-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Structured denoising diffusion models in discrete state-spaces",
+      "title": "Structured denoising diffusion models in discrete state-spaces",
+      "authors": "J. Austin, D. D. Johnson, J. Ho, D. Tarlow, and R. Van Den Berg",
+      "year": 2021,
+      "venue": "Advances in neural information processing systems, vol. 34",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[22] J. Austin, D. D. Johnson, J. Ho, D. Tarlow, and R. Van Den Berg, “Structured denoising diffusion models in discrete state-spaces,” Advances in neural information processing systems, vol. 34, pp. 17 981– 17 993, 2021."
+      }
+    },
+    {
+      "id": "p142-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Discrete diffusion modeling by estimating the ratios of the data distribution",
+      "title": "Discrete diffusion modeling by estimating the ratios of the data distribution",
+      "authors": "A. Lou, C. Meng, and S. Ermon",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.16834",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[23] A. Lou, C. Meng, and S. Ermon, “Discrete diffusion modeling by estimating the ratios of the data distribution,” arXiv preprint arXiv:2310.16834, 2023."
+      }
+    },
+    {
+      "id": "p142-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Scaling up masked diffusion models on text",
+      "title": "Scaling up masked diffusion models on text",
+      "authors": "S. Nie, F. Zhu, C. Du, T. Pang, Q. Liu, G. Zeng, M. Lin, and C. Li",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[24] S. Nie, F. Zhu, C. Du, T. Pang, Q. Liu, G. Zeng, M. Lin, and C. Li, “Scaling up masked diffusion models on text,” 2025. [Online]. Available: https://arxiv.org/abs/2410.18514"
+      }
+    },
+    {
+      "id": "p142-ref-24",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Scaling diffusion language models via adaptation from autoregressive models",
+      "title": "Scaling diffusion language models via adaptation from autoregressive models",
+      "authors": "S. Gong, S. Agarwal, Y. Zhang, J. Ye, L. Zheng, M. Li, C. An, P. Zhao, W. Bi, J. Han, et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.17891",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[25] S. Gong, S. Agarwal, Y. Zhang, J. Ye, L. Zheng, M. Li, C. An, P. Zhao, W. Bi, J. Han, et al., “Scaling diffusion language models via adaptation from autoregressive models,” arXiv preprint arXiv:2410.17891, 2024."
+      }
+    },
+    {
+      "id": "p142-ref-25",
+      "role": "cited",
+      "group": "foundation",
+      "label": "On-board vision-language models for personalized autonomous vehicle motion control",
+      "title": "On-board vision-language models for personalized autonomous vehicle motion control: System design and real-world validation",
+      "authors": "C. Cui, Z. Yang, Y. Zhou, J. Peng, S.-Y. Park, C. Zhang, Y. Ma, X. Cao, W. Ye, Y. Feng, J. Panchal, L. Li, Y. Chen, and Z. Wang",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[26] C. Cui, Z. Yang, Y. Zhou, J. Peng, S.-Y. Park, C. Zhang, Y. Ma, X. Cao, W. Ye, Y. Feng, J. Panchal, L. Li, Y. Chen, and Z. Wang, “On-board vision-language models for personalized autonomous vehicle motion control: System design and real-world validation,” 2024. [Online]. Available: https://arxiv.org/abs/2411.11913"
+      }
+    },
+    {
+      "id": "p142-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Siglip 2",
+      "title": "Siglip 2: Multilingual vision-language encoders with improved semantic understanding, localization, and dense features",
+      "authors": "M. Tschannen, A. Gritsenko, X. Wang, M. F. Naeem, I. Alabdulmohsin, N. Parthasarathy, T. Evans, L. Beyer, Y. Xia, B. Mustafa, O. Hénaff, J. Harmsen, A. Steiner, and X. Zhai",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[27] M. Tschannen, A. Gritsenko, X. Wang, M. F. Naeem, I. Alabdulmohsin, N. Parthasarathy, T. Evans, L. Beyer, Y. Xia, B. Mustafa, O. Hénaff, J. Harmsen, A. Steiner, and X. Zhai, “Siglip 2: Multilingual vision-language encoders with improved semantic understanding, localization, and dense features,” 2025. [Online]. Available: https://arxiv.org/abs/2502.14786"
+      }
+    },
+    {
+      "id": "p142-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Fast-dllm",
+      "title": "Fast-dllm: Training-free acceleration of diffusion llm by enabling kv cache and parallel decoding",
+      "authors": "C. Wu, H. Zhang, S. Xue, Z. Liu, S. Diao, L. Zhu, P. Luo, S. Han, and E. Xie",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[28] C. Wu, H. Zhang, S. Xue, Z. Liu, S. Diao, L. Zhu, P. Luo, S. Han, and E. Xie, “Fast-dllm: Training-free acceleration of diffusion llm by enabling kv cache and parallel decoding,” 2025. [Online]. Available: https://arxiv.org/abs/2505.22618"
+      }
+    },
+    {
+      "id": "p142-ref-28",
+      "role": "cited",
+      "group": "data",
+      "label": "nuScenes",
+      "title": "nuScenes: A Multimodal Dataset for Autonomous Driving",
+      "authors": "H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong, Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom",
+      "year": 2020,
+      "venue": "in CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[29] H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong, Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom, “nuScenes: A Multimodal Dataset for Autonomous Driving,” in CVPR, 2020, pp. 11 621–11 631."
+      }
+    },
+    {
+      "id": "p142-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "LLaVA-Med",
+      "title": "LLaVA-Med: Training a Large Language-and-Vision Assistant for Biomedicine in One Day",
+      "authors": "C. Li, C. Wong, S. Zhang, N. Usuyama, H. Liu, J. Yang, T. Naumann, H. Poon, and J. Gao",
+      "year": 2023,
+      "venue": "June",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[30] C. Li, C. Wong, S. Zhang, N. Usuyama, H. Liu, J. Yang, T. Naumann, H. Poon, and J. Gao, “LLaVA-Med: Training a Large Language-and-Vision Assistant for Biomedicine in One Day,” June 2023, arXiv:2306.00890 [cs]. [Online]. Available: http://arxiv.org/abs/2306.00890"
+      }
+    },
+    {
+      "id": "p142-ref-30",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Video-LLaMA",
+      "title": "Video-LLaMA: An Instructiontuned Audio-Visual Language Model for Video Understanding",
+      "authors": "H. Zhang, X. Li, and L. Bing",
+      "year": 2023,
+      "venue": "in EMNLP. arXiv",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[31] H. Zhang, X. Li, and L. Bing, “Video-LLaMA: An Instructiontuned Audio-Visual Language Model for Video Understanding,” in EMNLP. arXiv, 2023, arXiv:2306.02858 [cs, eess]. [Online]. Available: http://arxiv.org/abs/2306.02858"
+      }
+    },
+    {
+      "id": "p142-ref-31",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen2-vl",
+      "title": "Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution",
+      "authors": "P. Wang, S. Bai, S. Tan, S. Wang, Z. Fan, J. Bai, K. Chen, X. Liu, J. Wang, W. Ge, Y. Fan, K. Dang, M. Du, X. Ren, R. Men, D. Liu, C. Zhou, J. Zhou, and J. Lin",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[32] P. Wang, S. Bai, S. Tan, S. Wang, Z. Fan, J. Bai, K. Chen, X. Liu, J. Wang, W. Ge, Y. Fan, K. Dang, M. Du, X. Ren, R. Men, D. Liu, C. Zhou, J. Zhou, and J. Lin, “Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution,” 2024. [Online]. Available: https://arxiv.org/abs/2409.12191"
+      }
+    },
+    {
+      "id": "p142-ref-32",
+      "role": "cited",
+      "group": "foundation",
+      "label": "dllm-cache",
+      "title": "dllm-cache: Accelerating diffusion large language models with adaptive caching",
+      "authors": "Z. Liu, Y. Yang, Y. Zhang, J. Chen, C. Zou, Q. Wei, S. Wang, and L. Zhang",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[33] Z. Liu, Y. Yang, Y. Zhang, J. Chen, C. Zou, Q. Wei, S. Wang, and L. Zhang, “dllm-cache: Accelerating diffusion large language models with adaptive caching,” 2025. [Online]. Available: https: //arxiv.org/abs/2506.06295"
+      }
+    },
+    {
+      "id": "p142-ref-34",
+      "role": "cited",
+      "group": "foundation",
+      "label": "GPT-4 Technical Report",
+      "title": "GPT-4 Technical Report",
+      "authors": "OpenAI",
+      "year": 2023,
+      "venue": "Mar",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[35] OpenAI, “GPT-4 Technical Report,” Mar. 2023, arXiv:2303.08774 [cs.CL]."
+      }
+    },
+    {
+      "id": "p142-ref-35",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Gemini",
+      "title": "Gemini: a family of highly capable multimodal models",
+      "authors": "G. Team, R. Anil, S. Borgeaud, J.-B. Alayrac, J. Yu, R. Soricut, J. Schalkwyk, A. M. Dai, A. Hauth, K. Millican, et al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.11805",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[36] G. Team, R. Anil, S. Borgeaud, J.-B. Alayrac, J. Yu, R. Soricut, J. Schalkwyk, A. M. Dai, A. Hauth, K. Millican, et al., “Gemini: a family of highly capable multimodal models,” arXiv preprint arXiv:2312.11805, 2023."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入31条可定位引用。抽取候选35条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 31,
+    "totalReferences": 36
+  }
+}

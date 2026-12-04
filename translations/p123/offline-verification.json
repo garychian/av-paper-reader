@@ -1,0 +1,12 @@
+{
+  "pages": 12,
+  "assets": {
+    "figures": 4,
+    "tables": 2,
+    "equations": 7,
+    "algorithms": 0
+  },
+  "font": "Embedded TrueType UMing; cmap strict checked",
+  "visual_review": "All asset crops and all final pages inspected; no clipping or overlap. AION equation6/7 left terms and adjacent text repaired.",
+  "imported": true
+}

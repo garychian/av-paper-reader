@@ -1,0 +1,850 @@
+{
+  "paperId": "p138",
+  "title": "DriveCritic: Towards Context-Aware, Human-Aligned Evaluation for Autonomous Driving with Vision-Language Models",
+  "titleZh": "DriveCritic：用视觉语言模型为自动驾驶做上下文感知、与人类对齐的评价",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p138",
+      "role": "center",
+      "label": "DriveCritic",
+      "title": "DriveCritic: Towards Context-Aware, Human-Aligned Evaluation for Autonomous Driving with Vision-Language Models",
+      "authors": "Jingyu Song, Zhenxin Li, Shiyi Lan, Xinglong Sun, Nadine Chang, Maying Shen, Joshua Chen, Katherine A. Skinner, José Manuel Álvarez",
+      "year": 2026,
+      "venue": "ICRA 2026",
+      "libraryId": "p138",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "DriveCritic: Towards Context-Aware, Human-Aligned Evaluation for\nAutonomous Driving with Vision-Language Models\nJingyu Song∗1\nZhenxin Li2,3\nShiyi Lan2\nXinglong Sun2\nNadine Chang2\nMaying Shen2\nJoshua Chen2\nKatherine A. Skinner1\nJose M. Alvarez2\n1University of Michigan\n2NVIDIA\n3Fudan University\nAbstract— Benchmarking autonomous driving planners to\nalign with human judgment remains a critical challenge, as\nstate-of-the-art metrics like the Extended Predictive Driver\nModel Score (EPDMS) lack context awareness in nuanced\nscenarios. To address this, we introduce DriveCritic, a novel\nframework featuring two key contributions: the DriveCritic\ndataset, a curated collection of challenging scenarios where\ncontext is critical for correct judgment and annotated with\npairwise human preferences, and the DriveCritic model, a\nVision-Language Model (VLM) based evaluator. Fine-tuned us-\ning a two-stage supervised and reinforcement learning pipeline,\nthe DriveCritic model learns to adjudicate between trajectory\npairs by integrating visual and symbolic context. Experiments\nshow DriveCritic significantly outperforms existing metrics and\nbaselines in matching human preferences and demonstrates\nstrong context awareness. Overall, our work provides a more\nreliable, human-aligned foundation to evaluating autonomous\ndriving systems. The project page for DriveCritic is https:\n//song-jingyu.github.io/DriveCritic.\nI. INTRODUCTION\nPlanning is one of the central components to enable\nautonomous driving, as it is expected to predict safe and\nefficient future trajectories for the autonomous vehicle to fol-\nlow [1], [2]. Recently, end-to-end (E2E) driving systems that\nare trained with planning-oriented goals have advanced at a\nfast pace and demonstrated superior performance in large-\nscale benchmarks [3]–[7]. However, benchmarking planners\nin a way that accurately reflects safety and human expec-\ntations still remains challenging [8], [9]. Without this prop-\nerty, a driving planner can achieve state-of-the-art (SOTA)\nperformance on standard quantitative metrics, yet remain\nmisaligned with actual human preferences on nuanced scenes\nin real driving scenarios.\nEvaluation of driving policies is typically categorized into\ntwo main approaches: closed-loop simulation, employed by\nplatforms like CARLA [10], offers high-fidelity, interactive\ntesting where the agent’s actions influence the subsequent\nstates of the environment. While considered the gold standard\nfor assessing real-world performance, it is computationally\nexpensive, suffers from a simulation-to-reality gap, and is\ndifficult to scale for comprehensive testing across diverse\nscenarios [1], [8]. In contrast, open-loop evaluation replays\nlogged sensor data from real-world driving scenes and as-\nsesses the planner’s predicted trajectory without affecting the\nbehavior of other agents. This approach is highly scalable,\n∗Work done during an internship at NVIDIA. Corresponding at:\njingyuso@umich.edu\nVelocity: 6.344 m/s | Acceleration: 0.469 m/s² | Command: left\nTrajectory A\nTrajectory B\nLeft-front Cam\nFront Cam\nRight-front Cam\nReasoning: …… A’s slight offset is a \nsingle, justified nudge to align with the \nleftward roadway.\n…… A makes substantial forward progress \nwhile maintaining lane alignment, whereas \nB is overly conservative with little \nprogress. The LK=0 on A is likely a \nstrict-map penalty for a benign left \noffset in a wide lane rather than true \nlane departure……. \nEPDMS (SOTA Rule-based Metric)\nNudge for \nproper lateral \nbuffer space\nA: Lane Keeping (LK) = 0.0; Ego Progress (EP) = 1.0\nB: Lane Keeping = 1.0; Ego Progress = 0.7\nOverall: EPDMSA < EPDMSB\nPurely rule-based, lack of context awareness\nA > B\nUnnecessary \ndeceleration\nFig. 1: Example from NAVSIM [8] illustrating the need for context-\naware evaluation in autonomous driving. In this pairwise comparison task,\ntrajectory A briefly nudges left to maintain a safe lateral buffer - an action\nthat is contextually appropriate and not a true lane departure. Our DriveCritic\nmodel not only prefers A but also generates similar reasoning, demonstrating\nits contextual understanding capability. By contrast, the SOTA rule-based\nmetric EPDMS [13] assigns a lower score to A and favors B simply because\nB remains within a fixed lane-keeping threshold despite its unnecessarily\nlow progress. Key BEV legend: Ego vehicle - red rectangle at the center\n(0 m, 0 m) oriented upward; Trajectory waypoints - green dotted line with\ncircular points (8 waypoints for a 4 s horizon, spaced 0.5 s apart) starting\nat the ego vehicle’s rear-axle center. Best viewed zoomed in and in color.\ndata-driven, and allows for direct comparison on massive,\nreal-world datasets, making it the preferred method for large-\nscale benchmarks [3], [7], [11], [12]. While closed-loop\ntesting better reflects human driving preferences than open-\nloop simulation [1], our work takes a different path: rather\nthan first aligning open-loop evaluation with closed-loop\nperformance, we propose a solution towards directly bridging\nopen-loop evaluation to expert human alignment.\nTo understand the necessity of the proposed approach, it\nis crucial to first examine the limitations of prior methods\nwithin the open-loop paradigm. Early evaluation methods\npredominantly relied on simple displacement errors like\nAverage Displacement Error (ADE) and Final Displacement\nError (FDE) [7], [9]. However, these metrics are insufficient\nfor the multimodal and safety-critical nature of driving [8],\n[9], as they often penalize valid alternative driving behaviors\nby constraining the notion of correctness to a single reference\ntrajectory, and fail to capture crucial aspects like collision\navoidance or passenger comfort.\narXiv:2510.13108v2  [cs.CV]  12 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p138-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end autonomous driving: Challenge",
+      "title": "End-to-end autonomous driving: Challenges and frontiers",
+      "authors": "L. Chen, P. Wu, K. Chitta, B. Jaeger, A. Geiger, and H. Li",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "L. Chen, P. Wu, K. Chitta, B. Jaeger, A. Geiger, and H. Li, “End-to-end\nautonomous driving: Challenges and frontiers,” IEEE Transactions on\nPattern Analysis and Machine Intelligence, 2024."
+      }
+    },
+    {
+      "id": "p138-ref2",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on multimodal large language mo",
+      "title": "A survey on multimodal large language models for autonomous driving",
+      "authors": "C. Cui, Y. Ma, X. Cao, W. Ye, Y. Zhou, K. Liang, J. Chen, J. Lu, Z. Yang, K.-D. Liao, T. Gao, E. Li, K. Tang, Z. Cao, T. Zhou, A. Liu, X. Yan, S. Mei, J. Cao, Z. Wang, and C. Zheng",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops, January 2024",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "C. Cui, Y. Ma, X. Cao, W. Ye, Y. Zhou, K. Liang, J. Chen, J. Lu,\nZ. Yang, K.-D. Liao, T. Gao, E. Li, K. Tang, Z. Cao, T. Zhou,\nA. Liu, X. Yan, S. Mei, J. Cao, Z. Wang, and C. Zheng, “A survey\non multimodal large language models for autonomous driving,” in\nProceedings of the IEEE/CVF Winter Conference on Applications of\nComputer Vision (WACV) Workshops, January 2024, pp. 958–979."
+      }
+    },
+    {
+      "id": "p138-ref3",
+      "role": "cited",
+      "group": "data",
+      "label": "nuplan: A closed-loop mlbased planning b",
+      "title": "nuplan: A closed-loop mlbased planning benchmark for autonomous vehicles",
+      "authors": "H. Caesar, J. Kabzan, K. S. Tan, W. K. Fong, E. Wolff, A. Lang, L. Fletcher, O. Beijbom, and S. Omari",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.11810",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "H. Caesar, J. Kabzan, K. S. Tan, W. K. Fong, E. Wolff, A. Lang,\nL. Fletcher, O. Beijbom, and S. Omari, “nuplan: A closed-loop ml-\nbased planning benchmark for autonomous vehicles,” arXiv preprint\narXiv:2106.11810, 2021."
+      }
+    },
+    {
+      "id": "p138-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hydra-mdp: End-to-end multimodal plannin",
+      "title": "Hydra-mdp: End-to-end multimodal planning with multi-target hydra-distillation",
+      "authors": "Z. Li, K. Li, S. Wang, S. Lan, Z. Yu, Y. Ji, Z. Li, Z. Zhu, J. Kautz, Z. Wu et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.06978",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "Z. Li, K. Li, S. Wang, S. Lan, Z. Yu, Y. Ji, Z. Li, Z. Zhu,\nJ. Kautz, Z. Wu et al., “Hydra-mdp: End-to-end multimodal planning\nwith multi-target hydra-distillation,” arXiv preprint arXiv:2406.06978,\n2024."
+      }
+    },
+    {
+      "id": "p138-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hydra-next: Robust closed-loop driving w",
+      "title": "Hydra-next: Robust closed-loop driving with open-loop training",
+      "authors": "Z. Li, S. Wang, S. Lan, Z. Yu, Z. Wu, and J. M. Alvarez",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.12030",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "Z. Li, S. Wang, S. Lan, Z. Yu, Z. Wu, and J. M. Alvarez, “Hydra-next:\nRobust closed-loop driving with open-loop training,” arXiv preprint\narXiv:2503.12030, 2025."
+      }
+    },
+    {
+      "id": "p138-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vadv2: End-to-end vectorized autonomous ",
+      "title": "Vadv2: End-to-end vectorized autonomous driving via probabilistic planning",
+      "authors": "S. Chen, B. Jiang, H. Gao, B. Liao, Q. Xu, Q. Zhang, C. Huang, W. Liu, and X. Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.13243",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "S. Chen, B. Jiang, H. Gao, B. Liao, Q. Xu, Q. Zhang, C. Huang,\nW. Liu, and X. Wang, “Vadv2: End-to-end vectorized autonomous\ndriving via probabilistic planning,” arXiv preprint arXiv:2402.13243,\n2024."
+      }
+    },
+    {
+      "id": "p138-ref7",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes: A multimodal dataset for auton",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong, Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom",
+      "year": 2020,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 2020",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong, Q. Xu,\nA. Krishnan, Y. Pan, G. Baldan, and O. Beijbom, “nuscenes: A\nmultimodal dataset for autonomous driving,” in Proceedings of the\nIEEE/CVF conference on computer vision and pattern recognition,\n2020, pp. 11 621–11 631."
+      }
+    },
+    {
+      "id": "p138-ref8",
+      "role": "cited",
+      "group": "data",
+      "label": "Navsim: Data-driven non-reactive autonom",
+      "title": "Navsim: Data-driven non-reactive autonomous vehicle simulation and benchmarking",
+      "authors": "D. Dauner, M. Hallgarten, T. Li, X. Weng, Z. Huang, Z. Yang, H. Li, I. Gilitschenski, B. Ivanovic, M. Pavone, A. Geiger, and K. Chitta",
+      "year": 2024,
+      "venue": "in Advances in Neural Information Processing Systems (NeurIPS)",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "D. Dauner, M. Hallgarten, T. Li, X. Weng, Z. Huang, Z. Yang, H. Li,\nI. Gilitschenski, B. Ivanovic, M. Pavone, A. Geiger, and K. Chitta,\n“Navsim: Data-driven non-reactive autonomous vehicle simulation\nand benchmarking,” in Advances in Neural Information Processing\nSystems (NeurIPS), 2024."
+      }
+    },
+    {
+      "id": "p138-ref9",
+      "role": "cited",
+      "group": "data",
+      "label": "Rethinking the open-loop evaluation of e",
+      "title": "Rethinking the open-loop evaluation of end-to-end autonomous driving in nuscenes",
+      "authors": "J.-T. Zhai, Z. Feng, J. Du, Y. Mao, J.-J. Liu, Z. Tan, Y. Zhang, X. Ye, and J. Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2305.10430",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "J.-T. Zhai, Z. Feng, J. Du, Y. Mao, J.-J. Liu, Z. Tan, Y. Zhang, X. Ye,\nand J. Wang, “Rethinking the open-loop evaluation of end-to-end\nautonomous driving in nuscenes,” arXiv preprint arXiv:2305.10430,\n2023."
+      }
+    },
+    {
+      "id": "p138-ref10",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla: An open urban driving simulator",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun",
+      "year": 2017,
+      "venue": "in CoRL. PMLR, 2017",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun, “Carla:\nAn open urban driving simulator,” in CoRL.\nPMLR, 2017, pp. 1–16."
+      }
+    },
+    {
+      "id": "p138-ref11",
+      "role": "cited",
+      "group": "data",
+      "label": "Large scale interactive motion forecasti",
+      "title": "Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset",
+      "authors": "S. Ettinger, S. Cheng, B. Caine, C. Liu, H. Zhao, S. Pradhan, Y. Chai, B. Sapp, C. Qi, Y. Zhou et al",
+      "year": 2021,
+      "venue": "in ICCV",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Ettinger, S. Cheng, B. Caine, C. Liu, H. Zhao, S. Pradhan, Y. Chai,\nB. Sapp, C. Qi, Y. Zhou et al., “Large scale interactive motion\nforecasting for autonomous driving: The waymo open motion dataset,”\nin ICCV, 2021."
+      }
+    },
+    {
+      "id": "p138-ref12",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in perception for autonomous",
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "P. Sun, H. Kretzschmar, X. Dotiwalla, A. Chouard, V. Patnaik, P. Tsui, J. Guo, Y. Zhou, Y. Chai, B. Caine et al",
+      "year": 2020,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 2020",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "P. Sun, H. Kretzschmar, X. Dotiwalla, A. Chouard, V. Patnaik, P. Tsui,\nJ. Guo, Y. Zhou, Y. Chai, B. Caine et al., “Scalability in perception\nfor autonomous driving: Waymo open dataset,” in Proceedings of the\nIEEE/CVF conference on computer vision and pattern recognition,\n2020, pp. 2446–2454."
+      }
+    },
+    {
+      "id": "p138-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Pseudo-simulation for autonomous driving",
+      "title": "Pseudo-simulation for autonomous driving",
+      "authors": "W. Cao, M. Hallgarten, T. Li, D. Dauner, X. Gu, C. Wang, Y. Miron, M. Aiello, H. Li, I. Gilitschenski, B. Ivanovic, M. Pavone, A. Geiger, and K. Chitta",
+      "year": 2025,
+      "venue": "in CoRL",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "W. Cao, M. Hallgarten, T. Li, D. Dauner, X. Gu, C. Wang, Y. Miron,\nM. Aiello, H. Li, I. Gilitschenski, B. Ivanovic, M. Pavone, A. Geiger,\nand K. Chitta, “Pseudo-simulation for autonomous driving,” in CoRL,\n2025."
+      }
+    },
+    {
+      "id": "p138-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Generalized trajectory scoring for end-t",
+      "title": "Generalized trajectory scoring for end-toend multimodal planning",
+      "authors": "Z. Li, W. Yao, Z. Wang, X. Sun, J. Chen, N. Chang, M. Shen, Z. Wu, S. Lan, and J. M. Alvarez",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.06664",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Z. Li, W. Yao, Z. Wang, X. Sun, J. Chen, N. Chang, M. Shen, Z. Wu,\nS. Lan, and J. M. Alvarez, “Generalized trajectory scoring for end-to-\nend multimodal planning,” arXiv preprint arXiv:2506.06664, 2025."
+      }
+    },
+    {
+      "id": "p138-ref16",
+      "role": "cited",
+      "group": "data",
+      "label": "Styledrive: Towards drivingstyle aware b",
+      "title": "Styledrive: Towards drivingstyle aware benchmarking of end-to-end autonomous driving",
+      "authors": "R. Hao, B. Jing, H. Yu, and Z. Nie",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.23982",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "R. Hao, B. Jing, H. Yu, and Z. Nie, “Styledrive: Towards driving-\nstyle aware benchmarking of end-to-end autonomous driving,” arXiv\npreprint arXiv:2506.23982, 2025."
+      }
+    },
+    {
+      "id": "p138-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Recogdrive: A reinforced cognitive frame",
+      "title": "Recogdrive: A reinforced cognitive framework for end-to-end autonomous driving",
+      "authors": "Y. Li, K. Xiong, X. Guo, F. Li, S. Yan, G. Xu, L. Zhou, L. Chen, H. Sun, B. Wang et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.08052",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Y. Li, K. Xiong, X. Guo, F. Li, S. Yan, G. Xu, L. Zhou,\nL. Chen, H. Sun, B. Wang et al., “Recogdrive: A reinforced cog-\nnitive framework for end-to-end autonomous driving,” arXiv preprint\narXiv:2506.08052, 2025."
+      }
+    },
+    {
+      "id": "p138-ref18",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Gpt-4 technical report",
+      "title": "Gpt-4 technical report",
+      "authors": "J. Achiam, S. Adler, S. Agarwal, L. Ahmad, I. Akkaya, F. L. Aleman, D. Almeida, J. Altenschmidt, S. Altman, S. Anadkat et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.08774",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "J. Achiam, S. Adler, S. Agarwal, L. Ahmad, I. Akkaya, F. L. Aleman,\nD. Almeida, J. Altenschmidt, S. Altman, S. Anadkat et al., “Gpt-4\ntechnical report,” arXiv preprint arXiv:2303.08774, 2023."
+      }
+    },
+    {
+      "id": "p138-ref19",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Gpt-5",
+      "title": "Gpt-5",
+      "authors": "OpenAI",
+      "year": 2025,
+      "venue": "https://openai.com/gpt-5/",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "OpenAI, “Gpt-5,” https://openai.com/gpt-5/, 2025."
+      }
+    },
+    {
+      "id": "p138-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Introducing openai o3 and o4-mini",
+      "title": "Introducing openai o3 and o4-mini",
+      "authors": "OpenAI",
+      "year": 2025,
+      "venue": "https://openai.com/ index/introducing-o3-and-o4-mini/",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "OpenAI, “Introducing openai o3 and o4-mini,” https://openai.com/\nindex/introducing-o3-and-o4-mini/, 2025."
+      }
+    },
+    {
+      "id": "p138-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gemini: a family of highly capable multi",
+      "title": "Gemini: a family of highly capable multimodal models",
+      "authors": "G. Team, R. Anil, S. Borgeaud, J.-B. Alayrac, J. Yu, R. Soricut, J. Schalkwyk, A. M. Dai, A. Hauth, K. Millican et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.11805",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "G. Team, R. Anil, S. Borgeaud, J.-B. Alayrac, J. Yu, R. Soricut,\nJ. Schalkwyk, A. M. Dai, A. Hauth, K. Millican et al., “Gem-\nini: a family of highly capable multimodal models,” arXiv preprint\narXiv:2312.11805, 2023."
+      }
+    },
+    {
+      "id": "p138-ref22",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen2.5-vl technical report",
+      "title": "Qwen2.5-vl technical report",
+      "authors": "S. Bai, K. Chen, X. Liu, J. Wang, W. Ge, S. Song, K. Dang, P. Wang, S. Wang, J. Tang, H. Zhong, Y. Zhu, M. Yang, Z. Li, J. Wan, P. Wang, W. Ding, Z. Fu, Y. Xu, J. Ye, X. Zhang, T. Xie, Z. Cheng, H. Zhang, Z. Yang, H. Xu, and J. Lin",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13923",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Bai, K. Chen, X. Liu, J. Wang, W. Ge, S. Song, K. Dang, P. Wang,\nS. Wang, J. Tang, H. Zhong, Y. Zhu, M. Yang, Z. Li, J. Wan, P. Wang,\nW. Ding, Z. Fu, Y. Xu, J. Ye, X. Zhang, T. Xie, Z. Cheng, H. Zhang,\nZ. Yang, H. Xu, and J. Lin, “Qwen2.5-vl technical report,” arXiv\npreprint arXiv:2502.13923, 2025."
+      }
+    },
+    {
+      "id": "p138-ref23",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Deepseekmath: Pushing the limits of math",
+      "title": "Deepseekmath: Pushing the limits of mathematical reasoning in open language models",
+      "authors": "Z. Shao, P. Wang, Q. Zhu, R. Xu, J. Song, X. Bi, H. Zhang, M. Zhang, Y. Li, Y. Wu et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.03300",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Z. Shao, P. Wang, Q. Zhu, R. Xu, J. Song, X. Bi, H. Zhang, M. Zhang,\nY. Li, Y. Wu et al., “Deepseekmath: Pushing the limits of mathematical\nreasoning in open language models,” arXiv preprint arXiv:2402.03300,\n2024."
+      }
+    },
+    {
+      "id": "p138-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dapo: An open-source llm reinforcement l",
+      "title": "Dapo: An open-source llm reinforcement learning system at scale",
+      "authors": "Q. Yu, Z. Zhang, R. Zhu, Y. Yuan, X. Zuo, Y. Yue, W. Dai, T. Fan, G. Liu, L. Liu et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.14476",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Q. Yu, Z. Zhang, R. Zhu, Y. Yuan, X. Zuo, Y. Yue, W. Dai, T. Fan,\nG. Liu, L. Liu et al., “Dapo: An open-source llm reinforcement\nlearning system at scale,” arXiv preprint arXiv:2503.14476, 2025."
+      }
+    },
+    {
+      "id": "p138-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Does reinforcement learning really incen",
+      "title": "Does reinforcement learning really incentivize reasoning capacity in llms beyond the base model?",
+      "authors": "Y. Yue, Z. Chen, R. Lu, A. Zhao, Z. Wang, S. Song, and G. Huang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.13837",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Y. Yue, Z. Chen, R. Lu, A. Zhao, Z. Wang, S. Song, and G. Huang,\n“Does reinforcement learning really incentivize reasoning capacity in\nllms beyond the base model?” arXiv preprint arXiv:2504.13837, 2025."
+      }
+    },
+    {
+      "id": "p138-ref26",
+      "role": "cited",
+      "group": "data",
+      "label": "Bench2drive: Towards multi-ability bench",
+      "title": "Bench2drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving",
+      "authors": "X. Jia, Z. Yang, Q. Li, Z. Zhang, and J. Yan",
+      "year": 2024,
+      "venue": "NeurIPS, vol. 37",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "X. Jia, Z. Yang, Q. Li, Z. Zhang, and J. Yan, “Bench2drive: Towards\nmulti-ability benchmarking of closed-loop end-to-end autonomous\ndriving,” NeurIPS, vol. 37, pp. 819–844, 2024."
+      }
+    },
+    {
+      "id": "p138-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Planning-oriented autonomous driving",
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Y. Hu, J. Yang, L. Chen, K. Li, C. Sima, X. Zhu, S. Chai, S. Du, T. Lin, W. Wang et al",
+      "year": 2023,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 2023",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Y. Hu, J. Yang, L. Chen, K. Li, C. Sima, X. Zhu, S. Chai, S. Du,\nT. Lin, W. Wang et al., “Planning-oriented autonomous driving,” in\nProceedings of the IEEE/CVF conference on computer vision and\npattern recognition, 2023, pp. 17 853–17 862."
+      }
+    },
+    {
+      "id": "p138-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Is ego status all you need for open-loop",
+      "title": "Is ego status all you need for open-loop end-to-end autonomous driving?",
+      "authors": "Z. Li, Z. Yu, S. Lan, J. Li, J. Kautz, T. Lu, and J. M. Alvarez",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), June 2024",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Z. Li, Z. Yu, S. Lan, J. Li, J. Kautz, T. Lu, and J. M. Alvarez, “Is ego\nstatus all you need for open-loop end-to-end autonomous driving?”\nin Proceedings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition (CVPR), June 2024, pp. 14 864–14 873."
+      }
+    },
+    {
+      "id": "p138-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Most: Multi-modality scene tokenization ",
+      "title": "Most: Multi-modality scene tokenization for motion prediction",
+      "authors": "N. Mu, J. Ji, Z. Yang, N. Harada, H. Tang, K. Chen, C. R. Qi, R. Ge, K. Goel, Z. Yang et al",
+      "year": 2024,
+      "venue": "in CVPR, 2024",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "N. Mu, J. Ji, Z. Yang, N. Harada, H. Tang, K. Chen, C. R. Qi, R. Ge,\nK. Goel, Z. Yang et al., “Most: Multi-modality scene tokenization for\nmotion prediction,” in CVPR, 2024, pp. 14 988–14 999."
+      }
+    },
+    {
+      "id": "p138-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivelm: Driving with graph visual quest",
+      "title": "Drivelm: Driving with graph visual question answering",
+      "authors": "C. Sima, K. Renz, K. Chitta, L. Chen, H. Zhang, C. Xie, J. Beißwenger, P. Luo, A. Geiger, and H. Li",
+      "year": 2024,
+      "venue": "in European conference on computer vision. Springer, 2024",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "C. Sima, K. Renz, K. Chitta, L. Chen, H. Zhang, C. Xie,\nJ. Beißwenger, P. Luo, A. Geiger, and H. Li, “Drivelm: Driving\nwith graph visual question answering,” in European conference on\ncomputer vision.\nSpringer, 2024, pp. 256–274."
+      }
+    },
+    {
+      "id": "p138-ref32",
+      "role": "cited",
+      "group": "data",
+      "label": "Omnidrive: A holistic vision-language da",
+      "title": "Omnidrive: A holistic vision-language dataset for autonomous driving with counterfactual reasoning",
+      "authors": "S. Wang, Z. Yu, X. Jiang, S. Lan, M. Shi, N. Chang, J. Kautz, Y. Li, and J. M. Alvarez",
+      "year": 2025,
+      "venue": "in Proceedings of the Computer Vision and Pattern Recognition Conference, 2025",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Wang, Z. Yu, X. Jiang, S. Lan, M. Shi, N. Chang, J. Kautz, Y. Li,\nand J. M. Alvarez, “Omnidrive: A holistic vision-language dataset for\nautonomous driving with counterfactual reasoning,” in Proceedings of\nthe Computer Vision and Pattern Recognition Conference, 2025, pp.\n22 442–22 452."
+      }
+    },
+    {
+      "id": "p138-ref33",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Senna: Bridging large visionlanguage mod",
+      "title": "Senna: Bridging large visionlanguage models and end-to-end autonomous driving",
+      "authors": "B. Jiang, S. Chen, B. Liao, X. Zhang, W. Yin, Q. Zhang, C. Huang, W. Liu, and X. Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.22313",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "B. Jiang, S. Chen, B. Liao, X. Zhang, W. Yin, Q. Zhang,\nC. Huang, W. Liu, and X. Wang, “Senna: Bridging large vision-\nlanguage models and end-to-end autonomous driving,” arXiv preprint\narXiv:2410.22313, 2024."
+      }
+    },
+    {
+      "id": "p138-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Alphadrive: Unleashing the power of vlms",
+      "title": "Alphadrive: Unleashing the power of vlms in autonomous driving via reinforcement learning and reasoning",
+      "authors": "B. Jiang, S. Chen, Q. Zhang, W. Liu, and X. Wang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.07608",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "B. Jiang, S. Chen, Q. Zhang, W. Liu, and X. Wang, “Alphadrive: Un-\nleashing the power of vlms in autonomous driving via reinforcement\nlearning and reasoning,” arXiv preprint arXiv:2503.07608, 2025."
+      }
+    },
+    {
+      "id": "p138-ref35",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Agentthink: A unified framework for tool",
+      "title": "Agentthink: A unified framework for tool-augmented chain-of-thought reasoning in vision-language models for autonomous driving",
+      "authors": "K. Qian, S. Jiang, Y. Zhong, Z. Luo, Z. Huang, T. Zhu, K. Jiang, M. Yang, Z. Fu, J. Miao et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.15298",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "K. Qian, S. Jiang, Y. Zhong, Z. Luo, Z. Huang, T. Zhu, K. Jiang,\nM. Yang, Z. Fu, J. Miao et al., “Agentthink: A unified framework for\ntool-augmented chain-of-thought reasoning in vision-language models\nfor autonomous driving,” arXiv preprint arXiv:2505.15298, 2025."
+      }
+    },
+    {
+      "id": "p138-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Justice or prejudice? quantifying biases",
+      "title": "Justice or prejudice? quantifying biases in llm-as-a-judge",
+      "authors": "J. Ye, Y. Wang, Y. Huang, D. Chen, Q. Zhang, N. Moniz, T. Gao, W. Geyer, C. Huang, P.-Y. Chen et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.02736",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "J. Ye, Y. Wang, Y. Huang, D. Chen, Q. Zhang, N. Moniz, T. Gao,\nW. Geyer, C. Huang, P.-Y. Chen et al., “Justice or prejudice? quantify-\ning biases in llm-as-a-judge,” arXiv preprint arXiv:2410.02736, 2024."
+      }
+    },
+    {
+      "id": "p138-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "From generation to judgment: Opportuniti",
+      "title": "From generation to judgment: Opportunities and challenges of llm-as-a-judge, 2025",
+      "authors": "D. Li, B. Jiang, L. Huang, A. Beigi, C. Zhao, Z. Tan, A. Bhattacharjee, Y. Jiang, C. Chen, T. Wu et al",
+      "year": 2025,
+      "venue": "URL https://arxiv. org/abs/2411.16594",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "D. Li, B. Jiang, L. Huang, A. Beigi, C. Zhao, Z. Tan, A. Bhattacharjee,\nY. Jiang, C. Chen, T. Wu et al., “From generation to judgment: Op-\nportunities and challenges of llm-as-a-judge, 2025,” URL https://arxiv.\norg/abs/2411.16594, 2025."
+      }
+    },
+    {
+      "id": "p138-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "A comprehensive llm-powered framework fo",
+      "title": "A comprehensive llm-powered framework for driving intelligence evaluation",
+      "authors": "S. You, X. Luo, X. Liang, J. Yu, C. Zheng, and J. Gong",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.05164",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. You, X. Luo, X. Liang, J. Yu, C. Zheng, and J. Gong, “A compre-\nhensive llm-powered framework for driving intelligence evaluation,”\narXiv preprint arXiv:2503.05164, 2025."
+      }
+    },
+    {
+      "id": "p138-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Are vlms ready for autonomous driving? a",
+      "title": "Are vlms ready for autonomous driving? an empirical study from the reliability, data, and metric perspectives",
+      "authors": "S. Xie, L. Kong, Y. Dong, C. Sima, W. Zhang, Q. A. Chen, Z. Liu, and L. Pan",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2501.04003",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Xie, L. Kong, Y. Dong, C. Sima, W. Zhang, Q. A. Chen, Z. Liu,\nand L. Pan, “Are vlms ready for autonomous driving? an empirical\nstudy from the reliability, data, and metric perspectives,” arXiv preprint\narXiv:2501.04003, 2025."
+      },
+      "libraryId": "p64"
+    },
+    {
+      "id": "p138-ref41",
+      "role": "cited",
+      "group": "foundation",
+      "label": "He-drive: Human-like end-to-end driving ",
+      "title": "He-drive: Human-like end-to-end driving with vision language models",
+      "authors": "J. Wang, X. Zhang, Z. Xing, S. Gu, X. Guo, Y. Hu, Z. Song, Q. Zhang, X. Long, and W. Yin",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.05051",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "J. Wang, X. Zhang, Z. Xing, S. Gu, X. Guo, Y. Hu, Z. Song, Q. Zhang,\nX. Long, and W. Yin, “He-drive: Human-like end-to-end driving with\nvision language models,” arXiv preprint arXiv:2410.05051, 2024."
+      }
+    },
+    {
+      "id": "p138-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Finetuning generative trajectory model w",
+      "title": "Finetuning generative trajectory model with reinforcement learning from human feedback",
+      "authors": "D. Li, J. Ren, Y. Wang, X. Wen, P. Li, L. Xu, K. Zhan, Z. Xia, P. Jia, X. Lang, N. Xu, and H. Zhao",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.10434",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "D. Li, J. Ren, Y. Wang, X. Wen, P. Li, L. Xu, K. Zhan, Z. Xia, P. Jia,\nX. Lang, N. Xu, and H. Zhao, “Finetuning generative trajectory model\nwith reinforcement learning from human feedback,” arXiv preprint\narXiv:2503.10434, 2025."
+      }
+    },
+    {
+      "id": "p138-ref43",
+      "role": "cited",
+      "group": "data",
+      "label": "Openscene: The largest up-to-date 3d occ",
+      "title": "Openscene: The largest up-to-date 3d occupancy prediction benchmark in autonomous driving",
+      "authors": "O. Contributors",
+      "year": 2023,
+      "venue": "in Proceedings of the Conference on Computer Vision and Pattern Recognition, Vancouver, Canada, 2023",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "O. Contributors, “Openscene: The largest up-to-date 3d occupancy\nprediction benchmark in autonomous driving,” in Proceedings of the\nConference on Computer Vision and Pattern Recognition, Vancouver,\nCanada, 2023, pp. 18–22."
+      }
+    },
+    {
+      "id": "p138-ref44",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Large language models are effective text",
+      "title": "Large language models are effective text rankers with pairwise ranking prompting",
+      "authors": "Z. Qin, R. Jagerman, K. Hui, H. Zhuang, J. Wu, L. Yan, J. Shen, T. Liu, J. Liu, D. Metzler et al",
+      "year": 2024,
+      "venue": "in Findings of the Association for Computational Linguistics: NAACL 2024, 2024",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Z. Qin, R. Jagerman, K. Hui, H. Zhuang, J. Wu, L. Yan, J. Shen,\nT. Liu, J. Liu, D. Metzler et al., “Large language models are effective\ntext rankers with pairwise ranking prompting,” in Findings of the\nAssociation for Computational Linguistics: NAACL 2024, 2024, pp.\n1504–1518."
+      }
+    },
+    {
+      "id": "p138-ref45",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llamafactory: Unified efficient fine-tun",
+      "title": "Llamafactory: Unified efficient fine-tuning of 100+ language models",
+      "authors": "Y. Zheng, R. Zhang, J. Zhang, Y. Ye, Z. Luo, Z. Feng, and Y. Ma",
+      "year": 2024,
+      "venue": "in Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 3: System Demonstrations). Bangkok, Thailand: Association for Computational Linguistics, 2024",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Y.\nZheng,\nR.\nZhang,\nJ.\nZhang,\nY.\nYe,\nZ.\nLuo,\nZ.\nFeng,\nand Y. Ma, “Llamafactory: Unified efficient fine-tuning of 100+\nlanguage models,” in Proceedings of the 62nd Annual Meeting of\nthe Association for Computational Linguistics (Volume 3: System\nDemonstrations). Bangkok, Thailand: Association for Computational\nLinguistics, 2024. [Online]. Available: http://arxiv.org/abs/2403.13372"
+      }
+    },
+    {
+      "id": "p138-ref46",
+      "role": "cited",
+      "group": "methods",
+      "label": "Easyr1: An efficient, scalable, multi-mo",
+      "title": "Easyr1: An efficient, scalable, multi-modality rl training framework",
+      "authors": "Y. Zheng, J. Lu, S. Wang, Z. Feng, D. Kuang, and Y. Xiong",
+      "year": 2025,
+      "venue": "https: //github.com/hiyouga/EasyR1",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Y. Zheng, J. Lu, S. Wang, Z. Feng, D. Kuang, and Y. Xiong, “Easyr1:\nAn efficient, scalable, multi-modality rl training framework,” https:\n//github.com/hiyouga/EasyR1, 2025."
+      }
+    },
+    {
+      "id": "p138-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hybridflow: A flexible and efficient rlh",
+      "title": "Hybridflow: A flexible and efficient rlhf framework",
+      "authors": "G. Sheng, C. Zhang, Z. Ye, X. Wu, W. Zhang, R. Zhang, Y. Peng, H. Lin, and C. Wu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.19256",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "G. Sheng, C. Zhang, Z. Ye, X. Wu, W. Zhang, R. Zhang, Y. Peng,\nH. Lin, and C. Wu, “Hybridflow: A flexible and efficient rlhf frame-\nwork,” arXiv preprint arXiv: 2409.19256, 2024."
+      }
+    },
+    {
+      "id": "p138-ref48",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep residual learning for image recogni",
+      "title": "Deep residual learning for image recognition",
+      "authors": "K. He, X. Zhang, S. Ren, and J. Sun",
+      "year": 2016,
+      "venue": "in Proceedings of the IEEE conference on computer vision and pattern recognition, 2016",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image\nrecognition,” in Proceedings of the IEEE conference on computer\nvision and pattern recognition, 2016, pp. 770–778."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入45/48条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+    "totalReferences": 48,
+    "includedReferences": 45
+  },
+  "omissions": [
+    {
+      "reference": 14,
+      "reason": "原条目未列作者；为避免补造作者暂不纳入，原条目完整保存在审计中。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "“2025 vision-based end-to-end driving challenge,” https://waymo.com/\nopen/challenges/2025/e2e-driving/, 2025."
+      }
+    },
+    {
+      "reference": 30,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "X. Tian, J. Gu, B. Li, Y. Liu, Y. Wang, Z. Zhao, K. Zhan, P. Jia,\nX. Lang, and H. Zhao, “Drivevlm: The convergence of autonomous\ndriving and large vision-language models,” in 8th Annual Conference\non Robot Learning."
+      }
+    },
+    {
+      "reference": 38,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Y. Liu, H. Zhou, Z. Guo, E. Shareghi, I. Vuli´c, A. Korhonen, and\nN. Collier, “Aligning with human judgement: The role of pairwise\npreference in large language model evaluators,” in First Conference\non Language Modeling."
+      }
+    }
+  ],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

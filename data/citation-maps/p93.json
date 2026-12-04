@@ -1,0 +1,1163 @@
+{
+  "paperId": "p93",
+  "title": "GASP: Unifying Geometric and Semantic Self-Supervised Pre-training for Autonomous Driving",
+  "titleZh": "GASP：统一几何与语义自监督预训练以服务自动驾驶",
+  "authors": "William Ljungbergh, Adam Lilja, Adam Tonderski, Arvid Laveno Ling, Carl Lindström, Willem Verbeke, Junsheng Fu, Christoffer Petersson, Lars Hammarstrand, Michael Felsberg",
+  "venue": "WACV 2026",
+  "absUrl": "https://arxiv.org/abs/2503.15672",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p93",
+      "role": "center",
+      "label": "GASP",
+      "title": "GASP: Unifying Geometric and Semantic Self-Supervised Pre-training for Autonomous Driving",
+      "authors": "William Ljungbergh, Adam Lilja, Adam Tonderski, Arvid Laveno Ling, Carl Lindström, Willem Verbeke, Junsheng Fu, Christoffer Petersson, Lars Hammarstrand, Michael Felsberg",
+      "year": 2026,
+      "venue": "WACV 2026",
+      "libraryId": "p93",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "GASP: Unifying Geometric and Semantic Self-Supervised\nPre-training for Autonomous Driving\nWilliam Ljungbergh∗,1,2\nAdam Lilja∗,1,3\nAdam Tonderski1,4\nArvid Laveno Ling1,3\nCarl Lindstr¨om1,3\nWillem Verbeke1\nJunsheng Fu1\nChristoffer Petersson1,3\nLars Hammarstrand3\nMichael Felsberg2\n1Zenseact\n2Link¨oping University\n3Chalmers University of Technology\n4Lund University\n{firstname.lastname}@{zenseact.com, liu.se, chalmers.se}\nAbstract\nSelf-supervised pre-training based on next-token prediction\nhas enabled large language models to capture the under-\nlying structure of text, and has led to unprecedented per-\nformance on a large array of tasks when applied at scale.\nSimilarly, autonomous driving generates vast amounts of\nspatiotemporal data, alluding to the possibility of harness-\ning scale to learn the underlying geometric and semantic\nstructure of the environment and its evolution over time. In\nthis direction, we propose a geometric and semantic self-\nsupervised pre-training method, GASP, that learns a uni-\nfied representation by predicting, at any queried future point\nin spacetime, (1) general occupancy, capturing the evolv-\ning structure of the 3D scene; (2) ego occupancy, modeling\nthe ego vehicle path through the environment; and (3) dis-\ntilled high-level features from a vision foundation model.\nBy modeling geometric and semantic 4D occupancy fields\ninstead of raw sensor measurements, the model learns a\nstructured, generalizable representation of the environment\nand its evolution through time. We validate GASP on mul-\ntiple autonomous driving benchmarks, demonstrating sig-\nnificant improvements in semantic occupancy forecasting,\nonline mapping, and ego trajectory prediction. Our results\ndemonstrate that continuous 4D geometric and semantic\noccupancy prediction provides a scalable and effective pre-\ntraining paradigm for autonomous driving. For code and\nadditional visualizations, see our project page.\n1. Introduction\nAutonomous driving (AD) has the potential to improve\nsafety, accessibility, and enhance transportation efficiency.\nFor an autonomous vehicle (AV) to operate safely and ef-\nfectively, it must have a comprehensive understanding of its\nenvironment and the evolution thereof. In doing so, the AV\n*Denotes equal contribution.\nBEV Semantic Forecasting\nEgo Trajectory\nPrediction\nMap Segmentation\n4D Semantic\nOccupancy\n4D Occupancy\n52.2\n1.0\n30.6\n36.6\n77.6\n61.5\n0.8\n36.2\n43.2\n80.3\nFigure 1. GASP learns a structured, generalizable representation\nof the environment and its evolution and can be further trained to\nperform well on downstream AD tasks. We outperform SotA pre-\ntraining UnO [2] across the board, especially on primarily seman-\ntic tasks like map segmentation. No pre-training is displayed for\nreference. Downstream tasks requiring additional labels are post-\ntrained using 1000 samples (∼1% of pre-training scale).\nmust learn to reason about geometry and semantics in a dy-\nnamic environment.\nTo develop a comprehensive understanding of the en-\nvironment, most existing systems rely heavily on large\ndatasets with human-labeled annotations. Annotations are\nessential for solving tasks such as object detection and fore-\ncasting [26, 61], online mapping [33], and to enable multi-\ntask frameworks with ego trajectory planning [13, 24, 25].\nUnlabeled data is typically abundant when developing AD\nsystems, but annotating a sufficiently diverse dataset is pro-\nhibitively expensive, limiting scalability of annotation re-\nliant methods.\nIn other domains, e.g., natural language processing, self-\nsupervised predictive learning over large datasets has been\narXiv:2503.15672v1  [cs.CV]  19 Mar 2025\n"
+      }
+    },
+    {
+      "title": "Implicit occupancy flow fields for perception and prediction in self-driving",
+      "authors": "Ben Agro, Quinlan Sykora, Sergio Casas, and Raquel Urtasun",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Ben Agro, Quinlan Sykora, Sergio Casas, and Raquel Urta-\nsun. Implicit occupancy flow fields for perception and pre-\ndiction in self-driving. In Proceedings of the IEEE/CVF con-\nference on computer vision and pattern recognition, pages\n1379–1388, 2023. 2, 3, 6, 1"
+      },
+      "id": "p93-ref-1",
+      "role": "cited",
+      "label": "Implicit occupancy flow fields for perception and prediction in self-driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Uno: Unsupervised occupancy fields for perception and forecasting",
+      "authors": "Ben Agro, Quinlan Sykora, Sergio Casas, Thomas Gilles, and Raquel Urtasun",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Ben Agro, Quinlan Sykora, Sergio Casas, Thomas Gilles,\nand Raquel Urtasun. Uno: Unsupervised occupancy fields\nfor perception and forecasting.\nIn Proceedings of the\nIEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 14487–14496, 2024. 1, 2, 3, 5, 6, 7"
+      },
+      "id": "p93-ref-2",
+      "role": "cited",
+      "label": "Uno",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Zenseact open dataset: A large-scale and diverse multimodal dataset for autonomous driving",
+      "authors": "Mina Alibeigi, William Ljungbergh, Adam Tonderski, Georg Hess, Adam Lilja, Carl Lindstr¨om, Daria Motorniuk, Junsheng Fu, Jenny Widahl, and Christoffer Petersson",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Mina Alibeigi, William Ljungbergh, Adam Tonderski, Georg\nHess, Adam Lilja, Carl Lindstr¨om, Daria Motorniuk, Jun-\nsheng Fu, Jenny Widahl, and Christoffer Petersson. Zenseact\nopen dataset: A large-scale and diverse multimodal dataset\nfor autonomous driving. In Proceedings of the IEEE/CVF\nInternational Conference on Computer Vision, pages 20178–\n20188, 2023. 3, 4, 8"
+      },
+      "id": "p93-ref-3",
+      "role": "cited",
+      "label": "Zenseact open dataset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Self-supervised learning from images with a joint-embedding predictive architecture",
+      "authors": "Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael G. Rabbat, Yann LeCun, and Nicolas Ballas",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bo-\njanowski, Pascal Vincent, Michael G. Rabbat, Yann Le-\nCun, and Nicolas Ballas. Self-supervised learning from im-\nages with a joint-embedding predictive architecture. 2023\nIEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), pages 15619–15629, 2023. 2"
+      },
+      "id": "p93-ref-4",
+      "role": "cited",
+      "label": "Self-supervised learning from images with a joint-embedding predictive architect",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multimae: Multi-modal multi-task masked autoencoders",
+      "authors": "Roman Bachmann, David Mizrahi, Andrei Atanov, and Amir Zamir",
+      "year": 2022,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Roman Bachmann, David Mizrahi, Andrei Atanov, and Amir\nZamir. Multimae: Multi-modal multi-task masked autoen-\ncoders. In European Conference on Computer Vision, pages\n348–367. Springer, 2022. 2"
+      },
+      "id": "p93-ref-5",
+      "role": "cited",
+      "label": "Multimae",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "BEit: BERT pre-training of image transformers",
+      "authors": "Hangbo Bao, Li Dong, Songhao Piao, and Furu Wei",
+      "year": 2022,
+      "venue": "International Conference on Learning Representations",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Hangbo Bao, Li Dong, Songhao Piao, and Furu Wei. BEit:\nBERT pre-training of image transformers. In International\nConference on Learning Representations, 2022. 2"
+      },
+      "id": "p93-ref-6",
+      "role": "cited",
+      "label": "BEit",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Revisiting feature prediction for learning visual representations from video",
+      "authors": "Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mido Assran, and Nicolas Ballas",
+      "year": 2024,
+      "venue": "Transactions on Machine Learning Research",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen,\nMichael Rabbat, Yann LeCun, Mido Assran, and Nicolas\nBallas. Revisiting feature prediction for learning visual rep-\nresentations from video. Transactions on Machine Learning\nResearch, 2024. Featured Certification. 2"
+      },
+      "id": "p93-ref-7",
+      "role": "cited",
+      "label": "Revisiting feature prediction for learning visual representations from video",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Language models are few-shot learners",
+      "authors": "Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler, Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei",
+      "year": 2020,
+      "venue": "Advances in Neural Information Processing Systems",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Sub-\nbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakan-\ntan, Pranav Shyam, Girish Sastry, Amanda Askell, Sand-\nhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom\nHenighan, Rewon Child, Aditya Ramesh, Daniel Ziegler,\nJeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric\nSigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack\nClark, Christopher Berner, Sam McCandlish, Alec Radford,\nIlya Sutskever, and Dario Amodei.\nLanguage models are\nfew-shot learners. In Advances in Neural Information Pro-\ncessing Systems, pages 1877–1901. Curran Associates, Inc.,\n2020. 2"
+      },
+      "id": "p93-ref-8",
+      "role": "cited",
+      "label": "Language models are few-shot learners",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Language models are few-shot learners",
+      "authors": "Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al",
+      "year": 2020,
+      "venue": "Advances in neural information processing systems, 33:1877–1901",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Sub-\nbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakan-\ntan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. Lan-\nguage models are few-shot learners. Advances in neural in-\nformation processing systems, 33:1877–1901, 2020. 2"
+      },
+      "id": "p93-ref-9",
+      "role": "cited",
+      "label": "Language models are few-shot learners",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multi-\nmodal dataset for autonomous driving. In Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 11621–11631, 2020. 3, 4"
+      },
+      "id": "p93-ref-10",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Nuplan: A closed-loop ml-based planning benchmark for autonomous vehicles",
+      "authors": "Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit Fong, Eric M Wolff, Alex H Lang, Luke Fletcher, Oscar Beijbom, and Sammy Omari",
+      "year": 2021,
+      "venue": "CVPR ADP3 workshop",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit\nFong, Eric M Wolff, Alex H Lang, Luke Fletcher, Oscar Bei-\njbom, and Sammy Omari. Nuplan: A closed-loop ml-based\nplanning benchmark for autonomous vehicles.\nIn CVPR\nADP3 workshop, 2021. 3, 4"
+      },
+      "id": "p93-ref-11",
+      "role": "cited",
+      "label": "Nuplan",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Emerging properties in self-supervised vision transformers",
+      "authors": "Mathilde Caron, Hugo Touvron, Ishan Misra, Herv´e Jegou, Julien Mairal, Piotr Bojanowski, and Armand Joulin",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Mathilde Caron, Hugo Touvron, Ishan Misra, Herv´e Jegou,\nJulien Mairal, Piotr Bojanowski, and Armand Joulin. Emerg-\ning properties in self-supervised vision transformers.\nIn\n2021 IEEE/CVF International Conference on Computer Vi-\nsion (ICCV), pages 9630–9640, 2021. 2"
+      },
+      "id": "p93-ref-12",
+      "role": "cited",
+      "label": "Emerging properties in self-supervised vision transformers",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Mp3: A unified model to map, perceive, predict and plan",
+      "authors": "Sergio Casas, Abbas Sadat, and Raquel Urtasun",
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Sergio Casas, Abbas Sadat, and Raquel Urtasun. Mp3: A\nunified model to map, perceive, predict and plan. In Pro-\nceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition, pages 14403–14412, 2021. 1, 2, 6"
+      },
+      "id": "p93-ref-13",
+      "role": "cited",
+      "label": "Mp3",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A simple framework for contrastive learning of visual representations",
+      "authors": "Ting Chen, Simon Kornblith, Mohammad Norouzi, and Geoffrey Hinton",
+      "year": 2020,
+      "venue": "International conference on machine learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Ting Chen, Simon Kornblith, Mohammad Norouzi, and Ge-\noffrey Hinton. A simple framework for contrastive learning\nof visual representations. In International conference on ma-\nchine learning, pages 1597–1607. PmLR, 2020. 2"
+      },
+      "id": "p93-ref-14",
+      "role": "cited",
+      "label": "A simple framework for contrastive learning of visual representations",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "BERT: Pre-training of deep bidirectional transformers for language understanding",
+      "authors": "Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova",
+      "year": 2019,
+      "venue": "Proceedings of the",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina\nToutanova. BERT: Pre-training of deep bidirectional trans-\nformers for language understanding. In Proceedings of the\n2019 Conference of the North American Chapter of the As-\nsociation for Computational Linguistics: Human Language\nTechnologies, Volume 1 (Long and Short Papers), pages\n4171–4186, Minneapolis, Minnesota, 2019. Association for\nComputational Linguistics. 2"
+      },
+      "id": "p93-ref-15",
+      "role": "cited",
+      "label": "BERT",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "An image is worth 16x16 words: Transformers for image recognition at scale",
+      "authors": "Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby",
+      "year": 2021,
+      "venue": "International Conference on Learning Representations",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov,\nDirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner,\nMostafa Dehghani, Matthias Minderer, Georg Heigold, Syl-\nvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is\nworth 16x16 words: Transformers for image recognition at\nscale. In International Conference on Learning Representa-\ntions, 2021. 2"
+      },
+      "id": "p93-ref-16",
+      "role": "cited",
+      "label": "An image is worth 16x16 words",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Simple-bev: What really matters for multi-sensor bev perception?",
+      "authors": "Adam W Harley, Zhaoyuan Fang, Jie Li, Rares Ambrus, and Katerina Fragkiadaki",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Adam W Harley, Zhaoyuan Fang, Jie Li, Rares Ambrus,\nand Katerina Fragkiadaki.\nSimple-bev: What really mat-\nters for multi-sensor bev perception?\nIn 2023 IEEE Inter-\nnational Conference on Robotics and Automation (ICRA),\npages 2759–2765. IEEE, 2023. 6"
+      },
+      "id": "p93-ref-17",
+      "role": "cited",
+      "label": "Simple-bev",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deep residual learning for image recognition",
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun",
+      "year": 2016,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.\nDeep residual learning for image recognition. In Proceed-\nings of the IEEE conference on computer vision and pattern\nrecognition, pages 770–778, 2016. 3"
+      },
+      "id": "p93-ref-18",
+      "role": "cited",
+      "label": "Deep residual learning for image recognition",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Masked autoencoders are scalable vision learners",
+      "authors": "Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr Doll´ar, and Ross Girshick",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr\nDoll´ar, and Ross Girshick. Masked autoencoders are scalable\nvision learners. In Proceedings of the IEEE/CVF conference\non computer vision and pattern recognition, pages 16000–\n16009, 2022. 2"
+      },
+      "id": "p93-ref-19",
+      "role": "cited",
+      "label": "Masked autoencoders are scalable vision learners",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Masked autoencoder for self-supervised pre-training on lidar point clouds",
+      "authors": "Georg Hess, Johan Jaxing, Elias Svensson, David Hagerman, Christoffer Petersson, and Lennart Svensson",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF winter conference on applications of computer vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Georg Hess, Johan Jaxing, Elias Svensson, David Hager-\nman, Christoffer Petersson, and Lennart Svensson. Masked\nautoencoder for self-supervised pre-training on lidar point\nclouds. In Proceedings of the IEEE/CVF winter conference\non applications of computer vision, pages 350–359, 2023. 2"
+      },
+      "id": "p93-ref-20",
+      "role": "cited",
+      "label": "Masked autoencoder for self-supervised pre-training on lidar point clouds",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lidarclip or: How i learned to talk to point clouds",
+      "authors": "Georg Hess, Adam Tonderski, Christoffer Petersson, Kalle ˚Astr¨om, and Lennart Svensson",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[21] Georg Hess, Adam Tonderski, Christoffer Petersson, Kalle\n˚Astr¨om, and Lennart Svensson. Lidarclip or: How i learned\nto talk to point clouds. In Proceedings of the IEEE/CVF Win-\nter Conference on Applications of Computer Vision, pages\n7438–7447, 2024. 3"
+      },
+      "id": "p93-ref-21",
+      "role": "cited",
+      "label": "Lidarclip or",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Fiery: Future instance prediction in bird’seye view from surround monocular cameras",
+      "authors": "Anthony Hu, Zak Murez, Nikhil Mohan, Sof´ıa Dudas, Jeffrey Hawke, Vijay Badrinarayanan, Roberto Cipolla, and Alex Kendall",
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[22] Anthony Hu, Zak Murez, Nikhil Mohan, Sof´ıa Dudas, Jef-\nfrey Hawke, Vijay Badrinarayanan, Roberto Cipolla, and\nAlex Kendall. Fiery: Future instance prediction in bird’s-\neye view from surround monocular cameras. In Proceedings\nof the IEEE/CVF International Conference on Computer Vi-\nsion, pages 15273–15282, 2021. 2"
+      },
+      "id": "p93-ref-22",
+      "role": "cited",
+      "label": "Fiery",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "What you see is what you get: Exploiting visibility for 3d object detection",
+      "authors": "Peiyun Hu, Jason Ziglar, David Held, and Deva Ramanan",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[23] Peiyun Hu, Jason Ziglar, David Held, and Deva Ramanan.\nWhat you see is what you get: Exploiting visibility for 3d ob-\nject detection. In Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition, pages 11001–\n11009, 2020. 6"
+      },
+      "id": "p93-ref-23",
+      "role": "cited",
+      "label": "What you see is what you get",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and Hongyang Li",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[24] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,\nXizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai\nWang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu\nQiao, and Hongyang Li. Planning-oriented autonomous driv-\ning. In Proceedings of the IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition, 2023. 1, 2, 3, 7"
+      },
+      "id": "p93-ref-24",
+      "role": "cited",
+      "label": "Planning-oriented autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie\nChen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,\nand Xinggang Wang.\nVad: Vectorized scene representa-\ntion for efficient autonomous driving. In Proceedings of the\nIEEE/CVF International Conference on Computer Vision,\npages 8340–8350, 2023. 1, 2"
+      },
+      "id": "p93-ref-25",
+      "role": "cited",
+      "label": "Vad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Motiondiffuser: Controllable multi-agent motion prediction using diffusion",
+      "authors": "Chiyu Jiang, Andre Cornman, Cheolho Park, Benjamin Sapp, Yin Zhou, Dragomir Anguelov, et al",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Chiyu Jiang, Andre Cornman, Cheolho Park, Benjamin\nSapp, Yin Zhou, Dragomir Anguelov, et al. Motiondiffuser:\nControllable multi-agent motion prediction using diffusion.\nIn Proceedings of the IEEE/CVF conference on computer vi-\nsion and pattern recognition, pages 9644–9653, 2023. 1"
+      },
+      "id": "p93-ref-26",
+      "role": "cited",
+      "label": "Motiondiffuser",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Point cloud forecasting as a proxy for 4d occupancy forecasting",
+      "authors": "Tarasha Khurana, Peiyun Hu, David Held, and Deva Ramanan",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Tarasha Khurana, Peiyun Hu, David Held, and Deva Ra-\nmanan. Point cloud forecasting as a proxy for 4d occupancy\nforecasting.\nIn Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR), pages\n1116–1124, 2023. 2"
+      },
+      "id": "p93-ref-27",
+      "role": "cited",
+      "label": "Point cloud forecasting as a proxy for 4d occupancy forecasting",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Kingma and Jimmy Ba",
+      "authors": "Diederik P",
+      "year": 2014,
+      "venue": "Adam: A method for stochastic optimization. CoRR, abs/1412.6980",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Diederik P. Kingma and Jimmy Ba. Adam: A method for\nstochastic optimization. CoRR, abs/1412.6980, 2014. 5"
+      },
+      "id": "p93-ref-28",
+      "role": "cited",
+      "label": "Kingma and Jimmy Ba",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Segment anything",
+      "authors": "Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Doll´ar, and Ross Girshick",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2304.02643",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao,\nChloe Rolland, Laura Gustafson, Tete Xiao, Spencer White-\nhead, Alexander C. Berg, Wan-Yen Lo, Piotr Doll´ar, and\nRoss Girshick. Segment anything. arXiv:2304.02643, 2023."
+      },
+      "id": "p93-ref-29",
+      "role": "cited",
+      "label": "Segment anything",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Segment anything",
+      "authors": "Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C Berg, Wan-Yen Lo, et al",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF international conference on computer vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao,\nChloe Rolland, Laura Gustafson, Tete Xiao, Spencer White-\nhead, Alexander C Berg, Wan-Yen Lo, et al. Segment any-\nthing. In Proceedings of the IEEE/CVF international confer-\nence on computer vision, pages 4015–4026, 2023. 3"
+      },
+      "id": "p93-ref-30",
+      "role": "cited",
+      "label": "Segment anything",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "On exploiting ‘negative’ sensor evidence for target tracking and sensor data fusion",
+      "authors": "Wolfgang Koch",
+      "year": 2007,
+      "venue": "Information Fusion, 8(1):28–39",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Wolfgang Koch. On exploiting ‘negative’ sensor evidence\nfor target tracking and sensor data fusion. Information Fu-\nsion, 8(1):28–39, 2007. Special Issue on the Seventh Inter-\nnational Conference on Information Fusion-Part II. 2"
+      },
+      "id": "p93-ref-31",
+      "role": "cited",
+      "label": "On exploiting ‘negative’ sensor evidence for target tracking and sensor data fus",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pnpnet: End-to-end perception and prediction with tracking in the loop",
+      "authors": "Ming Liang, Bin Yang, Wenyuan Zeng, Yun Chen, Rui Hu, Sergio Casas, and Raquel Urtasun",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Ming Liang, Bin Yang, Wenyuan Zeng, Yun Chen, Rui Hu,\nSergio Casas, and Raquel Urtasun. Pnpnet: End-to-end per-\nception and prediction with tracking in the loop. In Proceed-\nings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 11553–11562, 2020. 2"
+      },
+      "id": "p93-ref-32",
+      "role": "cited",
+      "label": "Pnpnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Maptrv2: An end-to-end framework for online vectorized hd map construction",
+      "authors": "Bencheng Liao, Shaoyu Chen, Yunchi Zhang, Bo Jiang, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2024,
+      "venue": "International Journal of Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Bencheng Liao, Shaoyu Chen, Yunchi Zhang, Bo Jiang, Qian\nZhang, Wenyu Liu, Chang Huang, and Xinggang Wang.\nMaptrv2: An end-to-end framework for online vectorized hd\nmap construction. International Journal of Computer Vision,\npages 1–23, 2024. 1"
+      },
+      "id": "p93-ref-33",
+      "role": "cited",
+      "label": "Maptrv2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Localization is all you evaluate: Data leakage in online mapping datasets and how to fix it",
+      "authors": "Adam Lilja, Junsheng Fu, Erik Stenborg, and Lars Hammarstrand",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Adam Lilja, Junsheng Fu, Erik Stenborg, and Lars Ham-\nmarstrand. Localization is all you evaluate: Data leakage\nin online mapping datasets and how to fix it. In Proceed-\nings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 22150–22159, 2024. 5, 7"
+      },
+      "id": "p93-ref-34",
+      "role": "cited",
+      "label": "Localization is all you evaluate",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Feature pyramid networks for object detection",
+      "authors": "Tsung-Yi Lin, Piotr Doll´ar, Ross Girshick, Kaiming He, Bharath Hariharan, and Serge Belongie",
+      "year": 2017,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Tsung-Yi Lin, Piotr Doll´ar, Ross Girshick, Kaiming He,\nBharath Hariharan, and Serge Belongie.\nFeature pyra-\nmid networks for object detection.\nIn Proceedings of the\nIEEE conference on computer vision and pattern recogni-\ntion, pages 2117–2125, 2017. 3"
+      },
+      "id": "p93-ref-35",
+      "role": "cited",
+      "label": "Feature pyramid networks for object detection",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Are nerfs ready for autonomous driving? towards closing the real-to-simulation gap",
+      "authors": "Carl Lindstr¨om, Georg Hess, Adam Lilja, Maryam Fatemi, Lars Hammarstrand, Christoffer Petersson, and Lennart Svensson",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Carl Lindstr¨om, Georg Hess, Adam Lilja, Maryam Fatemi,\nLars Hammarstrand, Christoffer Petersson, and Lennart\nSvensson.\nAre nerfs ready for autonomous driving?\nto-\nwards closing the real-to-simulation gap. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 4461–4471, 2024. 4"
+      },
+      "id": "p93-ref-36",
+      "role": "cited",
+      "label": "Are nerfs ready for autonomous driving? towards closing the real-to-simulation g",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Masked discrimination for self-supervised learning on point clouds",
+      "authors": "Haotian Liu, Mu Cai, and Yong Jae Lee",
+      "year": 2022,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Haotian Liu, Mu Cai, and Yong Jae Lee.\nMasked dis-\ncrimination for self-supervised learning on point clouds. In\nEuropean Conference on Computer Vision, pages 657–675.\nSpringer, 2022. 2"
+      },
+      "id": "p93-ref-37",
+      "role": "cited",
+      "label": "Masked discrimination for self-supervised learning on point clouds",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cam4docc: Benchmark for camera-only 4d occupancy forecasting in autonomous driving applications",
+      "authors": "Junyi Ma, Xieyuanli Chen, Jiawei Huang, Jingyi Xu, Zhen Luo, Jintao Xu, Weihao Gu, Rui Ai, and Hesheng Wang",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Junyi Ma, Xieyuanli Chen, Jiawei Huang, Jingyi Xu, Zhen\nLuo, Jintao Xu, Weihao Gu, Rui Ai, and Hesheng Wang.\nCam4docc: Benchmark for camera-only 4d occupancy fore-\ncasting in autonomous driving applications. In Proceedings\nof the IEEE/CVF Conference on Computer Vision and Pat-\ntern Recognition (CVPR), pages 21486–21495, 2024. 2"
+      },
+      "id": "p93-ref-38",
+      "role": "cited",
+      "label": "Cam4docc",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "DINOv2: Learning robust visual features without supervision",
+      "authors": "Maxime Oquab, Timoth´ee Darcet, Th´eo Moutakanni, Huy V. Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel HAZIZA, Francisco Massa, Alaaeldin El-Nouby, Mido Assran, Nicolas Ballas, Wojciech Galuba, Russell Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu Xu, Herve Jegou, Julien Mairal, Patrick Labatut, Armand Joulin, and Piotr Bojanowski",
+      "year": 2024,
+      "venue": "Transactions on Machine Learning Research",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Maxime Oquab, Timoth´ee Darcet, Th´eo Moutakanni, Huy V.\nVo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez,\nDaniel HAZIZA, Francisco Massa, Alaaeldin El-Nouby,\nMido Assran, Nicolas Ballas, Wojciech Galuba, Russell\nHowes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael\nRabbat, Vasu Sharma, Gabriel Synnaeve, Hu Xu, Herve Je-\ngou, Julien Mairal, Patrick Labatut, Armand Joulin, and Pi-\notr Bojanowski. DINOv2: Learning robust visual features\nwithout supervision. Transactions on Machine Learning Re-\nsearch, 2024. Featured Certification. 2"
+      },
+      "id": "p93-ref-39",
+      "role": "cited",
+      "label": "DINOv2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Better call sal: Towards learning to segment anything in lidar",
+      "authors": "Aljoˇsa Oˇsep, Tim Meinhardt, Francesco Ferroni, Neehar Peri, Deva Ramanan, and Laura Leal-Taix´e",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Aljoˇsa Oˇsep, Tim Meinhardt, Francesco Ferroni, Neehar\nPeri, Deva Ramanan, and Laura Leal-Taix´e. Better call sal:\nTowards learning to segment anything in lidar. In European\nConference on Computer Vision, pages 71–90. Springer,\n2024. 3, 8"
+      },
+      "id": "p93-ref-40",
+      "role": "cited",
+      "label": "Better call sal",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Masked autoencoders for point cloud self-supervised learning",
+      "authors": "Yatian Pang, Wenxiao Wang, Francis EH Tay, Wei Liu, Yonghong Tian, and Li Yuan",
+      "year": 2022,
+      "venue": "European conference on computer vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Yatian Pang, Wenxiao Wang, Francis EH Tay, Wei Liu,\nYonghong Tian, and Li Yuan. Masked autoencoders for point\ncloud self-supervised learning. In European conference on\ncomputer vision, pages 604–621. Springer, 2022. 2"
+      },
+      "id": "p93-ref-41",
+      "role": "cited",
+      "label": "Masked autoencoders for point cloud self-supervised learning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Context encoders: Feature learning by inpainting",
+      "authors": "Deepak Pathak, Philipp Krahenbuhl, Jeff Donahue, Trevor Darrell, and Alexei A Efros",
+      "year": 2016,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Deepak Pathak, Philipp Krahenbuhl, Jeff Donahue, Trevor\nDarrell, and Alexei A Efros.\nContext encoders: Feature\nlearning by inpainting.\nIn Proceedings of the IEEE con-\nference on computer vision and pattern recognition, pages\n2536–2544, 2016. 2"
+      },
+      "id": "p93-ref-42",
+      "role": "cited",
+      "label": "Context encoders",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Improving language understanding by generative pre-training",
+      "authors": "Alec Radford, Karthik Narasimhan, Tim Salimans, Ilya Sutskever, et al",
+      "year": 2018,
+      "venue": "Technical report, OpenAI",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Alec Radford, Karthik Narasimhan, Tim Salimans, Ilya\nSutskever, et al. Improving language understanding by gen-\nerative pre-training. Technical report, OpenAI, 2018. 2"
+      },
+      "id": "p93-ref-43",
+      "role": "cited",
+      "label": "Improving language understanding by generative pre-training",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Language models are unsupervised multitask learners",
+      "authors": "Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever, et al",
+      "year": 2019,
+      "venue": "OpenAI blog, 1(8):9",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "[44] Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario\nAmodei, Ilya Sutskever, et al. Language models are unsu-\npervised multitask learners. OpenAI blog, 1(8):9, 2019. 2"
+      },
+      "id": "p93-ref-44",
+      "role": "cited",
+      "label": "Language models are unsupervised multitask learners",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al",
+      "year": 2021,
+      "venue": "International conference on machine learning",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[45] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya\nRamesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,\nAmanda Askell, Pamela Mishkin, Jack Clark, et al. Learning\ntransferable visual models from natural language supervi-\nsion. In International conference on machine learning, pages\n8748–8763. PmLR, 2021. 2, 8"
+      },
+      "id": "p93-ref-45",
+      "role": "cited",
+      "label": "Learning transferable visual models from natural language supervision",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou, Yuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han, Jiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Ettinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang, Jonathon Shlens, Zhifeng Chen, and Dragomir Anguelov",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[46] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien\nChouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,\nYuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han,\nJiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Et-\ntinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang,\nJonathon Shlens, Zhifeng Chen, and Dragomir Anguelov.\nScalability in perception for autonomous driving: Waymo\nopen dataset. In Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR), 2020.\n3, 4"
+      },
+      "id": "p93-ref-46",
+      "role": "cited",
+      "label": "Scalability in perception for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Personal correspondance",
+      "authors": "Quinlan Sykora",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[47] Quinlan Sykora. Personal correspondance., 2025. 1"
+      },
+      "id": "p93-ref-47",
+      "role": "cited",
+      "label": "Personal correspondance",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Neurad: Neural rendering for autonomous driving",
+      "authors": "Adam Tonderski, Carl Lindstr¨om, Georg Hess, William Ljungbergh, Lennart Svensson, and Christoffer Petersson",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[48] Adam Tonderski, Carl Lindstr¨om, Georg Hess, William\nLjungbergh, Lennart Svensson, and Christoffer Petersson.\nNeurad: Neural rendering for autonomous driving. In Pro-\nceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition, pages 14895–14904, 2024. 4"
+      },
+      "id": "p93-ref-48",
+      "role": "cited",
+      "label": "Neurad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scene as occupancy",
+      "authors": "Wenwen Tong, Chonghao Sima, Tai Wang, Li Chen, Silei Wu, Hanming Deng, Yi Gu, Lewei Lu, Ping Luo, Dahua Lin, et al",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[49] Wenwen Tong, Chonghao Sima, Tai Wang, Li Chen, Silei\nWu, Hanming Deng, Yi Gu, Lewei Lu, Ping Luo, Dahua Lin,\net al. Scene as occupancy. In Proceedings of the IEEE/CVF\nInternational Conference on Computer Vision, pages 8406–\n8415, 2023. 2"
+      },
+      "id": "p93-ref-49",
+      "role": "cited",
+      "label": "Scene as occupancy",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Videomae: Masked autoencoders are data-efficient learners for self-supervised video pre-training",
+      "authors": "Zhan Tong, Yibing Song, Jue Wang, and Limin Wang",
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[50] Zhan Tong, Yibing Song, Jue Wang, and Limin Wang.\nVideomae: Masked autoencoders are data-efficient learn-\ners\nfor\nself-supervised\nvideo\npre-training.\nArXiv,\nabs/2203.12602, 2022. 2"
+      },
+      "id": "p93-ref-50",
+      "role": "cited",
+      "label": "Videomae",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pop-3d: Open-vocabulary 3d occupancy prediction from images",
+      "authors": "Antonin Vobecky, Oriane Sim´eoni, David Hurych, Spyridon Gidaris, Andrei Bursuc, Patrick P´erez, and Josef Sivic",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems, 36:50545–50557",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[51] Antonin Vobecky, Oriane Sim´eoni, David Hurych, Spyri-\ndon Gidaris, Andrei Bursuc, Patrick P´erez, and Josef Sivic.\nPop-3d: Open-vocabulary 3d occupancy prediction from im-\nages. Advances in Neural Information Processing Systems,\n36:50545–50557, 2023. 3"
+      },
+      "id": "p93-ref-51",
+      "role": "cited",
+      "label": "Pop-3d",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Para-drive: Parallelized architecture for realtime autonomous driving",
+      "authors": "Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and Marco Pavone",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[52] Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and\nMarco Pavone. Para-drive: Parallelized architecture for real-\ntime autonomous driving. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\npages 15449–15458, 2024. 2, 7"
+      },
+      "id": "p93-ref-52",
+      "role": "cited",
+      "label": "Para-drive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Argoverse 2: Next generation datasets for self-driving perception and forecasting",
+      "authors": "Benjamin Wilson, William Qi, Tanmay Agarwal, John Lambert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Ratnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes, Deva Ramanan, Peter Carr, and James Hays",
+      "year": 2021,
+      "venue": "Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks (NeurIPS Datasets and Benchmarks",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[53] Benjamin Wilson, William Qi, Tanmay Agarwal, John Lam-\nbert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Rat-\nnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes,\nDeva Ramanan, Peter Carr, and James Hays. Argoverse 2:\nNext generation datasets for self-driving perception and fore-\ncasting. In Proceedings of the Neural Information Process-\ning Systems Track on Datasets and Benchmarks (NeurIPS\nDatasets and Benchmarks 2021), 2021. 3, 4, 5, 8"
+      },
+      "id": "p93-ref-53",
+      "role": "cited",
+      "label": "Argoverse 2",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pandaset: Advanced sensor suite dataset for autonomous driving",
+      "authors": "Pengchuan Xiao, Zhenlei Shao, Steven Hao, Zishuo Zhang, Xiaolin Chai, Judy Jiao, Zesong Li, Jian Wu, Kai Sun, Kun Jiang, et al",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[54] Pengchuan Xiao, Zhenlei Shao, Steven Hao, Zishuo Zhang,\nXiaolin Chai, Judy Jiao, Zesong Li, Jian Wu, Kai Sun, Kun\nJiang, et al.\nPandaset: Advanced sensor suite dataset for\nautonomous driving. In 2021 IEEE international intelligent\ntransportation systems conference (ITSC), pages 3095–3101.\nIEEE, 2021. 3, 4"
+      },
+      "id": "p93-ref-54",
+      "role": "cited",
+      "label": "Pandaset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pixor: Realtime 3d object detection from point clouds",
+      "authors": "Bin Yang, Wenjie Luo, and Raquel Urtasun",
+      "year": 2018,
+      "venue": "Proceedings of the IEEE conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[55] Bin Yang, Wenjie Luo, and Raquel Urtasun. Pixor: Real-\ntime 3d object detection from point clouds. In Proceedings of\nthe IEEE conference on Computer Vision and Pattern Recog-\nnition, pages 7652–7660, 2018. 3"
+      },
+      "id": "p93-ref-55",
+      "role": "cited",
+      "label": "Pixor",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Unipad: A universal pre-training paradigm for autonomous driving",
+      "authors": "Honghui Yang, Sha Zhang, Di Huang, Xiaoyang Wu, Haoyi Zhu, Tong He, Shixiang Tang, Hengshuang Zhao, Qibo Qiu, Binbin Lin, et al",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[56] Honghui Yang, Sha Zhang, Di Huang, Xiaoyang Wu, Haoyi\nZhu, Tong He, Shixiang Tang, Hengshuang Zhao, Qibo Qiu,\nBinbin Lin, et al. Unipad: A universal pre-training paradigm\nfor autonomous driving. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\npages 15238–15250, 2024. 2"
+      },
+      "id": "p93-ref-56",
+      "role": "cited",
+      "label": "Unipad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Emernerf: Emergent spatial-temporal scene decomposition via self-supervision",
+      "authors": "Jiawei Yang, Boris Ivanovic, Or Litany, Xinshuo Weng, Seung Wook Kim, Boyi Li, Tong Che, Danfei Xu, Sanja Fidler, Marco Pavone, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.02077",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[57] Jiawei Yang, Boris Ivanovic, Or Litany, Xinshuo Weng, Se-\nung Wook Kim, Boyi Li, Tong Che, Danfei Xu, Sanja Fidler,\nMarco Pavone, et al. Emernerf: Emergent spatial-temporal\nscene decomposition via self-supervision.\narXiv preprint\narXiv:2311.02077, 2023. 3, 4"
+      },
+      "id": "p93-ref-57",
+      "role": "cited",
+      "label": "Emernerf",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Generalized predictive model for autonomous driving",
+      "authors": "Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, Jun Zhang, Andreas Geiger, Yu Qiao, and Hongyang Li",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[58] Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu\nLi, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping\nLuo, Jun Zhang, Andreas Geiger, Yu Qiao, and Hongyang\nLi. Generalized predictive model for autonomous driving. In\nProceedings of the IEEE/CVF Conference on Computer Vi-\nsion and Pattern Recognition (CVPR), pages 14662–14672,\n2024. 2"
+      },
+      "id": "p93-ref-58",
+      "role": "cited",
+      "label": "Generalized predictive model for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Denoising vision transformers",
+      "authors": "Jiawei Yang, Katie Z Luo, Jiefeng Li, Congyue Deng, Leonidas Guibas, Dilip Krishnan, Kilian Q Weinberger, Yonglong Tian, and Yue Wang",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[59] Jiawei Yang, Katie Z Luo, Jiefeng Li, Congyue Deng,\nLeonidas Guibas, Dilip Krishnan, Kilian Q Weinberger, Yon-\nglong Tian, and Yue Wang. Denoising vision transformers.\nIn European Conference on Computer Vision, pages 453–\n469. Springer, 2024. 3, 4"
+      },
+      "id": "p93-ref-59",
+      "role": "cited",
+      "label": "Denoising vision transformers",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Visual point cloud forecasting enables scalable autonomous driving",
+      "authors": "Zetong Yang, Li Chen, Yanan Sun, and Hongyang Li",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[60] Zetong Yang, Li Chen, Yanan Sun, and Hongyang Li. Visual\npoint cloud forecasting enables scalable autonomous driving.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 14673–14684, 2024."
+      },
+      "id": "p93-ref-60",
+      "role": "cited",
+      "label": "Visual point cloud forecasting enables scalable autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Centerbased 3d object detection and tracking",
+      "authors": "Tianwei Yin, Xingyi Zhou, and Philipp Krahenbuhl",
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[61] Tianwei Yin, Xingyi Zhou, and Philipp Krahenbuhl. Center-\nbased 3d object detection and tracking. In Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 11784–11793, 2021. 1"
+      },
+      "id": "p93-ref-61",
+      "role": "cited",
+      "label": "Centerbased 3d object detection and tracking",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Point-bert: Pre-training 3d point cloud transformers with masked point modeling",
+      "authors": "Xumin Yu, Lulu Tang, Yongming Rao, Tiejun Huang, Jie Zhou, and Jiwen Lu",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[62] Xumin Yu, Lulu Tang, Yongming Rao, Tiejun Huang, Jie\nZhou, and Jiwen Lu. Point-bert: Pre-training 3d point cloud\ntransformers with masked point modeling. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), pages 19313–19322, 2022. 2"
+      },
+      "id": "p93-ref-62",
+      "role": "cited",
+      "label": "Point-bert",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "BEVWorld: A multimodal world model for autonomous driving via unified BEV latent space",
+      "authors": "Yumeng Zhang, Shi Gong, Kaixin Xiong, Xiaoqing Ye, Xiao Tan, Fan Wang, Jizhou Huang, Hua Wu, and Haifeng Wang",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[63] Yumeng Zhang, Shi Gong, Kaixin Xiong, Xiaoqing Ye, Xiao\nTan, Fan Wang, Jizhou Huang, Hua Wu, and Haifeng Wang.\nBEVWorld: A multimodal world model for autonomous\ndriving via unified BEV latent space, 2024. 2"
+      },
+      "id": "p93-ref-63",
+      "role": "cited",
+      "label": "BEVWorld",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Occworld: Learning a 3d occupancy world model for autonomous driving",
+      "authors": "Wenzhao Zheng, Weiliang Chen, Yuanhui Huang, Borui Zhang, Yueqi Duan, and Jiwen Lu",
+      "year": 2024,
+      "venue": "European conference on computer vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[64] Wenzhao Zheng, Weiliang Chen, Yuanhui Huang, Borui\nZhang, Yueqi Duan, and Jiwen Lu. Occworld: Learning a 3d\noccupancy world model for autonomous driving. In Euro-\npean conference on computer vision, pages 55–72. Springer,\n2024. 2"
+      },
+      "id": "p93-ref-64",
+      "role": "cited",
+      "label": "Occworld",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deformable detr: Deformable transformers for end-to-end object detection",
+      "authors": "Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang Wang, and Jifeng Dai",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2010.04159",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "[65] Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang\nWang, and Jifeng Dai. Deformable detr: Deformable trans-\nformers for end-to-end object detection.\narXiv preprint\narXiv:2010.04159, 2020. 3, 7\nGASP: Unifying Geometric and Semantic Self-Supervised\nPre-trained for Autonomous Driving"
+      },
+      "id": "p93-ref-65",
+      "role": "cited",
+      "label": "Deformable detr",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 65,
+    "includedReferences": 65,
+    "noteZh": "参考文献区检测到65条，纳入65条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

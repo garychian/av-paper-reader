@@ -1,0 +1,72 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+
+3.3  ABLATION STUDIES
+
+
+Training  Stages  Drawing   inspiration  from                                                Table 4: Ablation studies of trajectory L2 er-
+DeepSeek-R1-Zero, we first attempt to train the                                                      rors on nuScenes dataset for validation.
+model solely through RL. As shown in Tab. 4, the
+model purely trained on RL (7B + RL) underper-
+                                                             L2 Error (m) ↓forms that of SFT (7B + SFT) by 22.2% in average   Method
+L2 error. We attribute this to model’s inability                            1s   2s   3s  Avg.
+to establish structured reasoning chains, as RL    Qwen2.5-VL-7B        0.46 1.33 2.55  1.45
+struggles  to explore the high-dimensional  rea-    Qwen2.5-VL-7B + SFT  0.17 0.27 0.36  0.27
+soning space required for multi-step calculations    Qwen2.5-VL-7B + RL   0.21 0.33 0.44  0.33
+and contextual logic synthesis. This observation                                           SFT : w/o. Four.        0.19 0.25 0.32  0.25
+validates the necessity of our two-stage training.     SFT : w/o. Self.         0.17 0.23 0.29  0.23
+Supervised Fine-tuning (SFT) In the first stage,   RL : w/o. rpos           0.32 0.53 0.72  0.53
+the baseline Qwen2.5-VL-7B (7B) achieves an av-   RL : w/o. rste           0.14 0.20 0.27  0.21
+erage L2 error of 1.45m, whereas the SFT model   RL : w/o. rvel           0.15 0.21 0.29  0.22
+(7B + SFT) trained on the nuScenesR²-6K dataset   RL : w/o. rtem           0.15 0.23 0.34  0.24
+reduces this to 0.27m, demonstrating an 81.4%    AutoDrive-R² 7B       0.13 0.19 0.25  0.19
+improvement. This significant enhancement high-
+lights the effectiveness of adopting SFT training in
+establishing foundational reasoning capabilities. Moreover, removing four-step reasoning structure
+(w/o. Four.) increases the error to 0.25m, indicating a 31.5% degradation compared to AutoDrive-
+R². Similarly, eliminating self-reflection (w/o. Self.) results in 0.23m error, representing a 21.1%
+decline relative to AutoDrive-R². This emphasizes the interdependence of both four-step logical
+chain and self-reflection mechanism in constructing high-quality CoT dataset.
+
+Reinforcement Learning (RL) In the second stage, we evaluate the contribution of individual re-
+ward components within the physics-grounded framework of AutoDrive-R².  Specifically, spatial
+alignment is critical for maintaining global geometric path accuracy, as its removal (w/o. rpos) in-
+creases the error to 0.53m, much higher than the full model. Moreover, steering angle regulation
+ensures kinematic feasibility by penalizing abrupt changes in steering adjustments, and its absence
+(w/o. rste) leads to a 10.5% degradation (0.21m). Additionally, velocity consistency constraints en-
+sure adherence to target speed profiles by penalizing deviations in predicted velocity from ground-
+truth values, and their exclusion (w/o. rvel) raises the error to 0.22m. Finally, temporal smoothness
+penalties suppress unstable control patterns by penalizing abrupt changes in steering and velocity
+across time steps, and their removal (w/o. rtem) results in a 26.3% increase in error (0.24m). By in-
+tegrating all four components into our physics-grounded reward, AutoDrive-R² achieves an optimal
+0.19m L2 error, confirming the necessity of each element in achieving reliable trajectory planning.
+
+Key Hyperparameters In Tab. 5, We conduct a                                                 Table 5: Ablations on key hyperparameters.
+series of ablation studies to analyze the impact of
+key hyperparameters. First, for the reward weights
+                                                            L2 Error (m) ↓(λ), we find that uniform weights (λ = (1, 1, 1, 1))     Setting
+achieve a lower average L2 error (0.19 m) com-                           1s    2s    3s   Avg.
+pared to decaying weights (0.22 m).  This indi-               Reward Weights (λ)
+cates that all reward components are equally im-
+                                         λ : (0.4, 0.3, 0.2, 0.1)  0.15  0.22  0.29  0.22
+portant for the learning process, leading us to
+                                         λ : (1, 1, 1, 1) (Ours)  0.13  0.19  0.25  0.19
+adopt the uniform setting. Next, we analyze the
+KL-divergence coefficient β. A value of β = 0.04               KL-divergence Beta (β)
+achieves the best performance with a 0.19 m error.    β = 0.02             0.14  0.21  0.27  0.21
+A smaller value (β = 0.02) results in a higher er-    β = 0.04 (Ours)      0.13  0.19  0.25  0.19
+ror (0.21 m), while a larger value (β = 0.06) also    β = 0.06             0.13  0.20  0.26  0.20
+slightly degrades performance (0.20 m), likely by           Number of Generations (G)
+overly constraining the optimization. Finally, for
+                               G = 2                0.16  0.23  0.31  0.23the number of generations (G), we observe perfor-
+                               G = 4                0.14  0.20  0.26  0.20
+mance improving as G increases from 2 (0.23 m)                               G = 6 (Ours)         0.13  0.19  0.25  0.19
+to 6 (0.19 m). However, increasing G further to   G = 8                0.13  0.19  0.25  0.19
+8 yields no additional benefit. Therefore, we set
+G = 6 to balance performance and computation.
+
+
+                                       9

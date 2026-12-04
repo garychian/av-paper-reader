@@ -1,0 +1,802 @@
+{
+  "paperId": "p24",
+  "title": "Prune2Drive: A Plug-and-Play Framework for Accelerating Vision-Language Models in Autonomous Driving",
+  "titleZh": "Prune2Drive：加速自动驾驶视觉语言模型的即插即用框架",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p24",
+      "role": "center",
+      "label": "Prune2Drive",
+      "title": "Prune2Drive: A Plug-and-Play Framework for Accelerating Vision-Language Models in Autonomous Driving",
+      "authors": "Minhao Xiong, Zichen Wen, Zhuangcheng Gu, Xuyang Liu, Rui Zhang, Hengrui Kang, Jiabing Yang, Junyuan Zhang, Weijia Li, Conghui He, Linfeng Zhang",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p24",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Prune2Drive: A Plug-and-Play Framework for Accelerating Vision-Language\nModels in Autonomous Driving\nMinhao Xiong1*\nZichen Wen1,2*\nZhuangcheng Gu3\nXuyang Liu4\nRui Zhang2\nHengrui Kang1,2\nJiabing Yang5\nJunyuan Zhang6,2\nWeijia Li2\nConghui He2\nYafei Wang1\nLinfeng Zhang1†\n1Shanghai Jiao Tong University\n2Shanghai AI Laboratory\n3Carnegie Mellon University\n4Sichuan University\n5University of Chinese Academy of Sciences\n6The University of Hong Kong\nAbstract\nVision-Language Models (VLMs) have emerged as a\npromising paradigm in autonomous driving (AD), pro-\nviding a unified framework for perception and decision-\nmaking.\nHowever, their real-world deployment is hin-\ndered by significant computational overhead when process-\ning high-resolution, multi-view images.\nThis complexity\nstems from the massive number of visual tokens, which\nincreases inference latency and memory consumption due\nto the quadratic complexity of self-attention. To address\nthese challenges, we propose Prune2Drive, a plug-and-\nplay visual token pruning framework for multi-view VLMs\nin AD. Prune2Drive introduces two core innovations: (i)\na diversity-aware token selection mechanism that priori-\ntizes semantic and spatial coverage across views, and (ii) a\nview-adaptive pruning controller that automatically learns\noptimal pruning ratios based on camera importance to\ndownstream tasks. Unlike prior methods, Prune2Drive re-\nquires no model retraining or access to attention maps, en-\nsuring compatibility with modern efficient attention imple-\nmentations.\nExtensive experiments on the DriveLM and\nDriveLMM-o1 benchmarks demonstrate that Prune2Drive\nachieves significant speedups and memory savings with\nminimal performance impact.\nWhen retaining only 10%\nof visual tokens, our method achieves a 6.40× speedup\nin the prefilling phase and consumes only 13.4% of the\noriginal FLOPs, with a mere 3% average performance\ndrop on the DriveLM benchmark. Code is available at:\nhttps://github.com/MinhaoXiong/Prune2Drive.git\n1. Introduction\nVision-Language Models (VLMs) [5, 16, 29, 30, 38] have\nemerged as a promising paradigm in autonomous driving\n*Equal Contribution.\n†Corresponding author (zhanglinfeng@sjtu.edu.cn).\nUser: \nFront\nBack\nFastV: There is a person riding a motorcycle to the front of the ego vehicle, \na white straight arrow to the front of the ego vehicle, and a black traffic \nsign to the back of the ego vehicle. \nOurs: There is a white van to the front of the ego vehicle, a black \nsedan to the back of the ego vehicle, and a person riding a motorcycle \nto the front of the ego vehicle. \nWhat are the important objects in the scene \nbased on surrounded view? \nFigure 1.\nComparison of the front-view and back-view visual\ntoken selection between Prune2Drive and FastV. The green box\nhighlights important objects captured by Prune2Drive, the red text\nwrongly describes the scene, and the green text matches the scene.\n(AD), seamlessly integrating visual perception with linguis-\ntic reasoning.\nBy enabling natural language interactions\ngrounded in visual contexts, VLMs offer enhanced inter-\npretability, more intuitive decision-making, and a unified\nframework for solving complex driving tasks, such as detec-\ntion, prediction, and planning [12, 13, 37, 39, 44]. Unlike\ntraditional modular systems, VLMs benefit from their data-\ndriven nature and end-to-end design, leading to improved\ngeneralization to novel scenarios and alleviating the prob-\nlem of error propagation between modules [27, 41].\nDespite their potential, current VLMs face significant\narXiv:2508.13305v2  [cs.CV]  2 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p24-ref1",
+      "role": "cited",
+      "group": "foundation",
+      "label": "An introduction to vision-language model",
+      "title": "An introduction to vision-language modeling",
+      "authors": "Florian Bordes, Richard Yuanzhe Pang, Anurag Ajay, Alexander C Li, Adrien Bardes, Suzanne Petryk, Oscar Ma˜nas, Zhiqiu Lin, Anas Mahmoud, Bargav Jayaraman, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.17247",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Florian Bordes, Richard Yuanzhe Pang, Anurag Ajay,\nAlexander C Li, Adrien Bardes, Suzanne Petryk, Oscar\nMa˜nas, Zhiqiu Lin, Anas Mahmoud, Bargav Jayaraman,\net al. An introduction to vision-language modeling. arXiv\npreprint arXiv:2405.17247, 2024. 2"
+      }
+    },
+    {
+      "id": "p24-ref2",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes: A multimodal dataset for auton",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multi-\nmodal dataset for autonomous driving, 2020. 6"
+      }
+    },
+    {
+      "id": "p24-ref3",
+      "role": "cited",
+      "group": "foundation",
+      "label": "An image is worth 1/2 tokens after layer",
+      "title": "An image is worth 1/2 tokens after layer 2: Plug-and-play inference acceleration for large vision-language models",
+      "authors": "Liang Chen, Haozhe Zhao, Tianyu Liu, Shuai Bai, Junyang Lin, Chang Zhou, and Baobao Chang",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Liang Chen, Haozhe Zhao, Tianyu Liu, Shuai Bai, Junyang\nLin, Chang Zhou, and Baobao Chang. An image is worth 1/2\ntokens after layer 2: Plug-and-play inference acceleration for\nlarge vision-language models, 2024. 3, 6"
+      }
+    },
+    {
+      "id": "p24-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mj-bench: Is your multimodal reward mode",
+      "title": "Mj-bench: Is your multimodal reward model really a good judge for text-toimage generation",
+      "authors": "Zhaorun Chen, Yichao Du, Zichen Wen, Yiyang Zhou, Chenhang Cui, Zhenzhen Weng, Haoqin Tu, Chaoqi Wang, Zhengwei Tong, Qinglan Huang, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.04842",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhaorun Chen, Yichao Du, Zichen Wen, Yiyang Zhou,\nChenhang Cui, Zhenzhen Weng, Haoqin Tu, Chaoqi Wang,\nZhengwei Tong, Qinglan Huang, et al. Mj-bench: Is your\nmultimodal reward model really a good judge for text-to-\nimage generation? arXiv preprint arXiv:2407.04842, 2024."
+      }
+    },
+    {
+      "id": "p24-ref5",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Internvl: Scaling up vision foundation m",
+      "title": "Internvl: Scaling up vision foundation models and aligning for generic visual-linguistic tasks",
+      "authors": "Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu, Lewei Lu, et al",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen,\nSen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu,\nLewei Lu, et al. Internvl: Scaling up vision foundation mod-\nels and aligning for generic visual-linguistic tasks. In Pro-\nceedings of the IEEE/CVF conference on computer vision\nand pattern recognition, pages 24185–24198, 2024. 1, 5"
+      }
+    },
+    {
+      "id": "p24-ref6",
+      "role": "cited",
+      "group": "tools",
+      "label": "Flashattention-2: Faster attention with ",
+      "title": "Flashattention-2: Faster attention with better parallelism and work partitioning",
+      "authors": "Tri Dao",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.08691",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tri Dao.\nFlashattention-2:\nFaster attention with bet-\nter parallelism and work partitioning.\narXiv preprint\narXiv:2307.08691, 2023. 2"
+      }
+    },
+    {
+      "id": "p24-ref7",
+      "role": "cited",
+      "group": "tools",
+      "label": "Flashattention: Fast and memory-efficien",
+      "title": "Flashattention: Fast and memory-efficient exact attention with io-awareness",
+      "authors": "Tri Dao, Dan Fu, Stefano Ermon, Atri Rudra, and Christopher R´e",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:16344–16359",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tri Dao, Dan Fu, Stefano Ermon, Atri Rudra, and Christo-\npher R´e. Flashattention: Fast and memory-efficient exact\nattention with io-awareness. Advances in neural information\nprocessing systems, 35:16344–16359, 2022. 2"
+      }
+    },
+    {
+      "id": "p24-ref8",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Pact: Pruning and clustering-based token",
+      "title": "Pact: Pruning and clustering-based token reduction for faster visual language models",
+      "authors": "Mohamed Dhouib, Davide Buscaldi, Sonia Vanier, and Aymen Shabou",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Mohamed Dhouib, Davide Buscaldi, Sonia Vanier, and Ay-\nmen Shabou. Pact: Pruning and clustering-based token re-\nduction for faster visual language models, 2025. 6"
+      }
+    },
+    {
+      "id": "p24-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "A survey of quantization methods for eff",
+      "title": "A survey of quantization methods for efficient neural network inference",
+      "authors": "Amir Gholami, Sehoon Kim, Zhen Dong, Zhewei Yao, Michael W Mahoney, and Kurt Keutzer",
+      "year": 2022,
+      "venue": "In Low-power computer vision",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Amir Gholami, Sehoon Kim, Zhen Dong, Zhewei Yao,\nMichael W Mahoney, and Kurt Keutzer. A survey of quan-\ntization methods for efficient neural network inference. In\nLow-power computer vision, pages 291–326. Chapman and\nHall/CRC, 2022. 2"
+      }
+    },
+    {
+      "id": "p24-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivemm: All-in-one large multimodal mod",
+      "title": "Drivemm: All-in-one large multimodal model for autonomous driving",
+      "authors": "Zhijian Huang, Chengjian Feng, Feng Yan, Baihui Xiao, Zequn Jie, Yujie Zhong, Xiaodan Liang, and Lin Ma",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhijian Huang, Chengjian Feng, Feng Yan, Baihui Xiao, Ze-\nqun Jie, Yujie Zhong, Xiaodan Liang, and Lin Ma. Drivemm:\nAll-in-one large multimodal model for autonomous driving,\n2024. 2, 3, 5"
+      }
+    },
+    {
+      "id": "p24-ref11",
+      "role": "cited",
+      "group": "data",
+      "label": "Drivelmm-o1: A step-by-step reasoning da",
+      "title": "Drivelmm-o1: A step-by-step reasoning dataset and large multimodal model for driving scenario understanding",
+      "authors": "Ayesha Ishaq, Jean Lahoud, Ketan More, Omkar Thawakar, Ritesh Thawkar, Dinura Dissanayake, Noor Ahsan, Yuhao Li, Fahad Shahbaz Khan, Hisham Cholakkal, Ivan Laptev, Rao Muhammad Anwer, and Salman Khan",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ayesha Ishaq, Jean Lahoud, Ketan More, Omkar Thawakar,\nRitesh Thawkar, Dinura Dissanayake, Noor Ahsan, Yuhao\nLi, Fahad Shahbaz Khan, Hisham Cholakkal, Ivan Laptev,\nRao Muhammad Anwer, and Salman Khan. Drivelmm-o1: A\nstep-by-step reasoning dataset and large multimodal model\nfor driving scenario understanding, 2025. 2, 5"
+      }
+    },
+    {
+      "id": "p24-ref12",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Senna: Bridging large vision-language mo",
+      "title": "Senna: Bridging large vision-language models and end-to-end autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Bencheng Liao, Xingyu Zhang, Wei Yin, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bo Jiang, Shaoyu Chen, Bencheng Liao, Xingyu Zhang, Wei\nYin, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang\nWang. Senna: Bridging large vision-language models and\nend-to-end autonomous driving, 2024. 1"
+      }
+    },
+    {
+      "id": "p24-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Textual explanations for self-driving ve",
+      "title": "Textual explanations for self-driving vehicles",
+      "authors": "Jinkyu Kim, Anna Rohrbach, Trevor Darrell, John Canny, and Zeynep Akata",
+      "year": 2018,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jinkyu Kim, Anna Rohrbach, Trevor Darrell, John Canny,\nand Zeynep Akata. Textual explanations for self-driving ve-\nhicles, 2018. 1"
+      }
+    },
+    {
+      "id": "p24-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Openvla: An opensource vision-language-a",
+      "title": "Openvla: An opensource vision-language-action model",
+      "authors": "Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan Foster, Grace Lam, Pannag Sanketi, Quan Vuong, Thomas Kollar, Benjamin Burchfiel, Russ Tedrake, Dorsa Sadigh, Sergey Levine, Percy Liang, and Chelsea Finn",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Moo Jin Kim, Karl Pertsch, Siddharth Karamcheti, Ted Xiao,\nAshwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan Fos-\nter, Grace Lam, Pannag Sanketi, Quan Vuong, Thomas Kol-\nlar, Benjamin Burchfiel, Russ Tedrake, Dorsa Sadigh, Sergey\nLevine, Percy Liang, and Chelsea Finn. Openvla: An open-\nsource vision-language-action model, 2024. 2"
+      }
+    },
+    {
+      "id": "p24-ref15",
+      "role": "cited",
+      "group": "tools",
+      "label": "Learned token pruning for transformers",
+      "title": "Learned token pruning for transformers",
+      "authors": "Sehoon Kim, Sheng Shen, David Thorsley, Amir Gholami, Woosuk Kwon, Joseph Hassoun, and Kurt Keutzer",
+      "year": 2022,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sehoon Kim, Sheng Shen, David Thorsley, Amir Gholami,\nWoosuk Kwon, Joseph Hassoun, and Kurt Keutzer. Learned\ntoken pruning for transformers, 2022. 3"
+      }
+    },
+    {
+      "id": "p24-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Llava-onevision: Easy visual task transf",
+      "title": "Llava-onevision: Easy visual task transfer",
+      "authors": "Bo Li, Yuanhan Zhang, Dong Guo, Renrui Zhang, Feng Li, Hao Zhang, Kaichen Zhang, Peiyuan Zhang, Yanwei Li, Ziwei Liu, and Chunyuan Li",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bo Li, Yuanhan Zhang, Dong Guo, Renrui Zhang, Feng Li,\nHao Zhang, Kaichen Zhang, Peiyuan Zhang, Yanwei Li, Zi-\nwei Liu, and Chunyuan Li. Llava-onevision: Easy visual task\ntransfer, 2024. 1, 5"
+      }
+    },
+    {
+      "id": "p24-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Tokenpacker: Efficient visual projector ",
+      "title": "Tokenpacker: Efficient visual projector for multimodal llm",
+      "authors": "Wentong Li, Yuqian Yuan, Jian Liu, Dongqi Tang, Song Wang, Jie Qin, Jianke Zhu, and Lei Zhang",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wentong Li, Yuqian Yuan, Jian Liu, Dongqi Tang, Song\nWang, Jie Qin, Jianke Zhu, and Lei Zhang. Tokenpacker:\nEfficient visual projector for multimodal llm, 2024. 3"
+      }
+    },
+    {
+      "id": "p24-ref18",
+      "role": "cited",
+      "group": "tools",
+      "label": "Not all patches are what you need: Exped",
+      "title": "Not all patches are what you need: Expediting vision transformers via token reorganizations",
+      "authors": "Youwei Liang, Chongjian Ge, Zhan Tong, Yibing Song, Jue Wang, and Pengtao Xie",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2202.07800",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Youwei Liang, Chongjian Ge, Zhan Tong, Yibing Song,\nJue Wang, and Pengtao Xie. Not all patches are what you\nneed: Expediting vision transformers via token reorganiza-\ntions. arXiv preprint arXiv:2202.07800, 2022. 3"
+      }
+    },
+    {
+      "id": "p24-ref19",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Visual instruction tuning",
+      "title": "Visual instruction tuning",
+      "authors": "Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee.\nVisual instruction tuning, 2023. 2"
+      }
+    },
+    {
+      "id": "p24-ref20",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Multi-stage vision token dropping: Towar",
+      "title": "Multi-stage vision token dropping: Towards efficient multimodal large language model",
+      "authors": "Ting Liu, Liangtao Shi, Richang Hong, Yue Hu, Quanjun Yin, and Linfeng Zhang",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ting Liu, Liangtao Shi, Richang Hong, Yue Hu, Quanjun\nYin, and Linfeng Zhang. Multi-stage vision token dropping:\nTowards efficient multimodal large language model, 2024. 3"
+      }
+    },
+    {
+      "id": "p24-ref21",
+      "role": "cited",
+      "group": "tools",
+      "label": "Mixing importance with diversity: Joint ",
+      "title": "Mixing importance with diversity: Joint optimization for kv cache compression in large vision-language models",
+      "authors": "Xuyang Liu, Xiyan Gui, Yuchao Zhang, and Linfeng Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.20707",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xuyang Liu, Xiyan Gui, Yuchao Zhang, and Linfeng Zhang.\nMixing importance with diversity: Joint optimization for kv\ncache compression in large vision-language models. arXiv\npreprint arXiv:2510.20707, 2025. 2"
+      }
+    },
+    {
+      "id": "p24-ref22",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Video compression commander: Plug-and-pl",
+      "title": "Video compression commander: Plug-and-play inference acceleration for video large language models",
+      "authors": "Xuyang Liu, Yiyu Wang, Junpeng Ma, and Linfeng Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.14454",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xuyang Liu, Yiyu Wang, Junpeng Ma, and Linfeng Zhang.\nVideo compression commander: Plug-and-play inference ac-\nceleration for video large language models. arXiv preprint\narXiv:2505.14454, 2025."
+      }
+    },
+    {
+      "id": "p24-ref23",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Global compression commander: Plug-and-p",
+      "title": "Global compression commander: Plug-and-play inference acceleration for highresolution large vision-language models",
+      "authors": "Xuyang Liu, Ziming Wang, Yuhang Han, Yingyao Wang, Jiale Yuan, Jun Song, Bo Zheng, Linfeng Zhang, Siteng Huang, and Honggang Chen",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2501.05179",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xuyang Liu, Ziming Wang, Yuhang Han, Yingyao Wang,\nJiale Yuan, Jun Song, Bo Zheng, Linfeng Zhang, Siteng\nHuang, and Honggang Chen.\nGlobal compression com-\nmander:\nPlug-and-play inference acceleration for high-\nresolution large vision-language models.\narXiv preprint\narXiv:2501.05179, 2025."
+      }
+    },
+    {
+      "id": "p24-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Shifting ai efficiency from model-centri",
+      "title": "Shifting ai efficiency from model-centric to data-centric compression",
+      "authors": "Xuyang Liu, Zichen Wen, Shaobo Wang, Junjie Chen, Zhishan Tao, Yubo Wang, Xiangqi Jin, Chang Zou, Yiyu Wang, Chenfei Liao, Xu Zheng, Honggang Chen, Weijia Li, Xuming Hu, Conghui He, and Linfeng Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.19147",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xuyang Liu, Zichen Wen, Shaobo Wang, Junjie Chen, Zhis-\nhan Tao, Yubo Wang, Xiangqi Jin, Chang Zou, Yiyu Wang,\nChenfei Liao, Xu Zheng, Honggang Chen, Weijia Li, Xum-\ning Hu, Conghui He, and Linfeng Zhang.\nShifting ai\nefficiency from model-centric to data-centric compression.\narXiv preprint arXiv:2505.19147, 2025. 2"
+      }
+    },
+    {
+      "id": "p24-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning transferable visual models from",
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al",
+      "year": 2021,
+      "venue": "In International conference on machine learning",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya\nRamesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,\nAmanda Askell, Pamela Mishkin, Jack Clark, et al. Learning\ntransferable visual models from natural language supervi-\nsion. In International conference on machine learning, pages\n8748–8763. PmLR, 2021. 2"
+      }
+    },
+    {
+      "id": "p24-ref26",
+      "role": "cited",
+      "group": "tools",
+      "label": "Dynamicvit: Efficient vision transformer",
+      "title": "Dynamicvit: Efficient vision transformers with dynamic token sparsification",
+      "authors": "Yongming Rao, Wenliang Zhao, Benlin Liu, Jiwen Lu, Jie Zhou, and Cho-Jui Hsieh",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yongming Rao, Wenliang Zhao, Benlin Liu, Jiwen Lu, Jie\nZhou, and Cho-Jui Hsieh.\nDynamicvit: Efficient vision\ntransformers with dynamic token sparsification, 2021. 3"
+      }
+    },
+    {
+      "id": "p24-ref27",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Lmdrive: Closed-loop end-toend driving w",
+      "title": "Lmdrive: Closed-loop end-toend driving with large language models",
+      "authors": "Hao Shao, Yuxuan Hu, Letian Wang, Steven L. Waslander, Yu Liu, and Hongsheng Li",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hao Shao, Yuxuan Hu, Letian Wang, Steven L. Waslander,\nYu Liu, and Hongsheng Li. Lmdrive: Closed-loop end-to-\nend driving with large language models, 2023. 1, 3"
+      }
+    },
+    {
+      "id": "p24-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivelm: Driving with graph visual quest",
+      "title": "Drivelm: Driving with graph visual question answering",
+      "authors": "Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen, Hanxue Zhang, Chengen Xie, Jens Beißwenger, Ping Luo, Andreas Geiger, and Hongyang Li",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen,\nHanxue Zhang, Chengen Xie, Jens Beißwenger, Ping Luo,\nAndreas Geiger, and Hongyang Li. Drivelm: Driving with\ngraph visual question answering, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p24-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Kimi-vl technical report",
+      "title": "Kimi-vl technical report",
+      "authors": "Kimi Team, Angang Du, Bohong Yin, Bowei Xing, Bowen Qu, Bowen Wang, Cheng Chen, Chenlin Zhang, Chenzhuang Du, Chu Wei, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.07491",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kimi Team, Angang Du, Bohong Yin, Bowei Xing, Bowen\nQu, Bowen Wang, Cheng Chen, Chenlin Zhang, Chen-\nzhuang Du, Chu Wei, et al. Kimi-vl technical report. arXiv\npreprint arXiv:2504.07491, 2025. 1"
+      }
+    },
+    {
+      "id": "p24-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Kimi k2. 5: Visual agentic intelligence",
+      "title": "Kimi k2. 5: Visual agentic intelligence",
+      "authors": "Kimi Team, Tongtong Bai, Yifan Bai, Yiping Bao, SH Cai, Yuan Cao, Y Charles, HS Che, Cheng Chen, Guanduo Chen, et al",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2602.02276",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kimi Team, Tongtong Bai, Yifan Bai, Yiping Bao, SH Cai,\nYuan Cao, Y Charles, HS Che, Cheng Chen, Guanduo Chen,\net al. Kimi k2. 5: Visual agentic intelligence. arXiv preprint\narXiv:2602.02276, 2026. 1"
+      }
+    },
+    {
+      "id": "p24-ref31",
+      "role": "cited",
+      "group": "tools",
+      "label": "Attention is all you need",
+      "title": "Attention is all you need",
+      "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszko-\nreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia\nPolosukhin. Attention is all you need. Advances in neural\ninformation processing systems, 30, 2017. 2"
+      }
+    },
+    {
+      "id": "p24-ref32",
+      "role": "cited",
+      "group": "data",
+      "label": "Omnidrive: A holistic vision-language da",
+      "title": "Omnidrive: A holistic vision-language dataset for autonomous driving with counterfactual reasoning",
+      "authors": "Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min Shi, Nadine Chang, Jan Kautz, Ying Li, and Jose M. Alvarez",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min\nShi, Nadine Chang, Jan Kautz, Ying Li, and Jose M. Al-\nvarez. Omnidrive: A holistic vision-language dataset for au-\ntonomous driving with counterfactual reasoning, 2025. 3"
+      }
+    },
+    {
+      "id": "p24-ref33",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Token pruning in multimodal large langua",
+      "title": "Token pruning in multimodal large language models: Are we solving the right problem?",
+      "authors": "Zichen Wen, Yifeng Gao, Weijia Li, Conghui He, and Linfeng Zhang",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zichen Wen, Yifeng Gao, Weijia Li, Conghui He, and Lin-\nfeng Zhang. Token pruning in multimodal large language\nmodels: Are we solving the right problem?, 2025. 2"
+      }
+    },
+    {
+      "id": "p24-ref34",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Stop looking for important tokens in mul",
+      "title": "Stop looking for important tokens in multimodal language models: Duplication matters more",
+      "authors": "Zichen Wen, Yifeng Gao, Shaobo Wang, Junyuan Zhang, Qintong Zhang, Weijia Li, Conghui He, and Linfeng Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.11494",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zichen Wen, Yifeng Gao, Shaobo Wang, Junyuan Zhang,\nQintong Zhang, Weijia Li, Conghui He, and Linfeng\nZhang.\nStop looking for important tokens in multimodal\nlanguage models: Duplication matters more. arXiv preprint\narXiv:2502.11494, 2025. 3, 6"
+      }
+    },
+    {
+      "id": "p24-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "The devil behind the mask: An emergent s",
+      "title": "The devil behind the mask: An emergent safety vulnerability of diffusion llms",
+      "authors": "Zichen Wen, Jiashu Qu, Dongrui Liu, Zhiyuan Liu, Ruixi Wu, Yicun Yang, Xiangqi Jin, Haoyun Xu, Xuyang Liu, Weijia Li, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.11097",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zichen Wen, Jiashu Qu, Dongrui Liu, Zhiyuan Liu, Ruixi\nWu, Yicun Yang, Xiangqi Jin, Haoyun Xu, Xuyang Liu,\nWeijia Li, et al.\nThe devil behind the mask: An emer-\ngent safety vulnerability of diffusion llms. arXiv preprint\narXiv:2507.11097, 2025. 2"
+      }
+    },
+    {
+      "id": "p24-ref36",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Efficient multi-modal large language mod",
+      "title": "Efficient multi-modal large language models via progressive consistency distillation",
+      "authors": "Zichen Wen, Shaobo Wang, Yufa Zhou, Junyuan Zhang, Qintong Zhang, Yifeng Gao, Zhaorun Chen, Bin Wang, Weijia Li, Conghui He, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.00515",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zichen Wen, Shaobo Wang, Yufa Zhou, Junyuan Zhang,\nQintong Zhang, Yifeng Gao, Zhaorun Chen, Bin Wang, Wei-\njia Li, Conghui He, et al. Efficient multi-modal large lan-\nguage models via progressive consistency distillation. arXiv\npreprint arXiv:2510.00515, 2025. 2"
+      }
+    },
+    {
+      "id": "p24-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Ai for service: Proactive assistance wit",
+      "title": "Ai for service: Proactive assistance with ai glasses",
+      "authors": "Zichen Wen, Yiyu Wang, Chenfei Liao, Boxue Yang, Junxian Li, Weifeng Liu, Haocong He, Bolong Feng, Xuyang Liu, Yuanhuiyi Lyu, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.14359",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zichen Wen, Yiyu Wang, Chenfei Liao, Boxue Yang, Junx-\nian Li, Weifeng Liu, Haocong He, Bolong Feng, Xuyang\nLiu, Yuanhuiyi Lyu, et al. Ai for service: Proactive assistance\nwith ai glasses. arXiv preprint arXiv:2510.14359, 2025. 1"
+      }
+    },
+    {
+      "id": "p24-ref38",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Innovator-vl: A multimodal large languag",
+      "title": "Innovator-vl: A multimodal large language model for scientific discovery",
+      "authors": "Zichen Wen, Boxue Yang, Shuang Chen, Yaojie Zhang, Yuhang Han, Junlong Ke, Cong Wang, Yicheng Fu, Jiawang Zhao, Jiangchao Yao, et al",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2601.19325",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zichen Wen, Boxue Yang, Shuang Chen, Yaojie Zhang,\nYuhang Han, Junlong Ke, Cong Wang, Yicheng Fu, Jiawang\nZhao, Jiangchao Yao, et al.\nInnovator-vl: A multimodal\nlarge language model for scientific discovery. arXiv preprint\narXiv:2601.19325, 2026. 1"
+      }
+    },
+    {
+      "id": "p24-ref39",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Vlm-ad: End-to-end autonomous driving th",
+      "title": "Vlm-ad: End-to-end autonomous driving through vision-language model supervision",
+      "authors": "Yi Xu, Yuxin Hu, Zaiwei Zhang, Gregory P Meyer, Siva Karthik Mustikovela, Siddhartha Srinivasa, Eric M Wolff, and Xin Huang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.14446",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yi Xu, Yuxin Hu, Zaiwei Zhang, Gregory P Meyer,\nSiva Karthik Mustikovela, Siddhartha Srinivasa, Eric M\nWolff, and Xin Huang.\nVlm-ad: End-to-end autonomous\ndriving through vision-language model supervision. arXiv\npreprint arXiv:2412.14446, 2024. 1"
+      }
+    },
+    {
+      "id": "p24-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Efficientvla: Training-free acceleration",
+      "title": "Efficientvla: Training-free acceleration and compression for vision-language-action models",
+      "authors": "Yantai Yang, Yuhao Wang, Zichen Wen, Luo Zhongwei, Chang Zou, Zhipeng Zhang, Chuan Wen, and Linfeng Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.10100",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yantai Yang, Yuhao Wang, Zichen Wen, Luo Zhongwei,\nChang Zou, Zhipeng Zhang, Chuan Wen, and Linfeng\nZhang.\nEfficientvla: Training-free acceleration and com-\npression for vision-language-action models. arXiv preprint\narXiv:2506.10100, 2025. 3"
+      }
+    },
+    {
+      "id": "p24-ref41",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llm4drive: A survey of large language mo",
+      "title": "Llm4drive: A survey of large language models for autonomous driving",
+      "authors": "Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.01043",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan.\nLlm4drive:\nA survey of large language models for au-\ntonomous driving. arXiv preprint arXiv:2311.01043, 2023.\n1, 2, 3"
+      }
+    },
+    {
+      "id": "p24-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Be your own teacher: Improve the perform",
+      "title": "Be your own teacher: Improve the performance of convolutional neural networks via self distillation",
+      "authors": "Linfeng Zhang, Jiebo Song, Anni Gao, Jingwei Chen, Chenglong Bao, and Kaisheng Ma",
+      "year": 2019,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Linfeng Zhang, Jiebo Song, Anni Gao, Jingwei Chen, Chen-\nglong Bao, and Kaisheng Ma. Be your own teacher: Improve\nthe performance of convolutional neural networks via self\ndistillation. In Proceedings of the IEEE/CVF international\nconference on computer vision, pages 3713–3722, 2019. 2"
+      }
+    },
+    {
+      "id": "p24-ref43",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Sparsevlm: Visual token sparsification f",
+      "title": "Sparsevlm: Visual token sparsification for efficient visionlanguage model inference",
+      "authors": "Yuan Zhang, Chun-Kai Fan, Junpeng Ma, Wenzhao Zheng, Tao Huang, Kuan Cheng, Denis Gudovskiy, Tomoyuki Okuno, Yohei Nakata, Kurt Keutzer, and Shanghang Zhang",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yuan Zhang, Chun-Kai Fan, Junpeng Ma, Wenzhao Zheng,\nTao Huang, Kuan Cheng, Denis Gudovskiy, Tomoyuki\nOkuno, Yohei Nakata, Kurt Keutzer, and Shanghang Zhang.\nSparsevlm: Visual token sparsification for efficient vision-\nlanguage model inference, 2025. 3, 6"
+      }
+    },
+    {
+      "id": "p24-ref44",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Vision language models in autonomous dri",
+      "title": "Vision language models in autonomous driving: A survey and outlook",
+      "authors": "Xingcheng Zhou, Mingyu Liu, Ekim Yurtsever, Bare Luka Zagar, Walter Zimmer, Hu Cao, and Alois C Knoll",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles, 2024",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "Xingcheng Zhou, Mingyu Liu, Ekim Yurtsever, Bare Luka\nZagar, Walter Zimmer, Hu Cao, and Alois C Knoll. Vision\nlanguage models in autonomous driving: A survey and out-\nlook. IEEE Transactions on Intelligent Vehicles, 2024. 1\nPrune2Drive: A Plug-and-Play Framework for Accelerating Vision-Language\nModels in Autonomous Driving"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入44/44条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 44,
+    "includedReferences": 44
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

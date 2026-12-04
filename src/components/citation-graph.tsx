@@ -232,7 +232,7 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
       .force(
         "collide",
         forceCollide<PlacedCitationNode>()
-          .radius((node) => (node.role === "center" ? 40 : 18))
+          .radius((node) => (node.role === "center" ? 42 : 28))
           .iterations(2),
       )
       .force(
@@ -452,6 +452,8 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
               const color = centerNode ? "var(--graph-center)" : (colors.get(node.groupId ?? "") ?? "var(--muted-foreground)");
               const dimmed = hover && hover.id !== node.id && !centerNode && hover.id !== center?.id;
               const radius = centerNode ? 20 : 8;
+              const prefix = node.label.split(/[:：]/)[0];
+              const shortLabel = prefix.length > 2 && prefix.length <= 24 ? prefix : node.label;
               return (
                 <g
                   key={node.id}
@@ -504,7 +506,7 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
                   <circle
                     r={radius}
                     fill={color}
-                    fillOpacity={centerNode || open ? 1 : 0.62}
+                    fillOpacity={1}
                     stroke="var(--graph-canvas)"
                     strokeWidth={centerNode ? 2 : 1.5}
                     className="group-focus-visible:stroke-[var(--ring)]"
@@ -514,15 +516,15 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
                     y={centerNode ? 36 : 20}
                     textAnchor="middle"
                     fontSize={centerNode ? 13 : 11}
-                    fontWeight={centerNode ? 600 : 520}
-                    fill="currentColor"
+                    fontWeight={centerNode ? 700 : 600}
+                    fill="var(--graph-label)"
                     stroke="var(--graph-canvas)"
                     strokeWidth={4}
                     paintOrder="stroke"
                     pointerEvents="none"
                     style={{ strokeLinejoin: "round" }}
                   >
-                    {node.label}
+                    {shortLabel.length > 26 ? `${shortLabel.slice(0, 23)}…` : shortLabel}
                   </text>
                 </g>
               );
@@ -541,12 +543,13 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
             <p className="text-xs" style={{ color: hoverNode.role === "center" ? "var(--graph-center)" : colors.get(hoverNode.groupId ?? "") }}>
               {hoverNode.role === "center" ? "当前论文" : groupLabels.get(hoverNode.groupId ?? "")}
             </p>
-            <p className="mt-1 text-sm leading-5 font-medium">{hoverNode.title}</p>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">{hoverNode.authors}</p>
+            <p className="mt-1 line-clamp-3 text-sm leading-5 font-medium">{hoverNode.title}</p>
+            <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{hoverNode.authors}</p>
             <p className="text-xs leading-5 text-muted-foreground">
               {hoverNode.year} · {hoverNode.venue}
             </p>
             {hoverNode.noteZh ? <p className="mt-1.5 text-xs leading-5">{hoverNode.noteZh}</p> : null}
+            {hoverNode.source ? <p className="mt-1 text-xs text-muted-foreground">出处：原 PDF 第 {hoverNode.source.pages.join("、")} 页参考文献</p> : null}
             {canOpen(hoverNode, map.paperId) ? <p className="mt-1.5 text-xs text-translation">在文库中打开</p> : null}
           </div>
         ) : null}
@@ -583,8 +586,23 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
         ) : null}
       </div>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        直接引用 {citedCount} 篇，当前显示 {shownCount} 篇。带圈的节点可以打开文库中的论文；颜色较淡的节点不在文库里，不能跳转。
+        直接引用 {citedCount} 篇，当前显示 {shownCount} 篇。带圈的节点可以打开文库中的论文；其他节点可查看文献信息。
       </p>
+      {map.coverage ? <p className="mt-1 text-xs leading-5 text-muted-foreground">{map.coverage.noteZh}</p> : null}
+      {map.nodes.some((node) => node.source) ? (
+        <details className="mt-3 rounded-xl border border-border p-3 text-sm">
+          <summary className="cursor-pointer font-medium">查看引用条目与原文出处</summary>
+          <ul className="mt-3 space-y-3">
+            {map.nodes.filter((node) => node.role === "cited").map((node) => (
+              <li key={node.id} className="border-t border-border pt-3 first:border-0 first:pt-0">
+                <p className="font-medium">{canOpen(node, map.paperId) && node.libraryId ? <a className="underline underline-offset-4" href={`/papers/${node.libraryId}`}>{node.title}</a> : node.title}</p>
+                <p className="text-xs leading-5 text-muted-foreground">{node.authors} · {node.year} · {node.venue}</p>
+                {node.source ? <p className="mt-1 break-words text-xs leading-5 text-muted-foreground">原 PDF 第 {node.source.pages.join("、")} 页：{node.source.reference}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
       <ul className="sr-only">
         {map.nodes.map((node) => (
           <li key={node.id}>

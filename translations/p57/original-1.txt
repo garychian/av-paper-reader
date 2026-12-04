@@ -1,0 +1,49 @@
+         Unraveling the Effects of Synthetic Data on End-to-End Autonomous Driving
+
+
+                           Junhao Ge1*  Zuhong Liu1*  Longteng Fan1*  Yifan Jiang1*
+                                   Jiaqi Su1   Yiming Li2   Zhejun Zhang3   Siheng Chen1,4
+            1Shanghai Jiao Tong University  2New York University  3ETH Zurich   4Shanghai Artificial Intelligence Laboratory
+                                         1{cancaries, albert liu, michaelfan, fiona.jiang, sjq2022, sihengc}@sjtu.edu.cn
+                                           2{yimingli}@nyu.edu    3{zhejun.zhang}@vision.ee.ethz.ch
+
+                      Side Left       Front Left      Front     Front Right      Side Right     Sim Traffic Flow2025                  Simulation
+Mar                             Original
+
+                                                                                                                                                                                                               Ego23                                                                                                                                                                                                           Agent
+                                                                                                                                                                                                                                                                                   Static
+
+                           Simulation
+
+
+
+
+                            Original[cs.RO]
+                                                                                                                                                                                                               Ego
+                                                                                                                                                                                                                      Agent
+                                                                                                                                                                                                                                                                                   Static
+
+            Figure 1. SceneCrafter is a high-fidelity simulator capable of generating realistic synthetic driving data and providing an effective closed-
+            loop evaluation for end-to-end autonomous driving models. Given real-world datasets, SceneCrafter can reconstruct dynamic driving
+            scenes and incorporate interactive traffic flows to generate novel, realistic, and consistent scenarios.
+
+                          Abstract                               reliable evaluation platform and a efficient data genera-
+                                                                               tor that significantly improves end-to-end model general-
+                                                                                   ization. Our code will be released at https://github.           End-to-end (E2E) autonomous driving (AD) models require
+                                                    com/cancaries/SceneCrafter.            diverse, high-quality data to perform well across various
+            driving scenarios.  However, collecting large-scale real-
+          world data is expensive and time-consuming, making high-
+              fidelity synthetic data essential for enhancing data diver-     1. IntroductionarXiv:2503.18108v1      sity and model robustness. Existing driving simulators have     Recently, autonomous driving (AD) has gradually pro-
+             significant limitations for synthetic data generation: game-                                                                        gressed from modular paradigms [7, 16, 22, 42] to end-to-
+           engine-based simulators struggle to produce realistic sen-                                                                end models [5, 6, 9, 10, 19–21, 36, 37, 51], which learn from
+           sor data, while NeRF-based and diffusion-based methods                                                                        sensor data and ego status to plan future motion. Most end-
+           face efficiency challenges. Additionally, recent simulators                                                                        to-end models are fundamentally data-driven[52], where
+           designed for closed-loop evaluation provide limited inter-                                                                          scenario diversity and vehicle trajectory distributions plays
+           action with other vehicles, failing to simulate complex real-                                                                     a decisive role in model effectiveness. However, gathering
+          world traffic dynamics.  To address these issues, we in-                                                                             extensive, high quality and wide-coverage real data for driv-
+           troduce SceneCrafter, a realistic, interactive, and efficient                                                                        ing scenarios is not only time-consuming but also costly.
+       AD simulator based on 3D Gaussian Splatting (3DGS).                                                                  Given these constraints, generating high-fidelity, diverse
+           SceneCrafter not only efficiently generates realistic driving                                                                             synthetic data is essential for complementing real-world
+            logs across diverse traffic scenarios but also enables robust                                                                                 datasets, improving the robustness of end-to-end models.
+           closed-loop evaluation of end-to-end models. Experimen-
+              tal results demonstrate that SceneCrafter serves as both a         *These authors contributed equally to this work.

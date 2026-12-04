@@ -1,0 +1,57 @@
+Zhang, J.; Bai, S.; Wang, T.; Guo, K.; Han, K.; Rao, G.; and
+Yu, K. 2025a. Ascending the Infinite Ladder: Benchmarking
+Spatial Deformation Reasoning in Vision-Language Models.
+arXiv preprint arXiv:2507.02978.
+Zhang, J.; Wang, T.; Huang, Z.; Wu, Y.; Wu, H.; Dong-
+baiChen, D.; Song, L.; Zhang, Y.; Rao, G.; and Yu, K. 2025b.
+Sr-llm: Rethinking the structured representation in large lan-
+guage model. In Proceedings of the 63rd Annual Meeting
+of the Association for Computational Linguistics (Volume 1:
+Long Papers), 3443–3462.
+Zhang, L.; and Agrawala, M. 2023.  Adding conditional
+control to text-to-image diffusion models. arXiv preprint
+arXiv:2302.05543.
+Zhang, Y.; Ma, Z.; Ma, Y.; Han, Z.; Wu, Y.; and Tresp, V.
+2025c. Webpilot: A versatile and autonomous multi-agent
+system for web task execution with strategic exploration. In
+Proceedings of the AAAI Conference on Artificial Intelligence,
+volume 39, 23378–23386.
+Zhao, G.; Wang, X.; Zhu, Z.; Chen, X.; Huang, G.; Bao, X.;
+and Wang, X. 2024. DriveDreamer-2: LLM-Enhanced World
+Models for Diverse Driving Video Generation. arXiv preprint
+arXiv:2403.06845.
+Zheng, Z.; Peng, X.; Yang, T.; Shen, C.; Li, S.; Liu, H.; Zhou,
+Y.; Li, T.; and You, Y. 2024.  Open-Sora: Democratizing
+Efficient Video Production for All.
+
+               Method
+PM-Agent
+
+Analyzing Failure Cause.   First, we input the scene im-
+ages from six perspectives and the path planning results into
+a VLM. The model assesses potential failure reasons (fore-
+ground, background, or weather) three times and outputs the
+confidence for each category. The prompt used for this pro-
+cess is shown in part (a) of Fig. 10. A threshold of 0.8 is set;
+if the confidence surpasses this threshold, the VLM is further
+instructed to provide the specific cause under the identified
+failure category (foreground, background, or weather). The
+prompt for this process is shown in part (b) of Fig. 10.
+Generating Requirements.  After identifying the specific
+failure cause, we use an LLM to help summarize precise data
+requirements based on the identified causes. The prompt used
+for this step is shown as Fig. 11.
+Formulating Multimodal Requirements.  After obtaining
+detailed data requirements, we compare these requirements
+with the scenarios in the Nuscene dataset. For economic
+considerations, we sample five evenly spaced frames from
+each scene for comparison. First, the LLM compares the data
+requirements with all scene captions for initial screening.
+The prompt for this process is shown in part (a) of Fig. 12.
+Next, the VLM compares the data requirements with the             Figure 10: The prompt of Analyzing Failure Cause.
+images of the remaining scenes from the initial screening,
+further filtering to identify matching scenes. The prompt
+for this process is shown in part (b) of Fig. 12. Finally, we     DriveSora
+extract the captions of the matched scenes along with their
+corresponding BEV layouts to create a multimodal prompt.     ControlNet-Transformer. We illustrate the detailed frame-
+This serves as input for the downstream generation model.      work of ControlNet-Transformer in Fig. 13. To introduce

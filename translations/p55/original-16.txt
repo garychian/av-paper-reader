@@ -1,0 +1,60 @@
+      of the IEEE/CVF Winter Conference on Applications     [29] R. Gao, K. Chen, E. Xie, L. Hong, Z. Li, D.-Y. Ye-
+      of Computer Vision, pp. 910–919, 2024. 2                     ung, and Q. Xu, “Magicdrive:  Street view genera-
+                                                                        tion with diverse 3d geometry control,” arXiv preprint
+[20] H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E.                                                               arXiv:2310.02601, 2023. 3, 4, 13
+     Liong, Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and
+    O. Beijbom, “nuscenes: A multimodal dataset for au-     [30] A. Hu, L. Russell, H. Yeo, Z. Murez, G. Fedoseev,
+    tonomous driving,” in Proceedings of the IEEE/CVF         A. Kendall,  J. Shotton, and G. Corrado, “Gaia-1:
+     conference on computer vision and pattern recogni-      A generative world model for autonomous driving,”
+      tion, pp. 11621–11631, 2020. 2, 5, 7, 13, 14                   arXiv preprint arXiv:2309.17080, 2023. 3, 13
+
+[21] H. Caesar,  J. Kabzan, K.  S. Tan, W. K. Fong,     [31] L. Wen, P. Cai, D. Fu, S. Mao, and Y. Li, “Bring-
+     E. Wolff, A. Lang, L. Fletcher, O. Beijbom, and          ing diversity to autonomous vehicles: An interpretable
+     S. Omari, “nuplan: A closed-loop ml-based planning           multi-vehicle decision-making and planning frame-
+    benchmark for autonomous vehicles,” arXiv preprint          work,” in Proceedings of the 2023 International Con-
+     arXiv:2106.11810, 2021. 2, 13                                 ference on Autonomous Agents and Multiagent Sys-
+                                                                    tems, AAMAS ’23, (Richland, SC), p. 2571–2573,
+[22] P. Sun, H. Kretzschmar, X. Dotiwalla, A. Chouard,                                                                        International Foundation for Autonomous Agents and
+     V. Patnaik, P. Tsui, J. Guo, Y. Zhou, Y. Chai, B. Caine,                                                                Multiagent Systems, 2023. 3, 4
+      et al., “Scalability in perception for autonomous driv-
+      ing: Waymo open dataset,” in Proceedings of the     [32] G. Yan,  J. Pi,  J. Guo, Z. Luo, M. Dou, N. Deng,
+    IEEE/CVF conference on computer vision and pattern         Q. Huang, D. Fu, L. Wen, P. Cai, et al., “Oasim:
+     recognition, pp. 2446–2454, 2020. 2, 13                     an open and adaptive simulator based on neural
+                                                                  rendering for autonomous driving,” arXiv preprint
+[23] L. Wenl, D. Fu, S. Mao,  P. Cai, M. Dou, Y. Li,                                                               arXiv:2402.03830, 2024. 4, 13
+     and Y. Qiao, “Limsim: A long-term interactive multi-
+     scenario traffic simulator,” in 2023 IEEE 26th Interna-     [33] Z. Yang, Y. Chen, J. Wang, S. Manivasagam, W.-C.
+      tional Conference on Intelligent Transportation Sys-        Ma, A. J. Yang, and R. Urtasun, “Unisim: A neural
+     tems (ITSC), pp. 1255–1262, IEEE, 2023. 2, 4, 13              closed-loop sensor simulator,” in Proceedings of the
+                                                    IEEE/CVF Conference on Computer Vision and Pat-
+[24] D.  Krajzewicz,   J.  Erdmann,  M.  Behrisch,  and                                                                      tern Recognition, pp. 1389–1399, 2023. 4, 13
+     L. Bieker, “Recent development and applications of
+     sumo-simulation of urban  mobility,”  International     [34] Z. Wu, T. Liu, L. Luo, Z. Zhong, J. Chen, H. Xiao,
+     journal on advances in systems and measurements,          C. Hou, H. Lou, Y. Chen, R. Yang, et al., “Mars: An
+      vol. 5, no. 3&4, 2012. 2, 13                                    instance-aware, modular and realistic simulator for au-
+                                                         tonomous driving,” in CAAI International Conference
+[25] C. Gulino, J. Fu, W. Luo, G. Tucker, E. Bronstein,                                                        on Artificial Intelligence, pp. 3–15, Springer, 2023. 4
+     Y. Lu, J. Harb, X. Pan, Y. Wang, X. Chen, et al., “Way-
+    max: An accelerated, data-driven simulator for large-     [35] D. Fu, W. Lei, L. Wen, P. Cai, S. Mao, M. Dou, B. Shi,
+     scale autonomous driving research,” Advances in Neu-         and Y. Qiao, “Limsim++: A closed-loop platform for
+      ral Information Processing Systems, vol. 36, 2024. 2,          deploying multimodal llms in autonomous driving,”
+    13                                                        arXiv preprint arXiv:2402.01246, 2024. 4
+
+[26] A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and     [36] A. Blattmann, T. Dockhorn, S. Kulal, D. Mendele-
+     V. Koltun, “Carla: An open urban driving simulator,”            vitch, M. Kilian, D. Lorenz, Y. Levi, Z. English, V. Vo-
+      in Conference on robot learning, pp. 1–16, PMLR,              leti, A. Letts, et al., “Stable video diffusion: Scaling
+     2017. 2, 5, 13                                                       latent video diffusion models to large datasets,” arXiv
+                                                                     preprint arXiv:2311.15127, 2023. 4, 13
+[27] Q. Li, Z. Peng, L. Feng, Q. Zhang, Z. Xue, and
+     B. Zhou, “Metadrive:  Composing diverse driving     [37] A. Radford,  J. W. Kim, C. Hallacy, A. Ramesh,
+     scenarios for generalizable reinforcement learning,”         G. Goh, S. Agarwal, G. Sastry, A. Askell, P. Mishkin,
+    IEEE transactions on pattern analysis and machine              J. Clark, et al., “Learning transferable visual mod-
+      intelligence, vol. 45, no. 3, pp. 3461–3475, 2022.  2,            els from natural language supervision,” in Interna-
+    13                                                                tional conference on machine learning, pp. 8748–
+                                                               8763, PMLR, 2021. 4
+[28] M. Haklay and  P. Weber, “Openstreetmap:  User-
+     generated street maps,” IEEE Pervasive computing,     [38] B. Mildenhall, P. P. Srinivasan, M. Tancik, J. T. Bar-
+      vol. 7, no. 4, pp. 12–18, 2008. 2                                 ron, R. Ramamoorthi, and R. Ng, “Nerf: Representing
+
+
+                                                 16

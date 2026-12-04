@@ -1,0 +1,65 @@
+                     This WACV paper is the Open Access version, provided by the Computer Vision Foundation.
+                                 Except for this watermark, it is identical to the accepted version;
+                                the final published version of the proceedings is available on IEEE Xplore.
+
+
+
+
+  AD2: Analysis and Detection of Adversarial Threats in Visual Perception for
+                End-to-End Autonomous Driving Systems
+
+
+           Ishan Sahu1, 2,    Somnath Hazra1,    Somak Aditya1,     Soumyajit Dey1
+                   1 Indian Institute of Technology Kharagpur       2 TCS Research, India
+      {ishan.sahu@kgpian, somnathhazra@kgpian, saditya@cse, soumya@cse}.iitkgp.ac.in
+
+
+
+                 Abstract
+
+
+End-to-end autonomous driving systems have achieved
+significant progress, yet their adversarial robustness re-
+mains largely underexplored.  In this work, we conduct a
+closed-loop evaluation of state-of-the-art autonomous driv-
+ing agents under black-box adversarial threat models in
+CARLA. Specifically, we consider three representative at-
+tack vectors on the visual perception pipeline: (i) a physics-
+                                                                  Figure 1.  Illustration of an adversarial attack on the perceptionbased blur attack induced by acoustic waves, (ii) an electro-
+                                                              system and a low-latency detector to protect against the attack in
+magnetic interference attack that distorts captured images,
+                                                             an end-to-end closed system model for autonomous driving.
+and (iii) a digital attack that adds ghost objects as carefully
+crafted bounded perturbations on images. Our experiments
+on two advanced agents, Transfuser and Interfuser, reveal
+                                                               scenarios introduced by environmental perturbations or ad-severe vulnerabilities to such attacks, with driving scores
+                                                                    versarial attacks [12].dropping by up to 99% in the worst case, raising valid safety
+concerns. To help mitigate such threats, we further propose       Recent studies in machine learning have revealed the
+a lightweight Attack Detection model for Autonomous Driv-      fragility of neural networks to adversarial perturbations
+ing systems (AD2) based on attention mechanisms that cap-      [34, 36].  Addition of hardly perceptible perturbations to
+ture spatial–temporal consistency. Comprehensive experi-      inputs can lead to significant mispredictions. Similar vul-
+ments across multi-camera inputs on CARLA show that our      nerabilities have been observed in perception modules of
+detector achieves superior detection capability and compu-     autonomous vehicles, such as localization of the vehicle or
+tational efficiency compared to existing approaches.             detection of static objects [1, 5, 14, 18, 25]. However, most
+                                                              of the prior work emphasises on adversarial robustness of
+                                                      one of the subtasks and modules in isolation rather than con-
+                                                                sidering the overall end-to-end driving performance. As a
+1. Introduction
+                                                                          result, existing analyses fail to capture how perturbations
+Autonomous driving (AD) systems are rapidly progressing     propagate through the entire control pipeline and ultimately
+from research prototypes to real-world deployment. Despite      affect driving safety.
+continuous progress, road safety still faces severe risks, and       The design of AD systems have evolved from a modu-
+well-designed AD systems could reduce over 1.2 million      lar approach towards end-to-end approaches. Unlike modu-
+fatalities reported annually [39].  These systems promise      lar systems, which rely on different independently trained
+to improve transportation efficiency and reduce accidents,     modules or subsystems, end-to-end agents directly map
+yet their safety and reliability remain a fundamental con-     raw sensory inputs to control signals or trajectories [4].
+cern [7, 26]. Current deployments are typically restricted     This design enables joint optimization of perception and
+to specific locations or operating conditions, reflecting both     planning to create motion plans and then control actions
+safety issues and the unresolved technical limitations of AD     through a controller. However, the coupling of perception
+technology. A critical requirement for improving AD adop-     and decision-making also introduces new challenges: inter-
+tion is robustness: systems must perform reliably not only      nally the submodels communicate using latent features and
+under nominal conditions but also under out-of-distribution      adversarial perturbations on sensor inputs may cause non-
+
+
+
+                                                     1695

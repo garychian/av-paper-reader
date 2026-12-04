@@ -1,0 +1,1025 @@
+{
+  "paperId": "p29",
+  "title": "SearchAD: Large-Scale Rare Image Retrieval Dataset for Autonomous Driving",
+  "titleZh": "SearchAD：面向自动驾驶的大规模罕见图像检索数据集",
+  "authors": "Felix Embacher, Jonas Uhrig, Marius Cordts, Markus Enzweiler",
+  "venue": "CVPR 2026",
+  "absUrl": "https://arxiv.org/abs/2604.08008",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p29",
+      "role": "center",
+      "label": "SearchAD",
+      "title": "SearchAD: Large-Scale Rare Image Retrieval Dataset for Autonomous Driving",
+      "authors": "Felix Embacher, Jonas Uhrig, Marius Cordts, Markus Enzweiler",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p29",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "SearchAD: Large-Scale Rare Image Retrieval Dataset for Autonomous Driving\nFelix Embacher1,2,\nJonas Uhrig1,\nMarius Cordts1,\nMarkus Enzweiler2\n1Mercedes-Benz AG,\n2Institute for Intelligent Systems, Esslingen University of Applied Sciences\nFigure 1. Qualitative examples of rare object and scene annotations from the SearchAD training and validation splits. References for all\nunderlying image sources are provided in Table 2.\nAbstract\nRetrieving rare and safety-critical driving scenarios from\nlarge-scale datasets is essential for building robust au-\ntonomous driving (AD) systems. As dataset sizes continue\nto grow, the key challenge shifts from collecting more data\nto efficiently identifying the most relevant samples.\nWe introduce SearchAD, a large-scale rare image re-\ntrieval dataset for AD containing over 423k frames drawn\nfrom 11 established datasets.\nSearchAD provides high-\nquality manual annotations of more than 513k bounding\nboxes covering 90 rare categories. It specifically targets the\n“needle-in-a-haystack” problem of locating extremely rare\nclasses, with some appearing fewer than 50 times across the\nentire dataset. Unlike existing benchmarks, which focused\non instance-level retrieval, SearchAD emphasizes semantic\nimage retrieval with a well-defined data split, enabling text-\nto-image and image-to-image retrieval, few-shot learning,\nand fine-tuning of multi-modal retrieval models.\nComprehensive evaluations show that text-based meth-\nods outperform image-based ones due to stronger inher-\nent semantic grounding.\nWhile models directly align-\ning spatial visual features with language achieve the\nbest zero-shot results, and our fine-tuning baseline sig-\nnificantly improves performance, absolute retrieval ca-\npabilities remain unsatisfactory.\nWith a held-out test\nset on a public benchmark server,\nSearchAD estab-\nlishes the first large-scale dataset for retrieval-driven\ndata curation and long-tail perception research in AD:\nhttps://iis-esslingen.github.io/searchad/\n1. Introduction\nAutonomous driving (AD) systems are critically dependent\non the quality and diversity of their training data.\nThis\ndependence has only deepened with the rise of end-to-\nend driving models [10, 22, 23] and the integration of vi-\nsion–language models (VLMs) into the AD stack [14, 45,\n47]. While ever-larger datasets can improve coverage of\nreal-world variability, simply scaling data volume is insuf-\nficient and often prohibitively expensive to annotate or train\ncomprehensively. Active learning studies, however, demon-\nstrate that comparable performance can often be achieved\nwith a well-chosen subset of samples [32]. Thus, efficient\ndata curation, particularly for rare, safety-critical, and long-\ntail events, has become essential for robust and safe AD sys-\n1\narXiv:2604.08008v1  [cs.CV]  9 Apr 2026\n"
+      }
+    },
+    {
+      "id": "p29-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "RayFronts",
+      "title": "RayFronts: Openset semantic ray frontiers for online scene understanding and exploration",
+      "authors": "Omar Alama, Avigyan Bhattacharya, Haoyang He, Seungchan Kim, Yuheng Qiu, Wenshan Wang, Cherie Ho, Nikhil Keetha, and Sebastian Scherer.",
+      "year": 2025,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Omar Alama, Avigyan Bhattacharya, Haoyang He, Seungchan Kim, Yuheng Qiu, Wenshan Wang, Cherie Ho, Nikhil Keetha, and Sebastian Scherer. RayFronts: Openset semantic ray frontiers for online scene understanding and exploration. In 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 5930–5937, 2025. 7, 8, 1, 2, 3, 4, 9, 10, 11"
+      }
+    },
+    {
+      "id": "p29-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Neural codes for image retrieval",
+      "title": "Neural codes for image retrieval",
+      "authors": "Artem Babenko, Anton Slesarev, Alexandr Chigorin, and Victor Lempitsky.",
+      "year": 2014,
+      "venue": "In Proc. of the European Conf. on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Artem Babenko, Anton Slesarev, Alexandr Chigorin, and Victor Lempitsky. Neural codes for image retrieval. In Proc. of the European Conf. on Computer Vision (ECCV), pages 584–599, 2014. 7"
+      }
+    },
+    {
+      "id": "p29-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "Content-based image retrieval and the semantic gap in the deep learning era",
+      "title": "Content-based image retrieval and the semantic gap in the deep learning era",
+      "authors": "Bj¨orn Barz and Joachim Denzler.",
+      "year": 2021,
+      "venue": "In Proc. of the International Conf. on Pattern Recognition (ICPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Bj¨orn Barz and Joachim Denzler. Content-based image retrieval and the semantic gap in the deep learning era. In Proc. of the International Conf. on Pattern Recognition (ICPR), pages 245–260, 2021. 3"
+      }
+    },
+    {
+      "id": "p29-ref-4",
+      "role": "cited",
+      "group": "data",
+      "label": "EuroCity Persons",
+      "title": "EuroCity Persons: A novel benchmark for person detection in traffic scenes",
+      "authors": "Markus Braun, Sebastian Krebs, Fabian B. Flohr, and Dariu M. Gavrila.",
+      "year": 2019,
+      "venue": "IEEE Trans. on Pattern Analysis and Machine Intelligence (PAMI)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Markus Braun, Sebastian Krebs, Fabian B. Flohr, and Dariu M. Gavrila. EuroCity Persons: A novel benchmark for person detection in traffic scenes. IEEE Trans. on Pattern Analysis and Machine Intelligence (PAMI), pages 1–1, 2019. 3, 19"
+      }
+    },
+    {
+      "id": "p29-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Smooth-AP",
+      "title": "Smooth-AP: Smoothing the path towards largescale image retrieval",
+      "authors": "Andrew Brown, Weidi Xie, Vicky Kalogeiton, and Andrew Zisserman.",
+      "year": 2020,
+      "venue": "In Proc. of the European Conf. on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Andrew Brown, Weidi Xie, Vicky Kalogeiton, and Andrew Zisserman. Smooth-AP: Smoothing the path towards largescale image retrieval. In Proc. of the European Conf. on Computer Vision (ECCV), pages 677–694, 2020. 3"
+      }
+    },
+    {
+      "id": "p29-ref-6",
+      "role": "cited",
+      "group": "data",
+      "label": "nuScenes",
+      "title": "nuScenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom.",
+      "year": 2020,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom. nuScenes: A multimodal dataset for autonomous driving. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), 2020. 2, 3, 19"
+      }
+    },
+    {
+      "id": "p29-ref-7",
+      "role": "cited",
+      "group": "data",
+      "label": "SegmentMeIfYou- Can",
+      "title": "SegmentMeIfYou- Can: A benchmark for anomaly segmentation",
+      "authors": "Robin Chan, Krzysztof Lis, Svenja Uhlemeyer, Hermann Blum, Sina Honari, Roland Siegwart, Pascal Fua, Mathieu Salzmann, and Matthias Rottmann.",
+      "year": 2021,
+      "venue": "In Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Robin Chan, Krzysztof Lis, Svenja Uhlemeyer, Hermann Blum, Sina Honari, Roland Siegwart, Pascal Fua, Mathieu Salzmann, and Matthias Rottmann. SegmentMeIfYou- Can: A benchmark for anomaly segmentation. In Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks, 2021. 2"
+      }
+    },
+    {
+      "id": "p29-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Meta CLIP 2",
+      "title": "Meta CLIP 2: A worldwide scaling recipe",
+      "authors": "Yung-Sung Chuang, Yang Li, Dong Wang, Ching-Feng Yeh, Kehan Lyu, Ramya Raghavendra, James Glass, Lifei Huang, Jason Weston, Luke Zettlemoyer, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.22062",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Yung-Sung Chuang, Yang Li, Dong Wang, Ching-Feng Yeh, Kehan Lyu, Ramya Raghavendra, James Glass, Lifei Huang, Jason Weston, Luke Zettlemoyer, et al. Meta CLIP 2: A worldwide scaling recipe. arXiv preprint arXiv:2507.22062, 2025. 2, 6, 7, 8, 1, 9, 10, 11"
+      }
+    },
+    {
+      "id": "p29-ref-9",
+      "role": "cited",
+      "group": "data",
+      "label": "The Cityscapes dataset for semantic urban scene understanding",
+      "title": "The Cityscapes dataset for semantic urban scene understanding",
+      "authors": "Marius Cordts, Mohamed Omran, Sebastian Ramos, Timo Rehfeld, Markus Enzweiler, Rodrigo Benenson, Uwe Franke, Stefan Roth, and Bernt Schiele.",
+      "year": 2016,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Marius Cordts, Mohamed Omran, Sebastian Ramos, Timo Rehfeld, Markus Enzweiler, Rodrigo Benenson, Uwe Franke, Stefan Roth, and Bernt Schiele. The Cityscapes dataset for semantic urban scene understanding. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), 2016. 3, 19"
+      }
+    },
+    {
+      "id": "p29-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "DualAD",
+      "title": "DualAD: Disentangling the dynamic and static world for end-to-end driving",
+      "authors": "Simon Doll, Niklas Hanselmann, Lukas Schneider, Richard Schulz, Marius Cordts, Markus Enzweiler, and Hendrik P. A. Lensch.",
+      "year": 2024,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Simon Doll, Niklas Hanselmann, Lukas Schneider, Richard Schulz, Marius Cordts, Markus Enzweiler, and Hendrik P. A. Lensch. DualAD: Disentangling the dynamic and static world for end-to-end driving. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 14728– 14737, 2024. 1"
+      }
+    },
+    {
+      "id": "p29-ref-11",
+      "role": "cited",
+      "group": "foundation",
+      "label": "An image is worth 16x16 words",
+      "title": "An image is worth 16x16 words: Transformers for image recognition at scale",
+      "authors": "Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby.",
+      "year": 2021,
+      "venue": "In Proc. of the International Conf. on Learning Representations (ICLR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is worth 16x16 words: Transformers for image recognition at scale. In Proc. of the International Conf. on Learning Representations (ICLR), 2021. 7"
+      }
+    },
+    {
+      "id": "p29-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "The FAISS library",
+      "title": "The FAISS library",
+      "authors": "Matthijs Douze, Alexandr Guzhva, Chengqi Deng, Jeff Johnson, Gergely Szilvasy, Pierre-Emmanuel Mazar´e, Maria Lomeli, Lucas Hosseini, and Herv´e J´egou.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Big Data",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Matthijs Douze, Alexandr Guzhva, Chengqi Deng, Jeff Johnson, Gergely Szilvasy, Pierre-Emmanuel Mazar´e, Maria Lomeli, Lucas Hosseini, and Herv´e J´egou. The FAISS library. IEEE Transactions on Big Data, pages 1–17, 2025. 6, 4, 5"
+      }
+    },
+    {
+      "id": "p29-ref-13",
+      "role": "cited",
+      "group": "data",
+      "label": "The Mapillary traffic sign dataset for detection and classification on a global scale",
+      "title": "The Mapillary traffic sign dataset for detection and classification on a global scale",
+      "authors": "Christian Ertler, Jerneja Mislej, Tobias Ollmann, Lorenzo Porzi, Gerhard Neuhold, and Yubin Kuang.",
+      "year": 2020,
+      "venue": "In Proc. of the European Conf. on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Christian Ertler, Jerneja Mislej, Tobias Ollmann, Lorenzo Porzi, Gerhard Neuhold, and Yubin Kuang. The Mapillary traffic sign dataset for detection and classification on a global scale. In Proc. of the European Conf. on Computer Vision (ECCV), pages 68–84, 2020. 3, 8, 19"
+      }
+    },
+    {
+      "id": "p29-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "ORION",
+      "title": "ORION: A holistic end-toend autonomous driving framework by vision-language instructed action generation",
+      "authors": "Haoyu Fu, Diankun Zhang, Zongchuang Zhao, Jianfeng Cui, Dingkang Liang, Chong Zhang, Dingyuan Zhang, Hongwei Xie, Bing Wang, and Xiang Bai.",
+      "year": 2025,
+      "venue": "In Proc. of the IEEE International Conf. on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Haoyu Fu, Diankun Zhang, Zongchuang Zhao, Jianfeng Cui, Dingkang Liang, Chong Zhang, Dingyuan Zhang, Hongwei Xie, Bing Wang, and Xiang Bai. ORION: A holistic end-toend autonomous driving framework by vision-language instructed action generation. In Proc. of the IEEE International Conf. on Computer Vision (ICCV), 2025. 1"
+      }
+    },
+    {
+      "id": "p29-ref-15",
+      "role": "cited",
+      "group": "data",
+      "label": "Vision meets robotics",
+      "title": "Vision meets robotics: The KITTI dataset",
+      "authors": "Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel Urtasun.",
+      "year": 2013,
+      "venue": "International Journal of Robotics Research (IJRR), 32(11):1231– 1237",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel Urtasun. Vision meets robotics: The KITTI dataset. International Journal of Robotics Research (IJRR), 32(11):1231– 1237, 2013. 2, 3, 4, 19"
+      }
+    },
+    {
+      "id": "p29-ref-17",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Find your needle",
+      "title": "Find your needle: Small object image retrieval via multi-object attention optimization",
+      "authors": "Michael Green, Matan Levy, Issar Tzachor, Dvir Samuel, Nir Darshan, and Rami Ben-Ari.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.07038",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Michael Green, Matan Levy, Issar Tzachor, Dvir Samuel, Nir Darshan, and Rami Ben-Ari. Find your needle: Small object image retrieval via multi-object attention optimization. arXiv preprint arXiv:2503.07038, 2025. 2, 5"
+      }
+    },
+    {
+      "id": "p29-ref-18",
+      "role": "cited",
+      "group": "data",
+      "label": "LVIS",
+      "title": "LVIS: A dataset for large vocabulary instance segmentation",
+      "authors": "Agrim Gupta, Piotr Dollar, and Ross Girshick.",
+      "year": 2019,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Agrim Gupta, Piotr Dollar, and Ross Girshick. LVIS: A dataset for large vocabulary instance segmentation. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), 2019. 2"
+      }
+    },
+    {
+      "id": "p29-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "Pay attention to your neighbours",
+      "title": "Pay attention to your neighbours: Training-free open-vocabulary semantic segmentation",
+      "authors": "Sina Hajimiri, Ismail Ben Ayed, and Jose Dolz.",
+      "year": 2025,
+      "venue": "In Proc. of the IEEE Winter Conference on Applications of Computer Vision (WACV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Sina Hajimiri, Ismail Ben Ayed, and Jose Dolz. Pay attention to your neighbours: Training-free open-vocabulary semantic segmentation. In Proc. of the IEEE Winter Conference on Applications of Computer Vision (WACV), pages 5061–5071, 2025. 6, 7, 8, 1, 2, 3, 4, 9, 10, 11"
+      }
+    },
+    {
+      "id": "p29-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "RADIOv2.5",
+      "title": "RADIOv2.5: Improved baselines for agglomerative vision foundation models",
+      "authors": "Greg Heinrich, Mike Ranzinger, Hongxu Yin, Yao Lu, Jan Kautz, Andrew Tao, Bryan Catanzaro, and Pavlo Molchanov.",
+      "year": 2025,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Greg Heinrich, Mike Ranzinger, Hongxu Yin, Yao Lu, Jan Kautz, Andrew Tao, Bryan Catanzaro, and Pavlo Molchanov. RADIOv2.5: Improved baselines for agglomerative vision foundation models. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 22487–22497, 2025. 2, 7, 8, 1, 9, 10, 11"
+      }
+    },
+    {
+      "id": "p29-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "What matters for scalable and robust learning in end-to-end driving planners?",
+      "title": "What matters for scalable and robust learning in end-to-end driving planners?",
+      "authors": "David Holtz, Niklas Hanselmann, Simon Doll, Marius Cordts, and Bernt Schiele.",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2603.15185",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[22] David Holtz, Niklas Hanselmann, Simon Doll, Marius Cordts, and Bernt Schiele. What matters for scalable and robust learning in end-to-end driving planners? arXiv preprint arXiv:2603.15185, 2026. 1"
+      }
+    },
+    {
+      "id": "p29-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Planning-oriented autonomous driving",
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and Hongyang Li.",
+      "year": 2023,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[23] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and Hongyang Li. Planning-oriented autonomous driving. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 17853–17862, 2023. 1"
+      }
+    },
+    {
+      "id": "p29-ref-25",
+      "role": "cited",
+      "group": "foundation",
+      "label": "BLIP-2",
+      "title": "BLIP-2: Bootstrapping language-image pre-training with frozen image encoders and large language models",
+      "authors": "Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi.",
+      "year": 2023,
+      "venue": "In Proc. of the International Conf. on Machine learning (ICML)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi. BLIP-2: Bootstrapping language-image pre-training with frozen image encoders and large language models. In Proc. of the International Conf. on Machine learning (ICML), pages 19730–19742, 2023. 2, 6, 7, 8, 1, 3, 4, 5, 9, 10, 11"
+      }
+    },
+    {
+      "id": "p29-ref-26",
+      "role": "cited",
+      "group": "data",
+      "label": "CODA",
+      "title": "CODA: A real-world road corner case dataset for object detection in autonomous driving",
+      "authors": "Kaican Li, Kai Chen, Haoyu Wang, Lanqing Hong, Chaoqiang Ye, Jianhua Han, Yukuai Chen, Wei Zhang, Chunjing Xu, Dit-Yan Yeung, Xiaodan Liang, Zhenguo Li, and Hang Xu.",
+      "year": 2022,
+      "venue": "In Proc. of the European Conf. on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Kaican Li, Kai Chen, Haoyu Wang, Lanqing Hong, Chaoqiang Ye, Jianhua Han, Yukuai Chen, Wei Zhang, Chunjing Xu, Dit-Yan Yeung, Xiaodan Liang, Zhenguo Li, and Hang Xu. CODA: A real-world road corner case dataset for object detection in autonomous driving. In Proc. of the European Conf. on Computer Vision (ECCV), pages 406–423, 2022. 2, 4, 5"
+      }
+    },
+    {
+      "id": "p29-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Grounded language-image pre-training",
+      "title": "Grounded language-image pre-training",
+      "authors": "Liunian Harold Li, Pengchuan Zhang, Haotian Zhang, Jianwei Yang, Chunyuan Li, Yiwu Zhong, Lijuan Wang, Lu Yuan, Lei Zhang, Jenq-Neng Hwang, et al.",
+      "year": 2022,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Liunian Harold Li, Pengchuan Zhang, Haotian Zhang, Jianwei Yang, Chunyuan Li, Yiwu Zhong, Lijuan Wang, Lu Yuan, Lei Zhang, Jenq-Neng Hwang, et al. Grounded language-image pre-training. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 10965– 10975, 2022. 6"
+      }
+    },
+    {
+      "id": "p29-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Microsoft COCO",
+      "title": "Microsoft COCO: Common objects in context",
+      "authors": "Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Doll´ar, and C. Lawrence Zitnick.",
+      "year": 2014,
+      "venue": "In Proc. of the European Conf. on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays, Pietro Perona, Deva Ramanan, Piotr Doll´ar, and C. Lawrence Zitnick. Microsoft COCO: Common objects in context. In Proc. of the European Conf. on Computer Vision (ECCV), pages 740–755, 2014. 2, 5"
+      }
+    },
+    {
+      "id": "p29-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Grounding DINO",
+      "title": "Grounding DINO: Marrying DINO with grounded pre-training for open-set object detection",
+      "authors": "Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Qing Jiang, Chunyuan Li, Jianwei Yang, Hang Su, Jun Zhu, and Lei Zhang.",
+      "year": 2025,
+      "venue": "In Proc. of the European Conf. on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Qing Jiang, Chunyuan Li, Jianwei Yang, Hang Su, Jun Zhu, and Lei Zhang. Grounding DINO: Marrying DINO with grounded pre-training for open-set object detection. In Proc. of the European Conf. on Computer Vision (ECCV), pages 38–55, 2025. 6, 7, 8, 1, 2, 3, 4, 5, 9, 10,"
+      }
+    },
+    {
+      "id": "p29-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Large-scale long-tailed recognition in an open world",
+      "title": "Large-scale long-tailed recognition in an open world",
+      "authors": "Ziwei Liu, Zhongqi Miao, Xiaohang Zhan, Jiayun Wang, Boqing Gong, and Stella X. Yu.",
+      "year": 2019,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Ziwei Liu, Zhongqi Miao, Xiaohang Zhan, Jiayun Wang, Boqing Gong, and Stella X. Yu. Large-scale long-tailed recognition in an open world. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), 2019. 2"
+      }
+    },
+    {
+      "id": "p29-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Swin transformer",
+      "title": "Swin transformer: Hierarchical vision transformer using shifted windows",
+      "authors": "Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng Zhang, Stephen Lin, and Baining Guo.",
+      "year": 2021,
+      "venue": "In Proc. of the IEEE International Conf. on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng Zhang, Stephen Lin, and Baining Guo. Swin transformer: Hierarchical vision transformer using shifted windows. In Proc. of the IEEE International Conf. on Computer Vision (ICCV), pages 10012–10022, 2021. 7"
+      }
+    },
+    {
+      "id": "p29-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "ActiveAD",
+      "title": "ActiveAD: Planning-oriented active learning for end-to-end autonomous driving",
+      "authors": "Han Lu, Xiaosong Jia, Yichen Xie, Wenlong Liao, Xiaokang Yang, and Junchi Yan.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.02877",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Han Lu, Xiaosong Jia, Yichen Xie, Wenlong Liao, Xiaokang Yang, and Junchi Yan. ActiveAD: Planning-oriented active learning for end-to-end autonomous driving. arXiv preprint arXiv:2403.02877, 2024. 1"
+      }
+    },
+    {
+      "id": "p29-ref-33",
+      "role": "cited",
+      "group": "method",
+      "label": "Two video data sets for tracking and retrieval of out of distribution objects",
+      "title": "Two video data sets for tracking and retrieval of out of distribution objects",
+      "authors": "Kira Maag, Robin Chan, Svenja Uhlemeyer, Kamil Kowol, and Hanno Gottschalk.",
+      "year": 2022,
+      "venue": "In Proc. of the Asian Conf. on Computer Vision (ACCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Kira Maag, Robin Chan, Svenja Uhlemeyer, Kamil Kowol, and Hanno Gottschalk. Two video data sets for tracking and retrieval of out of distribution objects. In Proc. of the Asian Conf. on Computer Vision (ACCV), pages 3776–3794, 2022."
+      }
+    },
+    {
+      "id": "p29-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Introduction to Information Retrieval",
+      "title": "Introduction to Information Retrieval",
+      "authors": "Christopher D. Manning, Prabhakar Raghavan, and Hinrich Sch¨utze.",
+      "year": 2008,
+      "venue": "Cambridge University Press",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Christopher D. Manning, Prabhakar Raghavan, and Hinrich Sch¨utze. Introduction to Information Retrieval. Cambridge University Press, 2008. 5, 6, 3"
+      }
+    },
+    {
+      "id": "p29-ref-35",
+      "role": "cited",
+      "group": "data",
+      "label": "One million scenes for autonomous driving",
+      "title": "One million scenes for autonomous driving: ONCE dataset",
+      "authors": "Jiageng Mao, Niu Minzhe, ChenHan Jiang, hanxue liang, Jingheng Chen, Xiaodan Liang, Yamin Li, Chaoqiang Ye, Wei Zhang, Zhenguo Li, Jie Yu, Chunjing XU, and Hang Xu.",
+      "year": 2021,
+      "venue": "In Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Jiageng Mao, Niu Minzhe, ChenHan Jiang, hanxue liang, Jingheng Chen, Xiaodan Liang, Yamin Li, Chaoqiang Ye, Wei Zhang, Zhenguo Li, Jie Yu, Chunjing XU, and Hang Xu. One million scenes for autonomous driving: ONCE dataset. In Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks, 2021. 2"
+      }
+    },
+    {
+      "id": "p29-ref-36",
+      "role": "cited",
+      "group": "data",
+      "label": "The Mapillary Vistas dataset for semantic understanding of street scenes",
+      "title": "The Mapillary Vistas dataset for semantic understanding of street scenes",
+      "authors": "Gerhard Neuhold, Tobias Ollmann, Samuel Rota Bulo, and Peter Kontschieder.",
+      "year": 2017,
+      "venue": "In Proc. of the IEEE International Conf. on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Gerhard Neuhold, Tobias Ollmann, Samuel Rota Bulo, and Peter Kontschieder. The Mapillary Vistas dataset for semantic understanding of street scenes. In Proc. of the IEEE International Conf. on Computer Vision (ICCV), 2017. 3, 19"
+      }
+    },
+    {
+      "id": "p29-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "CLIPbased image retrieval",
+      "title": "CLIPbased image retrieval: A comparative study using ceitm evaluation",
+      "authors": "Annapurna P. Patil, Abhinav Benagi, Charith Rage, Dhanyatha Narayan, Susmitha A, and Pragya Paramita Sahu.",
+      "year": 2024,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Annapurna P. Patil, Abhinav Benagi, Charith Rage, Dhanyatha Narayan, Susmitha A, and Pragya Paramita Sahu. CLIPbased image retrieval: A comparative study using ceitm evaluation. In 2024 1st International Conference on Communications and Computer Science (InCCCS), pages 1–7, 2024."
+      }
+    },
+    {
+      "id": "p29-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Object retrieval with large vocabularies and fast spatial matching",
+      "title": "Object retrieval with large vocabularies and fast spatial matching",
+      "authors": "James Philbin, Ondrej Chum, Michael Isard, Josef Sivic, and Andrew Zisserman.",
+      "year": 2007,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] James Philbin, Ondrej Chum, Michael Isard, Josef Sivic, and Andrew Zisserman. Object retrieval with large vocabularies and fast spatial matching. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 1–8, 2007. 3"
+      }
+    },
+    {
+      "id": "p29-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Lost in quantization",
+      "title": "Lost in quantization: Improving particular object retrieval in large scale image databases",
+      "authors": "James Philbin, Ondrej Chum, Michael Isard, Josef Sivic, and Andrew Zisserman.",
+      "year": 2008,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] James Philbin, Ondrej Chum, Michael Isard, Josef Sivic, and Andrew Zisserman. Lost in quantization: Improving particular object retrieval in large scale image databases. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 1–8, 2008. 3"
+      }
+    },
+    {
+      "id": "p29-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Lost and found",
+      "title": "Lost and found: detecting small road hazards for self-driving vehicles",
+      "authors": "Peter Pinggera, Sebastian Ramos, Stefan Gehrig, Uwe Franke, Carsten Rother, and Rudolf Mester.",
+      "year": 2016,
+      "venue": "In Proc. IEEE International Conf. on Intelligent Robots and Systems (IROS)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Peter Pinggera, Sebastian Ramos, Stefan Gehrig, Uwe Franke, Carsten Rother, and Rudolf Mester. Lost and found: detecting small road hazards for self-driving vehicles. In Proc. IEEE International Conf. on Intelligent Robots and Systems (IROS), pages 1099–1106, 2016. 2, 3, 4, 16, 19"
+      }
+    },
+    {
+      "id": "p29-ref-41",
+      "role": "cited",
+      "group": "data",
+      "label": "Revisiting Oxford and Paris",
+      "title": "Revisiting Oxford and Paris: Large-scale image retrieval benchmarking",
+      "authors": "Filip Radenovi´c, Ahmet Iscen, Giorgos Tolias, Yannis Avrithis, and Ondˇrej Chum.",
+      "year": 2018,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Filip Radenovi´c, Ahmet Iscen, Giorgos Tolias, Yannis Avrithis, and Ondˇrej Chum. Revisiting Oxford and Paris: Large-scale image retrieval benchmarking. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), 2018. 2, 3"
+      }
+    },
+    {
+      "id": "p29-ref-42",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Learning transferable visual models from natural language supervision",
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever.",
+      "year": 2021,
+      "venue": "In Proc. of the International Conf. on Machine learning (ICML)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever. Learning transferable visual models from natural language supervision. In Proc. of the International Conf. on Machine learning (ICML), pages 8748– 8763, 2021. 2, 7"
+      }
+    },
+    {
+      "id": "p29-ref-43",
+      "role": "cited",
+      "group": "method",
+      "label": "AM-RADIO",
+      "title": "AM-RADIO: Agglomerative vision foundation model reduce all domains into one",
+      "authors": "Mike Ranzinger, Greg Heinrich, Jan Kautz, and Pavlo Molchanov.",
+      "year": 2024,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Mike Ranzinger, Greg Heinrich, Jan Kautz, and Pavlo Molchanov. AM-RADIO: Agglomerative vision foundation model reduce all domains into one. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 12490–12500, 2024. 7"
+      }
+    },
+    {
+      "id": "p29-ref-44",
+      "role": "cited",
+      "group": "method",
+      "label": "Faster R-CNN",
+      "title": "Faster R-CNN: Towards real-time object detection with region proposal networks",
+      "authors": "Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun.",
+      "year": 2017,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 39(6):1137–1149",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[44] Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun. Faster R-CNN: Towards real-time object detection with region proposal networks. IEEE Transactions on Pattern Analysis and Machine Intelligence, 39(6):1137–1149, 2017. 4"
+      }
+    },
+    {
+      "id": "p29-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "SimLingo",
+      "title": "SimLingo: Vision-only closed-loop autonomous driving with language-action alignment",
+      "authors": "Katrin Renz, Long Chen, Elahe Arani, and Oleg Sinavski.",
+      "year": 2025,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[45] Katrin Renz, Long Chen, Elahe Arani, and Oleg Sinavski. SimLingo: Vision-only closed-loop autonomous driving with language-action alignment. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 11993–12003, 2025. 1"
+      }
+    },
+    {
+      "id": "p29-ref-46",
+      "role": "cited",
+      "group": "data",
+      "label": "ACDC",
+      "title": "ACDC: The adverse conditions dataset with correspondences for semantic driving scene understanding",
+      "authors": "Christos Sakaridis, Dengxin Dai, and Luc Van Gool.",
+      "year": 2021,
+      "venue": "In Proc. of the IEEE International Conf. on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[46] Christos Sakaridis, Dengxin Dai, and Luc Van Gool. ACDC: The adverse conditions dataset with correspondences for semantic driving scene understanding. In Proc. of the IEEE International Conf. on Computer Vision (ICCV), pages 10765– 10775, 2021. 3, 19"
+      }
+    },
+    {
+      "id": "p29-ref-47",
+      "role": "cited",
+      "group": "foundation",
+      "label": "LMDrive",
+      "title": "LMDrive: Closed-loop end-to-end driving with large language models",
+      "authors": "Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song, Steven L. Waslander, Yu Liu, and Hongsheng Li.",
+      "year": 2024,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[47] Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song, Steven L. Waslander, Yu Liu, and Hongsheng Li. LMDrive: Closed-loop end-to-end driving with large language models. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 15120–15130, 2024. 1"
+      }
+    },
+    {
+      "id": "p29-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "BEV-TSR",
+      "title": "BEV-TSR: Text-scene retrieval in BEV space for autonomous driving",
+      "authors": "Tao Tang, Dafeng Wei, Zhengyu Jia, Tian Gao, Changwei Cai, Chengkai Hou, Peng Jia, Kun Zhan, Haiyang Sun, Fan JingChen, Yixing Zhao, Xiaodan Liang, Xianpeng Lang, and Yang Wang.",
+      "year": 2025,
+      "venue": "Proc. of the Conf. on Artificial Intelligence (AAAI), 39(7):7275–7283",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[49] Tao Tang, Dafeng Wei, Zhengyu Jia, Tian Gao, Changwei Cai, Chengkai Hou, Peng Jia, Kun Zhan, Haiyang Sun, Fan JingChen, Yixing Zhao, Xiaodan Liang, Xianpeng Lang, and Yang Wang. BEV-TSR: Text-scene retrieval in BEV space for autonomous driving. Proc. of the Conf. on Artificial Intelligence (AAAI), 39(7):7275–7283, 2025. 5"
+      }
+    },
+    {
+      "id": "p29-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "SigLIP 2",
+      "title": "SigLIP 2: Multilingual vision-language encoders with improved semantic understanding, localization, and dense features",
+      "authors": "Michael Tschannen, Alexey Gritsenko, Xiao Wang, Muhammad Ferjad Naeem, Ibrahim Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye Xia, Basil Mustafa, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.14786",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[50] Michael Tschannen, Alexey Gritsenko, Xiao Wang, Muhammad Ferjad Naeem, Ibrahim Alabdulmohsin, Nikhil Parthasarathy, Talfan Evans, Lucas Beyer, Ye Xia, Basil Mustafa, et al. SigLIP 2: Multilingual vision-language encoders with improved semantic understanding, localization, and dense features. arXiv preprint arXiv:2502.14786, 2025. 2, 6, 7, 8, 1, 9, 10, 11"
+      }
+    },
+    {
+      "id": "p29-ref-51",
+      "role": "cited",
+      "group": "data",
+      "label": "IDD",
+      "title": "IDD: A dataset for exploring problems of autonomous navigation in unconstrained environments",
+      "authors": "Girish Varma, Anbumani Subramanian, Anoop Namboodiri, Manmohan Chandraker, and C.V. Jawahar.",
+      "year": 2019,
+      "venue": "In Proc. of the IEEE Winter Conference on Applications of Computer Vision (WACV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[51] Girish Varma, Anbumani Subramanian, Anoop Namboodiri, Manmohan Chandraker, and C.V. Jawahar. IDD: A dataset for exploring problems of autonomous navigation in unconstrained environments. In Proc. of the IEEE Winter Conference on Applications of Computer Vision (WACV), pages 1743–1751, 2019. 3, 19"
+      }
+    },
+    {
+      "id": "p29-ref-52",
+      "role": "cited",
+      "group": "method",
+      "label": "Overview of the sixth text retrieval conference (trec-6)",
+      "title": "Overview of the sixth text retrieval conference (trec-6)",
+      "authors": "Ellen M. Voorhees and Donna Harman.",
+      "year": 2000,
+      "venue": "Information Processing & Management, 36(1):3–35",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[52] Ellen M. Voorhees and Donna Harman. Overview of the sixth text retrieval conference (trec-6). Information Processing & Management, 36(1):3–35, 2000. 5, 6"
+      }
+    },
+    {
+      "id": "p29-ref-53",
+      "role": "cited",
+      "group": "data",
+      "label": "Distribution-balanced loss for multi-label classification in long-tailed datasets",
+      "title": "Distribution-balanced loss for multi-label classification in long-tailed datasets",
+      "authors": "Tong Wu, Qingqiu Huang, Ziwei Liu, Yu Wang, and Dahua Lin.",
+      "year": 2020,
+      "venue": "In Proc. of the European Conf. on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[53] Tong Wu, Qingqiu Huang, Ziwei Liu, Yu Wang, and Dahua Lin. Distribution-balanced loss for multi-label classification in long-tailed datasets. In Proc. of the European Conf. on Computer Vision (ECCV), pages 162–178, 2020. 2"
+      }
+    },
+    {
+      "id": "p29-ref-54",
+      "role": "cited",
+      "group": "method",
+      "label": "CORA",
+      "title": "CORA: Adapting CLIP for open-vocabulary detection with region prompting and anchor pre-matching",
+      "authors": "Xiaoshi Wu, Feng Zhu, Rui Zhao, and Hongsheng Li.",
+      "year": 2023,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[54] Xiaoshi Wu, Feng Zhu, Rui Zhao, and Hongsheng Li. CORA: Adapting CLIP for open-vocabulary detection with region prompting and anchor pre-matching. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 7031–7040, 2023. 6"
+      }
+    },
+    {
+      "id": "p29-ref-55",
+      "role": "cited",
+      "group": "data",
+      "label": "OpenAD",
+      "title": "OpenAD: Open-world autonomous driving benchmark for 3D object detection",
+      "authors": "Zhongyu Xia, Jishuo Li, Zhiwei Lin, Xinhao Wang, Yongtao Wang, and Ming-Hsuan Yang.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.17761",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[55] Zhongyu Xia, Jishuo Li, Zhiwei Lin, Xinhao Wang, Yongtao Wang, and Ming-Hsuan Yang. OpenAD: Open-world autonomous driving benchmark for 3D object detection. arXiv preprint arXiv:2411.17761, 2024. 2, 4"
+      }
+    },
+    {
+      "id": "p29-ref-56",
+      "role": "cited",
+      "group": "data",
+      "label": "WOD-E2E",
+      "title": "WOD-E2E: Waymo open dataset for end-to-end driving in challenging long-tail scenarios",
+      "authors": "Runsheng Xu, Hubert Lin, Wonseok Jeon, Hao Feng, Yuliang Zou, Liting Sun, John Gorman, Kate Tolstaya, Sarah Tang, Brandyn White, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.26125",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[56] Runsheng Xu, Hubert Lin, Wonseok Jeon, Hao Feng, Yuliang Zou, Liting Sun, John Gorman, Kate Tolstaya, Sarah Tang, Brandyn White, et al. WOD-E2E: Waymo open dataset for end-to-end driving in challenging long-tail scenarios. arXiv preprint arXiv:2510.26125, 2025. 2"
+      }
+    },
+    {
+      "id": "p29-ref-57",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "From image descriptions to visual denotations",
+      "title": "From image descriptions to visual denotations: New similarity metrics for semantic inference over event descriptions",
+      "authors": "Peter Young, Alice Lai, Micah Hodosh, and Julia Hockenmaier.",
+      "year": 2014,
+      "venue": "Transactions of the Association for Computational Linguistics, 2:67–78",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[57] Peter Young, Alice Lai, Micah Hodosh, and Julia Hockenmaier. From image descriptions to visual denotations: New similarity metrics for semantic inference over event descriptions. Transactions of the Association for Computational Linguistics, 2:67–78, 2014. 2, 5"
+      }
+    },
+    {
+      "id": "p29-ref-58",
+      "role": "cited",
+      "group": "data",
+      "label": "BDD100K",
+      "title": "BDD100K: A diverse driving dataset for heterogeneous multitask learning",
+      "authors": "Fisher Yu, Haofeng Chen, Xin Wang, Wenqi Xian, Yingying Chen, Fangchen Liu, Vashisht Madhavan, and Trevor Darrell.",
+      "year": 2020,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[58] Fisher Yu, Haofeng Chen, Xin Wang, Wenqi Xian, Yingying Chen, Fangchen Liu, Vashisht Madhavan, and Trevor Darrell. BDD100K: A diverse driving dataset for heterogeneous multitask learning. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), 2020. 3, 4, 5, 19"
+      }
+    },
+    {
+      "id": "p29-ref-59",
+      "role": "cited",
+      "group": "method",
+      "label": "Unifying panoptic segmentation for autonomous driving",
+      "title": "Unifying panoptic segmentation for autonomous driving",
+      "authors": "Oliver Zendel, Matthias Sch¨orghuber, Bernhard Rainer, Markus Murschitz, and Csaba Beleznai.",
+      "year": 2022,
+      "venue": "In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[59] Oliver Zendel, Matthias Sch¨orghuber, Bernhard Rainer, Markus Murschitz, and Csaba Beleznai. Unifying panoptic segmentation for autonomous driving. In Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pages 21351–21360, 2022. 3, 19"
+      }
+    },
+    {
+      "id": "p29-ref-60",
+      "role": "cited",
+      "group": "method",
+      "label": "Sigmoid loss for language image pre-training",
+      "title": "Sigmoid loss for language image pre-training",
+      "authors": "Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer.",
+      "year": 2023,
+      "venue": "In Proc. of the IEEE International Conf. on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[60] Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer. Sigmoid loss for language image pre-training. In Proc. of the IEEE International Conf. on Computer Vision (ICCV), pages 11975–11986, 2023. 2, 7"
+      }
+    },
+    {
+      "id": "p29-ref-61",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Evaluation of similarity measurement for image retrieval",
+      "title": "Evaluation of similarity measurement for image retrieval",
+      "authors": "Dengsheng Zhang and Guojun Lu.",
+      "year": 2003,
+      "venue": "In International Conference on Neural Networks and Signal Processing",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "[61] Dengsheng Zhang and Guojun Lu. Evaluation of similarity measurement for image retrieval. In International Conference on Neural Networks and Signal Processing, pages 928– 931 Vol.2, 2003. 6 SearchAD: Large-Scale Rare Image Retrieval Dataset for Autonomous Driving"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入57条可定位引用。抽取候选61条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 57,
+    "totalReferences": 61
+  }
+}

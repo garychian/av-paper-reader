@@ -1,0 +1,42 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+ETHICS STATEMENT
+
+Our research builds upon publicly available autonomous driving datasets, including nuScenes and
+Waymo, to construct the nuScenesR²-6K dataset. The manual annotation process focuses exclu-
+sively on labeling contextual reasoning chains and trajectory planning scenarios, ensuring no per-
+sonally identifiable information (PII) is collected or inferred. The dataset is fully anonymized, em-
+phasizing high-level environmental and traffic dynamics while safeguarding individual privacy. We
+advocate for the responsible application of AutoDrive-R², urging stakeholders to prioritize safety,
+fairness, and transparency in deployment. Specifically, we caution against misuse in surveillance or
+discriminatory decision-making, particularly in scenarios where autonomous systems could dispro-
+portionately impact vulnerable populations. All experiments adhere to rigorous academic standards,
+with a commitment to open science: we publicly share our dataset, code, and training protocols to
+enable independent verification, ethical scrutiny, and collaborative refinement. By fostering trans-
+parency and community engagement, we aim to ensure that advancements in autonomous driving
+align with societal values and regulatory frameworks.
+
+REPRODUCIBILITY STATEMENT
+
+To ensure the full reproducibility of our findings, we have provided detailed implementation and
+methodological descriptions throughout the paper. The construction of the nuScenesR²-6K dataset,
+including its 6,000 manually annotated image-trajectory pairs and statistical properties, is described
+in Sec. 2.1 and Appendix D. The AutoDrive-R² framework, with its four-step reasoning process
+(Observation →Calculation →Logic →Reflection) and self-reflection validation mechanism, is
+thoroughly outlined in Sec. 2.2, where we also provide the structured input prompts used to generate
+chain-of-thought (CoT) data. Key components of the Group Relative Policy Optimization (GRPO)
+training algorithm, including the physics-grounded reward function, spatial alignment, vehicle dy-
+namics, and temporal smoothness criteria, are detailed in Sec.  2.3 and Appendix C. To further
+facilitate replication, we will publicly release the nuScenesR²-6K dataset, pre-trained model check-
+points, and training code upon acceptance, adhering to open scientific principles. Additionally, all
+hyperparameters, evaluation protocols, and ablation study configurations are explicitly documented
+in Appendix A, ensuring transparent and rigorous experimental validation.
+
+
+
+
+
+                                       11

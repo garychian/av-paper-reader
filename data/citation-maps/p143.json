@@ -1,0 +1,480 @@
+{
+  "paperId": "p143",
+  "title": "Distilling Vision-Language Models for Robust Traffic Sign Perception in Autonomous Vehicles",
+  "titleZh": "蒸馏视觉语言模型以实现自动驾驶中稳健的交通标志感知",
+  "authors": "Pedram MohajerAnsari, Amir Salarpour, Mert D. Pesé",
+  "venue": "IROS 2026",
+  "absUrl": "https://arxiv.org/abs/2608.08815",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p143",
+      "role": "center",
+      "label": "Distilling Vision-Language Models for Robust Traffic Sign Perception in Autonomous Vehicles",
+      "title": "Distilling Vision-Language Models for Robust Traffic Sign Perception in Autonomous Vehicles",
+      "authors": "Pedram MohajerAnsari, Amir Salarpour, Mert D. Pesé",
+      "year": 2026,
+      "venue": "IROS 2026",
+      "libraryId": "p143",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Distilling Vision-Language Models for Robust Traffic Sign Perception in\nAutonomous Vehicles\nPedram MohajerAnsari, Amir Salarpour, Mert D. Pes´e\nAbstract— Traffic sign recognition (TSR) models based on\ndeep neural networks achieve strong clean-data performance\nbut remain vulnerable to physically realizable adversarial\nattacks, including shadow perturbations, natural-light inter-\nference, and printed patches. Existing defenses often improve\nrobustness against one attack type while degrading performance\non others, and can reduce clean accuracy. We propose LAMDA\n(Language-Anchored Model for Direction Alignment), a train-\ning framework that transfers language-grounded structure into\nTSR models without using adversarial examples or adding\ninference-time overhead. LAMDA builds two fixed prototype\nbanks from VLM-generated sign descriptions and class names\nusing a frozen OpenCLIP text encoder, and uses them to\nsupervise visual features through two complementary auxiliary\nlosses during training. At inference, the adapter and prototype\nbanks are discarded, leaving a standard backbone and classifier.\nEvaluated on GTSRB and LISA across four backbones and\nthree physical attack types, LAMDA is the only method among\nten evaluated that consistently improves robustness across all\nattack–backbone–dataset combinations, with gains of up to\n+12.5 pp under shadow attacks and +13.2 pp under natural-\nlight attacks, while preserving or improving clean accuracy\nin nearly all cases. Code is available at our repository:\nhttps://github.com/pedram-mohajer/LAMDA.\nI. INTRODUCTION\nTraffic sign recognition (TSR) is a fundamental component\nof modern autonomous systems, enabling vehicles to per-\nceive and interpret traffic signs under diverse real-world con-\nditions for safe driving operation [1]. Deep neural networks\n(DNNs) have become the standard solution for this task, with\narchitectures such as ResNet [2], Swin Transformer [3], and\nViT [4] achieving impressive accuracy on standard bench-\nmarks. However, these models are vulnerable to adversarial\nexamples (AEs), subtly modified inputs designed to fool\nDNNs [5], including physically realizable perturbations such\nas strategically placed shadows [6], natural-light interfer-\nence [7], and printed patches placed directly on signs [8].\nSuch attacks pose a critical threat to TSR, where a single\nmisclassification can lead to unsafe driving decisions [9].\nVarious defense methods have been proposed to mitigate\nsuch attacks: defensive distillation reduces model sensitivity\nbut struggles to generalize across diverse perturbations [10];\ninput transformations can suppress adversarial noise but often\ndegrade clean data quality, lowering accuracy [11]; and\nPedram\nMohajerAnsari,\nAmir\nSalarpour,\nand\nMert\nD.\nPes´e\nare\nwith Clemson University, Clemson, SC, USA {pmohaje, asalarp,\nmpese}@clemson.edu\nprovable defenses, though theoretically robust, are computa-\ntionally expensive and difficult to scale [12]. Among these,\nadversarial training [13] is the most widely adopted defense,\nyet it requires adversarial examples at training time and\ntrades off clean accuracy for robustness [14], [9].\nWe introduce LAMDA (Language-Anchored Model for\nDirection Alignment), a training framework that improves\nTSR robustness against physical adversarial attacks without\nrequiring any adversarial examples during training. The\ncore idea is to use the rich semantic structure of language\nas a supervisory signal: before training begins, natural-\nlanguage descriptions of each sign class are generated using\nNVILA [15] and, together with class names, are encoded\nby a frozen OpenCLIP text encoder [16] to form two\nfixed prototype banks. A lightweight adapter attached to\nthe vision backbone projects image features into the same\nspace as these prototypes during training, creating a channel\nthrough which language-grounded supervision reaches the\nvisual representation. At inference, the adapter and prototype\nbanks are discarded entirely, leaving a standard backbone and\nclassifier with no added overhead.\nLAMDA trains the backbone with two complementary\nauxiliary losses alongside standard cross-entropy. The first\npulls image features toward the language description of\nthe correct class, anchoring visual representations to the\nappearance-level semantics of each sign. The second uses\nthe similarity between class names as soft training targets\nfor the classifier head, providing a richer supervisory signal\nthan one-hot labels. The two losses target distinct aspects\nof robustness and are stronger in combination than either is\nalone, trained entirely on clean data, with no modifications\nto the inference pipeline.\nWe evaluate LAMDA on GTSRB [17] and a 16-class\nLISA subset [18] across four backbones (ResNet-18, ResNet-\n34, Swin-T, and ViT-B/16) trained exclusively on clean\ndata with no adversarial examples at any point during\ntraining. Adversarial examples are generated against two\nfixed target models, gtsrb-cnn and lisa-cnn, under\nthree physically realizable attacks: shadow perturbations [6],\nnatural-light interference [7], and the RP2 printable patch\nattack [8]. LAMDA is the only method that improves over\nthe baseline on every evaluated attack, every backbone, and\nboth datasets simultaneously, with gains of up to +12.5 pp\nunder shadow attacks on GTSRB and +13.2 pp under natural-\nlight attacks on LISA. Clean accuracy improves in seven of\narXiv:2608.08815v1  [cs.LG]  9 Aug 2026\n"
+      }
+    },
+    {
+      "id": "p143-ref-1",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "The road ahead",
+      "title": "The road ahead: A comprehensive review of recent advances in traffic sign and lane line recognition for autonomous systems",
+      "authors": "J. S. O. Medina, J. G. M. L´azaro, A. Rass˜olkin, and M. Ibrahim",
+      "year": 2025,
+      "venue": "IEEE Open Journal of Vehicular Technology",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[1] J. S. O. Medina, J. G. M. L´azaro, A. Rass˜olkin, and M. Ibrahim, “The road ahead: A comprehensive review of recent advances in traffic sign and lane line recognition for autonomous systems,” IEEE Open Journal of Vehicular Technology, 2025."
+      }
+    },
+    {
+      "id": "p143-ref-2",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Deep residual learning for image recognition",
+      "title": "Deep residual learning for image recognition",
+      "authors": "K. He, X. Zhang, S. Ren, and J. Sun",
+      "year": 2016,
+      "venue": "in Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[2] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in Proceedings of the IEEE conference on computer vision and pattern recognition, 2016, pp. 770–778."
+      }
+    },
+    {
+      "id": "p143-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "Swin transformer",
+      "title": "Swin transformer: Hierarchical vision transformer using shifted windows",
+      "authors": "Z. Liu, Y. Lin, Y. Cao, H. Hu, Y. Wei, Z. Zhang, S. Lin, and B. Guo",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[3] Z. Liu, Y. Lin, Y. Cao, H. Hu, Y. Wei, Z. Zhang, S. Lin, and B. Guo, “Swin transformer: Hierarchical vision transformer using shifted windows,” in Proceedings of the IEEE/CVF international conference on computer vision, 2021, pp. 10 012–10 022."
+      }
+    },
+    {
+      "id": "p143-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Intriguing properties of neural networks",
+      "title": "Intriguing properties of neural networks",
+      "authors": "C. Szegedy, W. Zaremba, I. Sutskever, J. Bruna, D. Erhan, I. Goodfellow, and R. Fergus",
+      "year": 2013,
+      "venue": "arXiv preprint arXiv:1312.6199",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[5] C. Szegedy, W. Zaremba, I. Sutskever, J. Bruna, D. Erhan, I. Goodfellow, and R. Fergus, “Intriguing properties of neural networks,” arXiv preprint arXiv:1312.6199, 2013."
+      }
+    },
+    {
+      "id": "p143-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Shadows can be dangerous",
+      "title": "Shadows can be dangerous: Stealthy and effective physical-world adversarial attack by natural phenomenon",
+      "authors": "Y. Zhong, X. Liu, D. Zhai, J. Jiang, and X. Ji",
+      "year": 2022,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[6] Y. Zhong, X. Liu, D. Zhai, J. Jiang, and X. Ji, “Shadows can be dangerous: Stealthy and effective physical-world adversarial attack by natural phenomenon,” in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022, pp. 15 345–15 354."
+      }
+    },
+    {
+      "id": "p143-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Natural light can also be dangerous",
+      "title": "Natural light can also be dangerous: Traffic sign misinterpretation under adversarial natural light attacks",
+      "authors": "T.-F. Hsiao, B.-L. Huang, Z.-X. Ni, Y.-T. Lin, H.-H. Shuai, Y.-H. Li, and W.-H. Cheng",
+      "year": 2024,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[7] T.-F. Hsiao, B.-L. Huang, Z.-X. Ni, Y.-T. Lin, H.-H. Shuai, Y.-H. Li, and W.-H. Cheng, “Natural light can also be dangerous: Traffic sign misinterpretation under adversarial natural light attacks,” in 2024 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2024, pp. 3903–3912."
+      }
+    },
+    {
+      "id": "p143-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Robust physical-world attacks on deep learning visual classification",
+      "title": "Robust physical-world attacks on deep learning visual classification",
+      "authors": "K. Eykholt, I. Evtimov, E. Fernandes, B. Li, A. Rahmati, C. Xiao, A. Prakash, T. Kohno, and D. Song",
+      "year": 2018,
+      "venue": "in Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[8] K. Eykholt, I. Evtimov, E. Fernandes, B. Li, A. Rahmati, C. Xiao, A. Prakash, T. Kohno, and D. Song, “Robust physical-world attacks on deep learning visual classification,” in Proceedings of the IEEE conference on computer vision and pattern recognition, 2018, pp. 1625–1634."
+      }
+    },
+    {
+      "id": "p143-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "Countering adversarial images using input transformations",
+      "title": "Countering adversarial images using input transformations",
+      "authors": "C. Guo, M. Rana, M. Cisse, and L. Van Der Maaten",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1711.00117",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[11] C. Guo, M. Rana, M. Cisse, and L. Van Der Maaten, “Countering adversarial images using input transformations,” arXiv preprint arXiv:1711.00117, 2017."
+      }
+    },
+    {
+      "id": "p143-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "Provable defenses against adversarial examples via the convex outer adversarial polytope",
+      "title": "Provable defenses against adversarial examples via the convex outer adversarial polytope",
+      "authors": "E. Wong and Z. Kolter",
+      "year": 2018,
+      "venue": "in International conference on machine learning. PMLR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[12] E. Wong and Z. Kolter, “Provable defenses against adversarial examples via the convex outer adversarial polytope,” in International conference on machine learning. PMLR, 2018, pp. 5286–5295."
+      }
+    },
+    {
+      "id": "p143-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards deep learning models resistant to adversarial attacks",
+      "title": "Towards deep learning models resistant to adversarial attacks",
+      "authors": "A. Madry, A. Makelov, L. Schmidt, D. Tsipras, and A. Vladu",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1706.06083",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[13] A. Madry, A. Makelov, L. Schmidt, D. Tsipras, and A. Vladu, “Towards deep learning models resistant to adversarial attacks,” arXiv preprint arXiv:1706.06083, 2017."
+      }
+    },
+    {
+      "id": "p143-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Robustness may be at odds with accuracy",
+      "title": "Robustness may be at odds with accuracy",
+      "authors": "D. Tsipras, S. Santurkar, L. Engstrom, A. Turner, and A. Madry",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1805.12152",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[14] D. Tsipras, S. Santurkar, L. Engstrom, A. Turner, and A. Madry, “Robustness may be at odds with accuracy,” arXiv preprint arXiv:1805.12152, 2018."
+      }
+    },
+    {
+      "id": "p143-ref-14",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Nvila",
+      "title": "Nvila: Efficient frontier visual language models",
+      "authors": "Z. Liu, L. Zhu, B. Shi, Z. Zhang, Y. Lou, S. Yang, H. Xi, S. Cao, Y. Gu, D. Li et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.04468",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[15] Z. Liu, L. Zhu, B. Shi, Z. Zhang, Y. Lou, S. Yang, H. Xi, S. Cao, Y. Gu, D. Li et al., “Nvila: Efficient frontier visual language models,” arXiv preprint arXiv:2412.04468, 2024."
+      }
+    },
+    {
+      "id": "p143-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "Reproducible scaling laws for contrastive language-image learning",
+      "title": "Reproducible scaling laws for contrastive language-image learning",
+      "authors": "M. Cherti, R. Beaumont, R. Wightman, M. Wortsman, G. Ilharco, C. Gordon, C. Schuhmann, L. Schmidt, and J. Jitsev",
+      "year": 2023,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[16] M. Cherti, R. Beaumont, R. Wightman, M. Wortsman, G. Ilharco, C. Gordon, C. Schuhmann, L. Schmidt, and J. Jitsev, “Reproducible scaling laws for contrastive language-image learning,” in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 2023, pp. 2818–2829."
+      }
+    },
+    {
+      "id": "p143-ref-16",
+      "role": "cited",
+      "group": "data",
+      "label": "The German Traffic Sign Recognition Benchmark",
+      "title": "The German Traffic Sign Recognition Benchmark: A multi-class classification competition",
+      "authors": "J. Stallkamp, M. Schlipsing, J. Salmen, and C. Igel",
+      "year": 2011,
+      "venue": "in IEEE International Joint Conference on Neural Networks",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[17] J. Stallkamp, M. Schlipsing, J. Salmen, and C. Igel, “The German Traffic Sign Recognition Benchmark: A multi-class classification competition,” in IEEE International Joint Conference on Neural Networks, 2011, pp. 1453–1460."
+      }
+    },
+    {
+      "id": "p143-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "Zero-shot distillation for image encoders",
+      "title": "Zero-shot distillation for image encoders: how to make effective use of synthetic data",
+      "authors": "N. Popp, J. H. Metzen, and M. Hein",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.16637",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[19] N. Popp, J. H. Metzen, and M. Hein, “Zero-shot distillation for image encoders: how to make effective use of synthetic data,” arXiv preprint arXiv:2404.16637, 2024."
+      }
+    },
+    {
+      "id": "p143-ref-20",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Promptkd",
+      "title": "Promptkd: Unsupervised prompt distillation for vision-language models",
+      "authors": "Z. Li, X. Li, X. Fu, X. Zhang, W. Wang, S. Chen, and J. Yang",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[20] Z. Li, X. Li, X. Fu, X. Zhang, W. Wang, S. Chen, and J. Yang, “Promptkd: Unsupervised prompt distillation for vision-language models,” in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024, pp. 26 617–26 626."
+      }
+    },
+    {
+      "id": "p143-ref-21",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Tinyclip",
+      "title": "Tinyclip: Clip distillation via affinity mimicking and weight inheritance",
+      "authors": "K. Wu, H. Peng, Z. Zhou, B. Xiao, M. Liu, L. Yuan, H. Xuan, M. Valenzuela, X. S. Chen, X. Wang et al.",
+      "year": 2023,
+      "venue": "in Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[21] K. Wu, H. Peng, Z. Zhou, B. Xiao, M. Liu, L. Yuan, H. Xuan, M. Valenzuela, X. S. Chen, X. Wang et al., “Tinyclip: Clip distillation via affinity mimicking and weight inheritance,” in Proceedings of the IEEE/CVF International Conference on Computer Vision, 2023, pp. 21 970–21 980."
+      }
+    },
+    {
+      "id": "p143-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Clip-kd",
+      "title": "Clip-kd: An empirical study of clip model distillation",
+      "authors": "C. Yang, Z. An, L. Huang, J. Bi, X. Yu, H. Yang, B. Diao, and Y. Xu",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[22] C. Yang, Z. An, L. Huang, J. Bi, X. Yu, H. Yang, B. Diao, and Y. Xu, “Clip-kd: An empirical study of clip model distillation,” in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024, pp. 15 952–15 962."
+      }
+    },
+    {
+      "id": "p143-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Rethinking the inception architecture for computer vision",
+      "title": "Rethinking the inception architecture for computer vision",
+      "authors": "C. Szegedy, V. Vanhoucke, S. Ioffe, J. Shlens, and Z. Wojna",
+      "year": 2016,
+      "venue": "in Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[23] C. Szegedy, V. Vanhoucke, S. Ioffe, J. Shlens, and Z. Wojna, “Rethinking the inception architecture for computer vision,” in Proceedings of the IEEE conference on computer vision and pattern recognition, 2016, pp. 2818–2826."
+      }
+    },
+    {
+      "id": "p143-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Training with noise is equivalent to tikhonov regularization",
+      "title": "Training with noise is equivalent to tikhonov regularization",
+      "authors": "C. M. Bishop",
+      "year": 1995,
+      "venue": "Neural computation, vol. 7, no. 1",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[24] C. M. Bishop, “Training with noise is equivalent to tikhonov regularization,” Neural computation, vol. 7, no. 1, pp. 108–116, 1995."
+      }
+    },
+    {
+      "id": "p143-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Feature squeezing",
+      "title": "Feature squeezing: Detecting adversarial examples in deep neural networks",
+      "authors": "W. Xu, D. Evans, and Y. Qi",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1704.01155",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[26] W. Xu, D. Evans, and Y. Qi, “Feature squeezing: Detecting adversarial examples in deep neural networks,” arXiv preprint arXiv:1704.01155, 2017."
+      }
+    },
+    {
+      "id": "p143-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Contrast limited adaptive histogram equalization",
+      "title": "Contrast limited adaptive histogram equalization",
+      "authors": "K. Zuiderveld",
+      "year": 1994,
+      "venue": "in Graphics gems IV",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[27] K. Zuiderveld, “Contrast limited adaptive histogram equalization,” in Graphics gems IV, 1994, pp. 474–485."
+      }
+    },
+    {
+      "id": "p143-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Mitigating adversarial effects through randomization",
+      "title": "Mitigating adversarial effects through randomization",
+      "authors": "C. Xie, J. Wang, Z. Zhang, Z. Ren, and A. Yuille",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1711.01991",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[28] C. Xie, J. Wang, Z. Zhang, Z. Ren, and A. Yuille, “Mitigating adversarial effects through randomization,” arXiv preprint arXiv:1711.01991, 2017."
+      }
+    },
+    {
+      "id": "p143-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Certified adversarial robustness via randomized smoothing",
+      "title": "Certified adversarial robustness via randomized smoothing",
+      "authors": "J. Cohen, E. Rosenfeld, and Z. Kolter",
+      "year": 2019,
+      "venue": "in international conference on machine learning. PMLR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[29] J. Cohen, E. Rosenfeld, and Z. Kolter, “Certified adversarial robustness via randomized smoothing,” in international conference on machine learning. PMLR, 2019, pp. 1310–1320."
+      }
+    },
+    {
+      "id": "p143-ref-30",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Robustifying zero-shot vision language models by subspaces alignment",
+      "title": "Robustifying zero-shot vision language models by subspaces alignment",
+      "authors": "J. Dong, P. Koniusz, L. Feng, Y. Zhang, H. Zhu, W. Liu, X. Qu, and Y.-S. Ong",
+      "year": 2025,
+      "venue": "in Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[30] J. Dong, P. Koniusz, L. Feng, Y. Zhang, H. Zhu, W. Liu, X. Qu, and Y.-S. Ong, “Robustifying zero-shot vision language models by subspaces alignment,” in Proceedings of the IEEE/CVF International Conference on Computer Vision, 2025, pp. 21 037–21 047."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入25条可定位引用。抽取候选30条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 25,
+    "totalReferences": 30
+  }
+}

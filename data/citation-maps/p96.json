@@ -1,0 +1,463 @@
+{
+  "paperId": "p96",
+  "title": "Correcting and Quantifying Systematic Errors in 3D Box Annotations for Autonomous Driving",
+  "titleZh": "校正并量化自动驾驶三维框标注中的系统误差",
+  "authors": "Alexandre Justo Miro, Ludvig af Klinteberg, Bogdan Timus, Aron Asefaw, Ajinkya Khoche, Thomas Gustafsson, Sina Sharif Mansouri, Masoud Daneshtalab",
+  "venue": "WACV 2026",
+  "absUrl": "https://arxiv.org/abs/2601.14038",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p96",
+      "role": "center",
+      "label": "Correcting and Quantifying Systematic Errors in 3D Box Annotations for Autonomous Driving",
+      "title": "Correcting and Quantifying Systematic Errors in 3D Box Annotations for Autonomous Driving",
+      "authors": "Alexandre Justo Miro, Ludvig af Klinteberg, Bogdan Timus, Aron Asefaw, Ajinkya Khoche, Thomas Gustafsson, Sina Sharif Mansouri, Masoud Daneshtalab",
+      "year": 2026,
+      "venue": "WACV 2026",
+      "libraryId": "p96",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Correcting and Quantifying Systematic Errors in 3D Box Annotations for\nAutonomous Driving\nAlexandre Justo Miro\n1,2, Ludvig af Klinteberg\n2, Bogdan Timus1, Aron Asefaw3,\nAjinkya Khoche1,3, Thomas Gustafsson1, Sina Sharif Mansouri1, Masoud Daneshtalab2\n1 Traton Group R&D, 2 M¨alardalen University, 3 KTH Royal Institute of Technology\n1 {alexandre.justo.miro, bogdan.timus, ajinkya.khoche, thomas.gustafsson,\nsina.sharif.mansouri}@se.traton.com, 2 {ludvig.af.klinteberg, masoud.daneshtalab}@mdu.se,\n3 asefaw@kth.se\nAbstract\nAccurate ground truth annotations are critical to supervised\nlearning and evaluating the performance of autonomous ve-\nhicle systems. These vehicles are typically equipped with\nactive sensors, such as LiDAR, which scan the environ-\nment in predefined patterns. 3D box annotation based on\ndata from such sensors is challenging in dynamic scenarios,\nwhere objects are observed at different timestamps, hence\ndifferent positions. Without proper handling of this phe-\nnomenon, systematic errors are prone to being introduced\nin the box annotations. Our work is the first to discover\nsuch annotation errors in widely used, publicly available\ndatasets. Through our novel offline estimation method, we\ncorrect the annotations so that they follow physically fea-\nsible trajectories and achieve spatial and temporal consis-\ntency with the sensor data. For the first time, we define\nmetrics for this problem; and we evaluate our method on\nthe Argoverse 2, MAN TruckScenes, and our proprietary\ndatasets. Our approach increases the quality of box anno-\ntations by more than 17% in these datasets. Furthermore,\nwe quantify the annotation errors in them and find that the\noriginal annotations are misplaced by up to 2.5 m, with\nhighly dynamic objects being the most affected. Finally, we\ntest the impact of the errors in benchmarking and find that\nthe impact is larger than the improvements that state-of-\nthe-art methods typically achieve w.r.t. the previous state-\nof-the-art methods; showing that accurate annotations\nare essential for correct interpretation of performance.\nOur code is available at https://github.com/alexandre-justo-\nmiro/annotation-correction-3D-boxes.\n1. Introduction\nAccurate ground truth annotations are a cornerstone in the\ndevelopment, evaluation, and testing of autonomous driving\nsystems. Modern perception pipelines are often powered by\ndeep neural networks trained in a supervised manner and\nso rely on high-quality labeled data. Annotations are esti-\nmations of ground truth, and can be obtained in different\nways, e.g. manually by humans, via an automatic labeling\nmethod, or a combination. The error of these estimations in\nautonomous driving datasets is widely assumed to be orders\nof magnitude below the estimation error of the downstream\ntasks that are benchmarked on the annotations. However,\nthis assumption is seldom revisited, and the accuracy of an-\nnotations and their resemblance to the ground truth have\nbeen highly overlooked.\nFor object detection, typical datasets [1–6] provide\nbounding box positions at a specific reference timestamp\nwithin a 100 ms interval, i.e. annotation sample, which is\na typical scanning interval for a rotating Light Detection\nand Ranging (LiDAR) sensor. Annotation is typically done\nby fitting a 3D bounding box to the LiDAR data associated\nwith the edges of the object. However, a rotating LiDAR\nmay detect an object any time within the mentioned 100 ms\ninterval. Specifically, during 100 ms, objects can move sig-\nnificantly in highly dynamic scenarios, e.g. 3 m for a typical\nhighway speed of 30 m s−1. Hence, in general, the ground\ntruth pose of the object differs between the actual time when\nthe LiDAR detected the object and the common reference\ntime at which all boxes are annotated. This discrepancy\nmay lead to large box annotation errors. These are more\nobviously visible in multi-LiDAR datasets (see Fig. 1), but\nare present in single-LiDAR datasets as well [7].\nFor example, Fig. 1a shows a 3D box annotation in the\nArgoverse 2 [4] dataset. There, the object is moving to-\nwards the right of the image, along its x-axis. However,\nthe box is aligned with the LiDAR detections at 30 ms off-\nset w.r.t. the box annotation timestamp, hence significantly\nmore to the right than where the object really was at the\nbox annotation timestamp. In turn, Fig. 1b shows a simi-\narXiv:2601.14038v1  [cs.CV]  20 Jan 2026\n"
+      }
+    },
+    {
+      "title": "Are we ready for Autonomous Driving?",
+      "authors": "Andreas Geiger, Philip Lenz, and Raquel Urtasun",
+      "year": 2012,
+      "venue": "The KITTI Vision Benchmark Suite. In Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we\nready for Autonomous Driving? The KITTI Vision Bench-\nmark Suite. In Conference on Computer Vision and Pattern\nRecognition (CVPR), 2012. 1"
+      },
+      "id": "p96-ref-1",
+      "role": "cited",
+      "label": "Are we ready for Autonomous Driving?",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuScenes: A Multimodal Dataset for Autonomous Driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom. nuScenes: A Multi-\nmodal Dataset for Autonomous Driving. In 2020 IEEE/CVF\nConference on Computer Vision and Pattern Recognition\n(CVPR), pages 11618–11628, Seattle, WA, USA, 2020.\nIEEE."
+      },
+      "id": "p96-ref-2",
+      "role": "cited",
+      "label": "nuScenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset",
+      "authors": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aur´elien Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou, Yuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han, Jiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Ettinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang, Jonathon Shlens, Zhifeng Chen, and Dragomir Anguelov",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aur´elien\nChouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,\nYuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han,\nJiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Et-\ntinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang,\nJonathon Shlens, Zhifeng Chen, and Dragomir Anguelov.\nScalability in Perception for Autonomous Driving: Waymo\nOpen Dataset. In 2020 IEEE/CVF Conference on Computer\nVision and Pattern Recognition (CVPR), pages 2443–2451,\n2020. ISSN: 2575-7075."
+      },
+      "id": "p96-ref-3",
+      "role": "cited",
+      "label": "Scalability in Perception for Autonomous Driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Argoverse 2: Next Generation Datasets for Self-Driving Perception and Forecasting",
+      "authors": "Benjamin Wilson, William Qi, Tanmay Agarwal, John Lambert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Ratnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes, Deva Ramanan, Peter Carr, and James Hays",
+      "year": 2021,
+      "venue": "Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks (NeurIPS Datasets and Benchmarks",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Benjamin Wilson, William Qi, Tanmay Agarwal, John Lam-\nbert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Rat-\nnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes,\nDeva Ramanan, Peter Carr, and James Hays.\nArgoverse\n2: Next Generation Datasets for Self-Driving Perception\nand Forecasting.\nIn Proceedings of the Neural Informa-\ntion Processing Systems Track on Datasets and Benchmarks\n(NeurIPS Datasets and Benchmarks 2021), 2021. 1"
+      },
+      "id": "p96-ref-4",
+      "role": "cited",
+      "label": "Argoverse 2",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Zenseact Open Dataset: A large-scale and diverse multimodal dataset for autonomous driving",
+      "authors": "Mina Alibeigi, William Ljungbergh, Adam Tonderski, Georg Hess, Adam Lilja, Carl Lindstr¨om, Daria Motorniuk, Junsheng Fu, Jenny Widahl, and Christoffer Petersson",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Mina Alibeigi, William Ljungbergh, Adam Tonderski, Georg\nHess, Adam Lilja, Carl Lindstr¨om, Daria Motorniuk, Jun-\nsheng Fu, Jenny Widahl, and Christoffer Petersson. Zenseact\nOpen Dataset: A large-scale and diverse multimodal dataset\nfor autonomous driving. In 2023 IEEE/CVF International\nConference on Computer Vision (ICCV), pages 20121–\n20131, Paris, France, 2023. IEEE."
+      },
+      "id": "p96-ref-5",
+      "role": "cited",
+      "label": "Zenseact Open Dataset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "MAN TruckScenes: A multimodal dataset for autonomous trucking in diverse conditions",
+      "authors": "Felix Fent, Fabian Kuttenreich, Florian Ruch, Farija Rizwin, Stefan Juergens, Lorenz Lechermann, Christian Nissler, Andrea Perl, Ulrich Voll, Min Yan, and Markus Lienkamp",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:62062–62082",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Felix Fent, Fabian Kuttenreich, Florian Ruch, Farija Rizwin,\nStefan Juergens, Lorenz Lechermann, Christian Nissler, An-\ndrea Perl, Ulrich Voll, Min Yan, and Markus Lienkamp.\nMAN TruckScenes: A multimodal dataset for autonomous\ntrucking in diverse conditions. Advances in Neural Informa-\ntion Processing Systems, 37:62062–62082, 2024. 1"
+      },
+      "id": "p96-ref-6",
+      "role": "cited",
+      "label": "MAN TruckScenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "HiMo: High-Speed Objects Motion Compensation in Point Cloud",
+      "authors": "Robotics, Perception and Learning @KTH",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Robotics,\nPerception\nand\nLearning\n@KTH.\nHiMo:\nHigh-Speed\nObjects\nMotion\nCompen-\nsation\nin\nPoint\nCloud,\n2024.\nAvailable\nfrom\nhttps://www.youtube.com/watch?v=6eXc6zoQk-4. 1"
+      },
+      "id": "p96-ref-7",
+      "role": "cited",
+      "label": "HiMo",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Addressing Data Annotation Challenges in Multiple Sensors: A Solution for Scania Collected Datasets",
+      "authors": "Ajinkya Khoche, Aron Asefaw, Alejandro Gonz´alez, Bogdan Timus, Sina Sharif Mansouri, and Patric Jensfelt",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Ajinkya Khoche, Aron Asefaw, Alejandro Gonz´alez, Bog-\ndan Timus, Sina Sharif Mansouri, and Patric Jensfelt. Ad-\ndressing Data Annotation Challenges in Multiple Sensors: A\nSolution for Scania Collected Datasets. In 2024 European\nControl Conference (ECC), pages 1032–1038, 2024. 3"
+      },
+      "id": "p96-ref-8",
+      "role": "cited",
+      "label": "Addressing Data Annotation Challenges in Multiple Sensors",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "HiMo: High-Speed Objects Motion Compensation in Point Cloud",
+      "authors": "Qingwen Zhang, Ajinkya Khoche, Yi Yang, Li Ling, Sharif Mansouri Sina, Olov Andersson, and Patric Jensfelt",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.00803",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Qingwen Zhang, Ajinkya Khoche, Yi Yang, Li Ling,\nSharif Mansouri Sina, Olov Andersson, and Patric Jensfelt.\nHiMo: High-Speed Objects Motion Compensation in Point\nCloud. arXiv preprint arXiv:2503.00803, 2025. 3"
+      },
+      "id": "p96-ref-9",
+      "role": "cited",
+      "label": "HiMo",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multiple object tracking: A literature review",
+      "authors": "Wenhan Luo, Junliang Xing, Anton Milan, Xiaoqin Zhang, Wei Liu, and Tae-Kyun Kim",
+      "year": 2021,
+      "venue": "Artificial intelligence, 293:103448",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Wenhan Luo, Junliang Xing, Anton Milan, Xiaoqin Zhang,\nWei Liu, and Tae-Kyun Kim. Multiple object tracking: A\nliterature review. Artificial intelligence, 293:103448, 2021."
+      },
+      "id": "p96-ref-10",
+      "role": "cited",
+      "label": "Multiple object tracking",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p96-ref-11",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] X. Rong Li and V.P. Jilkov. Survey of maneuvering target\ntracking. Part I. Dynamic models.\nIEEE Transactions on\nAerospace and Electronic Systems, 39(4):1333–1364, 2003."
+      },
+      "title": "Survey of maneuvering target tracking. Part I. Dynamic models",
+      "authors": "X. Rong Li and V.P. Jilkov",
+      "year": 2003,
+      "venue": "IEEE Transactions on Aerospace and Electronic Systems, 39(4):1333–1364",
+      "label": "Survey of maneuvering target tracking. Part I. Dynamic models",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Comparison and evaluation of advanced motion models for vehicle tracking",
+      "authors": "Robin Schubert, Eric Richter, and Gerd Wanielik",
+      "year": 2008,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Robin Schubert, Eric Richter, and Gerd Wanielik. Compar-\nison and evaluation of advanced motion models for vehicle\ntracking. In 2008 11th International Conference on Informa-\ntion Fusion, pages 1–6, 2008. 3"
+      },
+      "id": "p96-ref-12",
+      "role": "cited",
+      "label": "Comparison and evaluation of advanced motion models for vehicle tracking",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Derivation of the discrete-time constant turn rate and acceleration motion model",
+      "authors": "Daniel Svensson",
+      "year": 2019,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Daniel Svensson. Derivation of the discrete-time constant\nturn rate and acceleration motion model.\nIn 2019 Sensor\nData Fusion: Trends, Solutions, Applications (SDF), pages\n1–5, 2019. 3, 4"
+      },
+      "id": "p96-ref-13",
+      "role": "cited",
+      "label": "Derivation of the discrete-time constant turn rate and acceleration motion model",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Modeling and control of articulated vehicles",
+      "authors": "Chieh Chen and Masayoshi Tomizuka",
+      "year": 1997,
+      "venue": "UC Berkeley: California Partners for Advanced Transportation Technology",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Chieh Chen and Masayoshi Tomizuka. Modeling and control\nof articulated vehicles. UC Berkeley: California Partners for\nAdvanced Transportation Technology, 1997. 3"
+      },
+      "id": "p96-ref-14",
+      "role": "cited",
+      "label": "Modeling and control of articulated vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Metaheuristics: from design to implementation",
+      "authors": "El-Ghazali Talbi",
+      "year": 2009,
+      "venue": "John Wiley & Sons",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] El-Ghazali Talbi. Metaheuristics: from design to implemen-\ntation. John Wiley & Sons, 2009. 3"
+      },
+      "id": "p96-ref-15",
+      "role": "cited",
+      "label": "Metaheuristics",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "“Direct Search” Solution of Numerical and Statistical Problems",
+      "authors": "Robert Hooke and Terry A Jeeves",
+      "year": 1961,
+      "venue": "Journal of the ACM (JACM), 8(2):212–229",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Robert Hooke and Terry A Jeeves. “Direct Search” Solution\nof Numerical and Statistical Problems. Journal of the ACM\n(JACM), 8(2):212–229, 1961. 3, 6"
+      },
+      "id": "p96-ref-16",
+      "role": "cited",
+      "label": "“Direct Search” Solution of Numerical and Statistical Problems",
+      "group": "method",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Handbook of Genetic Algorithms",
+      "authors": "Lawrence Davis",
+      "year": 1991,
+      "venue": "Thomson Publishing Group",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Lawrence Davis. Handbook of Genetic Algorithms. Thom-\nson Publishing Group, 1991. 3"
+      },
+      "id": "p96-ref-17",
+      "role": "cited",
+      "label": "Handbook of Genetic Algorithms",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A new optimizer using particle swarm theory",
+      "authors": "Russell Eberhart and James Kennedy",
+      "year": 1995,
+      "venue": "MHS’95. Proceedings of the sixth international symposium on micro machine and human science",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Russell Eberhart and James Kennedy. A new optimizer us-\ning particle swarm theory. In MHS’95. Proceedings of the\nsixth international symposium on micro machine and human\nscience, pages 39–43. IEEE, 1995. 3"
+      },
+      "id": "p96-ref-18",
+      "role": "cited",
+      "label": "A new optimizer using particle swarm theory",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "2D visual area coverage and path planning coupled with camera footprints",
+      "authors": "Sina Sharif Mansouri, Christoforos Kanellakis, George Georgoulas, Dariusz Kominiak, Thomas Gustafsson, and George Nikolakopoulos",
+      "year": 2018,
+      "venue": "Control Engineering Practice, 75:1–16",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Sina Sharif Mansouri, Christoforos Kanellakis, George\nGeorgoulas, Dariusz Kominiak, Thomas Gustafsson, and\nGeorge Nikolakopoulos. 2D visual area coverage and path\nplanning coupled with camera footprints. Control Engineer-\ning Practice, 75:1–16, 2018. 3"
+      },
+      "id": "p96-ref-19",
+      "role": "cited",
+      "label": "2D visual area coverage and path planning coupled with camera footprints",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p96-ref-20",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Clinical and Laboratory Standards Institute. Protocols for de-\ntermination of limits of detection and limits of quantitation;\napproved guideline. EP17-A, 2004. 6"
+      },
+      "title": "Protocols for determination of limits of detection and limits of quantitation; approved guideline",
+      "authors": "Clinical and Laboratory Standards Institute",
+      "year": 2004,
+      "venue": "EP17-A",
+      "label": "Protocols for determination of limits of detection and limits of quantitation; a",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "id": "p96-ref-21",
+      "role": "cited",
+      "group": "tool",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] J. Blank and K. Deb. pymoo: Multi-Objective Optimization\nin Python. IEEE Access, 8:89497–89509, 2020. Available\nfrom https://pymoo.org/. 6"
+      },
+      "title": "pymoo: Multi-Objective Optimization in Python",
+      "authors": "J. Blank and K. Deb",
+      "year": 2020,
+      "venue": "IEEE Access, 8:89497–89509",
+      "label": "pymoo",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "VoxelNeXt: Fully Sparse VoxelNet for 3D Object Detection and Tracking",
+      "authors": "Yukang Chen, Jianhui Liu, Xiangyu Zhang, Xiaojuan Qi, and Jiaya Jia",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Yukang Chen, Jianhui Liu, Xiangyu Zhang, Xiaojuan Qi, and\nJiaya Jia. VoxelNeXt: Fully Sparse VoxelNet for 3D Object\nDetection and Tracking. In Proceedings of the IEEE/CVF\nconference on Computer Vision and Pattern Recognition,\npages 21674–21683, 2023. 7"
+      },
+      "id": "p96-ref-22",
+      "role": "cited",
+      "label": "VoxelNeXt",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p96-ref-23",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Argoverse 2. Argoverse 2 User Guide: 3D Object Detection Task - Metrics, 2021. Available from https://argoverse.github.io/user-guide/tasks/3d object detection#metrics.html. 7"
+      },
+      "title": "Argoverse 2 User Guide: 3D Object Detection Task - Metrics",
+      "authors": "Argoverse 2",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "label": "Argoverse 2 User Guide",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Super Sparse 3D Object Detection",
+      "authors": "Lue Fan, Yuxue Yang, Feng Wang, Naiyan Wang, and Zhaoxiang Zhang",
+      "year": 2023,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(10):12490–12505",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[24] Lue Fan, Yuxue Yang, Feng Wang, Naiyan Wang, and\nZhaoxiang Zhang. Super Sparse 3D Object Detection. IEEE\nTransactions on Pattern Analysis and Machine Intelligence,\n45(10):12490–12505, 2023. 7"
+      },
+      "id": "p96-ref-24",
+      "role": "cited",
+      "label": "Super Sparse 3D Object Detection",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 24,
+    "includedReferences": 24,
+    "noteZh": "参考文献区检测到24条，纳入24条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

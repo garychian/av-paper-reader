@@ -1,0 +1,47 @@
+    (a) Cross:Straight-Straight      (b) Cross:Straight-Left       (c) Cross:Opposite Lane          (d) Cross:Chaos           (e) Merge:Straight-Right
+
+
+
+
+
+     (f) Merge:Neighbor Lane       (g) Merge:Left-Right          (h) Merge:Highway          (i) Change:Right-Straight         (j) Change:Highway
+
+Figure 4. The 10 types of scenarios in the proposed InterDrive benchmark. These scenarios evaluate the three key skills in handling
+interaction among nearby vehicles, including going cross intersections (a-d), lane merging (e-h), and lane changing (i-j).
+
+Route Completion (RC)  is the percentage of the  total     proposed InterDrive Benchmark, compared to other ad-
+planned route distance completed by the under-test vehicles.     vanced closed-loop driving baselines, including TCP [34],
+Infraction Score (IS) starts at 1.0 for each task and reduced   VAD [4], UniAD [3], CoDriving [8], and another VLM-
+with collisions by a predefined discount factor, evaluating     based method, LMDrive [27]. To prove the necessity of ne-
+all test vehicles safety perfeomance.                              gotiation, we build the Rule-based method on traffic norms
+Driving Score (DS) serves as the primary ranking metric,     as comparison.  Optimization-based cooperative planning
+and is calculated as the product of Route Completion and     methods are not compared due to being closed-source or
+Infraction Score, capturing both task progress and safety.      on other platform. The table shows the overall score un-
+Success Rate (SR) is the percentage of tasks completed with     der InterDrive and separate performance for InterDrive-IC,
+a full-mark Driving Score, reflecting the consistency of the     InterDrive-LM and InterDrive-LC. CoLMDriver achieves
+system to achieve reliable driving performance.           SOTA performance on driving score(DS) across all inter-
+These metrics collectively provide a comprehensive view of      active scenarios due to its language negotiation capabil-
+navigation performance in multi-vehicle driving scenarios.        ity, outperforming other baselines by at least 10.15% in
+                                                   DS. The three cooperative driving methods all outperform
+6. Experiments                                             single-agent driving approaches, demonstrating the effec-
+                                                                 tiveness of cooperation in conflict resolution. Other base-6.1. Experimental Settings
+                                                                     lines face challenges such as target recognition issues, lead-
+We implement and evaluate our method on the CARLA     ing to lower route completion(RC), or collision incidents
+simulator of version 0.9.10.1 [30].  The simulation fre-     due to the lack of negotiation, resulting in low infraction
+quency is set to 5 Hz for all experiments except real-time ab-      scores(IS). TCP achieves a relatively high driving score but
+lation. For the low-level pipeline in the CoLMDriver frame-      struggles with a low success rate (SR), indicating frequent
+work, we deploy PointPillars [44] to encode point clouds.      collisions among scenes. LMDrive benefits from its multi-
+We use Lora finetuning [45] for InternVL2-4B [46] as the     view, multimodal input and LLM capability, achieving a
+VLM intention planner and Qwen2.5-3B [47] as the LLM     high infraction score, but encounters challenges in driving
+negotiator, for both accuracy and efficiency consideration.      interruption where two cars come to a stop due to close
+For the intention-waypoints translator, we use an embed-     proximity, each yielding to the other without progressing.
+ding size of 256 and a medium feature size of 256 as well,     Both intention-conflict collisions and dual-yielding issues
+with 20 output waypoints at 5 Hz.                           can be resolved through language negotiation.
+                                                    Consensus Convergence.  Fig. 5 presents the negotiation
+6.2. Quantitative Results of Closed-loop driving
+                                                                 quality score distribution of the evaluator for system with or
+Performance in Highly Interaction Traffic Scenarios.     without critic feedback. When the LLM updates its nego-
+Tab. 1 presents CoLMDriver’s driving performance in our      tiation messages based on conversation alone, the negotia-
+
+
+                                                 7

@@ -1,0 +1,14 @@
+       time          weather        environment
+
+nuScenes
+
+
+Waymo
+
+Argoverse2
+
+Opendv-Youtube
+
+
+
+       Figure 8. Statistical Analysis of time, weather, and environment in text descriptions on four datasets.

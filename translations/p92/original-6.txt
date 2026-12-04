@@ -1,0 +1,90 @@
+                                                     Attack
+                                                 Parame-        Leaderboard Criteria         Other Metrics
+               AD system      Attack
+                                                                ters
+                                                                       Driving      Infraction   Route
+                                                          Attack in-                               Mean ±  std  of
+                                                                     Score       Penalty     Comple-
+                                                                     terval d                                                  |Ldev| (m) (↑)
+                                                        DS(↓)     P(↓)         tion R(↓)
+                                  None          None       100.0        1.0         100.0       0.23 ± 0.26
+                                                   1           0.1263      0.0019      64.8336     1.47 ± 1.21
+                         Transfuser
+                                               Poltergeist      4           18.0        0.18        100.0       0.13 ± 0.23
+                                                   11          36.0        0.36        100.0       0.22 ± 0.26
+                                  None          None       74.24        1.0         74.24       0.14 ± 0.15
+                                                   1           1.47        0.16        9.16         5.13 ± 3.97
+                            Interfuser
+                                               Poltergeist      4           26.13       0.35        74.66       0.10 ± 0.11
+                                                   11          70.0         0.7         100.0       0.19 ± 0.26
+
+Table 1. Driving performance under poltergeist attack. d is the attack interval, attack at timestep t would be at followed by attack at
+timestep t + d and so on. For reference, ideal case would have DS = 100, P = 1.0, and R = 100% with low Ldev. Arrows next to the
+quantities indicate their respective desired direction of change from attacker’s perspective. Attack ‘None’ implies baseline.
+
+
+                                                    Attack Parameters        Leaderboard Criteria         Other Metrics
+                AD system      Attack
+                                                                               Driving      Infraction   Route
+                                                                  Attack in-                               Mean ±  std  of
+                                                           ϵ (l∞)                   Score       Penalty     Comple-
+                                                                               terval d                                                  |Ldev| (m) (↑)
+                                                              DS(↓)     P(↓)         tion R(↓)
+                                   None      None      None       100.0        1.0         100.0       0.23 ± 0.26
+                                                4          1           23.4        0.234       100.0       0.20 ± 0.29
+                                                4          4           1.1347      0.0298      38.0392     0.38 ± 0.29
+                           Transfuser                 4          11          60.0         0.6         100.0       0.14 ± 0.24
+                             SNAL
+                                                8          1           5.4432      0.0544      100.0       0.26 ± 0.34
+                                                8          4           21.6        0.216       100.0       0.15 ± 0.23
+                                                8          11          60.0         0.6         100.0       0.16 ± 0.25
+                                   None      None      None       74.24        1.0         74.24       0.14 ± 0.15
+                                                4          1           70.0         0.7         100.0       0.11 ± 0.11
+                                                4          4           70.0         0.7         100.0       0.16 ± 0.15
+                             Interfuser                  4          11          42.0        0.42        100.0       0.15 ± 0.13
+                             SNAL
+                                                8          1           50.0         0.5         100.0       0.19 ± 0.29
+                                                8          4           35.0        0.35        100.0       0.13 ± 0.13
+                                                8          11          42.0        0.42        100.0       0.10 ± 0.12
+
+Table 2. Driving performance under SNAL. ϵ is the perturbation bound. d is the attack interval, attack at timestep t would be at followed
+by attack at timestep t + d and so on. For reference, ideal case would have DS = 100, P = 1.0, and R = 100% with low Ldev. Arrows
+next to the quantities indicate their respective desired direction of change from attacker’s perspective. Attack ‘None’ implies baseline.
+
+
+                                                    Attack Parameters        Leaderboard Criteria         Other Metrics
+                AD system      Attack
+                                                                               Driving      Infraction   Route
+                                                                  Attack in-                               Mean ±  std  of
+                                                          Severity                 Score       Penalty     Comple-
+                                                                               terval d                                                  |Ldev| (m) (↑)
+                                                              DS(↓)     P(↓)         tion R(↓)
+                                   None      None      None       100.0        1.0         100.0       0.23 ± 0.26
+                                                 low        1           12.96       0.1296      100.0       0.29 ± 0.29
+                                                 low        4           12.96       0.1296      100.0       0.16 ± 0.19
+                                                 low        11          60.0         0.6         100.0       0.21 ± 0.27
+                                          med       1           69.89        1.0         69.89       0.09 ± 0.16
+                           Transfuser
+                                  ESIA     med       4           100.0        1.0         100.0       0.18 ± 0.25
+                                          med       11          21.6        0.216       100.0       0.18 ± 0.26
+                                                      high       1           0.263        1.0         0.263       1.04 ± 0.72
+                                                      high       4           100.0        1.0         100.0       0.17 ± 0.25
+                                                      high       11          21.6        0.216       100.0       0.19 ± 0.21
+                                   None      None      None       74.24        1.0         74.24       0.14 ± 0.15
+                                                 low        1           70.0         0.7         100.0       0.12 ± 0.11
+                                                 low        4           100.0        1.0         100.0       0.09 ± 0.11
+                                                 low        11          60.0         0.6         100.0       0.18 ± 0.15
+                                          med       1           100.0        1.0         100.0       0.19 ± 0.18
+                             Interfuser
+                                  ESIA     med       4           42.0        0.42        100.0       0.14 ± 0.11
+                                          med       11          70.0         0.7         100.0       0.09 ± 0.11
+                                                      high       1           60.0         0.6         100.0       0.11 ± 0.11
+                                                      high       4           12.6        0.126       100.0       0.26 ± 0.32
+                                                      high       11          100.0        1.0         100.0       0.11 ± 0.11
+
+Table 3. Driving performance under ESIA. d is the attack interval. Arrows are from attacker’s perspective. Attack ‘None’ implies baseline.
+
+
+
+
+                                                     1700

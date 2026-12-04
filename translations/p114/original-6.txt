@@ -1,0 +1,93 @@
+0°
+45°
+90°
+135°
+180°
+225°
+270°
+315°
+25m
+50m
+70m
+0.0%
+1.7%
+3.4%
+(a) Vehicle
+0°
+45°
+90°
+135°
+180°
+225°
+270°
+315°
+25m
+50m
+70m
+0.0%
+5.0%
+10.0%
+(b) Bike
+0°
+45°
+90°
+135°
+180°
+225°
+270°
+315°
+25m
+50m
+70m
+0.0%
+0.8%
+1.6%
+(c) Pedestrian
+Figure 7. Distribution of annotated object locations. Locations are shown in polar coordinates relative to the RSU TOP sensor.
+(a) Length (m)
+(b) Width (m)
+(c) Height (m)
+0°
+45°
+90°
+135°
+180°
+225°
+270°
+315°
+5% 10%
+17%
+(d) Yaw Angle
+Figure 8. Distribution of bounding box dimensions and yaw angles. Vehicles exhibit a wide range of sizes.
+Figure 9. Distribution of track lengths. The peak at 30 seconds
+corresponds to static objects.
+receive messages from the RSU to enhance their detection
+capabilities. The objective is to detect all objects in a region
+of interest that are visible to either the CAV or the RSU.
+The differences between this task and Collaborative Ob-
+ject Detection are twofold. First, there is no communica-
+tion among connected vehicles in this task, making it simi-
+lar to Vehicle-to-Infrastructure (V2I) detection [38, 45, 48].
+Second, instead of having a single model shared among
+all connected agents like prior works on V2I collaboration,
+we have one model for the CAVs and another independent
+model for the RSU. This introduces a different challenge,
+as the CAV’s model must adapt to messages from the RSU,
+which may contain domain gaps due to differences in model
+architecture, types of LiDAR, and viewpoints.
+0
+5
+10
+15
+20
+25
+30
+35
+40
+Time Step
+Figure 10.
+Visualization of object tracks in Mixed Signals.
+Dynamic objects display smooth trajectories, while static objects
+maintain consistent poses over time, highlighting the high quality
+of our annotations.
+6

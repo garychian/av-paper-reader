@@ -1,0 +1,589 @@
+{
+  "batch": 1,
+  "status": "completed-with-explicit-omissions",
+  "papers": [
+    {
+      "paperId": "p24",
+      "status": "complete",
+      "includedReferences": 44,
+      "totalReferences": 44,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p140",
+      "status": "complete",
+      "includedReferences": 30,
+      "totalReferences": 30,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p35",
+      "status": "complete",
+      "includedReferences": 44,
+      "totalReferences": 44,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p27",
+      "status": "complete",
+      "includedReferences": 63,
+      "totalReferences": 63,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p4",
+      "status": "partial",
+      "includedReferences": 63,
+      "totalReferences": 68,
+      "omissions": [
+        {
+          "reference": 16,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              9
+            ],
+            "reference": "Lukas Hoyer, Dengxin Dai, Haoran Wang, and Luc Van\nGool. Mic: Masked image consistency for context-enhanced\ndomain adaptation. 2, 4"
+          }
+        },
+        {
+          "reference": 27,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              10
+            ],
+            "reference": "Zhenyu Li, Zehui Chen, Ang Li, Liangji Fang, Qinhong\nJiang, Xianming Liu, and Junjun Jiang. Unsupervised do-\nmain adaptation for monocular 3d object detection via self-\ntraining. In European Conference on Computer Vision, pages\n245–262. 4"
+          }
+        },
+        {
+          "reference": 28,
+          "reason": "作者、题名或年份边界未能可靠解析",
+          "source": {
+            "pages": [
+              10
+            ],
+            "reference": "Zhengyin Liang, Hui Yin, Min Liang, Qianqian Du, Ying\nYang, and Hua Huang. Unidxmd: Towards unified represen-\ntation for cross-modal unsupervised domain adaptation in 3d\nsemantic segmentation. In Proceedings of the IEEE/CVF In-\nternational Conference on Computer Vision, pages 20346–\n20356. 2"
+          }
+        },
+        {
+          "reference": 44,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              10
+            ],
+            "reference": "Johannes Spoecklberger, Wei Lin, Pedro Hermosilla, Sivan\nDoveh, Horst Possegger, and M. Jehanzeb Mirza. Explor-\ning modality guidance to enhance vfm-based feature fusion\nfor uda in 3d semantic segmentation.\nIn Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 4798–4807. 2"
+          }
+        },
+        {
+          "reference": 62,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              11
+            ],
+            "reference": "Zhanwei Zhang, Minghao Chen, Shuai Xiao, Liang Peng,\nHengjia Li, Binbin Lin, Ping Li, Wenxiao Wang, Boxi Wu,\nand Deng Cai. Pseudo label refinery for unsupervised do-\nmain adaptation on cross-dataset 3d object detection. In Pro-\nceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition, pages 15291–15300. 2"
+          }
+        }
+      ],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p39",
+      "status": "complete",
+      "includedReferences": 51,
+      "totalReferences": 51,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p149",
+      "status": "complete",
+      "includedReferences": 16,
+      "totalReferences": 16,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p18",
+      "status": "complete",
+      "includedReferences": 67,
+      "totalReferences": 67,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p26",
+      "status": "partial",
+      "includedReferences": 41,
+      "totalReferences": 42,
+      "omissions": [
+        {
+          "reference": 40,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              10
+            ],
+            "reference": "Yinan Zheng, Ruiming Liang, Kexin ZHENG, Jinliang\nZheng, Liyuan Mao, Jianxiong Li, Weihao Gu, Rui Ai,\nShengbo Eben Li, Xianyuan Zhan, et al. Diffusion-based\nplanning for autonomous driving with flexible guidance. In\nThe Thirteenth International Conference on Learning Rep-\nresentations. 3"
+          }
+        }
+      ],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p6",
+      "status": "complete",
+      "includedReferences": 77,
+      "totalReferences": 77,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p147",
+      "status": "complete",
+      "includedReferences": 40,
+      "totalReferences": 40,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p23",
+      "status": "complete",
+      "includedReferences": 36,
+      "totalReferences": 36,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p139",
+      "status": "complete",
+      "includedReferences": 55,
+      "totalReferences": 55,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p0",
+      "status": "complete",
+      "includedReferences": 34,
+      "totalReferences": 34,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p7",
+      "status": "partial",
+      "includedReferences": 20,
+      "totalReferences": 21,
+      "omissions": [
+        {
+          "reference": 7,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              9
+            ],
+            "reference": "Congyue Deng, Or Litany, Yueqi Duan, Adrien Poulenard,\nAndrea Tagliasacchi, and Leonidas J. Guibas. Vector neurons:\nA general framework for so(3)-equivariant networks. arXiv."
+          }
+        }
+      ],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p12",
+      "status": "complete",
+      "includedReferences": 65,
+      "totalReferences": 65,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p9",
+      "status": "partial",
+      "includedReferences": 37,
+      "totalReferences": 38,
+      "omissions": [
+        {
+          "reference": 12,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              9
+            ],
+            "reference": "Guanghao Li, Kerui Ren, Linning Xu, Zhewen Zheng,\nChangjian Jiang, Xin Gao, Bo Dai, Jian Pu, Mulin Yu,\nand Jiangmiao Pang. Artdeco: Toward high-fidelity\non-the-fly reconstruction with hierarchical gaussian\nstructure and feed-forward guidance.\nIn The Four-\nteenth International Conference on Learning Repre-\nsentations. 2"
+          }
+        }
+      ],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p25",
+      "status": "complete",
+      "includedReferences": 48,
+      "totalReferences": 48,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p40",
+      "status": "complete",
+      "includedReferences": 72,
+      "totalReferences": 72,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p138",
+      "status": "partial",
+      "includedReferences": 45,
+      "totalReferences": 48,
+      "omissions": [
+        {
+          "reference": 14,
+          "reason": "原条目未列作者；为避免补造作者暂不纳入，原条目完整保存在审计中。",
+          "source": {
+            "pages": [
+              8
+            ],
+            "reference": "“2025 vision-based end-to-end driving challenge,” https://waymo.com/\nopen/challenges/2025/e2e-driving/, 2025."
+          }
+        },
+        {
+          "reference": 30,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              8
+            ],
+            "reference": "X. Tian, J. Gu, B. Li, Y. Liu, Y. Wang, Z. Zhao, K. Zhan, P. Jia,\nX. Lang, and H. Zhao, “Drivevlm: The convergence of autonomous\ndriving and large vision-language models,” in 8th Annual Conference\non Robot Learning."
+          }
+        },
+        {
+          "reference": 38,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              8
+            ],
+            "reference": "Y. Liu, H. Zhou, Z. Guo, E. Shareghi, I. Vuli´c, A. Korhonen, and\nN. Collier, “Aligning with human judgement: The role of pairwise\npreference in large language model evaluators,” in First Conference\non Language Modeling."
+          }
+        }
+      ],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p107",
+      "status": "complete",
+      "includedReferences": 76,
+      "totalReferences": 76,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p1",
+      "status": "complete",
+      "includedReferences": 37,
+      "totalReferences": 37,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p20",
+      "status": "complete",
+      "includedReferences": 41,
+      "totalReferences": 41,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p10",
+      "status": "complete",
+      "includedReferences": 52,
+      "totalReferences": 52,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p102",
+      "status": "complete",
+      "includedReferences": 60,
+      "totalReferences": 60,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p2",
+      "status": "partial",
+      "includedReferences": 37,
+      "totalReferences": 38,
+      "omissions": [
+        {
+          "reference": 19,
+          "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+          "source": {
+            "pages": [
+              9
+            ],
+            "reference": "Guanghao Li, Kerui Ren, Linning Xu, Zhewen Zheng,\nChangjian Jiang, Xin Gao, Bo Dai, Jian Pu, Mulin Yu, and\nJiangmiao Pang. Artdeco: Toward high-fidelity on-the-fly\nreconstruction with hierarchical gaussian structure and feed-\nforward guidance. In Int. Conf. Learn. Represent. 2"
+          }
+        }
+      ],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p45",
+      "status": "complete",
+      "includedReferences": 47,
+      "totalReferences": 47,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p16",
+      "status": "complete",
+      "includedReferences": 60,
+      "totalReferences": 60,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p141",
+      "status": "complete",
+      "includedReferences": 24,
+      "totalReferences": 24,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p110",
+      "status": "complete",
+      "includedReferences": 48,
+      "totalReferences": 48,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    },
+    {
+      "paperId": "p124",
+      "status": "complete",
+      "includedReferences": 62,
+      "totalReferences": 62,
+      "omissions": [],
+      "checks": [
+        "PDF参考文献区域边界",
+        "作者/题名/年份原条目证据",
+        "IEEE引号及非编号悬挂缩进格式修正",
+        "题名匹配libraryId",
+        "仅中心星形引用关系"
+      ]
+    }
+  ],
+  "summary": {
+    "papers": 31,
+    "includedReferences": 1492,
+    "totalReferences": 1504,
+    "partialPapers": [
+      "p4",
+      "p26",
+      "p7",
+      "p9",
+      "p138",
+      "p2"
+    ]
+  },
+  "limitations": [
+    "缺失年份不通过外部猜测补齐，保留可追溯漏项。",
+    "PDF断行连字符按文本层规范化，可能与视觉排版不同；source保留原条目文本。",
+    "venue仅沿用原参考条目的出版信息；中文分组不代表正文实际采用或评价关系。"
+  ],
+  "checksAfterUiReview": [
+    "全31份纯页码venue统一改为原参考文献未注明",
+    "截断出版年份句号后的引用页码和下一页运行标题",
+    "p27文献至源14页末，p124原14页Appendix前停止，来源仅至13页"
+  ]
+}

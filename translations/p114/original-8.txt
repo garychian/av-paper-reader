@@ -1,0 +1,88 @@
+in the bird’s-eye view plane. A detection and a ground truth
+object are considered a match if their IoU exceeds thresh-
+olds of 0.3, 0.5, or 0.7.
+In addition to AP, we measure
+the bandwidth consumption of each collaborative method
+to gauge their practicality. The total bandwidth consump-
+tion is calculated by multiplying the number of agents in
+the collaboration network by the size of the message each
+agent sends.
+While the number of agents is not depen-
+dent on the collaboration method of choice, the message
+size is. We report the bandwidth consumption by averag-
+ing the size of the messages that agents send, measured in
+Megabytes (MB). While some intermediate collaboration
+methods [22, 36, 41] employ specialized compressing algo-
+rithms to reduce the message size, other methods [7, 25, 42]
+do not. For fair comparison, we report uncompressed sizes.
+Methods. Our benchmark covers three conventional col-
+laboration frameworks, namely Early fusion, Intermediate
+fusion [6, 14, 21, 36, 41, 42], and Late fusion, and the recent
+Laly fusion [7]. We detail the benchmarking methodology
+specifics in the appendix.
+4.3. Results
+4.3.1. Collaborative Object Detection
+We show the benchmark of the Collaborative Object Detec-
+tion task in Table 3. The results in this table clearly demon-
+strate the advantage of collaboration perception over single-
+agent perception, as all fusion methods largely outperform
+No Fusion on every class. The comparison of three conven-
+tional fusion methods, including Early, Intermediate, and
+Late, shows that a higher precision is attained at the cost
+of a larger bandwidth consumption. In contrast, Laly fu-
+sion achieves comparable precision on Bike and Pedestrian
+compared to Early Fusion and Intermediate Fusion while
+consuming an order magnitude less bandwidth. The high
+performance at less bandwidth of Laly fusion coupled with
+its simplicity make this method a strong candidate for real-
+world deployment. However, we note that there is still am-
+ple room for improvement, particularly among the VRUs,
+suggesting the need for future algorithm design.
+Domain Gap from prior R.H.T. Datasets. To illustrate
+the domain gap covered by Mixed Signals, we directly
+adapt an early-fusion and a late-fusion model trained on the
+right-hand traffic (R.H.T.) dataset, V2V4Real [43], onto our
+dataset (grayed-out rows in Table 3). Performance degraded
+significantly, with vehicle headings predicted incorrectly,
+indicating a learned prior from traffic flow (Figure 11). This
+highlights a substantial domain gap due to left-hand traffic
+and sensor modality differences, underscoring Mixed Sig-
+nals’ unique contribution to the V2X perception landscape.
+4.3.2. Detection via Communication to RSU
+Table 4 presents the performance of different fusion meth-
+ods on Object Detection Enhanced by Communication to
+Figure 11. Detection visualization from adapting models trained
+on V2V4Real [43] into Mixed Signals. Ground truth bounding
+boxes are shown in green and predicted detections in blue, with
+heading indicated by the triangle. Observe that predicted heading
+directions are often aligned to priors learned in R.H.T. driving.
+RSU task. In this setting, detector training is more challeng-
+ing, as each vehicle-centric detector must adapt to a frozen
+RSU detector. Nevertheless, results show that communi-
+cation with RSU is still advantageous, as evidenced by the
+substantial performance improvement over the No Fusion
+baselines. Furthermore, the performance of the Laser car is
+better than the performance of the two EVs. This is because
+the LiDAR of the Laser car has a 360-degree coverage of
+its surroundings. On the other hand, the tilted angle of the
+LiDAR on the two EVs makes the region behind them un-
+observable. The LiDARs on the two EVs do not capture the
+intensity information, resulting in a domain gap between
+their features and those from the RSU. These observations
+point to future research directions for developing methods
+that could work well with diverse sensor configurations.
+5. Discussion and Conclusion
+Our work presents the Mixed Signals V2X dataset, created
+through careful data selection, sensor synchronization and
+localization, and a strong investment in high quality anno-
+tations. To the best of our knowledge, our dataset is the
+first to support heterogeneous sensor configurations with
+varying positions and orientations, collected in an out-of-
+domain left-hand traffic country, Australia, providing a di-
+verse dataset addition to the field. We hope that the release
+of our dataset will facilitate research into complex and re-
+alistic settings for V2X perception. Future directions of re-
+search include studying communication protocols that en-
+sure both fast transmission and directed communication that
+targets salient information.
+8

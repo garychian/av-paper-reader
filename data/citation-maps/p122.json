@@ -1,0 +1,514 @@
+{
+  "paperId": "p122",
+  "title": "COOPERTRIM: Adaptive Data Selection for Uncertainty-Aware Cooperative Perception",
+  "titleZh": "COOPERTRIM：面向不确定性感知协同感知的自适应数据选择",
+  "authors": "Shilpa Mukhopadhyay, Amit K. Roy-chowdhury, Hang Qiu",
+  "venue": "ICLR 2026",
+  "absUrl": "https://arxiv.org/abs/2602.13287",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p122",
+      "role": "center",
+      "label": "COOPERTRIM",
+      "title": "COOPERTRIM: Adaptive Data Selection for Uncertainty-Aware Cooperative Perception",
+      "authors": "Shilpa Mukhopadhyay, Amit K. Roy-chowdhury, Hang Qiu",
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "libraryId": "p122",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Published as a conference paper at ICLR 2026\nCOOPERTRIM: ADAPTIVE DATA SELECTION FOR\nUNCERTAINTY-AWARE COOPERATIVE PERCEPTION\nShilpa Mukhopadhyay1,2∗, Amit Roy-Chowdhury1, Hang Qiu1\n1University of California, Riverside, USA. 2New Jersey Institute of Technology, New Jersey, USA.\n{sm3934}@njit.edu, {amitrc, hangq}@ucr.edu\nABSTRACT\nCooperative perception enables autonomous agents to share encoded representations over\nwireless communication to enhance each other’s live situational awareness. However, the\ntension between the limited communication bandwidth and the rich sensor information\nhinders its practical deployment. Recent studies have explored selection strategies that\nshare only a subset of features per frame while striving to keep the performance on par.\nNevertheless, the bandwidth requirement still stresses current wireless technologies. To\nfundamentally ease the tension, we take a proactive approach, exploiting the temporal con-\ntinuity to identify features that capture environment dynamics, while avoiding repetitive\nand redundant transmission of static information. By incorporating temporal awareness,\nagents are empowered to dynamically adapt the sharing quantity according to environment\ncomplexity. We instantiate this intuition into an adaptive selection framework, COOPER-\nTRIM, which introduces a novel conformal temporal uncertainty metric to gauge feature\nrelevance, and a data-driven mechanism to dynamically determine the sharing quantity.\nTo evaluate COOPERTRIM, we take semantic segmentation and 3D detection as exam-\nple tasks. Across multiple open-source cooperative segmentation and detection models,\nCOOPERTRIM achieves up to 80.28% and 72.52% bandwidth reduction respectively while\nmaintaining a comparable accuracy. Relative to other selection strategies, COOPERTRIM\nalso improves IoU by as much as 45.54% with up to 72% less bandwidth. Combined with\ncompression strategies, COOPERTRIM can further reduce bandwidth usage to as low as\n1.46% without compromising IoU performance. Qualitative results show COOPERTRIM\ngracefully adapts to environmental dynamics, localization error, and communication la-\ntency, demonstrating flexibility and paving the way for real-world deployment. Project\nwebsite link for code and pretrained models: https://cisl.ucr.edu/CooperTrim.\n1\nINTRODUCTION\nCooperative perception (Wang et al., 2020; Xu et al., 2023a) enables autonomous agents to exchange infor-\nmation about invisible or uncertain regions to enhance a range of tasks, including detection (Qiu et al., 2022),\nprediction (Wang et al., 2025), mapping (Ahmad et al., 2020), and navigation (Cui et al., 2022; 2026). The\nbenefits of additional vantage points come at the cost of communication. Balancing bandwidth overhead and\naccuracy, modern approaches adopt intermediate (over early and late) fusion (Wang et al., 2020; Xu et al.,\n2023a) to share task-oriented lightweight encoded representations of the environment. To further improve\ncommunication efficiency in intermediate fusion, three strategies have been proposed: compression (Wang\net al., 2020; Xu et al., 2022a), which reduces the size of the features but risks information loss if targeted\nat higher compression ratio (i.e., lossy compression); selection (Hu et al., 2023; Liu et al., 2020), which\n∗Work done while affiliated with the University of California, Riverside.\n1\narXiv:2602.13287v3  [cs.CV]  27 Feb 2026\n"
+      }
+    },
+    {
+      "title": "Carmap: Fast 3d feature map updates for automobiles",
+      "authors": "Fawad Ahmad, Hang Qiu, Ray Eells, Fan Bai, and Ramesh Govindan",
+      "year": 2020,
+      "venue": "Proceedings of the 17th Symposium on Networked Systems Design and Implementation, NSDI ’20",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Fawad Ahmad, Hang Qiu, Ray Eells, Fan Bai, and Ramesh Govindan.\nCarmap: Fast 3d feature map\nupdates for automobiles. In Proceedings of the 17th Symposium on Networked Systems Design and\nImplementation, NSDI ’20, pp. 1063–1081, Santa Clara, CA, Feb 2020. USENIX Association."
+      },
+      "id": "p122-ref-1",
+      "role": "cited",
+      "label": "Carmap",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "F-cooper: Feature based cooperative perception for autonomous vehicle edge computing system using 3d point clouds",
+      "authors": "Qi Chen, Xu Ma, Sihai Tang, Jingda Guo, Qing Yang, and Song Fu",
+      "year": 2019,
+      "venue": "Proceedings of the 4th ACM/IEEE Symposium on Edge Computing",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Qi Chen, Xu Ma, Sihai Tang, Jingda Guo, Qing Yang, and Song Fu. F-cooper: Feature based cooperative\nperception for autonomous vehicle edge computing system using 3d point clouds. In Proceedings of the\n4th ACM/IEEE Symposium on Edge Computing, pp. 88–100, 2019."
+      },
+      "id": "p122-ref-2",
+      "role": "cited",
+      "label": "F-cooper",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Coopernaut: End-to-end driving with cooperative perception for networked vehicles",
+      "authors": "Jiaxun Cui, Hang Qiu, Dian Chen, Peter Stone, and Yuke Zhu",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR ’22, June",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jiaxun Cui, Hang Qiu, Dian Chen, Peter Stone, and Yuke Zhu. Coopernaut: End-to-end driving with co-\noperative perception for networked vehicles. In Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, CVPR ’22, June 2022."
+      },
+      "id": "p122-ref-3",
+      "role": "cited",
+      "label": "Coopernaut",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Coopreflect: Towards natural language communication for cooperative autonomous driving via multiagent learning",
+      "authors": "Jiaxun Cui, Chen Tang, Jarrett Holtz, Janice Nguyen, Alessandro G Allievi, Hang Qiu, and Peter Stone",
+      "year": 2026,
+      "venue": "International Conference on Autonomous Agents and Multi-Agent Systems, May",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jiaxun Cui, Chen Tang, Jarrett Holtz, Janice Nguyen, Alessandro G Allievi, Hang Qiu, and Peter Stone.\nCoopreflect: Towards natural language communication for cooperative autonomous driving via multi-\nagent learning. In International Conference on Autonomous Agents and Multi-Agent Systems, May 2026."
+      },
+      "id": "p122-ref-4",
+      "role": "cited",
+      "label": "Coopreflect",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Where2comm: Communicationefficient collaborative perception via spatial confidence maps",
+      "authors": "Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Siheng Chen",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:4874–4886",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Siheng Chen.\nWhere2comm: Communication-\nefficient collaborative perception via spatial confidence maps. Advances in neural information processing\nsystems, 35:4874–4886, 2022."
+      },
+      "id": "p122-ref-6",
+      "role": "cited",
+      "label": "Where2comm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Collaboration helps camera overtake lidar in 3d detection",
+      "authors": "Yue Hu, Yifan Lu, Runsheng Xu, Weidi Xie, Siheng Chen, and Yanfeng Wang",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yue Hu, Yifan Lu, Runsheng Xu, Weidi Xie, Siheng Chen, and Yanfeng Wang. Collaboration helps camera\novertake lidar in 3d detection. In Proceedings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pp. 9243–9252, 2023."
+      },
+      "id": "p122-ref-7",
+      "role": "cited",
+      "label": "Collaboration helps camera overtake lidar in 3d detection",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Spatial transformer networks",
+      "authors": "Max Jaderberg, Karen Simonyan, Andrew Zisserman, et al",
+      "year": 2015,
+      "venue": "Advances in neural information processing systems, 28",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Max Jaderberg, Karen Simonyan, Andrew Zisserman, et al. Spatial transformer networks. Advances in\nneural information processing systems, 28, 2015."
+      },
+      "id": "p122-ref-8",
+      "role": "cited",
+      "label": "Spatial transformer networks",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning distilled collaboration graph for multi-agent perception",
+      "authors": "Yiming Li, Shunli Ren, Pengxiang Wu, Siheng Chen, Chen Feng, and Wenjun Zhang",
+      "year": 2021,
+      "venue": "Advances in Neural Information Processing Systems, 34: 29541–29552",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yiming Li, Shunli Ren, Pengxiang Wu, Siheng Chen, Chen Feng, and Wenjun Zhang. Learning distilled\ncollaboration graph for multi-agent perception. Advances in Neural Information Processing Systems, 34:\n29541–29552, 2021."
+      },
+      "id": "p122-ref-9",
+      "role": "cited",
+      "label": "Learning distilled collaboration graph for multi-agent perception",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Understanding deep neural function approximation in reinforcement learning via ϵ-greedy exploration",
+      "authors": "Fanghui Liu, Luca Viano, and Volkan Cevher",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35: 5093–5108",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Fanghui Liu, Luca Viano, and Volkan Cevher. Understanding deep neural function approximation in rein-\nforcement learning via ϵ-greedy exploration. Advances in Neural Information Processing Systems, 35:\n5093–5108, 2022."
+      },
+      "id": "p122-ref-10",
+      "role": "cited",
+      "label": "Understanding deep neural function approximation in reinforcement learning via ϵ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Who2com: Collaborative perception via learnable handshake communication",
+      "authors": "Yen-Cheng Liu, Junjiao Tian, Chih-Yao Ma, Nathan Glaser, Chia-Wen Kuo, and Zsolt Kira",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yen-Cheng Liu, Junjiao Tian, Chih-Yao Ma, Nathan Glaser, Chia-Wen Kuo, and Zsolt Kira. Who2com:\nCollaborative perception via learnable handshake communication. In 2020 IEEE International Conference\non Robotics and Automation (ICRA), pp. 6876–6883. IEEE, 2020."
+      },
+      "id": "p122-ref-11",
+      "role": "cited",
+      "label": "Who2com",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "See-v2x: C-v2x direct communication dataset: An application-centric approach",
+      "authors": "Ruoshen Mo, Bo Wu, Zhaowei Tan, and Hang Qiu",
+      "year": 2025,
+      "venue": "Proceedings of the 23rd ACM Conference on Embedded Networked Sensor Systems",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Ruoshen Mo, Bo Wu, Zhaowei Tan, and Hang Qiu. See-v2x: C-v2x direct communication dataset: An\napplication-centric approach. In Proceedings of the 23rd ACM Conference on Embedded Networked\nSensor Systems, pp. 305–311, 2025."
+      },
+      "id": "p122-ref-12",
+      "role": "cited",
+      "label": "See-v2x",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Autocast: scalable infrastructure-less cooperative perception for distributed collaborative driving",
+      "authors": "Hang Qiu, Po-Han Huang, Namo Asavisanu, Xiaochen Liu, Konstantinos Psounis, and Ramesh Govindan",
+      "year": 2022,
+      "venue": "ACM MobiSys",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Hang Qiu, Po-Han Huang, Namo Asavisanu, Xiaochen Liu, Konstantinos Psounis, and Ramesh Govindan.\nAutocast: scalable infrastructure-less cooperative perception for distributed collaborative driving. In ACM\nMobiSys, 2022."
+      },
+      "id": "p122-ref-13",
+      "role": "cited",
+      "label": "Autocast",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Unisense: Spatialuncertainty-aware collaborative sensing for autonomous driving",
+      "authors": "Haojie Ren, Wuyang Zhang, Shuyao Shi, Xinran Zhang, Lu Zhang, and Yanyong Zhang",
+      "year": 2025,
+      "venue": "Proceedings of the 23nd Annual International Conference on Mobile Systems, Applications and Services",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Haojie Ren, Wuyang Zhang, Shuyao Shi, Xinran Zhang, Lu Zhang, and Yanyong Zhang. Unisense: Spatial-\nuncertainty-aware collaborative sensing for autonomous driving.\nIn Proceedings of the 23nd Annual\nInternational Conference on Mobile Systems, Applications and Services, 2025."
+      },
+      "id": "p122-ref-14",
+      "role": "cited",
+      "label": "Unisense",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Umc: A unified bandwidth-efficient and multi-resolution based collaborative perception framework",
+      "authors": "Tianhang Wang, Guang Chen, Kai Chen, Zhengfa Liu, Bo Zhang, Alois Knoll, and Changjun Jiang",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Tianhang Wang, Guang Chen, Kai Chen, Zhengfa Liu, Bo Zhang, Alois Knoll, and Changjun Jiang.\nUmc: A unified bandwidth-efficient and multi-resolution based collaborative perception framework. In\nProceedings of the IEEE/CVF International Conference on Computer Vision, pp. 8187–8196, 2023."
+      },
+      "id": "p122-ref-15",
+      "role": "cited",
+      "label": "Umc",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "V2vnet: Vehicle-to-vehicle communication for joint perception and prediction",
+      "authors": "Tsun-Hsuan Wang, Sivabalan Manivasagam, Ming Liang, Bin Yang, Wenyuan Zeng, and Raquel Urtasun",
+      "year": 2020,
+      "venue": "Computer vision–ECCV",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Tsun-Hsuan Wang, Sivabalan Manivasagam, Ming Liang, Bin Yang, Wenyuan Zeng, and Raquel Urta-\nsun.\nV2vnet: Vehicle-to-vehicle communication for joint perception and prediction.\nIn Computer\nvision–ECCV 2020: 16th European conference, Glasgow, UK, August 23–28, 2020, proceedings, part\nII 16, pp. 605–621. Springer, 2020."
+      },
+      "id": "p122-ref-16",
+      "role": "cited",
+      "label": "V2vnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cmp: Cooperative motion prediction with multi-agent communication",
+      "authors": "Zehao Wang, Yuping Wang, Zhuoyuan Wu, Hengbo Ma, Zhaowei Li, Hang Qiu, and Jiachen Li",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Zehao Wang, Yuping Wang, Zhuoyuan Wu, Hengbo Ma, Zhaowei Li, Hang Qiu, and Jiachen Li. Cmp:\nCooperative motion prediction with multi-agent communication. IEEE Robotics and Automation Letters,\n2025."
+      },
+      "id": "p122-ref-17",
+      "role": "cited",
+      "label": "Cmp",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Swisscheese: Fine-grained channel-spatial feature filtering for communication-efficient cooperative perception",
+      "authors": "Qi Xie, Xiaobo Zhou, Tianyu Hong, Tie Qiu, and Wenyu Qu",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Qi Xie, Xiaobo Zhou, Tianyu Hong, Tie Qiu, and Wenyu Qu. Swisscheese: Fine-grained channel-spatial\nfeature filtering for communication-efficient cooperative perception. IEEE Transactions on Intelligent\nTransportation Systems, 2024."
+      },
+      "id": "p122-ref-18",
+      "role": "cited",
+      "label": "Swisscheese",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "V2x-vit: Vehicle-toeverything cooperative perception with vision transformer",
+      "authors": "Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-Hsuan Yang, and Jiaqi Ma",
+      "year": 2022,
+      "venue": "European conference on computer vision",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-Hsuan Yang, and Jiaqi Ma. V2x-vit: Vehicle-to-\neverything cooperative perception with vision transformer. In European conference on computer vision,\npp. 107–124. Springer, 2022a."
+      },
+      "id": "p122-ref-19",
+      "role": "cited",
+      "label": "V2x-vit",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Opv2v: An open benchmark dataset and fusion pipeline for perception with vehicle-to-vehicle communication",
+      "authors": "Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and Jiaqi Ma",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and Jiaqi Ma.\nOpv2v: An open benchmark\ndataset and fusion pipeline for perception with vehicle-to-vehicle communication. In 2022 International\nConference on Robotics and Automation (ICRA), pp. 2583–2589. IEEE, 2022b."
+      },
+      "id": "p122-ref-20",
+      "role": "cited",
+      "label": "Opv2v",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cobevt: Cooperative bird’s eye view semantic segmentation with sparse transformers",
+      "authors": "Runsheng Xu, Zhengzhong Tu, Hao Xiang, Wei Shao, Bolei Zhou, and Jiaqi Ma",
+      "year": 2023,
+      "venue": "Conference on Robot Learning",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Runsheng Xu, Zhengzhong Tu, Hao Xiang, Wei Shao, Bolei Zhou, and Jiaqi Ma. Cobevt: Cooperative\nbird’s eye view semantic segmentation with sparse transformers. In Conference on Robot Learning, pp.\n989–1000. PMLR, 2023a."
+      },
+      "id": "p122-ref-21",
+      "role": "cited",
+      "label": "Cobevt",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "V2v4real: A real-world large-scale dataset for vehicle-to-vehicle cooperative perception",
+      "authors": "Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo Zhang, Zhengzhong Tu, Zonglin Meng, Hao Xiang, Xiaoyu Dong, Rui Song, et al",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo Zhang, Zhengzhong Tu, Zonglin Meng, Hao Xiang,\nXiaoyu Dong, Rui Song, et al. V2v4real: A real-world large-scale dataset for vehicle-to-vehicle coopera-\ntive perception. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition,\npp. 13712–13722, 2023b."
+      },
+      "id": "p122-ref-22",
+      "role": "cited",
+      "label": "V2v4real",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "What2comm: Towards communication-efficient collaborative perception via feature decoupling",
+      "authors": "Kun Yang, Dingkang Yang, Jingyu Zhang, Hanqi Wang, Peng Sun, and Liang Song",
+      "year": 2023,
+      "venue": "Proceedings of the 31st ACM international conference on multimedia",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Kun Yang, Dingkang Yang, Jingyu Zhang, Hanqi Wang, Peng Sun, and Liang Song. What2comm: Towards\ncommunication-efficient collaborative perception via feature decoupling. In Proceedings of the 31st ACM\ninternational conference on multimedia, pp. 7686–7695, 2023."
+      },
+      "id": "p122-ref-23",
+      "role": "cited",
+      "label": "What2comm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Keypoints-based deep feature fusion for cooperative vehicle detection of autonomous driving",
+      "authors": "Yunshuang Yuan, Hao Cheng, and Monika Sester",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters, 7(2):3054–3061",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Yunshuang Yuan, Hao Cheng, and Monika Sester. Keypoints-based deep feature fusion for cooperative\nvehicle detection of autonomous driving. IEEE Robotics and Automation Letters, 7(2):3054–3061, 2022."
+      },
+      "id": "p122-ref-24",
+      "role": "cited",
+      "label": "Keypoints-based deep feature fusion for cooperative vehicle detection of autonom",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Emp: Edge-assisted multi-vehicle perception",
+      "authors": "Xumiao Zhang, Anlan Zhang, Jiachen Sun, Xiao Zhu, Y Ethan Guo, Feng Qian, and Z Morley Mao",
+      "year": 2021,
+      "venue": "Proceedings of the 27th Annual International Conference on Mobile Computing and Networking",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Xumiao Zhang, Anlan Zhang, Jiachen Sun, Xiao Zhu, Y Ethan Guo, Feng Qian, and Z Morley Mao. Emp:\nEdge-assisted multi-vehicle perception. In Proceedings of the 27th Annual International Conference on\nMobile Computing and Networking, pp. 545–558, 2021."
+      },
+      "id": "p122-ref-25",
+      "role": "cited",
+      "label": "Emp",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bm2cp: Efficient collaborative perception with lidar-camera modalities",
+      "authors": "Binyu Zhao, Wei ZHANG, and Zhaonian Zou",
+      "year": 2023,
+      "venue": "Conference on Robot Learning",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Binyu Zhao, Wei ZHANG, and Zhaonian Zou. Bm2cp: Efficient collaborative perception with lidar-camera\nmodalities. In Conference on Robot Learning, pp. 1022–1035. PMLR, 2023."
+      },
+      "id": "p122-ref-26",
+      "role": "cited",
+      "label": "Bm2cp",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Centercoop: Center-based feature aggregation for communication-efficient vehicle-infrastructure cooperative 3d object detection",
+      "authors": "Linyi Zhou, Zhongxue Gan, and Jiayuan Fan",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters, 9(4):3570–3577",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Linyi Zhou, Zhongxue Gan, and Jiayuan Fan.\nCentercoop:\nCenter-based feature aggregation for\ncommunication-efficient vehicle-infrastructure cooperative 3d object detection.\nIEEE Robotics and\nAutomation Letters, 9(4):3570–3577, 2023."
+      },
+      "id": "p122-ref-27",
+      "role": "cited",
+      "label": "Centercoop",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Morley Mao, and Myungjin Lee",
+      "authors": "Ruiyang Zhu, Xiao Zhu, Anlan Zhang, Xumiao Zhang, Jiachen Sun, Feng Qian, Hang Qiu, Z",
+      "year": 2024,
+      "venue": "Boosting collaborative vehicular perception on the edge with vehicle-to-vehicle communication. In Proceedings of the 22nd ACM Conference on Embedded Networked Sensor Systems, SenSys ’24",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Ruiyang Zhu, Xiao Zhu, Anlan Zhang, Xumiao Zhang, Jiachen Sun, Feng Qian, Hang Qiu, Z. Morley\nMao, and Myungjin Lee. Boosting collaborative vehicular perception on the edge with vehicle-to-vehicle\ncommunication. In Proceedings of the 22nd ACM Conference on Embedded Networked Sensor Systems,\nSenSys ’24, pp. 141–154, New York, NY, USA, 2024. Association for Computing Machinery."
+      },
+      "id": "p122-ref-28",
+      "role": "cited",
+      "label": "Morley Mao, and Myungjin Lee",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 28,
+    "includedReferences": 27,
+    "noteZh": "参考文献区检测到28条，纳入27条，另1条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

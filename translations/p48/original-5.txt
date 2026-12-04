@@ -1,0 +1,105 @@
+What is the type / 
+meaning of sign ?
+Where does 
+this road lead?
+ST.
+RL.
+K.O.D.
+…
+VRU
+Cut-in
+Vehicle
+Cut-in
+Intention
+Reason
+Intention
+Reason
+Intention
+Reason
+…
+(a) Intention Judgment
+VRU
+Cross
+…
+(b) Ego Action Reasoning
+Figure 3. Examples in intention judgment and ego action reasoning aspects. ST.RL.: spatio-temporal reasoning, K.O.D.: key object
+detection.
+General Element Recognition. This domain consists of
+Background and Foreground elements.
+Background in-
+cludes light and weather conditions, while Foreground fo-
+cuses on lane recognition, vehicle recognition, vehicle sta-
+tus, vulnerable road user (VRU) recognition, and obstruc-
+tion recognition. The recognition tasks also involve visual
+grounding questions, such as instructions with coordinates
+or object detection. The vehicle status task identifies the ex-
+ternal states of the vehicle, such as brake lights, open doors,
+and trunk. The obstruction (including animals) recognition
+task, also addresses whether obstacles can be safely driven
+over, with examples illustrated in Fig. 2 (b).
+Traffic Graph Generation. The aforementioned assess-
+ment allows for the perception of low-level scene elements,
+which forms the basis for a high-level understanding of
+the interrelationships between traffic elements, called traf-
+fic graph generation. This domain encompasses both Signal
+Element Relation, with Fig. 2 (c) illustrating the light-lane
+relation, sign-lane relation and sign-sign relation, and Lane
+Element Relation, with Fig. 2 (d) exhibiting lane speed rela-
+tion and lane change relation. Based on the above-perceived
+results, we further organize descriptive tips for part ques-
+tions, e.g., we provide the type and status of lights, and the
+type and meaning of the lanes for light-lane relation task to
+support more nuanced scene understanding.
+Target Attribute Comprehension. The comprehension of
+dynamic scenes is paramount in AD. In this domain, we
+address the temporal aspects by incorporating the predic-
+tion of future (unoccurred) events Intention Judgment and
+the analysis of the past (occurred) events Behavior Under-
+standing. The visualization is presented in Fig. 3 (a) and
+Fig. 3 (b). Intention Judgment is composed of vehicle cut-
+in, VRU cut-in, VRU cross, and long-short parking, with the
+questions pertaining to the underlying intention and motiva-
+tion.
+Behavior Understanding involves analyzing vehicle
+and VRU behavior by describing the sequence of temporal
+events. Moreover, we include pedestrian gesture analysis
+related to right-of-way determination in VRU behavior, fur-
+ther testing human-vehicle interaction capabilities.
+Ego Decision-Making and Planning. We construct this
+domain in a reasoning mechanism from Ego Action Rea-
+soning, the high-level Meta Decision-Making and the fi-
+nal Ego Trajectory Planning. Ego Action Reasoning con-
+tains the fine-grained tasks: key object detection, drive ef-
+ficiency, risk prediction, and spatio-temporal reasoning, all
+of which significantly influence subsequent driving strate-
+gies.
+Specifically, in spatio-temporal reasoning, we de-
+vise the challenge of inferring the state or meaning of part-
+occluded traffic signals, lane type, and lane destination at
+the end of a video sequence. At the moment of the last
+frame, information from previous frames, such as traffic
+signs and pavement markings, must be integrated and rea-
+soned upon to answer these questions, as Fig. 3 (c) showcas-
+ing the real-world samples. Meta Decision-Making focuses
+on the short-term lateral and longitudinal decisions, which
+are tactical and on immediate execution. The decisions in-
+clude but are not limited to straight, changing lane to the
+left/right, in-lane left/right avoidance, borrowing lane for
+left/right avoidance, accelerating, stop, maintaining, decel-
+erating, and decelerating to stop. Ego Trajectory Planning
+is formulated as a vision and language task, given the criti-
+cal perception and prediction results, along with high-level
+decisions. Besides, the ego status and the historical way-
+points (last 2 seconds, given by four points) are included
+in the instruction. The VLMs then generate a feasible 3-
+second driving trajectory consisting of 6 waypoints.
+4. Experiments
+4.1. Baselines and Settings
+Baselines.
+To conduct a comprehensive evaluation on
+static and dynamic scenes, we compare 20 VLM mod-
+els including the foundation and domain-specific models,
+which can be divided into the open-source VLMs: VILA-U
+(VU) [72], InternLM-XComposer2.5 (IXC2.5) [80], Open-
+flamingo [2], CogVLM2 (CV) [21], LongVILA (LoV) [75],
+5

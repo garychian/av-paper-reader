@@ -1,0 +1,62 @@
+                                                         Interactivity                Fidelity                            Diversity
+  Type            Name
+                                               Uncontrollable Controllable  Realistic Real-world     Different     Multi-view Unlimited Unspecified
+                                              Closed-loop   Closed-loop  Images  Roadgraph  daylight/weather   Images     Video     map
+         CitySim [49] / NGSIM [50]             ✗          ✗       ✗     ✔          ✗          ✗        ✗        ✗
+         Bench2Drive [51]                    ✗          ✗       ✗       ✗      ✔      ✔       ✗        ✗
+ DATA. DriveLM-CARLA [52]                ✗          ✗       ✗       ✗      ✔      ✔       ✗        ✗
+         nuPlan dataset [21]                   ✗          ✗     ✔    ✔          ✗      ✔       ✗        ✗
+         nuScenes [20] / Waymo dataset [22]       ✗          ✗     ✔    ✔      ✔      ✔       ✗        ✗
+         MagicDrive [29] / DriveDreamer [53]      ✗          ✗     ✔    ✔      ✔      ✔       ✗        ✗
+  GEN.        SimGen [54]                       ✗          ✗     ✔    ✔      ✔          ✗        ✗        ✗
+       KiGRAS [55] / SMART [56]        ✔         ✗       ✗     ✔          ✗          ✗        ✗     ✔
+  W.M. MUVO [57]                ✔         ✗       ✗     ✔          ✗          ✗        ✗        ✗
+          Vista [58] / GAIA-1 [30]          ✔         ✗     ✔       ✗      ✔          ✗        ✗        ✗
+       Waymax [25]               ✔      ✔       ✗     ✔          ✗          ✗        ✗        ✗
+      SUMO [24] / LimSim [23]         ✔      ✔       ✗     ✔          ✗          ✗        ✗     ✔
+  SIM. CARLA [26]               ✔      ✔       ✗     ✔      ✔      ✔     ✔     ✔
+         MetaDrive [27]              ✔      ✔       ✗     ✔          ✗      ✔     ✔     ✔
+         Unisim [33] / OAsim [32]         ✔      ✔     ✔    ✔          ✗      ✔       ✗        ✗
+  Ours  DRIVEARENA              ✔      ✔     ✔    ✔      ✔      ✔     ✔     ✔
+
+
+Table 4. Comparison of various datasets, generative models, world models, and simulators in terms of interactivity, fidelity, and diversity
+features. DATA. represents dataset, GEN. represents generative model, W.M. represents world model, SIM. represents simulator.
+
+
+veloped based on the Carla simulator, such as DriveLM-     encoder for control signals, while studies such as Uni-
+CARLA [52] and BenchDrive [51], provide simulated sen-     ControlNet [68] and UniControl [69] have emphasized the
+sor data.  Taking  it a step further, the Waymo [22] and     fusion of multi-modal inputs into a unified control condi-
+nuScenes [20] datasets capture real-world sensor recordings      tion using input-level adapter structures. Our approach aims
+and the driving behavior of human drivers. The datasets      to study the generation of continuous and controllable se-
+were produced in a complex process and with a limited     quence frames, thereby bridging the gap between simula-
+amount of data. To add variety to the scenarios, Magic-      tion environments and reality, and establishing the required
+Drive [29] and DriveDreamer [53] provide editable scenario     foundation for closed-loop learning of autonomous driving
+generation. So far, we have been able to obtain diverse and      agents.
+rich data for training. However, the above data can only be
+used for open-loop evaluation, i.e., current decisions do not
+affect future data distributions, which differs significantly     5.3. Evolution of Autonomous Driving Generation
+from real driving. Works [30,55–58] that also have fidelity
+differences, improve the interactivity of the data, they usu-       World Models [30, 70] utilize diffusion models to gen-
+ally use auto-regressive generation methods to realize the      erate future driving scenes based on historical information,
+interaction, the generation process implies the model’s un-     these methods often lack the ability to control the scenar-
+derstanding of the world, and usually can not be too much      ios through layout, are difficult to generate continuous and
+human intervention. Some simulators [23–27,32,33] make      stable videos and lack the approximation of physical laws.
+things more controllable by decoupling part of the mechan-     TrackDiffusion focused on generating videos based on 2D
+ics of how the world works. Common examples include      object layouts [71]. BEVGen [72] pioneered the genera-
+simulators [23–25] that provide realistic traffic flow, and      tion of synthetic multi-view images based on the BEV lay-
+simulators [26,27] that drive vehicles in game engines, and      out, laying the foundation for a controllable generation of
+reconstructive simulations represented by [32,33] that pro-     autonomous driving scenarios. BEVControl [73] extended
+vide the appearance of reality.                                       this approach by a height elevation process, enabling im-
+                                                        age generation aligned with surrounding projection layouts.
+5.2. Diffusion-based Generative Models
+                                                              Further advancements includes MagicDrive [29], Drive-
+   Recent advancements in generative models have seen     Dreamer [53], Panacea [74] and DrivingDiffusion [75],
+diffusion models play a pivotal role in image and video     which generate panoramic controllable videos through var-
+generation [36, 59–64]. Moreover, recent works have ex-     ious 3D controls and encoding strategies. However, their
+panded the scope by integrating additional control signals     primary focus lies in augmenting training data to enhance
+beyond traditional text prompts [65–67].  For instance,     algorithm performance, rather than serving as simulators for
+ControlNet [39] incorporates a trainable version of the SD     modeling dynamic environmental interactions.
+
+
+                                                 13

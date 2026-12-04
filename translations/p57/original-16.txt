@@ -1,0 +1,46 @@
+Index                           Segment Name                          Time    Type
+ 019   segment-10275144660749673822 5755 561 5775 561 with camera labels   Day     Turn
+ 036    segment-10676267326664322837 311 180 331 180 with camera labels    Day    Straight
+ 053    segment-11017034898130016754 697 830 717 830 with camera labels    Day    Straight
+ 078   segment-11623618970700582562 2840 367 2860 367 with camera labels   Day     Turn
+ 155   segment-13390791323468600062 6718 570 6738 570 with camera labels   Day     Turn
+ 250   segment-15445436653637630344 3957 561 3977 561 with camera labels   Day     Turn
+ 276   segment-15943938987133888575 2767 300 2787 300 with camera labels   Day     Turn
+ 367   segment-17818548625922145895 1372 430 1392 430 with camera labels   Day     Turn
+ 382    segment-18111897798871103675 320 000 340 000 with camera labels    Day     Turn
+ 402    segment-1918764220984209654 5680 000 5700 000 with camera labels   Day    Straight
+ 427    segment-2259324582958830057 3767 030 3787 030 with camera labels   Day     Turn
+ 451    segment-268278198029493143 1400 000 1420 000 with camera labels    Night   Straight
+ 619     segment-580580436928611523 792 500 812 500 with camera labels     Night   Straight
+ 674    segment-7007702792982559244 4400 000 4420 000 with camera labels   Night   Straight
+ 739     segment-8513241054672631743 115 960 135 960 with camera labels    Night   Straight
+
+                 Table 8. Information for some selected scenarios in the Waymo Open Dataset.
+
+                     Virtual Asset Library
+
+
+
+
+
+                    Real Car Library
+
+
+
+
+
+                           Figure 9. Overview of foreground gaussian model library.
+
+
+
+
+
+       019                      036                      078                      250
+
+
+
+
+
+       268                      276                      382                      386
+
+                          Figure 10. Overview of background gaussian model library.

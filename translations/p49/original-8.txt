@@ -1,0 +1,164 @@
+Index
+Fusion
+Align-Matching
+Multi-Granularity Details
+Control
+Closed-loop
+Temporal
+Spatial
+Driving Style
+Lon.
+Lat.
+Driving Score↑
+Success Rate(%)↑
+Time Out(%)↓
+2Hz
+5Hz
+5m
+2m
+sty-2Hz
+sty-5Hz
+1
+✓
+2Hz
+2Hz
+49.7
+25.5
+41.8
+2
+✓
+✓
+2Hz
+5m
+53.6
+29.0
+27.3
+3
+✓
+✓
+✓
+2Hz
+5m
+62.4
+29.0
+20.0
+4
+✓
+✓
+✓
+✓
+2Hz
+5m
+79.5
+56.3
+5.5
+5
+✓
+✓
+✓
+✓
+5Hz
+2m
+82.1
+60.0
+3.6
+6
+✓
+✓
+✓
+✓
+✓
+✓
+5Hz
+2m
+84.2
+65.5
+1.8
+7
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+sty-5Hz
+2m
+88.3
+72.7
+1.8
+Table 6. Ablation study of multi-granularity planning. Lon. and Lat. refer to longitudinal and lateral control.
+Effect of architecture and modules. As shown in Tab. 5,
+we evaluate the contributions of planning deformable at-
+tention and multi-granularity representation. The results
+indicate that both components play a critical role in enhanc-
+ing overall performance, with multi-granularity particularly
+noteworthy for its provision of improved control. Addition-
+ally, we compare the proposed uniﬁed framework with its
+sequential variant. In the sequential version, the perception
+components of HiP-AD are executed ﬁrst, followed by the
+planning components. In contrast, the uniﬁed version runs
+perception and planning iteratively in parallel. Experimental
+results reveal that the uniﬁed version signiﬁcantly outper-
+forms the sequential variant, demonstrating the superiority
+of the uniﬁed framework.
+Effect of multi-granularity planning. Tab. 6 presents the
+ablation study on multi-granularity planning query design.
+The 1st setting employs only 2Hz temporal waypoints, con-
+sistent with VAD [23] or UniAD [16]. The 2nd setting
+incorporates both temporal and spatial waypoints, similar
+to CarLLaVA [43]. The 3rd and 4th settings use the same
+waypoints as the 2nd but introduces granularity fusion and
+align-matching, demonstrating signiﬁcant performance im-
+provements. The 5th setting utilizes 5Hz and 2m waypoints,
+highlighting that higher-frequency waypoints enhance ﬁne-
+grained control. The 6th setting combines dense and sparse
+sampling intervals, showing that granularity fusion of sam-
+pling intervals boosts performance. The 7th setting integrates
+driving style, achieving a 7% improvement in Success Rate
+and delivering the best overall performance. The waypoints
+used for control correspond to the granularity settings, as
+detailed in Tab. 6. Additionally, the hesitation phenomenon
+is measured by “Agent timed out” status, which shows the
+multi-granularity planning not only maintain safe driving,
+but also encourages behavior learning.
+4.5. Qualitative Results
+We visualize the closed-loop results on the Bench2Drive
+test routes, as shown in Fig. 6. Two typical scenarios are
+illustrated: the ﬁrst involves an unprotected left turn, and
+the second features a hazard in the roadside lane. In the
+ﬁrst scenario, guided by spatial waypoints, the ego vehicle
+successfully executes a left turn, adhering to the target trajec-
+tory and changing lanes to avoid the bicycle. In the second
+Figure 6. Qualitative results of HiP-AD on closed-loop routes,
+including perception, motion, and planning trajectories. Spatial
+waypoints are colored in skyblue, while driving-style waypoints
+are colored in red. Important objects are highlight in yellow circle.
+scenario, the ego vehicle decelerates in accordance with the
+proposed driving-style waypoints upon detecting obstacles,
+such as a pedestrian on the side and a car ahead. These
+results demonstrate the effectiveness of HiP-AD in handling
+complex driving scenarios. Additional qualitative results are
+provided in the supplementary materials.
+5. Conclusion and Limitation
+In this paper, we introduce HiP-AD, a novel end-to-end au-
+tonomous driving framework. HiP-AD features a uniﬁed
+decoder capable of simultaneously executing perception,
+prediction, and planning tasks. The planning query itera-
+tively interacts with perception features in BEV space and
+multi-view image features in the perspective view, enabling
+comprehensive interaction. Additionally, we propose a multi-
+granularity planning strategy that integrates diverse planning
+trajectories with rich supervision to enhance ego-vehicle
+control. Extensive experiments on both closed-loop and
+open-loop datasets demonstrate outstanding planning perfor-
+mance, verifying the effectiveness of HiP-AD in complex
+driving scenarios.
+Limitations: Despite achieving excellent performance
+in both closed-loop and open-loop evaluations, extensive
+real-world testing is still necessary. Furthermore, avoiding
+collisions with vehicles rapidly approaching from behind
+remains a challenge. These issues will be a focus of our
+future research.
+25612

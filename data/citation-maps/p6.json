@@ -1,0 +1,1364 @@
+{
+  "paperId": "p6",
+  "title": "LiDAR Prompted Spatio-Temporal Multi-View Stereo for Autonomous Driving",
+  "titleZh": "激光雷达提示的时空多视图立体匹配方法 DriveMVS",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p6",
+      "role": "center",
+      "label": "LiDAR Prompted Spatio-Temporal Multi-View Stereo for Autonomous Driving",
+      "title": "LiDAR Prompted Spatio-Temporal Multi-View Stereo for Autonomous Driving",
+      "authors": "Qihao Sun, Jiarun Liu, Ziqian Ni, Jianyun Xu, Sheng Yang, Tao Xie, Lijun Zhao, Ruifeng Li",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p6",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "LiDAR Prompted Spatio-Temporal Multi-View Stereo for Autonomous Driving\nQihao Sun1,2,†\nJiarun Liu1,†\nZiqian Ni1,†\nJianyun Xu1\nTao Xie2\nLijun Zhao2\nRuifeng Li2,B\nSheng Yang1,B\n1Unmanned Vehicle Dept., CaiNiao Inc., Alibaba Group,\n2Harbin Institute of Technology\n23s008047@stu.hit.edu.cn, shengyang93fs@gmail.com\nAbstract\nAccurate metric depth is critical for autonomous driving\nperception and simulation, yet current approaches struggle\nto achieve high metric accuracy, multi-view and temporal\nconsistency, and cross-domain generalization. To address\nthese challenges, we present DriveMVS, a novel multi-view\nstereo framework that reconciles these competing objectives\nthrough two key insights: (1) Sparse but metrically accurate\nLiDAR observations can serve as geometric prompts to an-\nchor depth estimation in absolute scale, and (2) deep fusion\nof diverse cues is essential for resolving ambiguities and\nenhancing robustness, while a spatio-temporal decoder en-\nsures consistency across frames. Built upon these principles,\nDriveMVS embeds the LiDAR prompt in two ways: as a hard\ngeometric prior that anchors the cost volume, and as soft\nfeature-wise guidance fused by a triple-cue combiner. Re-\ngarding temporal consistency, DriveMVS employs a spatio-\ntemporal decoder that jointly leverages geometric cues from\nthe MVS cost volume and temporal context from neighboring\nframes. Experiments show that DriveMVS achieves state-\nof-the-art performance on multiple benchmarks, excelling\nin metric accuracy, temporal stability, and zero-shot cross-\ndomain transfer, demonstrating its practical value for scal-\nable, reliable autonomous driving systems. Code: https:\n//github.com/Akina2001/DriveMVS.git.\n1. Introduction\nNowadays, large-scale crowd-sourced data collected by rob-\notaxis across diverse road and driving conditions enables\nrigorous validation and iterative improvement of perception\nsystems through generative reconstruction [9, 24, 52] or\nworld modeling [28, 35, 76]. Within this closed-loop simu-\nlation framework, effective spatial modeling from casually\ncaptured real-world driving clips becomes a prerequisite for\npreserving physical realism in the learned world representa-\ntion. As 3D vision systems evolve under commercial pres-\n†: Equally contributed. B: Corresponding author.\nsure to reduce sensor costs, modern L4 autonomous vehicles\nare increasingly adopting minimalist LiDAR configurations\n– using fewer sensors to balance safety, redundancy, and cost-\neffectiveness. Therefore, it’s essential to build a robust depth\nestimation pipeline that leverages reliable, high-fidelity 3D\nmetrics.\nExisting depth estimation approaches fall into three broad\nfamilies, each with a characteristic limitation in driving\nscenes: (1) Monocular foundation models (e.g., DepthAny-\nthing [71, 72], MoGe-2 [60]), which leverage large-scale\npretraining and temporal cues for strong cross-domain gener-\nalization and efficient inference, yet suffer from scale ambi-\nguity and limited temporal consistency; (2) General-purpose\nMVS models (e.g., MVSAnywhere [26]), which combine\nmonocular priors with multi-view geometry for high-fidelity\nreconstructions but typically estimate depth independently\nper frame – leading to temporal flickering – and degrade\nunder low parallax, static motion, or texture repetition sit-\nuations due to unreliable epipolar cues; (3) Feed-forward\nmulti-view models (e.g., VGGT [58], MapAnything [30]),\nwhich enable fast, end-to-end prediction but perform infe-\nrior in absolute depth accuracy. While multi-modal fusion\nmethods [36, 64] mitigate some issues by anchoring depth\nto sparse LiDAR data, these prompts are inherently sparse,\nintermittent, and unevenly distributed due to occlusions and\nsensor limitations. Systems that rely solely on current-frame\ncues become fragile when inputs are missing or degraded,\nleading to distorted 3D structures and inaccurate scene re-\ncovery.\nThese challenges lead to a unifying insight: for reliable\ndeployment in real-world autonomous driving, a depth es-\ntimation system must simultaneously satisfy four key re-\nquirements under typical minimalist LiDAR configurations:\n(1) Metric-scale accuracy, even when multi-view cues fail\ndue to low parallax, static motion, or textureless regions,\nby maintaining persistent metric anchoring through sparse\nprompts; (2) Temporal consistency, achieved through explicit\nmodeling of temporal context to ensure smooth, flicker-free\npredictions across sequences; (3) Robustness to prompt inter-\nmittency and mild misalignment, with no degradation when\narXiv:2603.03765v1  [cs.CV]  4 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p6-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "AdaBins: Depth estimation using adaptive",
+      "title": "AdaBins: Depth estimation using adaptive bins",
+      "authors": "Shariq Farooq Bhat, Ibraheem Alhashim, and Peter Wonka",
+      "year": 2021,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Shariq Farooq Bhat, Ibraheem Alhashim, and Peter Wonka.\nAdaBins: Depth estimation using adaptive bins. In CVPR,\npages 4009–4018, 2021."
+      }
+    },
+    {
+      "id": "p6-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depth pro: Sharp monocular metric depth ",
+      "title": "Depth pro: Sharp monocular metric depth in less than a second",
+      "authors": "Aleksei Bochkovskii, Ama ˜AG¸ l Delaunoy, Hugo Germain, Marcel Santos, Yichao Zhou, Stephan R Richter, and Vladlen Koltun",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.02073",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Aleksei Bochkovskii, Ama ˜AG¸ l Delaunoy, Hugo Germain,\nMarcel Santos, Yichao Zhou, Stephan R Richter, and Vladlen\nKoltun. Depth pro: Sharp monocular metric depth in less than\na second. arXiv preprint arXiv:2410.02073, 2024."
+      }
+    },
+    {
+      "id": "p6-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "A naturalistic open source movie for opt",
+      "title": "A naturalistic open source movie for optical flow evaluation",
+      "authors": "Daniel J Butler, Jonas Wulff, Garrett B Stanley, and Michael J Black",
+      "year": 2012,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Daniel J Butler, Jonas Wulff, Garrett B Stanley, and Michael J\nBlack. A naturalistic open source movie for optical flow\nevaluation. In ECCV, pages 611–625, 2012."
+      }
+    },
+    {
+      "id": "p6-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Virtual KITTI 2",
+      "title": "Virtual KITTI 2",
+      "authors": "Yohann Cabon, Naila Murray, and Martin Humenberger",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2001.10773",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yohann Cabon, Naila Murray, and Martin Humenberger. Vir-\ntual KITTI 2. arXiv preprint arXiv:2001.10773, 2020."
+      }
+    },
+    {
+      "id": "p6-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Must3r: Multi-view network for stereo 3d",
+      "title": "Must3r: Multi-view network for stereo 3d reconstruction",
+      "authors": "Yohann Cabon, Lucas Stoffl, Leonid Antsfeld, Gabriela Csurka, Boris Chidlovskii, Jerome Revaud, and Vincent Leroy",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yohann Cabon, Lucas Stoffl, Leonid Antsfeld, Gabriela\nCsurka, Boris Chidlovskii, Jerome Revaud, and Vincent\nLeroy. Must3r: Multi-view network for stereo 3d recon-\nstruction. In CVPR, pages 1050–1060, 2025."
+      }
+    },
+    {
+      "id": "p6-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mvsformer: Multiview stereo by learning ",
+      "title": "Mvsformer: Multiview stereo by learning robust image features and temperaturebased depth",
+      "authors": "Chenjie Cao, Xinlin Ren, and Yanwei Fu",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2208.02541",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Chenjie Cao, Xinlin Ren, and Yanwei Fu. Mvsformer: Multi-\nview stereo by learning robust image features and temperature-\nbased depth. arXiv preprint arXiv:2208.02541, 2022."
+      }
+    },
+    {
+      "id": "p6-ref7",
+      "role": "cited",
+      "group": "tools",
+      "label": "Mvsformer++: Revealing the devil in tran",
+      "title": "Mvsformer++: Revealing the devil in transformer’s details for multi-view stereo",
+      "authors": "Chenjie Cao, Xinlin Ren, and Yanwei Fu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2401.11673",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Chenjie Cao, Xinlin Ren, and Yanwei Fu. Mvsformer++:\nRevealing the devil in transformer’s details for multi-view\nstereo. arXiv preprint arXiv:2401.11673, 2024."
+      }
+    },
+    {
+      "id": "p6-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Video depth anything: Consistent depth e",
+      "title": "Video depth anything: Consistent depth estimation for super-long videos",
+      "authors": "Sili Chen, Hengkai Guo, Shengnan Zhu, Feihu Zhang, Zilong Huang, Jiashi Feng, and Bingyi Kang",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sili Chen, Hengkai Guo, Shengnan Zhu, Feihu Zhang, Zilong\nHuang, Jiashi Feng, and Bingyi Kang. Video depth anything:\nConsistent depth estimation for super-long videos. In CVPR,\npages 22831–22840, 2025."
+      }
+    },
+    {
+      "id": "p6-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rge-gs: Reward-guided expansive driving ",
+      "title": "Rge-gs: Reward-guided expansive driving scene reconstruction via diffusion priors",
+      "authors": "Sicong Du, Jiarun Liu, Qifeng Chen, Hao-Xiang Chen, TaiJiang Mu, and Sheng Yang",
+      "year": 2025,
+      "venue": "In ICCV",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sicong Du, Jiarun Liu, Qifeng Chen, Hao-Xiang Chen, Tai-\nJiang Mu, and Sheng Yang. Rge-gs: Reward-guided expan-\nsive driving scene reconstruction via diffusion priors. In\nICCV, pages 25756–25764, 2025."
+      }
+    },
+    {
+      "id": "p6-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mast3r-sfm: a fully-integrated solution ",
+      "title": "Mast3r-sfm: a fully-integrated solution for unconstrained structure-from-motion",
+      "authors": "Bardienus Pieter Duisterhof, Lojze Zust, Philippe Weinzaepfel, Vincent Leroy, Yohann Cabon, and Jerome Revaud",
+      "year": 2025,
+      "venue": "In International Conference on 3D Vision (3DV)",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bardienus Pieter Duisterhof, Lojze Zust, Philippe Weinza-\nepfel, Vincent Leroy, Yohann Cabon, and Jerome Revaud.\nMast3r-sfm: a fully-integrated solution for unconstrained\nstructure-from-motion. In International Conference on 3D\nVision (3DV), pages 1–10, 2025."
+      }
+    },
+    {
+      "id": "p6-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depth map prediction from a single image",
+      "title": "Depth map prediction from a single image using a multi-scale deep network",
+      "authors": "David Eigen, Christian Puhrsch, and Rob Fergus",
+      "year": 2014,
+      "venue": "In NeurIPS, page 2366–2374, 2014",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "David Eigen, Christian Puhrsch, and Rob Fergus. Depth\nmap prediction from a single image using a multi-scale deep\nnetwork. In NeurIPS, page 2366–2374, 2014."
+      }
+    },
+    {
+      "id": "p6-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Light3rsfm: Towards feed-forward structu",
+      "title": "Light3rsfm: Towards feed-forward structure-from-motion",
+      "authors": "Sven Elflein, Qunjie Zhou, and Laura Leal-Taix´e",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sven Elflein, Qunjie Zhou, and Laura Leal-Taix´e. Light3r-\nsfm: Towards feed-forward structure-from-motion. In CVPR,\npages 16774–16784, 2025."
+      }
+    },
+    {
+      "id": "p6-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep ordinal regression network for mono",
+      "title": "Deep ordinal regression network for monocular depth estimation",
+      "authors": "Huan Fu, Mingming Gong, Chaohui Wang, Kayhan Batmanghelich, and Dacheng Tao",
+      "year": 2018,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Huan Fu, Mingming Gong, Chaohui Wang, Kayhan Bat-\nmanghelich, and Dacheng Tao.\nDeep ordinal regression\nnetwork for monocular depth estimation. In CVPR, pages\n2002–2011, 2018."
+      }
+    },
+    {
+      "id": "p6-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Accurate, dense, and robust multiview st",
+      "title": "Accurate, dense, and robust multiview stereopsis",
+      "authors": "Yasutaka Furukawa and Jean Ponce",
+      "year": 2009,
+      "venue": "IEEE TPAMI, 32(8):1362–1376, 2009",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yasutaka Furukawa and Jean Ponce. Accurate, dense, and\nrobust multiview stereopsis. IEEE TPAMI, 32(8):1362–1376,\n2009."
+      }
+    },
+    {
+      "id": "p6-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multi-view stereo: A tutorial",
+      "title": "Multi-view stereo: A tutorial",
+      "authors": "Yasutaka Furukawa, Carlos Hern´andez, et al",
+      "year": 2015,
+      "venue": "Foundations and Trends in Computer Graphics and Vision, 9(1-2):1–148, 2015",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yasutaka Furukawa, Carlos Hern´andez, et al. Multi-view\nstereo: A tutorial. Foundations and Trends in Computer\nGraphics and Vision, 9(1-2):1–148, 2015."
+      }
+    },
+    {
+      "id": "p6-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Virtual worlds as proxy for multi-object",
+      "title": "Virtual worlds as proxy for multi-object tracking analysis",
+      "authors": "Adrien Gaidon, Qiao Wang, Yohann Cabon, and Eleonora Vig",
+      "year": 2016,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Adrien Gaidon, Qiao Wang, Yohann Cabon, and Eleonora Vig.\nVirtual worlds as proxy for multi-object tracking analysis. In\nCVPR, pages 4340–4349, 2016."
+      }
+    },
+    {
+      "id": "p6-ref17",
+      "role": "cited",
+      "group": "data",
+      "label": "Are we ready for autonomous driving? the",
+      "title": "Are we ready for autonomous driving? the KITTI vision benchmark suite",
+      "authors": "Andreas Geiger, Philip Lenz, and Raquel Urtasun",
+      "year": 2012,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we\nready for autonomous driving? the KITTI vision benchmark\nsuite. In CVPR, pages 3354–3361, 2012."
+      }
+    },
+    {
+      "id": "p6-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depthfm: Fast generative monocular depth",
+      "title": "Depthfm: Fast generative monocular depth estimation with flow matching",
+      "authors": "Ming Gui, Johannes Schusterbauer, Ulrich Prestel, Pingchuan Ma, Dmytro Kotovenko, Olga Grebenkova, Stefan Andreas Baumann, Vincent Tao Hu, and Bj¨orn Ommer",
+      "year": 2025,
+      "venue": "In AAAI",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ming Gui, Johannes Schusterbauer, Ulrich Prestel, Pingchuan\nMa, Dmytro Kotovenko, Olga Grebenkova, Stefan Andreas\nBaumann, Vincent Tao Hu, and Bj¨orn Ommer. Depthfm: Fast\ngenerative monocular depth estimation with flow matching.\nIn AAAI, pages 3203–3211, 2025."
+      }
+    },
+    {
+      "id": "p6-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "3d packing for self-supervised monocular",
+      "title": "3d packing for self-supervised monocular depth estimation",
+      "authors": "Vitor Guizilini, Rares Ambrus, Sudeep Pillai, Allan Raventos, and Adrien Gaidon",
+      "year": 2020,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Vitor Guizilini, Rares Ambrus, Sudeep Pillai, Allan Raventos,\nand Adrien Gaidon. 3d packing for self-supervised monocular\ndepth estimation. In CVPR, pages 2482–2491, 2020."
+      }
+    },
+    {
+      "id": "p6-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Towards zero-shot scale-aware monocular ",
+      "title": "Towards zero-shot scale-aware monocular depth estimation",
+      "authors": "Vitor Guizilini, Igor Vasiljevic, Dian Chen, Rares, Ambrus,, and Adrien Gaidon",
+      "year": 2023,
+      "venue": "In ICCV",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Vitor Guizilini, Igor Vasiljevic, Dian Chen, Rares, Ambrus,,\nand Adrien Gaidon. Towards zero-shot scale-aware monocu-\nlar depth estimation. In ICCV, pages 9233–9243, 2023."
+      }
+    },
+    {
+      "id": "p6-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multi-view reconstruction via sfm-guided",
+      "title": "Multi-view reconstruction via sfm-guided monocular depth estimation",
+      "authors": "Haoyu Guo, He Zhu, Sida Peng, Haotong Lin, Yunzhi Yan, Tao Xie, Wenguan Wang, Xiaowei Zhou, and Hujun Bao",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Haoyu Guo, He Zhu, Sida Peng, Haotong Lin, Yunzhi Yan,\nTao Xie, Wenguan Wang, Xiaowei Zhou, and Hujun Bao.\nMulti-view reconstruction via sfm-guided monocular depth\nestimation. In CVPR, pages 5272–5282, 2025."
+      }
+    },
+    {
+      "id": "p6-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep residual learning for image recogni",
+      "title": "Deep residual learning for image recognition",
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun",
+      "year": 2016,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.\nDeep residual learning for image recognition. In CVPR, pages\n770–778, 2016."
+      }
+    },
+    {
+      "id": "p6-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Recovering surface layout from an image",
+      "title": "Recovering surface layout from an image",
+      "authors": "Derek Hoiem, Alexei A Efros, and Martial Hebert",
+      "year": 2007,
+      "venue": "IJCV, 75(1):151–172, 2007",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Derek Hoiem, Alexei A Efros, and Martial Hebert. Recov-\nering surface layout from an image. IJCV, 75(1):151–172,\n2007."
+      }
+    },
+    {
+      "id": "p6-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depthcrafter: Generating consistent long",
+      "title": "Depthcrafter: Generating consistent long depth sequences for open-world videos",
+      "authors": "Wenbo Hu, Xiangjun Gao, Xiaoyu Li, Sijie Zhao, Xiaodong Cun, Yong Zhang, Long Quan, and Ying Shan",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wenbo Hu, Xiangjun Gao, Xiaoyu Li, Sijie Zhao, Xiaodong\nCun, Yong Zhang, Long Quan, and Ying Shan. Depthcrafter:\nGenerating consistent long depth sequences for open-world\nvideos. In CVPR, pages 2005–2015, 2025."
+      }
+    },
+    {
+      "id": "p6-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "DeepMVS: Learning multi-view stereopsis",
+      "title": "DeepMVS: Learning multi-view stereopsis",
+      "authors": "Po-Han Huang, Kevin Matzen, Johannes Kopf, Narendra Ahuja, and Jia-Bin Huang",
+      "year": 2018,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Po-Han Huang, Kevin Matzen, Johannes Kopf, Narendra\nAhuja, and Jia-Bin Huang. DeepMVS: Learning multi-view\nstereopsis. In CVPR, pages 2821–2830, 2018."
+      }
+    },
+    {
+      "id": "p6-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mvsanywhere: Zero-shot multi-view stereo",
+      "title": "Mvsanywhere: Zero-shot multi-view stereo",
+      "authors": "Sergio Izquierdo, Mohamed Sayed, Michael Firman, Guillermo Garcia-Hernando, Daniyar Turmukhambetov, Javier Civera, Oisin Mac Aodha, Gabriel Brostow, and Jamie Watson",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sergio Izquierdo,\nMohamed Sayed,\nMichael Firman,\nGuillermo Garcia-Hernando, Daniyar Turmukhambetov,\nJavier Civera, Oisin Mac Aodha, Gabriel Brostow, and Jamie\nWatson. Mvsanywhere: Zero-shot multi-view stereo. In\nCVPR, pages 11493–11504, 2025."
+      }
+    },
+    {
+      "id": "p6-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Large scale multi-view stereopsis evalua",
+      "title": "Large scale multi-view stereopsis evaluation",
+      "authors": "Rasmus Jensen, Anders Dahl, George Vogiatzis, Engin Tola, and Henrik Aanæs",
+      "year": 2014,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Rasmus Jensen, Anders Dahl, George Vogiatzis, Engin Tola,\nand Henrik Aanæs. Large scale multi-view stereopsis evalua-\ntion. In CVPR, pages 406–413, 2014."
+      }
+    },
+    {
+      "id": "p6-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dino-foresight: Looking into the future ",
+      "title": "Dino-foresight: Looking into the future with dino",
+      "authors": "Efstathios Karypidis, Ioannis Kakogeorgiou, Spyros Gidaris, and Nikos Komodakis",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.11673",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Efstathios Karypidis, Ioannis Kakogeorgiou, Spyros Gidaris,\nand Nikos Komodakis. Dino-foresight: Looking into the\nfuture with dino. arXiv preprint arXiv:2412.11673, 2024."
+      }
+    },
+    {
+      "id": "p6-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Repurposing diffusion-based image genera",
+      "title": "Repurposing diffusion-based image generators for monocular depth estimation",
+      "authors": "Bingxin Ke, Anton Obukhov, Shengyu Huang, Nando Metzger, Rodrigo Caye Daudt, and Konrad Schindler",
+      "year": 2024,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bingxin Ke, Anton Obukhov, Shengyu Huang, Nando Met-\nzger, Rodrigo Caye Daudt, and Konrad Schindler. Repurpos-\ning diffusion-based image generators for monocular depth\nestimation. In CVPR, pages 9492–9502, 2024."
+      }
+    },
+    {
+      "id": "p6-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mapanything: Universal feed-forward metr",
+      "title": "Mapanything: Universal feed-forward metric 3d reconstruction",
+      "authors": "Nikhil Keetha, Norman M¨uller, Johannes Sch¨onberger, Lorenzo Porzi, Yuchen Zhang, Tobias Fischer, Arno Knapitsch, Duncan Zauss, Ethan Weber, Nelson Antunes, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2509.13414",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Nikhil Keetha, Norman M¨uller, Johannes Sch¨onberger,\nLorenzo Porzi, Yuchen Zhang, Tobias Fischer, Arno\nKnapitsch, Duncan Zauss, Ethan Weber, Nelson Antunes,\net al. Mapanything: Universal feed-forward metric 3d recon-\nstruction. arXiv preprint arXiv:2509.13414, 2025."
+      }
+    },
+    {
+      "id": "p6-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multi-task learning using uncertainty to",
+      "title": "Multi-task learning using uncertainty to weigh losses for scene geometry and semantics",
+      "authors": "Alex Kendall, Yarin Gal, and Roberto Cipolla",
+      "year": 2018,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Alex Kendall, Yarin Gal, and Roberto Cipolla. Multi-task\nlearning using uncertainty to weigh losses for scene geometry\nand semantics. In CVPR, pages 7482–7491, 2018."
+      }
+    },
+    {
+      "id": "p6-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "A theory of shape by space carving",
+      "title": "A theory of shape by space carving",
+      "authors": "Kiriakos N Kutulakos and Steven M Seitz",
+      "year": 2000,
+      "venue": "IJCV, 38(3):199–218, 2000",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kiriakos N Kutulakos and Steven M Seitz. A theory of shape\nby space carving. IJCV, 38(3):199–218, 2000."
+      }
+    },
+    {
+      "id": "p6-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Grounding image matching in 3d with mast",
+      "title": "Grounding image matching in 3d with mast3r",
+      "authors": "Vincent Leroy, Yohann Cabon, and J´erˆome Revaud",
+      "year": 2024,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Vincent Leroy, Yohann Cabon, and J´erˆome Revaud. Ground-\ning image matching in 3d with mast3r. In ECCV, pages 71–91,\n2024."
+      }
+    },
+    {
+      "id": "p6-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "A quasi-dense approach to surface recons",
+      "title": "A quasi-dense approach to surface reconstruction from uncalibrated images",
+      "authors": "Maxime Lhuillier and Long Quan",
+      "year": 2005,
+      "venue": "IEEE TPAMI, 27(3):418–433, 2005",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Maxime Lhuillier and Long Quan. A quasi-dense approach\nto surface reconstruction from uncalibrated images. IEEE\nTPAMI, 27(3):418–433, 2005."
+      }
+    },
+    {
+      "id": "p6-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Seeing the future, perceiving the future",
+      "title": "Seeing the future, perceiving the future: A unified driving world model for future generation and perception",
+      "authors": "Dingkang Liang, Dingyuan Zhang, Xin Zhou, Sifan Tu, Tianrui Feng, Xiaofan Li, Yumeng Zhang, Mingyang Du, Xiao Tan, and Xiang Bai",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.13587",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Dingkang Liang, Dingyuan Zhang, Xin Zhou, Sifan Tu, Tian-\nrui Feng, Xiaofan Li, Yumeng Zhang, Mingyang Du, Xiao\nTan, and Xiang Bai. Seeing the future, perceiving the fu-\nture: A unified driving world model for future generation and\nperception. arXiv preprint arXiv:2503.13587, 2025."
+      }
+    },
+    {
+      "id": "p6-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Prompting depth anything for 4k resoluti",
+      "title": "Prompting depth anything for 4k resolution accurate metric depth estimation",
+      "authors": "Haotong Lin, Sida Peng, Jingxiao Chen, Songyou Peng, Jiaming Sun, Minghuan Liu, Hujun Bao, Jiashi Feng, Xiaowei Zhou, and Bingyi Kang",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Haotong Lin, Sida Peng, Jingxiao Chen, Songyou Peng, Ji-\naming Sun, Minghuan Liu, Hujun Bao, Jiashi Feng, Xiaowei\nZhou, and Bingyi Kang. Prompting depth anything for 4k\nresolution accurate metric depth estimation. In CVPR, pages\n17070–17080, 2025."
+      }
+    },
+    {
+      "id": "p6-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depthlab: From partial to complete",
+      "title": "Depthlab: From partial to complete",
+      "authors": "Zhiheng Liu, Ka Leong Cheng, Qiuyu Wang, Shuzhe Wang, Hao Ouyang, Bin Tan, Kai Zhu, Yujun Shen, Qifeng Chen, and Ping Luo",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.18153",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhiheng Liu, Ka Leong Cheng, Qiuyu Wang, Shuzhe Wang,\nHao Ouyang, Bin Tan, Kai Zhu, Yujun Shen, Qifeng Chen,\nand Ping Luo. Depthlab: From partial to complete. arXiv\npreprint arXiv:2412.18153, 2024."
+      }
+    },
+    {
+      "id": "p6-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Occlusion-aware depth estimation with ad",
+      "title": "Occlusion-aware depth estimation with adaptive normal constraints",
+      "authors": "Xiaoxiao Long, Lingjie Liu, Christian Theobalt, and Wenping Wang",
+      "year": 2020,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xiaoxiao Long, Lingjie Liu, Christian Theobalt, and Wen-\nping Wang. Occlusion-aware depth estimation with adaptive\nnormal constraints. In ECCV, pages 640–657, 2020."
+      }
+    },
+    {
+      "id": "p6-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "Decoupled weight decay regularization",
+      "title": "Decoupled weight decay regularization",
+      "authors": "Ilya Loshchilov and Frank Hutter",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1711.05101",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ilya Loshchilov and Frank Hutter. Decoupled weight decay\nregularization. arXiv preprint arXiv:1711.05101, 2017."
+      }
+    },
+    {
+      "id": "p6-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mast3rslam: Real-time dense slam with 3d",
+      "title": "Mast3rslam: Real-time dense slam with 3d reconstruction priors",
+      "authors": "Riku Murai, Eric Dexheimer, and Andrew J Davison",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Riku Murai, Eric Dexheimer, and Andrew J Davison. Mast3r-\nslam: Real-time dense slam with 3d reconstruction priors. In\nCVPR, pages 16695–16705, 2025."
+      }
+    },
+    {
+      "id": "p6-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "Semantic multi-view stereo: Jointly esti",
+      "title": "Semantic multi-view stereo: Jointly estimating objects and voxels",
+      "authors": "Ali Osman Ulusoy, Michael J Black, and Andreas Geiger",
+      "year": 2017,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ali Osman Ulusoy, Michael J Black, and Andreas Geiger.\nSemantic multi-view stereo: Jointly estimating objects and\nvoxels. In CVPR, pages 2414–2423, 2017."
+      }
+    },
+    {
+      "id": "p6-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mp-sfm: Monocular surface priors for rob",
+      "title": "Mp-sfm: Monocular surface priors for robust structure-from-motion",
+      "authors": "Zador Pataki, Paul-Edouard Sarlin, Johannes L Sch¨onberger, and Marc Pollefeys",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zador Pataki, Paul-Edouard Sarlin, Johannes L Sch¨onberger,\nand Marc Pollefeys. Mp-sfm: Monocular surface priors for\nrobust structure-from-motion. In CVPR, pages 21891–21901,\n2025."
+      }
+    },
+    {
+      "id": "p6-ref43",
+      "role": "cited",
+      "group": "data",
+      "label": "Tartanground: A large-scale dataset for ",
+      "title": "Tartanground: A large-scale dataset for ground robot perception and navigation",
+      "authors": "Manthan Patel, Fan Yang, Yuheng Qiu, Cesar Cadena, Sebastian Scherer, Marco Hutter, and Wenshan Wang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.10696",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Manthan Patel, Fan Yang, Yuheng Qiu, Cesar Cadena, Se-\nbastian Scherer, Marco Hutter, and Wenshan Wang. Tartan-\nground: A large-scale dataset for ground robot perception and\nnavigation. arXiv preprint arXiv:2505.10696, 2025."
+      }
+    },
+    {
+      "id": "p6-ref44",
+      "role": "cited",
+      "group": "data",
+      "label": "Towards robust monocular depth estimatio",
+      "title": "Towards robust monocular depth estimation: Mixing datasets for zero-shot cross-dataset transfer",
+      "authors": "Ren´e Ranftl, Katrin Lasinger, David Hafner, Konrad Schindler, and Vladlen Koltun",
+      "year": 2020,
+      "venue": "IEEE TPAMI, 44(3):1623–1637, 2020",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ren´e Ranftl, Katrin Lasinger, David Hafner, Konrad\nSchindler, and Vladlen Koltun. Towards robust monocular\ndepth estimation: Mixing datasets for zero-shot cross-dataset\ntransfer. IEEE TPAMI, 44(3):1623–1637, 2020."
+      }
+    },
+    {
+      "id": "p6-ref45",
+      "role": "cited",
+      "group": "tools",
+      "label": "Vision transformers for dense prediction",
+      "title": "Vision transformers for dense prediction",
+      "authors": "Ren´e Ranftl, Alexey Bochkovskiy, and Vladlen Koltun",
+      "year": 2021,
+      "venue": "In ICCV",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ren´e Ranftl, Alexey Bochkovskiy, and Vladlen Koltun. Vi-\nsion transformers for dense prediction. In ICCV, pages 12179–\n12188, 2021."
+      }
+    },
+    {
+      "id": "p6-ref46",
+      "role": "cited",
+      "group": "methods",
+      "label": "High-resolution image synthesis with lat",
+      "title": "High-resolution image synthesis with latent diffusion models",
+      "authors": "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Bj¨orn Ommer",
+      "year": 2022,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Robin Rombach, Andreas Blattmann, Dominik Lorenz,\nPatrick Esser, and Bj¨orn Ommer. High-resolution image\nsynthesis with latent diffusion models. In CVPR, pages 10684–\n10695, 2022."
+      }
+    },
+    {
+      "id": "p6-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "Make3d: Learning 3d scene structure from",
+      "title": "Make3d: Learning 3d scene structure from a single still image",
+      "authors": "Ashutosh Saxena, Min Sun, and Andrew Y Ng",
+      "year": 2009,
+      "venue": "IEEE TPAMI, 31(5):824–840, 2009",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ashutosh Saxena, Min Sun, and Andrew Y Ng. Make3d:\nLearning 3d scene structure from a single still image. IEEE\nTPAMI, 31(5):824–840, 2009."
+      }
+    },
+    {
+      "id": "p6-ref48",
+      "role": "cited",
+      "group": "methods",
+      "label": "Simplerecon: 3d reconstruction without 3",
+      "title": "Simplerecon: 3d reconstruction without 3d convolutions",
+      "authors": "Mohamed Sayed, John Gibson, Jamie Watson, Victor Prisacariu, Michael Firman, and Cl´ement Godard",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Mohamed Sayed, John Gibson, Jamie Watson, Victor\nPrisacariu, Michael Firman, and Cl´ement Godard. Simplere-\ncon: 3d reconstruction without 3d convolutions. In European\nConference on Computer Vision, pages 1–19. Springer, 2022."
+      }
+    },
+    {
+      "id": "p6-ref49",
+      "role": "cited",
+      "group": "methods",
+      "label": "Doubletake: Geometry guided depth estima",
+      "title": "Doubletake: Geometry guided depth estimation",
+      "authors": "Mohamed Sayed, Filippo Aleotti, Jamie Watson, Zawar Qureshi, Guillermo Garcia-Hernando, Gabriel Brostow, Sara Vicente, and Michael Firman",
+      "year": 2024,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [49]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Mohamed Sayed, Filippo Aleotti, Jamie Watson, Zawar\nQureshi, Guillermo Garcia-Hernando, Gabriel Brostow, Sara\nVicente, and Michael Firman. Doubletake: Geometry guided\ndepth estimation. In ECCV, pages 121–138, 2024."
+      }
+    },
+    {
+      "id": "p6-ref50",
+      "role": "cited",
+      "group": "methods",
+      "label": "Pixelwise view selection for unstructure",
+      "title": "Pixelwise view selection for unstructured multi-view stereo",
+      "authors": "Johannes Lutz Sch¨onberger, Enliang Zheng, Marc Pollefeys, and Jan-Michael Frahm",
+      "year": 2016,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [50]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Johannes Lutz Sch¨onberger, Enliang Zheng, Marc Pollefeys,\nand Jan-Michael Frahm. Pixelwise view selection for unstruc-\ntured multi-view stereo. In ECCV, pages 501–518, 2016."
+      }
+    },
+    {
+      "id": "p6-ref51",
+      "role": "cited",
+      "group": "methods",
+      "label": "Photorealistic scene reconstruction by v",
+      "title": "Photorealistic scene reconstruction by voxel coloring",
+      "authors": "Steven M Seitz and Charles R Dyer",
+      "year": 1999,
+      "venue": "IJCV, 35(2):151–173, 1999",
+      "noteZh": "原论文参考文献 [51]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Steven M Seitz and Charles R Dyer. Photorealistic scene\nreconstruction by voxel coloring. IJCV, 35(2):151–173, 1999."
+      }
+    },
+    {
+      "id": "p6-ref52",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning temporally consistent video dep",
+      "title": "Learning temporally consistent video depth from video diffusion priors",
+      "authors": "Jiahao Shao, Yuanbo Yang, Hongyu Zhou, Youmin Zhang, Yujun Shen, Vitor Guizilini, Yue Wang, Matteo Poggi, and Yiyi Liao",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [52]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiahao Shao, Yuanbo Yang, Hongyu Zhou, Youmin Zhang,\nYujun Shen, Vitor Guizilini, Yue Wang, Matteo Poggi, and\nYiyi Liao. Learning temporally consistent video depth from\nvideo diffusion priors. In CVPR, pages 22841–22852, 2025."
+      }
+    },
+    {
+      "id": "p6-ref53",
+      "role": "cited",
+      "group": "methods",
+      "label": "Super-convergence: Very fast training of",
+      "title": "Super-convergence: Very fast training of neural networks using large learning rates",
+      "authors": "Leslie N Smith and Nicholay Topin",
+      "year": 2019,
+      "venue": "In Artificial Intelligence and Machine Learning for MultiDomain Operations Applications",
+      "noteZh": "原论文参考文献 [53]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Leslie N Smith and Nicholay Topin. Super-convergence: Very\nfast training of neural networks using large learning rates.\nIn Artificial Intelligence and Machine Learning for Multi-\nDomain Operations Applications, pages 369–386. SPIE,\n2019."
+      }
+    },
+    {
+      "id": "p6-ref54",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in perception for autonomous",
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou, Yuning Chai, Benjamin Caine, et al",
+      "year": 2020,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [54]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien\nChouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,\nYuning Chai, Benjamin Caine, et al. Scalability in perception\nfor autonomous driving: Waymo open dataset. In CVPR,\npages 2446–2454, 2020."
+      }
+    },
+    {
+      "id": "p6-ref55",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mvdust3r+: Single-stage scene reconstruc",
+      "title": "Mvdust3r+: Single-stage scene reconstruction from sparse views in 2 seconds",
+      "authors": "Zhenggang Tang, Yuchen Fan, Dilin Wang, Hongyu Xu, Rakesh Ranjan, Alexander Schwing, and Zhicheng Yan",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [55]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhenggang Tang, Yuchen Fan, Dilin Wang, Hongyu Xu,\nRakesh Ranjan, Alexander Schwing, and Zhicheng Yan. Mv-\ndust3r+: Single-stage scene reconstruction from sparse views\nin 2 seconds. In CVPR, pages 5283–5293, 2025."
+      }
+    },
+    {
+      "id": "p6-ref56",
+      "role": "cited",
+      "group": "methods",
+      "label": "Marigold-dc: Zero-shot monocular depth c",
+      "title": "Marigold-dc: Zero-shot monocular depth completion with guided diffusion",
+      "authors": "Massimiliano Viola, Kevin Qu, Nando Metzger, Bingxin Ke, Alexander Becker, Konrad Schindler, and Anton Obukhov",
+      "year": 2025,
+      "venue": "In ICCV",
+      "noteZh": "原论文参考文献 [56]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Massimiliano Viola, Kevin Qu, Nando Metzger, Bingxin Ke,\nAlexander Becker, Konrad Schindler, and Anton Obukhov.\nMarigold-dc: Zero-shot monocular depth completion with\nguided diffusion. In ICCV, pages 5359–5370, 2025."
+      }
+    },
+    {
+      "id": "p6-ref57",
+      "role": "cited",
+      "group": "methods",
+      "label": "3d reconstruction with spatial memory",
+      "title": "3d reconstruction with spatial memory",
+      "authors": "Hengyi Wang and Lourdes Agapito",
+      "year": 2025,
+      "venue": "In International Conference on 3D Vision (3DV)",
+      "noteZh": "原论文参考文献 [57]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hengyi Wang and Lourdes Agapito. 3d reconstruction with\nspatial memory. In International Conference on 3D Vision\n(3DV), pages 78–89, 2025."
+      }
+    },
+    {
+      "id": "p6-ref58",
+      "role": "cited",
+      "group": "tools",
+      "label": "VGGT: Visual geometry grounded transform",
+      "title": "VGGT: Visual geometry grounded transformer",
+      "authors": "Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [58]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea\nVedaldi, Christian Rupprecht, and David Novotny. VGGT:\nVisual geometry grounded transformer. In CVPR, pages 5294–\n5306, 2025."
+      }
+    },
+    {
+      "id": "p6-ref59",
+      "role": "cited",
+      "group": "methods",
+      "label": "Continuous 3d perception model with pers",
+      "title": "Continuous 3d perception model with persistent state",
+      "authors": "Qianqian Wang, Yifei Zhang, Aleksander Holynski, Alexei A Efros, and Angjoo Kanazawa",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [59]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Qianqian Wang, Yifei Zhang, Aleksander Holynski, Alexei A\nEfros, and Angjoo Kanazawa. Continuous 3d perception\nmodel with persistent state. In CVPR, pages 10510–10522,\n2025."
+      }
+    },
+    {
+      "id": "p6-ref60",
+      "role": "cited",
+      "group": "methods",
+      "label": "Moge-2: Accurate monocular geometry with",
+      "title": "Moge-2: Accurate monocular geometry with metric scale and sharp details",
+      "authors": "Ruicheng Wang, Sicheng Xu, Yue Dong, Yu Deng, Jianfeng Xiang, Zelong Lv, Guangzhong Sun, Xin Tong, and Jiaolong Yang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.02546",
+      "noteZh": "原论文参考文献 [60]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ruicheng Wang, Sicheng Xu, Yue Dong, Yu Deng, Jianfeng\nXiang, Zelong Lv, Guangzhong Sun, Xin Tong, and Jiaolong\nYang. Moge-2: Accurate monocular geometry with metric\nscale and sharp details. arXiv preprint arXiv:2507.02546,\n2025."
+      }
+    },
+    {
+      "id": "p6-ref61",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dust3r: Geometric 3d vision made easy",
+      "title": "Dust3r: Geometric 3d vision made easy",
+      "authors": "Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris Chidlovskii, and Jerome Revaud",
+      "year": 2024,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [61]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris\nChidlovskii, and Jerome Revaud.\nDust3r: Geometric 3d\nvision made easy. In CVPR, pages 20697–20709, 2024."
+      }
+    },
+    {
+      "id": "p6-ref62",
+      "role": "cited",
+      "group": "data",
+      "label": "Tartanair: A dataset to push the limits ",
+      "title": "Tartanair: A dataset to push the limits of visual slam",
+      "authors": "Wenshan Wang, Delong Zhu, Xiangwei Wang, Yaoyu Hu, Yuheng Qiu, Chen Wang, Yafei Hu, Ashish Kapoor, and Sebastian Scherer",
+      "year": 2020,
+      "venue": "In IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [62]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Wenshan Wang, Delong Zhu, Xiangwei Wang, Yaoyu Hu,\nYuheng Qiu, Chen Wang, Yafei Hu, Ashish Kapoor, and\nSebastian Scherer. Tartanair: A dataset to push the limits\nof visual slam. In IEEE/RSJ International Conference on\nIntelligent Robots and Systems (IROS), pages 4909–4916,\n2020."
+      }
+    },
+    {
+      "id": "p6-ref63",
+      "role": "cited",
+      "group": "methods",
+      "label": "π3: Scalable permutation-equivariant vis",
+      "title": "π3: Scalable permutation-equivariant visual geometry learning",
+      "authors": "Yifan Wang, Jianjun Zhou, Haoyi Zhu, Wenzheng Chang, Yang Zhou, Zizun Li, Junyi Chen, Jiangmiao Pang, Chunhua Shen, and Tong He",
+      "year": 2025,
+      "venue": "In ICLR, 2025",
+      "noteZh": "原论文参考文献 [63]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yifan Wang, Jianjun Zhou, Haoyi Zhu, Wenzheng Chang,\nYang Zhou, Zizun Li, Junyi Chen, Jiangmiao Pang, Chunhua\nShen, and Tong He. π3: Scalable permutation-equivariant\nvisual geometry learning. In ICLR, 2025."
+      }
+    },
+    {
+      "id": "p6-ref64",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depth anything with any prior",
+      "title": "Depth anything with any prior",
+      "authors": "Zehan Wang, Siyu Chen, Lihe Yang, Jialei Wang, Ziang Zhang, Hengshuang Zhao, and Zhou Zhao",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.10565",
+      "noteZh": "原论文参考文献 [64]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zehan Wang, Siyu Chen, Lihe Yang, Jialei Wang, Ziang\nZhang, Hengshuang Zhao, and Zhou Zhao. Depth anything\nwith any prior. arXiv preprint arXiv:2505.10565, 2025."
+      }
+    },
+    {
+      "id": "p6-ref65",
+      "role": "cited",
+      "group": "methods",
+      "label": "Monorec: Semi-supervised dense reconstru",
+      "title": "Monorec: Semi-supervised dense reconstruction in dynamic environments from a single moving camera",
+      "authors": "Felix Wimbauer, Nan Yang, Lukas Von Stumberg, Niclas Zeller, and Daniel Cremers",
+      "year": 2021,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [65]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Felix Wimbauer, Nan Yang, Lukas Von Stumberg, Niclas\nZeller, and Daniel Cremers. Monorec: Semi-supervised dense\nreconstruction in dynamic environments from a single moving\ncamera. In CVPR, pages 6112–6122, 2021."
+      }
+    },
+    {
+      "id": "p6-ref66",
+      "role": "cited",
+      "group": "methods",
+      "label": "Monocular relative depth perception with",
+      "title": "Monocular relative depth perception with web stereo data supervision",
+      "authors": "Ke Xian, Chunhua Shen, Zhiguo Cao, Hao Lu, Yang Xiao, Ruibo Li, and Zhenbo Luo",
+      "year": 2018,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [66]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ke Xian, Chunhua Shen, Zhiguo Cao, Hao Lu, Yang Xiao,\nRuibo Li, and Zhenbo Luo. Monocular relative depth per-\nception with web stereo data supervision. In CVPR, pages\n311–320, 2018."
+      }
+    },
+    {
+      "id": "p6-ref67",
+      "role": "cited",
+      "group": "methods",
+      "label": "Structure-guided ranking loss for single",
+      "title": "Structure-guided ranking loss for single image depth prediction",
+      "authors": "Ke Xian, Jianming Zhang, Oliver Wang, Long Mai, Zhe Lin, and Zhiguo Cao",
+      "year": 2020,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [67]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ke Xian, Jianming Zhang, Oliver Wang, Long Mai, Zhe Lin,\nand Zhiguo Cao. Structure-guided ranking loss for single\nimage depth prediction. In CVPR, pages 608–617, 2020."
+      }
+    },
+    {
+      "id": "p6-ref68",
+      "role": "cited",
+      "group": "methods",
+      "label": "Planar prior assisted patchmatch multi-v",
+      "title": "Planar prior assisted patchmatch multi-view stereo",
+      "authors": "Qingshan Xu and Wenbing Tao",
+      "year": 2020,
+      "venue": "In AAAI",
+      "noteZh": "原论文参考文献 [68]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Qingshan Xu and Wenbing Tao. Planar prior assisted patch-\nmatch multi-view stereo. In AAAI, pages 12516–12523, 2020."
+      }
+    },
+    {
+      "id": "p6-ref69",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multi-scale geometric consistency guided",
+      "title": "Multi-scale geometric consistency guided and planar prior assisted multi-view stereo",
+      "authors": "Qingshan Xu, Weihang Kong, Wenbing Tao, and Marc Pollefeys",
+      "year": 2022,
+      "venue": "IEEE TPAMI, 45(4):4945– 4963, 2022",
+      "noteZh": "原论文参考文献 [69]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Qingshan Xu, Weihang Kong, Wenbing Tao, and Marc Polle-\nfeys. Multi-scale geometric consistency guided and planar\nprior assisted multi-view stereo. IEEE TPAMI, 45(4):4945–\n4963, 2022."
+      }
+    },
+    {
+      "id": "p6-ref70",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depth any video with scalable synthetic ",
+      "title": "Depth any video with scalable synthetic data",
+      "authors": "Honghui Yang, Di Huang, Wei Yin, Chunhua Shen, Haifeng Liu, Xiaofei He, Binbin Lin, Wanli Ouyang, and Tong He",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.10815",
+      "noteZh": "原论文参考文献 [70]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Honghui Yang, Di Huang, Wei Yin, Chunhua Shen, Haifeng\nLiu, Xiaofei He, Binbin Lin, Wanli Ouyang, and Tong He.\nDepth any video with scalable synthetic data. arXiv preprint\narXiv:2410.10815, 2024."
+      }
+    },
+    {
+      "id": "p6-ref71",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depth anything: Unleashing the power of ",
+      "title": "Depth anything: Unleashing the power of large-scale unlabeled data",
+      "authors": "Lihe Yang, Bingyi Kang, Zilong Huang, Xiaogang Xu, Jiashi Feng, and Hengshuang Zhao",
+      "year": 2024,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [71]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Lihe Yang, Bingyi Kang, Zilong Huang, Xiaogang Xu, Jiashi\nFeng, and Hengshuang Zhao. Depth anything: Unleashing\nthe power of large-scale unlabeled data. In CVPR, pages\n10371–10381, 2024."
+      }
+    },
+    {
+      "id": "p6-ref72",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depth anything v2",
+      "title": "Depth anything v2",
+      "authors": "Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, and Hengshuang Zhao",
+      "year": 2024,
+      "venue": "In NeurIPS",
+      "noteZh": "原论文参考文献 [72]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiao-\ngang Xu, Jiashi Feng, and Hengshuang Zhao. Depth anything\nv2. In NeurIPS, pages 21875–21911, 2024."
+      }
+    },
+    {
+      "id": "p6-ref73",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mvsnet: Depth inference for unstructured",
+      "title": "Mvsnet: Depth inference for unstructured multi-view stereo",
+      "authors": "Yao Yao, Zixin Luo, Shiwei Li, Tian Fang, and Long Quan",
+      "year": 2018,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [73]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yao Yao, Zixin Luo, Shiwei Li, Tian Fang, and Long Quan.\nMvsnet: Depth inference for unstructured multi-view stereo.\nIn ECCV, pages 767–783, 2018."
+      }
+    },
+    {
+      "id": "p6-ref74",
+      "role": "cited",
+      "group": "methods",
+      "label": "Enforcing geometric constraints of virtu",
+      "title": "Enforcing geometric constraints of virtual normal for depth prediction",
+      "authors": "Wei Yin, Yifan Liu, Chunhua Shen, and Youliang Yan",
+      "year": 2019,
+      "venue": "In ICCV",
+      "noteZh": "原论文参考文献 [74]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Wei Yin, Yifan Liu, Chunhua Shen, and Youliang Yan. En-\nforcing geometric constraints of virtual normal for depth pre-\ndiction. In ICCV, pages 5684–5693, 2019."
+      }
+    },
+    {
+      "id": "p6-ref75",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fast-mvsnet: Sparse-to-dense multi-view ",
+      "title": "Fast-mvsnet: Sparse-to-dense multi-view stereo with learned propagation and gauss-newton refinement",
+      "authors": "Zehao Yu and Shenghua Gao",
+      "year": 2020,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [75]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zehao Yu and Shenghua Gao. Fast-mvsnet: Sparse-to-dense\nmulti-view stereo with learned propagation and gauss-newton\nrefinement. In CVPR, pages 1949–1958, 2020."
+      }
+    },
+    {
+      "id": "p6-ref76",
+      "role": "cited",
+      "group": "methods",
+      "label": "Industrial-grade sensor simulation via g",
+      "title": "Industrial-grade sensor simulation via gaussian splatting: A modular framework for scalable editing and full-stack validation",
+      "authors": "Xianming Zeng, Sicong Du, Qifeng Chen, Lizhe Liu, Haoyu Shu, Jiaxuan Gao, Jiarun Liu, Jiulong Xu, Jianyun Xu, Mingxia Chen, Yiru Zhao, Peng Chen, Yapeng Xue, Chunming Zhao, Sheng Yang, and Qiang Li",
+      "year": 2025,
+      "venue": "In IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [76]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xianming Zeng, Sicong Du, Qifeng Chen, Lizhe Liu, Haoyu\nShu, Jiaxuan Gao, Jiarun Liu, Jiulong Xu, Jianyun Xu,\nMingxia Chen, Yiru Zhao, Peng Chen, Yapeng Xue, Chun-\nming Zhao, Sheng Yang, and Qiang Li. Industrial-grade sen-\nsor simulation via gaussian splatting: A modular framework\nfor scalable editing and full-stack validation. In IEEE/RSJ\nInternational Conference on Intelligent Robots and Systems\n(IROS), pages 6264–6271, 2025."
+      }
+    },
+    {
+      "id": "p6-ref77",
+      "role": "cited",
+      "group": "methods",
+      "label": "Omni-dc: Highly robust depth completion ",
+      "title": "Omni-dc: Highly robust depth completion with multiresolution depth integration",
+      "authors": "Yiming Zuo, Willow Yang, Zeyu Ma, and Jia Deng",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.19278",
+      "noteZh": "原论文参考文献 [77]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "Yiming Zuo, Willow Yang, Zeyu Ma, and Jia Deng. Omni-dc:\nHighly robust depth completion with multiresolution depth\nintegration. arXiv preprint arXiv:2411.19278, 2024.\nLiDAR Prompted Spatio-Temporal Multi-View Stereo for Autonomous Driving"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入77/77条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 77,
+    "includedReferences": 77
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

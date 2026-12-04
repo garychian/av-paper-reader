@@ -1,0 +1,56 @@
+lack official occupancy annotations. Existing research thus   We hope that UniOcc will catalyze occupancy-centric re-
+relies on pseudo ground truth labels derived from heuristics      search, streamlining development, benchmarking, and fos-
+or manual labeling [52, 60, 67]. These pseudo labels of-      tering innovations in autonomous driving. The summary of
+ten capture only the reflective surfaces (e.g., car sides hit by     our contributions is as follows:
+LiDAR), failing to represent the true 3D occupancy of the      • We introduce UniOcc, the first-of-its-kind unified 2D/3D
+scene. Models trained on these suboptimal labels inevitably       occupancy forecasting and prediction benchmark with
+produce suboptimal results. Even worse, standard metrics       flow information for both conventional and cooperative
+like Intersection-over-Union (IoU) cannot reveal such qual-        driving by unifying real data from nuScenes and Waymo
+ity issues because they compare predictions solely against      and synthetic data from CARLA and OpenCOOD.
+the flawed pseudo labels. To mitigate these pitfalls, we pro-      • We develop a user-friendly platform for current-frame oc-
+pose novel evaluation metrics that do not rely on pseudo       cupancy prediction and multi-frame occupancy forecast-
+ground truth labels. These metrics provide additional as-        ing, which enables easy setup, cross-dataset augmenta-
+pects for occupancy quality evaluation.                               tion, and comprehensive occupancy evaluation with or
+  Domain Constraints and Fragmented Data. Existing       without reference to ground-truth labels.
+occupancy forecasting and prediction methods are mostly      • We provide the Python toolkit for occupancy grid pro-
+restricted to a single dataset. For example, models trained        cessing: localization, detection, tracking, alignment, and
+on the nuScenes dataset [3] often are not directly applicable        visualization. (See supplementary and code for details.)
+to the Waymo dataset [51] due to the differences in sen-      • We validate our dataset-agnostic training/testing pipeline
+sor configurations, data formats, sampling rates, and anno-      and the proposed evaluation metrics on state-of-the-art
+tation types. Furthermore, each dataset typically requires       occupancy forecasting/prediction models.  Our experi-
+its own dedicated tools and data loaders. Inspired by efforts       ments show that (1) incorporating voxel-level flow yields
+in unified trajectory prediction (e.g., UniTraj [9]), we intro-       performance gains in occupancy forecasting and (2) ex-
+duce a unified occupancy dataset and framework that stan-        isting methods face challenges in cross-domain general-
+dardizes these discrepancies, which enables cross-dataset        ization, highlighting avenues for future research.
+training with a single command. Our framework also lever-
+ages CARLA simulations to provide virtually unlimited, di-     2. Related Work
+verse training data. Furthermore, our unification enables the
+cross-domain evaluation of occupancy methods and allows     2.1. Occupancy Datasets
+us to analyze their out-of-distribution generalization perfor-    The nuScenes [3] and Waymo [51] datasets are widely used
+mance, which is critical for safe autonomous driving.          autonomous driving datasets collected from real-world driv-
+  Lack of Per-Voxel Flows.  Current 3D occupancy la-      ing, which provide raw sensor data (i.e., camera and Li-
+bels generally lack motion flow information within each    DAR) with 3D annotations. Nevertheless, they do not pro-
+voxel, which limits the ability of models to exploit dynamic     vide 3D occupancy labels. As a result, existing studies of-
+scene cues. While flows may not be critical in camera-to-      ten rely on automatic label generation methods introduced
+occupancy prediction, they are crucial for occupancy fore-      in Occ3D [52], SurroundOcc [67], or OpenOccupancy [60].
+casting tasks that must capture object and agent movement    On the other hand, CarlaSC [68] and CoHFF [49] provide
+over time. By including forward and reverse flows for each      synthetic datasets collected with the CARLA simulator [8],
+voxel, our unified dataset facilitates more robust forecast-     where the ground truth occupancy can be easily obtained. A
+ing and simplifies downstream tasks such as object track-      detailed comparison between existing datasets and UniOcc
+ing. Furthermore, to our knowledge, we are the first to use      (ours) is shown in Table 1.
+per-voxel flows for 3D occupancy forecasting.
+                                                               2.2. Occupancy Prediction  Lack of Support for Cooperative Occupancy Fore-
+casting.  Cooperative driving is a growing area with re-     Recent studies in 3D perception have explored using only
+search in cooperative perception and prediction [24, 48, 64,     camera inputs to produce dense 2D or 3D occupancy grid
+76], but there has been no dataset available for coopera-    maps with semantic labels. Early methods often employ a
+tive occupancy forecasting.  Building on OpenCood [75],      single frame of monocular or multi-camera images to esti-
+our framework and dataset extend to multi-agent scenarios,     mate the 2D occupancy [15, 29, 30, 55] and 3D occupancy
+serving as the first benchmark to support cooperative occu-      [17, 42, 48, 52, 53, 60, 67, 83] at the current frame. De-
+pancy forecasting.                                                 spite these advances, single-frame methods are limited by
+  To address these issues, we present UniOcc, a com-      their ability to estimate depth. Recently, researchers have
+prehensive, open-source benchmark unifying 2D/3D occu-     turned to historical camera frames for more robust geomet-
+pancy labels, per-voxel flow annotations, and multi-agent      ric cues, allowing better handling of occlusion and com-
+support across multiple real-world and synthetic datasets.     plex scene dynamics. CVT-Occ [79], for example, refines
+
+
+                                                 2

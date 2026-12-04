@@ -1,0 +1,838 @@
+{
+  "paperId": "p62",
+  "title": "CoLMDriver: LLM-based Negotiation Benefits Cooperative Autonomous Driving",
+  "titleZh": "CoLMDriver：基于大语言模型的协商有益于协同自动驾驶",
+  "authors": "Changxing Liu, Genjia Liu, Zijun Wang, Jinchang Yang, Siheng Chen",
+  "venue": "ICCV 2025",
+  "absUrl": "http://arxiv.org/abs/2503.08683",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p62",
+      "role": "center",
+      "label": "CoLMDriver",
+      "title": "CoLMDriver: LLM-based Negotiation Benefits Cooperative Autonomous Driving",
+      "authors": "Changxing Liu, Genjia Liu, Zijun Wang, Jinchang Yang, Siheng Chen",
+      "year": 2025,
+      "venue": "ICCV 2025",
+      "libraryId": "p62",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "CoLMDriver: LLM-based Negotiation Benefits\nCooperative Autonomous Driving\nChangxing Liu1,3*\nGenjia Liu1,3*\nZijun Wang1,3\nJinchang Yang1,3\nSiheng Chen1,2,3†\n1Shanghai Jiao Tong University\n2Shanghai AI Laboratory\n3Multi-Agent Governance & Intelligence Crew (MAGIC)\n{cx-liu,LGJ1zed,wzjinsjtu,andreo y,sihengc}@sjtu.edu.cn\nAbstract\nVehicle-to-vehicle (V2V) cooperative autonomous driv-\ning holds great promise for improving safety by address-\ning the perception and prediction uncertainties inherent\nin single-agent systems. However, traditional cooperative\nmethods are constrained by rigid collaboration protocols\nand limited generalization to unseen interactive scenar-\nios. While LLM-based approaches offer generalized rea-\nsoning capabilities, their challenges in spatial planning\nand unstable inference latency hinder their direct applica-\ntion in cooperative driving. To address these limitations,\nwe propose CoLMDriver, the first full-pipeline LLM-based\ncooperative driving system, enabling effective language-\nbased negotiation and real-time driving control. CoLM-\nDriver features a parallel driving pipeline with two key\ncomponents: (i) an LLM-based negotiation module un-\nder an actor-critic paradigm, which continuously refines\ncooperation policies through feedback from previous de-\ncisions of all vehicles; and (ii) an intention-guided way-\npoint generator, which translates negotiation outcomes into\nexecutable waypoints.\nAdditionally, we introduce Inter-\nDrive, a CARLA-based simulation benchmark comprising\n10 challenging interactive driving scenarios for evaluating\nV2V cooperation. Experimental results demonstrate that\nCoLMDriver significantly outperforms existing approaches,\nachieving an 11% higher success rate across diverse highly\ninteractive V2V driving scenarios. Code will be released on\nhttps://github.com/cxliu0314/CoLMDriver.\n1. Introduction\nVehicle-to-vehicle (V2V) cooperative autonomous driving\n(AD) aims to improve driving performance by allowing au-\ntonomous vehicles to communicate with surrounding ve-\n*Equal contribution\n†Corresponding author\nFigure 1. Negotiation with critic feedback. CoLMDriver refines\ncooperation policy by evaluating the latest negotiation outcomes.\nhicles.\nUnlike single-vehicle autonomous driving [1–5],\nwhere each vehicle makes driving decisions based solely\non the observations from its own sensors, cooperative driv-\ning enables vehicles to exchange driving-related data [6, 7].\nThis collaborative information-sharing mechanism helps\nautonomous vehicles surmount the inherent limitations in\nsingle-vehicle driving, such as incomplete environmental\nperception [8–11] and uncertainty in forecasting the future\nstates of surrounding traffic participants [12, 13].\nTraditional cooperative driving approaches can be gener-\nally categorized into optimization-based and learning-based\nmethods.\nOptimization-based cooperative driving meth-\nods [12, 14, 15] formulate multi-vehicle planning as con-\nstrained optimization problems to determine optimal ac-\ntions. However, these methods depend on precise environ-\nmental modeling and require task-specific optimization ob-\njectives and constraints, making them inherently limited in\nhandling unknown scenarios. Learning-based methods [16–\n1\narXiv:2503.08683v1  [cs.CV]  11 Mar 2025\n"
+      }
+    },
+    {
+      "title": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "authors": "Hao-Chiang Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and Yu Tang Liu",
+      "year": 2022,
+      "venue": "Conference on Robot Learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Hao-Chiang Shao, Letian Wang, Ruobing Chen, Hongsheng\nLi, and Yu Tang Liu. Safety-enhanced autonomous driving\nusing interpretable sensor fusion transformer. In Conference\non Robot Learning, 2022. 1, 2, 5, 8"
+      },
+      "id": "p62-ref-1",
+      "role": "cited",
+      "label": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multimodal fusion transformer for end-to-end autonomous driving",
+      "authors": "Aditya Prakash, Kashyap Chitta, and Andreas Geiger",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Aditya Prakash, Kashyap Chitta, and Andreas Geiger. Multi-\nmodal fusion transformer for end-to-end autonomous driv-\ning. 2021 IEEE/CVF Conference on Computer Vision and\nPattern Recognition (CVPR), pages 7073–7083, 2021. 2, 8"
+      },
+      "id": "p62-ref-2",
+      "role": "cited",
+      "label": "Multimodal fusion transformer for end-to-end autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yi Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wen Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and Hongyang Li",
+      "year": 2022,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Yi Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,\nXizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wen Wang,\nLewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and\nHongyang Li. Planning-oriented autonomous driving. 2022.\n2, 7, 8"
+      },
+      "id": "p62-ref-3",
+      "role": "cited",
+      "label": "Planning-oriented autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie\nChen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,\nand Xinggang Wang.\nVad: Vectorized scene representa-\ntion for efficient autonomous driving. In Proceedings of the\nIEEE/CVF International Conference on Computer Vision,\npages 8340–8350, 2023. 7, 8"
+      },
+      "id": "p62-ref-4",
+      "role": "cited",
+      "label": "Vad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Reasonnet: End-to-end driving with temporal and global reasoning",
+      "authors": "Hao Shao, Letian Wang, Ruobing Chen, Steven L. Waslander, Hongsheng Li, and Yu Liu",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Hao Shao, Letian Wang, Ruobing Chen, Steven L. Waslan-\nder, Hongsheng Li, and Yu Liu. Reasonnet: End-to-end driv-\ning with temporal and global reasoning, 2023. 1, 2, 8"
+      },
+      "id": "p62-ref-5",
+      "role": "cited",
+      "label": "Reasonnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-agent reinforcement learning for autonomous driving: A survey",
+      "authors": "Ruiqi Zhang, Jing Hou, Florian Walter, Shangding Gu, Jiayi Guan, Florian R¨ohrbein, Yali Du, Panpan Cai, Guang Chen, and Alois Knoll",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.09675",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Ruiqi Zhang, Jing Hou, Florian Walter, Shangding Gu, Ji-\nayi Guan, Florian R¨ohrbein, Yali Du, Panpan Cai, Guang\nChen, and Alois Knoll.\nMulti-agent reinforcement learn-\ning for autonomous driving:\nA survey.\narXiv preprint\narXiv:2408.09675, 2024. 1"
+      },
+      "id": "p62-ref-6",
+      "role": "cited",
+      "label": "Multi-agent reinforcement learning for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Collaborative perception in autonomous driving: Methods, datasets, and challenges",
+      "authors": "Yushan Han, Hui Zhang, Huifang Li, Yi Jin, Congyan Lang, and Yidong Li",
+      "year": 2023,
+      "venue": "IEEE Intelligent Transportation Systems Magazine, 15(6):131–151",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Yushan Han, Hui Zhang, Huifang Li, Yi Jin, Congyan Lang,\nand Yidong Li. Collaborative perception in autonomous driv-\ning: Methods, datasets, and challenges.\nIEEE Intelligent\nTransportation Systems Magazine, 15(6):131–151, 2023. 1"
+      },
+      "id": "p62-ref-7",
+      "role": "cited",
+      "label": "Collaborative perception in autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards collaborative autonomous driving: Simulation platform and end-to-end system",
+      "authors": "Genjia Liu, Yue Hu, Chenxin Xu, Weibo Mao, Junhao Ge, Zhengxiang Huang, Yifan Lu, Yinda Xu, Junkai Xia, Yafei Wang, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.09496",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Genjia Liu, Yue Hu, Chenxin Xu, Weibo Mao, Junhao Ge,\nZhengxiang Huang, Yifan Lu, Yinda Xu, Junkai Xia, Yafei\nWang, et al.\nTowards collaborative autonomous driving:\nSimulation platform and end-to-end system. arXiv preprint\narXiv:2404.09496, 2024. 1, 5, 7, 8"
+      },
+      "id": "p62-ref-8",
+      "role": "cited",
+      "label": "Towards collaborative autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Where2comm: Communication-efficient collaborative perception via spatial confidence maps",
+      "authors": "Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Siheng Chen",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Si-\nheng Chen. Where2comm: Communication-efficient collab-\norative perception via spatial confidence maps. Advances in\nNeural Information Processing Systems, 2022."
+      },
+      "id": "p62-ref-9",
+      "role": "cited",
+      "label": "Where2comm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "An extensible framework for open heterogeneous collaborative perception",
+      "authors": "Yifan Lu, Yue Hu, Yiqi Zhong, Dequan Wang, Siheng Chen, and Yanfeng Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2401.13964",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Yifan Lu, Yue Hu, Yiqi Zhong, Dequan Wang, Siheng\nChen, and Yanfeng Wang.\nAn extensible framework for\nopen heterogeneous collaborative perception. arXiv preprint\narXiv:2401.13964, 2024."
+      },
+      "id": "p62-ref-10",
+      "role": "cited",
+      "label": "An extensible framework for open heterogeneous collaborative perception",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Asynchrony-robust collaborative perception via bird’s eye view flow",
+      "authors": "Sizhe Wei, Yuxi Wei, Yue Hu, Yifan Lu, Yiqi Zhong, Siheng Chen, and Ya Zhang",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 36",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Sizhe Wei, Yuxi Wei, Yue Hu, Yifan Lu, Yiqi Zhong, Si-\nheng Chen, and Ya Zhang. Asynchrony-robust collaborative\nperception via bird’s eye view flow. Advances in Neural In-\nformation Processing Systems, 36, 2024. 1"
+      },
+      "id": "p62-ref-11",
+      "role": "cited",
+      "label": "Asynchrony-robust collaborative perception via bird’s eye view flow",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Improved consensus admm for cooperative motion planning of large-scale connected autonomous vehicles with limited communication",
+      "authors": "Haichao Liu, Zhenmin Huang, Zicheng Zhu, Yulin Li, Shaojie Shen, and Jun Ma",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Haichao Liu, Zhenmin Huang, Zicheng Zhu, Yulin Li, Shao-\njie Shen, and Jun Ma. Improved consensus admm for cooper-\native motion planning of large-scale connected autonomous\nvehicles with limited communication. IEEE Transactions on\nIntelligent Vehicles, 2024. 1, 2"
+      },
+      "id": "p62-ref-12",
+      "role": "cited",
+      "label": "Improved consensus admm for cooperative motion planning of large-scale connected",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Conflict-free cooperation method for connected and automated vehicles at unsignalized intersections: Graph-based modeling and optimality analysis",
+      "authors": "Chaoyi Chen, Qing Xu, Mengchi Cai, Jiawei Wang, Jianqiang Wang, and Keqiang Li",
+      "year": 2022,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 23(11):21897–21914",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Chaoyi Chen, Qing Xu, Mengchi Cai, Jiawei Wang, Jian-\nqiang Wang, and Keqiang Li.\nConflict-free cooperation\nmethod for connected and automated vehicles at unsignal-\nized intersections: Graph-based modeling and optimality\nanalysis. IEEE Transactions on Intelligent Transportation\nSystems, 23(11):21897–21914, 2022. 1"
+      },
+      "id": "p62-ref-13",
+      "role": "cited",
+      "label": "Conflict-free cooperation method for connected and automated vehicles at unsigna",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Decentralized ilqr for cooperative trajectory planning of connected autonomous vehicles via dual consensus admm",
+      "authors": "Zhenmin Huang, Shaojie Shen, and Jun Ma",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 24(11):12754– 12766",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Zhenmin Huang, Shaojie Shen, and Jun Ma.\nDecentral-\nized ilqr for cooperative trajectory planning of connected au-\ntonomous vehicles via dual consensus admm. IEEE Transac-\ntions on Intelligent Transportation Systems, 24(11):12754–\n12766, 2023. 1"
+      },
+      "id": "p62-ref-14",
+      "role": "cited",
+      "label": "Decentralized ilqr for cooperative trajectory planning of connected autonomous v",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Parallel optimization for cooperative autonomous driving at unsignalized roundabouts with hard safety guarantees",
+      "authors": "Zhenmin Huang, Haichao Liu, Shaojie Shen, and Jun Ma",
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Zhenmin Huang, Haichao Liu, Shaojie Shen, and Jun Ma.\nParallel optimization for cooperative autonomous driving at\nunsignalized roundabouts with hard safety guarantees. arXiv\ne-prints, pages arXiv–2303, 2023. 1"
+      },
+      "id": "p62-ref-15",
+      "role": "cited",
+      "label": "Parallel optimization for cooperative autonomous driving at unsignalized roundab",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-agent constrained policy optimization for conflict-free management of connected autonomous vehicles at unsignalized intersections",
+      "authors": "Rui Zhao, Yun Li, Fei Gao, Zhenhai Gao, and Tianyao Zhang",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 25(6):5374–5388",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Rui Zhao, Yun Li, Fei Gao, Zhenhai Gao, and Tianyao\nZhang.\nMulti-agent constrained policy optimization for\nconflict-free management of connected autonomous vehicles\nat unsignalized intersections. IEEE Transactions on Intelli-\ngent Transportation Systems, 25(6):5374–5388, 2023. 1"
+      },
+      "id": "p62-ref-16",
+      "role": "cited",
+      "label": "Multi-agent constrained policy optimization for conflict-free management of conn",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Safe multi-agent reinforcement learning with bilevel optimization in autonomous driving",
+      "authors": "Zhi Zheng and Shangding Gu",
+      "year": 2024,
+      "venue": "IEEE Transactions on Artificial Intelligence",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Zhi Zheng and Shangding Gu. Safe multi-agent reinforce-\nment learning with bilevel optimization in autonomous driv-\ning. IEEE Transactions on Artificial Intelligence, 2024."
+      },
+      "id": "p62-ref-17",
+      "role": "cited",
+      "label": "Safe multi-agent reinforcement learning with bilevel optimization in autonomous ",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Interaction dataset: An international, adversarial and cooperative motion dataset in interactive driving scenarios with semantic maps",
+      "authors": "Wei Zhan, Liting Sun, Di Wang, Haojie Shi, Aubrey Clausse, Maximilian Naumann, Julius Kummerle, Hendrik Konigshof, Christoph Stiller, Arnaud de La Fortelle, et al",
+      "year": 2019,
+      "venue": "arXiv preprint arXiv:1910.03088",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Wei Zhan, Liting Sun, Di Wang, Haojie Shi, Aubrey\nClausse, Maximilian Naumann, Julius Kummerle, Hendrik\nKonigshof, Christoph Stiller, Arnaud de La Fortelle, et al.\nInteraction dataset: An international, adversarial and coop-\nerative motion dataset in interactive driving scenarios with\nsemantic maps. arXiv preprint arXiv:1910.03088, 2019. 2"
+      },
+      "id": "p62-ref-18",
+      "role": "cited",
+      "label": "Interaction dataset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cooperative on-ramp merging control of connected and automated vehicles: Distributed multi-agent deep reinforcement learning approach",
+      "authors": "Shanxing Zhou, Weichao Zhuang, Guodong Yin, Haoji Liu, and Chunlong Qiu",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Shanxing Zhou, Weichao Zhuang, Guodong Yin, Haoji Liu,\nand Chunlong Qiu. Cooperative on-ramp merging control of\nconnected and automated vehicles: Distributed multi-agent\ndeep reinforcement learning approach. In 2022 IEEE 25th\nInternational Conference on Intelligent Transportation Sys-\ntems (ITSC), pages 402–408. IEEE, 2022. 2"
+      },
+      "id": "p62-ref-19",
+      "role": "cited",
+      "label": "Cooperative on-ramp merging control of connected and automated vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cooperative decision-making for cavs at unsignalized intersections: A marl approach with attention and hierarchical game priors",
+      "authors": "Jiaqi Liu, Peng Hang, Xiaoxiang Na, Chao Huang, and Jian Sun",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Jiaqi Liu, Peng Hang, Xiaoxiang Na, Chao Huang, and Jian\nSun. Cooperative decision-making for cavs at unsignalized\nintersections: A marl approach with attention and hierarchi-\ncal game priors.\nIEEE Transactions on Intelligent Trans-\nportation Systems, 2024."
+      },
+      "id": "p62-ref-20",
+      "role": "cited",
+      "label": "Cooperative decision-making for cavs at unsignalized intersections",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Communicationefficient decentralized multi-agent reinforcement learning for cooperative adaptive cruise control",
+      "authors": "Dong Chen, Kaixiang Zhang, Yongqiang Wang, Xunyuan Yin, Zhaojian Li, and Dimitar Filev",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Dong Chen, Kaixiang Zhang, Yongqiang Wang, Xunyuan\nYin, Zhaojian Li, and Dimitar Filev.\nCommunication-\nefficient decentralized multi-agent reinforcement learning\nfor cooperative adaptive cruise control. IEEE Transactions\non Intelligent Vehicles, 2024. 2"
+      },
+      "id": "p62-ref-21",
+      "role": "cited",
+      "label": "Communicationefficient decentralized multi-agent reinforcement learning for coop",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey of zero-shot generalisation in deep reinforcement learning",
+      "authors": "Robert Kirk, Amy Zhang, Edward Grefenstette, and Tim Rockt¨aschel",
+      "year": 2023,
+      "venue": "Journal of Artificial Intelligence Research, 76:201–264",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Robert Kirk, Amy Zhang, Edward Grefenstette, and Tim\nRockt¨aschel. A survey of zero-shot generalisation in deep\nreinforcement learning. Journal of Artificial Intelligence Re-\nsearch, 76:201–264, 2023. 2"
+      },
+      "id": "p62-ref-22",
+      "role": "cited",
+      "label": "A survey of zero-shot generalisation in deep reinforcement learning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Why generalization in rl is difficult: Epistemic pomdps and implicit partial observability",
+      "authors": "Dibya Ghosh, Jad Rahme, Aviral Kumar, Amy Zhang, Ryan P Adams, and Sergey Levine",
+      "year": 2021,
+      "venue": "Advances in neural information processing systems, 34:25502–25515",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[23] Dibya Ghosh, Jad Rahme, Aviral Kumar, Amy Zhang,\nRyan P Adams, and Sergey Levine. Why generalization in\nrl is difficult: Epistemic pomdps and implicit partial observ-\nability. Advances in neural information processing systems,\n34:25502–25515, 2021. 2"
+      },
+      "id": "p62-ref-23",
+      "role": "cited",
+      "label": "Why generalization in rl is difficult",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey on llm-based multi-agent systems: workflow, infrastructure, and challenges",
+      "authors": "Xinyi Li, Sai Wang, Siqi Zeng, Yu Wu, and Yi Yang",
+      "year": 2024,
+      "venue": "Vicinagearth, 1(1):9",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[24] Xinyi Li, Sai Wang, Siqi Zeng, Yu Wu, and Yi Yang. A\nsurvey on llm-based multi-agent systems: workflow, infras-\ntructure, and challenges. Vicinagearth, 1(1):9, 2024. 2"
+      },
+      "id": "p62-ref-24",
+      "role": "cited",
+      "label": "A survey on llm-based multi-agent systems",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Llm multi-agent systems: Challenges and open problems",
+      "authors": "Shanshan Han, Qifan Zhang, Yuhang Yao, Weizhao Jin, Zhaozhuo Xu, and Chaoyang He",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.03578",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Shanshan Han, Qifan Zhang, Yuhang Yao, Weizhao Jin,\nZhaozhuo Xu, and Chaoyang He.\nLlm multi-agent sys-\ntems:\nChallenges and open problems.\narXiv preprint\narXiv:2402.03578, 2024. 2"
+      },
+      "id": "p62-ref-25",
+      "role": "cited",
+      "label": "Llm multi-agent systems",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dilu: A knowledge-driven approach to autonomous driving with large language models",
+      "authors": "Licheng Wen, Daocheng Fu, Xin Li, Xinyu Cai, Tao Ma, Pinlong Cai, Min Dou, Botian Shi, Liang He, and Yu Qiao",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.16292",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Licheng Wen, Daocheng Fu, Xin Li, Xinyu Cai, Tao\nMa, Pinlong Cai, Min Dou, Botian Shi, Liang He, and\nYu Qiao.\nDilu:\nA knowledge-driven approach to au-\ntonomous driving with large language models.\narXiv\npreprint arXiv:2309.16292, 2023. 2, 3"
+      },
+      "id": "p62-ref-26",
+      "role": "cited",
+      "label": "Dilu",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lmdrive: Closed-loop end-to-end driving with large language models",
+      "authors": "Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song, Steven L Waslander, Yu Liu, and Hongsheng Li",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song,\nSteven L Waslander, Yu Liu, and Hongsheng Li. Lmdrive:\nClosed-loop end-to-end driving with large language models.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 15120–15130, 2024.\n3, 7, 8"
+      },
+      "id": "p62-ref-27",
+      "role": "cited",
+      "label": "Lmdrive",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivelm: Driving with graph visual question answering",
+      "authors": "Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen, Hanxue Zhang, Chengen Xie, Jens Beißwenger, Ping Luo, Andreas Geiger, and Hongyang Li",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.14150",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen,\nHanxue Zhang, Chengen Xie, Jens Beißwenger, Ping Luo,\nAndreas Geiger, and Hongyang Li.\nDrivelm:\nDriving\nwith graph visual question answering.\narXiv preprint\narXiv:2312.14150, 2023. 2, 3"
+      },
+      "id": "p62-ref-28",
+      "role": "cited",
+      "label": "Drivelm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gpt-driver: Learning to drive with gpt",
+      "authors": "Jiageng Mao, Yuxi Qian, Junjie Ye, Hang Zhao, and Yue Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.01415",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Jiageng Mao, Yuxi Qian, Junjie Ye, Hang Zhao, and Yue\nWang. Gpt-driver: Learning to drive with gpt. arXiv preprint\narXiv:2310.01415, 2023. 2"
+      },
+      "id": "p62-ref-29",
+      "role": "cited",
+      "label": "Gpt-driver",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "L´opez, and Vladlen Koltun",
+      "authors": "Alexey Dosovitskiy, Germ´an Ros, Felipe Codevilla, Antonio M",
+      "year": 2017,
+      "venue": "Carla: An open urban driving simulator. In Conference on Robot Learning",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Alexey Dosovitskiy, Germ´an Ros, Felipe Codevilla, Anto-\nnio M. L´opez, and Vladlen Koltun. Carla: An open urban\ndriving simulator. In Conference on Robot Learning, 2017.\n2, 7"
+      },
+      "id": "p62-ref-30",
+      "role": "cited",
+      "label": "L´opez, and Vladlen Koltun",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Neat: Neural attention fields for end-to-end autonomous driving",
+      "authors": "Kashyap Chitta, Aditya Prakash, and Andreas Geiger",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Kashyap Chitta, Aditya Prakash, and Andreas Geiger. Neat:\nNeural attention fields for end-to-end autonomous driving.\n2021 IEEE/CVF International Conference on Computer Vi-\nsion (ICCV), pages 15773–15783, 2021. 2"
+      },
+      "id": "p62-ref-31",
+      "role": "cited",
+      "label": "Neat",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Mp3: A unified model to map, perceive, predict and plan",
+      "authors": "Sergio Casas, Abbas Sadat, and Raquel Urtasun",
+      "year": 2021,
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Sergio Casas, Abbas Sadat, and Raquel Urtasun. Mp3: A\nunified model to map, perceive, predict and plan.\nIEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), pages 14398–14407, 2021. 2"
+      },
+      "id": "p62-ref-32",
+      "role": "cited",
+      "label": "Mp3",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning from all vehicles",
+      "authors": "Dian Chen and Philipp Kr¨ahenb¨uhl",
+      "year": 2022,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Dian Chen and Philipp Kr¨ahenb¨uhl. Learning from all vehi-\ncles. 2022 IEEE/CVF Conference on Computer Vision and\nPattern Recognition (CVPR), pages 17201–17210, 2022. 2"
+      },
+      "id": "p62-ref-33",
+      "role": "cited",
+      "label": "Learning from all vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Trajectory-guided control prediction for endto-end autonomous driving: A simple yet strong baseline",
+      "authors": "Peng Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, and Yu Qiao",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Peng Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li,\nand Yu Qiao. Trajectory-guided control prediction for end-\nto-end autonomous driving: A simple yet strong baseline.\nAdvances in Neural Information Processing Systems, 2022.\n2, 7, 8"
+      },
+      "id": "p62-ref-34",
+      "role": "cited",
+      "label": "Trajectory-guided control prediction for endto-end autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A language agent for autonomous driving",
+      "authors": "Jiageng Mao, Junjie Ye, Yuxi Qian, Marco Pavone, and Yue Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.10813",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Jiageng Mao, Junjie Ye, Yuxi Qian, Marco Pavone, and Yue\nWang.\nA language agent for autonomous driving.\narXiv\npreprint arXiv:2311.10813, 2023. 3"
+      },
+      "id": "p62-ref-35",
+      "role": "cited",
+      "label": "A language agent for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Agentscodriver: Large language model empowered collaborative driving with lifelong learning",
+      "authors": "Senkang Hu, Zhengru Fang, Zihan Fang, Yiqin Deng, Xianhao Chen, and Yuguang Fang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.06345",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Senkang Hu, Zhengru Fang, Zihan Fang, Yiqin Deng, Xian-\nhao Chen, and Yuguang Fang. Agentscodriver: Large lan-\nguage model empowered collaborative driving with lifelong\nlearning. arXiv preprint arXiv:2404.06345, 2024. 3"
+      },
+      "id": "p62-ref-36",
+      "role": "cited",
+      "label": "Agentscodriver",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Languagempc: Large language models as decision makers for autonomous driving",
+      "authors": "Hao Sha, Yao Mu, Yuxuan Jiang, Li Chen, Chenfeng Xu, Ping Luo, Shengbo Eben Li, Masayoshi Tomizuka, Wei Zhan, and Mingyu Ding",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.03026",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Hao Sha, Yao Mu, Yuxuan Jiang, Li Chen, Chenfeng Xu,\nPing Luo, Shengbo Eben Li, Masayoshi Tomizuka, Wei\nZhan, and Mingyu Ding.\nLanguagempc: Large language\nmodels as decision makers for autonomous driving. arXiv\npreprint arXiv:2310.03026, 2023. 3"
+      },
+      "id": "p62-ref-37",
+      "role": "cited",
+      "label": "Languagempc",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Carllava: Vision language models for camera-only closed-loop driving",
+      "authors": "Katrin Renz, Long Chen, Ana-Maria Marcu, Jan H¨unermann, Benoit Hanotte, Alice Karnsund, Jamie Shotton, Elahe Arani, and Oleg Sinavski",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.10165",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Katrin\nRenz,\nLong\nChen,\nAna-Maria\nMarcu,\nJan\nH¨unermann,\nBenoit\nHanotte,\nAlice\nKarnsund,\nJamie\nShotton, Elahe Arani, and Oleg Sinavski. Carllava: Vision\nlanguage models for camera-only closed-loop driving. arXiv\npreprint arXiv:2406.10165, 2024. 3"
+      },
+      "id": "p62-ref-38",
+      "role": "cited",
+      "label": "Carllava",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivemlm: Aligning multi-modal large language models with behavioral planning states for autonomous driving",
+      "authors": "Wenhai Wang, Jiangwei Xie, ChuanYang Hu, Haoming Zou, Jianan Fan, Wenwen Tong, Yang Wen, Silei Wu, Hanming Deng, Zhiqi Li, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.09245",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Wenhai Wang, Jiangwei Xie, ChuanYang Hu, Haoming Zou,\nJianan Fan, Wenwen Tong, Yang Wen, Silei Wu, Hanming\nDeng, Zhiqi Li, et al. Drivemlm: Aligning multi-modal large\nlanguage models with behavioral planning states for au-\ntonomous driving. arXiv preprint arXiv:2312.09245, 2023."
+      },
+      "id": "p62-ref-39",
+      "role": "cited",
+      "label": "Drivemlm",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivevlm: The convergence of autonomous driving and large vision-language models",
+      "authors": "Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang, Zhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and Hang Zhao",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.12289",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang,\nZhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and\nHang Zhao.\nDrivevlm: The convergence of autonomous\ndriving and large vision-language models.\narXiv preprint\narXiv:2402.12289, 2024. 3"
+      },
+      "id": "p62-ref-40",
+      "role": "cited",
+      "label": "Drivevlm",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards interactive and learnable cooperative driving automation: a large language model-driven decision-making framework",
+      "authors": "Shiyu Fang, Jiaqi Liu, Mingyu Ding, Yiming Cui, and Chen Lv",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.12812",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Shiyu Fang, Jiaqi Liu, Mingyu Ding, Yiming Cui, and Chen\nLv. Towards interactive and learnable cooperative driving\nautomation: a large language model-driven decision-making\nframework. arXiv preprint arXiv:2409.12812, 2024. 3"
+      },
+      "id": "p62-ref-41",
+      "role": "cited",
+      "label": "Towards interactive and learnable cooperative driving automation",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Motionnet: Joint perception and motion prediction for autonomous driving based on bird’s eye view maps",
+      "authors": "Pengxiang Wu, Siheng Chen, and Dimitris N Metaxas",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Pengxiang Wu, Siheng Chen, and Dimitris N Metaxas. Mo-\ntionnet:\nJoint perception and motion prediction for au-\ntonomous driving based on bird’s eye view maps. In Pro-\nceedings of the IEEE/CVF conference on computer vision\nand pattern recognition, pages 11385–11395, 2020. 6"
+      },
+      "id": "p62-ref-42",
+      "role": "cited",
+      "label": "Motionnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pointpillars: Fast encoders for object detection from point clouds",
+      "authors": "Alex H. Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar Beijbom",
+      "year": 2018,
+      "venue": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[44] Alex H. Lang, Sourabh Vora, Holger Caesar, Lubing Zhou,\nJiong Yang, and Oscar Beijbom. Pointpillars: Fast encoders\nfor object detection from point clouds.\n2019 IEEE/CVF\nConference on Computer Vision and Pattern Recognition\n(CVPR), pages 12689–12697, 2018. 7"
+      },
+      "id": "p62-ref-44",
+      "role": "cited",
+      "label": "Pointpillars",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lora: Low-rank adaptation of large language models",
+      "authors": "Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan AllenZhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.09685",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[45] Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-\nZhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen.\nLora: Low-rank adaptation of large language models. arXiv\npreprint arXiv:2106.09685, 2021. 7"
+      },
+      "id": "p62-ref-45",
+      "role": "cited",
+      "label": "Lora",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Internvl: Scaling up vision foundation models and aligning for generic visual-linguistic tasks",
+      "authors": "Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu, Lewei Lu, et al",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[46] Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen,\nSen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu,\nLewei Lu, et al. Internvl: Scaling up vision foundation mod-\nels and aligning for generic visual-linguistic tasks. In Pro-\nceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition, pages 24185–24198, 2024. 7"
+      },
+      "id": "p62-ref-46",
+      "role": "cited",
+      "label": "Internvl",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Qwen2.5 technical report",
+      "authors": "An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei Huang, Haoran Wei, Huan Lin, Jian Yang, Jianhong Tu, Jianwei Zhang, Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang Lin, Kai Dang, Keming Lu, Keqin Bao, Kexin Yang, Le Yu, Mei Li, Mingfeng Xue, Pei Zhang, Qin Zhu, Rui Men, Runji Lin, Tianhao Li, Tingyu Xia, Xingzhang Ren, Xuancheng Ren, Yang Fan, Yang Su, Yichang Zhang, Yu Wan, Yuqiong Liu, Zeyu Cui, Zhenru Zhang, and Zihan Qiu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.15115",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "[47] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui,\nBo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei\nHuang, Haoran Wei, Huan Lin, Jian Yang, Jianhong Tu, Jian-\nwei Zhang, Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang\nLin, Kai Dang, Keming Lu, Keqin Bao, Kexin Yang, Le Yu,\nMei Li, Mingfeng Xue, Pei Zhang, Qin Zhu, Rui Men, Runji\nLin, Tianhao Li, Tingyu Xia, Xingzhang Ren, Xuancheng\nRen, Yang Fan, Yang Su, Yichang Zhang, Yu Wan, Yuqiong\nLiu, Zeyu Cui, Zhenru Zhang, and Zihan Qiu. Qwen2.5 tech-\nnical report. arXiv preprint arXiv:2412.15115, 2024. 7\nCoLMDriver: LLM-based Negotiation Benefits\nCooperative Autonomous Driving"
+      },
+      "id": "p62-ref-47",
+      "role": "cited",
+      "label": "Qwen2.5 technical report",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 47,
+    "includedReferences": 46,
+    "noteZh": "参考文献区检测到47条，纳入46条，另1条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

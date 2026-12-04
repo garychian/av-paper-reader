@@ -1,0 +1,25 @@
+03/02/2024
+Assumption
+There are time synchronization
+issues, where fast moving
+objects are captured differently
+by different colored point clouds.
+How do I label these?
+Fit a tight bounding box around
+the point cloud of a single color,
+prioritizing in the order of:
+1.
+Green
+2.
+Yellow
+3.
+Orange
+4.
+Pink
+5.
+Blue
+In this example, only draw a
+bounding box around the green
+points. See Additional
+Resources: Discrepancy
+Resolution.

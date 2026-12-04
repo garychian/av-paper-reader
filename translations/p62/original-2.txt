@@ -1,0 +1,61 @@
+18] employ reinforcement learning and imitation learning     feedback from safety, efficiency, and multi-vehicle consen-
+to develop cooperative driving policies.  While these ap-     sus perspectives. Second, we propose a dynamic grouping
+proaches have been applied to several driving tasks [19–21],    mechanism to select relevant collaborators for negotiation,
+they struggle with declined performance when encountering     improving efficiency by focusing on critical agents. Third,
+unseen multi-vehicle interaction patterns [22, 23]. These    we integrate an auxiliary VLM-based intention planner to
+limitations underscore the exploration towards a more flex-     handle non-cooperation periods.
+ible and generalizable cooperative driving framework.            This system offers two key advantages.  First, it effec-
+                                                                      tively integrates LLM-based cooperative planning with fine-   Recently, large language models (LLMs) have gained
+                                                             grained waypoint generation. LLM-derived driving inten-significant attention in cooperative systems [24, 25] due
+                                                                   tions guide waypoints generation, and the waypoints pro-to their remarkable reasoning  abilities and vast knowl-
+                                                            vide feedback to refine cooperation strategies, forming anedge. This advancement underscores the potential of LLM-
+                                                              online optimization loop.  Second, its parallel frameworkbased cooperative driving, where vehicles negotiate through
+                                                    accommodates asynchronous planning, mitigating the in-natural language.  Compared to optimization-based and
+                                                              herent inference latency gap between the LLM and the end-learning-based approaches, LLM-based cooperation offers
+                                                             to-end pipeline.two key advantages. First, language-based cooperation of-
+fers greater flexibility compared to fixed-protocol commu-       To evaluate performance in V2V scenarios, we introduce
+nication [12], as it can incorporate both local motion de-     InterDrive (Interactive Driving) benchmark, which con-
+tails and global scene semantics.  Second, with extensive      structs 10 challenging traffic scenarios in the CARLA sim-
+pre-trained commonsense knowledge, LLMs have demon-      ulator [30]. These scenarios involve multiple autonomous
+strated strong capabilities in understanding traffic scenarios      vehicles with severely conflicting routes, testing an AD sys-
+and making driving decisions [26–28]. This indicates their     tem’s ability to handle highly interactive V2V situations.
+potential to handle diverse multi-vehicle driving scenarios,   We evaluate CoLMDriver on both InterDrive benchmark
+including complex cases such as navigating non-traffic-light     and the public Town05 benchmark [2]. Results indicate that
+intersections. However, integrating LLMs into cooperative    CoLMDriver surpasses existing single-vehicle and coopera-
+driving faces three challenges.  First, LLMs’ limited abil-      tive driving methods, achieving an 11% higher success rate
+ity to understand and plan in continuous road spaces makes     across diverse scenarios.
+direct application infeasible [29], requiring additional spa-       To sum up, our contributions are:
+tial information for effective cooperation. Second, redun-      • We propose CoLMDriver, the first full pipeline LLM-
+dant environmental information and unconstrained negotia-       based cooperative driving system, featuring two main
+tion reduce efficiency, necessitating selective communica-       components: an LLM-based negotiator with Actor-Critic
+tion with relevant collaborators.  Third, LLMs’ long and       feedback, and an intention-guided waypoints planner to
+unstable inference delays hinder high-frequency planning,        translate negotiation outcomes.
+demanding efficient negotiation and inference mechanisms      • We introduce InterDrive Benchmark, which includes 10
+to adapt to real-time control.                                    types of challenging scenarios to enable the evaluation of
+                                                       autonomous driving in handling V2V interactions.
+  To address these challenges, we propose CoLMDriver
+                                                                          • We conduct comprehensive experiments and validate that
+(Cooperative Language-Model-based Driver), the first full
+                                                   CoLMDriver achieves a superior success rate in various
+pipeline (from sensor data to control signal) LLM-based co-
+                                         V2V driving scenarios.
+operative driving system that accommodates real-time con-
+trol with efficient planning negotiation. CoLMDriver con-     2. Related works
+sists of two parallel planning pipelines:  i) An end-to-end
+                                                               2.1. End-to-end Autonomous Driving
+driving pipeline for real-time vehicle control, inherently ca-
+pable of full driving functionality. To integrate language-   A key research direction in end-to-end autonomous driving
+based negotiation, we incorporate  it with an intention-       is imitation learning, which aims to replicate expert driving
+guided waypoint planner that translates high-level negotia-     behaviors by fitting a model to recorded driving data. Re-
+tion outcomes into executable waypoints. ii) A cooperative     cent advancements focus on several core areas to improve
+planning pipeline, implemented via an LLM-based negoti-      driving performance and robustness. Some methods, such
+ation module. To enhance the effectiveness and efficiency     as NEAT [31], TransFuser [2], UniAD [3], InterFuser [1],
+of negotiation, we propose three key techniques. First, we     and ReasonNet [5], leverage transformer architectures to
+introduce an Actor-Critic feedback mechanism that evalu-     capture more nuanced representations of driving scenarios,
+ates negotiation outcomes and feeds the results back to the     enhancing the model’s ability to process complex environ-
+LLM-based negotiator, enabling continuous policy refine-     ments. Other approaches, like MP3 [32], UniAD, LAV [33],
+ment as shown in Fig 1.  This evaluation considers both    TCP [34], incorporate auxiliary tasks that provide addi-
+high-level intentions and low-level waypoints, providing      tional learning signals to support the primary driving task,
+
+
+                                                 2

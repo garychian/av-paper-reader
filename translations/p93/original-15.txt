@@ -1,0 +1,35 @@
+D. Additional visualizations
+
+We provide some additional qualitative results in Figs. 11
+to 18.  In short, they aim to give more examples of the
+quality of the information that the representation embeds,
+but also to depict some interesting emergent properties of
+our pre-training strategy. In Fig. 11 one can view the full
+holistic view of both semantic and occupancy-field infor-
+mation, as opposed to in Fig. 3, and in Fig. 12 a bird’s-eye
+view of point-cloud inputs, features, and occupancy, is pro-
+vided. Furthermore, in Fig. 13, the multimodal outputs on
+path probabilities in a three-way intersection are depicted.
+   For the BEV semantic forecasting task, Sec. 4.3, com-
+plementary qualitative results are provided in Fig. 14 for
+three scenes, a common case, a case with unusual objects,
+and a more complex case. In Fig. 15, outputs from the map
+segmentation task are given for a different number of sam-
+ples in the training set given a frozen GASP encoder. Here,
+we may visually make note of the models ability to predict
+pedestrian crossings, as indicated in Sec. 4.4, despite the
+absence of this information in the Lidar input data. Quali-
+tative results connected to the ego-trajectory prediction task
+can be viewed in Fig. 16.
+   In Fig. 17 we note the similarity between the predicted
+semantic regions of, what could possibly be understood as,
+drivable area with the predicted ego future path. Potentially,
+their joint supervision signal amplifies tasks directly depen-
+dent on this type of information, such as map segmentation,
+which could explain why having both, and not one or the
+other, seems beneficial for said task.  Finally, in Fig. 18,
+we show that feature prediction in GASP has the potential
+of capturing fine-grained, yet important, scene details to an
+extent that its geometric occupancy head, and by extension
+a model which only models geometric occupancy, hardly
+highlights.

@@ -1,0 +1,155 @@
+Assoc.
+Reg.
+Lat. ↓
+Lon. ↓
+Ori. ↓
+MAE(m)
+MAE(m)
+MAE(◦)
+S1
+✓
+✓
+0.040
+0.140
+0.075
+S2
+✓
+0.058
+0.157
+0.108
+S3
+✓
+0.047
+0.149
+0.087
+S4
+0.064
+0.160
+0.360
+Table 4. Ablation experiments on the key components of our
+method using the nuScenes dataset and HD map. ‘Assoc.’ and
+‘Reg.’ denote PU-Guided Association and LU-Guided Registra-
+tion, respectively.
+‘Lat.’, ‘Lon.’, and ‘Ori.’
+stand for Lateral,
+Longitudinal, and Orientation, respectively.
+LA.
+GA.
+PU.
+Lat. ↓
+Lon. ↓
+Ori. ↓
+MAE(m)
+MAE(m)
+MAE(◦)
+S1
+✓
+✓
+✓
+0.040
+0.140
+0.075
+S2
+✓
+✓
+0.050
+0.149
+0.094
+S3
+✓
+✓
+0.043
+0.144
+0.081
+Table 5. Ablation experiments of the key components of PU-
+Guided Association on the nuScenes dataset and HD map.
+‘LA.’, ‘GA.’, ‘PU.’ represent Local Association, Global Associ-
+ation, and Perceptual Uncertainty, respectively.
+Lat. ↓
+Lon. ↓
+Ori. ↓
+M.(m)
+R.(m)
+M.(m)
+R.(m)
+M.(◦)
+R.(◦)
+baseline
+0.040
+0.049
+0.140
+0.158
+0.075
+0.089
+w/o PDP.
+0.042
+0.054
+0.144
+0.184
+0.079
+0.099
+Table 6.
+Ablation results of pose distribution prior of LU-
+Guided Registration on the nuScenes dataset and HD map.
+‘PDP.’ represent Pose Distribution Prior and ‘M.’, ‘R.’ represent
+MAE and RMSE, respectively.
+pronounced degradation. This aligns with the fundamen-
+tal design purpose of the Pose Uncertainty Prior, which is
+intended to be particularly eﬀective in the less common non-
+unimodal scenarios within the dataset.
+(b)
+(a)
+(c)
+(d)
+Figure 5. Visualization on the nuScenes validation set. From
+left to right: (a) Front view, (b) Road-structure predictions overlaid
+with a BEV uncertainty heatmap, where red circles highlight re-
+gions of high uncertainty, (c) Ground truth and (d) Inference results
+of the PU-aware Similarity Matrix.
+4.4. Qualitative Analysis
+Visualization of Perceptual Uncertainty and Similarity
+Matrix.
+As shown in Fig. 5, red-circled curb perception
+Figure 6. Trajectory segment from nuScenes validation set (left)
+and per-frame localization results (right). 𝐸𝑥, 𝐸𝑦, 𝐸𝜑: lateral,
+longitudinal, orientation errors; 𝑈𝑥, 𝑈𝑦, 𝑈𝜑: lateral, longitudinal,
+orientation uncertainties.
+results (green polylines) mispredict a left turn as straight,
+aligning with the highest perceptual uncertainty. The ground
+truth and predicted results of the PU-aware Similarity Matrix
+are shown on the right, with the horizontal and vertical axes
+representing the visual BEV space and map BEV space,
+respectively. In regions with poor association predictions
+(upper part), the Gaussian kernel is weaker and less accurate,
+indicating inferior association predictions for distant areas
+(due to occlusion).
+Consistency between Localization Uncertainty and Lo-
+calization Quality.
+Fig. 6 presents the single-frame in-
+ference results for a clip of the nuScenes validation set. It
+can be observed that the 3DoF errors remain close to zero in
+most cases, with a positive correlation between uncertainty
+and localization error. Notably, within the blue-boxed re-
+gion, the longitudinal localization error is generally larger
+and more unstable, while the longitudinal uncertainty is sig-
+niﬁcantly higher than usual. This phenomenon is caused by
+the reduced longitudinal constraints in this region, leading to
+a degeneracy issue. The above results highlight the quality
+and value of uncertainty prediction.
+5. Conclusion
+U-Vilar integrates the advantages of association and reg-
+istration, demonstrating strong performance across various
+localization tasks. We thoughtfully design global and lo-
+cal association constraints, where the association is guided
+by perception uncertainty. Based on the pose distribution
+and uncertainty estimated by the above module, we perform
+pose registration to obtain precise localization.
+Our ap-
+proach shows signiﬁcant advantages over existing methods
+across multiple datasets. Future work will focus on optimiz-
+ing localization accuracy in extremely challenging scenarios
+(e.g., with very limited observations) while enhancing the
+model’s generalization ability to achieve a uniﬁed model
+capable of supporting diverse datasets and various maps.
+8
+24896

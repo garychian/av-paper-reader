@@ -1,0 +1,803 @@
+{
+  "paperId": "p150",
+  "title": "LeAD: The LLM Enhanced Planning System Converged with End-to-end Autonomous Driving",
+  "titleZh": "LeAD：与端到端自动驾驶融合的大语言模型增强规划系统",
+  "authors": "Yuhang Zhang, Jiaqi Liu, Chengkai Xu, Peng Hang, Jian Sun",
+  "venue": "ITSC 2025",
+  "absUrl": "https://arxiv.org/abs/2507.05754",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p150",
+      "role": "center",
+      "label": "LeAD",
+      "title": "LeAD: The LLM Enhanced Planning System Converged with End-to-end Autonomous Driving",
+      "authors": "Yuhang Zhang, Jiaqi Liu, Chengkai Xu, Peng Hang, Jian Sun",
+      "year": 2025,
+      "venue": "ITSC 2025",
+      "libraryId": "p150",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "LeAD: The LLM Enhanced Planning System Converged with\nEnd-to-end Autonomous Driving\nYuhang Zhang, Jiaqi Liu, Chengkai Xu, Peng Hang, Senior Member, IEEE, and Jian Sun\nAbstract— A principal barrier to large-scale deployment of\nurban autonomous driving systems lies in the prevalence of\ncomplex scenarios and edge cases. Existing systems fail to\neffectively interpret semantic information within traffic con-\ntexts and discern intentions of other participants, consequently\ngenerating decisions misaligned with skilled drivers’ reasoning\npatterns. We present LeAD, a dual-rate autonomous driving\narchitecture integrating imitation learning-based end-to-end\n(E2E) frameworks with large language model (LLM) augmen-\ntation. The high-frequency E2E subsystem maintains real-time\nperception-planning-control cycles, while the low-frequency\nLLM module enhances scenario comprehension through multi-\nmodal perception fusion with HD maps and derives optimal\ndecisions via chain-of-thought (CoT) reasoning when baseline\nplanners encounter capability limitations. Our experimental\nevaluation in the CARLA Simulator demonstrates LeAD’s\nsuperior handling of unconventional scenarios, achieving 71\npoints on Leaderboard V1 benchmark, with a route completion\nof 93%.\nI. INTRODUCTION\nAutonomous driving systems have witnessed significant\nadvancements in recent years, particularly since the inception\nof E2E architectures, where deep learning-based models have\nachieved remarkable performance improvements. However,\nlarge-scale open-road deployment of such systems remains\ninfeasible. Beyond challenges like perception limitations and\ninsufficient training data coverage for extreme long-tail sce-\nnarios, a critical barrier lies in models’ deficient processing\ncapabilities within high-density complex traffic environments\nand irregular traffic situations[1]. The predominant challenge\nstems from models’ inability to understand scenarios and\nmake human-aligned decisions when interacting with other\nparticipants, particularly in interpreting scene semantics and\ngenerating logically consistent strategies.\nAlthough functional perception-planning-control pipelines\nare already mature, existing approaches[2], [3] still exhibit\ncritical limitations in complex scenarios: 1) simplified so-\nlutions relying on free-space detection for direct trajec-\ntory generation, or 2) opaque data-driven models trained\non extensive human driving datasets. These methodologies\nconstrain agents’ capacity for semantic comprehension of\ntraffic contexts and interactive reasoning with heterogeneous\nThis work was supported in part by the National Natural Science\nFoundation of China (52302502), the State Key Laboratory of Intelligent\nGreen Vehicle and Mobility under Project No. KFZ2408, the State Key Lab\nof Intelligent Transportation System under Project No. 2024-A002, and the\nFundamental Research Funds for the Central Universities.\nY. Zhang, J. Liu, C. Xu, P. Hang and J. Sun are with the College\nof Transportation, Tongji University, Shanghai 201804, China. (e-mail:\n2153338, liujiaqi13, 2151162, hangpeng, sunjian@tongji.edu.cn)\nCorresponding author: Peng Hang\ntraffic participants, particularly in negotiating right-of-way\nconflicts and cooperative navigation scenarios.\nTo enhance inter-individual interaction capabilities, prior\nresearch has predominantly employed game-theoretic[4], [5]\nmodeling and optimization-based approaches[6], formulating\nvehicle interactions through mathematical formalisms and\nhandcrafted rule systems. These methods establish predefined\ninteraction protocols for various road scenarios by solving\nconstrained optimization problems that encode traffic reg-\nulations and behavioral norms. However, such rule-driven\nframeworks face inherent limitations in computational scal-\nability and edge case generalization, primarily manifested in\ntwo critical aspects: 1) Exponential computational complex-\nity growth due to the NP-hard nature of multi-agent trajectory\noptimization, and 2) Fundamental mathematical intractabil-\nity in modeling edge scenarios characterized by dynamic\nuncertainties, particularly when confronting non-cooperative\nhuman behaviors and unregulated traffic configurations.\nThe emergence of LLM has introduced novel paradigms\nfor scenario comprehension and interactive reasoning, fun-\ndamentally redefining approaches to semantic interpretation\nand multi-individual coordination within dynamic traffic\nenvironments, which has demonstrated remarkable capabil-\nities in scene comprehension and cognitive reasoning[7],\nparticularly in three critical dimensions for autonomous\ndriving: 1) contextual interpretation of traffic scenarios[8], 2)\nknowledge retrieval in complex scenarios[9] and 3) human-\naligned decision logic emulation through symbolic reasoning\nchains[10], [11]. However, a fundamental paradox arises\nwhen deploying LLMs: Sustaining their knowledge density\nand reasoning fidelity inherently restricts operational fre-\nquencies to an extremely low level. This latency bottleneck\ninduces critical decision delays, which may lead to serious\ncollision accidents.\n「Scenarios」\nBasic\nHigh Frequency\nTrajectories\nSafety \nVerification\nHigh-freq System Basic Planner\nComprehensive\nInference\n&\nEnd to End Neural \nNetwork\nUpper-level\nDecisions\n「Vehicle Actio\nLow-freq System Redundant Planner\nDefault\nPlanner\nEdge\nHelper\nLeAD Dual-rate System\nFig. 1: LeAD’s Basic Architecture. The proposed architec-\nture integrates LLMs with the E2E framework to enhance\nautonomous driving systems’ capability in handling edge\nscenarios.\nWe present LeAD, a novel autonomous driving system\narXiv:2507.05754v1  [cs.RO]  8 Jul 2025\n"
+      }
+    },
+    {
+      "title": "Traffic jam caused by self-driving cars in san francisco sparks outcry and safety concerns",
+      "authors": "M. Garfinkle",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[1] M.\nGarfinkle,\n“Traffic\njam\ncaused\nby\nself-driving\ncars\nin\nsan\nfrancisco\nsparks\noutcry\nand\nsafety\nconcerns,”\n2023.\n[Online].\nAvailable:\nhttps://www.entrepreneur.com/business-news/\nself-driving-robotaxi-cars-trigger-traffic-jam-spark-outcry/457485"
+      },
+      "id": "p150-ref-1",
+      "role": "cited",
+      "label": "Traffic jam caused by self-driving cars in san francisco sparks outcry and safet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Chauffeurnet: Learning to drive by imitating the best and synthesizing the worst",
+      "authors": "M. Bansal, A. Krizhevsky, and A. Ogale",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1812.03079",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[2] M. Bansal, A. Krizhevsky, and A. Ogale, “Chauffeurnet: Learning to\ndrive by imitating the best and synthesizing the worst,” arXiv preprint\narXiv:1812.03079, 2018."
+      },
+      "id": "p150-ref-2",
+      "role": "cited",
+      "label": "Chauffeurnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Densetnt: End-to-end trajectory prediction from dense goal sets",
+      "authors": "J. Gu, C. Sun, and H. Zhao",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[3] J. Gu, C. Sun, and H. Zhao, “Densetnt: End-to-end trajectory pre-\ndiction from dense goal sets,” in Proceedings of the IEEE/CVF\nInternational Conference on Computer Vision, 2021, pp. 15 303–\n15 312."
+      },
+      "id": "p150-ref-3",
+      "role": "cited",
+      "label": "Densetnt",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Game theory-based interactive control for human–machine cooperative driving",
+      "authors": "Y. Zhou, C. Huang, and P. Hang",
+      "year": 2024,
+      "venue": "Applied Sciences, vol. 14, no. 6, p. 2441",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[4] Y. Zhou, C. Huang, and P. Hang, “Game theory-based interactive\ncontrol for human–machine cooperative driving,” Applied Sciences,\nvol. 14, no. 6, p. 2441, 2024."
+      },
+      "id": "p150-ref-4",
+      "role": "cited",
+      "label": "Game theory-based interactive control for human–machine cooperative driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cooperative driving of connected autonomous vehicles in heterogeneous mixed traffic: A game theoretic approach",
+      "authors": "S. Fang, P. Hang, C. Wei, Y. Xing, and J. Sun",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[5] S. Fang, P. Hang, C. Wei, Y. Xing, and J. Sun, “Cooperative driving\nof connected autonomous vehicles in heterogeneous mixed traffic: A\ngame theoretic approach,” IEEE Transactions on Intelligent Vehicles,\n2024."
+      },
+      "id": "p150-ref-5",
+      "role": "cited",
+      "label": "Cooperative driving of connected autonomous vehicles in heterogeneous mixed traf",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Driver-automation cooperative approach for shared steering control under multiple system constraints: Design and experiments",
+      "authors": "A.-T. Nguyen, C. Sentouh, and J.-C. Popieul",
+      "year": 2016,
+      "venue": "IEEE Transactions on Industrial Electronics, vol. 64, no. 5",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[6] A.-T. Nguyen, C. Sentouh, and J.-C. Popieul, “Driver-automation\ncooperative approach for shared steering control under multiple system\nconstraints: Design and experiments,” IEEE Transactions on Industrial\nElectronics, vol. 64, no. 5, pp. 3819–3830, 2016."
+      },
+      "id": "p150-ref-6",
+      "role": "cited",
+      "label": "Driver-automation cooperative approach for shared steering control under multipl",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Voxposer: Composable 3d value maps for robotic manipulation with language models",
+      "authors": "W. Huang, C. Wang, R. Zhang, Y. Li, J. Wu, and L. Fei-Fei",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.05973",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[7] W. Huang, C. Wang, R. Zhang, Y. Li, J. Wu, and L. Fei-Fei, “Voxposer:\nComposable 3d value maps for robotic manipulation with language\nmodels,” arXiv preprint arXiv:2307.05973, 2023."
+      },
+      "id": "p150-ref-7",
+      "role": "cited",
+      "label": "Voxposer",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Driving with llms: Fusing objectlevel vector modality for explainable autonomous driving",
+      "authors": "L. Chen, O. Sinavski, J. H¨unermann, A. Karnsund, A. J. Willmott, D. Birch, D. Maund, and J. Shotton",
+      "year": 2024,
+      "venue": "in",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[8] L. Chen, O. Sinavski, J. H¨unermann, A. Karnsund, A. J. Willmott,\nD. Birch, D. Maund, and J. Shotton, “Driving with llms: Fusing object-\nlevel vector modality for explainable autonomous driving,” in 2024\nIEEE International Conference on Robotics and Automation (ICRA).\nIEEE, 2024, pp. 14 093–14 100."
+      },
+      "id": "p150-ref-8",
+      "role": "cited",
+      "label": "Driving with llms",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Driving everywhere with large language model policy adaptation",
+      "authors": "B. Li, Y. Wang, J. Mao, B. Ivanovic, S. Veer, K. Leung, and M. Pavone",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[9] B. Li, Y. Wang, J. Mao, B. Ivanovic, S. Veer, K. Leung, and M. Pavone,\n“Driving everywhere with large language model policy adaptation,” in\nProceedings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, 2024, pp. 14 948–14 957."
+      },
+      "id": "p150-ref-9",
+      "role": "cited",
+      "label": "Driving everywhere with large language model policy adaptation",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Chain-of-thought prompting elicits reasoning in large language models",
+      "authors": "J. Wei, X. Wang, D. Schuurmans, M. Bosma, F. Xia, E. Chi, Q. V. Le, D. Zhou et al",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, vol. 35",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[10] J. Wei, X. Wang, D. Schuurmans, M. Bosma, F. Xia, E. Chi, Q. V.\nLe, D. Zhou et al., “Chain-of-thought prompting elicits reasoning in\nlarge language models,” Advances in neural information processing\nsystems, vol. 35, pp. 24 824–24 837, 2022."
+      },
+      "id": "p150-ref-10",
+      "role": "cited",
+      "label": "Chain-of-thought prompting elicits reasoning in large language models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivelm: Driving with graph visual question answering",
+      "authors": "C. Sima, K. Renz, K. Chitta, L. Chen, H. Zhang, C. Xie, P. Luo, A. Geiger, and H. Li",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.14150",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[11] C. Sima, K. Renz, K. Chitta, L. Chen, H. Zhang, C. Xie, P. Luo,\nA. Geiger, and H. Li, “Drivelm: Driving with graph visual question\nanswering,” arXiv preprint arXiv:2312.14150, 2023."
+      },
+      "id": "p150-ref-11",
+      "role": "cited",
+      "label": "Drivelm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Transfuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "K. Chitta, A. Prakash, B. Jaeger, Z. Yu, K. Renz, and A. Geiger",
+      "year": 2022,
+      "venue": "IEEE transactions on pattern analysis and machine intelligence, vol. 45, no. 11",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[12] K. Chitta, A. Prakash, B. Jaeger, Z. Yu, K. Renz, and A. Geiger,\n“Transfuser: Imitation with transformer-based sensor fusion for au-\ntonomous driving,” IEEE transactions on pattern analysis and machine\nintelligence, vol. 45, no. 11, pp. 12 878–12 895, 2022."
+      },
+      "id": "p150-ref-12",
+      "role": "cited",
+      "label": "Transfuser",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cooperative decisionmaking for cavs at unsignalized intersections: A marl approach with attention and hierarchical game priors",
+      "authors": "J. Liu, P. Hang, X. Na, C. Huang, and J. Sun",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[13] J. Liu, P. Hang, X. Na, C. Huang, and J. Sun, “Cooperative decision-\nmaking for cavs at unsignalized intersections: A marl approach with\nattention and hierarchical game priors,” IEEE Transactions on Intelli-\ngent Transportation Systems, 2024."
+      },
+      "id": "p150-ref-13",
+      "role": "cited",
+      "label": "Cooperative decisionmaking for cavs at unsignalized intersections",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Enhancing social decisionmaking of autonomous vehicles: A mixed-strategy game approach with interaction orientation identification",
+      "authors": "J. Liu, X. Qi, P. Hang, and J. Sun",
+      "year": 2024,
+      "venue": "IEEE Transactions on Vehicular Technology",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[14] J. Liu, X. Qi, P. Hang, and J. Sun, “Enhancing social decision-\nmaking of autonomous vehicles: A mixed-strategy game approach with\ninteraction orientation identification,” IEEE Transactions on Vehicular\nTechnology, 2024."
+      },
+      "id": "p150-ref-14",
+      "role": "cited",
+      "label": "Enhancing social decisionmaking of autonomous vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gri: General reinforced imitation and its application to vision-based autonomous driving",
+      "authors": "R. Chekroun, M. Toromanoff, S. Hornauer, and F. Moutarde",
+      "year": 2023,
+      "venue": "Robotics, vol. 12, no. 5, p. 127",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[15] R. Chekroun, M. Toromanoff, S. Hornauer, and F. Moutarde, “Gri:\nGeneral reinforced imitation and its application to vision-based au-\ntonomous driving,” Robotics, vol. 12, no. 5, p. 127, 2023."
+      },
+      "id": "p150-ref-15",
+      "role": "cited",
+      "label": "Gri",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning to drive from a world on rails",
+      "authors": "D. Chen, V. Koltun, and P. Kr¨ahenb¨uhl",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[16] D. Chen, V. Koltun, and P. Kr¨ahenb¨uhl, “Learning to drive from\na world on rails,” in Proceedings of the IEEE/CVF International\nConference on Computer Vision, 2021, pp. 15 590–15 599."
+      },
+      "id": "p150-ref-16",
+      "role": "cited",
+      "label": "Learning to drive from a world on rails",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "End-toend urban driving by imitating a reinforcement learning coach",
+      "authors": "Z. Zhang, A. Liniger, D. Dai, F. Yu, and L. Van Gool",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF international conference on computer vision",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[17] Z. Zhang, A. Liniger, D. Dai, F. Yu, and L. Van Gool, “End-to-\nend urban driving by imitating a reinforcement learning coach,” in\nProceedings of the IEEE/CVF international conference on computer\nvision, 2021, pp. 15 222–15 232."
+      },
+      "id": "p150-ref-17",
+      "role": "cited",
+      "label": "End-toend urban driving by imitating a reinforcement learning coach",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "End-to-end model-free reinforcement learning for urban driving using implicit affordances",
+      "authors": "M. Toromanoff, E. Wirbel, and F. Moutarde",
+      "year": 2020,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[18] M. Toromanoff, E. Wirbel, and F. Moutarde, “End-to-end model-free\nreinforcement learning for urban driving using implicit affordances,”\nin Proceedings of the IEEE/CVF conference on computer vision and\npattern recognition, 2020, pp. 7153–7162."
+      },
+      "id": "p150-ref-18",
+      "role": "cited",
+      "label": "End-to-end model-free reinforcement learning for urban driving using implicit af",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Telldrive: Enhancing autonomous driving with teacher llm-guided deep reinforcement learning",
+      "authors": "C. Xu, J. Liu, S. Fang, Y. Cui, D. Chen, P. Hang, and J. Sun",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.01387",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[19] C. Xu, J. Liu, S. Fang, Y. Cui, D. Chen, P. Hang, and J. Sun, “Tell-\ndrive: Enhancing autonomous driving with teacher llm-guided deep\nreinforcement learning,” arXiv preprint arXiv:2502.01387, 2025."
+      },
+      "id": "p150-ref-19",
+      "role": "cited",
+      "label": "Telldrive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Y. Hu, J. Yang, L. Chen, K. Li, C. Sima, X. Zhu, S. Chai, S. Du, T. Lin, W. Wang et al",
+      "year": 2023,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[20] Y. Hu, J. Yang, L. Chen, K. Li, C. Sima, X. Zhu, S. Chai, S. Du,\nT. Lin, W. Wang et al., “Planning-oriented autonomous driving,” in\nProceedings of the IEEE/CVF conference on computer vision and\npattern recognition, 2023, pp. 17 853–17 862."
+      },
+      "id": "p150-ref-20",
+      "role": "cited",
+      "label": "Planning-oriented autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Transfuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "K. Chitta, A. Prakash, B. Jaeger, Z. Yu, K. Renz, and A. Geiger",
+      "year": 2023,
+      "venue": "Pattern Analysis and Machine Intelligence (PAMI)",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[21] K. Chitta, A. Prakash, B. Jaeger, Z. Yu, K. Renz, and A. Geiger,\n“Transfuser: Imitation with transformer-based sensor fusion for au-\ntonomous driving,” Pattern Analysis and Machine Intelligence (PAMI),\n2023."
+      },
+      "id": "p150-ref-21",
+      "role": "cited",
+      "label": "Transfuser",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Reasonnet: End-to-end driving with temporal and global reasoning",
+      "authors": "H. Shao, L. Wang, R. Chen, S. L. Waslander, H. Li, and Y. Liu",
+      "year": 2023,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[22] H. Shao, L. Wang, R. Chen, S. L. Waslander, H. Li, and Y. Liu,\n“Reasonnet: End-to-end driving with temporal and global reasoning,”\nin Proceedings of the IEEE/CVF conference on computer vision and\npattern recognition, 2023, pp. 13 723–13 733."
+      },
+      "id": "p150-ref-22",
+      "role": "cited",
+      "label": "Reasonnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Optimal time allocation for quadrotor trajectory generation",
+      "authors": "F. Gao, W. Wu, J. Pan, B. Zhou, and S. Shen",
+      "year": 2018,
+      "venue": "in",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[23] F. Gao, W. Wu, J. Pan, B. Zhou, and S. Shen, “Optimal time allocation\nfor quadrotor trajectory generation,” in 2018 IEEE/RSJ International\nConference on Intelligent Robots and Systems (IROS).\nIEEE, 2018,\npp. 4715–4722."
+      },
+      "id": "p150-ref-23",
+      "role": "cited",
+      "label": "Optimal time allocation for quadrotor trajectory generation",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Optimization-based trajectory planning for autonomous parking with irregularly placed obstacles: A lightweight iterative framework",
+      "authors": "B. Li, T. Acarman, Y. Zhang, Y. Ouyang, C. Yaman, Q. Kong, X. Zhong, and X. Peng",
+      "year": 2021,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 23, no. 8",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[24] B. Li, T. Acarman, Y. Zhang, Y. Ouyang, C. Yaman, Q. Kong,\nX. Zhong, and X. Peng, “Optimization-based trajectory planning for\nautonomous parking with irregularly placed obstacles: A lightweight\niterative framework,” IEEE Transactions on Intelligent Transportation\nSystems, vol. 23, no. 8, pp. 11 970–11 981, 2021."
+      },
+      "id": "p150-ref-24",
+      "role": "cited",
+      "label": "Optimization-based trajectory planning for autonomous parking with irregularly p",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivevlm: The convergence of autonomous driving and large vision-language models",
+      "authors": "X. Tian, J. Gu, B. Li, Y. Liu, Y. Wang, Z. Zhao, K. Zhan, P. Jia, X. Lang, and H. Zhao",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.12289",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[25] X. Tian, J. Gu, B. Li, Y. Liu, Y. Wang, Z. Zhao, K. Zhan,\nP. Jia, X. Lang, and H. Zhao, “Drivevlm: The convergence of au-\ntonomous driving and large vision-language models,” arXiv preprint\narXiv:2402.12289, 2024."
+      },
+      "id": "p150-ref-25",
+      "role": "cited",
+      "label": "Drivevlm",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gpt-driver: Learning to drive with gpt",
+      "authors": "J. Mao, Y. Qian, J. Ye, H. Zhao, and Y. Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.01415",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[26] J. Mao, Y. Qian, J. Ye, H. Zhao, and Y. Wang, “Gpt-driver: Learning\nto drive with gpt,” arXiv preprint arXiv:2310.01415, 2023."
+      },
+      "id": "p150-ref-26",
+      "role": "cited",
+      "label": "Gpt-driver",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivegpt4: Interpretable end-to-end autonomous driving via large language model",
+      "authors": "Z. Xu, Y. Zhang, E. Xie, Z. Zhao, Y. Guo, K.-Y. K. Wong, Z. Li, and H. Zhao",
+      "year": 2024,
+      "venue": "IEEE Robotics and Automation Letters",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[27] Z. Xu, Y. Zhang, E. Xie, Z. Zhao, Y. Guo, K.-Y. K. Wong, Z. Li, and\nH. Zhao, “Drivegpt4: Interpretable end-to-end autonomous driving via\nlarge language model,” IEEE Robotics and Automation Letters, 2024."
+      },
+      "id": "p150-ref-27",
+      "role": "cited",
+      "label": "Drivegpt4",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Languagempc: Large language models as decision makers for autonomous driving",
+      "authors": "H. Sha, Y. Mu, Y. Jiang, L. Chen, C. Xu, P. Luo, S. E. Li, M. Tomizuka, W. Zhan, and M. Ding",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[28] H. Sha, Y. Mu, Y. Jiang, L. Chen, C. Xu, P. Luo, S. E. Li,\nM. Tomizuka, W. Zhan, and M. Ding, “Languagempc: Large language\nmodels as decision makers for autonomous driving,” 2025. [Online].\nAvailable: https://arxiv.org/abs/2310.03026"
+      },
+      "id": "p150-ref-28",
+      "role": "cited",
+      "label": "Languagempc",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lmdrive: Closed-loop end-to-end driving with large language models",
+      "authors": "H. Shao, Y. Hu, L. Wang, G. Song, S. L. Waslander, Y. Liu, and H. Li",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[29] H. Shao, Y. Hu, L. Wang, G. Song, S. L. Waslander, Y. Liu, and\nH. Li, “Lmdrive: Closed-loop end-to-end driving with large language\nmodels,” in Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, 2024, pp. 15 120–15 130."
+      },
+      "id": "p150-ref-29",
+      "role": "cited",
+      "label": "Lmdrive",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "authors": "H. Shao, L. Wang, R. Chen, H. Li, and Y. Liu",
+      "year": 2023,
+      "venue": "in Conference on Robot Learning. PMLR",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[30] H. Shao, L. Wang, R. Chen, H. Li, and Y. Liu, “Safety-enhanced\nautonomous driving using interpretable sensor fusion transformer,” in\nConference on Robot Learning.\nPMLR, 2023, pp. 726–737."
+      },
+      "id": "p150-ref-30",
+      "role": "cited",
+      "label": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-modal fusion transformer for end-to-end autonomous driving",
+      "authors": "A. Prakash, K. Chitta, and A. Geiger",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[31] A. Prakash, K. Chitta, and A. Geiger, “Multi-modal fusion transformer\nfor end-to-end autonomous driving,” in Proceedings of the IEEE/CVF\nconference on computer vision and pattern recognition, 2021, pp.\n7077–7087."
+      },
+      "id": "p150-ref-31",
+      "role": "cited",
+      "label": "Multi-modal fusion transformer for end-to-end autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Fusionad: Multi-modality fusion for prediction and planning tasks of autonomous driving",
+      "authors": "T. Ye, W. Jing, C. Hu, S. Huang, L. Gao, F. Li, J. Wang, K. Guo, W. Xiao, W. Mao et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2308.01006",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[32] T. Ye, W. Jing, C. Hu, S. Huang, L. Gao, F. Li, J. Wang, K. Guo,\nW. Xiao, W. Mao et al., “Fusionad: Multi-modality fusion for pre-\ndiction and planning tasks of autonomous driving,” arXiv preprint\narXiv:2308.01006, 2023."
+      },
+      "id": "p150-ref-32",
+      "role": "cited",
+      "label": "Fusionad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bevfusion: Multi-task multi-sensor fusion with unified bird’seye view representation",
+      "authors": "Z. Liu, H. Tang, A. Amini, X. Yang, H. Mao, D. L. Rus, and S. Han",
+      "year": 2023,
+      "venue": "in",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[33] Z. Liu, H. Tang, A. Amini, X. Yang, H. Mao, D. L. Rus, and\nS. Han, “Bevfusion: Multi-task multi-sensor fusion with unified bird’s-\neye view representation,” in 2023 IEEE international conference on\nrobotics and automation (ICRA).\nIEEE, 2023, pp. 2774–2781."
+      },
+      "id": "p150-ref-33",
+      "role": "cited",
+      "label": "Bevfusion",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pointpillars: Fast encoders for object detection from point clouds",
+      "authors": "A. H. Lang, S. Vora, H. Caesar, L. Zhou, J. Yang, and O. Beijbom",
+      "year": 2019,
+      "venue": "in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[34] A. H. Lang, S. Vora, H. Caesar, L. Zhou, J. Yang, and O. Beijbom,\n“Pointpillars: Fast encoders for object detection from point clouds,”\nin Proceedings of the IEEE/CVF conference on computer vision and\npattern recognition, 2019, pp. 12 697–12 705."
+      },
+      "id": "p150-ref-34",
+      "role": "cited",
+      "label": "Pointpillars",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deep residual learning for image recognition",
+      "authors": "K. He, X. Zhang, S. Ren, and J. Sun",
+      "year": 2016,
+      "venue": "in Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[35] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image\nrecognition,” in Proceedings of the IEEE conference on computer\nvision and pattern recognition, 2016, pp. 770–778."
+      },
+      "id": "p150-ref-35",
+      "role": "cited",
+      "label": "Deep residual learning for image recognition",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Attention is all you need",
+      "authors": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems, vol. 30",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[36] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N.\nGomez, Ł. Kaiser, and I. Polosukhin, “Attention is all you need,”\nAdvances in neural information processing systems, vol. 30, 2017."
+      },
+      "id": "p150-ref-36",
+      "role": "cited",
+      "label": "Attention is all you need",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Path tracking control for autonomous vehicles based on an improved mpc",
+      "authors": "H. Wang, B. Liu, X. Ping, and Q. An",
+      "year": 2019,
+      "venue": "IEEE access, vol. 7",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[37] H. Wang, B. Liu, X. Ping, and Q. An, “Path tracking control for\nautonomous vehicles based on an improved mpc,” IEEE access, vol. 7,\npp. 161 064–161 073, 2019."
+      },
+      "id": "p150-ref-37",
+      "role": "cited",
+      "label": "Path tracking control for autonomous vehicles based on an improved mpc",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "CARLA: An open urban driving simulator",
+      "authors": "A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun",
+      "year": 2017,
+      "venue": "in Proceedings of the 1st Annual Conference on Robot Learning",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[38] A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun,\n“CARLA: An open urban driving simulator,” in Proceedings of the\n1st Annual Conference on Robot Learning, 2017, pp. 1–16."
+      },
+      "id": "p150-ref-38",
+      "role": "cited",
+      "label": "CARLA",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Carla autonomous driving leaderboard",
+      "authors": "C. team",
+      "year": 2021,
+      "venue": "2020, accessed:",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[39] C. team, “Carla autonomous driving leaderboard,” 2020, accessed:\n2021-02-11. [Online]. Available: https://leaderboard.carla.org/"
+      },
+      "id": "p150-ref-39",
+      "role": "cited",
+      "label": "Carla autonomous driving leaderboard",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gpt-4o mini: advancing cost-efficient intelligence",
+      "authors": "OpenAI",
+      "year": 2025,
+      "venue": "2024, accessed:",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[40] OpenAI, “Gpt-4o mini: advancing cost-efficient intelligence,” 2024,\naccessed: 2025-04-23. [Online]. Available: https://openai.com/index/\ngpt-4o-mini-advancing-cost-efficient-intelligence/"
+      },
+      "id": "p150-ref-40",
+      "role": "cited",
+      "label": "Gpt-4o mini",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Eureka: Humanlevel reward design via coding large language models",
+      "authors": "Y. J. Ma, W. Liang, G. Wang, D.-A. Huang, O. Bastani, D. Jayaraman, Y. Zhu, L. Fan, and A. Anandkumar",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.12931",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[41] Y. J. Ma, W. Liang, G. Wang, D.-A. Huang, O. Bastani, D. Ja-\nyaraman, Y. Zhu, L. Fan, and A. Anandkumar, “Eureka: Human-\nlevel reward design via coding large language models,” arXiv preprint\narXiv:2310.12931, 2023."
+      },
+      "id": "p150-ref-41",
+      "role": "cited",
+      "label": "Eureka",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Trajectory-guided control prediction for end-to-end autonomous driving: A simple yet strong baseline",
+      "authors": "P. Wu, X. Jia, L. Chen, J. Yan, H. Li, and Y. Qiao",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, vol. 35",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[42] P. Wu, X. Jia, L. Chen, J. Yan, H. Li, and Y. Qiao, “Trajectory-guided\ncontrol prediction for end-to-end autonomous driving: A simple yet\nstrong baseline,” Advances in Neural Information Processing Systems,\nvol. 35, pp. 6119–6132, 2022."
+      },
+      "id": "p150-ref-42",
+      "role": "cited",
+      "label": "Trajectory-guided control prediction for end-to-end autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Hidden biases of end-toend driving models",
+      "authors": "B. Jaeger, K. Chitta, and A. Geiger",
+      "year": 2023,
+      "venue": "in Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[43] B. Jaeger, K. Chitta, and A. Geiger, “Hidden biases of end-to-\nend driving models,” in Proceedings of the IEEE/CVF International\nConference on Computer Vision, 2023, pp. 8240–8249."
+      },
+      "id": "p150-ref-43",
+      "role": "cited",
+      "label": "Hidden biases of end-toend driving models",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Evaluation criteria for the carla autonomous driving leaderboard v1.0",
+      "authors": "CARLA Team",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[44] CARLA Team, “Evaluation criteria for the carla autonomous driv-\ning leaderboard v1.0,” https://leaderboard.carla.org/evaluation v1 0/,\n2020, accessed: 2025-04-23."
+      },
+      "id": "p150-ref-44",
+      "role": "cited",
+      "label": "Evaluation criteria for the carla autonomous driving leaderboard v1.0",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 44,
+    "includedReferences": 44,
+    "noteZh": "参考文献区检测到44条，纳入44条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

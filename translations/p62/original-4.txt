@@ -1,0 +1,40 @@
+Figure 2. Overall architecture of CoLMDriver. CoLMDriver operates through a parallel driving pipeline, where language negotiation
+assists in the planning process through asynchronous connection of three component:  i) an LLM-based negotiation module under the
+Actor-Critic paradigm; ii) a VLM-based intention planner and iii) an intention-guided waypoint planner.
+
+4.2.1. LLM-based Negotiation Module                     grouping mechanism.  In each round, vehicles take turns
+                                                          ”speaking” in a designated order. The negotiation qualityThe LLM-based negotiation module engages in multiple
+                                                                evaluator then assesses the situation, providing feedback onrounds of dialogue with surrounding intelligent vehicles, re-
+                                                            consensus, safety, and efficiency. The LLM-based negotia-solving predicted conflicts by reaching a consensus on driv-
+                                                                     tors incorporate this feedback into their input, adjust theiring policies. Given the negligible latency in LLM inference,
+                                                               driving intentions accordingly, and call the evaluator again.the negotiation system focuses on how to efficiently achieve
+                                                              After several rounds, when the evaluator determines thatconsensus on a optimized driving policy. To ensure the gen-
+                                                          consensus has been reached, the negotiation concludes, anderalizability of negotiations, we avoid imposing strict output
+                                                                the final driving intentions are passed on to the downstreamformats or rigid communication rules. However, overly un-
+                                                             planners of each vehicle.restricted negotiations may struggle to converge on a con-
+                                               Dynamic Graph Grouping Mechanism.   It is crucial forsensus. The key innovation lies in incorporating an Actor-
+                                                                vehicles to determine who and when to communicate with.Critic paradigm within the negotiation system. The Actor-
+                                                  To address this challenge, we prioritize vehicle groups thatCritic paradigm is a reinforcement learning approach where
+                                                                are most likely to conflict and build communication graphthe ”actor” selects actions based on current policies, while
+                                                                   to promote effective negotiation. We assume that vehiclesthe ”critic” evaluates the chosen actions by providing feed-
+                                                        can automatically establish communication within the rangeback on their quality, enabling faster convergence towards
+                                                              of their hardware and are capable of broadcasting essentialoptimal outcomes.  In our method, the LLM-based nego-
+                                                               information, such as their planned future waypoints.tiators act as the actors and the evaluator as the critic. By
+                                                     To better clarify the mutual influence between vehicles,providing feedback based on dialogue quality, safety, and
+                                             we conduct dynamic grouping by constructing a spatiotem-efficiency expectations, we leverage the in-context learning
+                                                               poral vehicle graph. Each vehicle is treated as a node, andcapabilities of LLMs to facilitate rapid convergence in the
+                                                                vehicles that could potentially conflict in the future are con-negotiation process. The LLM-based negotiation module
+                                                            nected by edges, which are calculated based on their safetyconsists of three main components: i) The dynamic graph
+                                                              scores derived from their waypoints. At any given moment,grouping mechanism, which identifies agents with negotia-
+                                             we build the spatial vehicle graph and apply Depth-Firsttion needs and establishes communication in dynamic traf-
+                                                         Search (DFS) to gather all connected vehicles into groups.fic scenarios,  ii) The LLM-based negotiator, which con-
+                                                  To avoid inconsistent driving policies due to the constantlyducts negotiations with grouped agents using natural lan-
+                                                         changing nature of dynamic groups, we preserve historicalguage and iii) The negotiation quality evaluator, which acts
+                                                         groups and merge intersecting groups across temporal di-as a critic, providing feedback to the negotiator to accelerate
+                                                         mension, obtaining a comprehensive grouping result. Theconsensus achievement.
+                                                      communication graph G at time T is constructed iterative:
+Overall Process. Once the negotiation process begins, ve-
+hicles first form negotiation groups using a dynamic graph             G = HT ,  Ht = Φ(Ht−1 ∪Ct)          (2)
+
+
+                                                 4

@@ -1,0 +1,64 @@
+           HERMES: A Unified Self-Driving World Model for
+           Simultaneous 3D Scene Understanding and Generation
+
+                           Supplementary Material
+
+S1. Additional Experiments                              Table S1. Training details of HERMES.  -/- in Stage 2 indicates
+                                                              BEV-text alignment/refinement.
+S1.1. Training Details
+                                                                          Config                      Stage 1       Stage 2       Stage 3
+The BEV-based tokenizer utilizes the OpenCLIP ConNext-         Optimizer            AdamW    AdamW    AdamW
+L backbone [7, 33, 42], while other modules in the tok-         Learning Rate                 2e-4       2e-4/4e-4       4e-4
+enizer and Render are trained from scratch. The LLM is         Training Epochs              6            3/6         36
+                                                                          Learning Rate Scheduler      Cosine       Cosine       Cosine
+derived from InternVL2-2B [5, 6]. The resolution of the                                                                        Batch Size Per GPU           1           4           4
+input image is 1600×900, while the BEV-based world tok-      GPU Device                   32×NVIDIA H20
+enizer adopts the same hyperparameters as BEVFormer v2-
+base [61], with the size of the encoded scene set to w = h =
+                                                                        Table S2. Ablation on scaling potential of the LLM.
+200 and a BEV channel dimension of 256. The z and c′ in
+the BEV-to-point clouds Render are set to 32. For future
+                                                                                              Generation              Understanding
+generation, we forecast scene evolution over 3 seconds, i.e.,      # LLM Params
+                                                                                        0s ↓  1s ↓  2s ↓  3s ↓MTETOR ↑ROUGE ↑CIDEr ↑
+∆t = 3. The frame-wise weights in Eq. 4 of the main paper
+are empirically defined by λi = 1+0.5×i, i ∈{0, · · · , 3},          0.8B     0.668 1.015 1.379 1.809    0.372      0.318    0.703
+                                                                        1.8B     0.645 0.984 1.333 1.718    0.377      0.321    0.720
+corresponding to the point clouds from 0 to 3s. The train-                                                                        3.8B     0.643 0.991 1.321 1.701    0.381      0.325    0.730
+ing of HERMES is structured into three stages and detailed
+below. Additional details are provided in Tab. S1.
+                                                                       Table S3. Ablation on the number n of world queries.
+Stage-1: Tokenizer Traning. In initial stage, we train the
+world tokenizer E and Render R to convert current images                    Generation                   Understanding
+(It) into point clouds (Pt), following Pt = R (E (It)). We     n
+                                                                               0s ↓   1s ↓   2s ↓   3s ↓  MTETOR ↑ ROUGE ↑  CIDEr ↑
+utilize 12Hz data from the nuScenes training set for the to-
+kenizer and Render learning.                                     1   0.658  0.996  1.328  1.725     0.376       0.320     0.712
+                                                                  2   0.656  0.995  1.324  1.720     0.377       0.321     0.714
+Stage-2: BEV-Text Alignment and Refinement.  This       4   0.645  0.984  1.333  1.718     0.377       0.321     0.720
+stage encompasses BEV-Text alignment and refinement       8   0.667  1.028  1.361  1.744     0.376       0.321     0.713
+                                                                  16  0.658  0.999  1.354  1.748     0.378       0.321     0.716
+tuning phases.  The alignment phase aims to establish
+vision-language alignment between the input and output
+BEV of the LLM, training only the in-projections for flat-
+                                                         S1.2. Additional Ablation Studytened BEV embeddings and out-projections for the encoded
+BEV. To alleviate data deprivation, we propose a simple     Unless otherwise specified, we perform ablation studies
+data augmentation involving masking one of the multi-view      trained on a quarter of the nuScenes training scenes. De-
+images, splicing the caption from the visible view, and us-      fault settings are marked in green .
+ing the unprocessed multi-view scene descriptions. This ap-                                                          Analysis on the scaling potential of the LLM. We first
+proach increases the multi-view image-text pairs to ∼200K,                                                             explore the scaling potential of our HERMES, as shown in
+a sevenfold increase from the nuScenes keyframes. In the                                                              Tab. S2.  Scaling up LLMs yields consistent gains in 3D
+refinement phase, all parameters are unfrozen, and the LLM                                                          scene understanding and point cloud generation, and we uti-
+is fine-tuned using LoRA [17]. The alignment phase em-                                                                        lize the 1.8B LLM form InternVL2-2B [5, 6] as a trade-off.
+ploys NuInteract [71] dense caption data, while the refine-                                                          This indicates that the broader world knowledge acquired
+ment phase adapts labeling styles using scene description                                                            during pre-training enhances these tasks, suggesting poten-
+data from OmniDrive-nuScenes [50].                                                                                 tial benefits from further scaling.
+Stage-3:  Understanding and Generation Unification.     Analysis on the number of world queries.  The world
+Building on the understanding gained in the first two stages,     queries facilitate knowledge transfer between the LLM and
+we introduce future generation modules to generate point      the Render for future scenarios. We then evaluate the im-
+clouds at different moments.  We train using nuScenes     pact of the number of queries n for each group, as shown
+keyframes, descriptions, and general conversation annota-      in Tab. S3. We find that world queries do not adversely
+tions from OmniDrive-nuScenes.                                  affect text understanding quality. However, increasing the
+
+
+                                                 9

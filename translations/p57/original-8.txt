@@ -1,0 +1,36 @@
+Figure 5. Qualitative comparison from front camera view of the original end-to-end models and those fine-tuned with our synthetic data.
+The Red car represents ego vehicle controlled by πAD. The red and green arrows respectively indicate the locations where the collision
+occurs or is avoided. Fine-tuned models offer more reasonable driving behaviors in complex scenarios while models solely trained on real
+data, showcasing enhanced generalization.
+
+
+                                                                      Volume       All Test Scenes        Turn Scenes
+                                                             Model
+                                                                                 Real  Sim  RC↑  VC↓  LCR↓  RC↑  VC↓  LCR↓
+
+                                                                           32k      -    42.01   7.55    7.48   25.71   7.90    9.84
+                                                 VAD
+                                                                           32k   6k   53.03   3.43    6.08   34.72   3.78    8.08
+
+                                                                           32k      -    44.87   7.62    8.50   28.47   7.23    9.25
+                                                     GenAD
+                                                                           32k   6k   49.65   5.45    5.76   34.02   5.63    8.14
+Figure 6. Our synthetic data shows a higher Interaction Rate and a
+longer-tail distribution of Ego Speed Alteration, reflecting greater      Table 5. Closed-loop evaluation performance comparison. Metrics
+interactivity and diversity in generated traffic flow.                      include: RC (Route Completion), VC (Vehicle Collision Rate),
+                                                            and LCR (Layout Collision Rate). Models fine-tuned with syn-
+4.4. Closed-Loop Evaluation                                      thetic data exhibit improved performance in closed-loop evalua-
+                                                                          tion compared to models trained on real data alone.
+With SceneCrafter generating realistic sensor data, it also
+enables  interactive closed-loop  evaluation,  providing a
+more comprehensive assessment of end-to-end model per-     versions achieve a much higher route completion with a
+formance in real driving scenarios. To see how our data con-     lower collision rate with dynamic agents and static map ele-
+tributes to the enhancement of models, we generate three     ments. This improvement in closed-loop evaluation further
+random trajectories per scene with more involved agents     proves the feasibility to improve AD models’ generalization
+than in  Sec. 4.2 to construct a synthetic dataset for fine-      ability by simulated data.
+tuning VAD and GenAD which are initially trained on     Qualitative Results.  Fig. 5 shows qualitative comparison
+Dtrain. We initialize each scene with three different seeds     between original and fine-tuned end-to-end models. The
+and the ego vehicle at two starting positions.                    fine-tuned models demonstrate improved performance in
+Generalizable Capacity. Tab. 5 shows the results of origi-     various complex driving scenarios, including intersection
+nal and fine-tuned models evaluated on unseen scenes from     handling, highway car-following, and lane merging, high-
+Sval. We see that for both VAD and GenAD , the fine-tuned      lighting their enhanced generalization capabilities.

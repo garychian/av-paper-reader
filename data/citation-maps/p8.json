@@ -1,0 +1,942 @@
+{
+  "paperId": "p8",
+  "title": "Scaling-Aware Data Selection for End-to-End Autonomous Driving Systems",
+  "titleZh": "面向端到端自动驾驶系统的尺度感知数据选择（MOSAIC）",
+  "authors": "Tolga Dimlioglu, Nadine Chang, Maying Shen, Rafid Mahmood, Jose M. Alvarez",
+  "venue": "CVPR 2026",
+  "absUrl": "https://arxiv.org/abs/2604.08366",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p8",
+      "role": "center",
+      "label": "Scaling-Aware Data Selection for End-to-End Autonomous Driving Systems",
+      "title": "Scaling-Aware Data Selection for End-to-End Autonomous Driving Systems",
+      "authors": "Tolga Dimlioglu, Nadine Chang, Maying Shen, Rafid Mahmood, Jose M. Alvarez",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p8",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Scaling-Aware Data Selection for End-to-End Autonomous Driving Systems\nTolga Dimlioglu1†, Nadine Chang2, Maying Shen2, Rafid Mahmood2,3, Jose M. Alvarez2\n1New York University, 2NVIDIA, 3University of Ottawa\ntd2249@nyu.edu, {nadinec, mshen, rmahmood, josea}@nvidia.com\nAbstract\nLarge-scale deep learning models for physical AI appli-\ncations depend on diverse training data collection efforts.\nThese models and correspondingly, the training data, must\naddress different evaluation criteria necessary for the mod-\nels to be deployable in real-world environments. Data se-\nlection policies can guide the development of the training\nset, but current frameworks do not account for the ambigu-\nity in how data points affect different metrics. In this work,\nwe propose Mixture Optimization via Scaling-Aware Itera-\ntive Collection (MOSAIC), a general data selection frame-\nwork that operates by: (i) partitioning the dataset into do-\nmains; (ii) fitting neural scaling laws from each data do-\nmain to the evaluation metrics; and (iii) optimizing a data\nmixture by iteratively adding data from domains that max-\nimize the change in metrics.\nWe apply MOSAIC to au-\ntonomous driving (AD), where an End-to-End (E2E) plan-\nner model is evaluated on the Extended Predictive Driver\nModel Score (EPDMS), an aggregate of driving rule com-\npliance metrics. Here, MOSAIC outperforms a diverse set\nof baselines on EPDMS with up to 80% less data.\n1. Introduction\nLarge-scale deep learning models are fueled by diverse data\ncollection efforts [35, 41].\nThis practice is particularly\nprominent in physical artificial intelligence (AI) applica-\ntions such as autonomous driving (AD), where video clips\nare collected over different locations, weather, and traffic\nconditions [12, 18]. It is computationally inefficient to train\nmodels on all collected data, which in physical AI can scale\nto hundreds of millions of hours of clips. This necessitates\ndata mixture selection policies to construct and grow train-\ning sets of diverse and influential samples that maximize\ndesired performance metrics.\nDataset selection and optimization has been broadly\nstudied from various perspectives. For instance, influence\n(or duplicate) estimation techniques use feature informa-\ntion to select useful data samples [1, 5, 49], while active\n†work done during internship at NVIDIA.\n Locali-\n zation\n Path\n Planning\n Obstacle\n Avoidance\nEvaluation Tasks\n(a)\n(b)\nNote: Darker lines indicate the cluster scales faster for the task.\n(c)\n(d)\nCluster 1\nCluster 2\nCluster 3\nCluster 1\nCluster 2\nCluster 3\nPittsburgh: less crowded, curvy roads\nLas Vegas: dense city traffic\nFigure 1. (a-b) The data pool is partitioned into a set of discrete\ndomains which may each contribute to performance improvement\nof different evaluation tasks at varying rates. (c-d) Example appli-\ncation in autonomous driving: two clusters representing different\ndriving contexts—Pittsburgh (curvy suburban roads) and Las Ve-\ngas (dense urban traffic). Data from separate contexts influence\ndifferent rule-compliance metrics at distinct rates.\nlearning strategies optimize over this feature space [38, 46].\nLarge language models (LLMs) and their multi-modal ex-\ntensions have successfully leveraged scaling laws to fore-\ncast how model performance improves with dataset size\n[21, 26, 58]; this premise has expanded to other applica-\ntions including AD [3]. Further, as data collection becomes\nincreasingly complex, scaling laws are used to determine\noptimal mixtures of data from explicit domains (e.g., dif-\nferent languages, math, coding) [23, 36, 56].\nAlthough\nthese methods present a general opportunity for physical AI\nsystems, they are not immediately usable for applications\nthat require both understanding and interacting with diverse\nreal-world scenarios for three main reasons. First, physical\nAI systems are evaluated over a set of potentially compet-\n1\narXiv:2604.08366v1  [cs.LG]  9 Apr 2026\n"
+      }
+    },
+    {
+      "id": "p8-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "Semdedup",
+      "title": "Semdedup: Data-efficient learning at web-scale through semantic deduplication",
+      "authors": "Amro Abbas, Kushal Tirumala, D´aniel Simig, Surya Ganguli, and Ari S Morcos.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.09540",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Amro Abbas, Kushal Tirumala, D´aniel Simig, Surya Ganguli, and Ari S Morcos. Semdedup: Data-efficient learning at web-scale through semantic deduplication. arXiv preprint arXiv:2303.09540, 2023. 1, 2"
+      }
+    },
+    {
+      "id": "p8-ref-2",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen2.5-vl technical report",
+      "title": "Qwen2.5-vl technical report",
+      "authors": "Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun Yang, Zhaohai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren Fu, Yiheng Xu, Jiabo Ye, Xi Zhang, Tianbao Xie, Zesen Cheng, Hang Zhang, Zhibo Yang, Haiyang Xu, and Junyang Lin.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13923",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun Yang, Zhaohai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren Fu, Yiheng Xu, Jiabo Ye, Xi Zhang, Tianbao Xie, Zesen Cheng, Hang Zhang, Zhibo Yang, Haiyang Xu, and Junyang Lin. Qwen2.5-vl technical report. arXiv preprint arXiv:2502.13923, 2025. 7"
+      }
+    },
+    {
+      "id": "p8-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "Scaling laws of motion forecasting and planning–a technical report",
+      "title": "Scaling laws of motion forecasting and planning–a technical report",
+      "authors": "Mustafa Baniodeh, Kratarth Goel, Scott Ettinger, Carlos Fuertes, Ari Seff, Tim Shen, Cole Gulino, Chenjie Yang, Ghassen Jerfel, Dokook Choe, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.08228",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Mustafa Baniodeh, Kratarth Goel, Scott Ettinger, Carlos Fuertes, Ari Seff, Tim Shen, Cole Gulino, Chenjie Yang, Ghassen Jerfel, Dokook Choe, et al. Scaling laws of motion forecasting and planning–a technical report. arXiv preprint arXiv:2506.08228, 2025. 1"
+      }
+    },
+    {
+      "id": "p8-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "On the resemblance and containment of documents",
+      "title": "On the resemblance and containment of documents",
+      "authors": "Andrei Z Broder.",
+      "year": 1997,
+      "venue": "In Proceedings. Compression and Complexity of SEQUENCES",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Andrei Z Broder. On the resemblance and containment of documents. In Proceedings. Compression and Complexity of SEQUENCES 1997 (Cat. No. 97TB100171), pages 21–29. IEEE, 1997. 1"
+      }
+    },
+    {
+      "id": "p8-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Pseudosimulation for autonomous driving",
+      "title": "Pseudosimulation for autonomous driving",
+      "authors": "Wei Cao, Marcel Hallgarten, Tianyu Li, Daniel Dauner, Xunjiang Gu, Caojun Wang, Yakov Miron, Marco Aiello, Hongyang Li, Igor Gilitschenski, Boris Ivanovic, Marco Pavone, Andreas Geiger, and Kashyap Chitta.",
+      "year": 2025,
+      "venue": "In Conference on Robot Learning (CoRL)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Wei Cao, Marcel Hallgarten, Tianyu Li, Daniel Dauner, Xunjiang Gu, Caojun Wang, Yakov Miron, Marco Aiello, Hongyang Li, Igor Gilitschenski, Boris Ivanovic, Marco Pavone, Andreas Geiger, and Kashyap Chitta. Pseudosimulation for autonomous driving. In Conference on Robot Learning (CoRL), 2025. 3, 5"
+      }
+    },
+    {
+      "id": "p8-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Vadv2",
+      "title": "Vadv2: End-to-end vectorized autonomous driving via probabilistic planning",
+      "authors": "Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing Xu, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.13243",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing Xu, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang. Vadv2: End-to-end vectorized autonomous driving via probabilistic planning. arXiv preprint arXiv:2402.13243, 2024. 3"
+      }
+    },
+    {
+      "id": "p8-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Transfuser",
+      "title": "Transfuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, and Andreas Geiger.",
+      "year": 2022,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(11):12878–12895",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, and Andreas Geiger. Transfuser: Imitation with transformer-based sensor fusion for autonomous driving. IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(11):12878–12895, 2022. 3"
+      }
+    },
+    {
+      "id": "p8-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "End-to-end driving via conditional imitation learning",
+      "title": "End-to-end driving via conditional imitation learning",
+      "authors": "Felipe Codevilla, Matthias M¨uller, Antonio L´opez, Vladlen Koltun, and Alexey Dosovitskiy.",
+      "year": 2018,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Felipe Codevilla, Matthias M¨uller, Antonio L´opez, Vladlen Koltun, and Alexey Dosovitskiy. End-to-end driving via conditional imitation learning. In 2018 IEEE international conference on robotics and automation (ICRA), pages 4693– 4700. IEEE, 2018. 3"
+      }
+    },
+    {
+      "id": "p8-ref-11",
+      "role": "cited",
+      "group": "data",
+      "label": "Openscene",
+      "title": "Openscene: The largest up-to-date 3d occupancy prediction benchmark in autonomous driving",
+      "authors": "OpenScene Contributors.",
+      "year": 2023,
+      "venue": "In Proceedings of the Conference on Computer Vision and Pattern Recognition, Vancouver, Canada",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] OpenScene Contributors. Openscene: The largest up-to-date 3d occupancy prediction benchmark in autonomous driving. In Proceedings of the Conference on Computer Vision and Pattern Recognition, Vancouver, Canada, pages 18–22, 2023. 5, 1"
+      }
+    },
+    {
+      "id": "p8-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Parting with misconceptions about learningbased vehicle motion planning",
+      "title": "Parting with misconceptions about learningbased vehicle motion planning",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and Kashyap Chitta.",
+      "year": 2023,
+      "venue": "In Conf. on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and Kashyap Chitta. Parting with misconceptions about learningbased vehicle motion planning. In Conf. on Robot Learning, 2023. 3"
+      }
+    },
+    {
+      "id": "p8-ref-14",
+      "role": "cited",
+      "group": "data",
+      "label": "Navsim",
+      "title": "Navsim: Data-driven non-reactive autonomous vehicle simulation and benchmarking",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Tianyu Li, Xinshuo Weng, Zhiyu Huang, Zetong Yang, Hongyang Li, Igor Gilitschenski, Boris Ivanovic, Marco Pavone, et al.",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:28706–28719",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Daniel Dauner, Marcel Hallgarten, Tianyu Li, Xinshuo Weng, Zhiyu Huang, Zetong Yang, Hongyang Li, Igor Gilitschenski, Boris Ivanovic, Marco Pavone, et al. Navsim: Data-driven non-reactive autonomous vehicle simulation and benchmarking. Advances in Neural Information Processing Systems, 37:28706–28719, 2024. 2, 3, 5, 1"
+      }
+    },
+    {
+      "id": "p8-ref-15",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Climb",
+      "title": "Climb: Clustering-based iterative data mixture bootstrapping for language model pre-training",
+      "authors": "Shizhe Diao, Yu Yang, Yonggan Fu, Xin Dong, Dan Su, Markus Kliegl, Zijia Chen, Peter Belcak, Yoshi Suhara, Hongxu Yin, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.13161",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Shizhe Diao, Yu Yang, Yonggan Fu, Xin Dong, Dan Su, Markus Kliegl, Zijia Chen, Peter Belcak, Yoshi Suhara, Hongxu Yin, et al. Climb: Clustering-based iterative data mixture bootstrapping for language model pre-training. arXiv preprint arXiv:2504.13161, 2025. 3"
+      }
+    },
+    {
+      "id": "p8-ref-16",
+      "role": "cited",
+      "group": "data",
+      "label": "Large scale interactive motion forecasting for autonomous driving",
+      "title": "Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset",
+      "authors": "Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Ben Sapp, Charles Qi, Yin Zhou, Zoey Yang, Aur´elien Chouard, Pei Sun, Jiquan Ngiam, Vijay Vasudevan, Alexander McCauley, Jonathon Shlens, and Dragomir Anguelov.",
+      "year": 2021,
+      "venue": "In IEEE Int. Conf. on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Ben Sapp, Charles Qi, Yin Zhou, Zoey Yang, Aur´elien Chouard, Pei Sun, Jiquan Ngiam, Vijay Vasudevan, Alexander McCauley, Jonathon Shlens, and Dragomir Anguelov. Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset. In IEEE Int. Conf. on Computer Vision, 2021. 5, 1"
+      }
+    },
+    {
+      "id": "p8-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Doge",
+      "title": "Doge: Domain reweighting with generalization estimation",
+      "authors": "Simin Fan, Matteo Pagliardini, and Martin Jaggi.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.15393",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Simin Fan, Matteo Pagliardini, and Martin Jaggi. Doge: Domain reweighting with generalization estimation. arXiv preprint arXiv:2310.15393, 2023. 2"
+      }
+    },
+    {
+      "id": "p8-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "Scaling laws and compute-optimal training beyond fixed training durations",
+      "title": "Scaling laws and compute-optimal training beyond fixed training durations",
+      "authors": "Alexander H¨agele, Elie Bakouch, Atli Kosson, Loubna Ben Allal, Leandro Von Werra, and Martin Jaggi.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.18392",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Alexander H¨agele, Elie Bakouch, Atli Kosson, Loubna Ben Allal, Leandro Von Werra, and Martin Jaggi. Scaling laws and compute-optimal training beyond fixed training durations. arXiv preprint arXiv:2405.18392, 2024. 2"
+      }
+    },
+    {
+      "id": "p8-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Vad",
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang. Vad: Vectorized scene representation for efficient autonomous driving. In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), pages 8340–8350, 2023. 3"
+      }
+    },
+    {
+      "id": "p8-ref-23",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Adaptive data optimization",
+      "title": "Adaptive data optimization: Dynamic sample selection with scaling laws",
+      "authors": "Yiding Jiang, Allan Zhou, Zhili Feng, Sadhika Malladi, and J Zico Kolter.",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Yiding Jiang, Allan Zhou, Zhili Feng, Sadhika Malladi, and J Zico Kolter. Adaptive data optimization: Dynamic sample selection with scaling laws. In The Thirteenth International Conference on Learning Representations, 2025. 1, 2"
+      }
+    },
+    {
+      "id": "p8-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Multi-class active learning for image classification",
+      "title": "Multi-class active learning for image classification",
+      "authors": "Ajay J Joshi, Fatih Porikli, and Nikolaos Papanikolopoulos.",
+      "year": 2009,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[24] Ajay J Joshi, Fatih Porikli, and Nikolaos Papanikolopoulos. Multi-class active learning for image classification. In 2009 ieee conference on computer vision and pattern recognition, pages 2372–2379. IEEE, 2009. 3, 5, 1"
+      }
+    },
+    {
+      "id": "p8-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Adadedup",
+      "title": "Adadedup: Adaptive hybrid data pruning for efficient large-scale object detection training",
+      "authors": "Feiyang Kang, Nadine Chang, Maying Shen, Marc T Law, Rafid Mahmood, Ruoxi Jia, and Jose M Alvarez.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.00049",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Feiyang Kang, Nadine Chang, Maying Shen, Marc T Law, Rafid Mahmood, Ruoxi Jia, and Jose M Alvarez. Adadedup: Adaptive hybrid data pruning for efficient large-scale object detection training. arXiv preprint arXiv:2507.00049, 2025."
+      }
+    },
+    {
+      "id": "p8-ref-27",
+      "role": "cited",
+      "group": "data",
+      "label": "Towards learning-based planning",
+      "title": "Towards learning-based planning: The nuplan benchmark for real-world autonomous driving",
+      "authors": "Napat Karnchanachari, Dimitris Geromichalos, Kok Seang Tan, Nanxiang Li, Christopher Eriksen, Shakiba Yaghoubi, Noushin Mehdipour, Gianmarco Bernasconi, Whye Kit Fong, Yiluan Guo, et al.",
+      "year": 2024,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Napat Karnchanachari, Dimitris Geromichalos, Kok Seang Tan, Nanxiang Li, Christopher Eriksen, Shakiba Yaghoubi, Noushin Mehdipour, Gianmarco Bernasconi, Whye Kit Fong, Yiluan Guo, et al. Towards learning-based planning: The nuplan benchmark for real-world autonomous driving. In 2024 IEEE International Conference on Robotics and Automation (ICRA), pages 629–636. IEEE, 2024. 3"
+      }
+    },
+    {
+      "id": "p8-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Not all samples are created equal",
+      "title": "Not all samples are created equal: Deep learning with importance sampling",
+      "authors": "Angelos Katharopoulos and Franc¸ois Fleuret.",
+      "year": 2018,
+      "venue": "In International conference on machine learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Angelos Katharopoulos and Franc¸ois Fleuret. Not all samples are created equal: Deep learning with importance sampling. In International conference on machine learning, pages 2525–2534. PMLR, 2018. 4"
+      }
+    },
+    {
+      "id": "p8-ref-29",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Adam",
+      "title": "Adam: A method for stochastic optimization",
+      "authors": "D. P. Kingma and J. L. Ba.",
+      "year": 2015,
+      "venue": "In Int. Conf. on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] D. P. Kingma and J. L. Ba. Adam: A method for stochastic optimization. In Int. Conf. on Learning Representations, 2015. 1"
+      }
+    },
+    {
+      "id": "p8-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Are all training examples equally valuable?",
+      "title": "Are all training examples equally valuable?",
+      "authors": "Agata Lapedriza, Hamed Pirsiavash, Zoya Bylinskii, and Antonio Torralba.",
+      "year": 2013,
+      "venue": "arXiv preprint arXiv:1311.6510",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Agata Lapedriza, Hamed Pirsiavash, Zoya Bylinskii, and Antonio Torralba. Are all training examples equally valuable? arXiv preprint arXiv:1311.6510, 2013. 4"
+      }
+    },
+    {
+      "id": "p8-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Centermask",
+      "title": "Centermask: Realtime anchor-free instance segmentation",
+      "authors": "Youngwan Lee and Jongyoul Park.",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Youngwan Lee and Jongyoul Park. Centermask: Realtime anchor-free instance segmentation. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 13906–13915, 2020. 5, 1"
+      }
+    },
+    {
+      "id": "p8-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Heterogeneous uncertainty sampling for supervised learning",
+      "title": "Heterogeneous uncertainty sampling for supervised learning",
+      "authors": "David D Lewis and Jason Catlett.",
+      "year": 1994,
+      "venue": "In Machine learning proceedings",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] David D Lewis and Jason Catlett. Heterogeneous uncertainty sampling for supervised learning. In Machine learning proceedings 1994, pages 148–156. Elsevier, 1994. 3"
+      }
+    },
+    {
+      "id": "p8-ref-33",
+      "role": "cited",
+      "group": "method",
+      "label": "Hydra-mdp",
+      "title": "Hydra-mdp: End-to-end multimodal planning with multitarget hydra-distillation",
+      "authors": "Zhenxin Li, Kailin Li, Shihao Wang, Shiyi Lan, Zhiding Yu, Yishen Ji, Zhiqi Li, Ziyue Zhu, Jan Kautz, Zuxuan Wu, et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.06978",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Zhenxin Li, Kailin Li, Shihao Wang, Shiyi Lan, Zhiding Yu, Yishen Ji, Zhiqi Li, Ziyue Zhu, Jan Kautz, Zuxuan Wu, et al. Hydra-mdp: End-to-end multimodal planning with multitarget hydra-distillation. arXiv preprint arXiv:2406.06978, 2024. 2, 3, 5, 1"
+      }
+    },
+    {
+      "id": "p8-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Is ego status all you need for openloop end-to-end autonomous driving?",
+      "title": "Is ego status all you need for openloop end-to-end autonomous driving?",
+      "authors": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M Alvarez.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M Alvarez. Is ego status all you need for openloop end-to-end autonomous driving? In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 14864–14873, 2024. 3"
+      }
+    },
+    {
+      "id": "p8-ref-35",
+      "role": "cited",
+      "group": "data",
+      "label": "A survey on autonomous driving datasets",
+      "title": "A survey on autonomous driving datasets: Statistics, annotation quality, and a future outlook",
+      "authors": "Mingyu Liu, Ekim Yurtsever, Jonathan Fossaert, Xingcheng Zhou, Walter Zimmer, Yuning Cui, Bare Luka Zagar, and Alois C Knoll.",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Mingyu Liu, Ekim Yurtsever, Jonathan Fossaert, Xingcheng Zhou, Walter Zimmer, Yuning Cui, Bare Luka Zagar, and Alois C Knoll. A survey on autonomous driving datasets: Statistics, annotation quality, and a future outlook. IEEE Transactions on Intelligent Vehicles, 2024. 1"
+      }
+    },
+    {
+      "id": "p8-ref-36",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Regmix",
+      "title": "Regmix: Data mixture as regression for language model pre-training",
+      "authors": "Qian Liu, Xiaosen Zheng, Niklas Muennighoff, Guangtao Zeng, Longxu Dou, Tianyu Pang, Jing Jiang, and Min Lin.",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Qian Liu, Xiaosen Zheng, Niklas Muennighoff, Guangtao Zeng, Longxu Dou, Tianyu Pang, Jing Jiang, and Min Lin. Regmix: Data mixture as regression for language model pre-training. In The Thirteenth International Conference on Learning Representations, 2025. 1, 2"
+      }
+    },
+    {
+      "id": "p8-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "Influence selection for active learning",
+      "title": "Influence selection for active learning",
+      "authors": "Zhuoming Liu, Hao Ding, Huaping Zhong, Weijia Li, Jifeng Dai, and Conghui He.",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Zhuoming Liu, Hao Ding, Huaping Zhong, Weijia Li, Jifeng Dai, and Conghui He. Influence selection for active learning. In Proceedings of the IEEE/CVF international conference on computer vision, pages 9274–9283, 2021. 3"
+      }
+    },
+    {
+      "id": "p8-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Low-budget active learning via wasserstein distance",
+      "title": "Low-budget active learning via wasserstein distance: An integer programming approach",
+      "authors": "Rafid Mahmood, Sanja Fidler, and Marc T Law.",
+      "year": 2022,
+      "venue": "In International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Rafid Mahmood, Sanja Fidler, and Marc T Law. Low-budget active learning via wasserstein distance: An integer programming approach. In International Conference on Learning Representations, 2022. 1"
+      }
+    },
+    {
+      "id": "p8-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Optimizing data collection for machine learning",
+      "title": "Optimizing data collection for machine learning",
+      "authors": "Rafid Mahmood, James Lucas, Jose M Alvarez, Sanja Fidler, and Marc T Law.",
+      "year": 2025,
+      "venue": "Journal of Machine Learning Research, 26(38): 1–52",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Rafid Mahmood, James Lucas, Jose M Alvarez, Sanja Fidler, and Marc T Law. Optimizing data collection for machine learning. Journal of Machine Learning Research, 26(38): 1–52, 2025. 2"
+      }
+    },
+    {
+      "id": "p8-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Is pseudo-lidar needed for monocular 3d object detection?",
+      "title": "Is pseudo-lidar needed for monocular 3d object detection?",
+      "authors": "Dennis Park, Rares Ambrus, Vitor Guizilini, Jie Li, and Adrien Gaidon.",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Dennis Park, Rares Ambrus, Vitor Guizilini, Jie Li, and Adrien Gaidon. Is pseudo-lidar needed for monocular 3d object detection? In Proceedings of the IEEE/CVF international conference on computer vision, pages 3142–3152, 2021. 5, 1"
+      }
+    },
+    {
+      "id": "p8-ref-41",
+      "role": "cited",
+      "group": "data",
+      "label": "Survey of large multimodal model datasets, application categories and taxonomy",
+      "title": "Survey of large multimodal model datasets, application categories and taxonomy",
+      "authors": "Priyaranjan Pattnayak, Hitesh Laxmichand Patel, Bhargava Kumar, Amit Agarwal, Ishan Banerjee, Srikant Panda, and Tejaswini Kumar.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.17759",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Priyaranjan Pattnayak, Hitesh Laxmichand Patel, Bhargava Kumar, Amit Agarwal, Ishan Banerjee, Srikant Panda, and Tejaswini Kumar. Survey of large multimodal model datasets, application categories and taxonomy. arXiv preprint arXiv:2412.17759, 2024. 1"
+      }
+    },
+    {
+      "id": "p8-ref-42",
+      "role": "cited",
+      "group": "method",
+      "label": "ALVINN",
+      "title": "ALVINN: an autonomous land vehicle in a neural network",
+      "authors": "Dean Pomerleau.",
+      "year": 1988,
+      "venue": "In Advances in Neural Information Processing Systems 1, [NIPS Conference, Denver, Colorado, USA",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Dean Pomerleau. ALVINN: an autonomous land vehicle in a neural network. In Advances in Neural Information Processing Systems 1, [NIPS Conference, Denver, Colorado, USA, 1988], pages 305–313. Morgan Kaufmann, 1988. 3"
+      }
+    },
+    {
+      "id": "p8-ref-43",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Learning transferable visual models from natural language supervision",
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al.",
+      "year": 2021,
+      "venue": "In International conference on machine learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In International conference on machine learning, pages 8748–8763. PmLR, 2021. 2"
+      }
+    },
+    {
+      "id": "p8-ref-44",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "A survey of deep active learning",
+      "title": "A survey of deep active learning",
+      "authors": "Pengzhen Ren, Yun Xiao, Xiaojun Chang, Po-Yao Huang, Zhihui Li, Brij B Gupta, Xiaojiang Chen, and Xin Wang.",
+      "year": 2021,
+      "venue": "ACM computing surveys (CSUR), 54(9):1–40",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[44] Pengzhen Ren, Yun Xiao, Xiaojun Chang, Po-Yao Huang, Zhihui Li, Brij B Gupta, Xiaojiang Chen, and Xin Wang. A survey of deep active learning. ACM computing surveys (CSUR), 54(9):1–40, 2021. 2"
+      }
+    },
+    {
+      "id": "p8-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "Margin-based active learning for structured output spaces",
+      "title": "Margin-based active learning for structured output spaces",
+      "authors": "Dan Roth and Kevin Small.",
+      "year": 2006,
+      "venue": "In European conference on machine learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[45] Dan Roth and Kevin Small. Margin-based active learning for structured output spaces. In European conference on machine learning, pages 413–424. Springer, 2006. 3"
+      }
+    },
+    {
+      "id": "p8-ref-46",
+      "role": "cited",
+      "group": "method",
+      "label": "Active learning for convolutional neural networks",
+      "title": "Active learning for convolutional neural networks: A core-set approach",
+      "authors": "Ozan Sener and Silvio Savarese.",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1708.00489",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[46] Ozan Sener and Silvio Savarese. Active learning for convolutional neural networks: A core-set approach. arXiv preprint arXiv:1708.00489, 2017. 1, 3, 5, 2"
+      }
+    },
+    {
+      "id": "p8-ref-47",
+      "role": "cited",
+      "group": "method",
+      "label": "Sse",
+      "title": "Sse: Multimodal semantic data selection and enrichment for industrial-scale data assimilation",
+      "authors": "Maying Shen, Nadine Chang, Sifei Liu, and Jose M Alvarez.",
+      "year": 2025,
+      "venue": "In Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 1",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[47] Maying Shen, Nadine Chang, Sifei Liu, and Jose M Alvarez. Sse: Multimodal semantic data selection and enrichment for industrial-scale data assimilation. In Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 1, pages 2525–2535, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p8-ref-48",
+      "role": "cited",
+      "group": "data",
+      "label": "Fairdedup",
+      "title": "Fairdedup: Detecting and mitigating vision-language fairness disparities in semantic dataset deduplication",
+      "authors": "Eric Slyman, Stefan Lee, Scott Cohen, and Kushal Kafle.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[48] Eric Slyman, Stefan Lee, Scott Cohen, and Kushal Kafle. Fairdedup: Detecting and mitigating vision-language fairness disparities in semantic dataset deduplication. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 13905–13916, 2024. 2"
+      }
+    },
+    {
+      "id": "p8-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "Beyond neural scaling laws",
+      "title": "Beyond neural scaling laws: beating power law scaling via data pruning",
+      "authors": "Ben Sorscher, Robert Geirhos, Shashank Shekhar, Surya Ganguli, and Ari Morcos.",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:19523–19536",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[49] Ben Sorscher, Robert Geirhos, Shashank Shekhar, Surya Ganguli, and Ari Morcos. Beyond neural scaling laws: beating power law scaling via data pruning. Advances in Neural Information Processing Systems, 35:19523–19536, 2022. 1, 2, 4"
+      }
+    },
+    {
+      "id": "p8-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "An empirical study of example forgetting during deep neural network learning",
+      "title": "An empirical study of example forgetting during deep neural network learning",
+      "authors": "Mariya Toneva, Alessandro Sordoni, Remi Tachet des Combes, Adam Trischler, Yoshua Bengio, and Geoffrey J. Gordon.",
+      "year": 2019,
+      "venue": "In International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "[50] Mariya Toneva, Alessandro Sordoni, Remi Tachet des Combes, Adam Trischler, Yoshua Bengio, and Geoffrey J. Gordon. An empirical study of example forgetting during deep neural network learning. In International Conference on Learning Representations, 2019. 3"
+      }
+    },
+    {
+      "id": "p8-ref-51",
+      "role": "cited",
+      "group": "method",
+      "label": "Feature alignment",
+      "title": "Feature alignment: Rethinking efficient active learning via proxy in the context of pre-trained models",
+      "authors": "Ziting Wen, Oscar Pizarro, and Stefan B. Williams.",
+      "year": 2024,
+      "venue": "Transactions on Machine Learning Research",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[51] Ziting Wen, Oscar Pizarro, and Stefan B. Williams. Feature alignment: Rethinking efficient active learning via proxy in the context of pre-trained models. Transactions on Machine Learning Research, 2024. 5"
+      }
+    },
+    {
+      "id": "p8-ref-52",
+      "role": "cited",
+      "group": "method",
+      "label": "Trajectory-guided control prediction for end-to-end autonomous driving",
+      "title": "Trajectory-guided control prediction for end-to-end autonomous driving: A simple yet strong baseline",
+      "authors": "Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, and Yu Qiao.",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:6119–6132",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[52] Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, and Yu Qiao. Trajectory-guided control prediction for end-to-end autonomous driving: A simple yet strong baseline. Advances in Neural Information Processing Systems, 35:6119–6132, 2022. 3"
+      }
+    },
+    {
+      "id": "p8-ref-53",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Doremi",
+      "title": "Doremi: Optimizing data mixtures speeds up language model pretraining",
+      "authors": "Sang Michael Xie, Hieu Pham, Xuanyi Dong, Nan Du, Hanxiao Liu, Yifeng Lu, Percy S Liang, Quoc V Le, Tengyu Ma, and Adams Wei Yu.",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems, 36:69798–69818",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[53] Sang Michael Xie, Hieu Pham, Xuanyi Dong, Nan Du, Hanxiao Liu, Yifeng Lu, Percy S Liang, Quoc V Le, Tengyu Ma, and Adams Wei Yu. Doremi: Optimizing data mixtures speeds up language model pretraining. Advances in Neural Information Processing Systems, 36:69798–69818, 2023. 2"
+      }
+    },
+    {
+      "id": "p8-ref-54",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Chameleon",
+      "title": "Chameleon: A flexible data-mixing framework for language model pretraining and finetuning",
+      "authors": "Wanyun Xie, Francesco Tonin, and Volkan Cevher.",
+      "year": 2025,
+      "venue": "In Forty-second International Conference on Machine Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[54] Wanyun Xie, Francesco Tonin, and Volkan Cevher. Chameleon: A flexible data-mixing framework for language model pretraining and finetuning. In Forty-second International Conference on Machine Learning, 2025. 2, 5"
+      }
+    },
+    {
+      "id": "p8-ref-55",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Unveiling downstream performance scaling of llms",
+      "title": "Unveiling downstream performance scaling of llms: A clustering-based perspective",
+      "authors": "Chengyin Xu, Kaiyuan Chen, Xiao Li, Ke Shen, and Chenggang Li.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.17262",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[55] Chengyin Xu, Kaiyuan Chen, Xiao Li, Ke Shen, and Chenggang Li. Unveiling downstream performance scaling of llms: A clustering-based perspective. arXiv preprint arXiv:2502.17262, 2025. 4"
+      }
+    },
+    {
+      "id": "p8-ref-56",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Data mixing laws",
+      "title": "Data mixing laws: Optimizing data mixtures by predicting language modeling performance",
+      "authors": "Jiasheng Ye, Peiju Liu, Tianxiang Sun, Jun Zhan, Yunhua Zhou, and Xipeng Qiu.",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[56] Jiasheng Ye, Peiju Liu, Tianxiang Sun, Jun Zhan, Yunhua Zhou, and Xipeng Qiu. Data mixing laws: Optimizing data mixtures by predicting language modeling performance. In The Thirteenth International Conference on Learning Representations, 2025. 1, 2"
+      }
+    },
+    {
+      "id": "p8-ref-57",
+      "role": "cited",
+      "group": "data",
+      "label": "Metaworld",
+      "title": "Metaworld: A benchmark and evaluation for multi-task and meta reinforcement learning",
+      "authors": "Tianhe Yu, Deirdre Quillen, Zhanpeng He, Ryan Julian, Karol Hausman, Chelsea Finn, and Sergey Levine.",
+      "year": 2020,
+      "venue": "In Conference on robot learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[57] Tianhe Yu, Deirdre Quillen, Zhanpeng He, Ryan Julian, Karol Hausman, Chelsea Finn, and Sergey Levine. Metaworld: A benchmark and evaluation for multi-task and meta reinforcement learning. In Conference on robot learning, pages 1094–1100. PMLR, 2020. 2"
+      }
+    },
+    {
+      "id": "p8-ref-58",
+      "role": "cited",
+      "group": "method",
+      "label": "Scaling vision transformers",
+      "title": "Scaling vision transformers",
+      "authors": "Xiaohua Zhai, Alexander Kolesnikov, Neil Houlsby, and Lucas Beyer.",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[58] Xiaohua Zhai, Alexander Kolesnikov, Neil Houlsby, and Lucas Beyer. Scaling vision transformers. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 12104–12113, 2022. 1"
+      }
+    },
+    {
+      "id": "p8-ref-59",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "A comparative survey of deep active learning",
+      "title": "A comparative survey of deep active learning",
+      "authors": "Xueying Zhan, Qingzhong Wang, Kuan-hao Huang, Haoyi Xiong, Dejing Dou, and Antoni B Chan.",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2203.13450",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "[59] Xueying Zhan, Qingzhong Wang, Kuan-hao Huang, Haoyi Xiong, Dejing Dou, and Antoni B Chan. A comparative survey of deep active learning. arXiv preprint arXiv:2203.13450, 2022. 2 Scaling-Aware Data Selection for End-to-End Autonomous Driving Systems"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入52条可定位引用。抽取候选59条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 52,
+    "totalReferences": 59
+  }
+}

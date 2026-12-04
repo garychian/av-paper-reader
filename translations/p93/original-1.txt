@@ -1,0 +1,47 @@
+              GASP: Unifying Geometric and Semantic Self-Supervised
+                             Pre-training for Autonomous Driving
+
+
+               William Ljungbergh∗,1,2  Adam Lilja∗,1,3  Adam Tonderski1,4   Arvid Laveno Ling1,3
+                  Carl Lindstr¨om1,3    Willem Verbeke1     Junsheng Fu1   Christoffer Petersson1,3
+                                    Lars Hammarstrand3  Michael Felsberg2
+
+                       1Zenseact   2Link¨oping University   3Chalmers University of Technology  4Lund University
+                           {firstname.lastname}@{zenseact.com, liu.se, chalmers.se}2025
+
+                          Abstract                                            BEV Semantic ForecastingMar
+19     Self-supervisedhas enabled largepre-traininglanguage basedmodelsontonext-tokencapture thepredictionunder-                                                61.5
+            lying structure of text, and has led to unprecedented per-
+          formance on a large array of tasks when applied at scale.                                                                                                                       Ego Trajectory                                                                  4D Occupancy                       52.2                                                                                                                                                        Prediction            Similarly, autonomous driving generates vast amounts of                                                                                                                         80.3                                         0.8
+           spatiotemporal data, alluding to the possibility of harness-                                  77.6                     1.0
+           ing scale to learn the underlying geometric and semantic[cs.CV]     structure of the environment and its evolution over time. In
+             this direction, we propose a geometric and semantic self-                                      36.6        30.6
+           supervised pre-training method, GASP, that learns a uni-
+             fied representation by predicting, at any queried future point                                43.2                    36.2
+            in spacetime, (1) general occupancy, capturing the evolv-
+           ing structure of the 3D scene; (2) ego occupancy, modeling             4D Semantic                                                                                                 Map Segmentation            the ego vehicle path through the environment; and (3) dis-                Occupancy
+              tilled high-level features from a vision foundation model.
+                                                                               Figure 1. GASP learns a structured, generalizable representation
+         By modeling geometric and semantic 4D occupancy fields
+                                                                                  of the environment and its evolution and can be further trained to
+            instead of raw sensor measurements, the model learns a                                                                          perform well on downstream AD tasks. We outperform SotA pre-
+            structured, generalizable representation of the environment      training UnO [2] across the board, especially on primarily seman-
+          and its evolution through time. We validate GASP on mul-        tic tasks like map segmentation. No pre-training is displayed for
+             tiple autonomous driving benchmarks, demonstrating sig-      reference. Downstream tasks requiring additional labels are post-
+             nificant improvements in semantic occupancy forecasting,      trained using 1000 samples (∼1% of pre-training scale).
+           online mapping, and ego trajectory prediction. Our resultsarXiv:2503.15672v1                                                          must learn to reason about geometry and semantics in a dy-           demonstrate that continuous 4D geometric and semantic                                                               namic environment.
+          occupancy prediction provides a scalable and effective pre-
+                                                              To develop a comprehensive understanding of the en-
+            training paradigm for autonomous driving. For code and
+                                                                       vironment, most existing systems rely heavily on large
+            additional visualizations, see our project page.
+                                                                              datasets with human-labeled annotations. Annotations are
+                                                                                essential for solving tasks such as object detection and fore-
+           1. Introduction                                             casting [26, 61], online mapping [33], and to enable multi-
+                                                                            task frameworks with ego trajectory planning [13, 24, 25].
+         Autonomous driving (AD) has the potential to improve                                                                   Unlabeled data is typically abundant when developing AD
+             safety, accessibility, and enhance transportation efficiency.                                                                        systems, but annotating a sufficiently diverse dataset is pro-
+          For an autonomous vehicle (AV) to operate safely and ef-                                                                                 hibitively expensive, limiting scalability of annotation re-
+             fectively, it must have a comprehensive understanding of its                                                                                      liant methods.
+          environment and the evolution thereof. In doing so, the AV                                                                             In other domains, e.g., natural language processing, self-
+                 *Denotes equal contribution.                                    supervised predictive learning over large datasets has been

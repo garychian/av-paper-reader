@@ -1,0 +1,58 @@
+linear effects on the overall driving behavior.  Their lack      joint optimization. In contrast, end-to-end systems are fully
+of transparency (black box models) makes it challenging to      differentiable pipelines that map raw sensory inputs directly
+understand how a perturbation affects the decision-making      to control signals, enabling joint training and global opti-
+process.  Moreover, the closed-loop nature of AD, where     mization [4, 27]. Recent models such as Transfuser [6], In-
+outputs at one step affect future inputs [19], can lead to cas-      terfuser [31], and ReasonNet [32] have demonstrated strong
+cading errors under attack. Despite its importance, adver-     performance in the CARLA leaderboard 1.0 challenge.
+sarial robustness of end-to-end AD in closed-loop settings
+                                                               2.2. Adversarial Attacks on AD Systemshas received very limited investigation.
+   In  this work, we address  this gap by performing a    Most existing attack studies focus on modular systems, tar-
+study of adversarial robustness in state-of-the-art end-to-     geting subtasks such as object detection, classification, or
+end driving systems. We focus on threat models targeting     lane detection [30, 44]. Physical-world attacks on percep-
+the visual perception pipeline from cameras, since cameras      tion sensors are also well documented [5]. In contrast, ad-
+are among the primary perception sensors in AD systems.      versarial robustness of end-to-end systems has only recently
+We design three representative attack vectors: (i) a physics-     been explored.  For example, [40] showed lane deviation
+based blur attack caused by acoustic interference, (ii) an     under white-box perturbations on a simplified model, and
+electromagnetic interference attack distorting captured im-     [38] proposed noise injection across submodules. However,
+ages, and (iii) a digital attack injecting ghost objects through     these studies often assume unrealistic white-box access and
+bounded perturbations. Importantly, while cameras are un-     lack evaluation on state-of-the-art multi-modal systems.
+der attack, other sensors remain unaffected, enabling us to
+assess the sensitivity of agents to visual perception alone.       2.3. Detection of Adversarial Attack
+   Motivated by these findings, we further propose an                                                            Detection aims to distinguish adversarial from benign in-
+Adversarial Attack Detection framework for end-to-end                                                              puts using statistical tests, reconstruction errors, or auxiliary
+Autonomous Driving (AD2). Unlike the existing methods                                                                        classifiers [10, 11, 24, 42]. While stronger adaptive attacks
+that require access to internal intermediate outputs or modi-                                                                are possible against such detectors [2, 35], such attacks may
+fication of the underlying driving agents, our detector oper-                                                             not be feasible in terms of computational complexity and
+ates externally and with low computational overhead, mak-                                                                    threat model of practical real-time systems. Recent works
+ing it suitable for practical deployment.  Experiments on                                                        have considered patch detection [21] and spatio-temporal
+CARLA simulator [8] confirm that our approach outper-                                                             consistency [23, 43], but often rely on intermediate outputs
+forms baselines both in detection accuracy and computa-                                                         such as bounding boxes or classification scores, which are
+tional efficiency. In summary, our contributions are:                                                               unavailable in end-to-end pipelines. Other approaches such
+• We conduct a closed-loop adversarial robustness analysis                                                              as CyberDet [29] exploit handcrafted differences on inputs
+  of state-of-the-art end-to-end autonomous driving agents                                                              but remain limited to image classification settings.
+  under black-box attacks targeting perception.                                                                 In summary, most prior studies either evaluate adversar-
+• We show that intermittent perturbations are sufficient to                                                                              ial attacks on isolated perception modules or design detec-
+  induce catastrophic failures, demonstrating the fragility                                                                   tion methods requiring intermediate outputs. Research on
+  of AD.                                                                 adversarial robustness and detection for end-to-end AD sys-
+• We propose an adversarial attack detection model, AD2                                                       tems with multi-modal perception is still limited. Our work
+  for identifying erroneous frames from the camera sensor,                                                             addresses this gap by (i) discussing the efficacy of existing
+  which is effective without requiring modifications of the                                                                 attacks using closed-loop evaluation on state-of-the-art end-
+ AD agents or access of internal latent outputs.                                                             to-end systems, and (ii) developing a detection method that
+• Experiments on the CARLA simulator validate both the                                                               leverages spatial and temporal consistency without relying
+  severity of the existing adversarial threats and the effec-                                                    on intermediate task-specific outputs.
+  tiveness of our detection framework.
+                                                          3. Adversarial Robustness against Black-Box
+2. Related Work
+                                                 Attacks for End-to-End AD Systems
+We briefly discuss existing related work organized into fol-
+                                                               3.1. Adversarial Attacks on AD Systemslowing subcategories.
+                                        We focus on perturbations to camera-based perception in
+2.1. End-to-End Autonomous Driving Systems                                                            end-to-end AD systems.  Formally, let x0, x1, . . . , xT ∈
+Autonomous driving systems are often categorized as mod-   Rm denote the sequence of sensor inputs at time instances
+ular or end-to-end. Conventional systems separate percep-      t = 0, . . . , T; and y0, y1, . . . , yT denote the correspond-
+tion, prediction, and planning, each with complete interme-     ing control outputs of an autonomous driving system A. An
+diate outputs, but suffer from error propagation and lack of      adversarial attack is a mapping Ψ  : Rm →Rm such that
+
+
+
+                                                     1696

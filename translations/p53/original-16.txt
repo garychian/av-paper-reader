@@ -1,0 +1,39 @@
+                                                                  Figure 10. Example of how temporal consistency is measured in a
+                                                                multi-modal of three futures. I.e., the ego is rotated to match each
+                                                                     of the modalities.
+
+                                             we measure their voxel-wise similarity via the intersection-
+                                                            over-union (IoU) metric.
+                                                                  Importantly, this method of computing temporal con-
+                                                                 sistency is modality-agnostic. For instance, in Figure 10,
+                                             we illustrate the case of multi-modal forecasting with three
+                                                               possible futures.  Temporal consistency can be indepen-
+                                                              dently computed for each future branch by aligning the prior
+                                                             frame’s occupied voxels to the corresponding forecasted
+                                                            voxels before evaluating their overlap.
+                                                                                         It is also important to note that the tracking procedure
+                                                                applies not just to the ego, but also to the other agents, al-
+                                                         lowing us to turn the occupancy forecasting problem into a
+                                                       motion prediction problem.
+
+                                                               7.5. Voxel Alignment with PCA
+
+                                                              In Algorithm 1, we include the pseudo code to align vox-
+                                                                      els through the temporal dimension by standardizing their
+                                                                     rotations, which we introduced in Section 2.
+
+                                                          8. Sim-Real Compatibility
+
+                                                  The simulation data generated from CARLA differs from
+                                                               real-world driving data in several important aspects, includ-
+                                                             ing ego and agent speeds, traffic density, and vehicle ge-
+                                                            ometry. Among these factors, we found that differences
+Figure 9. Flow Chart for Occupancy Space Tracking, Alignment
+                                                                   in agent speed between simulation and real-world datasets
+and Comparison.
+                                                        have the most significant impact on the temporal consis-
+                                                            tency of the trained models.  Specifically, scenes in our
+                                      CARLA dataset tend to feature narrower streets and slower-
+
+
+                                                 4

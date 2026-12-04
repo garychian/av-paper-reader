@@ -1,0 +1,57 @@
+to generate 3D spatial information for future scenes to pro-     Lt to the next time step Lt+1. Together, these components
+vide geometric representations that can benefit autonomous     follow the workflow of Ot →Lt →Lt+1 →Ot+1.
+driving systems.  Occworld [72] focuses on future occu-        Bird’s-Eye View (BEV) has emerged recently as a uni-
+pancy generation and ego planning using spatial-temporal      fied representation offering a natural candidate view. The
+transformers, which has been adapted to other paradigms    BEVFormer series [26, 61] exemplifies this approach by
+including diffusion [13, 47], rendering [2, 19, 60], and     leveraging cross-attention to improve 3D-2D view transfor-
+autoregressive transformer [55].  Additionally, some ap-     mation modeling, resulting in robust BEV representations.
+proaches [22, 57, 67, 76] propose future point cloud fore-     This BEV feature maintains geometric spatial relationships
+casting as a world model, among which, ViDAR [65] us-     between views, enabling the model to capture interactions
+ing images to predict future point clouds through a self-    among objects and agents from various perspectives. Addi-
+supervised manner.                                                   tionally, BEV representations are ideal for integrating visual
+   However, existing DWMs overlook the explicit under-     semantics and surrounding geometry, making them well-
+standing capacity of the driving environment. This paper      suited for understanding generation unification.
+aims to propose a unified world model that can both com-        This paper focuses on unifying the 3D scene understand-
+prehend the scenario and generate scene evolution.             ing and generation by using current multi-view as the ob-
+                                                                servation to generate future point clouds, which inherentlyLarge Language Models for Driving. Large Language
+                                                           maintain accurate geometric relationships among objectsModels (LLMs) exhibit impressive generalization and ex-
+                                                      and their environments within a BEV-based representation.tensive world knowledge derived from vast data, showcas-
+ing remarkable capabilities across various tasks [9, 58, 69].
+                                                          4. HERMESThis has led researchers to explore their applications in au-
+tonomous driving, and current studies [8, 38, 43, 52] pri-     This paper presents HERMES, a unified framework for driv-
+marily focus on using LLMs to understand driving scenar-     ing scenarios understanding and generating.  Our HER-
+ios and make perceptual or decision-making outputs. For    MES serving as a world model that predicts scenes’ point
+instance, DriveGPT4 [59] processes front-view video in-     cloud evolution based on image observations and facilitates
+put to predict vehicle actions and provide justifications via      detailed scene comprehension. The pipeline of our method
+an LLM. DriveLM [44] leverages LLMs for graph-based       is illustrated in Fig. 2. We begin with multi-view input im-
+visual question-answering (VQA) and end-to-end driving.     ages It, which are encoded for semantic information us-
+ELM [74] enhances the spatial perception and temporal     ing a BEV-based tokenizer and then processed by a Large
+modeling through space-aware pre-training and time-aware     Language Model (LLM). The LLM predicts the next to-
+token selection. OmniDrive [50] introduces a benchmark     ken based on user instructions to interpret the current au-
+with extensive VQA data labeled by GPT-4 [1] and utilizes     tonomous driving scenario. We integrate world queries into
+Q-Former to integrate 2D pre-trained knowledge with 3D      the sequence to transfer world knowledge from the conver-
+spatial.  Despite significant advancements and the emer-      sations to the generation task. The current to future link
+gence of various language-based methods, the application     generates future BEV features, and the shared render pre-
+of LLMs in driving remains mainly limited to understand-      dicts the current scene point cloud Pt (as an auxiliary task)
+ing and text modeling. In this paper, we aim to tame the     and generates ∆t future scenes from Pt+1 to Pt+∆t.
+LLM to understand the autonomous driving scene and pre-
+dict its future evolutions simultaneously.                        4.1. World Tokenizer and Render
+
+                                                  The world tokenizer encodes the world observation, i.e., the
+3. Preliminaries                                                                current multi-view images, into a compressed continuous
+This section revisits the driving world models and the Bird’s   BEV representation, which is then further processed by the
+Eye View representation as preliminary.                 LLM. Conversely, the Render [48, 62, 75] converts BEV
+  The Driving World Models (DWMs) seek to learn a      features into point clouds to generate geometric information
+general representation of the world from large-scale unla-     about the scenario. Both modules are detailed as follows.
+beled driving data by forecasting future scenarios, enabling    BEV-based World Tokenizer. To preserve geometric spa-
+the model to grasp the data distribution of real situations.       tial relationships between views and rich semantic infor-
+Specifically, given an observation Ot at time t, the model     mation for LLM inputs, we adopt a BEV-based world tok-
+forecasts information about the next observation Ot+1. The      enizer E. Specifically, the multi-view images It at time t are
+framework of DWMs can be summarized as follows:           passed through a CLIP image encoder [7, 33] and a single
+                                                        frame BEVFormer v2 [61] without modification. The ob-
+ Lt = E (Ot) , Lt+1 = M (Lt) , Ot+1 = D (Lt+1) ,   (1)                                                                tained BEV feature Fbevt  ∈Rw×h×c captures the semantic
+where E and D represent the encoder and decoder for the     and geometric information, where w and h denote the scale
+scene, while the world predictor M maps the latent state     of encoded scene, with larger values indicating greater de-
+
+
+                                                 3

@@ -1,0 +1,67 @@
+{
+  "source": "data/local-documents/p147/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "equations": [],
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        312,
+        276,
+        563,
+        552
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 2,
+      "rect": [
+        49,
+        18,
+        563,
+        335
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 3,
+      "rect": [
+        312,
+        49,
+        563,
+        398
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 5,
+      "rect": [
+        124,
+        20,
+        487,
+        269
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 4,
+      "rect": [
+        72,
+        76,
+        537,
+        216
+      ]
+    }
+  ],
+  "notes": [
+    "Mainbody1-5and6beforeReferences;refs6-7excluded.Noformulas.",
+    "TableIBaseBehaviorDS48.70SR18.21vsours65.23SR36.32;passenger70.89SR50.01;statedefficiencyimprovementnotclaimed.",
+    "TableIComfortours46.74/passenger47.31vsbaseline43.68, Raw2Drive42.62;Dynamicmetriccomfortnotperceivedcomfortuserstudy.",
+    "Prototype GPT-4o-2024-08-06 mean inference2.8s perquery; vmin5km/h and stationaryduration1s are configurable studydefaults. No minimum3sactivationintervalisreported.",
+    "vmin5km/h anddelta t1s studydefaults, setting described configurable not universallyvalidated."
+  ]
+}

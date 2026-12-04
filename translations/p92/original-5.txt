@@ -1,0 +1,54 @@
+                       Figure 4. Proposed detection model, AD2, leveraging spatial and temporal consistency.
+
+
+failures under adversarial conditions. In the next section, we        Infraction Penalty.  Infraction penalty (P) is defined as
+will demonstrate the performance of our proposed detection      the geometric series of infraction penalty coefficients pj for
+mechanism.                                                 every instance of infraction j incurred by the agent during
+                                                                   driving. Different infractions are: collision with pedestrian
+4. Empirical Details                                      (p = 0.5), collision with other vehicles (p = 0.6), collision
+                                                            with static elements (p = 0.65), running a red light (p =
+Based on the discussions in Section 3, we have divided our
+                                                                      0.7), running a stop sign (p = 0.8).
+empirical evaluation into two parts; discussion on evalua-
+tion of existing attacks on end-to-end AD systems, followed                        P = \prod _j
+by evaluation of AD2 on adversarial attack detection. We         ^   ped,...,stop}^j)^{\#infractions}_j       (p           (4)
+experiment in a dynamic simulation environment as it en-                                   {
+ables us to examine system behaviour under diverse sce-
+narios in a closed loop with inexpensive attack implemen-       Driving Score.   Driving score (DS) is defined as the
+tations. Similar real world evaluation using a real vehicle     product of route completion R and infraction penalty P.
+would be expensive and demanding to cover various sce-
+                                               D S  =R\timesP                   (5)
+narios, and could be taken up as a follow up study.
+
+4.1. Attack Evaluation on End-to-End AD Systems        Deviation from Lane Centre.   Deviation from lane
+                                                               centre (Ldev) is the distance between the ego vehicle and the
+Experiments are conducted  in CARLA  [8] (v0.9.10.1)                                                               centre of the lane (in metres) at each step or frame of the
+with leaderboard 1.0 framework. Simulations run in syn-
+                                                                simulation. Let lego be the vector for location of ego vehicle,
+chronous mode at 20 Hz. This ensures reliable simulation
+                                                                       lwp be the corresponding waypoint vector, andˆlwp⊥be a unitwith better precision. Time-steps are at fixed intervals of
+                                                              vector perpendicular to lwp. Then we have,0.05 s (20 Hz) and the simulator waits for the AD agent’s
+response before computing for next time-step. Agents are
+                                                                                                            L_ { \text { dev} } =  \|(\textbf}\|_2            (6)
+evaluated on RouteScenario0 of the longest6 benchmark
+[6], a 1130m route in Town 1 with high dynamic traffic                                                           For  Poltergeist, we  vary  the  attack  interval d  ∈
+density. As driving agents, we study two state-of-the-art     {1, 4, 11}, while for SNAL we additionally control the per-
+end-to-end models: Transfuser [6] and Interfuser [31], both                                                                 turbation bound ϵ ∈{4, 8} under the l∞norm. We also
+pre-trained and publicly released by their corresponding au-                                                               evaluate ESIA at three levels of severity (low, medium,
+thors. We study their robustness against the Poltergeist [16],                                                                  high). Table 1, Table 2, and Table 3 summarize the overall
+SNAL [3], and ESIA [20] attacks. For evaluation closed-                                                                         results, while corresponding infraction details are given in
+loop performance is measured using route completion (R),                                                                the Supplementary Material. Representative lane deviation
+infraction penalty (P), and driving score (DS) as in leader-                                                            curves are shown in Figure 5.
+board 1.0. We additionally report lane deviation Ldev to
+                                                                     4.1.1. Findingsquantify trajectory stability.  Specifically, the metrics can
+be defined as follows.  Detailed definitions and low-level     Both agents, Transfuser and Interfuser, are highly suscepti-
+metrics are provided in the Supplementary Material.            ble to visual perturbations, with driving score reductions of
+  Route Completion.   Route completion (R) is defined     up to 99% in the worst case. Even intermittent attacks with
+as the percentage of route distance completed by the agent.     modest perturbations trigger severe failures such as colli-
+If lR is the total route distance and lA is the route distance     sions or red-light violations.
+completed by autonomous driving system A before getting     Effectiveness of different attacks.    Poltergeist consis-
+blocked or timed out, then R = lA × 100.                        tently causes stronger degradation compared to ϵ-bounded                                  lR
+
+
+
+                                                     1699

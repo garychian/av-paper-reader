@@ -1,0 +1,66 @@
+        UniAD perform in         NC ↑     DAC ↑      EP ↑      TTC ↑      C ↑     PDMS ↑
+
+          nuScenes (original)          0.993±0.03   0.995±0.01   0.914±0.05   0.947±0.14   0.848±0.21   0.910±0.09
+          nuScenes (generated)        0.993±0.02   0.991±0.02   0.909±0.05   0.951±0.14   0.821±0.21   0.902±0.09
+        DRIVEARENA (open-loop)   0.792±0.11   0.942±0.04   0.738±0.11   0.771±0.12   0.749±0.16   0.636±0.08
+
+        Human (nuScenes GT)      1.000±0.00   1.000±0.00   1.000±0.00   0.979±0.12   0.752±0.17   0.950±0.06
+
+
+Table 2. UniAD performance in DRIVEARENA’s open-loop mode. Evaluation across three scenarios: 1) original nuScenes images se-
+qunces; 2) World Dreamer-generated images with nuScenes ground truth trajectories; and 3) DRIVEARENA’s open-loop mode simulation
+sequences. Metrics include: no collisions (NC), drivable area compliance (DAC), ego progress (EP), time-to-collision (TTC), comfort (C),
+and PDM Score (PDMS).
+
+
+                                                  The output trajectories by UniAD exhibit a substantial in-
+                                                              crease in collision rates and instances of driving outside
+                                                                the drivable area. The open-loop experimental results un-
+                                                             derscore the critical importance of closed-loop experiments
+                                                      and tests for autonomous driving methods.
+                                                         Closed-loop Evaluation. We further evaluated UniAD’s
+                                                         performance in DRIVEARENA’s closed-loop mode. In this
+                                                     mode, the trajectory outputted by UniAD is directly used
+                                                                   for ego vehicle control, and the evaluation metrics include
+                                    PDM Score (PDMS), Route Completion (RC), and Arena
+                                                          Drive Score (ADS). Our closed-loop experiment was con-
+                                                          ducted on four pre-set paths, with two paths selected in
+                                                       Boston and two in Singapore. The simulation time to com-
+                                                                   plete each trajectory was approximately 120 seconds. De-
+                                                                      tailed results are presented in Table 3.
+                                                    The results indicate that the PDMS of UniAD-generated
+                                                                      trajectories in closed-loop mode (0.667) is comparable to
+                                                                     that of the open-loop mode.  However, the Route Com-
+                                                                  pletions (RC) are consistently low, averaging only about
+                                                  13.7% of the total route length.  Specifically, UniAD per-
+                                                        forms better on straightaways but largely fails to navigate
+                                                                the first turning intersection in the route.  Figure 9 illus-
+                                                                        trates two failure cases where UniAD lacked sufficient tra-
+                                                                 jectory correction. Despite a roughly correct prediction of
+                                                                the road structure, it ultimately mounted the central green
+Figure 9.  Failure cases of UniAD in DRIVEARENA’s closed-                                                                     belt or failed to complete a right turn successfully. The av-
+loop mode. While UniAD generally predicts road structures ac-
+                                                            erage Arena Driving Score for UniAD is 0.086.  It should
+curately: (top) UniAD encroaching onto the central median; (bot-
+                                                       be noted that these are preliminary results based on testing
+tom) UniAD failing to complete a right turn successfully.
+                                                          only 4 routes. We plan to expand the number of routes for a
+                                                   more comprehensive evaluation and explore the combined
+          Route       PDMS ↑    RC ↑     ADS ↑
+                                                                     effect of World Dreamer’s timing consistency and the driver
+    sing route 1      0.7615       0.1684       0.1282
+                                                                agent’s performance on the final ADS.
+    sing route 2      0.7215       0.169       0.0875
+   boston route 1     0.4952       0.091       0.0450
+   boston route 2     0.6888       0.121       0.0835          5. Related Works
+           Avg.         0.667±0.12   0.137±0.04   0.086±0.03          5.1. Data Acquisition for Autonomous driving
+
+Table 3.  UniAD performance evaluation in DRIVEARENA’s       The characteristics of the automated driving dataset
+closed-loop mode across four distinct routes. Performance met-     can be categorized into two aspects: appearance fidelity
+rics include: PDM Score (PDMS), Route Completion (RC), and     and interactivity.   First, in terms of appearance fidelity,
+Arena Driving Score (ADS).                        NGSIM [50] and CitySim [49] provide only realistic driv-
+                                                             ing trajectories that can provide safe and reliable driving
+                                                           planning guidance.  On top of that, some datasets de-
+
+
+                                                 12

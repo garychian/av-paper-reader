@@ -1,0 +1,122 @@
+References
+[1] Alexandre Alahi, Raphael Ortiz, and Pierre Vandergheynst.
+Freak: Fast retina keypoint. In CVPR, pages 510–517, 2012.
+1
+[2] Ioan Andrei Bˆarsan, Shenlong Wang, Andrei Pokrovsky, and
+Raquel Urtasun. Learning to localize using a lidar intensity
+map. 2018. 1
+[3] Herbert Bay, Tinne Tuytelaars, and Luc Van Gool. Surf:
+Speeded up robust features.
+In ECCV, pages 404–417.
+Springer, 2006. 1
+[4] Mathias B¨urki, Lukas Schaupp, Marcin Dymczyk, Renaud
+Dub´e, Cesar Cadena, Roland Siegwart, and Juan Nieto.
+Vizard: Reliable visual localization for autonomous vehicles
+in urban outdoor environments. pages 1124–1130. IEEE,
+2019. 1
+[5] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,
+Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan,
+Giancarlo Baldan, and Oscar Beijbom. nuscenes: A mul-
+timodal dataset for autonomous driving. In CVPR, pages
+11621–11631, 2020. 6
+[6] Michael Calonder, Vincent Lepetit, Christoph Strecha, and
+Pascal Fua. Brief: Binary robust independent elementary
+features. In ECCV, pages 778–792. Springer, 2010. 1
+[7] Andrea Boscolo Camiletto, Alfredo Bochicchio, Alexander
+Liniger, Dengxin Dai, and Abel Gawel.
+U-bev: Height-
+aware bird’s-eye-view segmentation and neural map-based
+relocalization. 2024. 7
+[8] Kuangyi Chen, Huai Yu, Wen Yang, Lei Yu, Sebastian
+Scherer, and Gui-Song Xia. I2d-loc: Camera localization
+via image to lidar depth ﬂow. ISPRS Journal of Photogram-
+metry and Remote Sensing, 194:209–221, 2022. 2
+[9] Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabi-
+novich. Superpoint: Self-supervised interest point detection
+and description. pages 224–236, 2018. 1, 2
+[10] Florian Fervers, Sebastian Bullinger, Christoph Bodensteiner,
+Michael Arens, and Rainer Stiefelhagen. Uncertainty-aware
+vision-based metric cross-view geolocalization. In CVPR,
+pages 21621–21631, 2023. 2
+[11] Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel
+Urtasun.
+Vision meets robotics: The KITTI dataset.
+In
+CVPR, 2013. 6
+[12] Shi Gong, Xiaoqing Ye, Xiao Tan, Jingdong Wang, Errui
+Ding, Yu Zhou, and Xiang Bai. Gitnet: Geometric prior-
+based transformation for birds-eye-view segmentation.
+In
+ECCV, 2022. 2
+[13] Mordechai Haklay and Patrick Weber. Openstreetmap: User-
+generated street maps. IEEE Pervasive computing, 7(4):12–
+18, 2008. 2, 3
+[14] Kaiming He, X. Zhang, Shaoqing Ren, and Jian Sun. Deep
+residual learning for image recognition. Proceedings of the
+IEEE Conference on Computer Vision and Pattern Recogni-
+tion (CVPR), pages 770–778, 2016. 3
+[15] Yuzhe He, Shuang Liang, Xiaofei Rui, Chengying Cai, and
+Guowei Wan. Egovm: Achieving precise ego-localization
+using lightweight vectorized maps. 2024. 3
+[16] Junjie Huang, Guan Huang, Zheng Zhu, and Dalong Du.
+Bevdet: High-performance multi-camera 3d object detection
+in bird-eye-view. arXiv preprint arXiv:2112.11790, 2021. 2
+[17] Alex Kendall, Matthew Grimes, and Roberto Cipolla.
+Posenet: A convolutional network for real-time 6-dof camera
+relocalization. In ICCV, 2015. 2
+[18] Ted Lentsch, Zimin Xia, Holger Caesar, and Julian FP Kooij.
+Slicematch:
+Geometry-guided aggregation for cross-view
+pose estimation. In CVPR, pages 17225–17234, 2023. 2
+[19] Jesse Levinson, Michael Montemerlo, and Sebastian Thrun.
+Map-based precision vehicle localization in urban environ-
+ments. volume 4, page 1, 2007. 2
+[20] Jesse Levinson and Sebastian Thrun. Robust vehicle localiza-
+tion in urban environments using probabilistic maps. pages
+4372–4378, May 2010. 2
+[21] Yinhao Li, Zheng Ge, Guanyi Yu, Jinrong Yang, Zengran
+Wang, Yukang Shi, Jianjian Sun, and Zeming Li. Bevdepth:
+Acquisition of reliable depth for multi-view 3d object detec-
+tion. In AAAI, volume 37, pages 1477–1485, 2023. 2
+[22] Yunpeng Li, Noah Snavely, Daniel P Huttenlocher, and Pas-
+cal Fua. Worldwide pose estimation using 3d point clouds.
+Large-Scale Visual Geo-Localization, pages 147–163, 2016.
+2
+[23] Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chonghao
+Sima, Tong Lu, Yu Qiao, and Jifeng Dai. Bevformer: Learn-
+ing bird’s-eye-view representation from multi-camera images
+via spatiotemporal transformers. In Computer Vision–ECCV
+2022: 17th European Conference, Tel Aviv, Israel, October
+23–27, 2022, Proceedings, Part IX, pages 1–18. Springer,
+2022. 2, 3
+[24] Philipp Lindenberger, Paul-Edouard Sarlin, Viktor Larsson,
+and Marc Pollefeys. Pixel-perfect structure-from-motion with
+featuremetric reﬁnement. In ICCV, pages 5987–5997, 2021.
+2
+[25] Chris Linegar, Winston Churchill, and Paul Newman. Work
+smart, not hard: Recalling relevant experiences for vast-scale
+but time-constrained localisation. pages 90–97, 2015. 1
+[26] Yong Liu, Lingjing Fan, Sen Xiang, Jiaqi Pan, Mingliang
+Cheng, Jinhui Tang, Fei Zhao, Zilei Wang, and Qingxiong
+Zhao. Gift: A real-time and scalable 3d spatial feature de-
+scriptor. In CVPR, pages 6783–6791, 2017. 1
+[27] Yingfei Liu, Tiancai Wang, Xiangyu Zhang, and Jian Sun.
+Petr: Position embedding transformation for multi-view 3d
+object detection. In ECCV, pages 531–548, 2022. 2
+[28] Yicheng Liu, Tianyuan Yuan, Yue Wang, Yilun Wang, and
+Hang Zhao. Vectormapnet: End-to-end vectorized hd map
+learning. pages 22352–22369, 2023. 2
+[29] David G Lowe.
+Distinctive image features from scale-
+invariant keypoints. IJCV, 60(2):91–110, 2004. 1
+[30] Pilailuck Panphattarasap and Andrew Calway. Automated
+map reading: image based localisation in 2-d maps using
+binary semantic descriptors. pages 6341–6348, 2018. 2
+[31] Jan-Hendrik Pauls, K¨ursat Petek, Fabian Poggenhans, and
+Christoph Stiller.
+Monocular localization in hd maps by
+combining semantic segmentation and distance transform.
+In 2020 IEEE/RSJ International Conference on Intelligent
+Robots and Systems (IROS), pages 4595–4601. IEEE, 2020.
+2
+24897

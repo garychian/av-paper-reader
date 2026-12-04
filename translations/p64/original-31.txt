@@ -1,0 +1,68 @@
+What actions could the ego vehicle take based on 
+<c1,CAM_BACK,0.5073,0.5778>? Why take this action and 
+what is the probability?
+Based on the image and the coordinates provided, the ego vehicle is facing a situation where a large truck 
+is making a turn and partially blocking the road. The coordinates (0.5073, 0.5778) likely correspond to 
+the position of the truck, which is a critical object in this scenario.
+Possible Actions:
+1. Slow Down or Stop: The truck is obstructing the path, and there is an oncoming vehicle. Slowing down 
+or stopping allows the truck to complete its turn safely and avoids potential collisions.
+2. Wait for the Truck to Clear: Once the truck has cleared the path, the ego vehicle can proceed. This 
+ensures that the road is clear and safe to continue driving
+3. Prepare to Yield: If the oncoming vehicle has the right of way, yielding ensures compliance with traffic 
+rules and safety.
+Conclusion: The most immediate and probable action is to slow down or stop to allow the truck to complete 
+its turn safely. This action minimizes risk and ensures the safety of all vehicles involved.
+Total Score: 86/100
+<RUBRICS>
+Here is the correct answer: <GT>
+Here is the model answer: <ANS>
+-------------------------------------------------------------------
+1. Action Prediction Accuracy: 
+35/40
+2. Reasoning & Justification: 
+18/20
+3. Probability or Confidence 
+Level: 12/15
+4. Contextual Awareness and 
+Safety: 13/15
+5. Conciseness & Clarity: 8/10
+The action is to keep going at the same speed. The reason is that there is no safety issue, and the 
+probability is high
+<RUBRICS>
+Here is the question: 
+<QUESTION>
+Here is the correct answer: <GT>
+Here is the model answer: <ANS>
+-------------------------------------------------------------------
+1. Action Prediction Accuracy: 
+25/40
+2. Reasoning & Justification: 
+15/20
+3. Probability or Confidence 
+Level: 10/15
+4. Contextual Awareness & 
+Safety: 10/15
+5. Conciseness & Clarity: 5/10
+<RUBRICS>
+Here is the question: 
+<QUESTION>
+Here is the ground truth object 
+visual description: <DESC>
+Here is the correct answer: <GT>
+Here is the model answer: <ANS>
+-------------------------------------------------------------------
+1. Action Prediction Accuracy: 
+20/40
+2. Reasoning & Justification: 
+15/20
+3. Probability or Confidence 
+Level: 10/15
+4. Contextual Awareness & 
+Safety: 10/15
+5. Conciseness & Clarity: 5/10
+Total Score: 65/100
+Total Score: 60/100
+Figure 32. Examples of the GPT evaluators with different information. We gradually add more information about the question and the
+visual description of the target objects. The evaluator gives a more accurate score based on more information.
+31

@@ -1,0 +1,56 @@
+ VP(%)  IP(%)  FVD↓  FID↓     VP(%)  VG(%)  FVD↓  FID↓    VP(%)  IG(%)  FVD↓  FID↓
+
+   100      0     52.52    8.71        100      0      52.52    8.71       100      0      52.52    8.71
+   95      5     45.46    8.03        95       5      47.30    8.54       95      5      39.36    8.21
+   90      10     48.71    8.91        90      10     40.88    8.66       90      10     38.44    7.90
+   80      20     50.74    8.93        80      20     53.50    9.16       80      20     42.17    7.89
+   70      30     40.05    8.45        70      30     65.14    9.55       60      40     55.68    8.74
+   60      40     46.26    8.52        60      40     57.08    8.60       40      60     42.06    8.57
+
+          (a) Different ratios of VP and IP.                   (b) Different ratios of VP and VG.                    (c) Different ratios of VP and IG.
+
+                                            Table 5. Ablation Studies of Multi-task.
+
+                                                         ducing these two tasks greatly improves the quality of long
+VP                                                        video generation, as shown in Figure 7. Moreover, Table 5
+                                                                      (c) indicates that the IG task improves both video consis-
+                                                            tency and quality. By randomly dropping the temporal mod-
+IP                                                                    ule, UniMLVG learn to assign different functions to differ-
++                                                             ent models. The temporal module focuses more on main-
+VP                                                               taining temporal consistency, while the cross-view module
+                                                                              is dedicated to generating multi-view consistent frames.
+VG                                                          Multi-stage. We employ a multi-stage training strategy to
++                                                         ensure that the model can be trained both efficiently and
+VP                                                                       stably.  The performance at different stages is shown in
+                                                           Table 4. We find that training on large-scale single-view
+Figure 7. Comparison of long-term video generation between      datasets allows the model to develop generalization and
+VP, VP+IP, and VP+VG. Introducing IP and VG tasks on top of    some kind of temporal generation capability. Without hav-
+VP can enhance the quality of frames after multiple autoregressive     ing seen any nuScenes data, the model achieves an FVD
+iterations.                                                              of 149.70 on the nuScenes validation set, already surpass-
+                                                             ing MagicDrive [12]. This indicates that the model has al-We compare the results for different combinations of the
+                                                          ready developed the generalization ability to predict futurefour conditions, as shown in Table 2. We find that incor-
+                                                         frames based on reference frames. In the second stage, theporating 3D conditions lead to substantial improvement in
+                                                    model achieves a substantial leap in both temporal consis-FVD and FID, as the 3D information helps the model inter-
+                                                            tency and image quality. In this phase, the model not onlypret the driving scene. In addition, we also conduct the com-
+                                                                        relies on temporal information and cross-view integrationparison between implicit (Cam.id.) and explicit (Cam.ray.)
+                                                              but also possesses condition controllability. Finally, we per-camera pose modeling. Cam.id. used in [12] encodes the
+                                                      formed full fine-tuning on the model to unlock its potential,camera’s intrinsic and extrinsic parameters into a vector,
+                                                                   resulting in further improvements in the metrics.which is handled as global information like textual inputs.
+The results show that the explicit modeling approach not
+                                                          5. Conclusion
+only improves video continuity by 12.5% but also enhances
+image quality by 22.4%. This suggests that explicitly incor-    To address the growing demand for generating realistic
+porating positional relationships between viewpoints into     surround-view videos in autonomous driving, we propose
+the model enhances its understanding of driving scenes.     a unified multi-view long video generation framework that
+Additionally, the implicit modeling approach does not im-     supports multi-dataset training and offers versatile condi-
+prove the model’s performance.                                  tion control capabilities. Specifically, we introduce a multi-
+Multi-task. Tab. 5 shows the ablation study results across      task, multi-stage training strategy that effectively alleviates
+multiple tasks. We used VP as our primary generation task     scene inconsistencies during long-term video generation.
+and then combined it sequentially with other tasks to deter-     Moreover, by incorporating diverse datasets, image-level
+mine an optimal multi-task ratio. In general, the appropriate      descriptions, and 3D conditions, our model achieves flex-
+combination of each task improves the quality of genera-      ible control, such as generating snowy nuScenes scenes that
+tion. Tab. 5 (a) and Tab. 5 (b) show that IP and VG primar-     do not exist in the original dataset.  Furthermore, we are
+ily enhance video consistency, both applying masks on the      the first to introduce explicit camera viewpoint modeling
+reference frames and encourage the model to focus on using      for this task, which significantly enhances the consistency
+adjacent frames to ensure temporally consistent rather than     of video generation. We hope that our work can contribute
+relying excessively on the reference frame. Notably, intro-      to advancing the development of autonomous driving.

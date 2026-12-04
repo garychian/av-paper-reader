@@ -1,0 +1,1176 @@
+{
+  "paperId": "p4",
+  "title": "PanDA: Unsupervised Domain Adaptation for Multimodal 3D Panoptic Segmentation in Autonomous Driving",
+  "titleZh": "PanDA：自动驾驶多模态三维全景分割的无监督域适应",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p4",
+      "role": "center",
+      "label": "PanDA",
+      "title": "PanDA: Unsupervised Domain Adaptation for Multimodal 3D Panoptic Segmentation in Autonomous Driving",
+      "authors": "Yining Pan, Shijie Li, Yuchen Wu, Xulei Yang, Na Zhao",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p4",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "PanDA: Unsupervised Domain Adaptation for Multimodal 3D Panoptic\nSegmentation in Autonomous Driving\nYining Pan1,2\nShijie Li2\nYuchen Wu1\nXulei Yang2,∗\nNa Zhao1,∗\n1Singapore University of Technology and Design\n2Institute for Infocomm Research (I2R), A*STAR, Singapore\n{yining pan,yuchen wu}@mymail.sutd.edu.sg,\n{li shijie,yang xulei}@a-star.edu.sg, na zhao@sutd.edu.sg\nAbstract\nThis paper presents the first study on Unsupervised Do-\nmain Adaptation (UDA) for multimodal 3D panoptic seg-\nmentation (mm-3DPS), aiming to improve generalization\nunder domain shifts commonly encountered in real-world\nautonomous driving. A straightforward solution is to em-\nploy a pseudo-labeling strategy, which is widely used in\nUDA to generate supervision for unlabeled target data,\ncombined with an mm-3DPS backbone.\nHowever, exist-\ning supervised mm-3DPS methods rely heavily on strong\ncross-modal complementarity between LiDAR and RGB in-\nputs, making them fragile under domain shifts where one\nmodality degrades (e.g. poor lighting or adverse weather).\nMoreover, conventional pseudo-labeling typically retains\nonly high-confidence regions, leading to fragmented masks\nand incomplete object supervision, which are issues par-\nticularly detrimental to panoptic segmentation. To address\nthese challenges, we propose PanDA, the first UDA frame-\nwork specifically designed for multimodal 3D panoptic seg-\nmentation.\nTo improve robustness against single-sensor\ndegradation, we introduce an asymmetric multimodal aug-\nmentation that selectively drops regions to simulate domain\nshifts and improve robust representation learning. To en-\nhance pseudo-label completeness and reliability, we fur-\nther develop a dual-expert pseudo-label refinement module\nthat extracts domain-invariant priors from both 2D and 3D\nmodalities. Extensive experiments across diverse domain\nshifts, spanning time, weather, location, and sensor varia-\ntions, significantly surpass state-of-the-art UDA baselines\nfor 3D semantic segmentation.\n1. Introduction\n3D panoptic segmentation provides a holistic understanding\nof scenes by jointly recognizing countable thing instances\n* Corresponding authors.\nDegradation\nSimulation\n(a) Asymmetric Multi-modal Drop\n(b) Dual-Expert Pseudo-Label Refine\nSrc. Input\nTgt. Input\n“bus”\n❌\n“truck”\n✅\n2D \nPrior\nclass\n3D \nPrior\ncomplete\nbroken\nmask\nRefined \nPseudo-\nLabel\nmodality imbalance \nFigure 1. Core concepts of our proposed UDA model PanDA. (a)\nTo address modality imbalance arising from challenging condi-\ntions in the target domain, we propose Asymmetric Multimodal\nDrop, which simulates modality corruption to force cross-modal\ncompletion, thereby enhancing overall robustness. (b) To rectify\nincomplete pseudo-labels, we leverage 2D semantic and 3D geo-\nmetric priors as a Dual-Expert to generate dense and reliable su-\npervision, ensuring high-quality panoptic segmentation under do-\nmain shifts.\nand amorphous stuff regions, serving as a foundational ca-\npability for autonomous driving [1, 7] and robotic interac-\ntion [47, 56, 68]. Recent multimodal approaches combine\nLiDAR and camera data to achieve more accurate panop-\ntic perception [34, 43, 63].\nHowever, models often suf-\nfer significant performance degradation when deployed in\nnew environments with shifts in location, weather, or time.\nSince labeling new data is costly and labor-intensive, Un-\nsupervised Domain Adaptation (UDA), which requires no\ntarget-domain annotations, offers an appealing solution to\nimprove model generalization across diverse environments.\nWhile UDA has been widely explored in 2D panoptic\narXiv:2604.19379v1  [cs.CV]  21 Apr 2026\n"
+      }
+    },
+    {
+      "id": "p4-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "4dformer: Multimodal 4d panoptic segment",
+      "title": "4dformer: Multimodal 4d panoptic segmentation",
+      "authors": "Ali Athar, Enxu Li, Sergio Casas, and Raquel Urtasun",
+      "year": 2023,
+      "venue": "In Proceedings of The 7th Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ali Athar, Enxu Li, Sergio Casas, and Raquel Urtasun. 4d-\nformer: Multimodal 4d panoptic segmentation. In Proceed-\nings of The 7th Conference on Robot Learning, pages 2151–\n2164. PMLR, 2023. 1"
+      }
+    },
+    {
+      "id": "p4-ref2",
+      "role": "cited",
+      "group": "data",
+      "label": "SemanticKITTI: A Dataset for Semantic Sc",
+      "title": "SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences",
+      "authors": "J. Behley, M. Garbade, A. Milioto, J. Quenzel, S. Behnke, C. Stachniss, and J. Gall",
+      "year": 2019,
+      "venue": "In Proc. of the IEEE/CVF International Conf. on Computer Vision (ICCV)",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "J. Behley, M. Garbade, A. Milioto, J. Quenzel, S. Behnke,\nC. Stachniss, and J. Gall. SemanticKITTI: A Dataset for Se-\nmantic Scene Understanding of LiDAR Sequences. In Proc.\nof the IEEE/CVF International Conf. on Computer Vision\n(ICCV), 2019. 6"
+      }
+    },
+    {
+      "id": "p4-ref3",
+      "role": "cited",
+      "group": "data",
+      "label": "Towards 3D LiDAR-based semantic scene un",
+      "title": "Towards 3D LiDAR-based semantic scene understanding of 3D point cloud sequences: The SemanticKITTI Dataset",
+      "authors": "J. Behley, M. Garbade, A. Milioto, J. Quenzel, S. Behnke, J. Gall, and C. Stachniss",
+      "year": 2021,
+      "venue": "The International Journal on Robotics Research, 40(8-9):959–967",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "J. Behley, M. Garbade, A. Milioto, J. Quenzel, S. Behnke, J.\nGall, and C. Stachniss. Towards 3D LiDAR-based semantic\nscene understanding of 3D point cloud sequences: The Se-\nmanticKITTI Dataset. The International Journal on Robotics\nResearch, 40(8-9):959–967, 2021. 6"
+      }
+    },
+    {
+      "id": "p4-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Unsupervised domain adaptation for lidar",
+      "title": "Unsupervised domain adaptation for lidar panoptic segmentation",
+      "authors": "Borna Besic, Nikhil Gosala, Daniele Cattaneo, and Abhinav Valada",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters, 7(2): 3404–3411",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Borna Besic, Nikhil Gosala, Daniele Cattaneo, and Abhinav\nValada. Unsupervised domain adaptation for lidar panoptic\nsegmentation. IEEE Robotics and Automation Letters, 7(2):\n3404–3411, 2022. 2"
+      }
+    },
+    {
+      "id": "p4-ref5",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes: A multimodal dataset for auton",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multi-\nmodal dataset for autonomous driving. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, 2020. 6"
+      }
+    },
+    {
+      "id": "p4-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "A computational approach to edge detecti",
+      "title": "A computational approach to edge detection",
+      "authors": "John Canny",
+      "year": 1986,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-8(6):679–698",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "John Canny. A computational approach to edge detection.\nIEEE Transactions on Pattern Analysis and Machine Intelli-\ngence, PAMI-8(6):679–698, 1986. 4"
+      }
+    },
+    {
+      "id": "p4-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Pasco: Urban 3d panoptic scene completio",
+      "title": "Pasco: Urban 3d panoptic scene completion with uncertainty awareness",
+      "authors": "Anh-Quan Cao, Angela Dai, and Raoul de Charette",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Anh-Quan Cao, Angela Dai, and Raoul de Charette. Pasco:\nUrban 3d panoptic scene completion with uncertainty aware-\nness. In Proceedings of the IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition, 2024. 1"
+      }
+    },
+    {
+      "id": "p4-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mopa: Multi-modal prior aided domain ada",
+      "title": "Mopa: Multi-modal prior aided domain adaptation for 3d semantic segmentation",
+      "authors": "Haozhi Cao, Yuecong Xu, Jianfei Yang, Pengyu Yin, Shenghai Yuan, and Lihua Xie",
+      "year": 2024,
+      "venue": "In 2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Haozhi Cao, Yuecong Xu, Jianfei Yang, Pengyu Yin, Sheng-\nhai Yuan, and Lihua Xie. Mopa: Multi-modal prior aided\ndomain adaptation for 3d semantic segmentation. In 2024\nIEEE International Conference on Robotics and Automation\n(ICRA), pages 9463–9470, 2024. 2, 5"
+      }
+    },
+    {
+      "id": "p4-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Exploiting the complementarity of 2d and",
+      "title": "Exploiting the complementarity of 2d and 3d networks to address domain-shift in 3d semantic segmentation",
+      "authors": "Adriano Cardace, Pierluigi Zama Ramirez, Samuele Salti, and Luigi Di Stefano",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Adriano Cardace, Pierluigi Zama Ramirez, Samuele Salti,\nand Luigi Di Stefano.\nExploiting the complementarity of\n2d and 3d networks to address domain-shift in 3d semantic\nsegmentation. In Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition, pages 98–109,\n2023. 2, 5"
+      }
+    },
+    {
+      "id": "p4-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cmt: Co-training mean-teacher for unsupe",
+      "title": "Cmt: Co-training mean-teacher for unsupervised domain adaptation on 3d object detection",
+      "authors": "Shijie Chen, Junbao Zhuo, Xin Li, Haizhuang Liu, Rongquan Wang, Jiansheng Chen, and Huimin Ma",
+      "year": 2024,
+      "venue": "In Proceedings of the 32nd ACM International Conference on Multimedia, page 4738–4747",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Shijie Chen,\nJunbao Zhuo,\nXin Li,\nHaizhuang Liu,\nRongquan Wang, Jiansheng Chen, and Huimin Ma. Cmt:\nCo-training mean-teacher for unsupervised domain adapta-\ntion on 3d object detection. In Proceedings of the 32nd ACM\nInternational Conference on Multimedia, page 4738–4747,\n2024. 2, 4"
+      }
+    },
+    {
+      "id": "p4-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cross-modal & crossdomain learning for u",
+      "title": "Cross-modal & crossdomain learning for unsupervised lidar semantic segmentation",
+      "authors": "Yiyang Chen, Shanshan Zhao, Changxing Ding, Liyao Tang, Chaoyue Wang, and Dacheng Tao",
+      "year": 2023,
+      "venue": "In Proceedings of the 31st ACM International Conference on Multimedia, page 3866–3875",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yiyang Chen, Shanshan Zhao, Changxing Ding, Liyao Tang,\nChaoyue Wang, and Dacheng Tao. Cross-modal & cross-\ndomain learning for unsupervised lidar semantic segmenta-\ntion. In Proceedings of the 31st ACM International Confer-\nence on Multimedia, page 3866–3875, 2023. 2"
+      }
+    },
+    {
+      "id": "p4-ref12",
+      "role": "cited",
+      "group": "data",
+      "label": "Panoptic nuscenes: A large-scale benchma",
+      "title": "Panoptic nuscenes: A large-scale benchmark for lidar panoptic segmentation and tracking",
+      "authors": "Whye Kit Fong, Rohit Mohan, Juana Valeria Hurtado, Lubing Zhou, Holger Caesar, Oscar Beijbom, and Abhinav Valada",
+      "year": 2022,
+      "venue": "In IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Whye Kit Fong, Rohit Mohan, Juana Valeria Hurtado, Lub-\ning Zhou, Holger Caesar, Oscar Beijbom, and Abhinav Val-\nada. Panoptic nuscenes: A large-scale benchmark for lidar\npanoptic segmentation and tracking. In IEEE International\nConference on Robotics and Automation (ICRA), 2022. 6"
+      }
+    },
+    {
+      "id": "p4-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Maskrange: A mask-classification model f",
+      "title": "Maskrange: A mask-classification model for rangeview based lidar segmentation",
+      "authors": "Yinjuan Gu, Yuming Huang, Chengzhong Xu, and Hui Kong",
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yinjuan Gu, Yuming Huang, Chengzhong Xu, and Hui\nKong. Maskrange: A mask-classification model for range-\nview based lidar segmentation.\nArXiv, abs/2206.12073,\n2022. 2"
+      }
+    },
+    {
+      "id": "p4-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dual-perspective knowledge enrichment fo",
+      "title": "Dual-perspective knowledge enrichment for semi-supervised 3d object detection",
+      "authors": "Yucheng Han, Na Zhao, Weiling Chen, Keng Teck Ma, and Hanwang Zhang",
+      "year": 2024,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yucheng Han, Na Zhao, Weiling Chen, Keng Teck Ma, and\nHanwang Zhang. Dual-perspective knowledge enrichment\nfor semi-supervised 3d object detection. In Proceedings of\nthe AAAI Conference on Artificial Intelligence, pages 2049–\n2057, 2024. 3"
+      }
+    },
+    {
+      "id": "p4-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "LiDAR-based Panoptic Segmentation via Dy",
+      "title": "LiDAR-based Panoptic Segmentation via Dynamic Shifting Network",
+      "authors": "Fangzhou Hong, Hui Zhou, Xinge Zhu, Hongsheng Li, and Ziwei Liu",
+      "year": 2021,
+      "venue": "In 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Fangzhou Hong, Hui Zhou, Xinge Zhu, Hongsheng Li, and\nZiwei Liu.\nLiDAR-based Panoptic Segmentation via Dy-\nnamic Shifting Network.\nIn 2021 IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR), pages\n13085–13094, Nashville, TN, USA, 2021. IEEE. 2"
+      }
+    },
+    {
+      "id": "p4-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Density-insensitive unsupervised domain ",
+      "title": "Density-insensitive unsupervised domain adaption on 3d object detection",
+      "authors": "Qianjiang Hu, Daizong Liu, and Wei Hu",
+      "year": 2023,
+      "venue": "In 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Qianjiang Hu, Daizong Liu, and Wei Hu. Density-insensitive\nunsupervised domain adaption on 3d object detection.\nIn\n2023 IEEE/CVF Conference on Computer Vision and Pat-\ntern Recognition (CVPR), pages 17556–17566. IEEE. 2"
+      }
+    },
+    {
+      "id": "p4-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "xMUDA: Cross-modal unsupervised domain a",
+      "title": "xMUDA: Cross-modal unsupervised domain adaptation for 3D semantic segmentation",
+      "authors": "Maximilian Jaritz, Tuan-Hung Vu, Raoul de Charette, Emilie Wirbel, and Patrick P´erez",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Maximilian Jaritz, Tuan-Hung Vu, Raoul de Charette, Emilie\nWirbel, and Patrick P´erez. xMUDA: Cross-modal unsuper-\nvised domain adaptation for 3D semantic segmentation. In\nProceedings of the IEEE/CVF Conference on Computer Vi-\nsion and Pattern Recognition, 2020. 2, 3, 5, 6, 7"
+      }
+    },
+    {
+      "id": "p4-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cross-modal learning for domain adaptati",
+      "title": "Cross-modal learning for domain adaptation in 3D semantic segmentation",
+      "authors": "Maximilian Jaritz, Tuan-Hung Vu, Raoul de Charette, Emilie Wirbel, and Patrick P´erez",
+      "year": 2022,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Maximilian Jaritz, Tuan-Hung Vu, Raoul de Charette, Emilie\nWirbel, and Patrick P´erez. Cross-modal learning for domain\nadaptation in 3D semantic segmentation. IEEE Transactions\non Pattern Analysis and Machine Intelligence, 2022. 5, 6"
+      }
+    },
+    {
+      "id": "p4-ref20",
+      "role": "cited",
+      "group": "tools",
+      "label": "Adam: A method for stochastic optimizati",
+      "title": "Adam: A method for stochastic optimization",
+      "authors": "Diederik P. Kingma and Jimmy Ba",
+      "year": 2014,
+      "venue": "Computer Science Research Repository, abs/1412.6980",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Diederik P. Kingma and Jimmy Ba. Adam: A method for\nstochastic optimization. Computer Science Research Repos-\nitory, abs/1412.6980, 2014. 6"
+      }
+    },
+    {
+      "id": "p4-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Panoptic segmentation",
+      "title": "Panoptic segmentation",
+      "authors": "Alexander Kirillov, Kaiming He, Ross B. Girshick, Carsten Rother, and Piotr Doll´ar",
+      "year": 2018,
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexander Kirillov, Kaiming He, Ross B. Girshick, Carsten\nRother, and Piotr Doll´ar.\nPanoptic segmentation.\nIEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), pages 9396–9405, 2018. 6"
+      }
+    },
+    {
+      "id": "p4-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Segment anything",
+      "title": "Segment anything",
+      "authors": "Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Doll´ar, and Ross Girshick",
+      "year": 2023,
+      "venue": "In 2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao,\nChloe Rolland, Laura Gustafson, Tete Xiao, Spencer White-\nhead, Alexander C. Berg, Wan-Yen Lo, Piotr Doll´ar, and\nRoss Girshick. Segment anything. In 2023 IEEE/CVF In-\nternational Conference on Computer Vision (ICCV), pages\n3992–4003, 2023. 3, 5"
+      }
+    },
+    {
+      "id": "p4-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Largead: Large-scale cross-sensor data p",
+      "title": "Largead: Large-scale cross-sensor data pretraining for autonomous driving",
+      "authors": "Lingdong Kong, Xiang Xu, Youquan Liu, Jun Cen, Runnan Chen, Wenwei Zhang, Liang Pan, Kai Chen, and Ziwei Liu",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Lingdong Kong, Xiang Xu, Youquan Liu, Jun Cen, Runnan\nChen, Wenwei Zhang, Liang Pan, Kai Chen, and Ziwei Liu.\nLargead: Large-scale cross-sensor data pretraining for au-\ntonomous driving, 2025. 5"
+      }
+    },
+    {
+      "id": "p4-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Lion-xa: Unsupervised domain adaptation ",
+      "title": "Lion-xa: Unsupervised domain adaptation via lidar-only cross-modal adversarial training",
+      "authors": "Thomas Kreutz, Jens Lemke, Max M¨uhlh¨auser, and Alejandro Sanchez Guinea",
+      "year": 2024,
+      "venue": "In 2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Thomas Kreutz, Jens Lemke, Max M¨uhlh¨auser, and Alejan-\ndro Sanchez Guinea. Lion-xa: Unsupervised domain adapta-\ntion via lidar-only cross-modal adversarial training. In 2024\nIEEE/RSJ International Conference on Intelligent Robots\nand Systems (IROS), pages 8875–8881. 2"
+      }
+    },
+    {
+      "id": "p4-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Panoptic-phnet: Towards real-time and hi",
+      "title": "Panoptic-phnet: Towards real-time and high-precision lidar panoptic segmentation via clustering pseudo heatmap",
+      "authors": "Jinke Li, Xiao He, Yang Wen, Yuan Gao, Xiaoqiang Cheng, and Dan Zhang",
+      "year": 2022,
+      "venue": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jinke Li, Xiao He, Yang Wen, Yuan Gao, Xiaoqiang Cheng,\nand Dan Zhang.\nPanoptic-phnet: Towards real-time and\nhigh-precision lidar panoptic segmentation via clustering\npseudo heatmap.\n2022 IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition (CVPR), pages 11799–\n11808, 2022. 2"
+      }
+    },
+    {
+      "id": "p4-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end semi-supervised 3d instance s",
+      "title": "End-to-end semi-supervised 3d instance segmentation with pcteacher",
+      "authors": "Linfeng Li and Na Zhao",
+      "year": 2024,
+      "venue": "In 2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Linfeng Li and Na Zhao.\nEnd-to-end semi-supervised 3d\ninstance segmentation with pcteacher. In 2024 IEEE Inter-\nnational Conference on Robotics and Automation (ICRA),\npages 5352–5358. IEEE, 2024. 3"
+      }
+    },
+    {
+      "id": "p4-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Grounding dino: Marrying dino with groun",
+      "title": "Grounding dino: Marrying dino with grounded pre-training for open-set object detection",
+      "authors": "Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao Zhang, Jie Yang, Chunyuan Li, Jianwei Yang, Hang Su, Jun Zhu, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.05499",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao\nZhang, Jie Yang, Chunyuan Li, Jianwei Yang, Hang Su, Jun\nZhu, et al. Grounding dino: Marrying dino with grounded\npre-training for open-set object detection.\narXiv preprint\narXiv:2303.05499, 2023. 5"
+      }
+    },
+    {
+      "id": "p4-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dualcross: Cross-modality cross-domain a",
+      "title": "Dualcross: Cross-modality cross-domain adaptation for monocular bev perception",
+      "authors": "Yunze Man, Liangyan Gui, and Yu-Xiong Wang",
+      "year": 2023,
+      "venue": "In 2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yunze Man, Liangyan Gui, and Yu-Xiong Wang. Dualcross:\nCross-modality cross-domain adaptation for monocular bev\nperception. In 2023 IEEE/RSJ International Conference on\nIntelligent Robots and Systems (IROS), pages 10910–10917,\n2023. 2"
+      }
+    },
+    {
+      "id": "p4-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Language-guided instance-aware domain-ad",
+      "title": "Language-guided instance-aware domain-adaptive panoptic segmentation",
+      "authors": "Elham Amin Mansour, Ozan Unal, Suman Saha, Benjamin Bejar, and Luc Van Gool",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Elham Amin Mansour, Ozan Unal, Suman Saha, Benjamin\nBejar, and Luc Van Gool. Language-guided instance-aware\ndomain-adaptive panoptic segmentation. In Proceedings of\nthe IEEE/CVF Winter Conference on Applications of Com-\nputer Vision (WACV), 2025. 2"
+      }
+    },
+    {
+      "id": "p4-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mask-Based Panoptic LiDAR Segmentation f",
+      "title": "Mask-Based Panoptic LiDAR Segmentation for Autonomous Driving",
+      "authors": "R. Marcuzzi, L. Nunes, L. Wiesmann, J. Behley, and C. Stachniss",
+      "year": 2023,
+      "venue": "8(2):1141–1148",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "R. Marcuzzi, L. Nunes, L. Wiesmann, J. Behley, and C.\nStachniss. Mask-Based Panoptic LiDAR Segmentation for\nAutonomous Driving. 8(2):1141–1148, 2023. 2"
+      }
+    },
+    {
+      "id": "p4-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mc-panda: Mask confidence for panoptic d",
+      "title": "Mc-panda: Mask confidence for panoptic domain adaptation",
+      "authors": "Ivan Martinovi´c, Josip ˇSari´c, and Siniˇsa ˇSegvi´c",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision, page 167–185, 2024",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ivan Martinovi´c, Josip ˇSari´c, and Siniˇsa ˇSegvi´c. Mc-panda:\nMask confidence for panoptic domain adaptation. In Euro-\npean Conference on Computer Vision, page 167–185, 2024."
+      }
+    },
+    {
+      "id": "p4-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "How do images align and complement lidar",
+      "title": "How do images align and complement lidar? towards a harmonized multi-modal 3d panoptic segmentation",
+      "authors": "Yining Pan, Qiongjie Cui, Xulei Yang, and Na Zhao",
+      "year": 2025,
+      "venue": "In Proceedings of the 42st International Conference on Machine Learning",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yining Pan, Qiongjie Cui, Xulei Yang, and Na Zhao. How do\nimages align and complement lidar? towards a harmonized\nmulti-modal 3d panoptic segmentation. In Proceedings of the\n42st International Conference on Machine Learning, 2025.\n1, 2, 3, 4, 6"
+      }
+    },
+    {
+      "id": "p4-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning to adapt sam for segmenting cro",
+      "title": "Learning to adapt sam for segmenting cross-domain point clouds",
+      "authors": "Xidong Peng, Runnan Chen, Feng Qiao, Lingdong Kong, Youquan Liu, Yujing Sun, Tai Wang, Xinge Zhu, and Yuexin Ma",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision, page 54–71",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xidong Peng, Runnan Chen, Feng Qiao, Lingdong Kong,\nYouquan Liu, Yujing Sun, Tai Wang, Xinge Zhu, and Yuexin\nMa.\nLearning to adapt sam for segmenting cross-domain\npoint clouds. In European Conference on Computer Vision,\npage 54–71, 2024. 2"
+      }
+    },
+    {
+      "id": "p4-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning transferable visual models from",
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya Sutskever",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya\nRamesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,\nAmanda Askell, Pamela Mishkin, Jack Clark, Gretchen\nKrueger, and Ilya Sutskever.\nLearning transferable visual\nmodels from natural language supervision, 2021. 6"
+      }
+    },
+    {
+      "id": "p4-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gp-s3net: Graph-based panoptic sparse se",
+      "title": "Gp-s3net: Graph-based panoptic sparse semantic segmentation network",
+      "authors": "Ryan Razani, Ran Cheng, Enxu Li, Ehsan Moeen Taghavi, Yuan Ren, and Bingbing Liu",
+      "year": 2021,
+      "venue": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ryan Razani, Ran Cheng, Enxu Li, Ehsan Moeen Taghavi,\nYuan Ren, and Bingbing Liu. Gp-s3net: Graph-based panop-\ntic sparse semantic segmentation network. 2021 IEEE/CVF\nInternational Conference on Computer Vision (ICCV), pages\n16056–16065, 2021. 2"
+      }
+    },
+    {
+      "id": "p4-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Edaps: Enhanced domain-adaptive panoptic",
+      "title": "Edaps: Enhanced domain-adaptive panoptic segmentation",
+      "authors": "Suman Saha, Lukas Hoyer, Anton Obukhov, Dengxin Dai, and Luc Van Gool",
+      "year": 2023,
+      "venue": "In 2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Suman Saha, Lukas Hoyer, Anton Obukhov, Dengxin Dai,\nand Luc Van Gool.\nEdaps:\nEnhanced domain-adaptive\npanoptic segmentation.\nIn 2023 IEEE/CVF International\nConference on Computer Vision (ICCV), pages 19177–\n19188, 2023. 2"
+      }
+    },
+    {
+      "id": "p4-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cosmix: Compositional semantic mix for d",
+      "title": "Cosmix: Compositional semantic mix for domain adaptation in 3d lidar segmentation",
+      "authors": "Cristiano Saltori, Fabio Galasso, Giuseppe Fiameni, Nicu Sebe, Elisa Ricci, and Fabio Poiesi",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Cristiano Saltori, Fabio Galasso, Giuseppe Fiameni, Nicu\nSebe, Elisa Ricci, and Fabio Poiesi. Cosmix: Compositional\nsemantic mix for domain adaptation in 3d lidar segmenta-\ntion. In European Conference on Computer Vision, pages\n586–602, 2022. 3"
+      }
+    },
+    {
+      "id": "p4-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mm-tta: Multi-modal test-time adaptation",
+      "title": "Mm-tta: Multi-modal test-time adaptation for 3d semantic segmentation",
+      "authors": "Inkyu Shin, Yi-Hsuan Tsai, Bingbing Zhuang, Samuel Schulter, Buyu Liu, Sparsh Garg, In So Kweon, and KukJin Yoon",
+      "year": 2022,
+      "venue": "In 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Inkyu Shin, Yi-Hsuan Tsai, Bingbing Zhuang, Samuel\nSchulter, Buyu Liu, Sparsh Garg, In So Kweon, and Kuk-\nJin Yoon.\nMm-tta: Multi-modal test-time adaptation for\n3d semantic segmentation. In 2022 IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR), pages\n16907–16916. IEEE, 2022. 2, 3"
+      }
+    },
+    {
+      "id": "p4-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "Summit: Source-free adaptation of uni-mo",
+      "title": "Summit: Source-free adaptation of uni-modal models to multi-modal targets",
+      "authors": "Cody Simons, Dripta S. Raychaudhuri, Sk Miraj Ahmed, Suya You, Konstantinos Karydis, and Amit K. RoyChowdhury",
+      "year": 2023,
+      "venue": "In 2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Cody Simons, Dripta S. Raychaudhuri, Sk Miraj Ahmed,\nSuya You,\nKonstantinos Karydis,\nand Amit K. Roy-\nChowdhury. Summit: Source-free adaptation of uni-modal\nmodels to multi-modal targets. In 2023 IEEE/CVF Interna-\ntional Conference on Computer Vision (ICCV), pages 1239–\n1249. IEEE, 2023. 2, 3"
+      }
+    },
+    {
+      "id": "p4-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Efficientlps: Efficient lidar panoptic s",
+      "title": "Efficientlps: Efficient lidar panoptic segmentation",
+      "authors": "Kshitij Sirohi, Rohit Mohan, Daniel Buscher, Wolfram Burgard, and Abhinav Valada",
+      "year": 2021,
+      "venue": "IEEE Transactions on Robotics, 38: 1894–1914",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kshitij Sirohi, Rohit Mohan, Daniel Buscher, Wolfram Bur-\ngard, and Abhinav Valada.\nEfficientlps:\nEfficient lidar\npanoptic segmentation. IEEE Transactions on Robotics, 38:\n1894–1914, 2021. 2"
+      }
+    },
+    {
+      "id": "p4-ref43",
+      "role": "cited",
+      "group": "methods",
+      "label": "Panoptic-fusionnet: Camera-lidar fusion-",
+      "title": "Panoptic-fusionnet: Camera-lidar fusion-based point cloud panoptic segmentation for autonomous driving",
+      "authors": "Hamin Song, Jieun Cho, Jinsu Ha, Jaehyun Park, and Kichun Jo",
+      "year": 2024,
+      "venue": "Expert Syst. Appl., 251(C)",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hamin Song, Jieun Cho, Jinsu Ha, Jaehyun Park, and Kichun\nJo.\nPanoptic-fusionnet: Camera-lidar fusion-based point\ncloud panoptic segmentation for autonomous driving. Ex-\npert Syst. Appl., 251(C), 2024. 1, 2, 6"
+      }
+    },
+    {
+      "id": "p4-ref45",
+      "role": "cited",
+      "group": "methods",
+      "label": "Exploring modality guidance to enhance v",
+      "title": "Exploring modality guidance to enhance vfm-based feature fusion for uda in 3d semantic segmentation",
+      "authors": "Johannes Spoecklberger, Wei Lin, Pedro Hermosilla, Sivan Doveh, Horst Possegger, and M. Mirza",
+      "year": 2025,
+      "venue": "pages 4789–4798",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Johannes Spoecklberger, Wei Lin, Pedro Hermosilla, Sivan\nDoveh, Horst Possegger, and M. Mirza. Exploring modality\nguidance to enhance vfm-based feature fusion for uda in 3d\nsemantic segmentation. pages 4789–4798, 2025. 2"
+      }
+    },
+    {
+      "id": "p4-ref46",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mean teachers are better role models: We",
+      "title": "Mean teachers are better role models: Weight-averaged consistency targets improve semi-supervised deep learning results",
+      "authors": "Antti Tarvainen and Harri Valpola",
+      "year": 2017,
+      "venue": "In Proceedings of the 31st International Conference on Neural Information Processing Systems, page 1195–1204",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Antti Tarvainen and Harri Valpola. Mean teachers are better\nrole models: Weight-averaged consistency targets improve\nsemi-supervised deep learning results. In Proceedings of the\n31st International Conference on Neural Information Pro-\ncessing Systems, page 1195–1204, 2017. 2"
+      }
+    },
+    {
+      "id": "p4-ref47",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Affordbot: 3d fine-grained embodied reas",
+      "title": "Affordbot: 3d fine-grained embodied reasoning via multimodal large language models",
+      "authors": "Xinyi Wang, Xun Yang, Yanlong Xu, Yuchen Wu, Zhen Li, and Na Zhao",
+      "year": 2025,
+      "venue": "In The Thirtyninth Annual Conference on Neural Information Processing Systems",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "Xinyi Wang, Xun Yang, Yanlong Xu, Yuchen Wu, Zhen Li,\nand Na Zhao. Affordbot: 3d fine-grained embodied reason-\ning via multimodal large language models. In The Thirty-\nninth Annual Conference on Neural Information Processing\nSystems, 2025. 1"
+      }
+    },
+    {
+      "id": "p4-ref48",
+      "role": "cited",
+      "group": "methods",
+      "label": "Syn-to-real unsupervised domain adaptati",
+      "title": "Syn-to-real unsupervised domain adaptation for indoor 3d object detection",
+      "authors": "Yunsong Wang, Na Zhao, and Gim Hee Lee",
+      "year": 2024,
+      "venue": "In British Machine Vision Conference",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yunsong Wang, Na Zhao, and Gim Hee Lee. Syn-to-real un-\nsupervised domain adaptation for indoor 3d object detection.\nIn British Machine Vision Conference, 2024. 2"
+      }
+    },
+    {
+      "id": "p4-ref49",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cross-modal unsupervised domain adaptati",
+      "title": "Cross-modal unsupervised domain adaptation for 3d semantic segmentation via bidirectional fusion-then-distillation",
+      "authors": "Yao Wu, Mingwei Xing, Yachao Zhang, Yuan Xie, Jianping Fan, Zhongchao Shi, and Yanyun Qu",
+      "year": 2023,
+      "venue": "In Proceedings of the 31st ACM International Conference on Multimedia, page 490–498",
+      "noteZh": "原论文参考文献 [49]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yao Wu, Mingwei Xing, Yachao Zhang, Yuan Xie, Jianping\nFan, Zhongchao Shi, and Yanyun Qu. Cross-modal unsu-\npervised domain adaptation for 3d semantic segmentation\nvia bidirectional fusion-then-distillation. In Proceedings of\nthe 31st ACM International Conference on Multimedia, page\n490–498, 2023. 2"
+      }
+    },
+    {
+      "id": "p4-ref50",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Unidseg: Unified cross-domain 3d semanti",
+      "title": "Unidseg: Unified cross-domain 3d semantic segmentation via visual foundation models prior",
+      "authors": "Yao Wu, Mingwei Xing, Yachao Zhang, Xiaotong Luo, Yuan Xie, and Yanyun Qu",
+      "year": 2024,
+      "venue": "In Proceedings of the 38th International Conference on Neural In- formation Processing Systems",
+      "noteZh": "原论文参考文献 [50]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yao Wu, Mingwei Xing, Yachao Zhang, Xiaotong Luo, Yuan\nXie, and Yanyun Qu.\nUnidseg: Unified cross-domain 3d\nsemantic segmentation via visual foundation models prior. In\nProceedings of the 38th International Conference on Neural\nIn- formation Processing Systems, 2024. 2, 5, 6, 7"
+      }
+    },
+    {
+      "id": "p4-ref51",
+      "role": "cited",
+      "group": "tools",
+      "label": "Position-Guided Point Cloud Panoptic Seg",
+      "title": "Position-Guided Point Cloud Panoptic Segmentation Transformer",
+      "authors": "Zeqi Xiao, Wenwei Zhang, Tai Wang, Chen Change Loy, Dahua Lin, and Jiangmiao Pang",
+      "year": 2025,
+      "venue": "International Journal of Computer Vision, 133(1):275–290",
+      "noteZh": "原论文参考文献 [51]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zeqi Xiao, Wenwei Zhang, Tai Wang, Chen Change Loy,\nDahua Lin, and Jiangmiao Pang.\nPosition-Guided Point\nCloud Panoptic Segmentation Transformer.\nInternational\nJournal of Computer Vision, 133(1):275–290, 2025. 2, 6"
+      }
+    },
+    {
+      "id": "p4-ref52",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cross-modal contrastive learning for dom",
+      "title": "Cross-modal contrastive learning for domain adaptation in 3d semantic segmentation",
+      "authors": "Bowei Xing, Xianghua Ying, Ruibin Wang, Jinfa Yang, and Taiyan Chen",
+      "year": 2023,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence, 37(3):2974–",
+      "noteZh": "原论文参考文献 [52]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Bowei Xing, Xianghua Ying, Ruibin Wang, Jinfa Yang, and\nTaiyan Chen. Cross-modal contrastive learning for domain\nadaptation in 3d semantic segmentation.\nProceedings of\nthe AAAI Conference on Artificial Intelligence, 37(3):2974–\n2982, 2023. 2"
+      }
+    },
+    {
+      "id": "p4-ref53",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Visual foundation models boost cross-mod",
+      "title": "Visual foundation models boost cross-modal unsupervised domain adaptation for 3d semantic segmentation",
+      "authors": "Jingyi Xu, Weidong Yang, Lingdong Kong, Youquan Liu, Qingyuan Zhou, Rui Zhang, Zhijun Li, Wen-Ming Chen, and Ben Fei",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "原论文参考文献 [53]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jingyi Xu, Weidong Yang, Lingdong Kong, Youquan Liu,\nQingyuan Zhou, Rui Zhang, Zhijun Li, Wen-Ming Chen,\nand Ben Fei. Visual foundation models boost cross-modal\nunsupervised domain adaptation for 3d semantic segmenta-\ntion. IEEE Transactions on Intelligent Transportation Sys-\ntems, pages 1–15, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p4-ref54",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sparse cross-scale attention network for",
+      "title": "Sparse cross-scale attention network for efficient lidar panoptic segmentation",
+      "authors": "Shuangjie Xu, Rui Wan, Maosheng Ye, Xiaoyi Zou, and Tongyi Cao",
+      "year": 2022,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [54]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Shuangjie Xu, Rui Wan, Maosheng Ye, Xiaoyi Zou, and\nTongyi Cao.\nSparse cross-scale attention network for ef-\nficient lidar panoptic segmentation. In Proceedings of the\nAAAI Conference on Artificial Intelligence, pages 2920–\n2928, 2022. 2"
+      }
+    },
+    {
+      "id": "p4-ref55",
+      "role": "cited",
+      "group": "methods",
+      "label": "Aop-net: All-in-one perception network f",
+      "title": "Aop-net: All-in-one perception network for lidar-based joint 3d object detection and panoptic segmentation",
+      "authors": "Yixuan Xu, Hamidreza Fazlali, Yuan Ren, and Bingbing Liu",
+      "year": 2023,
+      "venue": "In 2023 IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原论文参考文献 [55]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yixuan Xu, Hamidreza Fazlali, Yuan Ren, and Bingbing Liu.\nAop-net: All-in-one perception network for lidar-based joint\n3d object detection and panoptic segmentation. In 2023 IEEE\nIntelligent Vehicles Symposium (IV), pages 1–7, 2023. 2"
+      }
+    },
+    {
+      "id": "p4-ref56",
+      "role": "cited",
+      "group": "methods",
+      "label": "4d panoptic scene graph generation",
+      "title": "4d panoptic scene graph generation",
+      "authors": "Jingkang Yang, Jun Cen, Wenxuan Peng, Shuai Liu, Fangzhou Hong, Xiangtai Li, Kaiyang Zhou, Qifeng Chen, and Ziwei Liu",
+      "year": 2023,
+      "venue": "In Proceedings of the 37th International Conference on Neural Information Processing Systems",
+      "noteZh": "原论文参考文献 [56]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jingkang Yang, Jun Cen, Wenxuan Peng, Shuai Liu,\nFangzhou Hong, Xiangtai Li, Kaiyang Zhou, Qifeng Chen,\nand Ziwei Liu. 4d panoptic scene graph generation. In Pro-\nceedings of the 37th International Conference on Neural In-\nformation Processing Systems, 2023. 1"
+      }
+    },
+    {
+      "id": "p4-ref57",
+      "role": "cited",
+      "group": "methods",
+      "label": "Micdrop: Masking image and depth feature",
+      "title": "Micdrop: Masking image and depth features via complementary dropout for domainadaptive semantic segmentation",
+      "authors": "Linyan Yang, Lukas Hoyer, Mark Weber, Tobias Fischer, Dengxin Dai, Laura Leal-Taix´e, Marc Pollefeys, Daniel Cremers, and Luc Van Gool",
+      "year": 2025,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [57]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Linyan Yang, Lukas Hoyer, Mark Weber, Tobias Fischer,\nDengxin Dai, Laura Leal-Taix´e, Marc Pollefeys, Daniel\nCremers, and Luc Van Gool.\nMicdrop: Masking image\nand depth features via complementary dropout for domain-\nadaptive semantic segmentation. In European Conference on\nComputer Vision, pages 329–346. 2025. 2, 4"
+      }
+    },
+    {
+      "id": "p4-ref58",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sam-guided pseudo label enhancement for ",
+      "title": "Sam-guided pseudo label enhancement for multi-modal 3d semantic segmentation",
+      "authors": "Mingyu Yang, Jitong Lu, and Hun-Seok Kim",
+      "year": 2025,
+      "venue": "pages 11133–11140",
+      "noteZh": "原论文参考文献 [58]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Mingyu Yang, Jitong Lu, and Hun-Seok Kim. Sam-guided\npseudo label enhancement for multi-modal 3d semantic seg-\nmentation. pages 11133–11140, 2025. 3"
+      }
+    },
+    {
+      "id": "p4-ref59",
+      "role": "cited",
+      "group": "methods",
+      "label": "Lidarmultinet: towards a unified multi-t",
+      "title": "Lidarmultinet: towards a unified multi-task network for lidar perception",
+      "authors": "Dongqiangzi Ye, Zixiang Zhou, Weijia Chen, Yufei Xie, Yu Wang, Panqu Wang, and Hassan Foroosh",
+      "year": 2023,
+      "venue": "In Proceedings of the Thirty-Seventh AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [59]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Dongqiangzi Ye, Zixiang Zhou, Weijia Chen, Yufei Xie, Yu\nWang, Panqu Wang, and Hassan Foroosh. Lidarmultinet: to-\nwards a unified multi-task network for lidar perception. In\nProceedings of the Thirty-Seventh AAAI Conference on Arti-\nficial Intelligence, 2023. 2"
+      }
+    },
+    {
+      "id": "p4-ref60",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mx2m: Masked cross-modality modeling in ",
+      "title": "Mx2m: Masked cross-modality modeling in domain adaptation for 3d semantic segmentation",
+      "authors": "Boxiang Zhang, Zunran Wang, Yonggen Ling, Yuanyuan Guan, Shenghao Zhang, and Wenhui Li",
+      "year": 2023,
+      "venue": "In Proceedings of the Thirty-Seventh AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [60]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Boxiang Zhang, Zunran Wang, Yonggen Ling, Yuanyuan\nGuan, Shenghao Zhang, and Wenhui Li. Mx2m: Masked\ncross-modality modeling in domain adaptation for 3d se-\nmantic segmentation. In Proceedings of the Thirty-Seventh\nAAAI Conference on Artificial Intelligence, pages 3401–\n3409, 2023. 2, 4"
+      }
+    },
+    {
+      "id": "p4-ref61",
+      "role": "cited",
+      "group": "methods",
+      "label": "Self-supervised exclusive learning for 3",
+      "title": "Self-supervised exclusive learning for 3d segmentation with cross-modal unsupervised domain adaptation",
+      "authors": "Yachao Zhang, Miaoyu Li, Yuan Xie, Cuihua Li, Cong Wang, Zhizhong Zhang, and Yanyun Qu",
+      "year": 2022,
+      "venue": "In Proceedings of the 30th ACM International Conference on Multimedia, page 3338–3346",
+      "noteZh": "原论文参考文献 [61]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yachao Zhang, Miaoyu Li, Yuan Xie, Cuihua Li, Cong\nWang, Zhizhong Zhang, and Yanyun Qu. Self-supervised ex-\nclusive learning for 3d segmentation with cross-modal unsu-\npervised domain adaptation. In Proceedings of the 30th ACM\nInternational Conference on Multimedia, page 3338–3346,\n2022. 2"
+      }
+    },
+    {
+      "id": "p4-ref63",
+      "role": "cited",
+      "group": "methods",
+      "label": "Lidar-camera panoptic segmentation via g",
+      "title": "Lidar-camera panoptic segmentation via geometry-consistent and semantic-aware alignment",
+      "authors": "Zhiwei Zhang, Zhizhong Zhang, Qian Yu, Ran Yi, Yuan Xie, and Lizhuang Ma",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "原论文参考文献 [63]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zhiwei Zhang, Zhizhong Zhang, Qian Yu, Ran Yi, Yuan\nXie, and Lizhuang Ma. Lidar-camera panoptic segmenta-\ntion via geometry-consistent and semantic-aware alignment.\nIn Proceedings of the IEEE/CVF International Conference\non Computer Vision (ICCV), pages 3662–3671, 2023. 1, 2, 6"
+      }
+    },
+    {
+      "id": "p4-ref64",
+      "role": "cited",
+      "group": "methods",
+      "label": "Secov2: Semantic connectivity-driven pse",
+      "title": "Secov2: Semantic connectivity-driven pseudo-labeling for robust cross-domain semantic segmentation",
+      "authors": "Dong Zhao, Qi Zang, Nan Pu, Shuang Wang, Nicu Sebe, and Zhun Zhong",
+      "year": 2025,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 47(11):10378–10395",
+      "noteZh": "原论文参考文献 [64]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Dong Zhao, Qi Zang, Nan Pu, Shuang Wang, Nicu Sebe,\nand Zhun Zhong.\nSecov2: Semantic connectivity-driven\npseudo-labeling for robust cross-domain semantic segmen-\ntation. IEEE Transactions on Pattern Analysis and Machine\nIntelligence, 47(11):10378–10395, 2025. 3"
+      }
+    },
+    {
+      "id": "p4-ref65",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sess: Selfensembling semi-supervised 3d ",
+      "title": "Sess: Selfensembling semi-supervised 3d object detection",
+      "authors": "Na Zhao, Tat-Seng Chua, and Gim Hee Lee",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [65]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Na Zhao, Tat-Seng Chua, and Gim Hee Lee. Sess: Self-\nensembling semi-supervised 3d object detection. In Proceed-\nings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 11079–11087, 2020. 3"
+      }
+    },
+    {
+      "id": "p4-ref66",
+      "role": "cited",
+      "group": "methods",
+      "label": "PanopticPolarNet: Proposal-free LiDAR Po",
+      "title": "PanopticPolarNet: Proposal-free LiDAR Point Cloud Panoptic Segmentation",
+      "authors": "Zixiang Zhou, Yang Zhang, and Hassan Foroosh",
+      "year": 2021,
+      "venue": "In 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [66]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zixiang Zhou, Yang Zhang, and Hassan Foroosh. Panoptic-\nPolarNet: Proposal-free LiDAR Point Cloud Panoptic Seg-\nmentation . In 2021 IEEE/CVF Conference on Computer Vi-\nsion and Pattern Recognition (CVPR), pages 13189–13198,\n2021. 2, 6"
+      }
+    },
+    {
+      "id": "p4-ref67",
+      "role": "cited",
+      "group": "methods",
+      "label": "Segment everything everywhere all at onc",
+      "title": "Segment everything everywhere all at once",
+      "authors": "Xueyan Zou, Jianwei Yang, Hao Zhang, Feng Li, Linjie Li, Jianfeng Wang, Lijuan Wang, Jianfeng Gao, and Yong Jae Lee",
+      "year": 2023,
+      "venue": "In Proceedings of the 37th International Conference on Neural Information Processing Systems",
+      "noteZh": "原论文参考文献 [67]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xueyan Zou, Jianwei Yang, Hao Zhang, Feng Li, Linjie Li,\nJianfeng Wang, Lijuan Wang, Jianfeng Gao, and Yong Jae\nLee. Segment everything everywhere all at once. In Pro-\nceedings of the 37th International Conference on Neural In-\nformation Processing Systems, 2023. 3"
+      }
+    },
+    {
+      "id": "p4-ref68",
+      "role": "cited",
+      "group": "methods",
+      "label": "Collaborative tree search for enhancing ",
+      "title": "Collaborative tree search for enhancing embodied multi-agent collaboration",
+      "authors": "Lizheng Zu, Lin Lin, Song Fu, Na Zhao, and Pan Zhou",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [68]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Lizheng Zu, Lin Lin, Song Fu, Na Zhao, and Pan Zhou. Col-\nlaborative tree search for enhancing embodied multi-agent\ncollaboration. In Proceedings of the Computer Vision and\nPattern Recognition Conference, pages 29513–29522, 2025."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入63/68条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+    "totalReferences": 68,
+    "includedReferences": 63
+  },
+  "omissions": [
+    {
+      "reference": 16,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Lukas Hoyer, Dengxin Dai, Haoran Wang, and Luc Van\nGool. Mic: Masked image consistency for context-enhanced\ndomain adaptation. 2, 4"
+      }
+    },
+    {
+      "reference": 27,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhenyu Li, Zehui Chen, Ang Li, Liangji Fang, Qinhong\nJiang, Xianming Liu, and Junjun Jiang. Unsupervised do-\nmain adaptation for monocular 3d object detection via self-\ntraining. In European Conference on Computer Vision, pages\n245–262. 4"
+      }
+    },
+    {
+      "reference": 28,
+      "reason": "作者、题名或年份边界未能可靠解析",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhengyin Liang, Hui Yin, Min Liang, Qianqian Du, Ying\nYang, and Hua Huang. Unidxmd: Towards unified represen-\ntation for cross-modal unsupervised domain adaptation in 3d\nsemantic segmentation. In Proceedings of the IEEE/CVF In-\nternational Conference on Computer Vision, pages 20346–\n20356. 2"
+      }
+    },
+    {
+      "reference": 44,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Johannes Spoecklberger, Wei Lin, Pedro Hermosilla, Sivan\nDoveh, Horst Possegger, and M. Jehanzeb Mirza. Explor-\ning modality guidance to enhance vfm-based feature fusion\nfor uda in 3d semantic segmentation.\nIn Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 4798–4807. 2"
+      }
+    },
+    {
+      "reference": 62,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zhanwei Zhang, Minghao Chen, Shuai Xiao, Liang Peng,\nHengjia Li, Binbin Lin, Ping Li, Wenxiao Wang, Boxi Wu,\nand Deng Cai. Pseudo label refinery for unsupervised do-\nmain adaptation on cross-dataset 3d object detection. In Pro-\nceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition, pages 15291–15300. 2"
+      }
+    }
+  ],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

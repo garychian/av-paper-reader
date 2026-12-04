@@ -1,0 +1,57 @@
+      visual forecasting and planning with world model for au-           Proceedings of the IEEE/CVF International Conference on
+     tonomous driving.  In Proceedings of the IEEE/CVF Con-         Computer Vision, pages 3836–3847, 2023. 3, 6
+     ference on Computer Vision and Pattern Recognition, pages      [63] Guosheng  Zhao,  Xiaofeng Wang,  Zheng  Zhu,  Xinze
+     14749–14759, 2024. 2, 3, 5, 1                                   Chen, Guan Huang,  Xiaoyi Bao, and Xingang Wang.
+[52] Zhouxia Wang, Ziyang Yuan, Xintao Wang, Yaowei Li,           Drivedreamer-2: Llm-enhanced world models for diverse
+     Tianshui Chen, Menghan Xia, Ping Luo, and Ying Shan.            driving video generation. arXiv preprint arXiv:2403.06845,
+     Motionctrl: A unified and flexible motion controller for           2024. 2, 3, 4, 5, 6, 1
+     video generation. In ACM SIGGRAPH 2024 Conference Pa-      [64] Xuanlei Zhao, Xiaolong Jin, Kai Wang, and Yang You.
+      pers, pages 1–11, 2024. 2                                          Real-time video generation with pyramid attention broad-
+[53] Benjamin Wilson, William Qi, Tanmay Agarwal, John             cast. arXiv preprint arXiv:2408.12588, 2024. 2
+     Lambert,  Jagjeet  Singh,  Siddhesh Khandelwal, Bowen      [65] Brady Zhou and Philipp Kr¨ahenb¨uhl. Cross-view transform-
+     Pan, Ratnesh Kumar, Andrew Hartnett, Jhony Kaesemodel            ers for real-time map-view semantic segmentation. In Pro-
+     Pontes, et al.  Argoverse 2: Next generation datasets for           ceedings of the IEEE/CVF conference on computer vision
+      self-driving perception and forecasting.   arXiv preprint         and pattern recognition, pages 13760–13769, 2022. 5
+     arXiv:2301.00493, 2023. 5                                      [66] Shenhao Zhu, Junming Leo Chen, Zuozhuo Dai, Qingkun
+[54] Chenfei Wu, Lun Huang, Qianxi Zhang, Binyang Li, Lei Ji,           Su, Yinghui Xu, Xun Cao, Yao Yao, Hao Zhu, and Siyu
+    Fan Yang, Guillermo Sapiro, and Nan Duan. Godiva: Gen-          Zhu.  Champ:  Controllable and consistent human image
+      erating open-domain videos from natural descriptions. arXiv           animation with 3d parametric guidance.   arXiv preprint
+     preprint arXiv:2104.14806, 2021. 2                                 arXiv:2403.14781, 2024. 2
+[55] Chenfei Wu, Jian Liang, Lei Ji, Fan Yang, Yuejian Fang,
+     Daxin Jiang, and Nan Duan.  N¨uwa: Visual synthesis pre-
+      training for neural visual world creation. In European con-
+     ference on computer vision, pages 720–736. Springer, 2022.
+    2
+[56] Jay Zhangjie Wu, Yixiao Ge, Xintao Wang, Stan Weixian
+      Lei, Yuchao Gu, Yufei Shi, Wynne Hsu, Ying Shan, Xiaohu
+     Qie, and Mike Zheng Shou. Tune-a-video: One-shot tuning
+     of image diffusion models for text-to-video generation.  In
+     Proceedings of the IEEE/CVF International Conference on
+    Computer Vision, pages 7623–7633, 2023. 2
+[57] Wilson Yan, Yunzhi Zhang, Pieter Abbeel, and Aravind
+      Srinivas. Videogpt: Video generation using vq-vae and trans-
+     formers. arXiv preprint arXiv:2104.10157, 2021. 2
+[58] Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li,
+    Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo,
+      et al. Generalized predictive model for autonomous driving.
+     In Proceedings of the IEEE/CVF Conference on Computer
+     Vision and Pattern Recognition, pages 14662–14672, 2024.
+      2, 5
+[59] Zhenpei Yang, Yuning Chai, Dragomir Anguelov, Yin Zhou,
+     Pei Sun, Dumitru Erhan, Sean Rafferty, and Henrik Kret-
+     zschmar.  Surfelgan: Synthesizing realistic sensor data for
+     autonomous driving. In Proceedings of the IEEE/CVF Con-
+     ference on Computer Vision and Pattern Recognition, pages
+     11118–11127, 2020. 2
+[60] Hangjie Yuan, Shiwei Zhang, Xiang Wang, Yujie Wei, Tao
+     Feng, Yining Pan, Yingya Zhang, Ziwei Liu, Samuel Al-
+      banie, and Dong Ni.  Instructvideo: instructing video dif-
+     fusion models with human feedback.  In Proceedings of
+     the IEEE/CVF Conference on Computer Vision and Pattern
+     Recognition, pages 6463–6474, 2024. 2
+[61] Ekim Yurtsever, Jacob Lambert, Alexander Carballo, and
+    Kazuya Takeda. A survey of autonomous driving: Common
+      practices and emerging technologies. IEEE access, 8:58443–
+     58469, 2020. 2
+[62] Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. Adding
+     conditional control to text-to-image diffusion models.  In

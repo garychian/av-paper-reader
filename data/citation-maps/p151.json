@@ -1,0 +1,514 @@
+{
+  "paperId": "p151",
+  "title": "Seeking to Collide: Online Safety-Critical Scenario Generation for Autonomous Driving with Retrieval Augmented Large Language Models",
+  "titleZh": "主动寻找碰撞：用检索增强大语言模型在线生成自动驾驶安全关键场景",
+  "authors": "Yuewen Mei, Tong Nie, Jian Sun, Ye Tian",
+  "venue": "ITSC 2025",
+  "absUrl": "https://arxiv.org/abs/2505.00972",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p151",
+      "role": "center",
+      "label": "Seeking to Collide",
+      "title": "Seeking to Collide: Online Safety-Critical Scenario Generation for Autonomous Driving with Retrieval Augmented Large Language Models",
+      "authors": "Yuewen Mei, Tong Nie, Jian Sun, Ye Tian",
+      "year": 2025,
+      "venue": "ITSC 2025",
+      "libraryId": "p151",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Seeking to Collide: Online Safety-Critical Scenario\nGeneration for Autonomous Driving with Retrieval\nAugmented Large Language Models\nYuewen Mei\nDept. of Traf. Eng.\nTongji University\nShanghai, China\nmeiyuewen@tongji.edu.cn\nTong Nie\nDept. of Civ. & Envir. Eng.\nThe Hong Kong Polytechnic University\nHong Kong SAR, China\ntong.nie@connect.polyu.hk\nJian Sun\nDept. of Traf. Eng.\nTongji University\nShanghai, China\nsunjian@tongji.edu.cn\nYe Tian\nDept. of Traf. Eng.\nTongji University\nShanghai, China\ntianye@tongji.edu.cn\nAbstract—Simulation-based testing is crucial for validating\nautonomous vehicles (AVs), yet existing scenario generation\nmethods either overfit to common driving patterns or operate\nin an offline, non-interactive manner that fails to expose rare,\nsafety-critical corner cases. In this paper, we introduce an online,\nretrieval-augmented Large Language Models (LLMs) framework\nfor generating safety-critical driving scenarios. Our method first\nemploys an LLM-based behavior analyzer to infer the most\ndangerous intent of the background vehicle from the observed\nstate, then queries additional LLM agents to synthesize feasi-\nble adversarial trajectories. To mitigate catastrophic forgetting\nand accelerate adaptation, we augment the framework with\na dynamic memorization and retrieval bank of intent-planner\npairs, automatically expanding its behavioral library when novel\nintents arise. Evaluations using the Waymo Open Motion Dataset\ndemonstrate that our model reduces the mean minimum time-\nto-collision from 1.62 to 1.08 s and incurs a 75% collision rate,\nsubstantially outperforming baselines.\nIndex Terms—Safety-critical Scenario Generation, Large Lan-\nguage Models, Autonomous Driving, Retrieval Augmented Gen-\neration, Memory Mechanism\nI. INTRODUCTION\nSimulations are indispensable for developing and testing\nautonomous vehicles (AVs), as real-world on-road testing\ncannot feasibly encounter the vast space of possible driving\nconditions. A central challenge is to generate realistic and\ndiverse traffic scenarios that capture complex multi-agent\ninteractions. Early simulators used rule-based or handcrafted\nmodels, but these lack human-like variability [1]. Data-driven\nmethods such as the imitation learning (IL) from driving logs\n[2] or generative models [3] have become popular to model\nagent behaviors more faithfully. However, such approaches\noften overfit the naturalistic driving distribution: they tend to\nreproduce common traffic patterns while rare or adversarial\nevents are underrepresented. For example, IL methods typi-\ncally learn a policy to reconstruct the realistic behaviors using\nground truth trajectories as supervision. Likewise, generative\ntechniques such as GANs or diffusion can synthesize new\n*Research supported by the National Natural Science Foundation of China\nunder Grants [524B2164, 52125208, 52422215].\n†Corresponding author: Tong Nie (tong.nie@connect.polyu.hk).\nscenarios, but their outputs remain anchored to the training\ndistribution [4]. In practice, this means safety-critical corner\ncases, i.e., the long tail of rare events are often overlooked,\nleaving AVs untested on precisely the situations they must\neventually handle.\nChallenge 1: Online Adaptation\nChallenge 2: OOD Generalization\nInteractivity in Safety-critical Scenario Generation\nOFFLINE\nHistory / Replay trajectory\nPertubation\nReplay trajectory\nReal trajectory\nONLINE\nGeneralizability of Learned Adversarial Priors\nExisting Methods\nTrained models\nTraining distribution\nFixed \nbehavior \ntype\nTest distribution\nOOD\nOurs\nRAG adapts to chaning distributions\nBehavior Library\n...\nUpdated Library\n...\nHistory & Future trajectory\nPrediction\n&\nPertubation\nFig. 1. Challenges of interactive safety-critical scenario generation. This\npaper highlights two basic challenges in safety-critical scenario generation:\n(1) online adaptation, where adversarial priors must interact with an agent’s\nevolving behaviors in the future, and (2) out-of-distribution (OOD) generaliza-\ntion, where learned priors must remain effective under novel test distributions.\nExisting offline methods only perturb historical trajectories under a fixed\nbehavior distribution. Our proposed framework generates scenarios in online\nand continually updates safety-critical behavior library using LLMs.\nTo alleviate the “curse of rarity” issue [5] of safety-critical\nscenario generation, recent studies have developed adversarial\nmethods to intentionally generate such scenarios [6]–[13].\nHowever, existing approaches largely focus on complex opti-\nmization processes, which are often computationally intensive\narXiv:2505.00972v2  [cs.AI]  15 Jul 2025\n"
+      }
+    },
+    {
+      "title": "Data-driven traffic simulation: A comprehensive review",
+      "authors": "D. Chen, M. Zhu, H. Yang, X. Wang, and Y. Wang",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[1] D. Chen, M. Zhu, H. Yang, X. Wang, and Y. Wang, “Data-driven traffic\nsimulation: A comprehensive review,” IEEE Transactions on Intelligent\nVehicles, 2024."
+      },
+      "id": "p151-ref-1",
+      "role": "cited",
+      "label": "Data-driven traffic simulation",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Trafficgen: Learning to generate diverse and realistic traffic scenarios",
+      "authors": "L. Feng, Q. Li, Z. Peng, S. Tan, and B. Zhou",
+      "year": 2023,
+      "venue": "in",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[2] L. Feng, Q. Li, Z. Peng, S. Tan, and B. Zhou, “Trafficgen: Learning to\ngenerate diverse and realistic traffic scenarios,” in 2023 IEEE interna-\ntional conference on robotics and automation (ICRA).\nIEEE, 2023, pp.\n3567–3575."
+      },
+      "id": "p151-ref-2",
+      "role": "cited",
+      "label": "Trafficgen",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scenario diffusion: Controllable driving scenario generation with diffusion",
+      "authors": "E. Pronovost, M. R. Ganesina, N. Hendy, Z. Wang, A. Morales, K. Wang, and N. Roy",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems, vol. 36",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[3] E. Pronovost, M. R. Ganesina, N. Hendy, Z. Wang, A. Morales,\nK. Wang, and N. Roy, “Scenario diffusion: Controllable driving scenario\ngeneration with diffusion,” Advances in Neural Information Processing\nSystems, vol. 36, pp. 68 873–68 894, 2023."
+      },
+      "id": "p151-ref-3",
+      "role": "cited",
+      "label": "Scenario diffusion",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey on safety-critical driving scenario generation—a methodological perspective",
+      "authors": "W. Ding, C. Xu, M. Arief, H. Lin, B. Li, and D. Zhao",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 24, no. 7",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[4] W. Ding, C. Xu, M. Arief, H. Lin, B. Li, and D. Zhao, “A survey on\nsafety-critical driving scenario generation—a methodological perspec-\ntive,” IEEE Transactions on Intelligent Transportation Systems, vol. 24,\nno. 7, pp. 6971–6988, 2023."
+      },
+      "id": "p151-ref-4",
+      "role": "cited",
+      "label": "A survey on safety-critical driving scenario generation—a methodological perspec",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Curse of rarity for autonomous vehicles",
+      "authors": "H. X. Liu and S. Feng",
+      "year": 2024,
+      "venue": "nature communications, vol. 15, no. 1, p. 4808",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[5] H. X. Liu and S. Feng, “Curse of rarity for autonomous vehicles,” nature\ncommunications, vol. 15, no. 1, p. 4808, 2024."
+      },
+      "id": "p151-ref-5",
+      "role": "cited",
+      "label": "Curse of rarity for autonomous vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning to collide: An adaptive safety-critical scenarios generating method",
+      "authors": "W. Ding, B. Chen, M. Xu, and D. Zhao",
+      "year": 2020,
+      "venue": "in",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[6] W. Ding, B. Chen, M. Xu, and D. Zhao, “Learning to collide: An\nadaptive safety-critical scenarios generating method,” in 2020 IEEE/RSJ\nInternational Conference on Intelligent Robots and Systems (IROS).\nIEEE, 2020, pp. 2243–2250."
+      },
+      "id": "p151-ref-6",
+      "role": "cited",
+      "label": "Learning to collide",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Advsim: Generating safety-critical scenarios for selfdriving vehicles",
+      "authors": "J. Wang, A. Pun, J. Tu, S. Manivasagam, A. Sadat, S. Casas, M. Ren, and R. Urtasun",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[7] J. Wang, A. Pun, J. Tu, S. Manivasagam, A. Sadat, S. Casas, M. Ren,\nand R. Urtasun, “Advsim: Generating safety-critical scenarios for self-\ndriving vehicles,” in Proceedings of the IEEE/CVF Conference on\nComputer Vision and Pattern Recognition, 2021, pp. 9909–9918."
+      },
+      "id": "p151-ref-7",
+      "role": "cited",
+      "label": "Advsim",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Generating useful accident-prone driving scenarios via a learned traffic prior",
+      "authors": "D. Rempe, J. Philion, L. J. Guibas, S. Fidler, and O. Litany",
+      "year": 2022,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[8] D. Rempe, J. Philion, L. J. Guibas, S. Fidler, and O. Litany, “Generating\nuseful accident-prone driving scenarios via a learned traffic prior,” in\nProceedings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, 2022, pp. 17 305–17 315."
+      },
+      "id": "p151-ref-8",
+      "role": "cited",
+      "label": "Generating useful accident-prone driving scenarios via a learned traffic prior",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cat: Closed-loop adversarial training for safe end-to-end driving",
+      "authors": "L. Zhang, Z. Peng, Q. Li, and B. Zhou",
+      "year": 2023,
+      "venue": "in Conference on Robot Learning. PMLR",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[9] L. Zhang, Z. Peng, Q. Li, and B. Zhou, “Cat: Closed-loop adversarial\ntraining for safe end-to-end driving,” in Conference on Robot Learning.\nPMLR, 2023, pp. 2357–2372."
+      },
+      "id": "p151-ref-9",
+      "role": "cited",
+      "label": "Cat",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adversarial safety-critical scenario generation using naturalistic human driving priors",
+      "authors": "K. Hao, W. Cui, Y. Luo, L. Xie, Y. Bai, J. Yang, S. Yan, Y. Pan, and Z. Yang",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[10] K. Hao, W. Cui, Y. Luo, L. Xie, Y. Bai, J. Yang, S. Yan, Y. Pan,\nand Z. Yang, “Adversarial safety-critical scenario generation using\nnaturalistic human driving priors,” IEEE Transactions on Intelligent\nVehicles, 2023."
+      },
+      "id": "p151-ref-10",
+      "role": "cited",
+      "label": "Adversarial safety-critical scenario generation using naturalistic human driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bayesian fault injection safety testing for highly automated vehicles with uncertainty",
+      "authors": "Y. Mei, T. Nie, J. Sun, and Y. Tian",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles, vol. 9, no. 12",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[11] Y. Mei, T. Nie, J. Sun, and Y. Tian, “Bayesian fault injection safety test-\ning for highly automated vehicles with uncertainty,” IEEE Transactions\non Intelligent Vehicles, vol. 9, no. 12, pp. 7660–7674, 2024."
+      },
+      "id": "p151-ref-11",
+      "role": "cited",
+      "label": "Bayesian fault injection safety testing for highly automated vehicles with uncer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Seal: Towards safe autonomous driving via skill-enabled adversary learning for closed-loop scenario generation",
+      "authors": "B. Stoler, I. Navarro, J. Francis, and J. Oh",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.10320",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[12] B. Stoler, I. Navarro, J. Francis, and J. Oh, “Seal: Towards safe\nautonomous driving via skill-enabled adversary learning for closed-loop\nscenario generation,” arXiv preprint arXiv:2409.10320, 2024."
+      },
+      "id": "p151-ref-12",
+      "role": "cited",
+      "label": "Seal",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Llm-attacker: Enhancing closedloop adversarial scenario generation for autonomous driving with large language models",
+      "authors": "Y. Mei, T. Nie, J. Sun, and Y. Tian",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[13] Y. Mei, T. Nie, J. Sun, and Y. Tian, “Llm-attacker: Enhancing closed-\nloop adversarial scenario generation for autonomous driving with large\nlanguage models,” IEEE Transactions on Intelligent Transportation\nSystems, pp. 1–9, 2025."
+      },
+      "id": "p151-ref-13",
+      "role": "cited",
+      "label": "Llm-attacker",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Llmscenario: Large language model driven scenario generation",
+      "authors": "C. Chang, S. Wang, J. Zhang, J. Ge, and L. Li",
+      "year": 2024,
+      "venue": "IEEE Transactions on Systems, Man, and Cybernetics: Systems",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[14] C. Chang, S. Wang, J. Zhang, J. Ge, and L. Li, “Llmscenario: Large\nlanguage model driven scenario generation,” IEEE Transactions on\nSystems, Man, and Cybernetics: Systems, 2024."
+      },
+      "id": "p151-ref-14",
+      "role": "cited",
+      "label": "Llmscenario",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Exploring the roles of large language models in reshaping transportation systems: A survey, framework, and roadmap",
+      "authors": "T. Nie, J. Sun, and W. Ma",
+      "year": 2025,
+      "venue": "Artificial Intelligence for Transportation, vol. 1, p. 100003",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[15] T. Nie, J. Sun, and W. Ma, “Exploring the roles of large language\nmodels in reshaping transportation systems: A survey, framework, and\nroadmap,” Artificial Intelligence for Transportation, vol. 1, p. 100003,\n2025."
+      },
+      "id": "p151-ref-15",
+      "role": "cited",
+      "label": "Exploring the roles of large language models in reshaping transportation systems",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Chatscene: Knowledge-enabled safetycritical scenario generation for autonomous vehicles",
+      "authors": "J. Zhang, C. Xu, and B. Li",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[16] J. Zhang, C. Xu, and B. Li, “Chatscene: Knowledge-enabled safety-\ncritical scenario generation for autonomous vehicles,” in Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern Recognition,\n2024, pp. 15 459–15 469."
+      },
+      "id": "p151-ref-16",
+      "role": "cited",
+      "label": "Chatscene",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Goose: Goal-conditioned reinforcement learning for safety-critical scenario generation",
+      "authors": "J. Ransiek, J. Plaum, J. Langner, and E. Sax",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.03870",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[17] J. Ransiek, J. Plaum, J. Langner, and E. Sax, “Goose: Goal-conditioned\nreinforcement learning for safety-critical scenario generation,” arXiv\npreprint arXiv:2406.03870, 2024."
+      },
+      "id": "p151-ref-17",
+      "role": "cited",
+      "label": "Goose",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scenegen: Learning to generate realistic traffic scenes",
+      "authors": "S. Tan, K. Wong, S. Wang, S. Manivasagam, M. Ren, and R. Urtasun",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[18] S. Tan, K. Wong, S. Wang, S. Manivasagam, M. Ren, and R. Urtasun,\n“Scenegen: Learning to generate realistic traffic scenes,” in Proceedings\nof the IEEE/CVF Conference on Computer Vision and Pattern Recogni-\ntion, 2021, pp. 892–901."
+      },
+      "id": "p151-ref-18",
+      "role": "cited",
+      "label": "Scenegen",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Trajgail: Generating urban vehicle trajectories using generative adversarial imitation learning",
+      "authors": "S. Choi, J. Kim, and H. Yeo",
+      "year": 2021,
+      "venue": "Transportation Research Part C: Emerging Technologies, vol. 128, p. 103091",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[19] S. Choi, J. Kim, and H. Yeo, “Trajgail: Generating urban vehicle tra-\njectories using generative adversarial imitation learning,” Transportation\nResearch Part C: Emerging Technologies, vol. 128, p. 103091, 2021."
+      },
+      "id": "p151-ref-19",
+      "role": "cited",
+      "label": "Trajgail",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vehicle lane-changing scenario generation using time-series generative adversarial networks with an adaptative parameter optimization strategy",
+      "authors": "Y. Li, F. Zeng, C. Han, and S. Feng",
+      "year": 2024,
+      "venue": "Accident Analysis & Prevention, vol. 205, p. 107667",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[20] Y. Li, F. Zeng, C. Han, and S. Feng, “Vehicle lane-changing scenario\ngeneration using time-series generative adversarial networks with an\nadaptative parameter optimization strategy,” Accident Analysis & Pre-\nvention, vol. 205, p. 107667, 2024."
+      },
+      "id": "p151-ref-20",
+      "role": "cited",
+      "label": "Vehicle lane-changing scenario generation using time-series generative adversari",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Diffscene: Diffusionbased safety-critical scenario generation for autonomous vehicles",
+      "authors": "C. Xu, A. Petiushko, D. Zhao, and B. Li",
+      "year": 2025,
+      "venue": "in Proceedings of the AAAI Conference on Artificial Intelligence, vol. 39, no. 8",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[21] C. Xu, A. Petiushko, D. Zhao, and B. Li, “Diffscene: Diffusion-\nbased safety-critical scenario generation for autonomous vehicles,” in\nProceedings of the AAAI Conference on Artificial Intelligence, vol. 39,\nno. 8, 2025, pp. 8797–8805."
+      },
+      "id": "p151-ref-21",
+      "role": "cited",
+      "label": "Diffscene",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multimodal large language model driven scenario testing for autonomous vehicles",
+      "authors": "Q. Lu, X. Wang, Y. Jiang, G. Zhao, M. Ma, and S. Feng",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.06450",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[22] Q. Lu, X. Wang, Y. Jiang, G. Zhao, M. Ma, and S. Feng, “Multimodal\nlarge language model driven scenario testing for autonomous vehicles,”\narXiv preprint arXiv:2409.06450, 2024."
+      },
+      "id": "p151-ref-22",
+      "role": "cited",
+      "label": "Multimodal large language model driven scenario testing for autonomous vehicles",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Realgen: Retrieval augmented generation for controllable traffic scenarios",
+      "authors": "W. Ding, Y. Cao, D. Zhao, C. Xiao, and M. Pavone",
+      "year": 2024,
+      "venue": "in European Conference on Computer Vision. Springer",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[23] W. Ding, Y. Cao, D. Zhao, C. Xiao, and M. Pavone, “Realgen: Retrieval\naugmented generation for controllable traffic scenarios,” in European\nConference on Computer Vision.\nSpringer, 2024, pp. 93–110."
+      },
+      "id": "p151-ref-23",
+      "role": "cited",
+      "label": "Realgen",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Spatialvlm: Endowing vision-language models with spatial reasoning capabilities",
+      "authors": "B. Chen, Z. Xu, S. Kirmani, B. Ichter, D. Sadigh, L. Guibas, and F. Xia",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[24] B. Chen, Z. Xu, S. Kirmani, B. Ichter, D. Sadigh, L. Guibas, and F. Xia,\n“Spatialvlm: Endowing vision-language models with spatial reasoning\ncapabilities,” in Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, 2024, pp. 14 455–14 465."
+      },
+      "id": "p151-ref-24",
+      "role": "cited",
+      "label": "Spatialvlm",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Chain-of-thought prompting elicits reasoning in large language models",
+      "authors": "J. Wei, X. Wang, D. Schuurmans, M. Bosma, F. Xia, E. Chi, Q. V. Le, D. Zhou et al",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, vol. 35",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[25] J. Wei, X. Wang, D. Schuurmans, M. Bosma, F. Xia, E. Chi, Q. V. Le,\nD. Zhou et al., “Chain-of-thought prompting elicits reasoning in large\nlanguage models,” Advances in neural information processing systems,\nvol. 35, pp. 24 824–24 837, 2022."
+      },
+      "id": "p151-ref-25",
+      "role": "cited",
+      "label": "Chain-of-thought prompting elicits reasoning in large language models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset",
+      "authors": "S. Ettinger, S. Cheng, B. Caine, C. Liu, H. Zhao, S. Pradhan, Y. Chai, B. Sapp, C. R. Qi, Y. Zhou, Z. Yang, A. Chouard, P. Sun, J. Ngiam, V. Vasudevan, A. McCauley, J. Shlens, and D. Anguelov",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), October",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[26] S. Ettinger, S. Cheng, B. Caine, C. Liu, H. Zhao, S. Pradhan, Y. Chai,\nB. Sapp, C. R. Qi, Y. Zhou, Z. Yang, A. Chouard, P. Sun, J. Ngiam,\nV. Vasudevan, A. McCauley, J. Shlens, and D. Anguelov, “Large scale\ninteractive motion forecasting for autonomous driving: The waymo\nopen motion dataset,” in Proceedings of the IEEE/CVF International\nConference on Computer Vision (ICCV), October 2021, pp. 9710–9719."
+      },
+      "id": "p151-ref-26",
+      "role": "cited",
+      "label": "Large scale interactive motion forecasting for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Hivt: Hierarchical vector transformer for multi-agent motion prediction",
+      "authors": "Z. Zhou, L. Ye, J. Wang, K. Wu, and K. Lu",
+      "year": 2022,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), June",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[27] Z. Zhou, L. Ye, J. Wang, K. Wu, and K. Lu, “Hivt: Hierarchical vector\ntransformer for multi-agent motion prediction,” in Proceedings of the\nIEEE/CVF Conference on Computer Vision and Pattern Recognition\n(CVPR), June 2022, pp. 8823–8833."
+      },
+      "id": "p151-ref-27",
+      "role": "cited",
+      "label": "Hivt",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 27,
+    "includedReferences": 27,
+    "noteZh": "参考文献区检测到27条，纳入27条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

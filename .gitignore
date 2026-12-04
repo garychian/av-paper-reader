@@ -50,3 +50,7 @@ next-env.d.ts
 # Desktop build artifacts
 /.desktop-build/
 /dist/
+
+# Translation render intermediates and generated PDFs
+/tmp/
+/output/

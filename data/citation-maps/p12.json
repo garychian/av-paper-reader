@@ -1,0 +1,1160 @@
+{
+  "paperId": "p12",
+  "title": "EE-RL: Vision Language Guided Reinforcement Learning with Explorer and Expert model for End-to-End Autonomous Driving",
+  "titleZh": "EE-RL：探索者与专家模型协同的视觉语言引导强化学习端到端驾驶",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p12",
+      "role": "center",
+      "label": "EE-RL",
+      "title": "EE-RL: Vision Language Guided Reinforcement Learning with Explorer and Expert model for End-to-End Autonomous Driving",
+      "authors": "Xiaolong Li, Lan Yang, Ruyang Li, Shan Fang, Yang Liu, Xiangmo Zhao",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p12",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "EE-RL: Vision Language Guided Reinforcement Learning with Explorer and\nExpert model for End-to-End Autonomous Driving\nXiaolong Li1∗\nLan Yang1∗\nRuyang Li2\nShan Fang1†\nYang Liu3\nXiangmo Zhao1\n1Chang’an University\n2IEIT SYSTEMS (Beijing) Co., Ltd.\n3Tsinghua University\n∗Equal contribution\n†Corresponding author\nAbstract\nEnd-to-end driving frameworks, which directly map raw\nsensor data to vehicle control commands, have shown re-\nmarkable potential. However, their performance often dete-\nriorates in sparse-critical scenarios, where rare but safety-\nsensitive events occur. To address this problem, we pro-\npose Explorer-Expert Reinforcement Learning (EE-RL), a\nnovel end-to-end framework that integrates an RL-based ex-\nplorer, a fine-tuned vision-language model (VLM)-based ex-\npert, and a dual replay buffer. EE-RL adopts a collabora-\ntive learning strategy in which an explorer and two experts\njointly generate experiences from regular driving scenarios\nto guide policy learning. As training progresses, one of the\nVLMs focuses on reasoning about sparse-critical scenar-\nios, thereby enhancing learning efficiency and policy op-\ntimization in both scenarios. Additionally, the StateHash\nalgorithm is designed to separately measure RGB image\nsimilarity and vehicle kinematic similarity, thereby skipping\nunnecessary VLM reasoning and enabling denser, more ef-\nfective expert experience generation. Experiments on the\nCARLA Leaderboard demonstrate that EE-RL significantly\noutperforms state-of-the-art (SOTA) baselines, achieving\n+19.82% and +20.98% improvements in driving and in-\nfraction scores on Town03, respectively. The EE-RL further\nachieves 0% accident probability for red-light running and\nan average driving score of 80.09 in Town05–06, demon-\nstrating robustness, generalizability, and the capability to\nhandle sparse-critical scenarios. The code repository can\nbe found in https://github.com/CAVTestLab/\nEE-RL\n1. Introduction\nAutonomous driving has emerged as a multidisciplinary\nfield attracting growing attention from both academia and\nindustry. The current autonomous driving technology in-\ncludes two categories: modular approaches and end-to-\n†Corresponding author email: fang6100146@gmail.com\nFigure 1. The explorer–expert paradigm. The explorer (RL\nAgent) and expert (VLM) both generate experiences that are stored\nin the replay buffer to optimize policy learning in sparse-critical\nscenarios. The behavior policy is being used by the agent for ac-\ntion selection when interacting with the environment, while the\ntarget policy is optimized using samples from the replay buffer.\nend frameworks [62]. Conventional modular approaches\ndivide the driving pipeline into independent perception\n[33, 35, 52], planning [14, 17], and control [23, 36]. These\nmodules are explainable, easy to debug, and could effec-\ntively reduce complexity through task decomposition [21].\nNonetheless, modular approaches suffer from error propa-\ngation and coordination issues between different modules,\nwhich limit their performance in complex real-world envi-\nronments [3].\nIn recent years, breakthroughs in artificial intelligence\nhave propelled autonomous driving from a modular ap-\nproach toward an end-to-end framework [13]. Compared\nto the modular approach, the end-to-end framework takes\nthe raw sensor data inputs and directly outputs the specific\ncontrol commands, such as throttle and steering angle. The\ncurrent end-to-end frameworks primarily include imitation\nlearning (IL) [9, 24, 25, 44] and reinforcement learning\nThis CVPR paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n32082\n"
+      }
+    },
+    {
+      "id": "p12-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "A review of reward functions for reinfor",
+      "title": "A review of reward functions for reinforcement learning in the context of autonomous driving",
+      "authors": "Ahmed Abouelazm, Jonas Michel, and J Marius Z¨ollner",
+      "year": 2024,
+      "venue": "In 2024 IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ahmed Abouelazm, Jonas Michel, and J Marius Z¨ollner. A\nreview of reward functions for reinforcement learning in the\ncontext of autonomous driving. In 2024 IEEE Intelligent Ve-\nhicles Symposium (IV), pages 156–163. IEEE, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Autonomous navigation of tractor-trailer",
+      "title": "Autonomous navigation of tractor-trailer vehicles through roundabout intersections",
+      "authors": "Daniel Attard and Josef Bajada",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2401.04980",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Daniel Attard and Josef Bajada.\nAutonomous navigation\nof tractor-trailer vehicles through roundabout intersections.\narXiv preprint arXiv:2401.04980, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Self-driving cars: A survey",
+      "title": "Self-driving cars: A survey",
+      "authors": "Claudine Badue, Rˆanik Guidolini, Raphael Vivacqua Carneiro, Pedro Azevedo, Vinicius B Cardoso, Avelino Forechi, Luan Jesus, Rodrigo Berriel, Thiago M Paixao, Filipe Mutz, et al",
+      "year": 2021,
+      "venue": "Expert systems with applications, 165:113816",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Claudine Badue,\nRˆanik Guidolini,\nRaphael Vivacqua\nCarneiro, Pedro Azevedo, Vinicius B Cardoso, Avelino\nForechi, Luan Jesus, Rodrigo Berriel, Thiago M Paixao, Fil-\nipe Mutz, et al. Self-driving cars: A survey. Expert systems\nwith applications, 165:113816, 2021. 1"
+      }
+    },
+    {
+      "id": "p12-ref4",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen2.5-vl technical report",
+      "title": "Qwen2.5-vl technical report",
+      "authors": "Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun Yang, Zhaohai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren Fu, Yiheng Xu, Jiabo Ye, Xi Zhang, Tianbao Xie, Zesen Cheng, Hang Zhang, Zhibo Yang, Haiyang Xu, and Junyang Lin",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13923",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin\nGe, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun\nTang, Humen Zhong, Yuanzhi Zhu, Mingkun Yang, Zhao-\nhai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren\nFu, Yiheng Xu, Jiabo Ye, Xi Zhang, Tianbao Xie, Zesen\nCheng, Hang Zhang, Zhibo Yang, Haiyang Xu, and Jun-\nyang Lin.\nQwen2.5-vl technical report.\narXiv preprint\narXiv:2502.13923, 2025. 4"
+      }
+    },
+    {
+      "id": "p12-ref5",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Hallucination of multimodal large langua",
+      "title": "Hallucination of multimodal large language models: A survey",
+      "authors": "Zechen Bai, Pichao Wang, Tianjun Xiao, Tong He, Zongbo Han, Zheng Zhang, and Mike Zheng Shou",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.18930",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zechen Bai, Pichao Wang, Tianjun Xiao, Tong He, Zongbo\nHan, Zheng Zhang, and Mike Zheng Shou. Hallucination of\nmultimodal large language models: A survey. arXiv preprint\narXiv:2404.18930, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "High-speed autonomous drifting with deep",
+      "title": "High-speed autonomous drifting with deep reinforcement learning",
+      "authors": "Peide Cai, Xiaodong Mei, Lei Tai, Yuxiang Sun, and Ming Liu",
+      "year": 2020,
+      "venue": "IEEE Robotics and Automation Letters, 5(2): 1247–1254",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Peide Cai, Xiaodong Mei, Lei Tai, Yuxiang Sun, and Ming\nLiu. High-speed autonomous drifting with deep reinforce-\nment learning. IEEE Robotics and Automation Letters, 5(2):\n1247–1254, 2020. 2"
+      }
+    },
+    {
+      "id": "p12-ref7",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Survey on large language model-enhanced ",
+      "title": "Survey on large language model-enhanced reinforcement learning: Concept, taxonomy, and methods",
+      "authors": "Yuji Cao, Huan Zhao, Yuheng Cheng, Ting Shu, Yue Chen, Guolong Liu, Gaoqi Liang, Junhua Zhao, Jinyue Yan, and Yun Li",
+      "year": 2024,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuji Cao, Huan Zhao, Yuheng Cheng, Ting Shu, Yue Chen,\nGuolong Liu, Gaoqi Liang, Junhua Zhao, Jinyue Yan, and\nYun Li.\nSurvey on large language model-enhanced rein-\nforcement learning: Concept, taxonomy, and methods. IEEE\nTransactions on Neural Networks and Learning Systems,\n2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gri: General reinforced imitation and it",
+      "title": "Gri: General reinforced imitation and its application to vision-based autonomous driving",
+      "authors": "Raphael Chekroun, Marin Toromanoff, Sascha Hornauer, and Fabien Moutarde",
+      "year": 2023,
+      "venue": "Robotics, 12(5):127",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Raphael Chekroun, Marin Toromanoff, Sascha Hornauer,\nand Fabien Moutarde.\nGri:\nGeneral reinforced imita-\ntion and its application to vision-based autonomous driving.\nRobotics, 12(5):127, 2023. 2"
+      }
+    },
+    {
+      "id": "p12-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning from all vehicles",
+      "title": "Learning from all vehicles",
+      "authors": "Dian Chen and Philipp Kr¨ahenb¨uhl",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dian Chen and Philipp Kr¨ahenb¨uhl. Learning from all vehi-\ncles. In Proceedings of the IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition, pages 17222–17231,\n2022. 1"
+      }
+    },
+    {
+      "id": "p12-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning by cheating",
+      "title": "Learning by cheating",
+      "authors": "Dian Chen, Brady Zhou, Vladlen Koltun, and Philipp Kr¨ahenb¨uhl",
+      "year": 2020,
+      "venue": "In Conference on robot learning",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dian Chen, Brady Zhou, Vladlen Koltun, and Philipp\nKr¨ahenb¨uhl. Learning by cheating. In Conference on robot\nlearning, pages 66–75. PMLR, 2020. 2"
+      }
+    },
+    {
+      "id": "p12-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning to drive from a world on rails",
+      "title": "Learning to drive from a world on rails",
+      "authors": "Dian Chen, Vladlen Koltun, and Philipp Kr¨ahenb¨uhl",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dian Chen, Vladlen Koltun, and Philipp Kr¨ahenb¨uhl. Learn-\ning to drive from a world on rails. In Proceedings of the\nIEEE/CVF International Conference on Computer Vision,\npages 15590–15599, 2021. 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving with llms: Fusing object-level v",
+      "title": "Driving with llms: Fusing object-level vector modality for explainable autonomous driving",
+      "authors": "Long Chen, Oleg Sinavski, Jan H¨unermann, Alice Karnsund, Andrew James Willmott, Danny Birch, Daniel Maund, and Jamie Shotton",
+      "year": 2024,
+      "venue": "In 2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Long Chen, Oleg Sinavski, Jan H¨unermann, Alice Karnsund,\nAndrew James Willmott, Danny Birch, Daniel Maund, and\nJamie Shotton. Driving with llms: Fusing object-level vec-\ntor modality for explainable autonomous driving. In 2024\nIEEE International Conference on Robotics and Automation\n(ICRA), pages 14093–14100. IEEE, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end autonomous driving: Challenge",
+      "title": "End-to-end autonomous driving: Challenges and frontiers",
+      "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, and Hongyang Li",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, An-\ndreas Geiger, and Hongyang Li.\nEnd-to-end autonomous\ndriving: Challenges and frontiers. IEEE Transactions on Pat-\ntern Analysis and Machine Intelligence, 2024. 1, 2"
+      }
+    },
+    {
+      "id": "p12-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rethinking imitation-based planners for ",
+      "title": "Rethinking imitation-based planners for autonomous driving",
+      "authors": "Jie Cheng, Yingbing Chen, Xiaodong Mei, Bowen Yang, Bo Li, and Ming Liu",
+      "year": 2024,
+      "venue": "In 2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jie Cheng, Yingbing Chen, Xiaodong Mei, Bowen Yang, Bo\nLi, and Ming Liu. Rethinking imitation-based planners for\nautonomous driving. In 2024 IEEE International Conference\non Robotics and Automation (ICRA), pages 14123–14130.\nIEEE, 2024. 1"
+      }
+    },
+    {
+      "id": "p12-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dicritest: Testing scenario generation f",
+      "title": "Dicritest: Testing scenario generation for decision-making agents considering diversity and criticality",
+      "authors": "Qitong Chu, Yufeng Yue, Danya Yao, and Huaxin Pei",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2508.11514",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Qitong Chu, Yufeng Yue, Danya Yao, and Huaxin Pei.\nDicritest: Testing scenario generation for decision-making\nagents considering diversity and criticality. arXiv preprint\narXiv:2508.11514, 2025. 2"
+      }
+    },
+    {
+      "id": "p12-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end driving via conditional imita",
+      "title": "End-to-end driving via conditional imitation learning",
+      "authors": "Felipe Codevilla, Matthias M¨uller, Antonio L´opez, Vladlen Koltun, and Alexey Dosovitskiy",
+      "year": 2018,
+      "venue": "In 2018 IEEE international conference on robotics and automation (ICRA)",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Felipe Codevilla, Matthias M¨uller, Antonio L´opez, Vladlen\nKoltun, and Alexey Dosovitskiy.\nEnd-to-end driving via\nconditional imitation learning. In 2018 IEEE international\nconference on robotics and automation (ICRA), pages 4693–\n4700. IEEE, 2018. 2"
+      }
+    },
+    {
+      "id": "p12-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Parting with misconceptions about learni",
+      "title": "Parting with misconceptions about learningbased vehicle motion planning",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and Kashyap Chitta",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and\nKashyap Chitta. Parting with misconceptions about learning-\nbased vehicle motion planning.\nIn Conference on Robot\nLearning, pages 1268–1281. PMLR, 2023. 1"
+      }
+    },
+    {
+      "id": "p12-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Clip-rldrive: Human-aligned autonomous d",
+      "title": "Clip-rldrive: Human-aligned autonomous driving via clip-based reward shaping in reinforcement learning",
+      "authors": "Erfan Doroudian and Hamid Taghavifar",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.16201",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Erfan Doroudian and Hamid Taghavifar.\nClip-rldrive:\nHuman-aligned autonomous driving via clip-based re-\nward shaping in reinforcement learning.\narXiv preprint\narXiv:2412.16201, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Perceptual hashing for image authenticat",
+      "title": "Perceptual hashing for image authentication: A survey",
+      "authors": "Ling Du, Anthony TS Ho, and Runmin Cong",
+      "year": 2020,
+      "venue": "Signal Processing: Image Communication, 81:115713",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ling Du, Anthony TS Ho, and Runmin Cong. Perceptual\nhashing for image authentication: A survey. Signal Process-\ning: Image Communication, 81:115713, 2020. 3"
+      }
+    },
+    {
+      "id": "p12-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep reinforcement learning for autonomo",
+      "title": "Deep reinforcement learning for autonomous vehicle intersection navigation",
+      "authors": "Badr Ben Elallid, Hamza El Alaoui, and Nabil Benamar",
+      "year": 2023,
+      "venue": "In 2023 International Conference on Innovation and Intelligence for Informatics, Computing, and Technologies (3ICT)",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Badr Ben Elallid, Hamza El Alaoui, and Nabil Benamar.\nDeep reinforcement learning for autonomous vehicle inter-\nsection navigation. In 2023 International Conference on In-\nnovation and Intelligence for Informatics, Computing, and\nTechnologies (3ICT), pages 308–313. IEEE, 2023. 2"
+      }
+    },
+    {
+      "id": "p12-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "A survey of deep learning techniques for",
+      "title": "A survey of deep learning techniques for autonomous driving",
+      "authors": "Sorin Grigorescu, Bogdan Trasnea, Tiberiu Cocias, and Gigel Macesanu",
+      "year": 2020,
+      "venue": "Journal of field robotics, 37(3):362–",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sorin Grigorescu, Bogdan Trasnea, Tiberiu Cocias, and\nGigel Macesanu. A survey of deep learning techniques for\nautonomous driving. Journal of field robotics, 37(3):362–\n386, 2020. 1"
+      }
+    },
+    {
+      "id": "p12-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Off-policy reinforcement learning with d",
+      "title": "Off-policy reinforcement learning with delayed rewards",
+      "authors": "Beining Han, Zhizhou Ren, Zuofan Wu, Yuan Zhou, and Jian Peng",
+      "year": 2022,
+      "venue": "In International conference on machine learning",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Beining Han, Zhizhou Ren, Zuofan Wu, Yuan Zhou, and\nJian Peng. Off-policy reinforcement learning with delayed\nrewards. In International conference on machine learning,\npages 8280–8303. PMLR, 2022. 2"
+      }
+    },
+    {
+      "id": "p12-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dme-driver: Integrating human decision l",
+      "title": "Dme-driver: Integrating human decision logic and 3d scene perception in autonomous driving",
+      "authors": "Wencheng Han, Dongqian Guo, Cheng-Zhong Xu, and Jianbing Shen",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Wencheng Han, Dongqian Guo, Cheng-Zhong Xu, and Jian-\nbing Shen. Dme-driver: Integrating human decision logic\nand 3d scene perception in autonomous driving. In Proceed-\nings of the AAAI Conference on Artificial Intelligence, pages\n3347–3355, 2025. 1"
+      }
+    },
+    {
+      "id": "p12-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "St-p3: End-to-end vision-based autonomou",
+      "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning",
+      "authors": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, and Dacheng Tao",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi\nYan, and Dacheng Tao. St-p3: End-to-end vision-based au-\ntonomous driving via spatial-temporal feature learning. In\nEuropean Conference on Computer Vision, pages 533–549.\nSpringer, 2022. 1"
+      }
+    },
+    {
+      "id": "p12-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Planning-oriented autonomous driving",
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, et al",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,\nXizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai\nWang, et al. Planning-oriented autonomous driving. In Pro-\nceedings of the IEEE/CVF conference on computer vision\nand pattern recognition, pages 17853–17862, 2023. 1, 2"
+      }
+    },
+    {
+      "id": "p12-ref26",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on hallucination in large langu",
+      "title": "A survey on hallucination in large language models: Principles, taxonomy, challenges, and open questions",
+      "authors": "Lei Huang, Weijiang Yu, Weitao Ma, Weihong Zhong, Zhangyin Feng, Haotian Wang, Qianglong Chen, Weihua Peng, Xiaocheng Feng, Bing Qin, et al",
+      "year": 2025,
+      "venue": "ACM Transactions on Information Systems, 43(2):1–55",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Lei Huang, Weijiang Yu, Weitao Ma, Weihong Zhong,\nZhangyin Feng, Haotian Wang, Qianglong Chen, Weihua\nPeng, Xiaocheng Feng, Bing Qin, et al. A survey on hal-\nlucination in large language models: Principles, taxonomy,\nchallenges, and open questions. ACM Transactions on Infor-\nmation Systems, 43(2):1–55, 2025. 2"
+      }
+    },
+    {
+      "id": "p12-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivegpt: Scaling autoregressive behavio",
+      "title": "Drivegpt: Scaling autoregressive behavior models for driving",
+      "authors": "Xin Huang, Eric M Wolff, Paul Vernaza, Tung Phan-Minh, Hongge Chen, David S Hayden, Mark Edmonds, Brian Pierce, Xinxin Chen, Pratik Elias Jacob, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.14415",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xin Huang, Eric M Wolff, Paul Vernaza, Tung Phan-Minh,\nHongge Chen, David S Hayden, Mark Edmonds, Brian\nPierce, Xinxin Chen, Pratik Elias Jacob, et al.\nDrivegpt:\nScaling autoregressive behavior models for driving. arXiv\npreprint arXiv:2412.14415, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref28",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Vlm-rl: A unified vision language models",
+      "title": "Vlm-rl: A unified vision language models and reinforcement learning framework for safe autonomous driving",
+      "authors": "Zilin Huang, Zihao Sheng, Yansong Qu, Junwei You, and Sikai Chen",
+      "year": 2025,
+      "venue": "Transportation Research Part C: Emerging Technologies, 180:105321",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zilin Huang, Zihao Sheng, Yansong Qu, Junwei You, and\nSikai Chen. Vlm-rl: A unified vision language models and\nreinforcement learning framework for safe autonomous driv-\ning. Transportation Research Part C: Emerging Technolo-\ngies, 180:105321, 2025. 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vad: Vectorized scene representation for",
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie\nChen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,\nand Xinggang Wang.\nVad: Vectorized scene representa-\ntion for efficient autonomous driving. In Proceedings of the\nIEEE/CVF International Conference on Computer Vision,\npages 8340–8350, 2023. 2"
+      }
+    },
+    {
+      "id": "p12-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vadv2: End-toend autonomous driving via ",
+      "title": "Vadv2: End-toend autonomous driving via probabilistic planning",
+      "authors": "Bo Jiang, Shaoyu Chen, Hao Gao, Bencheng Liao, Qian Zhang, Wenyu Liu, and Xinggang Wang",
+      "year": 2026,
+      "venue": "In The Fourteenth International Conference on Learning Representations",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Bo Jiang, Shaoyu Chen, Hao Gao, Bencheng Liao, Qian\nZhang, Wenyu Liu, and Xinggang Wang. Vadv2: End-to-\nend autonomous driving via probabilistic planning. In The\nFourteenth International Conference on Learning Represen-\ntations, 2026. 2"
+      }
+    },
+    {
+      "id": "p12-ref31",
+      "role": "cited",
+      "group": "foundation",
+      "label": "On large language models’ hallucination ",
+      "title": "On large language models’ hallucination with regard to known facts",
+      "authors": "Che Jiang, Biqing Qi, Xiangyu Hong, Dayuan Fu, Yang Cheng, Fandong Meng, Mo Yu, Bowen Zhou, and Jie Zhou",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.20009",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Che Jiang, Biqing Qi, Xiangyu Hong, Dayuan Fu, Yang\nCheng, Fandong Meng, Mo Yu, Bowen Zhou, and Jie Zhou.\nOn large language models’ hallucination with regard to\nknown facts. arXiv preprint arXiv:2403.20009, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "The investigation of reinforcement learn",
+      "title": "The investigation of reinforcement learning-based end-to-end decision-making algorithms for autonomous driving on the road with consecutive sharp turns",
+      "authors": "Tongyang Li, Jiageng Ruan, and Kaixuan Zhang",
+      "year": 2025,
+      "venue": "Green Energy and Intelligent Transportation, page",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Tongyang Li, Jiageng Ruan, and Kaixuan Zhang.\nThe\ninvestigation of reinforcement learning-based end-to-end\ndecision-making algorithms for autonomous driving on the\nroad with consecutive sharp turns. Green Energy and Intel-\nligent Transportation, page 100288, 2025. 2"
+      }
+    },
+    {
+      "id": "p12-ref33",
+      "role": "cited",
+      "group": "tools",
+      "label": "Bevformer: Learning bird’s-eye-view repr",
+      "title": "Bevformer: Learning bird’s-eye-view representation from multi-camera images via spatiotemporal transformers",
+      "authors": "Z Li, W Wang, H Li, E Xie, C Sima, T Lu, Q Yu, and J Dai",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2203.17270",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Z Li, W Wang, H Li, E Xie, C Sima, T Lu, Q Yu, and J\nDai.\nBevformer: Learning bird’s-eye-view representation\nfrom multi-camera images via spatiotemporal transformers.\narxiv 2022. arXiv preprint arXiv:2203.17270, 2022. 1"
+      }
+    },
+    {
+      "id": "p12-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cirl: Controllable imitative reinforceme",
+      "title": "Cirl: Controllable imitative reinforcement learning for vision-based self-driving",
+      "authors": "Xiaodan Liang, Tairui Wang, Luona Yang, and Eric Xing",
+      "year": 2018,
+      "venue": "In Proceedings of the European conference on computer vision (ECCV)",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xiaodan Liang, Tairui Wang, Luona Yang, and Eric Xing.\nCirl:\nControllable imitative reinforcement learning for\nvision-based self-driving. In Proceedings of the European\nconference on computer vision (ECCV), pages 584–599,\n2018. 2"
+      }
+    },
+    {
+      "id": "p12-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Maptr: Structured modeling and learning ",
+      "title": "Maptr: Structured modeling and learning for online vectorized hd map construction",
+      "authors": "Bencheng Liao, Shaoyu Chen, Xinggang Wang, Tianheng Cheng, Qian Zhang, Wenyu Liu, and Chang Huang",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2208.14437",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Bencheng Liao, Shaoyu Chen, Xinggang Wang, Tianheng\nCheng, Qian Zhang, Wenyu Liu, and Chang Huang. Maptr:\nStructured modeling and learning for online vectorized hd\nmap construction. arXiv preprint arXiv:2208.14437, 2022."
+      }
+    },
+    {
+      "id": "p12-ref36",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Vlmmpc: Vision language foundation model",
+      "title": "Vlmmpc: Vision language foundation model (vlm)-guided model predictive controller (mpc) for autonomous driving",
+      "authors": "Keke Long, Haotian Shi, Jiaxi Liu, and Xiaopeng Li",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.04821",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Keke Long, Haotian Shi, Jiaxi Liu, and Xiaopeng Li. Vlm-\nmpc: Vision language foundation model (vlm)-guided model\npredictive controller (mpc) for autonomous driving. arXiv\npreprint arXiv:2408.04821, 2024. 1, 2"
+      }
+    },
+    {
+      "id": "p12-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Zero-shot reward specification via groun",
+      "title": "Zero-shot reward specification via grounded natural language",
+      "authors": "Parsa Mahmoudieh, Deepak Pathak, and Trevor Darrell",
+      "year": 2022,
+      "venue": "In International Conference on Machine Learning",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Parsa Mahmoudieh, Deepak Pathak, and Trevor Darrell.\nZero-shot reward specification via grounded natural lan-\nguage. In International Conference on Machine Learning,\npages 14743–14752. PMLR, 2022. 2"
+      }
+    },
+    {
+      "id": "p12-ref38",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Exploring large language models for traj",
+      "title": "Exploring large language models for trajectory prediction: a technical perspective",
+      "authors": "Farzeen Munir, Tsvetomila Mihaylova, Shoaib Azam, Tomasz Piotr Kucner, and Ville Kyrki",
+      "year": 2024,
+      "venue": "In Companion of the 2024 ACM/IEEE international conference on human-robot interaction",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Farzeen Munir,\nTsvetomila Mihaylova,\nShoaib Azam,\nTomasz Piotr Kucner, and Ville Kyrki.\nExploring large\nlanguage models for trajectory prediction: a technical per-\nspective.\nIn Companion of the 2024 ACM/IEEE interna-\ntional conference on human-robot interaction, pages 774–\n778, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "Data scaling laws for end-to-end autonom",
+      "title": "Data scaling laws for end-to-end autonomous driving",
+      "authors": "Alexander Naumann, Xunjiang Gu, Tolga Dimlioglu, Mariusz Bojarski, Alperen Degirmenci, Alexander Popov, Devansh Bisla, Marco Pavone, Urs Muller, and Boris Ivanovic",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Alexander Naumann, Xunjiang Gu, Tolga Dimlioglu, Mar-\niusz Bojarski, Alperen Degirmenci, Alexander Popov, De-\nvansh Bisla, Marco Pavone, Urs Muller, and Boris Ivanovic.\nData scaling laws for end-to-end autonomous driving.\nIn\nProceedings of the Computer Vision and Pattern Recognition\nConference, pages 2571–2582, 2025. 2"
+      }
+    },
+    {
+      "id": "p12-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning situational driving",
+      "title": "Learning situational driving",
+      "authors": "Eshed Ohn-Bar, Aditya Prakash, Aseem Behl, Kashyap Chitta, and Andreas Geiger",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Eshed Ohn-Bar, Aditya Prakash, Aseem Behl, Kashyap\nChitta, and Andreas Geiger.\nLearning situational driving.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 11296–11305, 2020."
+      }
+    },
+    {
+      "id": "p12-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "Exploring data aggregation in policy lea",
+      "title": "Exploring data aggregation in policy learning for vision-based urban autonomous driving",
+      "authors": "Aditya Prakash, Aseem Behl, Eshed Ohn-Bar, Kashyap Chitta, and Andreas Geiger",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Aditya Prakash, Aseem Behl, Eshed Ohn-Bar, Kashyap\nChitta, and Andreas Geiger. Exploring data aggregation in\npolicy learning for vision-based urban autonomous driving.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 11763–11773, 2020."
+      }
+    },
+    {
+      "id": "p12-ref42",
+      "role": "cited",
+      "group": "tools",
+      "label": "Multimodal fusion transformer for end-to",
+      "title": "Multimodal fusion transformer for end-to-end autonomous driving",
+      "authors": "Aditya Prakash, Kashyap Chitta, and Andreas Geiger",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Aditya Prakash, Kashyap Chitta, and Andreas Geiger. Multi-\nmodal fusion transformer for end-to-end autonomous driv-\ning. In Proceedings of the IEEE/CVF conference on com-\nputer vision and pattern recognition, pages 7077–7087,\n2021. 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref43",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Vision-language models are zero-shot rew",
+      "title": "Vision-language models are zero-shot reward models for reinforcement learning",
+      "authors": "Juan Rocamonde, Victoriano Montesinos, Elvis Nava, Ethan Perez, and David Lindner",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.12921",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Juan Rocamonde, Victoriano Montesinos, Elvis Nava, Ethan\nPerez, and David Lindner.\nVision-language models are\nzero-shot reward models for reinforcement learning. arXiv\npreprint arXiv:2310.12921, 2023. 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref44",
+      "role": "cited",
+      "group": "tools",
+      "label": "Safety-enhanced autonomous driving using",
+      "title": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "authors": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and Yu Liu",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and\nYu Liu. Safety-enhanced autonomous driving using inter-\npretable sensor fusion transformer. In Conference on Robot\nLearning, pages 726–737. PMLR, 2023. 1, 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref45",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Lmdrive: Closed-loop end-to-end driving ",
+      "title": "Lmdrive: Closed-loop end-to-end driving with large language models",
+      "authors": "Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song, Steven L Waslander, Yu Liu, and Hongsheng Li",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song,\nSteven L Waslander, Yu Liu, and Hongsheng Li. Lmdrive:\nClosed-loop end-to-end driving with large language models.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 15120–15130, 2024."
+      }
+    },
+    {
+      "id": "p12-ref46",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Revolve: Reward evolution with large lan",
+      "title": "Revolve: Reward evolution with large language models using human feedback",
+      "authors": "Alkis Sygkounas, RISHI HAZRA, Andreas Persson, and Amy Loutfi",
+      "year": 2025,
+      "venue": "In Greeks in AI Symposium",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "Alkis Sygkounas, RISHI HAZRA, Andreas Persson, and\nAmy Loutfi. Revolve: Reward evolution with large language\nmodels using human feedback. In Greeks in AI Symposium\n2025, 2025. 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "Beyond simple sum of delayed rewards: No",
+      "title": "Beyond simple sum of delayed rewards: Non-markovian reward modeling for reinforcement learning",
+      "authors": "Yuting Tang, Xin-Qiang Cai, Jing-Cheng Pang, Qiyu Wu, Yao-Xiang Ding, and Masashi Sugiyama",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.20176",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yuting Tang,\nXin-Qiang Cai,\nJing-Cheng Pang,\nQiyu\nWu, Yao-Xiang Ding, and Masashi Sugiyama.\nBe-\nyond simple sum of delayed rewards: Non-markovian re-\nward modeling for reinforcement learning. arXiv preprint\narXiv:2410.20176, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref48",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Drivevlm: The convergence of autonomous ",
+      "title": "Drivevlm: The convergence of autonomous driving and large vision-language models",
+      "authors": "Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang, Zhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and Hang Zhao",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.12289",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang,\nZhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and\nHang Zhao.\nDrivevlm: The convergence of autonomous\ndriving and large vision-language models.\narXiv preprint\narXiv:2402.12289, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref49",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end model-free reinforcement lear",
+      "title": "End-to-end model-free reinforcement learning for urban driving using implicit affordances",
+      "authors": "Marin Toromanoff, Emilie Wirbel, and Fabien Moutarde",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [49]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Marin Toromanoff, Emilie Wirbel, and Fabien Moutarde.\nEnd-to-end model-free reinforcement learning for urban\ndriving using implicit affordances.\nIn Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 7153–7162, 2020. 2"
+      }
+    },
+    {
+      "id": "p12-ref50",
+      "role": "cited",
+      "group": "tools",
+      "label": "Attention is all you need",
+      "title": "Attention is all you need",
+      "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia Polosukhin",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems",
+      "noteZh": "原论文参考文献 [50]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszko-\nreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia\nPolosukhin. Attention is all you need. Advances in neural\ninformation processing systems, 30, 2017. 2"
+      }
+    },
+    {
+      "id": "p12-ref51",
+      "role": "cited",
+      "group": "methods",
+      "label": "Efficient reinforcement learning for aut",
+      "title": "Efficient reinforcement learning for autonomous driving with parameterized skills and priors",
+      "authors": "Letian Wang, Jie Liu, Hao Shao, Wenshuo Wang, Ruobing Chen, Yu Liu, and Steven L Waslander",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2305.04412",
+      "noteZh": "原论文参考文献 [51]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Letian Wang, Jie Liu, Hao Shao, Wenshuo Wang, Ruobing\nChen, Yu Liu, and Steven L Waslander. Efficient reinforce-\nment learning for autonomous driving with parameterized\nskills and priors. arXiv preprint arXiv:2305.04412, 2023."
+      }
+    },
+    {
+      "id": "p12-ref52",
+      "role": "cited",
+      "group": "methods",
+      "label": "Exploring object-centric temporal modeli",
+      "title": "Exploring object-centric temporal modeling for efficient multi-view 3d object detection",
+      "authors": "Shihao Wang, Yingfei Liu, Tiancai Wang, Ying Li, and Xiangyu Zhang",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "原论文参考文献 [52]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Shihao Wang, Yingfei Liu, Tiancai Wang, Ying Li, and Xi-\nangyu Zhang. Exploring object-centric temporal modeling\nfor efficient multi-view 3d object detection. In Proceedings\nof the IEEE/CVF international conference on computer vi-\nsion, pages 3621–3631, 2023. 1"
+      }
+    },
+    {
+      "id": "p12-ref53",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Rl-vlm-f: Reinforcement learning from vi",
+      "title": "Rl-vlm-f: Reinforcement learning from vision language foundation model feedback",
+      "authors": "Yufei Wang, Zhanyi Sun, Jesse Zhang, Zhou Xian, Erdem Biyik, David Held, and Zackory Erickson",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.03681",
+      "noteZh": "原论文参考文献 [53]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yufei Wang, Zhanyi Sun, Jesse Zhang, Zhou Xian, Erdem\nBiyik, David Held, and Zackory Erickson. Rl-vlm-f: Rein-\nforcement learning from vision language foundation model\nfeedback. arXiv preprint arXiv:2402.03681, 2024. 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref54",
+      "role": "cited",
+      "group": "methods",
+      "label": "Para-drive: Parallelized architecture fo",
+      "title": "Para-drive: Parallelized architecture for realtime autonomous driving",
+      "authors": "Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and Marco Pavone",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [54]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and\nMarco Pavone. Para-drive: Parallelized architecture for real-\ntime autonomous driving. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\npages 15449–15458, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref55",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Text2reward: Reward shaping with languag",
+      "title": "Text2reward: Reward shaping with language models for reinforcement learning",
+      "authors": "Tianbao Xie, Siheng Zhao, Chen Henry Wu, Yitao Liu, Qian Luo, Victor Zhong, Yanchao Yang, and Tao Yu",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.11489",
+      "noteZh": "原论文参考文献 [55]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Tianbao Xie, Siheng Zhao, Chen Henry Wu, Yitao Liu,\nQian Luo, Victor Zhong, Yanchao Yang, and Tao Yu.\nText2reward: Reward shaping with language models for\nreinforcement learning.\narXiv preprint arXiv:2309.11489,\n2023. 2"
+      }
+    },
+    {
+      "id": "p12-ref56",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Towards human-centric autonomous driving",
+      "title": "Towards human-centric autonomous driving: A fast-slow architecture integrating large language model guidance with reinforcement learning",
+      "authors": "Chengkai Xu, Jiaqi Liu, Yicheng Guo, Yuhang Zhang, Peng Hang, and Jian Sun",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.06875",
+      "noteZh": "原论文参考文献 [56]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Chengkai Xu, Jiaqi Liu, Yicheng Guo, Yuhang Zhang, Peng\nHang, and Jian Sun.\nTowards human-centric autonomous\ndriving: A fast-slow architecture integrating large language\nmodel guidance with reinforcement learning. arXiv preprint\narXiv:2505.06875, 2025. 2"
+      }
+    },
+    {
+      "id": "p12-ref57",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llm4drive: A survey of large language mo",
+      "title": "Llm4drive: A survey of large language models for autonomous driving",
+      "authors": "Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.01043",
+      "noteZh": "原论文参考文献 [57]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan.\nLlm4drive:\nA survey of large language models for au-\ntonomous driving. arXiv preprint arXiv:2311.01043, 2023."
+      }
+    },
+    {
+      "id": "p12-ref58",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on multimodal large language mo",
+      "title": "A survey on multimodal large language models",
+      "authors": "Shukang Yin, Chaoyou Fu, Sirui Zhao, Ke Li, Xing Sun, Tong Xu, and Enhong Chen",
+      "year": 2024,
+      "venue": "National Science Review, 11(12): nwae403",
+      "noteZh": "原论文参考文献 [58]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Shukang Yin, Chaoyou Fu, Sirui Zhao, Ke Li, Xing Sun,\nTong Xu, and Enhong Chen.\nA survey on multimodal\nlarge language models.\nNational Science Review, 11(12):\nnwae403, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref59",
+      "role": "cited",
+      "group": "methods",
+      "label": "Chatscene: Knowledge-enabled safety-crit",
+      "title": "Chatscene: Knowledge-enabled safety-critical scenario generation for autonomous vehicles",
+      "authors": "Jiawei Zhang, Chejian Xu, and Bo Li",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [59]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jiawei Zhang, Chejian Xu, and Bo Li.\nChatscene:\nKnowledge-enabled safety-critical scenario generation for\nautonomous vehicles. In Proceedings of the IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, pages\n15459–15469, 2024. 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref60",
+      "role": "cited",
+      "group": "methods",
+      "label": "Finding critical scenarios for automated",
+      "title": "Finding critical scenarios for automated driving systems: A systematic mapping study",
+      "authors": "Xinhai Zhang, Jianbo Tao, Kaige Tan, Martin T¨orngren, Jos´e Manuel Gaspar S´anchez, Muhammad Rusyadi Ramli, Xin Tao, Magnus Gyllenhammar, Franz Wotawa, Naveen Mohan, et al",
+      "year": 2022,
+      "venue": "IEEE Transactions on Software Engineering, 49(3):991–1026",
+      "noteZh": "原论文参考文献 [60]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xinhai Zhang, Jianbo Tao, Kaige Tan, Martin T¨orngren, Jos´e\nManuel Gaspar S´anchez, Muhammad Rusyadi Ramli, Xin\nTao, Magnus Gyllenhammar, Franz Wotawa, Naveen Mo-\nhan, et al. Finding critical scenarios for automated driving\nsystems: A systematic mapping study. IEEE Transactions\non Software Engineering, 49(3):991–1026, 2022. 2"
+      }
+    },
+    {
+      "id": "p12-ref61",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end urban driving by imitating a ",
+      "title": "End-to-end urban driving by imitating a reinforcement learning coach",
+      "authors": "Zhejun Zhang, Alexander Liniger, Dengxin Dai, Fisher Yu, and Luc Van Gool",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "原论文参考文献 [61]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zhejun Zhang, Alexander Liniger, Dengxin Dai, Fisher Yu,\nand Luc Van Gool.\nEnd-to-end urban driving by imitat-\ning a reinforcement learning coach.\nIn Proceedings of\nthe IEEE/CVF international conference on computer vision,\npages 15222–15232, 2021. 2, 5"
+      }
+    },
+    {
+      "id": "p12-ref62",
+      "role": "cited",
+      "group": "methods",
+      "label": "Autonomous driving system: A comprehensi",
+      "title": "Autonomous driving system: A comprehensive survey",
+      "authors": "Jingyuan Zhao, Wenyi Zhao, Bo Deng, Zhenghong Wang, Feng Zhang, Wenxiang Zheng, Wanke Cao, Jinrui Nan, Yubo Lian, and Andrew F Burke",
+      "year": 2024,
+      "venue": "Expert Systems with Applications, 242:122836",
+      "noteZh": "原论文参考文献 [62]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jingyuan Zhao, Wenyi Zhao, Bo Deng, Zhenghong Wang,\nFeng Zhang, Wenxiang Zheng, Wanke Cao, Jinrui Nan, Yubo\nLian, and Andrew F Burke. Autonomous driving system: A\ncomprehensive survey.\nExpert Systems with Applications,\n242:122836, 2024. 1"
+      }
+    },
+    {
+      "id": "p12-ref63",
+      "role": "cited",
+      "group": "methods",
+      "label": "A survey on recent advancements in auton",
+      "title": "A survey on recent advancements in autonomous driving using deep reinforcement learning: Applications, challenges, and solutions",
+      "authors": "Rui Zhao, Yun Li, Yuze Fan, Fei Gao, Manabu Tsukada, and Zhenhai Gao",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "原论文参考文献 [63]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Rui Zhao, Yun Li, Yuze Fan, Fei Gao, Manabu Tsukada,\nand Zhenhai Gao. A survey on recent advancements in au-\ntonomous driving using deep reinforcement learning: Ap-\nplications, challenges, and solutions. IEEE Transactions on\nIntelligent Transportation Systems, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref64",
+      "role": "cited",
+      "group": "methods",
+      "label": "Data scaling laws for imitation learning",
+      "title": "Data scaling laws for imitation learning-based end-to-end autonomous driving",
+      "authors": "Yupeng Zheng, Pengxuan Yang, Zhongpu Xia, Qichao Zhang, Yuhang Zheng, Songen Gu, Bu Jin, Teng Zhang, Ben Lu, Chao Han, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.02689",
+      "noteZh": "原论文参考文献 [64]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yupeng Zheng, Pengxuan Yang, Zhongpu Xia, Qichao\nZhang, Yuhang Zheng, Songen Gu, Bu Jin, Teng Zhang,\nBen Lu, Chao Han, et al.\nData scaling laws for imita-\ntion learning-based end-to-end autonomous driving. arXiv\npreprint arXiv:2412.02689, 2024. 2"
+      }
+    },
+    {
+      "id": "p12-ref65",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Vision language models in autonomous dri",
+      "title": "Vision language models in autonomous driving: A survey and outlook",
+      "authors": "Xingcheng Zhou, Mingyu Liu, Ekim Yurtsever, Bare Luka Zagar, Walter Zimmer, Hu Cao, and Alois C Knoll",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "noteZh": "原论文参考文献 [65]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xingcheng Zhou, Mingyu Liu, Ekim Yurtsever, Bare Luka\nZagar, Walter Zimmer, Hu Cao, and Alois C Knoll. Vision\nlanguage models in autonomous driving: A survey and out-\nlook. IEEE Transactions on Intelligent Vehicles, 2024. 2"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入65/65条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 65,
+    "includedReferences": 65
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

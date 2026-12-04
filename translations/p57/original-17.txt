@@ -1,0 +1,55 @@
+                Ground Model                                                                Ground Model                                                                Ground Model
+
+                Shadow                                                                     Shadow                                                                     Shadow
+
+
+
+
+
+                              Figure 11. Example of the effect of ground model and shadow addition.
+
+          Platform        Generate     Camera on Sphere Data           Train     Foreground
+                                                        Initial Mesh
+                                        RGB
+             Blender
+                                                                   Position              Gaussian Model
+
+           Add-on                                                                        Rasterize                                         Images
+
+
+
+
+                                                                                       Object        BlenderNeRF
+
+
+Figure 12. Overview of foreground gaussian model training pipeline for virtual assets. We used Blender with add-on BlenderNeRF to
+generate camera-on-sphere data, which is collected along a spherical trajectory with a specified radius. Generated data including images
+and a intial colored mesh is then used to train foreground Gaussian model.
+     SIDE LEFT     FRONT LEFT    FRONT   FRONT RIGHT     SIDE RIGHT     MAP
+  t=0s
+
+
+
+
+
+  t=2s
+
+
+
+
+
+  t=4s
+
+
+
+
+
+  t=6s
+
+
+
+
+
+Figure 13. Reconstructed perspectives from multi-view cameras across sequential time steps. Each row represents a specific timestamp,
+with time advancing incrementally downward. The visualization demonstrates the rendering outcomes of surround-view cameras over
+time, highlighting spatial-temporal consistency of SceneCrafter . The original video is also in the supplementary material.

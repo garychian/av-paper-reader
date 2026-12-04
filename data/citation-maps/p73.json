@@ -1,0 +1,1145 @@
+{
+  "paperId": "p73",
+  "title": "CritiqueDriveVLM: From Verifier-Guided Reinforcement Learning to Latent Thought Distillation for Autonomous Driving",
+  "titleZh": "CritiqueDriveVLM：从验证器引导的强化学习到潜在思维蒸馏的自动驾驶",
+  "authors": "Zhaohong Liu, Hao Ye, Xianlin Zhang, Mengshi Qi",
+  "venue": "ECCV 2026",
+  "absUrl": "https://eccv.ecva.net/virtual/2026/poster/4408",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p73",
+      "role": "center",
+      "label": "CritiqueDriveVLM",
+      "title": "CritiqueDriveVLM: From Verifier-Guided Reinforcement Learning to Latent Thought Distillation for Autonomous Driving",
+      "authors": "Zhaohong Liu, Hao Ye, Xianlin Zhang, Mengshi Qi",
+      "year": 2026,
+      "venue": "ECCV 2026",
+      "libraryId": "p73",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "CritiqueDriveVLM: From Verifier-Guided\nReinforcement Learning to Latent Thought\nDistillation for Autonomous Driving\nZhaohong Liu1,3, Hao Ye1,3, Xianlin Zhang2,3, and Mengshi Qi1,3(B)\n1 State Key Laboratory of Networking and Switching Technology\n2 School of Digital Media & Design Arts\n3 Beijing University of Posts and Telecommunications, Beijing, China\n{liuzhaoh, haoye, zxlin, qms}@bupt.edu.cn\nAbstract. End-to-end Vision-Language Models (VLMs) show immense\npotential in autonomous driving. However, standard Supervised Fine-\nTuning (SFT) often suffers from reasoning hallucinations and conserva-\ntive biases. While traditional tool-augmented frameworks and Chain-of-\nThought (CoT) approaches mitigate these issues, they incur exorbitant\ntoken consumption and unacceptable latency, rendering real-time deploy-\nment impractical. To resolve this reliability-efficiency trade-off, we propose\nCritiqueDriveVLM, a novel unified three-stage framework internalizing\nreasoning directly into the VLM. First, we introduce Critique-Driven\nMulti-Turn Reinforcement Learning (RL) guided by a multi-dimensional\nverifier. By providing granular scalar feedback and a multi-turn penalty,\nwe force the policy to internalize logical deduction, cultivating a robust\nSystem-2 Teacher that achieves high accuracy without fragile external\ntools. Subsequently, we propose Latent Thought Distillation to overcome\nthe latency bottleneck. By aligning the Student’s latent representations\nwith the Teacher’s fully converged reasoning states, we compress deep\nlogical capabilities into a fast, CoT-free System-1 Student. Extensive\nexperiments on the widely-used DriveLMM-o1 benchmark demonstrate\nremarkable improvements. Compared to the base model, our tool-free\nTeacher significantly boosts Multiple Choice Quality (MCQ) from 55.54%\nto a state-of-the-art 76.54%. Crucially, our distilled Student preserves\ncompetitive reasoning depth while drastically minimizing generation\nlength to an average of merely 28 tokens. This slashes inference latency\nby 88% (from 3482 ms to 416 ms), paving a highly robust pathway\nfor low-latency autonomous driving. Our source code is available at\nhttps://github.com/MICLAB-BUPT/CritiqueDriveVLM.\nKeywords: Vision-Language Models · Autonomous Driving · Reinforce-\nment Learning · Knowledge Distillation\n1\nIntroduction\nThe integration of Vision-Language Models (VLMs) [1,2,4,28,43] has catalyzed\na profound paradigm shift in autonomous driving, transitioning the field from\n"
+      }
+    },
+    {
+      "id": "p73-ref-1",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen3-VL technical report",
+      "title": "Qwen3-VL technical report",
+      "authors": "Bai, S., Cai, Y., Chen, R., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2511.21631",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "1. Bai, S., Cai, Y., Chen, R., et al.: Qwen3-VL technical report. arXiv preprint arXiv:2511.21631 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-2",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen2.5-VL technical report",
+      "title": "Qwen2.5-VL technical report",
+      "authors": "Bai, S., Chen, K., Liu, X., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13923",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "2. Bai, S., Chen, K., Liu, X., et al.: Qwen2.5-VL technical report. arXiv preprint arXiv:2502.13923 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-3",
+      "role": "cited",
+      "group": "data",
+      "label": "nuScenes",
+      "title": "nuScenes: A multimodal dataset for autonomous driving",
+      "authors": "Caesar, H., Bankiti, V., Lang, A.H., Vora, S., Liong, V.E., Xu, Q., Krishnan, A., Pan, Y., Baldan, G., Beijbom, O.",
+      "year": 2020,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "3. Caesar, H., Bankiti, V., Lang, A.H., Vora, S., Liong, V.E., Xu, Q., Krishnan, A., Pan, Y., Baldan, G., Beijbom, O.: nuScenes: A multimodal dataset for autonomous driving. In: IEEE Conf. Comput. Vis. Pattern Recog. (2020)"
+      }
+    },
+    {
+      "id": "p73-ref-4",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Expanding performance boundaries of opensource multimodal models with model, data, and test-time sca",
+      "title": "Expanding performance boundaries of opensource multimodal models with model, data, and test-time scaling",
+      "authors": "Chen, Z., Wang, W., Cao, Y., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2412.05271",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "4. Chen, Z., Wang, W., Cao, Y., et al.: Expanding performance boundaries of opensource multimodal models with model, data, and test-time scaling. arXiv preprint arXiv:2412.05271 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-5",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Active exploring like a pigeon",
+      "title": "Active exploring like a pigeon: Reinforcing spatial reasoning via agentic vision-language models",
+      "authors": "Deng, W., Zhang, X., Qi, M.",
+      "year": 2026,
+      "venue": "In: Int. Conf. Mach. Learn. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "5. Deng, W., Zhang, X., Qi, M.: Active exploring like a pigeon: Reinforcing spatial reasoning via agentic vision-language models. In: Int. Conf. Mach. Learn. (2026)"
+      }
+    },
+    {
+      "id": "p73-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Implicit chain of thought reasoning via knowledge distillation",
+      "title": "Implicit chain of thought reasoning via knowledge distillation",
+      "authors": "Deng, Y., Prasad, K., Fernandez, R., et al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.01460",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "6. Deng, Y., Prasad, K., Fernandez, R., et al.: Implicit chain of thought reasoning via knowledge distillation. arXiv preprint arXiv:2311.01460 (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-7",
+      "role": "cited",
+      "group": "data",
+      "label": "Large scale interactive motion forecasting for autonomous driving",
+      "title": "Large scale interactive motion forecasting for autonomous driving: The Waymo open motion dataset",
+      "authors": "Ettinger, S., Cheng, S., Caine, B., Liu, C., Zhao, H., Pradhan, S., Chai, Y., Sapp, B., Qi, C.R., Zhou, Y., et al.",
+      "year": 2021,
+      "venue": "In: Int. Conf. Comput. Vis",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "7. Ettinger, S., Cheng, S., Caine, B., Liu, C., Zhao, H., Pradhan, S., Chai, Y., Sapp, B., Qi, C.R., Zhou, Y., et al.: Large scale interactive motion forecasting for autonomous driving: The Waymo open motion dataset. In: Int. Conf. Comput. Vis. pp. 9710–9719 (2021)"
+      }
+    },
+    {
+      "id": "p73-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Baidu Apollo EM motion planner",
+      "title": "Baidu Apollo EM motion planner",
+      "authors": "Fan, H., Zhu, F., Liu, C., Zhang, L., et al.",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1807.08048",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "8. Fan, H., Zhu, F., Liu, C., Zhang, L., et al.: Baidu Apollo EM motion planner. arXiv preprint arXiv:1807.08048 (2018)"
+      }
+    },
+    {
+      "id": "p73-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "VectorNet",
+      "title": "VectorNet: Encoding HD maps and agent dynamics from vectorized representation",
+      "authors": "Gao, J., Sun, C., Zhao, H., et al.",
+      "year": 2020,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "9. Gao, J., Sun, C., Zhao, H., et al.: VectorNet: Encoding HD maps and agent dynamics from vectorized representation. In: IEEE Conf. Comput. Vis. Pattern Recog. (2020)"
+      }
+    },
+    {
+      "id": "p73-ref-10",
+      "role": "cited",
+      "group": "foundation",
+      "label": "MiniLLM",
+      "title": "MiniLLM: Knowledge distillation of large language models",
+      "authors": "Gu, Y., Dong, L., Wei, F., Huang, M.",
+      "year": 2024,
+      "venue": "In: Int. Conf. Learn. Represent. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "10. Gu, Y., Dong, L., Wei, F., Huang, M.: MiniLLM: Knowledge distillation of large language models. In: Int. Conf. Learn. Represent. (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "DeepSeek-R1",
+      "title": "DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning",
+      "authors": "Guo, D., Yang, D., Zhang, H., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2501.12948",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "11. Guo, D., Yang, D., Zhang, H., et al.: DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. arXiv preprint arXiv:2501.12948 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-12",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Training large language models to reason in a continuous latent space",
+      "title": "Training large language models to reason in a continuous latent space",
+      "authors": "Hao, S., Sukhbaatar, S., Su, D., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.06769",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "12. Hao, S., Sukhbaatar, S., Su, D., et al.: Training large language models to reason in a continuous latent space. arXiv preprint arXiv:2412.06769 (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Distilling the knowledge in a neural network",
+      "title": "Distilling the knowledge in a neural network",
+      "authors": "Hinton, G., Vinyals, O., Dean, J.",
+      "year": 2015,
+      "venue": "arXiv preprint arXiv:1503.02531",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "13. Hinton, G., Vinyals, O., Dean, J.: Distilling the knowledge in a neural network. arXiv preprint arXiv:1503.02531 (2015)"
+      }
+    },
+    {
+      "id": "p73-ref-14",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Distilling step-by-step! outperforming larger language models with less training data and smaller mo",
+      "title": "Distilling step-by-step! outperforming larger language models with less training data and smaller model sizes",
+      "authors": "Hsieh, C.Y., Li, C.L., Yeh, C.K., et al.",
+      "year": 2023,
+      "venue": "In: Findings Assoc. Comput. Linguist. (ACL) (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "14. Hsieh, C.Y., Li, C.L., Yeh, C.K., et al.: Distilling step-by-step! outperforming larger language models with less training data and smaller model sizes. In: Findings Assoc. Comput. Linguist. (ACL) (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-15",
+      "role": "cited",
+      "group": "foundation",
+      "label": "LoRA",
+      "title": "LoRA: Low-rank adaptation of large language models",
+      "authors": "Hu, E.J., Shen, Y., Wallis, P., et al.",
+      "year": 2022,
+      "venue": "In: Int. Conf. Learn. Represent. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15,
+          16
+        ],
+        "reference": "15. Hu, E.J., Shen, Y., Wallis, P., et al.: LoRA: Low-rank adaptation of large language models. In: Int. Conf. Learn. Represent. (2022) CritiqueDriveVLM Z. Liu et al."
+      }
+    },
+    {
+      "id": "p73-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Planning-oriented autonomous driving",
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Hu, Y., Yang, J., Chen, L., et al.",
+      "year": 2023,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "16. Hu, Y., Yang, J., Chen, L., et al.: Planning-oriented autonomous driving. In: IEEE Conf. Comput. Vis. Pattern Recog. (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-17",
+      "role": "cited",
+      "group": "data",
+      "label": "DriveLMM-o1",
+      "title": "DriveLMM-o1: A step-by-step reasoning dataset and large multimodal model for driving scenario understanding",
+      "authors": "Ishaq, A., Lahoud, J., More, K., et al.",
+      "year": 2025,
+      "venue": "In: IEEE/RSJ Int. Conf. Intell. Robots Syst. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "17. Ishaq, A., Lahoud, J., More, K., et al.: DriveLMM-o1: A step-by-step reasoning dataset and large multimodal model for driving scenario understanding. In: IEEE/RSJ Int. Conf. Intell. Robots Syst. (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-18",
+      "role": "cited",
+      "group": "foundation",
+      "label": "GPT-4o",
+      "title": "GPT-4o: The cutting-edge advancement in multimodal LLM",
+      "authors": "Islam, R., Moushi, O.M.",
+      "year": 2025,
+      "venue": "In: Proc. Comput. Conf",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "18. Islam, R., Moushi, O.M.: GPT-4o: The cutting-edge advancement in multimodal LLM. In: Proc. Comput. Conf. pp. 47–60. Springer (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "VAD",
+      "title": "VAD: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Jiang, B., Chen, S., Xu, Q., et al.",
+      "year": 2023,
+      "venue": "In: Int. Conf. Comput. Vis. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "19. Jiang, B., Chen, S., Xu, Q., et al.: VAD: Vectorized scene representation for efficient autonomous driving. In: Int. Conf. Comput. Vis. (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "AlphaDrive",
+      "title": "AlphaDrive: Unleashing the power of VLMs in autonomous driving via reinforcement learning and reasoning",
+      "authors": "Jiang, B., Chen, S., Zhang, Q., Liu, W., Wang, X.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.07608",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "20. Jiang, B., Chen, S., Zhang, Q., Liu, W., Wang, X.: AlphaDrive: Unleashing the power of VLMs in autonomous driving via reinforcement learning and reasoning. arXiv preprint arXiv:2503.07608 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "PAG",
+      "title": "PAG: Multi-turn reinforced LLM self-correction with policy as generative verifier",
+      "authors": "Jiang, Y., Xiong, Y., Yuan, Y., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.10406",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "21. Jiang, Y., Xiong, Y., Yuan, Y., et al.: PAG: Multi-turn reinforced LLM self-correction with policy as generative verifier. arXiv preprint arXiv:2506.10406 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Thinking, Fast and Slow",
+      "title": "Thinking, Fast and Slow",
+      "authors": "Kahneman, D.",
+      "year": 2011,
+      "venue": "Macmillan (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "22. Kahneman, D.: Thinking, Fast and Slow. Macmillan (2011)"
+      }
+    },
+    {
+      "id": "p73-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards fully autonomous driving",
+      "title": "Towards fully autonomous driving: Systems and algorithms",
+      "authors": "Levinson, J., Askeland, J., Becker, J., et al.",
+      "year": 2011,
+      "venue": "In: Proc. IEEE Intell. Veh. Symp. (IV) (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "23. Levinson, J., Askeland, J., Becker, J., et al.: Towards fully autonomous driving: Systems and algorithms. In: Proc. IEEE Intell. Veh. Symp. (IV) (2011)"
+      }
+    },
+    {
+      "id": "p73-ref-24",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Evaluating object hallucination in large visionlanguage models",
+      "title": "Evaluating object hallucination in large visionlanguage models",
+      "authors": "Li, Y., Du, Y., Zhou, K., et al.",
+      "year": 2023,
+      "venue": "In: Conf. Empir. Methods Nat. Lang. Process. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "24. Li, Y., Du, Y., Zhou, K., et al.: Evaluating object hallucination in large visionlanguage models. In: Conf. Empir. Methods Nat. Lang. Process. (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "BEVFormer",
+      "title": "BEVFormer: Learning Bird’s-Eye-View representation from multi-camera images via spatiotemporal transformers",
+      "authors": "Li, Z., Wang, W., Li, H., et al.",
+      "year": 2022,
+      "venue": "In: Eur. Conf. Comput. Vis. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "25. Li, Z., Wang, W., Li, H., et al.: BEVFormer: Learning Bird’s-Eye-View representation from multi-camera images via spatiotemporal transformers. In: Eur. Conf. Comput. Vis. (2022)"
+      }
+    },
+    {
+      "id": "p73-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Improving batch normalization with test-time adaptation for robust object detection in self-driving",
+      "title": "Improving batch normalization with test-time adaptation for robust object detection in self-driving",
+      "authors": "Liao, D., Qi, M., Liu, L., Ma, H.",
+      "year": 2026,
+      "venue": "In: AAAI (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "26. Liao, D., Qi, M., Liu, L., Ma, H.: Improving batch normalization with test-time adaptation for robust object detection in self-driving. In: AAAI (2026)"
+      }
+    },
+    {
+      "id": "p73-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Let’s verify step by step",
+      "title": "Let’s verify step by step",
+      "authors": "Lightman, H., Kosaraju, V., Burda, Y., et al.",
+      "year": 2024,
+      "venue": "In: Int. Conf. Learn. Represent. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "27. Lightman, H., Kosaraju, V., Burda, Y., et al.: Let’s verify step by step. In: Int. Conf. Learn. Represent. (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Visual instruction tuning",
+      "title": "Visual instruction tuning",
+      "authors": "Liu, H., Li, C., Wu, Q., Lee, Y.J.",
+      "year": 2023,
+      "venue": "In: Adv. Neural Inform. Process. Syst. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "28. Liu, H., Li, C., Wu, Q., Lee, Y.J.: Visual instruction tuning. In: Adv. Neural Inform. Process. Syst. (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-29",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Ovis",
+      "title": "Ovis: Structural embedding alignment for multimodal large language model",
+      "authors": "Lu, S., Li, Y., Chen, Q.G., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.20797",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "29. Lu, S., Li, Y., Chen, Q.G., et al.: Ovis: Structural embedding alignment for multimodal large language model. arXiv preprint arXiv:2405.20797 (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "T2SG",
+      "title": "T2SG: Traffic topology scene graph for topology reasoning in autonomous driving",
+      "authors": "Lv, C., Qi, M., Liu, L., Ma, H.",
+      "year": 2025,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "30. Lv, C., Qi, M., Liu, L., Ma, H.: T2SG: Traffic topology scene graph for topology reasoning in autonomous driving. In: IEEE Conf. Comput. Vis. Pattern Recog. (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Self-Refine",
+      "title": "Self-Refine: Iterative refinement with self-feedback",
+      "authors": "Madaan, A., Tandon, N., Gupta, P., et al.",
+      "year": 2023,
+      "venue": "In: Adv. Neural Inform. Process. Syst. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "31. Madaan, A., Tandon, N., Gupta, P., et al.: Self-Refine: Iterative refinement with self-feedback. In: Adv. Neural Inform. Process. Syst. (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Reason2Drive",
+      "title": "Reason2Drive: Towards interpretable and chain-based reasoning for autonomous driving",
+      "authors": "Nie, M., Peng, R., Wang, C., et al.",
+      "year": 2024,
+      "venue": "In: Eur. Conf. Comput. Vis. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "32. Nie, M., Peng, R., Wang, C., et al.: Reason2Drive: Towards interpretable and chain-based reasoning for autonomous driving. In: Eur. Conf. Comput. Vis. (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-33",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Training language models to follow instructions with human feedback",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Ouyang, L., Wu, J., Jiang, X., et al.",
+      "year": 2022,
+      "venue": "In: Adv. Neural Inform. Process. Syst. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "33. Ouyang, L., Wu, J., Jiang, X., et al.: Training language models to follow instructions with human feedback. In: Adv. Neural Inform. Process. Syst. (2022)"
+      }
+    },
+    {
+      "id": "p73-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Robust disentangled counterfactual learning for physical audiovisual commonsense reasoning",
+      "title": "Robust disentangled counterfactual learning for physical audiovisual commonsense reasoning",
+      "authors": "Qi, M., Lv, C., Ma, H.",
+      "year": 2026,
+      "venue": "IEEE Trans. Pattern Anal. Mach. Intell. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "34. Qi, M., Lv, C., Ma, H.: Robust disentangled counterfactual learning for physical audiovisual commonsense reasoning. IEEE Trans. Pattern Anal. Mach. Intell. (2026)"
+      }
+    },
+    {
+      "id": "p73-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards balanced multi-modal learning in 3D human pose estimation",
+      "title": "Towards balanced multi-modal learning in 3D human pose estimation",
+      "authors": "Qi, M., Peng, J., Zhang, X., Ma, H.",
+      "year": 2026,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "35. Qi, M., Peng, J., Zhang, X., Ma, H.: Towards balanced multi-modal learning in 3D human pose estimation. In: IEEE Conf. Comput. Vis. Pattern Recog. (2026)"
+      }
+    },
+    {
+      "id": "p73-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Semantics-aware spatial-temporal binaries for cross-modal video retrieval",
+      "title": "Semantics-aware spatial-temporal binaries for cross-modal video retrieval",
+      "authors": "Qi, M., Qin, J., Yang, Y., Wang, Y., Luo, J.",
+      "year": 2021,
+      "venue": "IEEE Trans. Image Process. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "36. Qi, M., Qin, J., Yang, Y., Wang, Y., Luo, J.: Semantics-aware spatial-temporal binaries for cross-modal video retrieval. IEEE Trans. Image Process. (2021)"
+      }
+    },
+    {
+      "id": "p73-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "Few-shot ensemble learning for video classification with SlowFast memory networks",
+      "title": "Few-shot ensemble learning for video classification with SlowFast memory networks",
+      "authors": "Qi, M., Qin, J., Zhen, X., Huang, D., Yang, Y., Luo, J.",
+      "year": 2020,
+      "venue": "In: ACM Int. Conf. Multimedia (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "37. Qi, M., Qin, J., Zhen, X., Huang, D., Yang, Y., Luo, J.: Few-shot ensemble learning for video classification with SlowFast memory networks. In: ACM Int. Conf. Multimedia (2020)"
+      }
+    },
+    {
+      "id": "p73-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Sports video captioning via attentive motion representation and group relationship modeling",
+      "title": "Sports video captioning via attentive motion representation and group relationship modeling",
+      "authors": "Qi, M., Wang, Y., Li, A., Luo, J.",
+      "year": 2019,
+      "venue": "IEEE Trans. Circuit Syst. Video Technol. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "38. Qi, M., Wang, Y., Li, A., Luo, J.: Sports video captioning via attentive motion representation and group relationship modeling. IEEE Trans. Circuit Syst. Video Technol. (2019)"
+      }
+    },
+    {
+      "id": "p73-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Explainable action form assessment by exploiting multimodal chain-of-thoughts reasoning",
+      "title": "Explainable action form assessment by exploiting multimodal chain-of-thoughts reasoning",
+      "authors": "Qi, M., Wu, Y., Yun, W., Zhang, X., Ma, H.",
+      "year": 2026,
+      "venue": "IEEE Trans. Image Process. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "39. Qi, M., Wu, Y., Yun, W., Zhang, X., Ma, H.: Explainable action form assessment by exploiting multimodal chain-of-thoughts reasoning. IEEE Trans. Image Process. (2026)"
+      }
+    },
+    {
+      "id": "p73-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Action quality assessment via hierarchical poseguided multi-stage contrastive regression",
+      "title": "Action quality assessment via hierarchical poseguided multi-stage contrastive regression",
+      "authors": "Qi, M., Ye, H., Peng, J., Ma, H.",
+      "year": 2025,
+      "venue": "IEEE Trans. Image Process. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "40. Qi, M., Ye, H., Peng, J., Ma, H.: Action quality assessment via hierarchical poseguided multi-stage contrastive regression. IEEE Trans. Image Process. (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-41",
+      "role": "cited",
+      "group": "method",
+      "label": "DC-SAM",
+      "title": "DC-SAM: In-context segment anything in images and videos via dual consistency",
+      "authors": "Qi, M., Zhu, P., Li, X., Bi, X., Qi, L., Ma, H., Yang, M.H.",
+      "year": 2026,
+      "venue": "IEEE Trans. Pattern Anal. Mach. Intell. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "41. Qi, M., Zhu, P., Li, X., Bi, X., Qi, L., Ma, H., Yang, M.H.: DC-SAM: In-context segment anything in images and videos via dual consistency. IEEE Trans. Pattern Anal. Mach. Intell. (2026)"
+      }
+    },
+    {
+      "id": "p73-ref-42",
+      "role": "cited",
+      "group": "foundation",
+      "label": "AgentThink",
+      "title": "AgentThink: A unified framework for toolaugmented chain-of-thought reasoning in vision-language models for autonomous driving",
+      "authors": "Qian, K., Jiang, S., Zhong, Y., et al.",
+      "year": 2025,
+      "venue": "In: Findings Assoc. Comput. Linguist. (EMNLP) (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "42. Qian, K., Jiang, S., Zhong, Y., et al.: AgentThink: A unified framework for toolaugmented chain-of-thought reasoning in vision-language models for autonomous driving. In: Findings Assoc. Comput. Linguist. (EMNLP) (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-43",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Learning transferable visual models from natural language supervision",
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Radford, A., Kim, J.W., Hallacy, C., et al.",
+      "year": 2021,
+      "venue": "In: Int. Conf. Mach. Learn. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "43. Radford, A., Kim, J.W., Hallacy, C., et al.: Learning transferable visual models from natural language supervision. In: Int. Conf. Mach. Learn. (2021)"
+      }
+    },
+    {
+      "id": "p73-ref-44",
+      "role": "cited",
+      "group": "method",
+      "label": "FitNets",
+      "title": "FitNets: Hints for thin deep nets",
+      "authors": "Romero, A., Ballas, N., Kahou, S.E., et al.",
+      "year": 2015,
+      "venue": "In: Int. Conf. Learn. Represent. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "44. Romero, A., Ballas, N., Kahou, S.E., et al.: FitNets: Hints for thin deep nets. In: Int. Conf. Learn. Represent. (2015)"
+      }
+    },
+    {
+      "id": "p73-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "Poutine",
+      "title": "Poutine: Vision-language-trajectory pre-training and reinforcement learning post-training enable robust end-to-end autonomous driving",
+      "authors": "Rowe, L., de Schaetzen, R., Girgis, R., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.11234",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "45. Rowe, L., de Schaetzen, R., Girgis, R., et al.: Poutine: Vision-language-trajectory pre-training and reinforcement learning post-training enable robust end-to-end autonomous driving. arXiv preprint arXiv:2506.11234 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-46",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Proximal policy optimization algorithms",
+      "title": "Proximal policy optimization algorithms",
+      "authors": "Schulman, J., Wolski, F., Dhariwal, P., Radford, A., Klimov, O.",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1707.06347",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "46. Schulman, J., Wolski, F., Dhariwal, P., Radford, A., Klimov, O.: Proximal policy optimization algorithms. arXiv preprint arXiv:1707.06347 (2017)"
+      }
+    },
+    {
+      "id": "p73-ref-47",
+      "role": "cited",
+      "group": "foundation",
+      "label": "LMDrive",
+      "title": "LMDrive: Closed-loop end-to-end driving with large language models",
+      "authors": "Shao, H., Hu, Y., Wang, L., et al.",
+      "year": 2024,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "47. Shao, H., Hu, Y., Wang, L., et al.: LMDrive: Closed-loop end-to-end driving with large language models. In: IEEE Conf. Comput. Vis. Pattern Recog. (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-48",
+      "role": "cited",
+      "group": "method",
+      "label": "DeepSeekMath-v2",
+      "title": "DeepSeekMath-v2: Towards self-verifiable mathematical reasoning",
+      "authors": "Shao, Z., Luo, Y., Lu, C., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2511.22570",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "48. Shao, Z., Luo, Y., Lu, C., et al.: DeepSeekMath-v2: Towards self-verifiable mathematical reasoning. arXiv preprint arXiv:2511.22570 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-49",
+      "role": "cited",
+      "group": "foundation",
+      "label": "DeepSeekMath",
+      "title": "DeepSeekMath: Pushing the limits of mathematical reasoning in open language models",
+      "authors": "Shao, Z., Wang, P., Zhu, Q., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.03300",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "49. Shao, Z., Wang, P., Zhu, Q., et al.: DeepSeekMath: Pushing the limits of mathematical reasoning in open language models. arXiv preprint arXiv:2402.03300 (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "CODI",
+      "title": "CODI: Compressing chain-of-thought into continuous space via self-distillation",
+      "authors": "Shen, Z., Yan, H., Zhang, L., et al.",
+      "year": 2025,
+      "venue": "In: Conf. Empir. Methods Nat. Lang. Process. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "50. Shen, Z., Yan, H., Zhang, L., et al.: CODI: Compressing chain-of-thought into continuous space via self-distillation. In: Conf. Empir. Methods Nat. Lang. Process. (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-51",
+      "role": "cited",
+      "group": "method",
+      "label": "Reflexion",
+      "title": "Reflexion: Language agents with verbal reinforcement learning",
+      "authors": "Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., Yao, S.",
+      "year": 2023,
+      "venue": "In: Adv. Neural Inform. Process. Syst. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "51. Shinn, N., Cassano, F., Gopinath, A., Narasimhan, K., Yao, S.: Reflexion: Language agents with verbal reinforcement learning. In: Adv. Neural Inform. Process. Syst. (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-52",
+      "role": "cited",
+      "group": "method",
+      "label": "DriveLM",
+      "title": "DriveLM: Driving with graph visual question answering",
+      "authors": "Sima, C., Renz, K., Chitta, K., et al.",
+      "year": 2024,
+      "venue": "In: Eur. Conf. Comput. Vis. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "52. Sima, C., Renz, K., Chitta, K., et al.: DriveLM: Driving with graph visual question answering. In: Eur. Conf. Comput. Vis. (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-53",
+      "role": "cited",
+      "group": "foundation",
+      "label": "LlamaV-o1",
+      "title": "LlamaV-o1: Rethinking stepby-step visual reasoning in LLMs",
+      "authors": "Thawakar, O., Dissanayake, D., More, K.P., et al.",
+      "year": 2025,
+      "venue": "In: Findings Assoc. Comput. Linguist. (ACL) (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "53. Thawakar, O., Dissanayake, D., More, K.P., et al.: LlamaV-o1: Rethinking stepby-step visual reasoning in LLMs. In: Findings Assoc. Comput. Linguist. (ACL) (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-54",
+      "role": "cited",
+      "group": "foundation",
+      "label": "DriveVLM",
+      "title": "DriveVLM: The convergence of autonomous driving and large vision-language models",
+      "authors": "Tian, X., Gu, J., Li, B., Liu, Y., Zhao, Z., Wang, Y., Zhan, K., Jia, P., Lang, X., Zhao, H.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.12289",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "54. Tian, X., Gu, J., Li, B., Liu, Y., Zhao, Z., Wang, Y., Zhan, K., Jia, P., Lang, X., Zhao, H.: DriveVLM: The convergence of autonomous driving and large vision-language models. arXiv preprint arXiv:2402.12289 (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-55",
+      "role": "cited",
+      "group": "foundation",
+      "label": "DriveMLM",
+      "title": "DriveMLM: Aligning multi-modal large language models with behavioral planning states for autonomous driving",
+      "authors": "Wang, W., Xie, J., Hu, C., et al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.09245",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "55. Wang, W., Xie, J., Hu, C., et al.: DriveMLM: Aligning multi-modal large language models with behavioral planning states for autonomous driving. arXiv preprint arXiv:2312.09245 (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-56",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Self-Instruct",
+      "title": "Self-Instruct: Aligning language models with self-generated instructions",
+      "authors": "Wang, Y., Kordi, Y., Mishra, S., et al.",
+      "year": 2023,
+      "venue": "In: Ann. Meet. Assoc. Comput. Linguist. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "56. Wang, Y., Kordi, Y., Mishra, S., et al.: Self-Instruct: Aligning language models with self-generated instructions. In: Ann. Meet. Assoc. Comput. Linguist. (2023)"
+      }
+    },
+    {
+      "id": "p73-ref-57",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Chain-of-thought prompting elicits reasoning in large language models",
+      "title": "Chain-of-thought prompting elicits reasoning in large language models",
+      "authors": "Wei, J., Wang, X., Schuurmans, D., et al.",
+      "year": 2022,
+      "venue": "In: Adv. Neural Inform. Process. Syst. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "57. Wei, J., Wang, X., Schuurmans, D., et al.: Chain-of-thought prompting elicits reasoning in large language models. In: Adv. Neural Inform. Process. Syst. (2022)"
+      }
+    },
+    {
+      "id": "p73-ref-58",
+      "role": "cited",
+      "group": "foundation",
+      "label": "LLaVA-CoT",
+      "title": "LLaVA-CoT: Let vision language models reason step-by-step",
+      "authors": "Xu, G., Jin, P., Wu, Z., et al.",
+      "year": 2025,
+      "venue": "In: Int. Conf. Comput. Vis. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17,
+          18
+        ],
+        "reference": "58. Xu, G., Jin, P., Wu, Z., et al.: LLaVA-CoT: Let vision language models reason step-by-step. In: Int. Conf. Comput. Vis. (2025) CritiqueDriveVLM Z. Liu et al."
+      }
+    },
+    {
+      "id": "p73-ref-59",
+      "role": "cited",
+      "group": "method",
+      "label": "Mulberry",
+      "title": "Mulberry: Empowering MLLM with o1-like reasoning and reflection via collective Monte Carlo tree search",
+      "authors": "Yao, H., Huang, J., Wu, W., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.18319",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "59. Yao, H., Huang, J., Wu, W., et al.: Mulberry: Empowering MLLM with o1-like reasoning and reflection via collective Monte Carlo tree search. arXiv preprint arXiv:2412.18319 (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-60",
+      "role": "cited",
+      "group": "method",
+      "label": "SafeDriveRAG",
+      "title": "SafeDriveRAG: Towards safe autonomous driving with knowledge graph-based retrieval-augmented generation",
+      "authors": "Ye, H., Qi, M., Liu, Z., Liu, L., Ma, H.",
+      "year": 2025,
+      "venue": "In: ACM Int. Conf. Multimedia (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "60. Ye, H., Qi, M., Liu, Z., Liu, L., Ma, H.: SafeDriveRAG: Towards safe autonomous driving with knowledge graph-based retrieval-augmented generation. In: ACM Int. Conf. Multimedia (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-61",
+      "role": "cited",
+      "group": "method",
+      "label": "Distilling System 2 into System 1",
+      "title": "Distilling System 2 into System 1",
+      "authors": "Yu, P., Xu, J., Weston, J., Kulikov, I.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.06023",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "61. Yu, P., Xu, J., Weston, J., Kulikov, I.: Distilling System 2 into System 1. arXiv preprint arXiv:2407.06023 (2024)"
+      }
+    },
+    {
+      "id": "p73-ref-62",
+      "role": "cited",
+      "group": "method",
+      "label": "OmniDrive-R1",
+      "title": "OmniDrive-R1: Reinforcement-driven interleaved multi-modal chain-of-thought for trustworthy vision-language autonomous driving",
+      "authors": "Zhang, Z., Zheng, H., Wang, Y., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2512.14044",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "62. Zhang, Z., Zheng, H., Wang, Y., et al.: OmniDrive-R1: Reinforcement-driven interleaved multi-modal chain-of-thought for trustworthy vision-language autonomous driving. arXiv preprint arXiv:2512.14044 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-63",
+      "role": "cited",
+      "group": "method",
+      "label": "AutoVLA",
+      "title": "AutoVLA: A vision-language-action model for end-to-end autonomous driving with adaptive reasoning and reinforcement fine-tuning",
+      "authors": "Zhou, Z., Cai, T., Zhao, S.Z., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.13757",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "63. Zhou, Z., Cai, T., Zhao, S.Z., et al.: AutoVLA: A vision-language-action model for end-to-end autonomous driving with adaptive reasoning and reinforcement fine-tuning. arXiv preprint arXiv:2506.13757 (2025)"
+      }
+    },
+    {
+      "id": "p73-ref-64",
+      "role": "cited",
+      "group": "method",
+      "label": "Unsupervised self-driving attention prediction via uncertainty mining and knowledge embedding",
+      "title": "Unsupervised self-driving attention prediction via uncertainty mining and knowledge embedding",
+      "authors": "Zhu, P., Qi, M., Li, X., Li, W., Ma, H.",
+      "year": 2023,
+      "venue": "In: Int. Conf. Comput. Vis. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "64. Zhu, P., Qi, M., Li, X., Li, W., Ma, H.: Unsupervised self-driving attention prediction via uncertainty mining and knowledge embedding. In: Int. Conf. Comput. Vis. (2023)"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入64条可定位引用。抽取候选64条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 64,
+    "totalReferences": 64
+  }
+}

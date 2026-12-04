@@ -1,0 +1,1125 @@
+{
+  "paperId": "p27",
+  "title": "ParkGaussian: Surround-view 3D Gaussian Splatting for Autonomous Parking",
+  "titleZh": "ParkGaussian：面向自动泊车的环视三维高斯溅射",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p27",
+      "role": "center",
+      "label": "ParkGaussian",
+      "title": "ParkGaussian: Surround-view 3D Gaussian Splatting for Autonomous Parking",
+      "authors": "Xiaobao Wei, Zhangjie Ye, Yuxiang Gu, Zunjie Zhu, Yunfei Guo, Yingying Shen, Shan Zhao, Ming Lu, Haiyang Sun, Bing Wang, Guang Chen, Rongfeng Lu, Hangjun Ye",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p27",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "ParkGaussian: Surround-view 3D Gaussian Splatting\nfor Autonomous Parking\nXiaobao Wei∗1, Zhangjie Ye∗2, Yuxiang Gu∗2, Zunjie Zhu2, Yunfei Guo2, Yingying Shen1, Shan\nZhao1, Ming Lu2, Haiyang Sun†1, Bing Wang1, Guang Chen1, Rongfeng Lu\nB2, Hangjun Ye\nB1\n1Xiaomi EV 2Hangzhou Dianzi University\n∗Equal Contribution, †Project Leader,\nBCorresponding Author\nParking is a critical task for autonomous driving systems (ADS), with unique challenges in crowded\nparking slots and GPS-denied environments. However, existing works focus on 2D parking slot\nperception, mapping, and localization, 3D reconstruction remains underexplored, which is crucial for\ncapturing complex spatial geometry in parking scenarios. Naively improving the visual quality of\nreconstructed parking scenes does not directly benefit autonomous parking, as the key entry point for\nparking is the slots perception module. To address these limitations, we curate the first benchmark\nnamed ParkRecon3D, specifically designed for parking scene reconstruction. It includes sensor data\nfrom four surround-view fisheye cameras with calibrated extrinsics and dense parking slot annotations.\nWe then propose ParkGaussian, the first framework that integrates 3D Gaussian Splatting (3DGS)\nfor parking scene reconstruction. To further improve the alignment between reconstruction and\ndownstream parking slot detection, we introduce a slot-aware reconstruction strategy that leverages\nexisting parking perception methods to enhance the synthesis quality of slot regions. Experiments on\nParkRecon3D demonstrate that ParkGaussian achieves state-of-the-art reconstruction quality and\nbetter preserves perception consistency for downstream tasks. The code and dataset will be released.\nDate: January 6, 2026\nProject: https://wm-research.github.io/ParkGaussian/\n1\nIntroduction\nAutonomous parking is a vital component of autonomous driving systems (ADS) (Olmos Medina et al., 2025).\nUnlike on-road driving, which typically occurs in structured and GPS-available environments, parking often\ntakes place in narrow underground areas, crowded parking slots, and poor illumination (Millard-Ball, 2019).\nThese factors pose challenges for accurate perception and localization, highlighting the necessity of specialized\ntechniques for parking scenarios.\nEarly works (Huang et al., 2019; Min et al., 2021; Zinelli et al., 2019; Li et al., 2020; Wu et al., 2020; Lu\net al., 2023; Yu et al., 2022) concentrate on parking perception, particularly parking slot detection, to identify\nand localize slots in surround-view images. These methods typically employ Inverse Perspective Mapping\n(IPM) to transform multi-view fisheye images into a Bird’s-Eye View (BEV) representation for slot perception.\nBuilding upon these detection modules, subsequent studies (Tripathi and Yogamani, 2020; Li et al., 2024c; Qin\net al., 2020) investigate Simultaneous Localization and Mapping (SLAM) in parking scenes, where parking\nslot landmarks serve as reliable references to enhance localization robustness in GPS-denied and visually\nrepetitive environments. Recently, several approaches (Rathour et al., 2018; Hu et al., 2022; Yang et al., 2024;\nChen et al., 2025a) explore end-to-end frameworks that jointly learn perception, planning, and control from\nsensor inputs, training on simulated parking datasets collected in CARLA (Dosovitskiy et al., 2017).\nAlthough effective for simulated parking planning, there remains a large gap between CARLA and real-world\nparking environments. This gap highlights the need for a realistic simulator to assess slot perception and\nclosed-loop planning performance in complex parking scenes.\nTo bridge the gap between simulators and real-world environments, recent research (Dosovitskiy et al., 2017;\nShah et al., 2018; Dauner et al., 2024) has increasingly focused on realistic driving simulation through 4D\narXiv:2601.01386v1  [cs.CV]  4 Jan 2026\n"
+      }
+    },
+    {
+      "id": "p27-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fastdrivevla: Efficient end-to-end drivi",
+      "title": "Fastdrivevla: Efficient end-to-end driving via plug-and-play reconstruction-based token pruning",
+      "authors": "Jiajun Cao, Qizhe Zhang, Peidong Jia, Xuhui Zhao, Bo Lan, Xiaoan Zhang, Zhuo Li, Xiaobao Wei, Sixiang Chen, Liyun Li, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.23318",
+      "noteZh": "原文未编号参考条目第1项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jiajun Cao, Qizhe Zhang, Peidong Jia, Xuhui Zhao, Bo Lan, Xiaoan Zhang, Zhuo Li, Xiaobao Wei, Sixiang Chen,\nLiyun Li, et al. Fastdrivevla: Efficient end-to-end driving via plug-and-play reconstruction-based token pruning.\narXiv preprint arXiv:2507.23318, 2025."
+      }
+    },
+    {
+      "id": "p27-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end visual autonomous parking via",
+      "title": "End-to-end visual autonomous parking via control-aided attention",
+      "authors": "Chao Chen, Shunyu Yao, Yuanwu He, Tao Feng, Ruojing Song, Yuliang Guo, Xinyu Huang, Chenxu Wu, Ren Liu, and Chen Feng",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2509.11090",
+      "noteZh": "原文未编号参考条目第2项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Chao Chen, Shunyu Yao, Yuanwu He, Tao Feng, Ruojing Song, Yuliang Guo, Xinyu Huang, Chenxu Wu, Ren Liu, and\nChen Feng. End-to-end visual autonomous parking via control-aided attention. arXiv preprint arXiv:2509.11090,\n2025a."
+      }
+    },
+    {
+      "id": "p27-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mixedgaussianavatar: Realistically and g",
+      "title": "Mixedgaussianavatar: Realistically and geometrically accurate head avatar via mixed 2d-3d gaussians",
+      "authors": "Peng Chen, Xiaobao Wei, Qingpo Wuwu, Xinyi Wang, Xingyu Xiao, and Ming Lu",
+      "year": 2025,
+      "venue": "In Proceedings of the 33rd ACM International Conference on Multimedia",
+      "noteZh": "原文未编号参考条目第3项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Peng Chen, Xiaobao Wei, Qingpo Wuwu, Xinyi Wang, Xingyu Xiao, and Ming Lu. Mixedgaussianavatar: Realistically\nand geometrically accurate head avatar via mixed 2d-3d gaussians. In Proceedings of the 33rd ACM International\nConference on Multimedia, pages 945–954, 2025b."
+      }
+    },
+    {
+      "id": "p27-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Periodic vibration gaussian: Dynamic urb",
+      "title": "Periodic vibration gaussian: Dynamic urban scene reconstruction and real-time rendering",
+      "authors": "Yurui Chen, Chun Gu, Junzhe Jiang, Xiatian Zhu, and Li Zhang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.18561",
+      "noteZh": "原文未编号参考条目第4项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yurui Chen, Chun Gu, Junzhe Jiang, Xiatian Zhu, and Li Zhang. Periodic vibration gaussian: Dynamic urban scene\nreconstruction and real-time rendering. arXiv:2311.18561, 2023."
+      }
+    },
+    {
+      "id": "p27-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Omnire: Omni urban scene reconstruction",
+      "title": "Omnire: Omni urban scene reconstruction",
+      "authors": "Ziyu Chen, Jiawei Yang, Jiahui Huang, Riccardo de Lutio, Janick Martinez Esturo, Boris Ivanovic, Or Litany, Zan Gojcic, Sanja Fidler, Marco Pavone, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.16760",
+      "noteZh": "原文未编号参考条目第5项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ziyu Chen, Jiawei Yang, Jiahui Huang, Riccardo de Lutio, Janick Martinez Esturo, Boris Ivanovic, Or Litany, Zan Gojcic,\nSanja Fidler, Marco Pavone, et al. Omnire: Omni urban scene reconstruction. arXiv preprint arXiv:2408.16760,\n2024."
+      }
+    },
+    {
+      "id": "p27-ref6",
+      "role": "cited",
+      "group": "data",
+      "label": "Navsim: Data-driven non-reactive autonom",
+      "title": "Navsim: Data-driven non-reactive autonomous vehicle simulation and benchmarking",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Tianyu Li, Xinshuo Weng, Zhiyu Huang, Zetong Yang, Hongyang Li, Igor Gilitschenski, Boris Ivanovic, Marco Pavone, et al",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:28706–28719, 2024",
+      "noteZh": "原文未编号参考条目第6项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Daniel Dauner, Marcel Hallgarten, Tianyu Li, Xinshuo Weng, Zhiyu Huang, Zetong Yang, Hongyang Li, Igor\nGilitschenski, Boris Ivanovic, Marco Pavone, et al. Navsim: Data-driven non-reactive autonomous vehicle simulation\nand benchmarking. Advances in Neural Information Processing Systems, 37:28706–28719, 2024."
+      }
+    },
+    {
+      "id": "p27-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Self-calibrating gaussian splatting for ",
+      "title": "Self-calibrating gaussian splatting for large field of view reconstruction",
+      "authors": "Youming Deng, Wenqi Xian, Guandao Yang, Leonidas Guibas, Gordon Wetzstein, Steve Marschner, and Paul Debevec",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.09563",
+      "noteZh": "原文未编号参考条目第7项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Youming Deng, Wenqi Xian, Guandao Yang, Leonidas Guibas, Gordon Wetzstein, Steve Marschner, and Paul Debevec.\nSelf-calibrating gaussian splatting for large field of view reconstruction. arXiv preprint arXiv:2502.09563, 2025."
+      }
+    },
+    {
+      "id": "p27-ref8",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla: An open urban driving simulator",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "In Conference on robot learning",
+      "noteZh": "原文未编号参考条目第8项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun. Carla: An open urban driving\nsimulator. In Conference on robot learning, pages 1–16. PMLR, 2017.\n11"
+      }
+    },
+    {
+      "id": "p27-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multi-level neural scene graphs for dyna",
+      "title": "Multi-level neural scene graphs for dynamic urban environments",
+      "authors": "Tobias Fischer, Lorenzo Porzi, Samuel Rota Bulo, Marc Pollefeys, and Peter Kontschieder",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原文未编号参考条目第9项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Tobias Fischer, Lorenzo Porzi, Samuel Rota Bulo, Marc Pollefeys, and Peter Kontschieder. Multi-level neural scene\ngraphs for dynamic urban environments. In Proceedings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 21125–21135, 2024."
+      }
+    },
+    {
+      "id": "p27-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rad: Training an end-to-end driving poli",
+      "title": "Rad: Training an end-to-end driving policy via large-scale 3dgs-based reinforcement learning",
+      "authors": "Hao Gao, Shaoyu Chen, Bo Jiang, Bencheng Liao, Yiang Shi, Xiaoyang Guo, Yuechuan Pu, Haoran Yin, Xiangyu Li, Xinbang Zhang, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13144",
+      "noteZh": "原文未编号参考条目第10项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Hao Gao, Shaoyu Chen, Bo Jiang, Bencheng Liao, Yiang Shi, Xiaoyang Guo, Yuechuan Pu, Haoran Yin, Xiangyu Li,\nXinbang Zhang, et al. Rad: Training an end-to-end driving policy via large-scale 3dgs-based reinforcement learning.\narXiv preprint arXiv:2502.13144, 2025."
+      }
+    },
+    {
+      "id": "p27-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Magicdrive: Street view generation with ",
+      "title": "Magicdrive: Street view generation with diverse 3d geometry control",
+      "authors": "Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo Li, Dit-Yan Yeung, and Qiang Xu",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.02601",
+      "noteZh": "原文未编号参考条目第11项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo Li, Dit-Yan Yeung, and Qiang Xu. Magicdrive: Street\nview generation with diverse 3d geometry control. arXiv preprint arXiv:2310.02601, 2023."
+      }
+    },
+    {
+      "id": "p27-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Genesis: Multimodal driving scene genera",
+      "title": "Genesis: Multimodal driving scene generation with spatio-temporal and cross-modal consistency",
+      "authors": "Xiangyu Guo, Zhanqian Wu, Kaixin Xiong, Ziyang Xu, Lijun Zhou, Gangwei Xu, Shaoqing Xu, Haiyang Sun, Bing Wang, Guang Chen, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.07497",
+      "noteZh": "原文未编号参考条目第12项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Xiangyu Guo, Zhanqian Wu, Kaixin Xiong, Ziyang Xu, Lijun Zhou, Gangwei Xu, Shaoqing Xu, Haiyang Sun, Bing\nWang, Guang Chen, et al. Genesis: Multimodal driving scene generation with spatio-temporal and cross-modal\nconsistency. arXiv preprint arXiv:2506.07497, 2025."
+      }
+    },
+    {
+      "id": "p27-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Splatad: Real-time lidar and camera rend",
+      "title": "Splatad: Real-time lidar and camera rendering with 3d gaussian splatting for autonomous driving",
+      "authors": "Georg Hess, Carl Lindström, Maryam Fatemi, Christoffer Petersson, and Lennart Svensson",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原文未编号参考条目第13项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Georg Hess, Carl Lindström, Maryam Fatemi, Christoffer Petersson, and Lennart Svensson. Splatad: Real-time lidar\nand camera rendering with 3d gaussian splatting for autonomous driving. In Proceedings of the Computer Vision\nand Pattern Recognition Conference, pages 11982–11992, 2025."
+      }
+    },
+    {
+      "id": "p27-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "St-p3: End-to-end vision-based autonomou",
+      "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning",
+      "authors": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, and Dacheng Tao",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原文未编号参考条目第14项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, and Dacheng Tao. St-p3: End-to-end vision-based\nautonomous driving via spatial-temporal feature learning. In European Conference on Computer Vision, pages\n533–549. Springer, 2022."
+      }
+    },
+    {
+      "id": "p27-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dmpr-ps: A novel approach for parking-sl",
+      "title": "Dmpr-ps: A novel approach for parking-slot detection using directional marking-point regression",
+      "authors": "Junhao Huang, Lin Zhang, Ying Shen, Huijuan Zhang, Shengjie Zhao, and Yukai Yang",
+      "year": 2019,
+      "venue": "In 2019 IEEE International Conference on Multimedia and Expo (ICME)",
+      "noteZh": "原文未编号参考条目第15项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Junhao Huang, Lin Zhang, Ying Shen, Huijuan Zhang, Shengjie Zhao, and Yukai Yang. Dmpr-ps: A novel approach\nfor parking-slot detection using directional marking-point regression. In 2019 IEEE International Conference on\nMultimedia and Expo (ICME), pages 212–217. IEEE, 2019."
+      }
+    },
+    {
+      "id": "p27-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "S3gaussian: Self-supervised street gauss",
+      "title": "S3gaussian: Self-supervised street gaussians for autonomous driving",
+      "authors": "Nan Huang, Xiaobao Wei, Wenzhao Zheng, Pengju An, Ming Lu, Wei Zhan, Masayoshi Tomizuka, Kurt Keutzer, and Shanghang Zhang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.20323",
+      "noteZh": "原文未编号参考条目第16项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Nan Huang, Xiaobao Wei, Wenzhao Zheng, Pengju An, Ming Lu, Wei Zhan, Masayoshi Tomizuka, Kurt Keutzer,\nand Shanghang Zhang.\nS3gaussian: Self-supervised street gaussians for autonomous driving.\narXiv preprint\narXiv:2405.20323, 2024."
+      }
+    },
+    {
+      "id": "p27-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Realengine: Simulating autonomous drivin",
+      "title": "Realengine: Simulating autonomous driving in realistic context",
+      "authors": "Junzhe Jiang, Nan Song, Jingyu Li, Xiatian Zhu, and Li Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.16902",
+      "noteZh": "原文未编号参考条目第17项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Junzhe Jiang, Nan Song, Jingyu Li, Xiatian Zhu, and Li Zhang. Realengine: Simulating autonomous driving in realistic\ncontext. arXiv preprint arXiv:2505.16902, 2025."
+      }
+    },
+    {
+      "id": "p27-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "3d gaussian splatting for real-time radi",
+      "title": "3d gaussian splatting for real-time radiance field rendering",
+      "authors": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "noteZh": "原文未编号参考条目第18项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler, and George Drettakis. 3d gaussian splatting for real-time\nradiance field rendering, 2023."
+      }
+    },
+    {
+      "id": "p27-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "3d gaussian splatting as markov chain mo",
+      "title": "3d gaussian splatting as markov chain monte carlo",
+      "authors": "Shakiba Kheradmand, Daniel Rebain, Gopal Sharma, Weiwei Sun, Yang-Che Tseng, Hossam Isack, Abhishek Kar, Andrea Tagliasacchi, and Kwang Moo Yi",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:80965–80986, 2024",
+      "noteZh": "原文未编号参考条目第19项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Shakiba Kheradmand, Daniel Rebain, Gopal Sharma, Weiwei Sun, Yang-Che Tseng, Hossam Isack, Abhishek Kar,\nAndrea Tagliasacchi, and Kwang Moo Yi. 3d gaussian splatting as markov chain monte carlo. Advances in Neural\nInformation Processing Systems, 37:80965–80986, 2024."
+      }
+    },
+    {
+      "id": "p27-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vdg: Vision-only dynamic gaussian for dr",
+      "title": "Vdg: Vision-only dynamic gaussian for driving simulation",
+      "authors": "Hao Li, Jingfeng Li, Dingwen Zhang, Chenming Wu, Jieqi Shi, Chen Zhao, Haocheng Feng, Errui Ding, Jingdong Wang, and Junwei Han",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.18198",
+      "noteZh": "原文未编号参考条目第20项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Hao Li, Jingfeng Li, Dingwen Zhang, Chenming Wu, Jieqi Shi, Chen Zhao, Haocheng Feng, Errui Ding, Jingdong\nWang, and Junwei Han. Vdg: Vision-only dynamic gaussian for driving simulation. arXiv preprint arXiv:2406.18198,\n2024a."
+      }
+    },
+    {
+      "id": "p27-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vacant parking slot detection in the aro",
+      "title": "Vacant parking slot detection in the around view image based on deep learning",
+      "authors": "Wei Li, Libo Cao, Lingbo Yan, Chaohui Li, Xiexing Feng, and Peijie Zhao",
+      "year": 2020,
+      "venue": "Sensors, 20(7):2138, 2020",
+      "noteZh": "原文未编号参考条目第21项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wei Li, Libo Cao, Lingbo Yan, Chaohui Li, Xiexing Feng, and Peijie Zhao. Vacant parking slot detection in the around\nview image based on deep learning. Sensors, 20(7):2138, 2020."
+      }
+    },
+    {
+      "id": "p27-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Avm-slam: Semantic visual slam with mult",
+      "title": "Avm-slam: Semantic visual slam with multi-sensor fusion in a bird’s eye view for automated valet parking",
+      "authors": "Ye Li, Wenchao Yang, Dekun Lin, Qianlei Wang, Zhe Cui, and Xiaolin Qin",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2309.08180",
+      "noteZh": "原文未编号参考条目第22项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Ye Li, Wenchao Yang, Dekun Lin, Qianlei Wang, Zhe Cui, and Xiaolin Qin. Avm-slam: Semantic visual slam with\nmulti-sensor fusion in a bird’s eye view for automated valet parking. arXiv preprint arXiv:2309.08180, 2024b."
+      }
+    },
+    {
+      "id": "p27-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Avm-slam: Semantic visual slam with mult",
+      "title": "Avm-slam: Semantic visual slam with multi-sensor fusion in a bird’s eye view for automated valet parking",
+      "authors": "Ye Li, Wenchao Yang, Dekun Lin, Qianlei Wang, Zhe Cui, and Xiaolin Qin",
+      "year": 2024,
+      "venue": "In 2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原文未编号参考条目第23项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Ye Li, Wenchao Yang, Dekun Lin, Qianlei Wang, Zhe Cui, and Xiaolin Qin. Avm-slam: Semantic visual slam with\nmulti-sensor fusion in a bird’s eye view for automated valet parking. In 2024 IEEE/RSJ International Conference\non Intelligent Robots and Systems (IROS), pages 7937–7943. IEEE, 2024c."
+      }
+    },
+    {
+      "id": "p27-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Manipdreamer: Boosting robotic manipulat",
+      "title": "Manipdreamer: Boosting robotic manipulation world model with action tree and visual guidance",
+      "authors": "Ying Li, Xiaobao Wei, Xiaowei Chi, Yuming Li, Zhongyu Zhao, Hao Wang, Ningning Ma, Ming Lu, and Shanghang Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.16464",
+      "noteZh": "原文未编号参考条目第24项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Ying Li, Xiaobao Wei, Xiaowei Chi, Yuming Li, Zhongyu Zhao, Hao Wang, Ningning Ma, Ming Lu, and Shanghang\nZhang. Manipdreamer: Boosting robotic manipulation world model with action tree and visual guidance. arXiv\npreprint arXiv:2504.16464, 2025a."
+      }
+    },
+    {
+      "id": "p27-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Manipdreamer3d: Synthesizing plausible r",
+      "title": "Manipdreamer3d: Synthesizing plausible robotic manipulation video with occupancy-aware 3d trajectory",
+      "authors": "Ying Li, Xiaobao Wei, Xiaowei Chi, Yuming Li, Zhongyu Zhao, Hao Wang, Ningning Ma, Ming Lu, and Shanghang Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2509.05314",
+      "noteZh": "原文未编号参考条目第25项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Ying Li, Xiaobao Wei, Xiaowei Chi, Yuming Li, Zhongyu Zhao, Hao Wang, Ningning Ma, Ming Lu, and Shanghang\nZhang. Manipdreamer3d: Synthesizing plausible robotic manipulation video with occupancy-aware 3d trajectory.\narXiv preprint arXiv:2509.05314, 2025b."
+      }
+    },
+    {
+      "id": "p27-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusiondrive: Truncated diffusion mode",
+      "title": "Diffusiondrive: Truncated diffusion model for end-to-end autonomous driving",
+      "authors": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng Wang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang, Qian Zhang, et al",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原文未编号参考条目第26项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng Wang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang,\nQian Zhang, et al. Diffusiondrive: Truncated diffusion model for end-to-end autonomous driving. In Proceedings of\nthe Computer Vision and Pattern Recognition Conference, pages 12037–12047, 2025.\n12"
+      }
+    },
+    {
+      "id": "p27-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fisheye-gs: Lightweight and extensible g",
+      "title": "Fisheye-gs: Lightweight and extensible gaussian splatting module for fisheye cameras",
+      "authors": "Zimu Liao, Siyan Chen, Rong Fu, Yi Wang, Zhongling Su, Hao Luo, Linning Xu, Bo Dai, Hengjie Li, and Zhilin Pei",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.04751",
+      "noteZh": "原文未编号参考条目第27项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Zimu Liao, Siyan Chen, Rong Fu, Yi Wang, Zhongling Su, Hao Luo, Linning Xu, Bo Dai, Hengjie Li, and Zhilin\nPei.\nFisheye-gs: Lightweight and extensible gaussian splatting module for fisheye cameras.\narXiv preprint\narXiv:2409.04751, 2024."
+      }
+    },
+    {
+      "id": "p27-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Open-vocabulary point-cloud object detec",
+      "title": "Open-vocabulary point-cloud object detection without 3d annotation",
+      "authors": "Yuheng Lu, Chenfeng Xu, Xiaobao Wei, Xiaodong Xie, Masayoshi Tomizuka, Kurt Keutzer, and Shanghang Zhang",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原文未编号参考条目第28项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Yuheng Lu, Chenfeng Xu, Xiaobao Wei, Xiaodong Xie, Masayoshi Tomizuka, Kurt Keutzer, and Shanghang Zhang.\nOpen-vocabulary point-cloud object detection without 3d annotation. In Proceedings of the IEEE/CVF conference\non computer vision and pattern recognition, pages 1190–1199, 2023."
+      }
+    },
+    {
+      "id": "p27-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Nerf: Representing scenes as neural radi",
+      "title": "Nerf: Representing scenes as neural radiance fields for view synthesis",
+      "authors": "Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, and Ren Ng",
+      "year": 2020,
+      "venue": "原参考文献未注明",
+      "noteZh": "原文未编号参考条目第29项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi, and Ren Ng. Nerf:\nRepresenting scenes as neural radiance fields for view synthesis, 2020."
+      }
+    },
+    {
+      "id": "p27-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "The autonomous vehicle parking problem",
+      "title": "The autonomous vehicle parking problem",
+      "authors": "Adam Millard-Ball",
+      "year": 2019,
+      "venue": "Transport Policy, 75:99–108, 2019",
+      "noteZh": "原文未编号参考条目第30项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Adam Millard-Ball. The autonomous vehicle parking problem. Transport Policy, 75:99–108, 2019."
+      }
+    },
+    {
+      "id": "p27-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Attentional graph neural network for par",
+      "title": "Attentional graph neural network for parking-slot detection",
+      "authors": "Chen Min, Jiaolong Xu, Liang Xiao, Dawei Zhao, Yiming Nie, and Bin Dai",
+      "year": 2021,
+      "venue": "IEEE Robotics and Automation Letters, 6(2):3445–3450, 2021",
+      "noteZh": "原文未编号参考条目第31项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Chen Min, Jiaolong Xu, Liang Xiao, Dawei Zhao, Yiming Nie, and Bin Dai. Attentional graph neural network for\nparking-slot detection. IEEE Robotics and Automation Letters, 6(2):3445–3450, 2021."
+      }
+    },
+    {
+      "id": "p27-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "An overview of autonomous parking system",
+      "title": "An overview of autonomous parking systems: Strategies, challenges, and future directions",
+      "authors": "Javier Santiago Olmos Medina, Jessica Gissella Maradey Lázaro, Anton Rassõlkin, and Hernán González Acuña",
+      "year": 2025,
+      "venue": "Sensors, 25(14):4328, 2025",
+      "noteZh": "原文未编号参考条目第32项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Javier Santiago Olmos Medina, Jessica Gissella Maradey Lázaro, Anton Rassõlkin, and Hernán González Acuña. An\noverview of autonomous parking systems: Strategies, challenges, and future directions. Sensors, 25(14):4328, 2025."
+      }
+    },
+    {
+      "id": "p27-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Neural scene graphs for dynamic scenes",
+      "title": "Neural scene graphs for dynamic scenes",
+      "authors": "Julian Ost, Fahim Mannan, Nils Thuerey, Julian Knodt, and Felix Heide",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "noteZh": "原文未编号参考条目第33项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Julian Ost, Fahim Mannan, Nils Thuerey, Julian Knodt, and Felix Heide. Neural scene graphs for dynamic scenes,\n2021."
+      }
+    },
+    {
+      "id": "p27-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Desire-gs: 4d street gaussians for stati",
+      "title": "Desire-gs: 4d street gaussians for static-dynamic decomposition and surface reconstruction for urban driving scenes",
+      "authors": "Chensheng Peng, Chengwei Zhang, Yixiao Wang, Chenfeng Xu, Yichen Xie, Wenzhao Zheng, Kurt Keutzer, Masayoshi Tomizuka, and Wei Zhan",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原文未编号参考条目第34项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Chensheng Peng, Chengwei Zhang, Yixiao Wang, Chenfeng Xu, Yichen Xie, Wenzhao Zheng, Kurt Keutzer, Masayoshi\nTomizuka, and Wei Zhan. Desire-gs: 4d street gaussians for static-dynamic decomposition and surface reconstruction\nfor urban driving scenes.\nIn Proceedings of the Computer Vision and Pattern Recognition Conference, pages\n6782–6791, 2025."
+      }
+    },
+    {
+      "id": "p27-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Avp-slam: Semantic visual mapping and lo",
+      "title": "Avp-slam: Semantic visual mapping and localization for autonomous vehicles in the parking lot",
+      "authors": "Tong Qin, Tongqing Chen, Yilun Chen, and Qing Su",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2007.01813",
+      "noteZh": "原文未编号参考条目第35项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Tong Qin, Tongqing Chen, Yilun Chen, and Qing Su. Avp-slam: Semantic visual mapping and localization for\nautonomous vehicles in the parking lot. arXiv preprint arXiv:2007.01813, 2020."
+      }
+    },
+    {
+      "id": "p27-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vision and dead reckoning-based end-to-e",
+      "title": "Vision and dead reckoning-based end-to-end parking for autonomous vehicles",
+      "authors": "S Rathour, Vijay John, MK Nithilan, and Seiichi Mita",
+      "year": 2018,
+      "venue": "In 2018 IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原文未编号参考条目第36项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "S Rathour, Vijay John, MK Nithilan, and Seiichi Mita. Vision and dead reckoning-based end-to-end parking for\nautonomous vehicles. In 2018 IEEE Intelligent Vehicles Symposium (IV), pages 2182–2187. IEEE, 2018."
+      }
+    },
+    {
+      "id": "p27-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "High-resolution image synthesis with lat",
+      "title": "High-resolution image synthesis with latent diffusion models",
+      "authors": "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原文未编号参考条目第37项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. High-resolution image\nsynthesis with latent diffusion models. In Proceedings of the IEEE/CVF conference on computer vision and pattern\nrecognition, pages 10684–10695, 2022."
+      }
+    },
+    {
+      "id": "p27-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Structure-from-motion revisited",
+      "title": "Structure-from-motion revisited",
+      "authors": "Johannes Lutz Schönberger and Jan-Michael Frahm",
+      "year": 2016,
+      "venue": "In Conference on Computer Vision and Pattern Recognition (CVPR), 2016",
+      "noteZh": "原文未编号参考条目第38项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Johannes Lutz Schönberger and Jan-Michael Frahm. Structure-from-motion revisited. In Conference on Computer\nVision and Pattern Recognition (CVPR), 2016."
+      }
+    },
+    {
+      "id": "p27-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "Pixelwise view selection for unstructure",
+      "title": "Pixelwise view selection for unstructured multi-view stereo",
+      "authors": "Johannes Lutz Schönberger, Enliang Zheng, Marc Pollefeys, and Jan-Michael Frahm",
+      "year": 2016,
+      "venue": "In European Conference on Computer Vision (ECCV), 2016",
+      "noteZh": "原文未编号参考条目第39项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Johannes Lutz Schönberger, Enliang Zheng, Marc Pollefeys, and Jan-Michael Frahm. Pixelwise view selection for\nunstructured multi-view stereo. In European Conference on Computer Vision (ECCV), 2016."
+      }
+    },
+    {
+      "id": "p27-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Airsim: High-fidelity visual and physica",
+      "title": "Airsim: High-fidelity visual and physical simulation for autonomous vehicles",
+      "authors": "Shital Shah, Debadeepta Dey, Chris Lovett, and Ashish Kapoor",
+      "year": 2018,
+      "venue": "In Field and Service Robotics: Results of the 11th International Conference",
+      "noteZh": "原文未编号参考条目第40项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Shital Shah, Debadeepta Dey, Chris Lovett, and Ashish Kapoor. Airsim: High-fidelity visual and physical simulation\nfor autonomous vehicles. In Field and Service Robotics: Results of the 11th International Conference, pages 621–635.\nSpringer, 2018."
+      }
+    },
+    {
+      "id": "p27-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "Block-nerf: Scalable large scene neural ",
+      "title": "Block-nerf: Scalable large scene neural view synthesis",
+      "authors": "Matthew Tancik, Vincent Casser, Xinchen Yan, Sabeek Pradhan, Ben Mildenhall, Pratul P. Srinivasan, Jonathan T. Barron, and Henrik Kretzschmar",
+      "year": 2022,
+      "venue": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原文未编号参考条目第41项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Matthew Tancik, Vincent Casser, Xinchen Yan, Sabeek Pradhan, Ben Mildenhall, Pratul P. Srinivasan, Jonathan T.\nBarron, and Henrik Kretzschmar. Block-nerf: Scalable large scene neural view synthesis. 2022 IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR), pages 8238–8248, 2022."
+      }
+    },
+    {
+      "id": "p27-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Neurad: Neural rendering for autonomous ",
+      "title": "Neurad: Neural rendering for autonomous driving",
+      "authors": "Adam Tonderski, Carl Lindström, Georg Hess, William Ljungbergh, Lennart Svensson, and Christoffer Petersson",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.15260",
+      "noteZh": "原文未编号参考条目第42项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Adam Tonderski, Carl Lindström, Georg Hess, William Ljungbergh, Lennart Svensson, and Christoffer Petersson.\nNeurad: Neural rendering for autonomous driving. arXiv preprint arXiv:2311.15260, 2023."
+      }
+    },
+    {
+      "id": "p27-ref43",
+      "role": "cited",
+      "group": "methods",
+      "label": "Trained trajectory based automated parki",
+      "title": "Trained trajectory based automated parking system using visual slam on surround view cameras",
+      "authors": "Nivedita Tripathi and Senthil Yogamani",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2001.02161",
+      "noteZh": "原文未编号参考条目第43项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Nivedita Tripathi and Senthil Yogamani. Trained trajectory based automated parking system using visual slam on\nsurround view cameras. arXiv preprint arXiv:2001.02161, 2020."
+      }
+    },
+    {
+      "id": "p27-ref44",
+      "role": "cited",
+      "group": "methods",
+      "label": "Suds: Scalable urban dynamic scenes",
+      "title": "Suds: Scalable urban dynamic scenes",
+      "authors": "Haithem Turki, Jason Y Zhang, Francesco Ferroni, and Deva Ramanan",
+      "year": 2023,
+      "venue": "In Computer Vision and Pattern Recognition (CVPR), 2023",
+      "noteZh": "原文未编号参考条目第44项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Haithem Turki, Jason Y Zhang, Francesco Ferroni, and Deva Ramanan. Suds: Scalable urban dynamic scenes. In\nComputer Vision and Pattern Recognition (CVPR), 2023."
+      }
+    },
+    {
+      "id": "p27-ref45",
+      "role": "cited",
+      "group": "methods",
+      "label": "Plgs: Robust panoptic lifting with 3d ga",
+      "title": "Plgs: Robust panoptic lifting with 3d gaussian splatting",
+      "authors": "Yu Wang, Xiaobao Wei, Ming Lu, and Guoliang Kang",
+      "year": 2025,
+      "venue": "IEEE Transactions on Image Processing, 2025",
+      "noteZh": "原文未编号参考条目第45项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Yu Wang, Xiaobao Wei, Ming Lu, and Guoliang Kang. Plgs: Robust panoptic lifting with 3d gaussian splatting. IEEE\nTransactions on Image Processing, 2025."
+      }
+    },
+    {
+      "id": "p27-ref46",
+      "role": "cited",
+      "group": "methods",
+      "label": "Nto3d: Neural target object 3d reconstru",
+      "title": "Nto3d: Neural target object 3d reconstruction with segment anything",
+      "authors": "Xiaobao Wei, Renrui Zhang, Jiarui Wu, Jiaming Liu, Ming Lu, Yandong Guo, and Shanghang Zhang",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原文未编号参考条目第46项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Xiaobao Wei, Renrui Zhang, Jiarui Wu, Jiaming Liu, Ming Lu, Yandong Guo, and Shanghang Zhang. Nto3d: Neural\ntarget object 3d reconstruction with segment anything. In Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 20352–20362, 2024.\n13"
+      }
+    },
+    {
+      "id": "p27-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gazegaussian: High-fidelity gaze redirec",
+      "title": "Gazegaussian: High-fidelity gaze redirection with 3d gaussian splatting",
+      "authors": "Xiaobao Wei, Peng Chen, Guangyu Li, Ming Lu, Hui Chen, and Feng Tian",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原文未编号参考条目第47项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Xiaobao Wei, Peng Chen, Guangyu Li, Ming Lu, Hui Chen, and Feng Tian. Gazegaussian: High-fidelity gaze redirection\nwith 3d gaussian splatting. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages\n13293–13303, 2025a."
+      }
+    },
+    {
+      "id": "p27-ref48",
+      "role": "cited",
+      "group": "methods",
+      "label": "Graphavatar: Compact head avatars with g",
+      "title": "Graphavatar: Compact head avatars with gnn-generated 3d gaussians",
+      "authors": "Xiaobao Wei, Peng Chen, Ming Lu, Hui Chen, and Feng Tian",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原文未编号参考条目第48项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Xiaobao Wei, Peng Chen, Ming Lu, Hui Chen, and Feng Tian. Graphavatar: Compact head avatars with gnn-generated\n3d gaussians. In Proceedings of the AAAI Conference on Artificial Intelligence, pages 8295–8303, 2025b."
+      }
+    },
+    {
+      "id": "p27-ref49",
+      "role": "cited",
+      "group": "methods",
+      "label": "Emd: Explicit motion modeling for high-q",
+      "title": "Emd: Explicit motion modeling for high-quality street gaussian splatting",
+      "authors": "Xiaobao Wei, Qingpo Wuwu, Zhongyu Zhao, Zhuangzhe Wu, Nan Huang, Ming Lu, Ningning Ma, and Shanghang Zhang",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原文未编号参考条目第49项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Xiaobao Wei, Qingpo Wuwu, Zhongyu Zhao, Zhuangzhe Wu, Nan Huang, Ming Lu, Ningning Ma, and Shanghang\nZhang. Emd: Explicit motion modeling for high-quality street gaussian splatting. In Proceedings of the IEEE/CVF\nInternational Conference on Computer Vision, pages 28462–28472, 2025c."
+      }
+    },
+    {
+      "id": "p27-ref50",
+      "role": "cited",
+      "group": "methods",
+      "label": "3dgut: Enabling distorted cameras and se",
+      "title": "3dgut: Enabling distorted cameras and secondary rays in gaussian splatting",
+      "authors": "Qi Wu, Janick Martinez Esturo, Ashkan Mirzaei, Nicolas Moenne-Loccoz, and Zan Gojcic",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2412.12507",
+      "noteZh": "原文未编号参考条目第50项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Qi Wu, Janick Martinez Esturo, Ashkan Mirzaei, Nicolas Moenne-Loccoz, and Zan Gojcic. 3dgut: Enabling distorted\ncameras and secondary rays in gaussian splatting. arXiv preprint arXiv:2412.12507, 2025."
+      }
+    },
+    {
+      "id": "p27-ref51",
+      "role": "cited",
+      "group": "methods",
+      "label": "Psdet: Efficient and universal parking s",
+      "title": "Psdet: Efficient and universal parking slot detection",
+      "authors": "Zizhang Wu, Weiwei Sun, Man Wang, Xiaoquan Wang, Lizhu Ding, and Fan Wang",
+      "year": 2020,
+      "venue": "In 2020 IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原文未编号参考条目第51项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Zizhang Wu, Weiwei Sun, Man Wang, Xiaoquan Wang, Lizhu Ding, and Fan Wang. Psdet: Efficient and universal\nparking slot detection. In 2020 IEEE Intelligent Vehicles Symposium (IV), pages 290–297. IEEE, 2020."
+      }
+    },
+    {
+      "id": "p27-ref52",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mars: An instance-aware, modular and rea",
+      "title": "Mars: An instance-aware, modular and realistic simulator for autonomous driving",
+      "authors": "Zirui Wu, Tianyu Liu, Liyi Luo, Zhide Zhong, Jianteng Chen, Hongmin Xiao, Chao Hou, Haozhe Lou, Yuantao Chen, Runyi Yang, Yuxin Huang, Xiaoyu Ye, Zike Yan, Yongliang Shi, Yiyi Liao, and Hao Zhao",
+      "year": 2023,
+      "venue": "CICAI, 2023",
+      "noteZh": "原文未编号参考条目第52项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Zirui Wu, Tianyu Liu, Liyi Luo, Zhide Zhong, Jianteng Chen, Hongmin Xiao, Chao Hou, Haozhe Lou, Yuantao Chen,\nRunyi Yang, Yuxin Huang, Xiaoyu Ye, Zike Yan, Yongliang Shi, Yiyi Liao, and Hao Zhao. Mars: An instance-aware,\nmodular and realistic simulator for autonomous driving. CICAI, 2023."
+      }
+    },
+    {
+      "id": "p27-ref53",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivingsphere: Building a high-fidelity ",
+      "title": "Drivingsphere: Building a high-fidelity 4d world for closed-loop simulation",
+      "authors": "Tianyi Yan, Dongming Wu, Wencheng Han, Junpeng Jiang, Xia Zhou, Kun Zhan, Cheng-zhong Xu, and Jianbing Shen",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原文未编号参考条目第53项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Tianyi Yan, Dongming Wu, Wencheng Han, Junpeng Jiang, Xia Zhou, Kun Zhan, Cheng-zhong Xu, and Jianbing\nShen. Drivingsphere: Building a high-fidelity 4d world for closed-loop simulation. In Proceedings of the Computer\nVision and Pattern Recognition Conference, pages 27531–27541, 2025."
+      }
+    },
+    {
+      "id": "p27-ref54",
+      "role": "cited",
+      "group": "methods",
+      "label": "Street gaussians: Modeling dynamic urban",
+      "title": "Street gaussians: Modeling dynamic urban scenes with gaussian splatting",
+      "authors": "Yunzhi Yan, Haotong Lin, Chenxu Zhou, Weijie Wang, Haiyang Sun, Kun Zhan, Xianpeng Lang, Xiaowei Zhou, and Sida Peng",
+      "year": 2024,
+      "venue": "In ECCV, 2024",
+      "noteZh": "原文未编号参考条目第54项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Yunzhi Yan, Haotong Lin, Chenxu Zhou, Weijie Wang, Haiyang Sun, Kun Zhan, Xianpeng Lang, Xiaowei Zhou, and\nSida Peng. Street gaussians: Modeling dynamic urban scenes with gaussian splatting. In ECCV, 2024."
+      }
+    },
+    {
+      "id": "p27-ref55",
+      "role": "cited",
+      "group": "methods",
+      "label": "Emernerf: Emergent spatial-temporal scen",
+      "title": "Emernerf: Emergent spatial-temporal scene decomposition via self-supervision",
+      "authors": "Jiawei Yang, Boris Ivanovic, Or Litany, Xinshuo Weng, Seung Wook Kim, Boyi Li, Tong Che, Danfei Xu, Sanja Fidler, Marco Pavone, and Yue Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.02077",
+      "noteZh": "原文未编号参考条目第55项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Jiawei Yang, Boris Ivanovic, Or Litany, Xinshuo Weng, Seung Wook Kim, Boyi Li, Tong Che, Danfei Xu, Sanja Fidler,\nMarco Pavone, and Yue Wang. Emernerf: Emergent spatial-temporal scene decomposition via self-supervision.\narXiv preprint arXiv:2311.02077, 2023."
+      }
+    },
+    {
+      "id": "p27-ref56",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivearena: A closed-loop generative sim",
+      "title": "Drivearena: A closed-loop generative simulation platform for autonomous driving",
+      "authors": "Xuemeng Yang, Licheng Wen, Tiantian Wei, Yukai Ma, Jianbiao Mei, Xin Li, Wenjie Lei, Daocheng Fu, Pinlong Cai, Min Dou, et al",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原文未编号参考条目第56项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Xuemeng Yang, Licheng Wen, Tiantian Wei, Yukai Ma, Jianbiao Mei, Xin Li, Wenjie Lei, Daocheng Fu, Pinlong Cai,\nMin Dou, et al. Drivearena: A closed-loop generative simulation platform for autonomous driving. In Proceedings of\nthe IEEE/CVF International Conference on Computer Vision, pages 26933–26943, 2025."
+      },
+      "libraryId": "p55"
+    },
+    {
+      "id": "p27-ref57",
+      "role": "cited",
+      "group": "data",
+      "label": "E2e parking: Autonomous parking by the e",
+      "title": "E2e parking: Autonomous parking by the end-to-end neural network on the carla simulator",
+      "authors": "Yunfan Yang, Denglong Chen, Tong Qin, Xiangru Mu, Chunjing Xu, and Ming Yang",
+      "year": 2024,
+      "venue": "In 2024 IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原文未编号参考条目第57项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Yunfan Yang, Denglong Chen, Tong Qin, Xiangru Mu, Chunjing Xu, and Ming Yang. E2e parking: Autonomous\nparking by the end-to-end neural network on the carla simulator. In 2024 IEEE Intelligent Vehicles Symposium\n(IV), pages 2375–2382. IEEE, 2024."
+      }
+    },
+    {
+      "id": "p27-ref58",
+      "role": "cited",
+      "group": "methods",
+      "label": "gsplat: An open-source library for gauss",
+      "title": "gsplat: An open-source library for gaussian splatting",
+      "authors": "Vickie Ye, Ruilong Li, Justin Kerr, Matias Turkulainen, Brent Yi, Zhuoyang Pan, Otto Seiskari, Jianbo Ye, Jeffrey Hu, Matthew Tancik, et al",
+      "year": 2025,
+      "venue": "Journal of Machine Learning Research, 26(34):1–17, 2025",
+      "noteZh": "原文未编号参考条目第58项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Vickie Ye, Ruilong Li, Justin Kerr, Matias Turkulainen, Brent Yi, Zhuoyang Pan, Otto Seiskari, Jianbo Ye, Jeffrey\nHu, Matthew Tancik, et al. gsplat: An open-source library for gaussian splatting. Journal of Machine Learning\nResearch, 26(34):1–17, 2025."
+      }
+    },
+    {
+      "id": "p27-ref59",
+      "role": "cited",
+      "group": "tools",
+      "label": "Mttrans: Cross-domain object detection w",
+      "title": "Mttrans: Cross-domain object detection with mean teacher transformer",
+      "authors": "Jinze Yu, Jiaming Liu, Xiaobao Wei, Haoyi Zhou, Yohei Nakata, Denis Gudovskiy, Tomoyuki Okuno, Jianxin Li, Kurt Keutzer, and Shanghang Zhang",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原文未编号参考条目第59项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Jinze Yu, Jiaming Liu, Xiaobao Wei, Haoyi Zhou, Yohei Nakata, Denis Gudovskiy, Tomoyuki Okuno, Jianxin Li,\nKurt Keutzer, and Shanghang Zhang. Mttrans: Cross-domain object detection with mean teacher transformer. In\nEuropean Conference on Computer Vision, pages 629–645. Springer, 2022."
+      }
+    },
+    {
+      "id": "p27-ref60",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rethinking driving world model as synthe",
+      "title": "Rethinking driving world model as synthetic data generator for perception tasks",
+      "authors": "Kai Zeng, Zhanqian Wu, Kaixin Xiong, Xiaobao Wei, Xiangyu Guo, Zhenxin Zhu, Kalok Ho, Lijun Zhou, Bohan Zeng, Ming Lu, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.19195",
+      "noteZh": "原文未编号参考条目第60项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Kai Zeng, Zhanqian Wu, Kaixin Xiong, Xiaobao Wei, Xiangyu Guo, Zhenxin Zhu, Kalok Ho, Lijun Zhou, Bohan Zeng,\nMing Lu, et al. Rethinking driving world model as synthetic data generator for perception tasks. arXiv preprint\narXiv:2510.19195, 2025."
+      }
+    },
+    {
+      "id": "p27-ref61",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hugs: Holistic urban 3d scene understand",
+      "title": "Hugs: Holistic urban 3d scene understanding via gaussian splatting",
+      "authors": "Hongyu Zhou, Jiahao Shao, Lu Xu, Dongfeng Bai, Weichao Qiu, Bingbing Liu, Yue Wang, Andreas Geiger, and Yiyi Liao",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原文未编号参考条目第61项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Hongyu Zhou, Jiahao Shao, Lu Xu, Dongfeng Bai, Weichao Qiu, Bingbing Liu, Yue Wang, Andreas Geiger, and\nYiyi Liao. Hugs: Holistic urban 3d scene understanding via gaussian splatting. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition (CVPR), pages 21336–21345, 2024a."
+      }
+    },
+    {
+      "id": "p27-ref62",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivinggaussian: Composite gaussian spla",
+      "title": "Drivinggaussian: Composite gaussian splatting for surrounding dynamic autonomous driving scenes",
+      "authors": "Xiaoyu Zhou, Zhiwei Lin, Xiaojun Shan, Yongtao Wang, Deqing Sun, and Ming-Hsuan Yang",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原文未编号参考条目第62项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Xiaoyu Zhou, Zhiwei Lin, Xiaojun Shan, Yongtao Wang, Deqing Sun, and Ming-Hsuan Yang. Drivinggaussian:\nComposite gaussian splatting for surrounding dynamic autonomous driving scenes. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition, pages 21634–21643, 2024b."
+      }
+    },
+    {
+      "id": "p27-ref63",
+      "role": "cited",
+      "group": "methods",
+      "label": "A deep-learning approach for parking slo",
+      "title": "A deep-learning approach for parking slot detection on surround-view images",
+      "authors": "Andrea Zinelli, Luigi Musto, and Fabio Pizzati",
+      "year": 2019,
+      "venue": "In 2019 IEEE intelligent vehicles symposium (IV)",
+      "noteZh": "原文未编号参考条目第63项；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Andrea Zinelli, Luigi Musto, and Fabio Pizzati. A deep-learning approach for parking slot detection on surround-view\nimages. In 2019 IEEE intelligent vehicles symposium (IV), pages 683–688. IEEE, 2019.\n14"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入63/63条。非编号文献的条目号为本地图谱顺序标识。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 63,
+    "includedReferences": 63
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

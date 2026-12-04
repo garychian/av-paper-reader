@@ -1,0 +1,2 @@
+Figure 21: Visualization of instance and scene editing. (a) shows the instance-level control result, such as the appearance attributes of all
+vehicles. (b) shows the scene-level control result, including weather and time.

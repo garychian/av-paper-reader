@@ -1,0 +1,67 @@
+      🔥Trainable Parameters                 Road                                                                                                  Driving Action Type
+           Frozen Parameters
+
+                   🔥 Zero
+                        Input                      +
+                                                       Text&Box&Time
+      Text                                     Base Block_1🔥
+           C  Base Block_1                                                  (trainable copy)
+     Box
+                        +      🔥 Zero
+    Time                                     Base Block_2🔥
+               Base Block_2
+                                                  (trainable copy)
+
+                                   ...                                  ...
+                       🔥
+                                    Base Block_13
+               Base Block_13                                                                                                          (a) Dataset Statistics
+                                                  (trainable copy)
+                        +      🔥 Zero                                                      Front         Front right      Back right        Back        Back left        Front left
+               Base Block_14         (b) ControlNet-Transformer                                               Urban
+
+                         🔥
+                                   ...                 Multi-view Spatial Attn                                                                                                                                                                                                                                                                          Night
+
+               Base Block_28             Temporal Attn
+                                           Cross Attn                                                                         Rainy
+                     Output               Feed Forward
+
+                                                                                                                                                  (b) Dataset Samples Illustration
+                        (a) STDiT                    (c) Base Block
+                                                                     Figure 15: Driving action statistics and samples of the in-house E2E
+Figure 13: The overview of ControlNet-Transformer in DriveSora.        dataset.
+
+
+                                                                               traffic scenarios.
+
+                                                  Implementation Details
+
+                                                       Hyperparameters. We finetuned the E2E models (Hu et al.
+                                                          2023b; Jiang et al. 2023) using combined old and new gener-
+                                                                 ated training data, with pre-trained weights and a learning rate
+                                                               of 2e-5. We built PM-Agent based on GPT-4o1. DriveSora,
+                                                                         built on OpenSora 1.1 (Zheng et al. 2024), was trained on 8
+                                                A800 GPUs.
+                                                    Re-implemented details about AIDE. We made several
+                                                               adaptations to AIDE to make it suitable for E2E planning
+                                                                      tasks, enabling a fair comparison in this study. Specifically:
+                                                                   (1) Following AIDE’s “Issue Finder” procedure, we com-
+                                                             pared the output of the E2E model’s perception module with
+                                                              ground-truth category labels to identify failure categories
+                                                      from failure videos automatically; (2) Following the “Data
+                                                           Feeder” stage, we utilized BLIP-2(Li et al. 2023) to retrieve
+                                                         samples containing these failure categories from the exist-
+                                                             ing dataset, based on image-text similarity; (3) Following
+                                                                the “Pseudo-Labeling” step, since 2D detectors are not ap-
+                                                                    plicable to 3D tasks, we adopted a popular 3D auto-labeling
+        Figure 14: The prompt of Extracting Keywords.             detector(Wang et al. 2023a) to produce 3D bounding box
+                                                                         labels, while using expert trajectories as the ground truth for
+                                                              planning; (4) Following the “Continual Training” process,
+point. It determines whether the planned trajectory points     we combined the newly assembled samples with the original
+fall within a 3.5-meter diameter around the ground truth tra-      dataset to further fine-tune the E2E model.
+jectory points. The 3.5-meter threshold is chosen because      Failure cause annotation.  Firstly, we extracted 27 failure
+it closely approximates the width of a standard traffic lane.      cases from the first training (i.e., Nanno = 27). To ensure the
+Using both metrics, the model can be evaluated for its continu-      accuracy and professionalism of the annotations, we hired
+ous trajectory accuracy and point-specific precision, offering
+a robust assessment of its predictive capabilities in various           1https://platform.openai.com/docs/guides/vision

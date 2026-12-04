@@ -1,0 +1,25 @@
+Spec Document - Multi-sensor labeling
+Additional resources
+Sensor information
+3D sensors
+Type of task
+3D labeling
+Labeling rules
+General labeling rules
+Specific rules for cuboid labeling of instance classes
+Specific rules for 3D polygon/polyline labeling
+Categories
+Attributes
+Frame-level attributes
+Object-level attributes
+Edge cases
+Version history of labeling specification document
+Additional Q&A
+Additional resources
+Getting Started
+Begin by ensuring the point clouds are not visualized with the default gradient coloring (and to disable the color-by-gradient). The
+data is colored by the sensors they are collected from, and should be colored green, blue, orange, yellow, and pink. To do so, follow
+the instructions:
+1. Click on the `Settings` tab of the control panel
+2. Scroll to `Point cloud display` and un-check the `Gradient coloring` tab
+Everything is correct if there are only 5 colors (green, blue, orange, yellow, and pink) displayed.

@@ -1,0 +1,515 @@
+{
+  "paperId": "p5",
+  "title": "Reliable Policy Transfer for Safety-Aware End-to-End Driving with Deep Reinforcement Learning",
+  "titleZh": "面向安全感知端到端驾驶的可靠策略迁移深度强化学习",
+  "authors": "Uddin Md. Borhan, Arif Raza, Zhiliang Lin, Lu Wang, Jianqiang Li, Jie Chen",
+  "venue": "CVPR 2026",
+  "absUrl": "https://openaccess.thecvf.com/content/CVPR2026/html/Borhan_Reliable_Policy_Transfer_for_Safety-Aware_End-to-End_Driving_with_Deep_Reinforcement_CVPR_2026_paper.html",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p5",
+      "role": "center",
+      "label": "Reliable Policy Transfer for Safety-Aware End-to-End Driving with Deep Reinforcement Learning",
+      "title": "Reliable Policy Transfer for Safety-Aware End-to-End Driving with Deep Reinforcement Learning",
+      "authors": "Uddin Md. Borhan, Arif Raza, Zhiliang Lin, Lu Wang, Jianqiang Li, Jie Chen",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p5",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Reliable Policy Transfer for Safety-Aware End-to-End Driving with Deep\nReinforcement Learning\nUddin Md. Borhan\n1, Arif Raza\n1, Zhiliang Lin\n1, Lu Wang\n1, Jianqiang Li\n1,2,3, Jie Chen\n1,2 *\n1 College of Computer Science and Software Engineering\n2 School of Artificial Intelligence\n3 National Engineering Laboratory for Big Data System Computing Technology\nShenzhen University, Shenzhen, Guangdong Province, China-518060\nhttps://github.com/szu-ai/safe-driving-drl/\nAbstract\nEnd-to-End (E2E) Reinforcement Learning (RL) for au-\ntonomous driving still struggles with safety and general-\nization under distribution shift, as perception-heavy en-\ncoders, sparse rewards, and ad hoc uncertainty handling\nyield brittle closed-loop behavior. This work introduces a\nunified Deep RL (DRL) framework built around a control-\nlayer reliability interface where the same uncertainty sig-\nnal informs relational attention, gates policy entropy, and\nregularizes transfer alignment. An ego-centric relational\ngraph encodes agent influence via uncertainty-weighted at-\ntention over kinematics, lane geometry, and semantics, pro-\nducing a compact control state. A multi-objective differ-\nentiable reward shapes safety, progress, and comfort with\nan uncertainty term. Aleatoric and epistemic uncertainty,\ncaptured through per-edge heteroscedastic variance and a\ncritic ensemble, modulate policy entropy for risk-aware ex-\nploration. A causal-semantic transfer objective aligns ac-\ntions, attention, and uncertainty statistics across domains\nwith meta-learned initialization for few-shot adaptation. In\nclosed-loop urban driving across varied towns, traffic, and\nweather, the framework improves success rate, reduces in-\nfractions, and achieves higher time-to-conflict combined\nwith lower lateral deviation over strong baselines.\n1. Introduction\nAutonomous driving has advanced from modular pipelines\nto End-to-End (E2E) systems coupling scene understanding\nwith control. Recent works demonstrate strong open-loop\naccuracy and scalable architectures [5, 10, 11, 14], yet ro-\nbustness under distribution shift, dense traffic, and adverse\nweather remains limited [3]. Benchmarks emphasize on-\nline metrics like success rate and infractions per kilometer,\n*Corresponding author: Jie Chen (chenjie@szu.edu.cn).\nrevealing gaps not captured by open-loop evaluation [15].\nCommon E2E limitations include: state encoders compress\nperception without causal relations or confidence [9], re-\nwards are sparse or discontinuous in safety-critical control\n[18], uncertainty is inconsistently estimated and rarely reg-\nulates exploration [1], and transfer emphasizes perception\nover control-level reasoning [4, 13, 20].\nThis paper addresses a central question: how can safety-\naware E2E driving policies be reliably transferred under\ndistribution shift by aligning causality and uncertainty at\nthe control layer? A unified DRL framework is introduced\nwith four innovations sharing a single control-layer relia-\nbility interface, where the same uncertainty signal informs\nrelational attention, gates policy entropy, and regularizes\ntransfer alignment.\nAn ego-centric relational representa-\ntion weights interactions by distance and uncertainty for in-\nfluence modeling. A differentiable multi-objective reward\nprovides feedback for safety, progress, and comfort. Joint\naleatoric-epistemic estimation couples to the policy via en-\ntropy gating, aligning exploration with confidence [20]. A\ncausal-semantic transfer objective aligns action distribu-\ntions, attention, and uncertainty statistics across domains\n[13], with meta-learned initialization for adaptation [21].\nThe method instantiates an ego-node relational graph\nthat aggregates edge features, lane geometry, and aleatoric\nvariance via uncertainty-weighted attention, yielding a\ncompact control state. Decision-time uncertainty is decom-\nposed into aleatoric and epistemic components [9], with\na critic ensemble stabilizing confidence [1]; a calibrated\nsummary modulates policy entropy, reducing risk under\nlow confidence and restoring exploration otherwise. For\ntransfer, a regularizer combines policy Kullback-Leibler\n(KL) divergence, Maximum Mean Discrepancy (MMD)\nalignment, and moment matching of uncertainty statistics\n[13, 20], paired with a Model-Agnostic Meta-Learning\n(MAML) initialization for few-shot adaptation [21].\nThe framework is validated in closed-loop urban driving\nThis CVPR paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n32134\n"
+      }
+    },
+    {
+      "id": "p5-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "Deep ensembles work, but are they necessary?",
+      "title": "Deep ensembles work, but are they necessary?",
+      "authors": "Taiga Abe, E. Kelly Buchanan, Geoff Pleiss, Richard Zemel, and John P. Cunningham.",
+      "year": 2022,
+      "venue": "In Advances in Neural Information Processing Systems (NeurIPS)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Taiga Abe, E. Kelly Buchanan, Geoff Pleiss, Richard Zemel, and John P. Cunningham. Deep ensembles work, but are they necessary? In Advances in Neural Information Processing Systems (NeurIPS), 2022. arXiv:2211.01936. 1, 2"
+      }
+    },
+    {
+      "id": "p5-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Borhan, Yanning Lin, Bingqing Du, Xing Li, and Jianqiang Li",
+      "title": "Borhan, Yanning Lin, Bingqing Du, Xing Li, and Jianqiang Li",
+      "authors": "Jie Chen, Weiming Du, Junmou Lin, Uddin Md.",
+      "year": 2025,
+      "venue": "Emergency uav landing on unknown field using depth-enhanced graph structure. IEEE Transactions on Automation Science and Engineering (T-ASE), 22:4434–4445",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Jie Chen, Weiming Du, Junmou Lin, Uddin Md. Borhan, Yanning Lin, Bingqing Du, Xing Li, and Jianqiang Li. Emergency uav landing on unknown field using depth-enhanced graph structure. IEEE Transactions on Automation Science and Engineering (T-ASE), 22:4434–4445, 2025. 2"
+      }
+    },
+    {
+      "id": "p5-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "End-to-end autonomous driving",
+      "title": "End-to-end autonomous driving: Challenges and frontiers",
+      "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard, Andreas Geiger, and Hongyang Li.",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Li Chen, Penghao Wu, Kashyap Chitta, Bernhard, Andreas Geiger, and Hongyang Li. End-to-end autonomous driving: Challenges and frontiers. IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2024. 1"
+      }
+    },
+    {
+      "id": "p5-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "Ppad",
+      "title": "Ppad: Iterative interactions of prediction and planning for end-to-end autonomous driving",
+      "authors": "Zhili Chen, Maosheng Ye, Shuangjie Xu, Tongyi Cao, and Qifeng Chen.",
+      "year": 2024,
+      "venue": "In Proceedings of the European Conference on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Zhili Chen, Maosheng Ye, Shuangjie Xu, Tongyi Cao, and Qifeng Chen. Ppad: Iterative interactions of prediction and planning for end-to-end autonomous driving. In Proceedings of the European Conference on Computer Vision (ECCV), pages 239–256, 2024. 1, 2, 4"
+      }
+    },
+    {
+      "id": "p5-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Transfuser",
+      "title": "Transfuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "Kashyap Chitta, Aditya Prakash, Bernhard J¨ager, Zehao Yu, Katrin Renz, and Andreas Geiger.",
+      "year": 2023,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Kashyap Chitta, Aditya Prakash, Bernhard J¨ager, Zehao Yu, Katrin Renz, and Andreas Geiger. Transfuser: Imitation with transformer-based sensor fusion for autonomous driving. IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2023. 1, 2, 6"
+      }
+    },
+    {
+      "id": "p5-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Dualad",
+      "title": "Dualad: Disentangling the dynamic and static world for end-to-end driving",
+      "authors": "Simon Doll, Niklas Hanselmann, Lukas Schneider, Richard Schulz, Marius Cordts, Markus Enzweiler, and Hendrik P. A. Lensch.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Simon Doll, Niklas Hanselmann, Lukas Schneider, Richard Schulz, Marius Cordts, Markus Enzweiler, and Hendrik P. A. Lensch. Dualad: Disentangling the dynamic and static world for end-to-end driving. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 14728–14737, 2024. 2"
+      }
+    },
+    {
+      "id": "p5-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Borhan, Tianxing Chen, Jianyong Chen, Jianqiang Li, and Jie Chen",
+      "title": "Borhan, Tianxing Chen, Jianyong Chen, Jianqiang Li, and Jie Chen",
+      "authors": "Bingqing Du, Uddin Md.",
+      "year": 2024,
+      "venue": "Robust uav policy learning for urban infrastructure surface screening. In International Conference on Advanced Robotics and Mechatronics (ICARM)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Bingqing Du, Uddin Md. Borhan, Tianxing Chen, Jianyong Chen, Jianqiang Li, and Jie Chen. Robust uav policy learning for urban infrastructure surface screening. In International Conference on Advanced Robotics and Mechatronics (ICARM), pages 1–8, Tokyo, Japan, 2024. IEEE. 2"
+      }
+    },
+    {
+      "id": "p5-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Risk-aware self-consistent imitation learning for trajectory planning in autonomous driving",
+      "title": "Risk-aware self-consistent imitation learning for trajectory planning in autonomous driving",
+      "authors": "Yixuan Fan, Ya-Li Li, and Wang.",
+      "year": 2024,
+      "venue": "In Proceedings of the European Conference on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Yixuan Fan, Ya-Li Li, and Wang. Risk-aware self-consistent imitation learning for trajectory planning in autonomous driving. In Proceedings of the European Conference on Computer Vision (ECCV), pages 270–287, 2024. 2, 6, 8"
+      }
+    },
+    {
+      "id": "p5-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Ensemble quantile networks",
+      "title": "Ensemble quantile networks: Uncertainty-aware reinforcement learning with applications in autonomous driving",
+      "authors": "Carl-Johan M. Hoel, Krister Wolff, Jonas Bærentsen, Leo Laine, et al.",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems (T-ITS), 24(6):6030–6041",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Carl-Johan M. Hoel, Krister Wolff, Jonas Bærentsen, Leo Laine, et al. Ensemble quantile networks: Uncertainty-aware reinforcement learning with applications in autonomous driving. IEEE Transactions on Intelligent Transportation Systems (T-ITS), 24(6):6030–6041, 2023. 1, 2"
+      }
+    },
+    {
+      "id": "p5-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "St-p3",
+      "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning",
+      "authors": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, and Dacheng Tao.",
+      "year": 2022,
+      "venue": "In Proceedings of the European Conference on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, and Dacheng Tao. St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning. In Proceedings of the European Conference on Computer Vision (ECCV), pages 533–549, 2022. 1, 2, 6"
+      }
+    },
+    {
+      "id": "p5-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "Planning-oriented autonomous driving",
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, and Tianwei Lin.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, and Tianwei Lin. Planning-oriented autonomous driving. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 17853–17862, 2023. 1, 2"
+      }
+    },
+    {
+      "id": "p5-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Hidden biases of end-to-end driving models",
+      "title": "Hidden biases of end-to-end driving models",
+      "authors": "Bernhard J¨ager, Kashyap Chitta, and Andreas Geiger.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Bernhard J¨ager, Kashyap Chitta, and Andreas Geiger. Hidden biases of end-to-end driving models. In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), pages 8206–8215, 2023. 2"
+      }
+    },
+    {
+      "id": "p5-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Driveadapter",
+      "title": "Driveadapter: Breaking the coupling barrier of perception and planning in end-to-end autonomous driving",
+      "authors": "Xiaosong Jia, Li Chen, Wu, Mulin Yu, Li, and Junchi Yan.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Xiaosong Jia, Li Chen, Wu, Mulin Yu, Li, and Junchi Yan. Driveadapter: Breaking the coupling barrier of perception and planning in end-to-end autonomous driving. In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), pages 7953–7963, 2023. 1, 2, 8"
+      }
+    },
+    {
+      "id": "p5-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "Think twice before driving",
+      "title": "Think twice before driving: Towards scalable decoders for end-to-end autonomous driving",
+      "authors": "Xiaosong Jia, Penghao Wu, Li Chen, Jiangwei Xie, Conghui He, Junchi Yan, and Hongyang Li.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Xiaosong Jia, Penghao Wu, Li Chen, Jiangwei Xie, Conghui He, Junchi Yan, and Hongyang Li. Think twice before driving: Towards scalable decoders for end-to-end autonomous driving. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 21983–21994, 2023. 1, 2, 6"
+      }
+    },
+    {
+      "id": "p5-ref-15",
+      "role": "cited",
+      "group": "data",
+      "label": "Bench2drive",
+      "title": "Bench2drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving",
+      "authors": "Xiaosong Jia, Yang, Li, Zhang, and Yan.",
+      "year": 2024,
+      "venue": "In Advances in Neural Information Processing Systems (NeurIPS)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Xiaosong Jia, Yang, Li, Zhang, and Yan. Bench2drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving. In Advances in Neural Information Processing Systems (NeurIPS), 2024. 1, 2, 8"
+      }
+    },
+    {
+      "id": "p5-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Vad",
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang. Vad: Vectorized scene representation for efficient autonomous driving. In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV), pages 8515–8525, 2023. 2"
+      }
+    },
+    {
+      "id": "p5-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "An adaptive entropyregularization framework for multi-agent reinforcement learning",
+      "title": "An adaptive entropyregularization framework for multi-agent reinforcement learning",
+      "authors": "Woojun Kim and Youngchul Sung.",
+      "year": 2023,
+      "venue": "In Proceedings of the 40th International Conference on Machine Learning (ICML)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Woojun Kim and Youngchul Sung. An adaptive entropyregularization framework for multi-agent reinforcement learning. In Proceedings of the 40th International Conference on Machine Learning (ICML), pages 16829–16852, 2023. arXiv:2307.05921. 2"
+      }
+    },
+    {
+      "id": "p5-ref-18",
+      "role": "cited",
+      "group": "method",
+      "label": "Reward misdesign for autonomous driving",
+      "title": "Reward misdesign for autonomous driving",
+      "authors": "W. Bradley Knox, Allievi, Holger Banzhaf, Felix Schmitt, and Peter Stone.",
+      "year": 2023,
+      "venue": "Artificial Intelligence, 316:103829",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] W. Bradley Knox, Allievi, Holger Banzhaf, Felix Schmitt, and Peter Stone. Reward misdesign for autonomous driving. Artificial Intelligence, 316:103829, 2023. 1, 2"
+      }
+    },
+    {
+      "id": "p5-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "Uncertainty-guided never-ending learning to drive",
+      "title": "Uncertainty-guided never-ending learning to drive",
+      "authors": "Lei Lai, Eshed Ohn-Bar, Sanjay Arora, and John Seon Keun Yi.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[19] Lei Lai, Eshed Ohn-Bar, Sanjay Arora, and John Seon Keun Yi. Uncertainty-guided never-ending learning to drive. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024. 2"
+      }
+    },
+    {
+      "id": "p5-ref-20",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Driving everywhere with large language model policy adaptation",
+      "title": "Driving everywhere with large language model policy adaptation",
+      "authors": "Boyi Li, Yue Wang, Mao, Boris Ivanovic, Sushant Veer, Karen Leung, and Marco Pavone.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[20] Boyi Li, Yue Wang, Mao, Boris Ivanovic, Sushant Veer, Karen Leung, and Marco Pavone. Driving everywhere with large language model policy adaptation. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 14948–14957, 2024. 1, 2, 8"
+      }
+    },
+    {
+      "id": "p5-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Think2drive",
+      "title": "Think2drive: Efficient reinforcement learning by thinking in latent world models for quasi-realistic autonomous driving",
+      "authors": "Qifeng Li, Xiaosong Jia, Shaobo Wang, and Junchi Yan.",
+      "year": 2024,
+      "venue": "In Proceedings of the European Conference on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[21] Qifeng Li, Xiaosong Jia, Shaobo Wang, and Junchi Yan. Think2drive: Efficient reinforcement learning by thinking in latent world models for quasi-realistic autonomous driving. In Proceedings of the European Conference on Computer Vision (ECCV), pages 142–158, 2024. 1, 2"
+      }
+    },
+    {
+      "id": "p5-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Is ego status all you need for openloop end-to-end autonomous driving?",
+      "title": "Is ego status all you need for openloop end-to-end autonomous driving?",
+      "authors": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M. Alvarez.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[22] Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M. Alvarez. Is ego status all you need for openloop end-to-end autonomous driving? In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024. 2"
+      }
+    },
+    {
+      "id": "p5-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Driveworld",
+      "title": "Driveworld: 4d pre-trained scene understanding via world models for autonomous driving",
+      "authors": "Chen Min, Dawei Zhao, Liang Xiao, Jian Zhao, Xinli Xu, Zhu, Lei Jin, and Jianshu Li.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[23] Chen Min, Dawei Zhao, Liang Xiao, Jian Zhao, Xinli Xu, Zhu, Lei Jin, and Jianshu Li. Driveworld: 4d pre-trained scene understanding via world models for autonomous driving. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024. 2"
+      }
+    },
+    {
+      "id": "p5-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Vlp",
+      "title": "Vlp: Visionlanguage planning for autonomous driving",
+      "authors": "Chenbin Pan, Zhiyu Zhang, Yifei Zhang, Jiaqi Sun, Xinzhu Ma, Yao Mu, Yihan Zeng, Binbin Lin, Hang Xu, Chunjing Xu, Hongyang Li, and Xiaodan Liang.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[24] Chenbin Pan, Zhiyu Zhang, Yifei Zhang, Jiaqi Sun, Xinzhu Ma, Yao Mu, Yihan Zeng, Binbin Lin, Hang Xu, Chunjing Xu, Hongyang Li, and Xiaodan Liang. Vlp: Visionlanguage planning for autonomous driving. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 15566–15576, 2024. 2"
+      }
+    },
+    {
+      "id": "p5-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivedreamer",
+      "title": "Drivedreamer: Towards real-world-driven world models for autonomous driving",
+      "authors": "Xiaofeng Wang, Zheng Zhu, Guan Huang, Chen, Zhu, and Jiwen Lu.",
+      "year": 2024,
+      "venue": "In Proceedings of the European Conference on Computer Vision (ECCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Xiaofeng Wang, Zheng Zhu, Guan Huang, Chen, Zhu, and Jiwen Lu. Drivedreamer: Towards real-world-driven world models for autonomous driving. In Proceedings of the European Conference on Computer Vision (ECCV), 2024. 2"
+      }
+    },
+    {
+      "id": "p5-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Para-drive",
+      "title": "Para-drive: Parallelized architecture for realtime autonomous driving",
+      "authors": "Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and Marco Pavone.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and Marco Pavone. Para-drive: Parallelized architecture for realtime autonomous driving. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 15449–15458, 2024. 2"
+      }
+    },
+    {
+      "id": "p5-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Trajectory-guided control prediction for end-to-end autonomous driving",
+      "title": "Trajectory-guided control prediction for end-to-end autonomous driving",
+      "authors": "Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, and Yu Qiao.",
+      "year": 2022,
+      "venue": "In Advances in Neural Information Processing Systems (NeurIPS)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, and Yu Qiao. Trajectory-guided control prediction for end-to-end autonomous driving. In Advances in Neural Information Processing Systems (NeurIPS), 2022. arXiv:2211.15586. 2, 4"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入27条可定位引用。抽取候选27条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 27,
+    "totalReferences": 27
+  }
+}

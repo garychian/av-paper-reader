@@ -1,0 +1,650 @@
+{
+  "paperId": "p148",
+  "title": "nuPlan-R: A Closed-Loop Planning Benchmark for Autonomous Driving via Reactive Multi-Agent Simulation",
+  "titleZh": "nuPlan-R：通过反应式多智能体仿真实现的自动驾驶闭环规划基准",
+  "authors": "Mingxing Peng, Ruoyu Yao, Xusen Guo, Jun Ma",
+  "venue": "IV 2026",
+  "absUrl": "https://arxiv.org/abs/2511.10403",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p148",
+      "role": "center",
+      "label": "nuPlan-R",
+      "title": "nuPlan-R: A Closed-Loop Planning Benchmark for Autonomous Driving via Reactive Multi-Agent Simulation",
+      "authors": "Mingxing Peng, Ruoyu Yao, Xusen Guo, Jun Ma",
+      "year": 2026,
+      "venue": "IV 2026",
+      "libraryId": "p148",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "nuPlan-R: A Closed-Loop Planning Benchmark for Autonomous\nDriving via Reactive Multi-Agent Simulation\nMingxing Peng, Ruoyu Yao, Xusen Guo, and Jun Ma, Senior Member, IEEE\nAbstract— Recent advances in closed-loop planning bench-\nmarks have significantly improved the evaluation of au-\ntonomous vehicles. However, existing benchmarks still rely on\nrule-based reactive agents such as the Intelligent Driver Model\n(IDM), which lack behavioral diversity and fail to capture\nrealistic human interactions, leading to oversimplified traffic\ndynamics. To address these limitations, we present nuPlan-R,\na new reactive closed-loop planning benchmark that integrates\nlearning-based reactive multi-agent simulation into the nuPlan\nframework. Our benchmark replaces the rule-based IDM\nagents with noise-decoupled diffusion-based reactive agents and\nintroduces an interaction-aware agent selection mechanism to\nensure both realism and computational efficiency. Furthermore,\nwe extend the benchmark with two additional metrics to enable\na more comprehensive assessment of planning performance.\nExtensive experiments demonstrate that our reactive agent\nmodel produces more realistic, diverse, and human-like traffic\nbehaviors, leading to a benchmark environment that better\nreflects real-world interactive driving. We further reimplement\na collection of rule-based, learning-based, and hybrid plan-\nning approaches within our nuPlan-R benchmark, providing a\nclearer reflection of planner performance in complex interactive\nscenarios and better highlighting the advantages of learning-\nbased planners in handling complex and dynamic scenarios.\nThese results establish nuPlan-R as a new standard for fair,\nreactive, and realistic closed-loop planning evaluation. We will\nopen-source the code for the new benchmark.\nI. INTRODUCTION\nReliable evaluation of autonomous driving systems re-\nquires simulation environments that faithfully reflect the\ncomplexity of real-world traffic. Early benchmarks such as\nWaymo [1] and nuScenes [2] focus on open-loop motion\nforecasting, which evaluates trajectory accuracy without con-\nsidering the ego vehicle’s influence on its surroundings.\nAs a result, they cannot effectively assess planning algo-\nrithms, as real-world driving inherently involves continuous\nfeedback and multi-agent interactions. Subsequent closed-\nloop benchmarks, including nuPlan [3] and Waymax [4],\nenable long-horizon simulation of planners within interactive\nenvironments. However, these benchmarks still rely on rule-\nbased reactive agents, typically modeled by the Intelligent\nMingxing Peng and Xusen Guo are with the Intelligent Transportation\nThrust, The Hong Kong University of Science and Technology (Guangzhou),\nGuangzhou 511453, China (e-mail: mpeng060@connect.hkust-gz.edu.cn;\nxguo796@connect.hkust-gz.edu.cn).\nRuoyu Yao is with the Robotics and Autonomous Systems Thrust, The\nHong Kong University of Science and Technology (Guangzhou), Guangzhou\n511453, China (e-mail: ryao092@connect.hkust-gz.edu.cn).\nJun Ma is with the Robotics and Autonomous Systems Thrust, The\nHong Kong University of Science and Technology (Guangzhou), Guangzhou\n511453, China, and also with the Division of Emerging Interdisciplinary\nAreas, The Hong Kong University of Science and Technology, Hong Kong\nSAR, China (e-mail: jun.ma@ust.hk).\nDriver Model (IDM). IDM simplifies traffic interactions\nthrough fixed heuristics with limited responsiveness, leading\nto rigid behaviors. For example, in complex scenarios such\nas junctions, IDM often behave non-cooperatively, producing\nunrealistic and unsafe interactions that deviate from natural\nhuman driving. Consequently, current benchmarks struggle\nto assess how planners perform in complex, dynamic, and\ninteractive scenarios.\nRecently, learning-based multi-agent traffic simulation has\nmade notable progress toward improving realism and stabil-\nity in closed-loop settings. Diffusion Forcing [5] presents a\nunified perspective that bridges autoregressive prediction and\ndiffusion modeling through a partial-masking mechanism,\nachieving both reactivity and controllability in trajectory gen-\neration. Following this work, Zhou et al. [6] proposed Nexus,\na decoupled diffusion framework that models structured\nand independent noise states together with a noise-aware\nscheduling mechanism. By enabling timely environmental\nupdates during denoising, Nexus allows agents to adapt\ntheir behaviors interactively within evolving traffic contexts,\nleading to more stable and reactive closed-loop simulation.\nInspired by these developments, we present nuPlan-R, a\nreactive closed-loop planning benchmark designed to enable\nmore realistic and fair evaluation of autonomous driving\nplanners. Our learning-based reactive agents are seamlessly\nintegrated into the nuPlan simulation framework as config-\nurable components, replacing rule-based IDM agents with\ndiffusion-based reactive models following the Nexus archi-\ntecture [6]. To further improve simulation efficiency, we\nintroduce an interaction-aware agent selection mechanism\nthat focuses on agents most relevant to the ego vehicle. More-\nover, we extend the benchmark with two complementary\nmetrics, Success Rate (SR) and All-Core Pass Rate (PR),\nto assess a planner’s robustness and overall performance\nbalance across multiple dimensions. Extensive experiments\ndemonstrate that our reactive agents exhibit superior realism\nand behavioral diversity compared to IDM-based agents.\nFurthermore, we reimplement a collection of rule-based,\nlearning-based, and hybrid planning approaches within the\nnuPlan-R benchmark, revealing that nuPlan-R more effec-\ntively highlights the interactive advantages of learning-based\nplanners in complex scenarios. These results confirm that\nnuPlan-R provides a more reliable and insightful benchmark\nfor closed-loop planning evaluation.\nIn summary, the main contributions of this paper include:\n• We propose nuPlan-R, a new reactive closed-loop plan-\nning benchmark that seamlessly integrates learning-\nbased reactive agents and an interaction-aware agent\narXiv:2511.10403v1  [cs.RO]  13 Nov 2025\n"
+      }
+    },
+    {
+      "id": "p148-ref-1",
+      "role": "cited",
+      "group": "data",
+      "label": "Large scale interactive motion forecasting for autonomous driving",
+      "title": "Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset",
+      "authors": "S. Ettinger, S. Cheng, B. Caine, C. Liu, H. Zhao, S. Pradhan, Y. Chai, B. Sapp, C. R. Qi, Y. Zhou, et al.",
+      "year": 2021,
+      "venue": "in the Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[1] S. Ettinger, S. Cheng, B. Caine, C. Liu, H. Zhao, S. Pradhan, Y. Chai, B. Sapp, C. R. Qi, Y. Zhou, et al., “Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset,” in the Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 9710–9719, 2021."
+      }
+    },
+    {
+      "id": "p148-ref-2",
+      "role": "cited",
+      "group": "data",
+      "label": "nuScenes",
+      "title": "nuScenes: A multimodal dataset for autonomous driving",
+      "authors": "H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong, Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom",
+      "year": 2020,
+      "venue": "in the Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[2] H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong, Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom, “nuScenes: A multimodal dataset for autonomous driving,” in the Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 11621–11631, 2020."
+      }
+    },
+    {
+      "id": "p148-ref-3",
+      "role": "cited",
+      "group": "data",
+      "label": "nuPlan",
+      "title": "nuPlan: A closed-loop mlbased planning benchmark for autonomous vehicles",
+      "authors": "H. Caesar, J. Kabzan, K. S. Tan, W. K. Fong, E. Wolff, A. Lang, L. Fletcher, O. Beijbom, and S. Omari",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.11810",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[3] H. Caesar, J. Kabzan, K. S. Tan, W. K. Fong, E. Wolff, A. Lang, L. Fletcher, O. Beijbom, and S. Omari, “nuPlan: A closed-loop mlbased planning benchmark for autonomous vehicles,” arXiv preprint arXiv:2106.11810, 2021."
+      }
+    },
+    {
+      "id": "p148-ref-4",
+      "role": "cited",
+      "group": "data",
+      "label": "Waymax",
+      "title": "Waymax: An accelerated, datadriven simulator for large-scale autonomous driving research",
+      "authors": "C. Gulino, J. Fu, W. Luo, G. Tucker, E. Bronstein, Y. Lu, J. Harb, X. Pan, Y. Wang, X. Chen, et al.",
+      "year": 2023,
+      "venue": "in the Proceedings of Advances in Neural Information Processing Systems, vol. 36",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[4] C. Gulino, J. Fu, W. Luo, G. Tucker, E. Bronstein, Y. Lu, J. Harb, X. Pan, Y. Wang, X. Chen, et al., “Waymax: An accelerated, datadriven simulator for large-scale autonomous driving research,” in the Proceedings of Advances in Neural Information Processing Systems, vol. 36, pp. 7730–7742, 2023."
+      }
+    },
+    {
+      "id": "p148-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Diffusion Forcing",
+      "title": "Diffusion Forcing: Next-token prediction meets full-sequence diffusion",
+      "authors": "B. Chen, D. Mart´ı Mons´o, Y. Du, M. Simchowitz, R. Tedrake, and V. Sitzmann",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, vol. 37",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[5] B. Chen, D. Mart´ı Mons´o, Y. Du, M. Simchowitz, R. Tedrake, and V. Sitzmann, “Diffusion Forcing: Next-token prediction meets full-sequence diffusion,” Advances in Neural Information Processing Systems, vol. 37, pp. 24081–24125, 2024."
+      }
+    },
+    {
+      "id": "p148-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Decoupled diffusion sparks adaptive scene generation",
+      "title": "Decoupled diffusion sparks adaptive scene generation",
+      "authors": "Y. Zhou, N. Ye, W. Ljungbergh, T. Li, J. Yang, Z. Yang, H. Zhu, C. Petersson, and H. Li",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.10485",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[6] Y. Zhou, N. Ye, W. Ljungbergh, T. Li, J. Yang, Z. Yang, H. Zhu, C. Petersson, and H. Li, “Decoupled diffusion sparks adaptive scene generation,” arXiv preprint arXiv:2504.10485, 2025."
+      }
+    },
+    {
+      "id": "p148-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Congested traffic states in empirical observations and microscopic simulations",
+      "title": "Congested traffic states in empirical observations and microscopic simulations",
+      "authors": "M. Treiber, A. Hennecke, and D. Helbing",
+      "year": 2000,
+      "venue": "Physical Review E, vol. 62",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[7] M. Treiber, A. Hennecke, and D. Helbing, “Congested traffic states in empirical observations and microscopic simulations,” Physical Review E, vol. 62, pp. 1805–1824, 2000."
+      }
+    },
+    {
+      "id": "p148-ref-8",
+      "role": "cited",
+      "group": "data",
+      "label": "CARLA",
+      "title": "CARLA: An open urban driving simulator",
+      "authors": "A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun",
+      "year": 2017,
+      "venue": "in Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[8] A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun, “CARLA: An open urban driving simulator,” in Conference on Robot Learning, pp. 1–16, 2017."
+      }
+    },
+    {
+      "id": "p148-ref-9",
+      "role": "cited",
+      "group": "data",
+      "label": "NAVSIM",
+      "title": "NAVSIM: Data-driven non-reactive autonomous vehicle simulation and benchmarking",
+      "authors": "D. Dauner, M. Hallgarten, T. Li, X. Weng, Z. Huang, Z. Yang, H. Li, I. Gilitschenski, B. Ivanovic, M. Pavone, et al.",
+      "year": 2024,
+      "venue": "in the Proceedings of Advances in Neural Information Processing Systems, vol. 37",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[9] D. Dauner, M. Hallgarten, T. Li, X. Weng, Z. Huang, Z. Yang, H. Li, I. Gilitschenski, B. Ivanovic, M. Pavone, et al., “NAVSIM: Data-driven non-reactive autonomous vehicle simulation and benchmarking,” in the Proceedings of Advances in Neural Information Processing Systems, vol. 37, pp. 28706–28719, 2024."
+      }
+    },
+    {
+      "id": "p148-ref-10",
+      "role": "cited",
+      "group": "data",
+      "label": "Bench2Drive",
+      "title": "Bench2Drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving",
+      "authors": "X. Jia, Z. Yang, Q. Li, Z. Zhang, and J. Yan",
+      "year": 2024,
+      "venue": "in the Proceedings of Advances in Neural Information Processing Systems, vol. 37",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[10] X. Jia, Z. Yang, Q. Li, Z. Zhang, and J. Yan, “Bench2Drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving,” in the Proceedings of Advances in Neural Information Processing Systems, vol. 37, pp. 819–844, 2024."
+      }
+    },
+    {
+      "id": "p148-ref-11",
+      "role": "cited",
+      "group": "data",
+      "label": "Bench2Drive-R",
+      "title": "Bench2Drive-R: Turning real world data into reactive closed-loop autonomous driving benchmark by generative model",
+      "authors": "J. You, X. Jia, Z. Zhang, Y. Zhu, and J. Yan",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.09647",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[11] J. You, X. Jia, Z. Zhang, Y. Zhu, and J. Yan, “Bench2Drive-R: Turning real world data into reactive closed-loop autonomous driving benchmark by generative model,” arXiv preprint arXiv:2412.09647, 2024."
+      }
+    },
+    {
+      "id": "p148-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "TrafficSim",
+      "title": "TrafficSim: Learning to simulate realistic multi-agent behaviors",
+      "authors": "S. Suo, S. Regalado, S. Casas, and R. Urtasun",
+      "year": 2021,
+      "venue": "in the Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[12] S. Suo, S. Regalado, S. Casas, and R. Urtasun, “TrafficSim: Learning to simulate realistic multi-agent behaviors,” in the Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 10400–10409, 2021."
+      }
+    },
+    {
+      "id": "p148-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "SimNet",
+      "title": "SimNet: Learning reactive self-driving simulations from real-world observations",
+      "authors": "L. Bergamini, Y. Ye, O. Scheel, L. Chen, C. Hu, L. Del Pero, B. Osi´nski, H. Grimmett, and P. Ondruska",
+      "year": 2021,
+      "venue": "in the Proceedings of IEEE International Conference on Robotics and Automation",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[13] L. Bergamini, Y. Ye, O. Scheel, L. Chen, C. Hu, L. Del Pero, B. Osi´nski, H. Grimmett, and P. Ondruska, “SimNet: Learning reactive self-driving simulations from real-world observations,” in the Proceedings of IEEE International Conference on Robotics and Automation, pp. 5119–5125, 2021."
+      }
+    },
+    {
+      "id": "p148-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "BITS",
+      "title": "BITS: Bi-level imitation for traffic simulation",
+      "authors": "D. Xu, Y. Chen, B. Ivanovic, and M. Pavone",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2208.12403",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[14] D. Xu, Y. Chen, B. Ivanovic, and M. Pavone, “BITS: Bi-level imitation for traffic simulation,” arXiv preprint arXiv:2208.12403, 2022."
+      }
+    },
+    {
+      "id": "p148-ref-15",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Diffusion models for intelligent transportation systems",
+      "title": "Diffusion models for intelligent transportation systems: A survey",
+      "authors": "M. Peng, K. Chen, X. Guo, Q. Zhang, H. Zhong, M. Zhu, and H. Yang",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[15] M. Peng, K. Chen, X. Guo, Q. Zhang, H. Zhong, M. Zhu, and H. Yang, “Diffusion models for intelligent transportation systems: A survey,” IEEE Transactions on Intelligent Transportation Systems, 2025."
+      }
+    },
+    {
+      "id": "p148-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Guided conditional diffusion for controllable traffic simulation",
+      "title": "Guided conditional diffusion for controllable traffic simulation",
+      "authors": "Z. Zhong, D. Rempe, D. Xu, Y. Chen, S. Veer, T. Che, B. Ray, and M. Pavone",
+      "year": 2023,
+      "venue": "in the Proceedings of IEEE International Conference on Robotics and Automation",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[16] Z. Zhong, D. Rempe, D. Xu, Y. Chen, S. Veer, T. Che, B. Ray, and M. Pavone, “Guided conditional diffusion for controllable traffic simulation,” in the Proceedings of IEEE International Conference on Robotics and Automation, pp. 3560–3566, 2023."
+      }
+    },
+    {
+      "id": "p148-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "MotionDiffuser",
+      "title": "MotionDiffuser: Controllable multi-agent motion prediction using diffusion",
+      "authors": "C. Jiang, A. Cornman, C. Park, B. Sapp, Y. Zhou, D. Anguelov, et al.",
+      "year": 2023,
+      "venue": "in the Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[17] C. Jiang, A. Cornman, C. Park, B. Sapp, Y. Zhou, D. Anguelov, et al., “MotionDiffuser: Controllable multi-agent motion prediction using diffusion,” in the Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 9644–9653, 2023."
+      }
+    },
+    {
+      "id": "p148-ref-18",
+      "role": "cited",
+      "group": "method",
+      "label": "Safety-critical traffic simulation with guided latent diffusion model",
+      "title": "Safety-critical traffic simulation with guided latent diffusion model",
+      "authors": "M. Peng, R. Yao, X. Guo, Y. Xie, X. Chen, and J. Ma",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.00515",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[18] M. Peng, R. Yao, X. Guo, Y. Xie, X. Chen, and J. Ma, “Safety-critical traffic simulation with guided latent diffusion model,” arXiv preprint arXiv:2505.00515, 2025."
+      }
+    },
+    {
+      "id": "p148-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "LD-Scene",
+      "title": "LD-Scene: Llm-guided diffusion for controllable generation of adversarial safetycritical driving scenarios",
+      "authors": "M. Peng, Y. Xie, X. Guo, R. Yao, H. Yang, and J. Ma",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.11247",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[21] M. Peng, Y. Xie, X. Guo, R. Yao, H. Yang, and J. Ma, “LD-Scene: Llm-guided diffusion for controllable generation of adversarial safetycritical driving scenarios,” arXiv preprint arXiv:2505.11247, 2025."
+      }
+    },
+    {
+      "id": "p148-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Trajeglish",
+      "title": "Trajeglish: Traffic modeling as next-token prediction",
+      "authors": "J. Philion, X. B. Peng, and S. Fidler",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.04535",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[22] J. Philion, X. B. Peng, and S. Fidler, “Trajeglish: Traffic modeling as next-token prediction,” arXiv preprint arXiv:2312.04535, 2023."
+      }
+    },
+    {
+      "id": "p148-ref-22",
+      "role": "cited",
+      "group": "foundation",
+      "label": "MotionLM",
+      "title": "MotionLM: Multi-agent motion forecasting as language modeling",
+      "authors": "A. Seff, B. Cera, D. Chen, M. Ng, A. Zhou, N. Nayakanti, K. S. Refaat, R. Al-Rfou, and B. Sapp",
+      "year": 2023,
+      "venue": "in the Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[23] A. Seff, B. Cera, D. Chen, M. Ng, A. Zhou, N. Nayakanti, K. S. Refaat, R. Al-Rfou, and B. Sapp, “MotionLM: Multi-agent motion forecasting as language modeling,” in the Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 8579–8590, 2023."
+      }
+    },
+    {
+      "id": "p148-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "SMART",
+      "title": "SMART: Scalable multiagent real-time motion generation via next-token prediction",
+      "authors": "W. Wu, X. Feng, Z. Gao, and Y. Kan",
+      "year": 2024,
+      "venue": "in the Proceedings of Advances in Neural Information Processing Systems, vol. 37",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[24] W. Wu, X. Feng, Z. Gao, and Y. Kan, “SMART: Scalable multiagent real-time motion generation via next-token prediction,” in the Proceedings of Advances in Neural Information Processing Systems, vol. 37, pp. 114048–114071, 2024."
+      }
+    },
+    {
+      "id": "p148-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Closed-loop supervised fine-tuning of tokenized traffic models",
+      "title": "Closed-loop supervised fine-tuning of tokenized traffic models",
+      "authors": "Z. Zhang, P. Karkus, M. Igl, W. Ding, Y. Chen, B. Ivanovic, and M. Pavone",
+      "year": 2025,
+      "venue": "in the Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[25] Z. Zhang, P. Karkus, M. Igl, W. Ding, Y. Chen, B. Ivanovic, and M. Pavone, “Closed-loop supervised fine-tuning of tokenized traffic models,” in the Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 5422–5432, 2025."
+      }
+    },
+    {
+      "id": "p148-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Generalized force model of traffic dynamics",
+      "title": "Generalized force model of traffic dynamics",
+      "authors": "D. Helbing and B. Tilch",
+      "year": 1998,
+      "venue": "Physical review E, vol. 58, no. 1, p. 133",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[26] D. Helbing and B. Tilch, “Generalized force model of traffic dynamics,” Physical review E, vol. 58, no. 1, p. 133, 1998."
+      }
+    },
+    {
+      "id": "p148-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Diffusion-based planning for autonomous driving with flexible guidance",
+      "title": "Diffusion-based planning for autonomous driving with flexible guidance",
+      "authors": "Y. Zheng, R. Liang, K. Zheng, J. Zheng, L. Mao, J. Li, W. Gu, R. Ai, S. E. Li, X. Zhan, et al.",
+      "year": 2025,
+      "venue": "in the Proceedings of International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[27] Y. Zheng, R. Liang, K. Zheng, J. Zheng, L. Mao, J. Li, W. Gu, R. Ai, S. E. Li, X. Zhan, et al., “Diffusion-based planning for autonomous driving with flexible guidance,” in the Proceedings of International Conference on Learning Representations, 2025."
+      }
+    },
+    {
+      "id": "p148-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Scalable diffusion models with transformers",
+      "title": "Scalable diffusion models with transformers",
+      "authors": "W. Peebles and S. Xie",
+      "year": 2023,
+      "venue": "in the Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[28] W. Peebles and S. Xie, “Scalable diffusion models with transformers,” in the Proceedings of the IEEE/CVF International Conference on Computer Vision, pp. 4195–4205, 2023."
+      }
+    },
+    {
+      "id": "p148-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Denoising diffusion probabilistic models",
+      "title": "Denoising diffusion probabilistic models",
+      "authors": "J. Ho, A. Jain, and P. Abbeel",
+      "year": 2020,
+      "venue": "in the Proceedings of Advances in Neural Information Processing Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[29] J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” in the Proceedings of Advances in Neural Information Processing Systems, pp. 6840–6851, 2020."
+      }
+    },
+    {
+      "id": "p148-ref-29",
+      "role": "cited",
+      "group": "foundation",
+      "label": "CALMM-Drive",
+      "title": "CALMM-Drive: Confidence-aware autonomous driving with large multimodal model",
+      "authors": "R. Yao, Y. Wang, H. Liu, R. Yang, Z. Peng, L. Zhu, and J. Ma",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.04209",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[30] R. Yao, Y. Wang, H. Liu, R. Yang, Z. Peng, L. Zhu, and J. Ma, “CALMM-Drive: Confidence-aware autonomous driving with large multimodal model,” arXiv preprint arXiv:2412.04209, 2024."
+      }
+    },
+    {
+      "id": "p148-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Divergence measures based on the shannon entropy",
+      "title": "Divergence measures based on the shannon entropy",
+      "authors": "J. Lin",
+      "year": 2002,
+      "venue": "IEEE Transactions on Information Theory, vol. 37, no. 1",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[31] J. Lin, “Divergence measures based on the shannon entropy,” IEEE Transactions on Information Theory, vol. 37, no. 1, pp. 145–151, 2002."
+      }
+    },
+    {
+      "id": "p148-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Gans trained by a two time-scale update rule converge to a local nash equilibrium",
+      "title": "Gans trained by a two time-scale update rule converge to a local nash equilibrium",
+      "authors": "M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter",
+      "year": 2017,
+      "venue": "in the Proceedings of Advances in Neural Information Processing Systems, vol. 30",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[32] M. Heusel, H. Ramsauer, T. Unterthiner, B. Nessler, and S. Hochreiter, “Gans trained by a two time-scale update rule converge to a local nash equilibrium,” in the Proceedings of Advances in Neural Information Processing Systems, vol. 30, 2017."
+      }
+    },
+    {
+      "id": "p148-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "A mathematical theory of communication",
+      "title": "A mathematical theory of communication",
+      "authors": "C. E. Shannon",
+      "year": 1948,
+      "venue": "The Bell System Technical Journal, vol. 27, no. 3",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[33] C. E. Shannon, “A mathematical theory of communication,” The Bell System Technical Journal, vol. 27, no. 3, pp. 379–423, 1948."
+      }
+    },
+    {
+      "id": "p148-ref-33",
+      "role": "cited",
+      "group": "method",
+      "label": "Parting with misconceptions about learning-based vehicle motion planning",
+      "title": "Parting with misconceptions about learning-based vehicle motion planning",
+      "authors": "D. Dauner, M. Hallgarten, A. Geiger, and K. Chitta",
+      "year": 2023,
+      "venue": "in the Proceedings of Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[34] D. Dauner, M. Hallgarten, A. Geiger, and K. Chitta, “Parting with misconceptions about learning-based vehicle motion planning,” in the Proceedings of Conference on Robot Learning, pp. 1268–1281, 2023."
+      }
+    },
+    {
+      "id": "p148-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "From prediction to planning with goal conditioned lane graph traversals",
+      "title": "From prediction to planning with goal conditioned lane graph traversals",
+      "authors": "M. Hallgarten, M. Stoll, and A. Zell",
+      "year": 2023,
+      "venue": "in the Proceedings of",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[35] M. Hallgarten, M. Stoll, and A. Zell, “From prediction to planning with goal conditioned lane graph traversals,” in the Proceedings of 2023 IEEE 26th International Conference on Intelligent Transportation Systems, pp. 951–958, 2023."
+      }
+    },
+    {
+      "id": "p148-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Urban Driver",
+      "title": "Urban Driver: Learning to drive from real-world demonstrations using policy gradients",
+      "authors": "O. Scheel, L. Bergamini, M. Wolczyk, B. Osi´nski, and P. Ondruska",
+      "year": 2022,
+      "venue": "in the Proceedings of Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[36] O. Scheel, L. Bergamini, M. Wolczyk, B. Osi´nski, and P. Ondruska, “Urban Driver: Learning to drive from real-world demonstrations using policy gradients,” in the Proceedings of Conference on Robot Learning, pp. 718–728, 2022."
+      }
+    },
+    {
+      "id": "p148-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Rethinking imitation-based planners for autonomous driving",
+      "title": "Rethinking imitation-based planners for autonomous driving",
+      "authors": "J. Cheng, Y. Chen, X. Mei, B. Yang, B. Li, and M. Liu",
+      "year": 2024,
+      "venue": "in the Proceedings of IEEE International Conference on Robotics and Automation",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[37] J. Cheng, Y. Chen, X. Mei, B. Yang, B. Li, and M. Liu, “Rethinking imitation-based planners for autonomous driving,” in the Proceedings of IEEE International Conference on Robotics and Automation, pp. 14123–14130, 2024."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入35条可定位引用。抽取候选36条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 35,
+    "totalReferences": 37
+  }
+}

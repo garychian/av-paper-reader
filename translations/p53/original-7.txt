@@ -1,0 +1,69 @@
+Table 2. Occupancy forecasting performance of OccWorld [85] on nuScenes with different types of flow. (See Supplementary for Waymo.)
+
+     Train and Test Source      Flow Type                        mIoUgeo\delimiter"3222378                                                IoUgeo\delimiter"3222378                            IoUbg\delimiter"3222378   IoUcar\delimiter"3222378     Pcar\delimiter"3222378
+                                           0 s     1 s     2 s     3 s     0 s     1 s     2 s     3 s     Average over 0 s to 3 s
+
+           nuScenes             None      66.79   30.23   21.67   18.13   60.66   33.33   24.93   20.67   53.27    78.39    77.83
+           nuScenes               Object     65.41   31.09   20.97   18.40   60.72   33.28   24.57   20.55   54.15    77.36    76.25
+           nuScenes               Voxel      70.64   32.13   22.50   19.06   62.62   35.93   26.03   21.04   59.56    81.50    82.57
+
+
+             Table 3. Occupancy forecasting performance of OccWorld [85] on various train/test data source combinations.
+
+         Train Sources          Test Source                        mIoUgeo\delimiter"3222378                                                IoUgeo\delimiter"3222378                            IoUbg\delimiter"3222378   IoUcar\delimiter"3222378     Pcar\delimiter"3222378
+                                          0 s     1 s     2 s     3 s     0 s     1 s     2 s     3 s     Average over 0 s to 3 s
+
+           nuScenes             nuScenes    70.64   32.13   22.50   19.06   62.62   35.93   26.03   21.04   59.56    81.50    82.57
+         Waymo              nuScenes    63.22   23.47   18.11   15.80   60.42   27.35   20.86   17.63   49.90    79.41    72.54
+        CARLA             nuScenes    29.93   11.94   10.85   10.54   49.32   13.51   11.24   10.82   22.39    59.64    78.99
+           nuScenes          Waymo     64.37   31.08   23.48   20.90   65.38   39.38   30.94   27.40   61.25    81.34    72.69
+         Waymo           Waymo     71.35   32.04   25.77   23.76   72.69   36.04   30.48   27.96   58.26    89.30    86.68
+        CARLA           Waymo     30.64   12.09   11.13   10.79   55.99   16.16   13.84   13.07   23.05    57.05    77.18
+           nuScenes         CARLA    79.62   49.70   49.25   48.72   68.93   17.62   16.45   15.50   86.74    97.52    71.02
+         Waymo          CARLA    80.32   48.54   48.06   47.60   71.38   15.72   14.17   12.99   86.79    91.37    80.38
+        CARLA          CARLA    79.66   48.87   47.28   46.69   69.67   20.05   15.34   12.78   24.34    59.39    80.92
+
+       nuScenes + Waymo         nuScenes    71.80   32.57   22.87   20.15   63.12   36.24   27.93   21.48   60.23    86.08    83.14
+       nuScenes + Waymo       Waymo     71.23   33.42   26.52   24.99   73.13   36.30   31.61   28.22   59.23    88.72    87.01
+
+      nuScenes + CARLA        nuScenes    71.47   31.70   22.69   18.11   62.94   35.83   28.29   21.03   55.07    77.87    82.97
+     Waymo + CARLA         nuScenes    64.99   24.88   19.65   15.55   61.33   27.50   20.38   18.94   49.20    81.13    82.50
+      nuScenes + CARLA       Waymo     65.71   31.48   23.84   21.25   66.95   40.37   31.47   27.50   57.34    83.80    81.98
+     Waymo + CARLA       Waymo     71.66   37.05   29.50   26.16   72.94   42.54   35.46   31.52   56.32    86.67    81.29
+      nuScenes + CARLA      CARLA    84.88   49.25   48.69   47.88   74.15   17.02   15.81   14.41   86.54    98.48    81.91
+     Waymo + CARLA       CARLA    83.81   54.31   52.94   52.13   74.34   27.42   24.60   23.04   73.89    90.47    81.48
+
+  nuScenes + Waymo + CARLA    nuScenes    72.53   33.98   22.76   20.18   63.32   36.31   27.83   21.89   57.51    80.51    83.01
+  nuScenes + Waymo + CARLA   Waymo     74.49   34.32   28.28   24.61   73.58   43.42   32.46   27.44   62.20    87.54    80.93
+  nuScenes + Waymo + CARLA   CARLA    85.26   55.19   52.58   50.96   74.63   28.33   22.31   19.35   74.15    88.61    82.35
+
+
+A high \protect   \text{IoU}_\text{object}implies stable shape geometry from frame     ing task, the model takes in the 3 s historical occupancy and
+t to t + 1. We then average these IoUs within each category      forecasts the future 3 s. For the occupancy prediction task,
+to assess overall consistency across time.                        the models take in the 3 s historical camera images and pre-
+Temporal Background Environment Consistency.  For      dict the occupancy at the current frame. For nuScenes and
+static background regions, we expect persistent occupancy    Waymo data sources, we leverage the pseudo occupancy la-
+between consecutive frames within the overlapping field of      bels from Occ3D [52].  For the CARLA data source, we
+view. Let V e^t_ be the environment voxels at time t, and \@hmeasuremat\textstyle{V}\ifdim\wd>\tw@em\mathaccent"055D{V}\else\mathaccent"0365{V}\fi_{e}^{t+1}       generate simulated driving data in 16 diverse scenarios.
+be their projected coordinates at t + 1 (using known ego-
+motion, see Section 3.2). We discard out-of-bound voxels                                                               4.2. Occupancy Forecasting with Flows
+and compute the binary IoU of the overlap:
+                            IoU     \te                   To investigate the impact of explicitly modeling flow in oc-
+                                         t{ }  _ { x    t
+                   \te x   g}}     \fr                        {V}_{e}^{t+1}\,\capV_{e}^{t+1}\rvert{V}_{e}^{t+1}\,\cupV_{e}^{t+1}\rvert(12)     cupancy forecasting, we augment OccWorld [85] to con-
+                                  {b   =   a    c                  sume both the dynamic and static voxel flows provided by
+Higher  \protect\text{IoU}_{\text{bg}} indicates a  consistent  static background     our unified dataset. Specifically, we introduce an additional
+across frames, even without a perfect ground truth label.        flow encoder that processes the per-voxel flow, followed by
+   Overall,  these ground-truth-free metrics complement      cross-attention [57] to fuse the encoded flow features with
+standard IoU by providing deeper insights into scene real-      the scene tokens in the Spatial-Temporal Generative Trans-
+ism and temporal coherence, especially valuable for gener-     former of OccWorld. We further append a flow decoder
+ative or multi-modal occupancy tasks.                            to predict next-step voxel flows, supervised via an L2 loss
+                                                                against our ground-truth flow annotations.
+4. Experiments                                   As shown in Table 2 and 8, flow consistently improves
+                                                                forecasting performance and enhances temporal consis-
+4.1. Experimental Settings                                                            tency for both nuScenes and Waymo datasets. In particular,
+In all experiments, we use a voxel size of [200, 200, 16]    we observe larger gains in the category-averaged mIoU, im-
+and grid resolution of 0.4 m. For the occupancy forecast-     plying that using flow information helps the network better
+
+
+                                                 7

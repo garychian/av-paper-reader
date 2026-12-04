@@ -1,0 +1,271 @@
+{
+  "source": "data/local-documents/p140/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        313,
+        163,
+        559,
+        391
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        54,
+        54,
+        299,
+        129
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 3,
+      "rect": [
+        313,
+        54,
+        559,
+        185
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 4,
+      "rect": [
+        313,
+        54,
+        559,
+        169
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 5,
+      "rect": [
+        54,
+        54,
+        299,
+        129
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 6,
+      "rect": [
+        54,
+        54,
+        299,
+        254
+      ]
+    },
+    {
+      "id": "figure7",
+      "page": 6,
+      "rect": [
+        313,
+        54,
+        559,
+        110
+      ]
+    },
+    {
+      "id": "figure8",
+      "page": 7,
+      "rect": [
+        54,
+        54,
+        299,
+        155
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 3,
+      "rect": [
+        54,
+        193,
+        299,
+        290
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 4,
+      "rect": [
+        54,
+        364,
+        299,
+        682
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 5,
+      "rect": [
+        319,
+        521,
+        553,
+        734
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 6,
+      "rect": [
+        319,
+        491,
+        553,
+        694
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 7,
+      "rect": [
+        60,
+        278,
+        293,
+        344
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        54,
+        428,
+        299,
+        457
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        103,
+        508,
+        299,
+        525
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        115,
+        695,
+        299,
+        740
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 3,
+      "rect": [
+        341,
+        356,
+        559,
+        377
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        54,
+        141,
+        299,
+        211
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        350,
+        438,
+        559,
+        503
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 5,
+      "rect": [
+        385,
+        70,
+        559,
+        105
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 5,
+      "rect": [
+        345,
+        182,
+        559,
+        237
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 4,
+      "rect": [
+        323,
+        544,
+        559,
+        566
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 5,
+      "rect": [
+        115,
+        425,
+        238,
+        449
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 5,
+      "rect": [
+        321,
+        329,
+        559,
+        360
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "algorithm1",
+      "page": 5,
+      "rect": [
+        54,
+        509,
+        299,
+        737
+      ]
+    }
+  ],
+  "notes": [
+    "Main body1-6 and7 above References; references remainder7-8 excluded.",
+    "equation1-8 original numbering;9=p4 stage cost V;10=p5 trajectory selection argmin;11=p5 state/input bounds.",
+    "Figure4 bluegreenred assignment follows original caption, not inferred.",
+    "Equation6 no slack variable explicitly shown, while results attribute small preference violations to slack in6; preserve and note.",
+    "TableIV scenario1 only ours has100%,scenario2 Frenet100% vsours99.86%, do not say uniquelyhighest both.",
+    "Questionnaire personalized samples and simulations not real-user large-scale validation."
+  ]
+}

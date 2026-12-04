@@ -1,0 +1,67 @@
+Table 1. The comparison of our HERMES and understanding/generation specialist models. L/C/T refers to LiDAR/camera/text, respectively.
+We report MTETOR, CIDEr, and ROUGE for understanding tasks, and Chamfer distance for 0-3s on the (OmniDrive-)nuScenes validation
+set, following ViDAR [65]. † denotes results from ViDAR, while scores for GPT-4o and LLaVA-OV are sourced from DriveMM [18].
+
+                                                                              Generation                        Understanding
+  Method                 Reference    # LLM Params    Modality
+                                                                     0s ↓    1s ↓    2s ↓    3s ↓   MTETOR ↑   ROUGE ↑   CIDEr ↑
+
+                                                         Only Generation
+
+  4D-Occ† [22]        CVPR 23              -       L→L          -      1.13    1.53    2.11
+                                                                                                           Unsupported
+  ViDAR [65]         CVPR 24              -       C→L          -      1.12    1.38    1.73
+
+                                                       Only Understanding
+
+  GPT-4o [20]                      -                   -       C→T                                                         -           0.223       0.244
+  LLaVA-OV [23]         arXiv 24        7B      C→T                                                         -           0.221       0.284
+  OmniDrive [50]      CVPR 25       7B      C→T             Unsupported               0.380         0.326       0.686
+  OmniDrive-2D [50]    CVPR 25       7B      C→T                                        0.383         0.325       0.671
+  OmniDrive-BEV [50]   CVPR 25       7B      C→T                                        0.356         0.278       0.595
+
+                                                       Unified Understanding and Generation
+
+   Separated unification            -            1.8B     C→T&L    0.60    0.84    1.08    1.37       0.384         0.327       0.745
+  HERMES (ours)                  -            1.8B     C→T&L    0.59    0.78    0.95    1.17       0.384         0.327       0.741
+
+
+the high quality and rich VQA annotations, we perform the   MTETOR and ROUGE. Note that OmniDrive leverages ex-
+understanding training and evaluation on the OmniDrive-      tensive 2D pre-training data [10], supervision from 3D ob-
+nuScenes description and conversation data.                       jects [49], and lane detection. The OmniDrive-BEV uses
+Evaluation Metric.  For understanding tasks, we utilize    LSS [40] to transform perspective features into a BEV fea-
+widely used METEOR [3], CIDEr [46], and ROUGE [29]      ture and SOLOFusion [39] for temporal modeling. While
+metrics to compute  similarities between generated and        it utilizes a BEV representation, its scene understanding is
+ground-truth answers at the word level. For generation eval-      limited, likely due to insufficient data for BEV-based image-
+uation, we follow previous work [65] and use Chamfer Dis-      text alignment. Further compared to the Separated unifica-
+tance to measure precision in generated point clouds, con-      tion model, our unified approach yields significantly bet-
+sidering only points within the range of [-51.2m, 51.2m] on      ter generation results while maintaining strong understand-
+the X- and Y-axes, and [-3m, 5m] on the Z-axis.                ing performance. This demonstrates successful cross-task
+                                                      knowledge transfer and consistent scene modeling within
+5.2. Main Results                                                          our compact, unified HERMES.
+We compare HERMES with understanding [20, 23, 50]
+                                                               5.3. Ablation Study
+and generation [22, 65] specialist models in Tab. 1, which
+demonstrates competitive performance on both tasks and     Unless otherwise specified, we perform ablation studies
+promote strong unification.                                      trained on a quarter of the nuScenes training scenes. De-
+  For future point cloud generation, both 4D-Occ and      fault settings are marked in green .
+ViDAR utilize a 3s history horizon, while our HERMES only     Analysis on understanding and generation interaction.
+relies on the current frame, achieving significant improve-    Our HERMES achieves a strong and seamless unification of
+ments.  Remarkably, with only multi-view inputs, HER-     understanding and generation in driving scenes. We first
+MES is capable of generating a more accurate represen-     analyze the relationship between these two processes. As
+tation of the scene geometry for predicting future evolu-    shown in Tab. 2, we conduct experiments with four ap-
+tion, resulting in ∼32% Chamfer Distance reduction in     proaches: solely understanding, solely generation, a sep-
+3s point clouds compared to ViDAR. It should be noted      arated unification, and our method. The separated unifica-
+that ViDAR  utilizes a carefully designed  latent render      tion involves sharing the flattened BEV while using separate
+and an FCOS3D [51] pre-trained backbone, while HER-     models for understanding and generation, as in Fig. 1(c).
+MES uses simple volumetric representation. Furthermore,   We find that HERMES achieves highly competitive results
+HERMES can simultaneously understand the current sce-     compared to training on one task, with a minor performance
+nario, which is a crucial capability for driving systems but     gap (e.g., 0.002 difference on MTETOR/ROUGE and a 0.03
+is challenging for existing driving world models.              chamfer distance gap on the 3s generation). Nevertheless,
+  For 3D scene understanding, we continuously achieve     our approach shows better results at 0-1s, indicating on-
+highly competitive results in caption quality compared to     going optimization challenges in the unified understanding
+understanding specialists. For example, we notably outper-     and generation stage. Ultimately, our HERMES outperforms
+form OmniDrive by 8% on the CIDEr metric and excel in      the separated unification in generation results, as the lat-
+
+
+                                                 6

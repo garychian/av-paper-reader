@@ -1,0 +1,55 @@
+                          Table 5. Driving performance in InterDrive Benchmark with traffic participants.
+
+                      InterDrive-total              InterDrive-IC              InterDrive-LM              InterDrive-LC
+   Method
+            DS↑  RC↑   IS↑  SR↑  DS↑  RC↑   IS↑  SR↑  DS↑   RC↑    IS↑  SR↑  DS↑  RC↑   IS↑  SR↑
+   VAD      25.18   75.66   0.31   0.02   22.13   61.31   0.32   0.00   35.10   88.23   0.39   0.05   7.24   76.56   0.09   0.00
+   UniAD     37.13   88.71   0.41   0.11   37.45   83.52   0.44   0.06   48.29   91.33   0.52   0.20   8.48   93.82   0.09   0.00
+    TCP       74.18   91.21   0.82   0.48   76.26   84.62   0.91   0.44   86.59   95.00   0.91   0.65   38.50   96.56   0.40   0.13
+   LMDrive    49.95   61.61   0.84   0.13   47.65   59.34   0.81   0.00   54.12   67.10   0.85   0.20   44.69   53.02   0.87   0.25
+  CoDriving    64.50   93.58   0.67   0.47   54.64   88.08   0.59   0.33   88.07   96.55   0.91   0.73   27.78   98.51   0.28   0.13
+  Rule-based    69.71   87.35   0.75   0.57   66.05   88.48   0.72   0.50   90.72   97.92   0.93   0.80   25.44   58.38   0.38   0.13
+ CoLMDriver   77.09   92.02   0.80   0.63   63.06   82.55   0.70   0.44   94.00   100.00   0.94   0.85   66.38   93.41   0.68   0.50
+
+
+
+
+
+Suppose you are an autopilot assistant driving a car on the road. You will receive images from the car’
+s front camera and are expected to provide driving intentions. There are other traffic participants in
+the scenario, and you may have communication with them. Your analysis logic chain should be as follows:
+1. Understand the direction of the road and your own position.
+2. Perceive surrounding objects.
+3. Pay attention to key objects and dangerous situations.
+4. Follow the rules listed below.
+5. Check communication decision.
+6. Finally, conclude the situation and provide driving intentions.
+
+### Rules
+1. If the environment is safe and clear, drive fast
+2. Maintain a safe distance from the car in front.
+3. Stop to avoid pedestrians preparing to cross the road.
+4. Slow down or stop when other vehicles change lanes, merge or turn.
+5. Slow down or stop when there is obstacle on the road ahead.
+6. When establishing communication with other vehicles, take the communication decision as important
+reference.
+
+### Perception Results
+{perception}
+### Real-time Inputs
+Negotiation suggestion: {negotiation message}
+Target direction: {navigation instruction}
+Current Speed: {speed} m/s
+
+### Output Requirements
+Provide the navigation and speed intention. Navigation intention include ’turn left at intersection’, ’
+turn right at intersection’, ’go straight at intersection’, ’follow the lane’, ’left lane change’, ’
+right lane change’. Speed intention include STOP, FASTER, SLOWER, KEEP.
+
+                                              Listing 1. VLM intention generation prompt
+
+
+
+
+
+                                                 3

@@ -1,0 +1,61 @@
+from world tokenizer outputs (Ft) based on user instruc-      the encoded BEV feature and world quires are projected
+tions. ∆t groups of world queries gather knowledge from     by a shared two-layer MLP from the channel dimension
+conversations, aiding in generating scene evolution.             of LLM C back to the channel of c × 4. Note that each
+  Large Language Model. As shown in Fig. 2, the LLM     group of world queries contains only n queries, which pro-
+is pivotal to our HERMES, modeling BEV inputs Ft, pars-     vide a sparse view of the future world, complicating the re-
+ing user instructions, acquiring world knowledge from real     construction of the future scene by the world Render. To
+driving scenario inquiries, and generating predictions. We     address this, we propose the current to future link module,
+utilize the LLM within the widely used InternVL2 [5].         which employs cross-attention layers to inject world knowl-
+   Understanding.  Following prior work [31, 32], we     edge for future BEV features. Specifically, the current to fu-
+project the flattened BEV to a shape of RLbev×C and into      ture link module contains 3 cross-attention blocks for gen-
+the feature space of the LLM using a two-layer MLP, where      erating future BEV features. Each cross-attention block in-
+Lbev is the input BEV length, and C is the channel dimen-     cludes a cross-attention layer that uses the encoded BEV Bt
+sion of LLM. For prompts on the current scene, we tok-     from the LLM output as the query, with world queries for
+enize them into distinct vocabulary indices and text tokens     each scene serving as the value and key. A self-attention
+T  for processing by the LLM. Like existing multi-modal      layer and a feed-forward network further process spatial in-
+language models [5, 27], HERMES responds to user queries     formation. The encoded BEV (Bt) and generated future
+about the driving environment, providing scene descriptions   BEV features (Bt+1, · · · , Bt+∆t) are sent to a shared world
+and answers to visual questions. The LLM understands the     Render and obtain point cloud from Pt to Pt+∆t.
+scene through a next-token prediction approach.
+                                                               4.3. Training Objectives   Generation.  Predicting and generating future changes
+based on observations of the current moment requires the    To perform auto-regressive language modeling, we employ
+model to have an exhaustive understanding of the world.     Next Token Prediction (NTP) to maximize the likelihood of
+To endow the LLM with future-generation capability, we      text tokens, following the standard language objective:
+propose a world query technique, which links world knowl-
+edge to future scenarios and improves information transfer       \ m a al { L} _{N} =   - \ s u m   _{i= 1}  \logP\left\boldsymbol{\mathcal{T}}_{i}|\boldsymbol{\mathcal{F}}_{t},\boldsymbol{\mathcal{T}}_{1},\cdots\boldsymbol{\mathcal{T}}_{i-1};\boldsymbol{\Theta\right(3)
+between the LLM and the Render. As in Fig. 2, we outline                 thc
+the generation process in terms of LLM input and output.
+                                                     where P (·|·) represents the conditional probability mod-
+   For the input to the LLM, we utilize ∆t groups of world
+                                                              eled by the weights Θ, Ft is the flattened BEV feature forqueries Qw ∈R(∆t×n)×C, where n is the number of
+                                                                the input frame, and T i denotes the i-th text token.
+queries per group and C represents the channel dimension
+                                                           For point cloud generation, we supervise the depths of
+of LLM. We emphasize the importance of proper feature
+                                                              various rays d(rk) using only L1 loss:
+initialization for effective learning. Thus, we employ a max
+pooling to derive the world queries from the peak of the                    la       ep
+                                                                        q
+                     QBEV      feature                  yielding            Q ∈Rn×(c×4).                                   The                                                               is then           Ft,                                         \ b                                                                                                                                                                                                                                                                                                                                     D}\sum_{i=0}^{\Deltat}\lambda_{i}\frac{1}{N_{i}}\sum_{k=0}^{N_{i}}\left|d(\mathbf-\tilde{d}(\mathbf\right(4)                                                                                {e                          t  ss}                                                                                           \mat h cal {L}_{                                                                 :d                                                                  · · ·copied     ∆t times                 as                  query groups                                                                       , ∆t}.                                            To                                                                          el                                                                            hlo                             {Qi|i = 1,
+further enable controllable future generation, we encode the
+                                                     where λi is the loss weight for frame t + i, and Ni is theego-motion condition to et+i, which describes the planned
+                                                   number of rays in the point clouds for frame t + i. The totalfuture positions and heading of the ego-vehicle from the
+                                                                   loss for HERMES is given by L = LN + 10LD.current to the i-th frame into high-dimensional embeddings.
+The ego-motion information et+i is then added to the cor-
+                                                          5. Experimentsresponding queries Qi.  Additionally, a frame embedding
+FE ∈R∆t×(c×4) is incorporated by the broadcast mech-     5.1. Dataset and Evaluation Metric
+anism to denote the prediction frames for which group of
+world queries is responsible. The world queries Qw and     Datasets.  1) NuScenes [4] is a widely used autonomous
+flattened BEV Ft share the language-space projection layer      driving dataset, which includes 700 training scenes, 150
+                                                                 validation scenes, and 150 test scenes. We use six images(i.e., MLP) to project from c×4 to C for the language model
+channel. The Qw ∈R(∆t×n)×C can be computed as:          and the point clouds captured by surrounding cameras and
+                                                                the LiDAR, respectively.  2) NuInteract [71] is a newly
+  \ begin {arr ay} { c}  \ h s p ace  { - 3 .75m m }      \resizebox{.9\hsize}{!}{$\boldsymbol{\mathcal{Q}}^{w}\mathrm{MLP}(\mathrm{Concat}\left\boldsymbol{\mathcal{Q}}_{i}+e_{t+i}\midi=\left1,\cdots,\Deltat\right\right\mathrm\end(2)     proposed language-based driving dataset with dense cap-
+                                                                   tions for each image and scene. With ∼1.5M annotations,
+  The LLM’s causal attention mechanism (i.e., the later to-        it supports various tasks, such as 2D perception and 3D vi-
+ken can access the earlier information) allows world queries      sual grounding. 3) OmniDrive-nuScenes [50] supplements
+to access world knowledge derived from the understanding     nuScenes with high-quality caption and visual question-
+process. After being processed by the LLM feed-forwardly,     answering (QA) text pairs generated by GPT4. Considering
+
+
+                                                 5

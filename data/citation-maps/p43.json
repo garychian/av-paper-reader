@@ -1,0 +1,1025 @@
+{
+  "paperId": "p43",
+  "title": "Sensor2Sensor: Cross-Embodiment Sensor Conversion for Autonomous Driving",
+  "titleZh": "Sensor2Sensor：面向自动驾驶的跨本体传感器转换",
+  "authors": "Jiahao Wang, Bo Sun, Yijing Bai, Vincent Casser, Songyou Peng, Zehao Zhu, Meng-Li Shih, Xander Masotto, Shih-Yang Su, Kanaad Parvate, Tiancheng Ge, Linn Bieske, Dragomir Anguelov, Mingxing Tan, Chiyu Max Jiang",
+  "venue": "CVPR 2026",
+  "absUrl": "https://arxiv.org/abs/2605.22809",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p43",
+      "role": "center",
+      "label": "Sensor2Sensor",
+      "title": "Sensor2Sensor: Cross-Embodiment Sensor Conversion for Autonomous Driving",
+      "authors": "Jiahao Wang, Bo Sun, Yijing Bai, Vincent Casser, Songyou Peng, Zehao Zhu, Meng-Li Shih, Xander Masotto, Shih-Yang Su, Kanaad Parvate, Tiancheng Ge, Linn Bieske, Dragomir Anguelov, Mingxing Tan, Chiyu Max Jiang",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p43",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Sensor2Sensor: Cross-Embodiment Sensor Conversion for Autonomous Driving\nJiahao Wang1,2†, Bo Sun1, Yijing Bai1, Vincent Casser1, Songyou Peng3, Zehao Zhu1, Meng-Li Shih1,4†,\nXander Masotto1, Shih-Yang Su1, Kanaad Parvate1, Tiancheng Ge1, Linn Bieske1,\nDragomir Anguelov1, Mingxing Tan1, Chiyu Max Jiang1\n1Waymo, 2Johns Hopkins University, 3Google DeepMind, 4University of Washington\nInput\nGenerated Multi-view Image/Video\nGenerated LiDAR Frames\nPhone\nInternet \nDriving \nVideo\nDashcam\nADAS \nRecording\nPhone \nRecording\nSensor2Sensor\nFigure 1. Sensor2Sensor is a novel generative paradigm for translating in-the-wild monocular videos from varied sources such as dash-\ncams, internet driving videos, phones, and even other Autonomous Driving Systems (ADS), Advanced Driver-Assistance Systems (ADAS)\nand vehicle platforms into high-fidelity, multi-modal, multi-sensor Autonomous Vehicle (AV) logs specific to a target vehicle embodiment.\nThis enables cross-embodiment sensor conversion to maximally leverage real-world long-tail data for AV system validation.\nAbstract\nRobust training and validation of Autonomous Driving Sys-\ntems (ADS) require massive, diverse datasets. Proprietary\ndata collected by Autonomous Vehicle (AV) fleets, while\nhigh-fidelity, are limited in scale, diversity of sensor con-\nfigurations, as well as geographic and long-tail-behavioral\ncoverage. In contrast, in-the-wild data from sources like\ndashcams offers immense scale and diversity, capturing\ncritical long-tail scenarios and novel environments. How-\never, this unstructured, in-the-wild video data is incom-\npatible with ADS expecting structured, multi-modal sen-\nsor inputs for validation and training. To bridge this data\ngap, we propose Sensor2Sensor, a novel generative model-\n†Work done during an internship at Waymo.\ning paradigm that translates in-the-wild monocular dash-\ncam videos into a high-fidelity, multi-modal sensor suite\n(AV logs) comprising multi-view camera images and LiDAR\npoint clouds. A core challenge is the lack of paired train-\ning data. We address this by converting real AV logs into\ndashcam-style videos via 4D Gaussian Splatting (4DGS) re-\nconstruction and novel-view rendering. Sensor2Sensor then\nutilizes a diffusion architecture to perform the generative\nconversion. We perform comprehensive quantitative eval-\nuations on the fidelity and realism of the generated sen-\nsor data. We demonstrate Sensor2Sensor’s practical utility\nby converting challenging in-the-wild internet and dashcam\nfootage into realistic, multi-modal data formats, further un-\nlocking vast external data sources for AV development.\narXiv:2605.22809v2  [cs.CV]  22 May 2026\n"
+      }
+    },
+    {
+      "id": "p43-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "PAGS",
+      "title": "PAGS: Priority-adaptive gaussian splatting for dynamic driving scenes",
+      "authors": "Ying A, Wenzhang Sun, Chang Zeng, Chunfeng Wang, Hao Li, and Jianxun Cui.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.12282",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Ying A, Wenzhang Sun, Chang Zeng, Chunfeng Wang, Hao Li, and Jianxun Cui. PAGS: Priority-adaptive gaussian splatting for dynamic driving scenes. arXiv preprint arXiv:2510.12282, 2025. 3"
+      }
+    },
+    {
+      "id": "p43-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Cosmos world foundation model platform for physical ai",
+      "title": "Cosmos world foundation model platform for physical ai",
+      "authors": "Niket Agarwal, Arslan Ali, Maciej Bala, Yogesh Balaji, Erik Barker, Tiffany Cai, Prithvijit Chattopadhyay, Yongxin Chen, Yin Cui, Yifan Ding, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2501.03575",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Niket Agarwal, Arslan Ali, Maciej Bala, Yogesh Balaji, Erik Barker, Tiffany Cai, Prithvijit Chattopadhyay, Yongxin Chen, Yin Cui, Yifan Ding, et al. Cosmos world foundation model platform for physical ai. arXiv preprint arXiv:2501.03575, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "V-jepa 2",
+      "title": "V-jepa 2: Selfsupervised video models enable understanding, prediction and planning",
+      "authors": "Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.09985",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, et al. V-jepa 2: Selfsupervised video models enable understanding, prediction and planning. arXiv preprint arXiv:2506.09985, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "Genie",
+      "title": "Genie: Generative interactive environments",
+      "authors": "Jake Bruce, Michael D Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al.",
+      "year": 2024,
+      "venue": "In ICML",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Jake Bruce, Michael D Dennis, Ashley Edwards, Jack Parker-Holder, Yuge Shi, Edward Hughes, Matthew Lai, Aditi Mavalankar, Richie Steigerwald, Chris Apps, et al. Genie: Generative interactive environments. In ICML, 2024. 2"
+      }
+    },
+    {
+      "id": "p43-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Text2Scenario",
+      "title": "Text2Scenario: Text-driven scenario generation for autonomous driving test",
+      "authors": "Xuan Cai, Xuesong Bai, Zhiyong Cui, Danmu Xie, Daocheng Fu, Haiyang Yu, and Yilong Ren.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.02911",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Xuan Cai, Xuesong Bai, Zhiyong Cui, Danmu Xie, Daocheng Fu, Haiyang Yu, and Yilong Ren. Text2Scenario: Text-driven scenario generation for autonomous driving test. arXiv preprint arXiv:2503.02911, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "End-to-end autonomous driving",
+      "title": "End-to-end autonomous driving: Challenges and frontiers",
+      "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, and Hongyang Li.",
+      "year": 2024,
+      "venue": "IEEE TPAMI",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, and Hongyang Li. End-to-end autonomous driving: Challenges and frontiers. IEEE TPAMI, 2024. 2"
+      }
+    },
+    {
+      "id": "p43-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Panoptic-deeplab",
+      "title": "Panoptic-deeplab: A simple, strong, and fast baseline for bottom-up panoptic segmentation",
+      "authors": "Bowen Cheng, Maxwell D Collins, Yukun Zhu, Ting Liu, Thomas S Huang, Hartwig Adam, and Liang-Chieh Chen.",
+      "year": 2020,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Bowen Cheng, Maxwell D Collins, Yukun Zhu, Ting Liu, Thomas S Huang, Hartwig Adam, and Liang-Chieh Chen. Panoptic-deeplab: A simple, strong, and fast baseline for bottom-up panoptic segmentation. In CVPR, 2020. 8"
+      }
+    },
+    {
+      "id": "p43-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Driv3R",
+      "title": "Driv3R: Learning dense 4d reconstruction for autonomous driving",
+      "authors": "Xin Fei, Wenzhao Zheng, Yueqi Duan, Wei Zhan, Masayoshi Tomizuka, Kurt Keutzer, and Jiwen Lu.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.06777",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Xin Fei, Wenzhao Zheng, Yueqi Duan, Wei Zhan, Masayoshi Tomizuka, Kurt Keutzer, and Jiwen Lu. Driv3R: Learning dense 4d reconstruction for autonomous driving. arXiv preprint arXiv:2412.06777, 2024. 3"
+      }
+    },
+    {
+      "id": "p43-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Geometryconsistent generative adversarial networks for one-sided unsupervised domain mapping",
+      "title": "Geometryconsistent generative adversarial networks for one-sided unsupervised domain mapping",
+      "authors": "Huan Fu, Mingming Gong, Chaohui Wang, Kayhan Batmanghelich, Kun Zhang, and Dacheng Tao.",
+      "year": 2019,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Huan Fu, Mingming Gong, Chaohui Wang, Kayhan Batmanghelich, Kun Zhang, and Dacheng Tao. Geometryconsistent generative adversarial networks for one-sided unsupervised domain mapping. In CVPR, 2019. 2"
+      }
+    },
+    {
+      "id": "p43-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "Cat3d",
+      "title": "Cat3d: Create anything in 3d with multi-view diffusion models",
+      "authors": "Ruiqi Gao, Aleksander Holynski, Philipp Henzler, Arthur Brussee, Ricardo Martin-Brualla, Pratul Srinivasan, Jonathan T Barron, and Ben Poole.",
+      "year": 2024,
+      "venue": "In NeurIPS",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Ruiqi Gao, Aleksander Holynski, Philipp Henzler, Arthur Brussee, Ricardo Martin-Brualla, Pratul Srinivasan, Jonathan T Barron, and Ben Poole. Cat3d: Create anything in 3d with multi-view diffusion models. In NeurIPS, 2024. 4, 5, 1"
+      }
+    },
+    {
+      "id": "p43-ref-11",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Foundation models in autonomous driving",
+      "title": "Foundation models in autonomous driving: A survey on scenario generation and scenario analysis",
+      "authors": "Yuan Gao, Mattia Piccinini, Yuchen Zhang, Dingrui Wang, Korbinian Moller, Roberto Brusnicki, Baha Zarrouki, Alessio Gambi, Jan Frederik Totz, Kai Storms, et al.",
+      "year": 2026,
+      "venue": "IEEE Open Journal of Intelligent Transportation Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Yuan Gao, Mattia Piccinini, Yuchen Zhang, Dingrui Wang, Korbinian Moller, Roberto Brusnicki, Baha Zarrouki, Alessio Gambi, Jan Frederik Totz, Kai Storms, et al. Foundation models in autonomous driving: A survey on scenario generation and scenario analysis. IEEE Open Journal of Intelligent Transportation Systems, 2026. 2"
+      }
+    },
+    {
+      "id": "p43-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Genesis",
+      "title": "Genesis: Multimodal driving scene generation with spatio-temporal and cross-modal consistency",
+      "authors": "Xiangyu Guo, Zhanqian Wu, Kaixin Xiong, Ziyang Xu, Lijun Zhou, Gangwei Xu, Shaoqing Xu, Haiyang Sun, Bing Wang, Guang Chen, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.07497",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Xiangyu Guo, Zhanqian Wu, Kaixin Xiong, Ziyang Xu, Lijun Zhou, Gangwei Xu, Shaoqing Xu, Haiyang Sun, Bing Wang, Guang Chen, et al. Genesis: Multimodal driving scene generation with spatio-temporal and cross-modal consistency. arXiv preprint arXiv:2506.07497, 2025. 3"
+      }
+    },
+    {
+      "id": "p43-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "World models",
+      "title": "World models",
+      "authors": "David Ha and J¨urgen Schmidhuber.",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1803.10122",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] David Ha and J¨urgen Schmidhuber. World models. arXiv preprint arXiv:1803.10122, 2018. 2"
+      }
+    },
+    {
+      "id": "p43-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning latent dynamics for planning from pixels",
+      "title": "Learning latent dynamics for planning from pixels",
+      "authors": "Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, and James Davidson.",
+      "year": 2019,
+      "venue": "In ICML",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Danijar Hafner, Timothy Lillicrap, Ian Fischer, Ruben Villegas, David Ha, Honglak Lee, and James Davidson. Learning latent dynamics for planning from pixels. In ICML, 2019."
+      }
+    },
+    {
+      "id": "p43-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "Training agents inside of scalable world models",
+      "title": "Training agents inside of scalable world models",
+      "authors": "Danijar Hafner, Wilson Yan, and Timothy Lillicrap.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2509.24527",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Danijar Hafner, Wilson Yan, and Timothy Lillicrap. Training agents inside of scalable world models. arXiv preprint arXiv:2509.24527, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-16",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Distilling multi-modal large language models for autonomous driving",
+      "title": "Distilling multi-modal large language models for autonomous driving",
+      "authors": "Deepti Hegde, Rajeev Yasarla, Hong Cai, Shizhong Han, Apratim Bhattacharyya, Shweta Mahajan, Litian Liu, Risheek Garrepalli, Vishal M. Patel, and Fatih Porikli.",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Deepti Hegde, Rajeev Yasarla, Hong Cai, Shizhong Han, Apratim Bhattacharyya, Shweta Mahajan, Litian Liu, Risheek Garrepalli, Vishal M. Patel, and Fatih Porikli. Distilling multi-modal large language models for autonomous driving. In CVPR, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Gans trained by a two time-scale update rule converge to a local nash equilibrium",
+      "title": "Gans trained by a two time-scale update rule converge to a local nash equilibrium",
+      "authors": "Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter.",
+      "year": 2017,
+      "venue": "In NeurIPS",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter. Gans trained by a two time-scale update rule converge to a local nash equilibrium. In NeurIPS, 2017. 5"
+      }
+    },
+    {
+      "id": "p43-ref-18",
+      "role": "cited",
+      "group": "method",
+      "label": "Denoising diffusion probabilistic models",
+      "title": "Denoising diffusion probabilistic models",
+      "authors": "Jonathan Ho, Ajay Jain, and Pieter Abbeel.",
+      "year": 2020,
+      "venue": "In NeurIPS",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. In NeurIPS, 2020. 2"
+      }
+    },
+    {
+      "id": "p43-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "Gaia-1",
+      "title": "Gaia-1: A generative world model for autonomous driving",
+      "authors": "Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.17080",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado. Gaia-1: A generative world model for autonomous driving. arXiv preprint arXiv:2309.17080, 2023."
+      }
+    },
+    {
+      "id": "p43-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "S3Gaussian",
+      "title": "S3Gaussian: Self-Supervised Street Gaussians for Autonomous Driving",
+      "authors": "Nan Huang, Xiaobao Wei, Wenzhao Zheng, Pengju An, Ming Lu, Wei Zhan, Masayoshi Tomizuka, Kurt Keutzer, and Shanghang Zhang.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.20323",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Nan Huang, Xiaobao Wei, Wenzhao Zheng, Pengju An, Ming Lu, Wei Zhan, Masayoshi Tomizuka, Kurt Keutzer, and Shanghang Zhang. S3Gaussian: Self-Supervised Street Gaussians for Autonomous Driving. arXiv preprint arXiv:2405.20323, 2024. 3"
+      }
+    },
+    {
+      "id": "p43-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Txt2Sce",
+      "title": "Txt2Sce: Scenario generation for autonomous driving system testing based on textual reports",
+      "authors": "Pin Ji, Yang Feng, Zongtai Li, Xiangchi Zhou, Jia Liu, Jun Sun, and Zhihong Zhao.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2509.02150",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Pin Ji, Yang Feng, Zongtai Li, Xiangchi Zhou, Jia Liu, Jun Sun, and Zhihong Zhao. Txt2Sce: Scenario generation for autonomous driving system testing based on textual reports. arXiv preprint arXiv:2509.02150, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "3d gaussian splatting for real-time radiance field rendering",
+      "title": "3d gaussian splatting for real-time radiance field rendering",
+      "authors": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimk¨uhler, and George Drettakis.",
+      "year": 2023,
+      "venue": "ACM Transactions on Graphics",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Bernhard Kerbl, Georgios Kopanas, Thomas Leimk¨uhler, and George Drettakis. 3d gaussian splatting for real-time radiance field rendering. ACM Transactions on Graphics, 2023. 2, 3"
+      }
+    },
+    {
+      "id": "p43-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Cosmos policy",
+      "title": "Cosmos policy: Fine-tuning video models for visuomotor control and planning",
+      "authors": "Moo Jin Kim, Yihuai Gao, Tsung-Yi Lin, Yen-Chen Lin, Yunhao Ge, Grace Lam, Percy Liang, Shuran Song, Ming- Yu Liu, Chelsea Finn, et al.",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2601.16163",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Moo Jin Kim, Yihuai Gao, Tsung-Yi Lin, Yen-Chen Lin, Yunhao Ge, Grace Lam, Percy Liang, Shuran Song, Ming- Yu Liu, Chelsea Finn, et al. Cosmos policy: Fine-tuning video models for visuomotor control and planning. arXiv preprint arXiv:2601.16163, 2026. 2"
+      }
+    },
+    {
+      "id": "p43-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Auto-encoding variational bayes",
+      "title": "Auto-encoding variational bayes",
+      "authors": "Diederik P Kingma and Max Welling.",
+      "year": 2014,
+      "venue": "In ICLR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[24] Diederik P Kingma and Max Welling. Auto-encoding variational bayes. In ICLR, 2014. 1"
+      }
+    },
+    {
+      "id": "p43-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "A path towards autonomous machine intelligence version 0.9. 2, 2022-06-27",
+      "title": "A path towards autonomous machine intelligence version 0.9. 2, 2022-06-27",
+      "authors": "Yann LeCun.",
+      "year": 2022,
+      "venue": "Open Review",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[25] Yann LeCun. A path towards autonomous machine intelligence version 0.9. 2, 2022-06-27. Open Review, 2022. 2"
+      }
+    },
+    {
+      "id": "p43-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Uniscene",
+      "title": "Uniscene: Unified occupancy-centric driving scene generation",
+      "authors": "Bohan Li, Jiazhe Guo, Hongsi Liu, Yingshuang Zou, Yikang Ding, Xiwu Chen, Hu Zhu, Feiyang Tan, Chi Zhang, Tiancai Wang, et al.",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[26] Bohan Li, Jiazhe Guo, Hongsi Liu, Yingshuang Zou, Yikang Ding, Xiwu Chen, Hu Zhu, Feiyang Tan, Chi Zhang, Tiancai Wang, et al. Uniscene: Unified occupancy-centric driving scene generation. In CVPR, 2025. 3"
+      }
+    },
+    {
+      "id": "p43-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Genex",
+      "title": "Genex: Generating an explorable world",
+      "authors": "Taiming Lu, Tianmin Shu, Junfei Xiao, Luoxin Ye, Jiahao Wang, Cheng Peng, Chen Wei, Daniel Khashabi, Rama Chellappa, Alan Yuille, et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.09624",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[27] Taiming Lu, Tianmin Shu, Junfei Xiao, Luoxin Ye, Jiahao Wang, Cheng Peng, Chen Wei, Daniel Khashabi, Rama Chellappa, Alan Yuille, et al. Genex: Generating an explorable world. arXiv preprint arXiv:2412.09624, 2024. 2"
+      }
+    },
+    {
+      "id": "p43-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "From dashcam videos to driving simulations",
+      "title": "From dashcam videos to driving simulations: Stress testing automated vehicles against rare events",
+      "authors": "Yan Miao, Georgios Fainekos, Bardh Hoxha, Hideki Okamoto, Danil Prokhorov, and Sayan Mitra.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.16027",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[28] Yan Miao, Georgios Fainekos, Bardh Hoxha, Hideki Okamoto, Danil Prokhorov, and Sayan Mitra. From dashcam videos to driving simulations: Stress testing automated vehicles against rare events. arXiv preprint arXiv:2411.16027, 2024. 2"
+      }
+    },
+    {
+      "id": "p43-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "VLP",
+      "title": "VLP: Vision language planning for autonomous driving",
+      "authors": "Chenbin Pan, Burhaneddin Yaman, Tommaso Nesti, Abhirup Mallik, Alessandro G Allievi, Senem Velipasalar, and Liu Ren.",
+      "year": 2024,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Chenbin Pan, Burhaneddin Yaman, Tommaso Nesti, Abhirup Mallik, Alessandro G Allievi, Senem Velipasalar, and Liu Ren. VLP: Vision language planning for autonomous driving. In CVPR, 2024. 2"
+      }
+    },
+    {
+      "id": "p43-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Scalable diffusion models with transformers",
+      "title": "Scalable diffusion models with transformers",
+      "authors": "William Peebles and Saining Xie.",
+      "year": 2023,
+      "venue": "In ICCV",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] William Peebles and Saining Xie. Scalable diffusion models with transformers. In ICCV, 2023. 2"
+      }
+    },
+    {
+      "id": "p43-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Desire-gs",
+      "title": "Desire-gs: 4d street gaussians for static-dynamic decomposition and surface reconstruction for urban driving scenes",
+      "authors": "Chensheng Peng, Chengwei Zhang, Yixiao Wang, Chenfeng Xu, Yichen Xie, Wenzhao Zheng, Kurt Keutzer, Masayoshi Tomizuka, and Wei Zhan.",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Chensheng Peng, Chengwei Zhang, Yixiao Wang, Chenfeng Xu, Yichen Xie, Wenzhao Zheng, Kurt Keutzer, Masayoshi Tomizuka, and Wei Zhan. Desire-gs: 4d street gaussians for static-dynamic decomposition and surface reconstruction for urban driving scenes. In CVPR, 2025. 3"
+      }
+    },
+    {
+      "id": "p43-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards realistic scene generation with LiDAR diffusion models",
+      "title": "Towards realistic scene generation with LiDAR diffusion models",
+      "authors": "Haoxi Ran, Vitor Guizilini, and Yue Wang.",
+      "year": 2024,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Haoxi Ran, Vitor Guizilini, and Yue Wang. Towards realistic scene generation with LiDAR diffusion models. In CVPR, 2024. 2"
+      }
+    },
+    {
+      "id": "p43-ref-33",
+      "role": "cited",
+      "group": "method",
+      "label": "Scube",
+      "title": "Scube: Instant large-scale scene reconstruction using voxsplats",
+      "authors": "Xuanchi Ren, Yifan Lu, Hanxue Liang, Zhangjie Wu, Huan Ling, Mike Chen, Sanja Fidler, Francis Williams, and Jiahui Huang.",
+      "year": 2024,
+      "venue": "In NeurIPS",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Xuanchi Ren, Yifan Lu, Hanxue Liang, Zhangjie Wu, Huan Ling, Mike Chen, Sanja Fidler, Francis Williams, and Jiahui Huang. Scube: Instant large-scale scene reconstruction using voxsplats. In NeurIPS, 2024. 3"
+      }
+    },
+    {
+      "id": "p43-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Cosmos-drivedreams",
+      "title": "Cosmos-drivedreams: Scalable synthetic driving data generation with world foundation models",
+      "authors": "Xuanchi Ren, Yifan Lu, Tianshi Cao, Ruiyuan Gao, Shengyu Huang, Amirmojtaba Sabour, Tianchang Shen, Tobias Pfaff, Jay Zhangjie Wu, Runjian Chen, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.09042",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Xuanchi Ren, Yifan Lu, Tianshi Cao, Ruiyuan Gao, Shengyu Huang, Amirmojtaba Sabour, Tianchang Shen, Tobias Pfaff, Jay Zhangjie Wu, Runjian Chen, et al. Cosmos-drivedreams: Scalable synthetic driving data generation with world foundation models. arXiv preprint arXiv:2506.09042, 2025. 3"
+      }
+    },
+    {
+      "id": "p43-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "A reduction of imitation learning and structured prediction to no-regret online learning",
+      "title": "A reduction of imitation learning and structured prediction to no-regret online learning",
+      "authors": "St´ephane Ross, Geoffrey Gordon, and J. Andrew Bagnell.",
+      "year": 2011,
+      "venue": "In AISTATS",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] St´ephane Ross, Geoffrey Gordon, and J. Andrew Bagnell. A reduction of imitation learning and structured prediction to no-regret online learning. In AISTATS, 2011. 5, 6"
+      }
+    },
+    {
+      "id": "p43-ref-36",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Sim2real diffusion",
+      "title": "Sim2real diffusion: Leveraging foundation vision language models for adaptive automated driving",
+      "authors": "Chinmay Samak, Tanmay Samak, Bing Li, and Venkat Krovi.",
+      "year": 2025,
+      "venue": "RA-L",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Chinmay Samak, Tanmay Samak, Bing Li, and Venkat Krovi. Sim2real diffusion: Leveraging foundation vision language models for adaptive automated driving. RA-L, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-37",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Very deep convolutional networks for large-scale image recognition",
+      "title": "Very deep convolutional networks for large-scale image recognition",
+      "authors": "Karen Simonyan and Andrew Zisserman.",
+      "year": 2014,
+      "venue": "arXiv preprint arXiv:1409.1556",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Karen Simonyan and Andrew Zisserman. Very deep convolutional networks for large-scale image recognition. arXiv preprint arXiv:1409.1556, 2014. 6"
+      }
+    },
+    {
+      "id": "p43-ref-38",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Genmm",
+      "title": "Genmm: Geometrically and temporally consistent multimodal data generation for video and lidar",
+      "authors": "Bharat Singh, Viveka Kulharia, Luyu Yang, Avinash Ravichandran, Ambrish Tyagi, and Ashish Shrivastava.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.10722",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Bharat Singh, Viveka Kulharia, Luyu Yang, Avinash Ravichandran, Ambrish Tyagi, and Ashish Shrivastava. Genmm: Geometrically and temporally consistent multimodal data generation for video and lidar. arXiv preprint arXiv:2406.10722, 2024. 3"
+      }
+    },
+    {
+      "id": "p43-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Light field networks",
+      "title": "Light field networks: Neural scene representations with single-evaluation rendering",
+      "authors": "Vincent Sitzmann, Semon Rezchikov, William T. Freeman, Joshua B. Tenenbaum, and Fredo Durand.",
+      "year": 2021,
+      "venue": "In NeurIPS",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Vincent Sitzmann, Semon Rezchikov, William T. Freeman, Joshua B. Tenenbaum, and Fredo Durand. Light field networks: Neural scene representations with single-evaluation rendering. In NeurIPS, 2021. 4, 5"
+      }
+    },
+    {
+      "id": "p43-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Coda-4dgs",
+      "title": "Coda-4dgs: Dynamic gaussian splatting with context and deformation awareness for autonomous driving",
+      "authors": "Rui Song, Chenwei Liang, Yan Xia, Walter Zimmer, Hu Cao, Holger Caesar, Andreas Festag, and Alois Knoll.",
+      "year": 2025,
+      "venue": "In ICCV",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Rui Song, Chenwei Liang, Yan Xia, Walter Zimmer, Hu Cao, Holger Caesar, Andreas Festag, and Alois Knoll. Coda-4dgs: Dynamic gaussian splatting with context and deformation awareness for autonomous driving. In ICCV, 2025. 3"
+      }
+    },
+    {
+      "id": "p43-ref-41",
+      "role": "cited",
+      "group": "method",
+      "label": "Omnigen",
+      "title": "Omnigen: Unified multimodal sensor generation for autonomous driving",
+      "authors": "Tao Tang, Enhui Ma, Xia Zhou, Letian Wang, Tianyi Yan, Xueyang Zhang, Kun Zhan, Peng Jia, Xianpeng Lang, Jia- Wang Bian, et al.",
+      "year": 2025,
+      "venue": "In ACM MM",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Tao Tang, Enhui Ma, Xia Zhou, Letian Wang, Tianyi Yan, Xueyang Zhang, Kun Zhan, Peng Jia, Xianpeng Lang, Jia- Wang Bian, et al. Omnigen: Unified multimodal sensor generation for autonomous driving. In ACM MM, 2025. 3"
+      }
+    },
+    {
+      "id": "p43-ref-42",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Fvd",
+      "title": "Fvd: A new metric for video generation",
+      "authors": "Thomas Unterthiner, Sjoerd Van Steenkiste, Karol Kurach, Rapha¨el Marinier, Marcin Michalski, and Sylvain Gelly.",
+      "year": 2019,
+      "venue": "ICLR Workshop",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Thomas Unterthiner, Sjoerd Van Steenkiste, Karol Kurach, Rapha¨el Marinier, Marcin Michalski, and Sylvain Gelly. Fvd: A new metric for video generation. ICLR Workshop, 2019. 5"
+      }
+    },
+    {
+      "id": "p43-ref-43",
+      "role": "cited",
+      "group": "method",
+      "label": "Wan",
+      "title": "Wan: Open and advanced large-scale video generative models",
+      "authors": "Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.20314",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao, Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao Yang, et al. Wan: Open and advanced large-scale video generative models. arXiv preprint arXiv:2503.20314, 2025."
+      }
+    },
+    {
+      "id": "p43-ref-44",
+      "role": "cited",
+      "group": "method",
+      "label": "Flux4d",
+      "title": "Flux4d: Flow-based unsupervised 4d reconstruction",
+      "authors": "Jingkang Wang, Henry Che, Yun Chen, Ze Yang, Lily Goli, Sivabalan Manivasagam, and Raquel Urtasun.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2512.03210",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[44] Jingkang Wang, Henry Che, Yun Chen, Ze Yang, Lily Goli, Sivabalan Manivasagam, and Raquel Urtasun. Flux4d: Flow-based unsupervised 4d reconstruction. arXiv preprint arXiv:2512.03210, 2025. 3"
+      }
+    },
+    {
+      "id": "p43-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "Vggt",
+      "title": "Vggt: Visual geometry grounded transformer",
+      "authors": "Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny.",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[45] Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny. Vggt: Visual geometry grounded transformer. In CVPR, 2025. 5, 6"
+      }
+    },
+    {
+      "id": "p43-ref-46",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Drive&gen",
+      "title": "Drive&gen: Co-evaluating endto-end driving and video generation models",
+      "authors": "Jiahao Wang, Zhenpei Yang, Yijing Bai, Yingwei Li, Yuliang Zou, Bo Sun, Abhijit Kundu, Jose Lezama, Luna Yue Huang, Zehao Zhu, et al.",
+      "year": 2025,
+      "venue": "In IROS",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[46] Jiahao Wang, Zhenpei Yang, Yijing Bai, Yingwei Li, Yuliang Zou, Bo Sun, Abhijit Kundu, Jose Lezama, Luna Yue Huang, Zehao Zhu, et al. Drive&gen: Co-evaluating endto-end driving and video generation models. In IROS, 2025."
+      }
+    },
+    {
+      "id": "p43-ref-47",
+      "role": "cited",
+      "group": "method",
+      "label": "Evoworld",
+      "title": "Evoworld: Evolving panoramic world generation with explicit 3d memory",
+      "authors": "Jiahao Wang, Luoxin Ye, TaiMing Lu, Junfei Xiao, Jiahan Zhang, Yuxiang Guo, Xijun Liu, Rama Chellappa, Cheng Peng, Alan Yuille, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.01183",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[47] Jiahao Wang, Luoxin Ye, TaiMing Lu, Junfei Xiao, Jiahan Zhang, Yuxiang Guo, Xijun Liu, Rama Chellappa, Cheng Peng, Alan Yuille, et al. Evoworld: Evolving panoramic world generation with explicit 3d memory. arXiv preprint arXiv:2510.01183, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-48",
+      "role": "cited",
+      "group": "method",
+      "label": "Dcgaussian",
+      "title": "Dcgaussian: Improving 3d gaussian splatting for reflective dash cam videos",
+      "authors": "Linhan Wang, Kai Cheng, Shuo Lei, Shengkun Wang, Wei Yin, Chenyang Lei, Xiaoxiao Long, and Chang-Tien Lu.",
+      "year": 2024,
+      "venue": "In NeurIPS",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[48] Linhan Wang, Kai Cheng, Shuo Lei, Shengkun Wang, Wei Yin, Chenyang Lei, Xiaoxiao Long, and Chang-Tien Lu. Dcgaussian: Improving 3d gaussian splatting for reflective dash cam videos. In NeurIPS, 2024. 3"
+      }
+    },
+    {
+      "id": "p43-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "π3",
+      "title": "π3: Scalable permutation-equivariant visual geometry learning",
+      "authors": "Yifan Wang, Jianjun Zhou, Haoyi Zhu, Wenzheng Chang, Yang Zhou, Zizun Li, Junyi Chen, Jiangmiao Pang, Chunhua Shen, and Tong He.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.13347",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[49] Yifan Wang, Jianjun Zhou, Haoyi Zhu, Wenzheng Chang, Yang Zhou, Zizun Li, Junyi Chen, Jiangmiao Pang, Chunhua Shen, and Tong He. π3: Scalable permutation-equivariant visual geometry learning. arXiv preprint arXiv:2507.13347, 2025. 5, 6"
+      }
+    },
+    {
+      "id": "p43-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "Image quality assessment",
+      "title": "Image quality assessment: from error visibility to structural similarity",
+      "authors": "Zhou Wang, Alan C Bovik, Hamid R Sheikh, and Eero P Simoncelli.",
+      "year": 2004,
+      "venue": "TIP",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[50] Zhou Wang, Alan C Bovik, Hamid R Sheikh, and Eero P Simoncelli. Image quality assessment: from error visibility to structural similarity. TIP, 2004. 5"
+      }
+    },
+    {
+      "id": "p43-ref-52",
+      "role": "cited",
+      "group": "method",
+      "label": "4d gaussian splatting for real-time dynamic scene rendering",
+      "title": "4d gaussian splatting for real-time dynamic scene rendering",
+      "authors": "Guanjun Wu, Taoran Yi, Jiemin Fang, Lingxi Xie, Xiaopeng Zhang, Wei Wei, Wenyu Liu, Qi Tian, and Xinggang Wang.",
+      "year": 2024,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[52] Guanjun Wu, Taoran Yi, Jiemin Fang, Lingxi Xie, Xiaopeng Zhang, Wei Wei, Wenyu Liu, Qi Tian, and Xinggang Wang. 4d gaussian splatting for real-time dynamic scene rendering. In CVPR, 2024. 2, 3"
+      }
+    },
+    {
+      "id": "p43-ref-53",
+      "role": "cited",
+      "group": "method",
+      "label": "X-drive",
+      "title": "X-drive: Cross-modality consistent multi-sensor data synthesis for driving scenarios",
+      "authors": "Yichen Xie, Chenfeng Xu, Chensheng Peng, Shuqi Zhao, Nhat Ho, Alexander T. Pham, Mingyu Ding, Masayoshi Tomizuka, and Wei Zhan.",
+      "year": 2025,
+      "venue": "In ICLR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[53] Yichen Xie, Chenfeng Xu, Chensheng Peng, Shuqi Zhao, Nhat Ho, Alexander T. Pham, Mingyu Ding, Masayoshi Tomizuka, and Wei Zhan. X-drive: Cross-modality consistent multi-sensor data synthesis for driving scenarios. In ICLR, 2025. 3, 5, 6, 7"
+      }
+    },
+    {
+      "id": "p43-ref-54",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Conditional image synthesis with diffusion models",
+      "title": "Conditional image synthesis with diffusion models: A survey",
+      "authors": "Zheyuan Zhan, Defang Chen, Jian-Ping Mei, Zhenghe Zhao, Jiawei Chen, Chun Chen, Siwei Lyu, and Can Wang.",
+      "year": 2025,
+      "venue": "TMLR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[54] Zheyuan Zhan, Defang Chen, Jian-Ping Mei, Zhenghe Zhao, Jiawei Chen, Chun Chen, Siwei Lyu, and Can Wang. Conditional image synthesis with diffusion models: A survey. TMLR, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-55",
+      "role": "cited",
+      "group": "method",
+      "label": "World-in-world",
+      "title": "World-in-world: World models in a closed-loop world",
+      "authors": "Jiahan Zhang, Muqing Jiang, Nanru Dai, Taiming Lu, Arda Uzunoglu, Shunchi Zhang, Yana Wei, Jiahao Wang, Vishal M Patel, Paul Pu Liang, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.18135",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[55] Jiahan Zhang, Muqing Jiang, Nanru Dai, Taiming Lu, Arda Uzunoglu, Shunchi Zhang, Yana Wei, Jiahao Wang, Vishal M Patel, Paul Pu Liang, et al. World-in-world: World models in a closed-loop world. arXiv preprint arXiv:2510.18135, 2025. 2"
+      }
+    },
+    {
+      "id": "p43-ref-56",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "The unreasonable effectiveness of deep features as a perceptual metric",
+      "title": "The unreasonable effectiveness of deep features as a perceptual metric",
+      "authors": "Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman, and Oliver Wang.",
+      "year": 2018,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[56] Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman, and Oliver Wang. The unreasonable effectiveness of deep features as a perceptual metric. In CVPR, 2018. 5, 6"
+      }
+    },
+    {
+      "id": "p43-ref-57",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivedreamer4d",
+      "title": "Drivedreamer4d: World models are effective data machines for 4D driving scene representation",
+      "authors": "Guosheng Zhao, Chaojun Ni, Xiaofeng Wang, Zheng Zhu, Xueyang Zhang, Yida Wang, Guan Huang, Xinze Chen, Boyuan Wang, Youyi Zhang, Wenjun Mei, and Xingang Wang.",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[57] Guosheng Zhao, Chaojun Ni, Xiaofeng Wang, Zheng Zhu, Xueyang Zhang, Yida Wang, Guan Huang, Xinze Chen, Boyuan Wang, Youyi Zhang, Wenjun Mei, and Xingang Wang. Drivedreamer4d: World models are effective data machines for 4D driving scene representation. In CVPR, 2025."
+      }
+    },
+    {
+      "id": "p43-ref-58",
+      "role": "cited",
+      "group": "method",
+      "label": "Scenecrafter",
+      "title": "Scenecrafter: Controllable multi-view driving scene editing",
+      "authors": "Zehao Zhu, Yuliang Zou, Chiyu Max Jiang, Bo Sun, Vincent Casser, Xiukun Huang, Jiahao Wang, Zhenpei Yang, Ruiqi Gao, Leonidas Guibas, et al.",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "[58] Zehao Zhu, Yuliang Zou, Chiyu Max Jiang, Bo Sun, Vincent Casser, Xiukun Huang, Jiahao Wang, Zhenpei Yang, Ruiqi Gao, Leonidas Guibas, et al. Scenecrafter: Controllable multi-view driving scene editing. In CVPR, 2025. 2 Sensor2Sensor: Cross-Embodiment Sensor Conversion for Autonomous Driving"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入57条可定位引用。抽取候选58条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 57,
+    "totalReferences": 58
+  }
+}

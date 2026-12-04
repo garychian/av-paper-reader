@@ -1,0 +1,720 @@
+{
+  "paperId": "p99",
+  "title": "Traffic Scene Generation from Natural Language Description for Autonomous Vehicles with Large Language Model",
+  "titleZh": "基于大语言模型、由自然语言描述生成自动驾驶交通场景",
+  "authors": "Bo-Kai Ruan, Hao-Tang Tsui, Yung-Hui Li, Hong-Han Shuai",
+  "venue": "CVPR 2026 Workshop (WAD)",
+  "absUrl": "https://arxiv.org/abs/2409.09575",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p99",
+      "role": "center",
+      "label": "Traffic Scene Generation from Natural Language Description for Autonomous Vehicles with Large Language Model",
+      "title": "Traffic Scene Generation from Natural Language Description for Autonomous Vehicles with Large Language Model",
+      "authors": "Bo-Kai Ruan, Hao-Tang Tsui, Yung-Hui Li, Hong-Han Shuai",
+      "year": 2026,
+      "venue": "CVPR 2026 Workshop (WAD)",
+      "libraryId": "p99",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Traffic Scene Generation from Natural Language Description for Autonomous\nVehicles with Large Language Model\nBo-Kai Ruan1\nHao-Tang Tsui2\nYung-Hui Li3\nHong-Han Shuai1\n1National Yang Ming Chiao Tung University\n2Carnegie Mellon University\n3AI Research Center, Hon Hai Research Institute\n1bkruan.ee11@nycu.edu.tw\n2henrytsu@andrew.cmu.edu\nProject Page: https://basiclab.github.io/TTSG\nAbstract\nGenerating realistic and controllable traffic scenes from\nnatural language can greatly enhance the development and\nevaluation of autonomous driving systems. However, this\ntask poses unique challenges: (1) grounding free-form text\ninto spatially valid and semantically coherent layouts, (2)\ncomposing scenarios without predefined locations, and (3)\nplanning multi-agent behaviors and selecting roads that re-\nspect agents’ configurations. To address these, we propose\na modular framework, TTSG, comprising prompt analysis,\nroad retrieval, agent planning, and a novel plan-aware road\nranking algorithm. While large language models (LLMs)\nare used as general planners, our design integrates them\ninto a tightly controlled pipeline that enforces structure, fea-\nsibility, and scene diversity. Notably, our ranking strategy\nensures consistency between agent actions and road geom-\netry, enabling scene generation without predefined routes\nor spawn points. The framework supports both routine and\nsafety-critical scenarios, as well as multi-stage event com-\nposition. Experiments on SafeBench demonstrate that our\nmethod achieves the lowest average collision rate (3.5%)\nacross three critical scenarios. Moreover, driving caption-\ning models trained on our generated scenes improve action\nreasoning by over 30 CIDEr points. These results under-\nscore our proposed framework for flexible, interpretable,\nand safety-oriented simulation.\n1. Introduction\nTraffic scene datasets such as nuScenes [4] and Waymo [11]\nhave provided rich multimodal driving logs that enable\nmodels to understand diverse road scenarios.\nHowever,\nreal-world data collection faces inherent limitations due\nto safety concerns and limited controllability. Therefore,\nCARLA [10] and MetaDrive [19] have become essential\ntools for addressing the limitations, particularly for cus-\ntomized scenarios and high-risk events such as aggressive\nlane changes, obstructed intersections, or near-collision sce-\nnarios. These platforms provide safe, scalable, and repeat-\nable environments that enable extensive experimentation\nacross a wide range of driving conditions, including dan-\ngerous interactions that are difficult or unsafe to collect in\nreal-world settings. Despite these advantages, scenario gen-\neration in existing simulators typically relies on either ran-\ndomized sampling or replay of logged trajectories. While\nrandom sampling helps ensure scenario diversity, it lacks\nthe intentional control necessary to systematically evaluate\nspecific failure modes, edge cases, or model vulnerabilities.\nOn the other hand, replay-based approaches maintain real-\nism but are inherently limited by the distribution of the col-\nlected data, making it challenging to generate novel or un-\nseen scenarios, which restricts their general effectiveness.\nRecent research has explored instruction-driven simula-\ntion, where user-defined prompts guide scenario generation.\nThese approaches enhance controllability and enable tar-\ngeted scene creation. However, several core limitations re-\nmain unaddressed. First, methods such as LCTGen [25],\nProSim [26], and CTG++ [39] focus primarily on down-\nstream tasks like trajectory prediction or policy learning,\nand rely on structured or well-specified inputs. As a re-\nsult, they struggle to handle free-form or ambiguous nat-\nural language and lack the capability to construct detailed\nscene layouts from high-level descriptions. Second, while\nChatScene [36] adopts natural language to generate criti-\ncal scenarios, it focuses solely on agent planning and still\nrequires users to manually specify spawn points and initial\nmap locations. Third, all prior work typically overlooks en-\nvironmental conditions such as traffic signals, static road\nobjects, and weather, which are essential for creating real-\nistic and diverse driving scenarios. These limitations moti-\narXiv:2409.09575v4  [cs.RO]  26 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p99-ref-1",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Gpt-4 technical report",
+      "title": "Gpt-4 technical report",
+      "authors": "Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, et al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.08774",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, et al. Gpt-4 technical report. arXiv preprint arXiv:2303.08774, 2023. 6"
+      }
+    },
+    {
+      "id": "p99-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Claude 3.5 sonnet",
+      "title": "Claude 3.5 sonnet",
+      "authors": "Anthropic.",
+      "year": 2025,
+      "venue": "https : / / www . anthropic . com / news / claude - 3 - 5 - sonnet",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Anthropic. Claude 3.5 sonnet. https : / / www . anthropic . com / news / claude - 3 - 5 - sonnet, 2025. 8"
+      }
+    },
+    {
+      "id": "p99-ref-4",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom.",
+      "year": 2020,
+      "venue": "In IEEE/CVF Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom. nuscenes: A multimodal dataset for autonomous driving. In IEEE/CVF Computer Vision and Pattern Recognition, 2020. 1"
+      }
+    },
+    {
+      "id": "p99-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Driving with llms",
+      "title": "Driving with llms: Fusing object-level vector modality for explainable autonomous driving",
+      "authors": "Long Chen, Oleg Sinavski, Jan H¨unermann, Alice Karnsund, Andrew James Willmott, Danny Birch, Daniel Maund, and Jamie Shotton.",
+      "year": 2024,
+      "venue": "In IEEE International Conference on Robotics and Automation",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Long Chen, Oleg Sinavski, Jan H¨unermann, Alice Karnsund, Andrew James Willmott, Danny Birch, Daniel Maund, and Jamie Shotton. Driving with llms: Fusing object-level vector modality for explainable autonomous driving. In IEEE International Conference on Robotics and Automation, 2024. 2"
+      }
+    },
+    {
+      "id": "p99-ref-6",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Gemini 2.5",
+      "title": "Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities",
+      "authors": "Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.06261",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Gheorghe Comanici, Eric Bieber, Mike Schaekermann, Ice Pasupat, Noveen Sachdeva, Inderjit Dhillon, Marcel Blistein, Ori Ram, Dan Zhang, Evan Rosen, et al. Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities. arXiv preprint arXiv:2507.06261, 2025. 8"
+      }
+    },
+    {
+      "id": "p99-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning to collide",
+      "title": "Learning to collide: An adaptive safety-critical scenarios generating method",
+      "authors": "Wenhao Ding, Baiming Chen, Minjun Xu, and Ding Zhao.",
+      "year": 2020,
+      "venue": "In International Conference on Intelligent Robots and Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Wenhao Ding, Baiming Chen, Minjun Xu, and Ding Zhao. Learning to collide: An adaptive safety-critical scenarios generating method. In International Conference on Intelligent Robots and Systems, 2020. 6, 2"
+      }
+    },
+    {
+      "id": "p99-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Realgen",
+      "title": "Realgen: Retrieval augmented generation for controllable traffic scenarios",
+      "authors": "Wenhao Ding, Yulong Cao, Ding Zhao, Chaowei Xiao, and Marco Pavone.",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Wenhao Ding, Yulong Cao, Ding Zhao, Chaowei Xiao, and Marco Pavone. Realgen: Retrieval augmented generation for controllable traffic scenarios. In European Conference on Computer Vision, 2024. 2"
+      }
+    },
+    {
+      "id": "p99-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Semantically adversarial scene generation with explicit knowledge guidance",
+      "title": "Semantically adversarial scene generation with explicit knowledge guidance",
+      "authors": "Wenhao Ding, Haohong Lin, Bo Li, and Ding Zhao.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Wenhao Ding, Haohong Lin, Bo Li, and Ding Zhao. Semantically adversarial scene generation with explicit knowledge guidance. IEEE Transactions on Intelligent Transportation Systems, pages 1510–1521, 2025. 2"
+      }
+    },
+    {
+      "id": "p99-ref-10",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun.",
+      "year": 2017,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun. Carla: An open urban driving simulator. In Conference on Robot Learning, 2017. 1"
+      }
+    },
+    {
+      "id": "p99-ref-11",
+      "role": "cited",
+      "group": "data",
+      "label": "Large scale interactive motion forecasting for autonomous driving",
+      "title": "Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset",
+      "authors": "Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang Zhao, Sabeek Pradhan, Yuning Chai, et al.",
+      "year": 2021,
+      "venue": "In IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang Zhao, Sabeek Pradhan, Yuning Chai, et al. Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset. In IEEE/CVF international conference on computer vision, 2021. 1"
+      }
+    },
+    {
+      "id": "p99-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Trafficgen",
+      "title": "Trafficgen: Learning to generate diverse and realistic traffic scenarios",
+      "authors": "Lan Feng, Quanyi Li, Zhenghao Peng, Shuhan Tan, and Bolei Zhou.",
+      "year": 2023,
+      "venue": "In IEEE International Conference on Robotics and Automation",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Lan Feng, Quanyi Li, Zhenghao Peng, Shuhan Tan, and Bolei Zhou. Trafficgen: Learning to generate diverse and realistic traffic scenarios. In IEEE International Conference on Robotics and Automation, 2023. 2"
+      }
+    },
+    {
+      "id": "p99-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Scenic",
+      "title": "Scenic: A language for scenario specification and data generation",
+      "authors": "Daniel J Fremont, Edward Kim, Tommaso Dreossi, Shromona Ghosh, Xiangyu Yue, Alberto L Sangiovanni- Vincentelli, and Sanjit A Seshia.",
+      "year": 2023,
+      "venue": "Machine Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Daniel J Fremont, Edward Kim, Tommaso Dreossi, Shromona Ghosh, Xiangyu Yue, Alberto L Sangiovanni- Vincentelli, and Sanjit A Seshia. Scenic: A language for scenario specification and data generation. Machine Learning, pages 3805–3849, 2023. 2"
+      }
+    },
+    {
+      "id": "p99-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "Langcoop",
+      "title": "Langcoop: Collaborative driving with language",
+      "authors": "Xiangbo Gao, Yuheng Wu, Rujia Wang, Chenxi Liu, Yang Zhou, and Zhengzhong Tu.",
+      "year": 2025,
+      "venue": "In IEEE/CVF Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Xiangbo Gao, Yuheng Wu, Rujia Wang, Chenxi Liu, Yang Zhou, and Zhengzhong Tu. Langcoop: Collaborative driving with language. In IEEE/CVF Computer Vision and Pattern Recognition, 2025. 2"
+      }
+    },
+    {
+      "id": "p99-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "Soft actor-critic",
+      "title": "Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor",
+      "authors": "Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel, and Sergey Levine.",
+      "year": 2018,
+      "venue": "In International conference on machine learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Tuomas Haarnoja, Aurick Zhou, Pieter Abbeel, and Sergey Levine. Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor. In International conference on machine learning, 2018. 6"
+      }
+    },
+    {
+      "id": "p99-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Openai o1 system card",
+      "title": "Openai o1 system card",
+      "authors": "Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.16720",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, et al. Openai o1 system card. arXiv preprint arXiv:2412.16720, 2024. 5"
+      }
+    },
+    {
+      "id": "p99-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Adapt",
+      "title": "Adapt: Action-aware driving caption transformer",
+      "authors": "Bu Jin, Xinyu Liu, Yupeng Zheng, Pengfei Li, Hao Zhao, Tong Zhang, Yuhang Zheng, Guyue Zhou, and Jingjing Liu.",
+      "year": 2023,
+      "venue": "In IEEE International Conference on Robotics and Automation",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Bu Jin, Xinyu Liu, Yupeng Zheng, Pengfei Li, Hao Zhao, Tong Zhang, Yuhang Zheng, Guyue Zhou, and Jingjing Liu. Adapt: Action-aware driving caption transformer. In IEEE International Conference on Robotics and Automation, 2023. 2, 7"
+      }
+    },
+    {
+      "id": "p99-ref-18",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Large language models are zero-shot reasoners",
+      "title": "Large language models are zero-shot reasoners",
+      "authors": "Takeshi Kojima, Shixiang Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke Iwasawa.",
+      "year": 2022,
+      "venue": "In Neural Information Processing Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Takeshi Kojima, Shixiang Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke Iwasawa. Large language models are zero-shot reasoners. In Neural Information Processing Systems, 2022. 3"
+      }
+    },
+    {
+      "id": "p99-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "Metadrive",
+      "title": "Metadrive: Composing diverse driving scenarios for generalizable reinforcement learning",
+      "authors": "Quanyi Li, Zhenghao Peng, Lan Feng, Qihang Zhang, Zhenghai Xue, and Bolei Zhou.",
+      "year": 2022,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Quanyi Li, Zhenghao Peng, Lan Feng, Qihang Zhang, Zhenghai Xue, and Bolei Zhou. Metadrive: Composing diverse driving scenarios for generalizable reinforcement learning. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2022. 1, 7"
+      }
+    },
+    {
+      "id": "p99-ref-20",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llm-attacker",
+      "title": "Llm-attacker: Enhancing closed-loop adversarial scenario generation for autonomous driving with large language models",
+      "authors": "Yuewen Mei, Tong Nie, Jian Sun, and Ye Tian.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Yuewen Mei, Tong Nie, Jian Sun, and Ye Tian. Llm-attacker: Enhancing closed-loop adversarial scenario generation for autonomous driving with large language models. IEEE Transactions on Intelligent Transportation Systems, pages 1– 9, 2025. 2"
+      }
+    },
+    {
+      "id": "p99-ref-21",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Text-to-drive",
+      "title": "Text-to-drive: Diverse driving behavior synthesis via large language models",
+      "authors": "Phat Nguyen, Tsun-Hsuan Wang, Zhang-Wei Hong, Sertac Karaman, and Daniela Rus.",
+      "year": 2024,
+      "venue": "In International Conference on Intelligent Robots and Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Phat Nguyen, Tsun-Hsuan Wang, Zhang-Wei Hong, Sertac Karaman, and Daniela Rus. Text-to-drive: Diverse driving behavior synthesis via large language models. In International Conference on Intelligent Robots and Systems, 2024."
+      }
+    },
+    {
+      "id": "p99-ref-22",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Bleu",
+      "title": "Bleu: a method for automatic evaluation of machine translation",
+      "authors": "Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu.",
+      "year": 2002,
+      "venue": "In Association for Computational Linguistics",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu. Bleu: a method for automatic evaluation of machine translation. In Association for Computational Linguistics, 2002. 7"
+      }
+    },
+    {
+      "id": "p99-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Simlingo",
+      "title": "Simlingo: Vision-only closed-loop autonomous driving with language-action alignment",
+      "authors": "Katrin Renz, Long Chen, Elahe Arani, and Oleg Sinavski.",
+      "year": 2025,
+      "venue": "In IEEE/CVF Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Katrin Renz, Long Chen, Elahe Arani, and Oleg Sinavski. Simlingo: Vision-only closed-loop autonomous driving with language-action alignment. In IEEE/CVF Computer Vision and Pattern Recognition, 2025. 2"
+      }
+    },
+    {
+      "id": "p99-ref-24",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Aligning large multimodal models with factually augmented RLHF",
+      "title": "Aligning large multimodal models with factually augmented RLHF",
+      "authors": "Zhiqing Sun, Sheng Shen, Shengcao Cao, Haotian Liu, Chunyuan Li, Yikang Shen, Chuang Gan, Liangyan Gui, Yu- Xiong Wang, Yiming Yang, Kurt Keutzer, and Trevor Darrell.",
+      "year": 2024,
+      "venue": "In ACL",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[24] Zhiqing Sun, Sheng Shen, Shengcao Cao, Haotian Liu, Chunyuan Li, Yikang Shen, Chuang Gan, Liangyan Gui, Yu- Xiong Wang, Yiming Yang, Kurt Keutzer, and Trevor Darrell. Aligning large multimodal models with factually augmented RLHF. In ACL, 2024. 5"
+      }
+    },
+    {
+      "id": "p99-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Language conditioned traffic generation",
+      "title": "Language conditioned traffic generation",
+      "authors": "Shuhan Tan, Boris Ivanovic, Xinshuo Weng, Marco Pavone, and Philipp Kraehenbuehl.",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Shuhan Tan, Boris Ivanovic, Xinshuo Weng, Marco Pavone, and Philipp Kraehenbuehl. Language conditioned traffic generation. In Conference on Robot Learning, 2023. 1, 2"
+      }
+    },
+    {
+      "id": "p99-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Promptable closed-loop traffic simulation",
+      "title": "Promptable closed-loop traffic simulation",
+      "authors": "Shuhan Tan, Boris Ivanovic, Yuxiao Chen, Boyi Li, Xinshuo Weng, Yulong Cao, Philipp Kraehenbuehl, and Marco Pavone.",
+      "year": 2024,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Shuhan Tan, Boris Ivanovic, Yuxiao Chen, Boyi Li, Xinshuo Weng, Yulong Cao, Philipp Kraehenbuehl, and Marco Pavone. Promptable closed-loop traffic simulation. In Conference on Robot Learning, 2024. 1, 2"
+      }
+    },
+    {
+      "id": "p99-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Gemma 3 technical report",
+      "title": "Gemma 3 technical report",
+      "authors": "Gemma Team, Aishwarya Kamath, Johan Ferret, Shreya Pathak, Nino Vieillard, Ramona Merhej, Sarah Perrin, Tatiana Matejovicova, Alexandre Ram´e, Morgane Rivi`ere, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.19786",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Gemma Team, Aishwarya Kamath, Johan Ferret, Shreya Pathak, Nino Vieillard, Ramona Merhej, Sarah Perrin, Tatiana Matejovicova, Alexandre Ram´e, Morgane Rivi`ere, et al. Gemma 3 technical report. arXiv preprint arXiv:2503.19786, 2025. 8"
+      }
+    },
+    {
+      "id": "p99-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Cider",
+      "title": "Cider: Consensus-based image description evaluation",
+      "authors": "Ramakrishna Vedantam, C Lawrence Zitnick, and Devi Parikh.",
+      "year": 2015,
+      "venue": "In IEEE/CVF Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Ramakrishna Vedantam, C Lawrence Zitnick, and Devi Parikh. Cider: Consensus-based image description evaluation. In IEEE/CVF Computer Vision and Pattern Recognition, 2015. 7"
+      }
+    },
+    {
+      "id": "p99-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Advsim",
+      "title": "Advsim: Generating safety-critical scenarios for self-driving vehicles",
+      "authors": "Jingkang Wang, Ava Pun, James Tu, Sivabalan Manivasagam, Abbas Sadat, Sergio Casas, Mengye Ren, and Raquel Urtasun.",
+      "year": 2021,
+      "venue": "In IEEE/CVF Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Jingkang Wang, Ava Pun, James Tu, Sivabalan Manivasagam, Abbas Sadat, Sergio Casas, Mengye Ren, and Raquel Urtasun. Advsim: Generating safety-critical scenarios for self-driving vehicles. In IEEE/CVF Computer Vision and Pattern Recognition, 2021. 6, 2"
+      }
+    },
+    {
+      "id": "p99-ref-30",
+      "role": "cited",
+      "group": "data",
+      "label": "Omnidrive",
+      "title": "Omnidrive: A holistic vision-language dataset for autonomous driving with counterfactual reasoning",
+      "authors": "Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min Shi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Alvarez.",
+      "year": 2025,
+      "venue": "In IEEE/CVF Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min Shi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Alvarez. Omnidrive: A holistic vision-language dataset for autonomous driving with counterfactual reasoning. In IEEE/CVF Computer Vision and Pattern Recognition, 2025."
+      }
+    },
+    {
+      "id": "p99-ref-31",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Chain-of-thought prompting elicits reasoning in large language models",
+      "title": "Chain-of-thought prompting elicits reasoning in large language models",
+      "authors": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al.",
+      "year": 2022,
+      "venue": "In Neural Information Processing Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. In Neural Information Processing Systems, 2022. 3, 7"
+      }
+    },
+    {
+      "id": "p99-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Language prompt for autonomous driving",
+      "title": "Language prompt for autonomous driving",
+      "authors": "Dongming Wu, Wencheng Han, Yingfei Liu, Tiancai Wang, Cheng-zhong Xu, Xiangyu Zhang, and Jianbing Shen.",
+      "year": 2025,
+      "venue": "In AAAI Conference on Artificial Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Dongming Wu, Wencheng Han, Yingfei Liu, Tiancai Wang, Cheng-zhong Xu, Xiangyu Zhang, and Jianbing Shen. Language prompt for autonomous driving. In AAAI Conference on Artificial Intelligence, 2025. 2"
+      }
+    },
+    {
+      "id": "p99-ref-33",
+      "role": "cited",
+      "group": "data",
+      "label": "Safebench",
+      "title": "Safebench: A benchmarking platform for safety evaluation of autonomous vehicles",
+      "authors": "Chejian Xu, Wenhao Ding, Weijie Lyu, Zuxin Liu, Shuai Wang, Yihan He, Hanjiang Hu, Ding Zhao, and Bo Li.",
+      "year": 2022,
+      "venue": "In Neural Information Processing Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Chejian Xu, Wenhao Ding, Weijie Lyu, Zuxin Liu, Shuai Wang, Yihan He, Hanjiang Hu, Ding Zhao, and Bo Li. Safebench: A benchmarking platform for safety evaluation of autonomous vehicles. In Neural Information Processing Systems, 2022. 6"
+      }
+    },
+    {
+      "id": "p99-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Diffscene",
+      "title": "Diffscene: Diffusion-based safety-critical scenario generation for autonomous vehicles",
+      "authors": "Chejian Xu, Aleksandr Petiushko, Ding Zhao, and Bo Li.",
+      "year": 2025,
+      "venue": "In AAAI Conference on Artificial Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Chejian Xu, Aleksandr Petiushko, Ding Zhao, and Bo Li. Diffscene: Diffusion-based safety-critical scenario generation for autonomous vehicles. In AAAI Conference on Artificial Intelligence, 2025. 2"
+      }
+    },
+    {
+      "id": "p99-ref-35",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Drivegpt4",
+      "title": "Drivegpt4: Interpretable end-to-end autonomous driving via large language model",
+      "authors": "Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo, Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao.",
+      "year": 2024,
+      "venue": "IEEE Robotics and Automation Letters",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo, Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao. Drivegpt4: Interpretable end-to-end autonomous driving via large language model. IEEE Robotics and Automation Letters, pages 8186–8193, 2024. 7"
+      }
+    },
+    {
+      "id": "p99-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Chatscene",
+      "title": "Chatscene: Knowledge-enabled safety-critical scenario generation for autonomous vehicles",
+      "authors": "Jiawei Zhang, Chejian Xu, and Bo Li.",
+      "year": 2024,
+      "venue": "In IEEE/CVF Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Jiawei Zhang, Chejian Xu, and Bo Li. Chatscene: Knowledge-enabled safety-critical scenario generation for autonomous vehicles. In IEEE/CVF Computer Vision and Pattern Recognition, 2024. 1, 2, 6"
+      }
+    },
+    {
+      "id": "p99-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "On adversarial robustness of trajectory prediction for autonomous vehicles",
+      "title": "On adversarial robustness of trajectory prediction for autonomous vehicles",
+      "authors": "Qingzhao Zhang, Shengtuo Hu, Jiachen Sun, Qi Alfred Chen, and Z Morley Mao.",
+      "year": 2022,
+      "venue": "In IEEE/CVF Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Qingzhao Zhang, Shengtuo Hu, Jiachen Sun, Qi Alfred Chen, and Z Morley Mao. On adversarial robustness of trajectory prediction for autonomous vehicles. In IEEE/CVF Computer Vision and Pattern Recognition, 2022. 6, 2"
+      }
+    },
+    {
+      "id": "p99-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Language-guided traffic simulation via scene-level diffusion",
+      "title": "Language-guided traffic simulation via scene-level diffusion",
+      "authors": "Ziyuan Zhong, Davis Rempe, Yuxiao Chen, Boris Ivanovic, Yulong Cao, Danfei Xu, Marco Pavone, and Baishakhi Ray.",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Ziyuan Zhong, Davis Rempe, Yuxiao Chen, Boris Ivanovic, Yulong Cao, Danfei Xu, Marco Pavone, and Baishakhi Ray. Language-guided traffic simulation via scene-level diffusion. In Conference on Robot Learning, 2023. 2"
+      }
+    },
+    {
+      "id": "p99-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Guided conditional diffusion for controllable traffic simulation",
+      "title": "Guided conditional diffusion for controllable traffic simulation",
+      "authors": "Ziyuan Zhong, Davis Rempe, Danfei Xu, Yuxiao Chen, Sushant Veer, Tong Che, Baishakhi Ray, and Marco Pavone.",
+      "year": 2023,
+      "venue": "In IEEE International Conference on Robotics and Automation",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Ziyuan Zhong, Davis Rempe, Danfei Xu, Yuxiao Chen, Sushant Veer, Tong Che, Baishakhi Ray, and Marco Pavone. Guided conditional diffusion for controllable traffic simulation. In IEEE International Conference on Robotics and Automation, 2023. 1, 2"
+      }
+    },
+    {
+      "id": "p99-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Few-shot learning with manifold-enhanced llm for handling anomalous perception inputs in autonomous ",
+      "title": "Few-shot learning with manifold-enhanced llm for handling anomalous perception inputs in autonomous driving",
+      "authors": "Yuntao Zou, Zeling Xu, Qianqi Zhang, Zihui Lin, Tingting Wang, Zhichun Liu, and Dagang Li.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "[40] Yuntao Zou, Zeling Xu, Qianqi Zhang, Zihui Lin, Tingting Wang, Zhichun Liu, and Dagang Li. Few-shot learning with manifold-enhanced llm for handling anomalous perception inputs in autonomous driving. IEEE Transactions on Intelligent Transportation Systems, pages 1–18, 2025. 2 Traffic Scene Generation from Natural Language Description for Autonomous Vehicles with Large Language Model"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入39条可定位引用。抽取候选40条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 39,
+    "totalReferences": 40
+  }
+}

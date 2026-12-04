@@ -1,0 +1,45 @@
+           Correcting and Quantifying Systematic Errors in 3D Box Annotations for
+                              Autonomous Driving
+
+
+                 Alexandre Justo Miro  1,2, Ludvig af Klinteberg  2, Bogdan Timus1, Aron Asefaw3,
+                Ajinkya Khoche1,3, Thomas Gustafsson1, Sina Sharif Mansouri1, Masoud Daneshtalab2
+                       1 Traton Group R&D, 2 M¨alardalen University, 3 KTH Royal Institute of Technology
+                         1                    {alexandre.justo.miro, bogdan.timus, ajinkya.khoche, thomas.gustafsson,
+            sina.sharif.mansouri}@se.traton.com, 2 {ludvig.af.klinteberg, masoud.daneshtalab}@mdu.se,
+                                                                3                                                 asefaw@kth.se2026
+
+                          Abstract                            systems. Modern perception pipelines are often powered byJan                                                                 deep neural networks trained in a supervised manner and
+20     Accuratelearning andgroundevaluatingtruth annotationsthe performanceare criticalof autonomousto supervisedve-     somationsrely onof high-qualityground truth,labeledand candata.be Annotationsobtained in differentare esti-
+            hicle systems. These vehicles are typically equipped with     ways, e.g. manually by humans, via an automatic labeling
+            active sensors, such as LiDAR, which scan the environ-     method, or a combination. The error of these estimations in
+          ment in predefined patterns. 3D box annotation based on     autonomous driving datasets is widely assumed to be orders
+           data from such sensors is challenging in dynamic scenarios,     of magnitude below the estimation error of the downstream
+          where objects are observed at different timestamps, hence      tasks that are benchmarked on the annotations. However,[cs.CV]      different positions.  Without proper handling of this phe-      this assumption is seldom revisited, and the accuracy of an-
+          nomenon, systematic errors are prone to being introduced      notations and their resemblance to the ground truth have
+            in the box annotations. Our work is the first to discover     been highly overlooked.
+           such annotation errors in widely used, publicly available        For object  detection,  typical  datasets [1–6] provide
+            datasets. Through our novel offline estimation method, we     bounding box positions at a specific reference timestamp
+            correct the annotations so that they follow physically fea-     within a 100 ms interval, i.e. annotation sample, which is
+             sible trajectories and achieve spatial and temporal consis-     a typical scanning interval for a rotating Light Detection
+           tency with the sensor data.  For the first time, we define     and Ranging (LiDAR) sensor. Annotation is typically done
+           metrics for this problem; and we evaluate our method on     by fitting a 3D bounding box to the LiDAR data associated
+            the Argoverse 2, MAN TruckScenes, and our proprietary     with the edges of the object. However, a rotating LiDAR
+            datasets. Our approach increases the quality of box anno-    may detect an object any time within the mentioned 100 ms
+            tations by more than 17% in these datasets. Furthermore,      interval. Specifically, during 100 ms, objects can move sig-
+         we quantify the annotation errors in them and find that the      nificantly in highly dynamic scenarios, e.g. 3 m for a typical
+            original annotations are misplaced by up to 2.5 m, with     highway speed of 30 m s−1. Hence, in general, the ground
+           highly dynamic objects being the most affected. Finally, we      truth pose of the object differs between the actual time whenarXiv:2601.14038v1
+              test the impact of the errors in benchmarking and find that      the LiDAR detected the object and the common reference
+            the impact is larger than the improvements that state-of-     time at which all boxes are annotated.  This discrepancy
+            the-art methods typically achieve w.r.t. the previous state-    may lead to large box annotation errors. These are more
+            of-the-art methods;  showing  that accurate annotations     obviously visible in multi-LiDAR datasets (see Fig. 1), but
+           are essential for correct interpretation of performance.      are present in single-LiDAR datasets as well [7].
+         Our code is available at https://github.com/alexandre-justo-
+           miro/annotation-correction-3D-boxes.                          For example, Fig. 1a shows a 3D box annotation in the
+                                                                   Argoverse 2 [4] dataset.  There, the object is moving to-
+                                                                 wards the right of the image, along its x-axis. However,
+                                                                           the box is aligned with the LiDAR detections at 30 ms off-           1. Introduction
+                                                                                   set w.r.t. the box annotation timestamp, hence significantly
+           Accurate ground truth annotations are a cornerstone in the    more to the right than where the object really was at the
+           development, evaluation, and testing of autonomous driving     box annotation timestamp. In turn, Fig. 1b shows a simi-

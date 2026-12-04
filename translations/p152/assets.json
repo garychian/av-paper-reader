@@ -1,0 +1,162 @@
+{
+  "source": "data/local-documents/p152/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 2,
+      "rect": [
+        125,
+        52,
+        485,
+        204
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        114,
+        51,
+        498,
+        474
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        52,
+        52,
+        300,
+        170
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        75,
+        52,
+        537,
+        143
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        331,
+        70,
+        541,
+        179
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        74,
+        70,
+        537,
+        205
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        64,
+        249,
+        287,
+        306
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        313,
+        75,
+        560,
+        111
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        347,
+        222,
+        560,
+        247
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        113,
+        566,
+        300,
+        587
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        78,
+        663,
+        300,
+        685
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        326,
+        632,
+        560,
+        723
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        120,
+        425,
+        300,
+        454
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 5,
+      "rect": [
+        79,
+        580,
+        300,
+        603
+      ]
+    }
+  ],
+  "algorithms": [],
+  "notes": [
+    "Body1–7beforeReferences; refs7–8excluded.",
+    "Equation1 usesd(single difference) although definesd(x,y) with2arguments; imagepreserved.",
+    "T5for4steps but sampling equationiT..1 hasindex0; preserve originalindexconvention.",
+    "ADMM-inspiredonlyalternatingconstraintgradients, nodualupdate andnoconvergenceguarantee.",
+    "Openloopevaluationonly. Collisionrate2mthresholdproxy notclosedloopguarantee.",
+    "Noisesequenceusesσ0 inexpression vsσ1 endpointgiven; note.",
+    "TableIIunguidedours angle.670notbetterthanDiffusion10.639; othermetricsimprove.",
+    "Guided runtime overhead~15% stated but noabsolutelatencyprovided."
+  ]
+}

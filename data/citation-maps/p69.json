@@ -1,0 +1,1145 @@
+{
+  "paperId": "p69",
+  "title": "UniDrive-WM: Unified Understanding, Planning and Generation World Model For Autonomous Driving",
+  "titleZh": "UniDrive-WM：面向自动驾驶的统一理解、规划与生成世界模型",
+  "authors": "Zhexiao Xiong, Xin Ye, Burhaneddin Yaman, Sheng Cheng, Yiren Lu, Jingru Luo, Nathan Jacobs, Liu Ren",
+  "venue": "ECCV 2026",
+  "absUrl": "https://eccv.ecva.net/virtual/2026/poster/4081",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p69",
+      "role": "center",
+      "label": "UniDrive-WM",
+      "title": "UniDrive-WM: Unified Understanding, Planning and Generation World Model For Autonomous Driving",
+      "authors": "Zhexiao Xiong, Xin Ye, Burhaneddin Yaman, Sheng Cheng, Yiren Lu, Jingru Luo, Nathan Jacobs, Liu Ren",
+      "year": 2026,
+      "venue": "ECCV 2026",
+      "libraryId": "p69",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "UniDrive-WM: Unified Understanding, Planning\nand Generation World Model for Autonomous\nDriving\nZhexiao Xiong1,2⋆, Xin Ye1, Burhan Yaman1, Sheng Cheng3, Yiren Lu1,4,\nJingru Luo1, Nathan Jacobs2, and Liu Ren1\n1 Bosch Research North America & Bosch Center for Artificial Intelligence (BCAI)\n2 Washington University in St. Louis\n3 Arizona State University\n4 Case Western Reserve University\nVLM\nPlanning\nVLM\nVLM Instructed E2E Planning\nOurs: Unified Future World Modeling\nFront-View Image\nInstruction\nInstructed\nTrajectory\nControl\n \nPredicted Future Frame\nPlanner\nTrajectory \nPlanner\nInstructed\nVisual\nGeneration\nPlanning\nTrajectory\nPlanning Trajectory\nMultiview Images\nVisual\nGeneration\nTrajectory Conditioned \nVisual Generation\nInformation \nBackpropagation\nInformation Flow\nFront-View Image\nPredicted Future Frame\nInstruction\nFig. 1: Top Left: trajectory-conditioned visual generation. Top Right: VLM-instructed\nE2E Planning. Bottom: our unified future world modeling method. Compared with con-\nditioned future image generation models and VLM-instructed planning method, our\nframework establishes the connection among the reasoning, action and visual genera-\ntion spaces via joint VLM-guided trajectory planner and future frame generation.\nAbstract. World models have become central to autonomous driving,\nwhere accurate scene understanding and future prediction are crucial\nfor safe control. Recent work has explored using vision–language models\n(VLMs) for planning, yet existing approaches typically treat perception,\nprediction, and planning as separate modules. We propose UniDrive-\nWM, a unified VLM-based world model that jointly performs driving-\nscene understanding, trajectory planning, and trajectory-conditioned fu-\nture image generation within a single architecture. UniDrive-WM’s tra-\njectory planner predicts a future trajectory, which conditions a VLM-\nbased image generator to produce plausible future frames. These predic-\ntions provide additional supervisory signals that enhance scene under-\nstanding and iteratively refine trajectory generation. We further compare\n⋆Work was done during internship at Bosch Research North America.\narXiv:2601.04453v4  [cs.CV]  1 Jul 2026\n"
+      }
+    },
+    {
+      "id": "p69-ref-1",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Caesar, H., Bankiti, V., Lang, A.H., Vora, S., Liong, V.E., Xu, Q., Krishnan, A., Pan, Y., Baldan, G., Beijbom, O.",
+      "year": 2020,
+      "venue": "In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[1] Caesar, H., Bankiti, V., Lang, A.H., Vora, S., Liong, V.E., Xu, Q., Krishnan, A., Pan, Y., Baldan, G., Beijbom, O.: nuscenes: A multimodal dataset for autonomous driving. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 11621–11631 (2020)"
+      }
+    },
+    {
+      "id": "p69-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Worldvla",
+      "title": "Worldvla: Towards autoregressive action world model",
+      "authors": "Cen, J., Yu, C., Yuan, H., Jiang, Y., Huang, S., Guo, J., Li, X., Song, Y., Luo, H., Wang, F., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.21539",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[2] Cen, J., Yu, C., Yuan, H., Jiang, Y., Huang, S., Guo, J., Li, X., Song, Y., Luo, H., Wang, F., et al.: Worldvla: Towards autoregressive action world model. arXiv preprint arXiv:2506.21539 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "Blip3o-next",
+      "title": "Blip3o-next: Next frontier of native image generation",
+      "authors": "Chen, J., Xue, L., Xu, Z., Pan, X., Yang, S., Qin, C., Yan, A., Zhou, H., Chen, Z., Huang, L., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.15857",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[4] Chen, J., Xue, L., Xu, Z., Pan, X., Yang, S., Qin, C., Yan, A., Zhou, H., Chen, Z., Huang, L., et al.: Blip3o-next: Next frontier of native image generation. arXiv preprint arXiv:2510.15857 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Thinking with generated images",
+      "title": "Thinking with generated images",
+      "authors": "Chern, E., Hu, Z., Chern, S., Kou, S., Su, J., Ma, Y., Deng, Z., Liu, P.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.22525",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[5] Chern, E., Hu, Z., Chern, S., Kou, S., Su, J., Ma, Y., Deng, Z., Liu, P.: Thinking with generated images. arXiv preprint arXiv:2505.22525 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Driver-wm",
+      "title": "Driver-wm: A driver-centric traffic-conditioned latent world model for in-cabin dynamics rollout",
+      "authors": "Chi, H., Qiu, D., Su, H., Liu, H., Li, Z., Zhang, H., Lv, C.",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2605.05092",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[6] Chi, H., Qiu, D., Su, H., Liu, H., Li, Z., Zhang, H., Lv, C.: Driver-wm: A driver-centric traffic-conditioned latent world model for in-cabin dynamics rollout. arXiv preprint arXiv:2605.05092 (2026)"
+      }
+    },
+    {
+      "id": "p69-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Language-image models with 3d understanding",
+      "title": "Language-image models with 3d understanding",
+      "authors": "Cho, J.H., Ivanovic, B., Cao, Y., Schmerling, E., Wang, Y., Weng, X., Li, B., You, Y., Krähenbühl, P., Wang, Y., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.03685",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[7] Cho, J.H., Ivanovic, B., Cao, Y., Schmerling, E., Wang, Y., Weng, X., Li, B., You, Y., Krähenbühl, P., Wang, Y., et al.: Language-image models with 3d understanding. arXiv preprint arXiv:2405.03685 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Unified world models",
+      "title": "Unified world models: Memoryaugmented planning and foresight for visual navigation",
+      "authors": "Dong, Y., Wu, F., Chen, G., Cheng, Z.Q., Hu, Q., Zhou, Y., Sun, J., He, J.Y., Dai, Q., Hauptmann, A.G.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.08713",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[8] Dong, Y., Wu, F., Chen, G., Cheng, Z.Q., Hu, Q., Zhou, Y., Sun, J., He, J.Y., Dai, Q., Hauptmann, A.G.: Unified world models: Memoryaugmented planning and foresight for visual navigation. arXiv preprint arXiv:2510.08713 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Language-conditioned world modeling for visual navigation",
+      "title": "Language-conditioned world modeling for visual navigation",
+      "authors": "Dong, Y., Wu, F., Dai, Y., Kong, L., Chen, G., Zhu, X., Hu, Q., Wang, T., Garnica, J., Liu, F., et al.",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2603.26741",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[9] Dong, Y., Wu, F., Dai, Y., Kong, L., Chen, G., Zhu, X., Hu, Q., Wang, T., Garnica, J., Liu, F., et al.: Language-conditioned world modeling for visual navigation. arXiv preprint arXiv:2603.26741 (2026)"
+      }
+    },
+    {
+      "id": "p69-ref-10",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Dosovitskiy, A., Ros, G., Codevilla, F., Lopez, A., Koltun, V.",
+      "year": 2017,
+      "venue": "In: Conference on robot learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[10] Dosovitskiy, A., Ros, G., Codevilla, F., Lopez, A., Koltun, V.: Carla: An open urban driving simulator. In: Conference on robot learning. pp. 1–16. PMLR (2017)"
+      }
+    },
+    {
+      "id": "p69-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "Eva-02",
+      "title": "Eva-02: A visual representation for neon genesis",
+      "authors": "Fang, Y., Sun, Q., Wang, X., Huang, T., Wang, X., Cao, Y.",
+      "year": 2024,
+      "venue": "Image and Vision Computing 149, 105171 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[11] Fang, Y., Sun, Q., Wang, X., Huang, T., Wang, X., Cao, Y.: Eva-02: A visual representation for neon genesis. Image and Vision Computing 149, 105171 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Orion",
+      "title": "Orion: A holistic end-to-end autonomous driving framework by vision-language instructed action generation",
+      "authors": "Fu, H., Zhang, D., Zhao, Z., Cui, J., Liang, D., Zhang, C., Zhang, D., Xie, H., Wang, B., Bai, X.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.19755",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "[12] Fu, H., Zhang, D., Zhao, Z., Cui, J., Liang, D., Zhang, C., Zhang, D., Xie, H., Wang, B., Bai, X.: Orion: A holistic end-to-end autonomous driving framework by vision-language instructed action generation. arXiv preprint arXiv:2503.19755 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-14",
+      "role": "cited",
+      "group": "data",
+      "label": "Extrapolated urban view synthesis benchmark",
+      "title": "Extrapolated urban view synthesis benchmark",
+      "authors": "Han, X., Jia, Z., Li, B., Wang, Y., Ivanovic, B., You, Y., Liu, L., Wang, Y., Pavone, M., Feng, C., et al.",
+      "year": 2025,
+      "venue": "In: Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[14] Han, X., Jia, Z., Li, B., Wang, Y., Ivanovic, B., You, Y., Liu, L., Wang, Y., Pavone, M., Feng, C., et al.: Extrapolated urban view synthesis benchmark. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 28718–28728 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "Gem",
+      "title": "Gem: A generalizable ego-vision multimodal world model for fine-grained ego-motion, object dynamics, and scene composition control",
+      "authors": "Hassan, M., Stapf, S., Rahimi, A., Rezende, P., Haghighi, Y., Brüggemann, D., Katircioglu, I., Zhang, L., Chen, X., Saha, S., et al.",
+      "year": 2025,
+      "venue": "In: Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[15] Hassan, M., Stapf, S., Rahimi, A., Rezende, P., Haghighi, Y., Brüggemann, D., Katircioglu, I., Zhang, L., Chen, X., Saha, S., et al.: Gem: A generalizable ego-vision multimodal world model for fine-grained ego-motion, object dynamics, and scene composition control. In: Proceedings of the Computer Vision and Pattern Recognition Conference. pp. 22404–22415 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-16",
+      "role": "cited",
+      "group": "data",
+      "label": "Pre-trained video generative models as world simulators",
+      "title": "Pre-trained video generative models as world simulators",
+      "authors": "He, H., Zhang, Y., Lin, L., Xu, Z., Pan, L.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.07825",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[16] He, H., Zhang, Y., Lin, L., Xu, Z., Pan, L.: Pre-trained video generative models as world simulators. arXiv preprint arXiv:2502.07825 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Gaia-1",
+      "title": "Gaia-1: A generative world model for autonomous driving",
+      "authors": "Hu, A., Russell, L., Yeo, H., Murez, Z., Fedoseev, G., Kendall, A., Shotton, J., Corrado, G.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.17080",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[17] Hu, A., Russell, L., Yeo, H., Murez, Z., Fedoseev, G., Kendall, A., Shotton, J., Corrado, G.: Gaia-1: A generative world model for autonomous driving. arXiv preprint arXiv:2309.17080 (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-18",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Lora",
+      "title": "Lora: Low-rank adaptation of large language models",
+      "authors": "Hu, E.J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., Chen, W., et al.",
+      "year": 2022,
+      "venue": "ICLR 1(2), 3 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[18] Hu, E.J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., Chen, W., et al.: Lora: Low-rank adaptation of large language models. ICLR 1(2), 3 (2022)"
+      }
+    },
+    {
+      "id": "p69-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "Planningoriented autonomous driving",
+      "title": "Planningoriented autonomous driving",
+      "authors": "Hu, Y., Yang, J., Chen, L., Li, K., Sima, C., Zhu, X., Chai, S., Du, S., Lin, T., Wang, W., Lu, L., Jia, X., Liu, Q., Dai, J., Qiao, Y., Li, H.",
+      "year": 2023,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[19] Hu, Y., Yang, J., Chen, L., Li, K., Sima, C., Zhu, X., Chai, S., Du, S., Lin, T., Wang, W., Lu, L., Jia, X., Liu, Q., Dai, J., Qiao, Y., Li, H.: Planningoriented autonomous driving. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-20",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Tracking meets large multimodal models for driving scenario understanding",
+      "title": "Tracking meets large multimodal models for driving scenario understanding",
+      "authors": "Ishaq, A., Lahoud, J., Khan, F.S., Khan, S., Cholakkal, H., Anwer, R.M.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.14498",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[20] Ishaq, A., Lahoud, J., Khan, F.S., Khan, S., Cholakkal, H., Anwer, R.M.: Tracking meets large multimodal models for driving scenario understanding. arXiv preprint arXiv:2503.14498 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Driveadapter",
+      "title": "Driveadapter: Breaking the coupling barrier of perception and planning in end-to-end autonomous driving",
+      "authors": "Jia, X., Gao, Y., Chen, L., Yan, J., Liu, P.L., Li, H.",
+      "year": 2023,
+      "venue": "In: ICCV (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[21] Jia, X., Gao, Y., Chen, L., Yan, J., Liu, P.L., Li, H.: Driveadapter: Breaking the coupling barrier of perception and planning in end-to-end autonomous driving. In: ICCV (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Think twice before driving",
+      "title": "Think twice before driving: Towards scalable decoders for end-to-end autonomous driving",
+      "authors": "Jia, X., Wu, P., Chen, L., Xie, J., He, C., Yan, J., Li, H.",
+      "year": 2023,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[22] Jia, X., Wu, P., Chen, L., Xie, J., He, C., Yan, J., Li, H.: Think twice before driving: Towards scalable decoders for end-to-end autonomous driving. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 21983–21994 (June 2023)"
+      }
+    },
+    {
+      "id": "p69-ref-23",
+      "role": "cited",
+      "group": "data",
+      "label": "Bench2drive",
+      "title": "Bench2drive: Towards multiability benchmarking of closed-loop end-to-end autonomous driving",
+      "authors": "Jia, X., Yang, Z., Li, Q., Zhang, Z., Yan, J.",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems 37, 819–844 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[23] Jia, X., Yang, Z., Li, Q., Zhang, Z., Yan, J.: Bench2drive: Towards multiability benchmarking of closed-loop end-to-end autonomous driving. Advances in Neural Information Processing Systems 37, 819–844 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Vad",
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Jiang, B., Chen, S., Xu, Q., Liao, B., Chen, J., Zhou, H., Zhang, Q., Liu, W., Huang, C., Wang, X.",
+      "year": 2023,
+      "venue": "ICCV (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "[25] Jiang, B., Chen, S., Xu, Q., Liao, B., Chen, J., Zhou, H., Zhang, Q., Liu, W., Huang, C., Wang, X.: Vad: Vectorized scene representation for efficient autonomous driving. ICCV (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Openvla",
+      "title": "Openvla: An open-source vision-language-action model",
+      "authors": "Kim, M.J., Pertsch, K., Karamcheti, S., Xiao, T., Balakrishna, A., Nair, S., Rafailov, R., Foster, E., Lam, G., Sanketi, P., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.09246",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17,
+          18
+        ],
+        "reference": "[26] Kim, M.J., Pertsch, K., Karamcheti, S., Xiao, T., Balakrishna, A., Nair, S., Rafailov, R., Foster, E., Lam, G., Sanketi, P., et al.: Openvla: An open-source vision-language-action model. arXiv preprint arXiv:2406.09246 (2024) UniDrive-WM autonomous driving. arXiv preprint Z. Xiong et al."
+      }
+    },
+    {
+      "id": "p69-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivegan",
+      "title": "Drivegan: Towards a controllable high-quality neural simulation",
+      "authors": "Kim, S.W., Philion, J., Torralba, A., Fidler, S.",
+      "year": 2021,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[27] Kim, S.W., Philion, J., Torralba, A., Fidler, S.: Drivegan: Towards a controllable high-quality neural simulation. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 5820–5829 (2021)"
+      }
+    },
+    {
+      "id": "p69-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Imagine while reasoning in space",
+      "title": "Imagine while reasoning in space: Multimodal visualization-of-thought",
+      "authors": "Li, C., Wu, W., Zhang, H., Xia, Y., Mao, S., Dong, L., Vulić, I., Wei, F.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2501.07542",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[28] Li, C., Wu, W., Zhang, H., Xia, Y., Mao, S., Dong, L., Vulić, I., Wei, F.: Imagine while reasoning in space: Multimodal visualization-of-thought. arXiv preprint arXiv:2501.07542 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Unified video action model",
+      "title": "Unified video action model",
+      "authors": "Li, S., Gao, Y., Sadigh, D., Song, S.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.00200",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[29] Li, S., Gao, Y., Sadigh, D., Song, S.: Unified video action model. arXiv preprint arXiv:2503.00200 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivevla-w0",
+      "title": "Drivevla-w0: World models amplify data scaling law in autonomous driving",
+      "authors": "Li, Y., Shang, S., Liu, W., Zhan, B., Wang, H., Wang, Y., Chen, Y., Wang, X., An, Y., Tang, C., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.12796",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[30] Li, Y., Shang, S., Liu, W., Zhan, B., Wang, H., Wang, Y., Chen, Y., Wang, X., An, Y., Tang, C., et al.: Drivevla-w0: World models amplify data scaling law in autonomous driving. arXiv preprint arXiv:2510.12796 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Bevformer",
+      "title": "Bevformer: Learning bird’s-eye-view representation from multi-camera images via spatiotemporal transformers",
+      "authors": "Li, Z., Wang, W., Li, H., Xie, E., Sima, C., Lu, T., Qiao, Y., Dai, J.",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2203.17270",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[31] Li, Z., Wang, W., Li, H., Xie, E., Sima, C., Lu, T., Qiao, Y., Dai, J.: Bevformer: Learning bird’s-eye-view representation from multi-camera images via spatiotemporal transformers. arXiv preprint arXiv:2203.17270 (2022)"
+      }
+    },
+    {
+      "id": "p69-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Work zones challenge vlm trajectory planning",
+      "title": "Work zones challenge vlm trajectory planning: Toward mitigation and robust autonomous driving",
+      "authors": "Liao, Y., Sun, Z., Qiu, X., Zhao, Z., Tang, W., He, X., Zheng, X., Zhang, T., Huang, X., Han, X.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.02803",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[32] Liao, Y., Sun, Z., Qiu, X., Zhao, Z., Tang, W., He, X., Zheng, X., Zhang, T., Huang, X., Han, X.: Work zones challenge vlm trajectory planning: Toward mitigation and robust autonomous driving. arXiv preprint arXiv:2510.02803 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-33",
+      "role": "cited",
+      "group": "method",
+      "label": "Driveva",
+      "title": "Driveva: Video action models are zero-shot drivers",
+      "authors": "Liu, M., Zhang, D., Liu, J., Cui, J., Xie, H., Chen, G., Ye, H., Yang, M.Y., Nex, F., Cheng, H.",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2604.04198",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[33] Liu, M., Zhang, D., Liu, J., Cui, J., Xie, H., Chen, G., Ye, H., Yang, M.Y., Nex, F., Cheng, H.: Driveva: Video action models are zero-shot drivers. arXiv preprint arXiv:2604.04198 (2026)"
+      }
+    },
+    {
+      "id": "p69-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Occsim",
+      "title": "Occsim: Multikilometer simulation with long-horizon occupancy world models",
+      "authors": "Liu, T., Zhao, S., Pourkeshavarz, M., Li, W., Rhinehart, N.",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2603.28887",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[34] Liu, T., Zhao, S., Pourkeshavarz, M., Li, W., Rhinehart, N.: Occsim: Multikilometer simulation with long-horizon occupancy world models. arXiv preprint arXiv:2603.28887 (2026)"
+      }
+    },
+    {
+      "id": "p69-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards foundational lidar world models with efficient latent flow matching",
+      "title": "Towards foundational lidar world models with efficient latent flow matching",
+      "authors": "Liu, T., Zhao, S., Rhinehart, N.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.23434",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[35] Liu, T., Zhao, S., Rhinehart, N.: Towards foundational lidar world models with efficient latent flow matching. arXiv preprint arXiv:2506.23434 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-37",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Learning transferable visual models from natural language supervision",
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Radford, A., Kim, J.W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., et al.",
+      "year": 2021,
+      "venue": "In: International conference on machine learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[37] Radford, A., Kim, J.W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., et al.: Learning transferable visual models from natural language supervision. In: International conference on machine learning. pp. 8748–8763. PmLR (2021)"
+      }
+    },
+    {
+      "id": "p69-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivelm",
+      "title": "Drivelm: Driving with graph visual question answering",
+      "authors": "Sima, C., Renz, K., Chitta, K., Chen, L., Zhang, H., Xie, C., Beißwenger, J., Luo, P., Geiger, A., Li, H.",
+      "year": 2024,
+      "venue": "In: European conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[38] Sima, C., Renz, K., Chitta, K., Chen, L., Zhang, H., Xie, C., Beißwenger, J., Luo, P., Geiger, A., Li, H.: Drivelm: Driving with graph visual question answering. In: European conference on computer vision. pp. 256–274. Springer (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Don’t shake the wheel",
+      "title": "Don’t shake the wheel: Momentum-aware planning in end-to-end autonomous driving",
+      "authors": "Song, Z., Jia, C., Liu, L., Pan, H., Zhang, Y., Wang, J., Zhang, X., Xu, S., Yang, L., Luo, Y.",
+      "year": 2025,
+      "venue": "In: Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[39] Song, Z., Jia, C., Liu, L., Pan, H., Zhang, Y., Wang, J., Zhang, X., Xu, S., Yang, L., Luo, Y.: Don’t shake the wheel: Momentum-aware planning in end-to-end autonomous driving. In: Proceedings of the Computer Vision and Pattern Recognition Conference. pp. 22432–22441 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Chameleon",
+      "title": "Chameleon: Mixed-modal early-fusion foundation models",
+      "authors": "Team, C.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.09818",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[40] Team, C.: Chameleon: Mixed-modal early-fusion foundation models. arXiv preprint arXiv:2405.09818 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-41",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Drivevlm",
+      "title": "Drivevlm: The convergence of autonomous driving and large vision-language models",
+      "authors": "Tian, X., Gu, J., Li, B., Liu, Y., Wang, Y., Zhao, Z., Zhan, K., Jia, P., Lang, X., Zhao, H.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.12289",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "[41] Tian, X., Gu, J., Li, B., Liu, Y., Wang, Y., Zhao, Z., Zhan, K., Jia, P., Lang, X., Zhao, H.: Drivevlm: The convergence of autonomous driving and large vision-language models. arXiv preprint arXiv:2402.12289 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-42",
+      "role": "cited",
+      "group": "method",
+      "label": "Metamorph",
+      "title": "Metamorph: Multimodal understanding and generation via instruction tuning",
+      "authors": "Tong, S., Fan, D., Zhu, J., Xiong, Y., Chen, X., Sinha, K., Rabbat, M., LeCun, Y., Xie, S., Liu, Z.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.14164",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[42] Tong, S., Fan, D., Zhu, J., Xiong, Y., Chen, X., Sinha, K., Rabbat, M., LeCun, Y., Xie, S., Liu, Z.: Metamorph: Multimodal understanding and generation via instruction tuning. arXiv preprint arXiv:2412.14164 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-43",
+      "role": "cited",
+      "group": "data",
+      "label": "Occsora",
+      "title": "Occsora: 4d occupancy generation models as world simulators for autonomous driving",
+      "authors": "Wang, L., Zheng, W., Ren, Y., Jiang, H., Cui, Z., Yu, H., Lu, J.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.20337",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[43] Wang, L., Zheng, W., Ren, Y., Jiang, H., Cui, Z., Yu, H., Lu, J.: Occsora: 4d occupancy generation models as world simulators for autonomous driving. arXiv preprint arXiv:2405.20337 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-44",
+      "role": "cited",
+      "group": "data",
+      "label": "Omnidrive",
+      "title": "Omnidrive: A holistic vision-language dataset for autonomous driving with counterfactual reasoning",
+      "authors": "Wang, S., Yu, Z., Jiang, X., Lan, S., Shi, M., Chang, N., Kautz, J., Li, Y., Alvarez, J.M.",
+      "year": 2025,
+      "venue": "In: Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[44] Wang, S., Yu, Z., Jiang, X., Lan, S., Shi, M., Chang, N., Kautz, J., Li, Y., Alvarez, J.M.: Omnidrive: A holistic vision-language dataset for autonomous driving with counterfactual reasoning. In: Proceedings of the Computer Vision and Pattern Recognition Conference. pp. 22442–22452 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivedreamer",
+      "title": "Drivedreamer: Towards real-world-driven world models for autonomous driving",
+      "authors": "Wang, X., Zhu, Z., Huang, G., Chen, X., Zhu, J., Lu, J.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.09777",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[45] Wang, X., Zhu, Z., Huang, G., Chen, X., Zhu, J., Lu, J.: Drivedreamer: Towards real-world-driven world models for autonomous driving. arXiv preprint arXiv:2309.09777 (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-46",
+      "role": "cited",
+      "group": "method",
+      "label": "Driving into the future",
+      "title": "Driving into the future: Multiview visual forecasting and planning with world model for autonomous driving",
+      "authors": "Wang, Y., He, J., Fan, L., Li, H., Chen, Y., Zhang, Z.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.17918",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[46] Wang, Y., He, J., Fan, L., Li, H., Chen, Y., Zhang, Z.: Driving into the future: Multiview visual forecasting and planning with world model for autonomous driving. arXiv preprint arXiv:2311.17918 (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-47",
+      "role": "cited",
+      "group": "method",
+      "label": "Lidardraft",
+      "title": "Lidardraft: Generating lidar point cloud from versatile inputs",
+      "authors": "Wei, H., Lu, F., Zhu, Y., Zheng, Z., Xue, W., Shao, L., Zhang, X., Wu, Y., Fu, R., Chen, G.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2512.20105",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[47] Wei, H., Lu, F., Zhu, Y., Zheng, Z., Xue, W., Shao, L., Zhang, X., Wu, Y., Fu, R., Chen, G.: Lidardraft: Generating lidar point cloud from versatile inputs. arXiv preprint arXiv:2512.20105 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-48",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Occllama",
+      "title": "Occllama: An occupancy-language-action generative world model for autonomous driving",
+      "authors": "Wei, J., Yuan, S., Li, P., Hu, Q., Gan, Z., Ding, W.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.03272",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[48] Wei, J., Yuan, S., Li, P., Hu, Q., Gan, Z., Ding, W.: Occllama: An occupancy-language-action generative world model for autonomous driving. arXiv preprint arXiv:2409.03272 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "Janus",
+      "title": "Janus: Decoupling visual encoding for unified multimodal understanding and generation",
+      "authors": "Wu, C., Chen, X., Wu, Z., Ma, Y., Liu, X., Pan, Z., Liu, W., Xie, Z., Yu, X., Ruan, C., et al.",
+      "year": 2025,
+      "venue": "In: Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[49] Wu, C., Chen, X., Wu, Z., Ma, Y., Liu, X., Pan, Z., Liu, W., Xie, Z., Yu, X., Ruan, C., et al.: Janus: Decoupling visual encoding for unified multimodal understanding and generation. In: Proceedings of the Computer Vision and Pattern Recognition Conference. pp. 12966–12977 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "Trajectory-guided control prediction for end-to-end autonomous driving",
+      "title": "Trajectory-guided control prediction for end-to-end autonomous driving: A simple yet strong baseline",
+      "authors": "Wu, P., Jia, X., Chen, L., Yan, J., Li, H., Qiao, Y.",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems 35, 6119–6132 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[50] Wu, P., Jia, X., Chen, L., Yan, J., Li, H., Qiao, Y.: Trajectory-guided control prediction for end-to-end autonomous driving: A simple yet strong baseline. Advances in Neural Information Processing Systems 35, 6119–6132 (2022)"
+      }
+    },
+    {
+      "id": "p69-ref-51",
+      "role": "cited",
+      "group": "method",
+      "label": "Holodrive",
+      "title": "Holodrive: Holistic 2d-3d multi-modal street scene generation for autonomous driving",
+      "authors": "Wu, Z., Ni, J., Wang, X., Guo, Y., Chen, R., Lu, L., Dai, J., Xiong, Y.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.01407",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[51] Wu, Z., Ni, J., Wang, X., Guo, Y., Chen, R., Lu, L., Dai, J., Xiong, Y.: Holodrive: Holistic 2d-3d multi-modal street scene generation for autonomous driving. arXiv preprint arXiv:2412.01407 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-52",
+      "role": "cited",
+      "group": "method",
+      "label": "Show-o",
+      "title": "Show-o: One single transformer to unify multimodal understanding and generation",
+      "authors": "Xie, J., Mao, W., Bai, Z., Zhang, D.J., Wang, W., Lin, K.Q., Gu, Y., Chen, Z., Yang, Z., Shou, M.Z.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.12528",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[52] Xie, J., Mao, W., Bai, Z., Zhang, D.J., Wang, W., Lin, K.Q., Gu, Y., Chen, Z., Yang, Z., Shou, M.Z.: Show-o: One single transformer to unify multimodal understanding and generation. arXiv preprint arXiv:2408.12528 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-53",
+      "role": "cited",
+      "group": "method",
+      "label": "Vlga",
+      "title": "Vlga: Vision-language-geometry-action models for autonomous driving",
+      "authors": "Yao, J., Kurra, D.D., Lampo, T., Cheng, Z., Guo, D., Yaman, B.",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2606.12396",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[53] Yao, J., Kurra, D.D., Lampo, T., Cheng, Z., Guo, D., Yaman, B.: Vlga: Vision-language-geometry-action models for autonomous driving. arXiv preprint arXiv:2606.12396 (2026)"
+      }
+    },
+    {
+      "id": "p69-ref-54",
+      "role": "cited",
+      "group": "method",
+      "label": "G2dp",
+      "title": "G2dp: Diffusion planning with spatiotemporal grid guidance",
+      "authors": "Yu, H., Jin, Y., Canevaro, A., Schmidt, J., Jordan, J., Li, P., Kaufeld, M., Lindner, S., Betz, J., Stork, W.",
+      "year": 2026,
+      "venue": "arXiv preprint arXiv:2606.26017",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "[54] Yu, H., Jin, Y., Canevaro, A., Schmidt, J., Jordan, J., Li, P., Kaufeld, M., Lindner, S., Betz, J., Stork, W.: G2dp: Diffusion planning with spatiotemporal grid guidance. arXiv preprint arXiv:2606.26017 (2026)"
+      }
+    },
+    {
+      "id": "p69-ref-55",
+      "role": "cited",
+      "group": "method",
+      "label": "Futuresightdrive",
+      "title": "Futuresightdrive: Thinking visually with spatio-temporal cot for autonomous driving",
+      "authors": "Zeng, S., Chang, X., Xie, M., Liu, X., Bai, Y., Pan, Z., Xu, M., Wei, X.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.17685",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19,
+          20
+        ],
+        "reference": "[55] Zeng, S., Chang, X., Xie, M., Liu, X., Bai, Y., Pan, Z., Xu, M., Wei, X.: Futuresightdrive: Thinking visually with spatio-temporal cot for autonomous driving. arXiv preprint arXiv:2505.17685 (2025) UniDrive-WM Z. Xiong et al."
+      }
+    },
+    {
+      "id": "p69-ref-56",
+      "role": "cited",
+      "group": "data",
+      "label": "Rethinking the open-loop evaluation of end-to-end autonomous driving in nuscenes",
+      "title": "Rethinking the open-loop evaluation of end-to-end autonomous driving in nuscenes",
+      "authors": "Zhai, J.T., Feng, Z., Du, J., Mao, Y., Liu, J.J., Tan, Z., Zhang, Y., Ye, X., Wang, J.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2305.10430",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[56] Zhai, J.T., Feng, Z., Du, J., Mao, Y., Liu, J.J., Tan, Z., Zhang, Y., Ye, X., Wang, J.: Rethinking the open-loop evaluation of end-to-end autonomous driving in nuscenes. arXiv preprint arXiv:2305.10430 (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-57",
+      "role": "cited",
+      "group": "method",
+      "label": "Sigmoid loss for language image pre-training",
+      "title": "Sigmoid loss for language image pre-training",
+      "authors": "Zhai, X., Mustafa, B., Kolesnikov, A., Beyer, L.",
+      "year": 2023,
+      "venue": "In: Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[57] Zhai, X., Mustafa, B., Kolesnikov, A., Beyer, L.: Sigmoid loss for language image pre-training. In: Proceedings of the IEEE/CVF international conference on computer vision. pp. 11975–11986 (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-58",
+      "role": "cited",
+      "group": "method",
+      "label": "Epona",
+      "title": "Epona: Autoregressive diffusion world model for autonomous driving",
+      "authors": "Zhang, K., Tang, Z., Hu, X., Pan, X., Guo, X., Liu, Y., Huang, J., Yuan, L., Zhang, Q., Long, X.X., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.24113",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[58] Zhang, K., Tang, Z., Hu, X., Pan, X., Guo, X., Liu, Y., Huang, J., Yuan, L., Zhang, Q., Long, X.X., et al.: Epona: Autoregressive diffusion world model for autonomous driving. arXiv preprint arXiv:2506.24113 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-59",
+      "role": "cited",
+      "group": "method",
+      "label": "Copilot4d",
+      "title": "Copilot4d: Learning unsupervised world models for autonomous driving via discrete diffusion",
+      "authors": "Zhang, L., Xiong, Y., Yang, Z., Casas, S., Hu, R., Urtasun, R.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.01017",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[59] Zhang, L., Xiong, Y., Yang, Z., Casas, S., Hu, R., Urtasun, R.: Copilot4d: Learning unsupervised world models for autonomous driving via discrete diffusion. arXiv preprint arXiv:2311.01017 (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-60",
+      "role": "cited",
+      "group": "data",
+      "label": "Bevworld",
+      "title": "Bevworld: A multimodal world simulator for autonomous driving via scene-level bev latents",
+      "authors": "Zhang, Y., Gong, S., Xiong, K., Ye, X., Li, X., Tan, X., Wang, F., Huang, J., Wu, H., Wang, H.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.05679",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[60] Zhang, Y., Gong, S., Xiong, K., Ye, X., Li, X., Tan, X., Wang, F., Huang, J., Wu, H., Wang, H.: Bevworld: A multimodal world simulator for autonomous driving via scene-level bev latents. arXiv preprint arXiv:2407.05679 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-61",
+      "role": "cited",
+      "group": "method",
+      "label": "Cot-vla",
+      "title": "Cot-vla: Visual chain-of-thought reasoning for vision-language-action models",
+      "authors": "Zhao, Q., Lu, Y., Kim, M.J., Fu, Z., Zhang, Z., Wu, Y., Li, Z., Ma, Q., Han, S., Finn, C., et al.",
+      "year": 2025,
+      "venue": "In: Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[61] Zhao, Q., Lu, Y., Kim, M.J., Fu, Z., Zhang, Z., Wu, Y., Li, Z., Ma, Q., Han, S., Finn, C., et al.: Cot-vla: Visual chain-of-thought reasoning for vision-language-action models. In: Proceedings of the Computer Vision and Pattern Recognition Conference. pp. 1702–1713 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-62",
+      "role": "cited",
+      "group": "method",
+      "label": "Judging llm-as-a-judge with mt-bench and chatbot arena",
+      "title": "Judging llm-as-a-judge with mt-bench and chatbot arena",
+      "authors": "Zheng, L., Chiang, W.L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E., et al.",
+      "year": 2023,
+      "venue": "Advances in neural information processing systems 36, 46595–46623 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[62] Zheng, L., Chiang, W.L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., Lin, Z., Li, Z., Li, D., Xing, E., et al.: Judging llm-as-a-judge with mt-bench and chatbot arena. Advances in neural information processing systems 36, 46595–46623 (2023)"
+      }
+    },
+    {
+      "id": "p69-ref-63",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Simplellm4ad",
+      "title": "Simplellm4ad: An end-to-end vision-language model with graph visual question answering for autonomous driving",
+      "authors": "Zheng, P., Zhao, Y., Gong, Z., Zhu, H., Wu, S.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.21293",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[63] Zheng, P., Zhao, Y., Gong, Z., Zhu, H., Wu, S.: Simplellm4ad: An end-to-end vision-language model with graph visual question answering for autonomous driving. arXiv preprint arXiv:2407.21293 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-64",
+      "role": "cited",
+      "group": "method",
+      "label": "Genad",
+      "title": "Genad: Generative endto-end autonomous driving",
+      "authors": "Zheng, W., Song, R., Guo, X., Zhang, C., Chen, L.",
+      "year": 2024,
+      "venue": "In: European Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[64] Zheng, W., Song, R., Guo, X., Zhang, C., Chen, L.: Genad: Generative endto-end autonomous driving. In: European Conference on Computer Vision. pp. 87–104. Springer (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-65",
+      "role": "cited",
+      "group": "method",
+      "label": "Doe-1",
+      "title": "Doe-1: Closedloop autonomous driving with large world model",
+      "authors": "Zheng, W., Xia, Z., Huang, Y., Zuo, S., Zhou, J., Lu, J.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.09627",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[65] Zheng, W., Xia, Z., Huang, Y., Zuo, S., Zhou, J., Lu, J.: Doe-1: Closedloop autonomous driving with large world model. arXiv preprint arXiv: 2412.09627 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-66",
+      "role": "cited",
+      "group": "method",
+      "label": "World4drive",
+      "title": "World4drive: End-to-end autonomous driving via intention-aware physical latent world model",
+      "authors": "Zheng, Y., Yang, P., Xing, Z., Zhang, Q., Zheng, Y., Gao, Y., Li, P., Zhang, T., Xia, Z., Jia, P., et al.",
+      "year": 2025,
+      "venue": "In: Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[66] Zheng, Y., Yang, P., Xing, Z., Zhang, Q., Zheng, Y., Gao, Y., Li, P., Zhang, T., Xia, Z., Jia, P., et al.: World4drive: End-to-end autonomous driving via intention-aware physical latent world model. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 28632–28642 (2025)"
+      }
+    },
+    {
+      "id": "p69-ref-67",
+      "role": "cited",
+      "group": "method",
+      "label": "Transfusion",
+      "title": "Transfusion: Predict the next token and diffuse images with one multi-modal model",
+      "authors": "Zhou, C., Yu, L., Babu, A., Tirumala, K., Yasunaga, M., Shamis, L., Kahn, J., Ma, X., Zettlemoyer, L., Levy, O.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.11039",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[67] Zhou, C., Yu, L., Babu, A., Tirumala, K., Yasunaga, M., Shamis, L., Kahn, J., Ma, X., Zettlemoyer, L., Levy, O.: Transfusion: Predict the next token and diffuse images with one multi-modal model. arXiv preprint arXiv:2408.11039 (2024)"
+      }
+    },
+    {
+      "id": "p69-ref-68",
+      "role": "cited",
+      "group": "method",
+      "label": "Lidardm",
+      "title": "Lidardm: Generative lidar simulation in a generated world",
+      "authors": "Zyrianov, V., Che, H., Liu, Z., Wang, S.",
+      "year": 2025,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "[68] Zyrianov, V., Che, H., Liu, Z., Wang, S.: Lidardm: Generative lidar simulation in a generated world. In: 2025 IEEE International Conference on Robotics and Automation (ICRA). pp. 6055–6062. IEEE (2025)"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入64条可定位引用。抽取候选68条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 64,
+    "totalReferences": 68
+  }
+}

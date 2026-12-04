@@ -1,0 +1,33 @@
+Figure 7. Zero-shot inference on nuPlan datasets. World Dreamer, trained exclusively on the nuScenes dataset, demonstrates remarkable
+adaptability when applied to the nuPlan dataset. The latter comprises data from new cities (Pittsburgh, Las Vegas) not present in nuScenes,
+with different camera configurations and parameters. We selected three nuPlan scenes and directly utilized nuPlan’s camera parameters to
+project object boxes and lane lines onto the corresponding images as control conditions. The results show that World Dreamer produces
+coherent images when deployed in unfamiliar cities and even with previously unseen camera configurations and layouts.
+
+
+the nuPlan dataset to validate the scalability. The nuPlan     image sequences; 2) World Dreamer-generated nuScenes
+data originates from cities different from nuScenes and fea-     image sequences, where the vehicles’ trajectory remains
+tures varying camera numbers and parameters. We select      identical  to nuScenes ground  truth,  but surround im-
+6 cameras with a similar layout to the nuScenes dataset,     ages are replaced with World Dreamer-generated ones;
+and nuPlan’s camera parameters are employed to project     and 3) DRIVEARENA’s own simulation sequences  (i.e.,
+object boxes and lane lines onto corresponding images as    DRIVEARENA’s open-loop mode). Our evaluation metrics
+control conditions. As shown in Figure 7, World Dreamer      consist of the PDM Scores and its sub-scores, as detailed
+fully trained on nuScenes adeptly adheres to these condi-      in Section 3.4. Additionally, we evaluate trajectories driven
+tions, generating coherent images when deployed in new     by human drivers in nuScenes as the human driver perfor-
+cities and even with novel camera configurations.             mance. Detailed results are presented in Table 2.
+                                                    The results reveal that while UniAD performs optimally
+4.5. Open-loop and Closed-loop Experiments                                                    on the original nuScenes sequence with a PDMS metric of
+   In this section, we adopt the prevailing end-to-end au-      0.91, the World Dreamer-generated sequence surprisingly
+tonomous driving method UniAD [14] as the driving agent     achieves a PDMS of 0.902, representing a metric drop of
+to test both the open-loop and closed-loop performance      less than 1%. We attribute this to both the high fidelity of
+within the DRIVEARENA framework. We utilized UniAD’s     our World Dreamer-generated images and UniAD’s strong
+open-source code and pre-trained weights without addi-     dependence on ego states, as corroborated by [40].
+tional training. UniAD operates at 2Hz, outputting a tra-        In DRIVEARENA’s open-loop mode, Figure 8 illustrates
+jectory of 6 path points over the next 3 seconds.  Traffic     two sequences, demonstrating that UniAD’s prediction of
+Manager further interpolates this to a 10Hz trajectory.           the road network and vehicle tracking are fundamentally ac-
+Open-loop Evaluation. We first assess UniAD’s perfor-      curate. However, in terms of metrics, UniAD’s performance
+mance in DRIVEARENA’s open-loop mode.  UniAD  is      in such scenarios with unseen road and traffic flow is signifi-
+evaluated on three scenarios:  1) the original nuScenes      cantly degraded, with an average PDM Score of only 0.636.
+
+
+                                                 10

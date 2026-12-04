@@ -1,0 +1,35 @@
+Figure 2. Overview of the DRIVEARENA framework. The system consists of two main components: (1) The Traffic Manager, which
+processes Internet-downloaded HD maps to create diverse urban layouts, manages vehicle movements including background traffic, and
+handles collision detection. (2) The World Dreamer, an auto-regressive generative model that generates photo-realistic, multi-view camera
+images corresponding to the simulation state, with controllable parameters following given prompts. The framework operates in a closed
+loop: generated images are fed to the AD agent, which outputs the planned ego trajectory. The trajectory is then fed back into the Traffic
+Manager for the next simulation step.
+
+
+[29,30] that rely on diffusion models for both image genera-      route, crashes, or deviates from the road. Upon comple-
+tion and vehicle movement prediction, our Traffic Manager      tion, DRIVEARENA performs a comprehensive evaluation
+utilizes explicit traffic flow generation algorithms [31]. This     process to assess the driving agent’s capabilities.
+approach enables the generation of a wider range of uncom-           It  is noteworthy  that DRIVEARENA employs a  dis-
+mon and potentially unsafe traffic scenarios, while also fa-      tributed modular design.  The Traffic Manager, World
+cilitating real-time collision detection between vehicles.        Dreamer, and AD agent communicate via network us-
+  World Dreamer generates realistic camera images that     ing standardized interfaces. Consequently, DRIVEARENA
+precisely correspond to the Traffic Manager’s output.   It     does not mandate specific implementations for the World
+also allows for user-defined prompts to control various el-     Dreamer or the AD agent. Our framework aims to func-
+ements of the generated images, such as street view style,      tion as an “arena” for these “players”, facilitating compre-
+time of day, and weather conditions, enhancing the diversity     hensive testing and improvement of both end-to-end au-
+of the generated scenes. Specifically, it employs a diffusion-     tonomous driving algorithms and realistic driving scene
+based model that utilizes the current map and vehicle lay-     generative models.
+outs as control conditions to produce surround-view im-
+ages. These images serve as input for end-to-end driving                                                          3. Methodology
+agents.  Given DRIVEARENA’s closed-loop architecture,
+the diffusion model is required to maintain both cross-view        Following  the  DRIVEARENA  framework  outlined
+and temporal consistency in the generated images.             above, we have implemented a preliminary version of
+  The generated multi-view images of the current frame    DRIVEARENA.   In  this  section, we elaborate on the
+are fed into the end-to-end autonomous driving agents,     implementation of each module:  Traffic Manager, World
+which can output the ego vehicle’s movement. The planned     Dreamer, and AD agent, while describing necessary details
+ego trajectory is subsequently sent to DRIVEARENA for      that were not previously mentioned.  At the end of this
+the next simulation step. The simulation concludes when      section, we present both the open-loop and closed-loop
+the ego vehicle either successfully completes the entire     evaluation metrics for AD agents in DRIVEARENA.
+
+
+                                                 3

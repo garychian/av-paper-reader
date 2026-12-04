@@ -1,0 +1,787 @@
+{
+  "paperId": "p91",
+  "title": "SVS-GAN for Semantic Synthesis of Traffic Videos for Autonomous Driving",
+  "titleZh": "SVS-GAN：面向自动驾驶的交通视频语义合成",
+  "authors": "Khaled M. Seyam, Julian Wiederer, Markus Braun, Bin Yang",
+  "venue": "WACV 2026",
+  "absUrl": "https://openaccess.thecvf.com/content/WACV2026/html/Seyam_SVS-GAN_for_Semantic_Synthesis_of_Traffic_Videos_for_Autonomous_Driving_WACV_2026_paper.html",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p91",
+      "role": "center",
+      "label": "SVS-GAN for Semantic Synthesis of Traffic Videos for Autonomous Driving",
+      "title": "SVS-GAN for Semantic Synthesis of Traffic Videos for Autonomous Driving",
+      "authors": "Khaled M. Seyam, Julian Wiederer, Markus Braun, Bin Yang",
+      "year": 2026,
+      "venue": "WACV 2026",
+      "libraryId": "p91",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "SVS-GAN for Semantic Synthesis of Traffic Videos for Autonomous Driving\nKhaled M. Seyam1, Julian Wiederer2, Markus Braun2, Bin Yang1\n1Institute of Signal Processing and System Theory, University of Stuttgart, Germany\n2Mercedes-Benz AG, Stuttgart, Germany\n{khaled.seyam, bin.yang}@iss.uni-stuttgart.de\n{julian.wiederer, markus.ma.braun}@mercedes-benz.com\nAbstract\nAutonomous driving demands robust perception modules\ntrained on diverse scenarios, yet collecting and annotating\nreal-world datasets is both expensive and often lacks suffi-\ncient coverage of all possible driving conditions. Seman-\ntic Image Synthesis (SIS)—the process of generating real-\nistic images from semantic label maps—has proven effec-\ntive for producing large-scale labeled data. However, ex-\ntending SIS to the video domain as Semantic Video Synthe-\nsis (SVS), where entire sequences are generated from se-\nmantic maps, remains underexplored. We introduce SVS-\nGAN, a framework specifically tailored for SVS that gen-\nerates high-quality, temporally coherent videos at a reso-\nlution of 1024×512 in real-time (45 FPS). Our approach\nleverages a deformable motion triple-pyramid generator\nand a segmentation-aware discriminator to ensure strong\nsemantic alignment and visual fidelity. Through this com-\nbination of tailored architecture and loss design, we bridge\nthe gap between SIS and SVS, outperforming state-of-the-\nart GAN- and diffusion-based baselines on both Cityscapes\nand KITTI-360. When combined with a semantic-map gen-\nerator, SVS-GAN enables controllable generation of di-\nverse driving scenarios, providing a scalable source of la-\nbeled video for data augmentation and closed-loop test-\ning.\nCode is available at https://github.com/\nKhaledSerry/SVS-GAN.\n1. Introduction\nModern autonomous driving systems must reason over\nan immense variety of physical scenarios: diverse road\ngeometries, multi-agent interactions, pedestrian behaviors,\nocclusions, and ego-vehicle maneuvres.\nHowever, even\nthe largest real-world datasets such as nuScenes [2] and\nWaymo [11] cover only a limited subset of these scenar-\nios. Critical yet rare scenarios like sudden braking in inter-\nsections, near-misses at occluded crosswalks, and complex\nhighway merges occur in less than one percent of annotated\nframes [33]. Capturing such edge cases with precise la-\nbels and repeatability is logistically difficult and ethically\nReference Image\nGround Truth\nV2V\nCTRL-V\nSVS-GAN (Ours)\nSemantic Maps\nFigure 1. Illustration of our SVS-GAN’s capabilities in generat-\ning high-fidelity videos that closely mimic the details of the initial\nreference image while following the given sequence of semantic\nmaps, demonstrating the model’s effectiveness in accurately syn-\nthesizing the 30th frame within the sequence.\nfraught [8, 10]. Furthermore, current datasets offer no way\nto vary a single factor (e.g., alter one car’s trajectory) while\nholding others fixed. This limits their usefulness for sys-\ntematic stress-testing of perception modules.\nRecent advances in video generation promise greater\ncontrollability, but each relies on coarse or weakly en-\nforced signals: (i) Text prompts [12] compress a whole\nscene to a sentence, forcing the model to hallucinate ge-\nometry and interactions; (ii) Bounding boxes [26] nail\ndown only actor centroids and extents, leaving fine silhou-\nettes, articulation, and the entire background unconstrained;\n(iii) BEV/world-model latents [13] steer global dynam-\nics yet offer no pixel-level guarantees; and (iv) Legacy\nGAN translators—Vid2Vid [36], WC-Vid2Vid [27], Fast-\nVid2Vid [41]—do accept dense semantic maps, but in-\nject them shallowly and supervise primarily in RGB, with-\nThis WACV paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n8650\n"
+      }
+    },
+    {
+      "title": "Unlocking pre-trained image backbones for semantic image synthesis",
+      "authors": "Tariq Berrada, Jakob Verbeek, Camille Couprie, and Karteek Alahari",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.13314",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Tariq Berrada, Jakob Verbeek, Camille Couprie, and Karteek\nAlahari. Unlocking pre-trained image backbones for seman-\ntic image synthesis. arXiv preprint arXiv:2312.13314, 2023."
+      },
+      "id": "p91-ref-1",
+      "role": "cited",
+      "label": "Unlocking pre-trained image backbones for semantic image synthesis",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multi-\nmodal dataset for autonomous driving, 2020. 1"
+      },
+      "id": "p91-ref-2",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Quo vadis, action recognition? a new model and the kinetics dataset",
+      "authors": "Joao Carreira and Andrew Zisserman",
+      "year": 2017,
+      "venue": "proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Joao Carreira and Andrew Zisserman.\nQuo vadis, action\nrecognition? a new model and the kinetics dataset. In pro-\nceedings of the IEEE Conference on Computer Vision and\nPattern Recognition, pages 6299–6308, 2017. 2, 3, 5"
+      },
+      "id": "p91-ref-3",
+      "role": "cited",
+      "label": "Quo vadis, action recognition? a new model and the kinetics dataset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Enhanced generative data augmentation for semantic segmentation via stronger guidance",
+      "authors": "Quang-Huy Che, Duc-Tri Le, Bich-Nga Pham, Duc-Khai Lam, and Vinh-Tiep Nguyen",
+      "year": 2025,
+      "venue": "Proceedings of the 14th International Conference on Pattern Recognition Applications and Methods, page 251–262. SCITEPRESS - Science and Technology Publications",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Quang-Huy Che, Duc-Tri Le, Bich-Nga Pham, Duc-Khai\nLam, and Vinh-Tiep Nguyen. Enhanced generative data aug-\nmentation for semantic segmentation via stronger guidance.\nIn Proceedings of the 14th International Conference on Pat-\ntern Recognition Applications and Methods, page 251–262.\nSCITEPRESS - Science and Technology Publications, 2025."
+      },
+      "id": "p91-ref-4",
+      "role": "cited",
+      "label": "Enhanced generative data augmentation for semantic segmentation via stronger gui",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multiple video frame interpolation via enhanced deformable separable convolution",
+      "authors": "Xianhang Cheng and Zhenzhong Chen",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Xianhang Cheng and Zhenzhong Chen.\nMultiple video\nframe interpolation via enhanced deformable separable con-\nvolution, 2021. 2, 3"
+      },
+      "id": "p91-ref-5",
+      "role": "cited",
+      "label": "Multiple video frame interpolation via enhanced deformable separable convolution",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Forecasting future instance segmentation with learned optical flow and warping, 11",
+      "authors": "Andrea Ciamarra, Federico Becattini, Lorenzo Seidenari, and Alberto Bimbo",
+      "year": 2022,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Andrea Ciamarra, Federico Becattini, Lorenzo Seidenari,\nand Alberto Bimbo. Forecasting future instance segmenta-\ntion with learned optical flow and warping, 11 2022. 2"
+      },
+      "id": "p91-ref-6",
+      "role": "cited",
+      "label": "Forecasting future instance segmentation with learned optical flow and warping, ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Flodcast: Flow and depth forecasting via multimodal recurrent architectures",
+      "authors": "Andrea Ciamarra, Federico Becattini, Lorenzo Seidenari, and Alberto Del Bimbo",
+      "year": 2024,
+      "venue": "Pattern Recognition, 150:110337",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Andrea Ciamarra, Federico Becattini, Lorenzo Seidenari,\nand Alberto Del Bimbo. Flodcast: Flow and depth forecast-\ning via multimodal recurrent architectures. Pattern Recogni-\ntion, 150:110337, 2024. 2"
+      },
+      "id": "p91-ref-7",
+      "role": "cited",
+      "label": "Flodcast",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "The cityscapes dataset for semantic urban scene understanding",
+      "authors": "Marius Cordts, Mohamed Omran, Sebastian Ramos, Timo Rehfeld, Markus Enzweiler, Rodrigo Benenson, Uwe Franke, Stefan Roth, and Bernt Schiele",
+      "year": 2016,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Marius Cordts, Mohamed Omran, Sebastian Ramos, Timo\nRehfeld,\nMarkus Enzweiler,\nRodrigo Benenson,\nUwe\nFranke, Stefan Roth, and Bernt Schiele.\nThe cityscapes\ndataset for semantic urban scene understanding. In Proceed-\nings of the IEEE conference on computer vision and pattern\nrecognition, pages 3213–3223, 2016. 1, 2, 5"
+      },
+      "id": "p91-ref-8",
+      "role": "cited",
+      "label": "The cityscapes dataset for semantic urban scene understanding",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Imagenet: A large-scale hierarchical image database",
+      "authors": "Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei",
+      "year": 2009,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li,\nand Li Fei-Fei. Imagenet: A large-scale hierarchical image\ndatabase. In 2009 IEEE conference on computer vision and\npattern recognition, pages 248–255. Ieee, 2009. 5"
+      },
+      "id": "p91-ref-9",
+      "role": "cited",
+      "label": "Imagenet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey on safety-critical driving scenario generation - A methodological perspective",
+      "authors": "Wenhao Ding, Chejian Xu, Mansur Arief, Haohong Lin, Bo Li, and Ding Zhao",
+      "year": 2022,
+      "venue": "CoRR, abs/2202.02215",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Wenhao Ding, Chejian Xu, Mansur Arief, Haohong Lin, Bo\nLi, and Ding Zhao. A survey on safety-critical driving sce-\nnario generation - A methodological perspective.\nCoRR,\nabs/2202.02215, 2022. 1"
+      },
+      "id": "p91-ref-10",
+      "role": "cited",
+      "label": "A survey on safety-critical driving scenario generation - A methodological persp",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Large scale interactive motion forecasting for autonomous driving : The waymo open motion dataset",
+      "authors": "Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Ben Sapp, Charles Qi, Yin Zhou, Zoey Yang, Aurelien Chouard, Pei Sun, Jiquan Ngiam, Vijay Vasudevan, Alexander McCauley, Jonathon Shlens, and Dragomir Anguelov",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi\nLiu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Ben Sapp,\nCharles Qi, Yin Zhou, Zoey Yang, Aurelien Chouard, Pei\nSun, Jiquan Ngiam, Vijay Vasudevan, Alexander McCauley,\nJonathon Shlens, and Dragomir Anguelov. Large scale in-\nteractive motion forecasting for autonomous driving : The\nwaymo open motion dataset, 2021. 1"
+      },
+      "id": "p91-ref-11",
+      "role": "cited",
+      "label": "Large scale interactive motion forecasting for autonomous driving ",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gendds: Generating diverse driving video scenarios with prompt-to-video generative model",
+      "authors": "Yongjie Fu, Yunlong Li, and Xuan Di",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Yongjie Fu, Yunlong Li, and Xuan Di. Gendds: Generating\ndiverse driving video scenarios with prompt-to-video gener-\native model, 2024. 1"
+      },
+      "id": "p91-ref-12",
+      "role": "cited",
+      "label": "Gendds",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Magicdrive: Street view generation with diverse 3d geometry control",
+      "authors": "Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo Li, Dit-Yan Yeung, and Qiang Xu",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo\nLi, Dit-Yan Yeung, and Qiang Xu. Magicdrive: Street view\ngeneration with diverse 3d geometry control, 2024. 1, 3"
+      },
+      "id": "p91-ref-13",
+      "role": "cited",
+      "label": "Magicdrive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vista: A generalizable driving world model with high fidelity and versatile controllability",
+      "authors": "Shenyuan Gao, Jiazhi Yang, Li Chen, Kashyap Chitta, Yihang Qiu, Andreas Geiger, Jun Zhang, and Hongyang Li",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Shenyuan Gao, Jiazhi Yang, Li Chen, Kashyap Chitta, Yi-\nhang Qiu, Andreas Geiger, Jun Zhang, and Hongyang Li.\nVista: A generalizable driving world model with high fidelity\nand versatile controllability, 2024. 3"
+      },
+      "id": "p91-ref-14",
+      "role": "cited",
+      "label": "Vista",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "On the content bias in fr´echet video distance",
+      "authors": "Songwei Ge, Aniruddha Mahapatra, Gaurav Parmar, JunYan Zhu, and Jia-Bin Huang",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Songwei Ge, Aniruddha Mahapatra, Gaurav Parmar, Jun-\nYan Zhu, and Jia-Bin Huang. On the content bias in fr´echet\nvideo distance. In Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition, pages 7277–\n7288, 2024. 5"
+      },
+      "id": "p91-ref-15",
+      "role": "cited",
+      "label": "On the content bias in fr´echet video distance",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gem: A generalizable ego-vision multimodal world model for fine-grained ego-motion, object dynamics, and scene composition control",
+      "authors": "Mariam Hassan, Sebastian Stapf, Ahmad Rahimi, Pedro M B Rezende, Yasaman Haghighi, David Br¨uggemann, Isinsu Katircioglu, Lin Zhang, Xiaoran Chen, Suman Saha, Marco Cannici, Elie Aljalbout, Botao Ye, Xi Wang, Aram Davtyan, Mathieu Salzmann, Davide Scaramuzza, Marc Pollefeys, Paolo Favaro, and Alexandre Alahi",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Mariam Hassan, Sebastian Stapf, Ahmad Rahimi, Pedro M B\nRezende, Yasaman Haghighi, David Br¨uggemann, Isinsu\nKatircioglu, Lin Zhang, Xiaoran Chen, Suman Saha, Marco\nCannici, Elie Aljalbout, Botao Ye, Xi Wang, Aram Davtyan,\nMathieu Salzmann, Davide Scaramuzza, Marc Pollefeys,\nPaolo Favaro, and Alexandre Alahi.\nGem: A generaliz-\nable ego-vision multimodal world model for fine-grained\nego-motion, object dynamics, and scene composition con-\ntrol, 2024. 3"
+      },
+      "id": "p91-ref-16",
+      "role": "cited",
+      "label": "Gem",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gans trained by a two time-scale update rule converge to a local nash equilibrium",
+      "authors": "Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems, 30",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Martin Heusel, Hubert Ramsauer, Thomas Unterthiner,\nBernhard Nessler, and Sepp Hochreiter. Gans trained by a\ntwo time-scale update rule converge to a local nash equilib-\nrium. Advances in neural information processing systems,\n30, 2017. 5"
+      },
+      "id": "p91-ref-17",
+      "role": "cited",
+      "label": "Gans trained by a two time-scale update rule converge to a local nash equilibriu",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Image-to-image translation with conditional adversarial networks",
+      "authors": "Phillip Isola, Jun-Yan Zhu, Tinghui Zhou, and Alexei A Efros",
+      "year": 2017,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Phillip Isola, Jun-Yan Zhu, Tinghui Zhou, and Alexei A\nEfros. Image-to-image translation with conditional adver-\nsarial networks. In Proceedings of the IEEE conference on\ncomputer vision and pattern recognition, pages 1125–1134,\n2017. 2"
+      },
+      "id": "p91-ref-18",
+      "role": "cited",
+      "label": "Image-to-image translation with conditional adversarial networks",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Oneformer: One transformer to rule universal image segmentation",
+      "authors": "Jitesh Jain, Jiachen Li, Mang Tik Chiu, Ali Hassani, Nikita Orlov, and Humphrey Shi",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Jitesh Jain, Jiachen Li, Mang Tik Chiu, Ali Hassani, Nikita\nOrlov, and Humphrey Shi.\nOneformer: One transformer\nto rule universal image segmentation.\nIn Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 2989–2998, 2023. 5"
+      },
+      "id": "p91-ref-19",
+      "role": "cited",
+      "label": "Oneformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Ultralytics yolov8",
+      "authors": "Glenn Jocher, Ayush Chaurasia, and Jing Qiu",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Glenn Jocher, Ayush Chaurasia, and Jing Qiu. Ultralytics\nyolov8, 2023. 6"
+      },
+      "id": "p91-ref-20",
+      "role": "cited",
+      "label": "Ultralytics yolov8",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Perceptual losses for real-time style transfer and super-resolution",
+      "authors": "Justin Johnson, Alexandre Alahi, and Li Fei-Fei",
+      "year": 2016,
+      "venue": "Computer Vision–ECCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Justin Johnson, Alexandre Alahi, and Li Fei-Fei. Percep-\ntual losses for real-time style transfer and super-resolution.\nIn Computer Vision–ECCV 2016: 14th European Confer-\nence, Amsterdam, The Netherlands, October 11-14, 2016,\nProceedings, Part II 14, pages 694–711. Springer, 2016. 3,"
+      },
+      "id": "p91-ref-21",
+      "role": "cited",
+      "label": "Perceptual losses for real-time style transfer and super-resolution",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adam: A method for stochastic optimization",
+      "authors": "Diederik P Kingma and Jimmy Ba",
+      "year": 2014,
+      "venue": "arXiv preprint arXiv:1412.6980",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Diederik P Kingma and Jimmy Ba. Adam: A method for\nstochastic optimization.\narXiv preprint arXiv:1412.6980,\n2014. 4"
+      },
+      "id": "p91-ref-22",
+      "role": "cited",
+      "label": "Adam",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Autoencoding beyond pixels using a learned similarity metric",
+      "authors": "Anders Boesen Lindbo Larsen, Søren Kaae Sønderby, Hugo Larochelle, and Ole Winther",
+      "year": 2016,
+      "venue": "International conference on machine learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Anders Boesen Lindbo Larsen, Søren Kaae Sønderby, Hugo\nLarochelle, and Ole Winther. Autoencoding beyond pixels\nusing a learned similarity metric. In International conference\non machine learning, pages 1558–1566. PMLR, 2016. 3"
+      },
+      "id": "p91-ref-23",
+      "role": "cited",
+      "label": "Autoencoding beyond pixels using a learned similarity metric",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Kitti-360: A novel dataset and benchmarks for urban scene understanding in 2d and 3d",
+      "authors": "Yiyi Liao, Jun Xie, and Andreas Geiger",
+      "year": 2022,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(3):3292–3310",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[24] Yiyi Liao, Jun Xie, and Andreas Geiger. Kitti-360: A novel\ndataset and benchmarks for urban scene understanding in 2d\nand 3d. IEEE Transactions on Pattern Analysis and Machine\nIntelligence, 45(3):3292–3310, 2022. 2, 5"
+      },
+      "id": "p91-ref-24",
+      "role": "cited",
+      "label": "Kitti-360",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p91-ref-25",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[25] Pauline Luc, Camille Couprie, Yann LeCun, and Jakob Ver-\nbeek. Predicting future instance segmentation by forecasting\nconvolutional features. In Computer Vision – ECCV 2018:\n15th European Conference, Munich, Germany, September\n8–14, 2018, Proceedings, Part IX, page 593–608, Berlin,\nHeidelberg, 2018. Springer-Verlag. 2"
+      },
+      "title": "Predicting future instance segmentation by forecasting convolutional features",
+      "authors": "Pauline Luc, Camille Couprie, Yann LeCun, and Jakob Verbeek",
+      "year": 2018,
+      "venue": "Computer Vision – ECCV 2018",
+      "label": "Predicting future instance segmentation by forecasting convolutional features",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Ctrl-v: Higher fidelity video generation with bounding-box controlled object motion",
+      "authors": "Ge Ya Luo, Zhi Hao Luo, Anthony Gosselin, Alexia Jolicoeur-Martineau, and Christopher Pal",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Ge Ya Luo, Zhi Hao Luo, Anthony Gosselin, Alexia\nJolicoeur-Martineau, and Christopher Pal. Ctrl-v: Higher fi-\ndelity video generation with bounding-box controlled object\nmotion, 2024. 1, 3"
+      },
+      "id": "p91-ref-26",
+      "role": "cited",
+      "label": "Ctrl-v",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "World-consistent video-to-video synthesis",
+      "authors": "Arun Mallya, Ting-Chun Wang, Karan Sapra, and Ming-Yu Liu",
+      "year": 2020,
+      "venue": "Computer Vision–ECCV",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Arun Mallya, Ting-Chun Wang, Karan Sapra, and Ming-Yu\nLiu. World-consistent video-to-video synthesis. In Computer\nVision–ECCV 2020: 16th European Conference, Glasgow,\nUK, August 23–28, 2020, Proceedings, Part VIII 16, pages\n359–378. Springer, 2020. 1, 2"
+      },
+      "id": "p91-ref-27",
+      "role": "cited",
+      "label": "World-consistent video-to-video synthesis",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Semantic image synthesis with spatially-adaptive normalization",
+      "authors": "Taesung Park, Ming-Yu Liu, Ting-Chun Wang, and Jun-Yan Zhu",
+      "year": 2019,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Taesung Park, Ming-Yu Liu, Ting-Chun Wang, and Jun-Yan\nZhu. Semantic image synthesis with spatially-adaptive nor-\nmalization. In Proceedings of the IEEE/CVF conference on\ncomputer vision and pattern recognition, pages 2337–2346,\n2019. 2, 7"
+      },
+      "id": "p91-ref-28",
+      "role": "cited",
+      "label": "Semantic image synthesis with spatially-adaptive normalization",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Very deep convolutional networks for large-scale image recognition",
+      "authors": "Karen Simonyan and Andrew Zisserman",
+      "year": 2014,
+      "venue": "arXiv preprint arXiv:1409.1556",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Karen Simonyan and Andrew Zisserman. Very deep convo-\nlutional networks for large-scale image recognition. arXiv\npreprint arXiv:1409.1556, 2014. 3, 4"
+      },
+      "id": "p91-ref-29",
+      "role": "cited",
+      "label": "Very deep convolutional networks for large-scale image recognition",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "You only need adversarial supervision for semantic image synthesis",
+      "authors": "Vadim Sushko, Edgar Sch¨onfeld, Dan Zhang, Juergen Gall, Bernt Schiele, and Anna Khoreva",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2012.04781",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Vadim Sushko, Edgar Sch¨onfeld, Dan Zhang, Juergen Gall,\nBernt Schiele, and Anna Khoreva. You only need adversar-\nial supervision for semantic image synthesis. arXiv preprint\narXiv:2012.04781, 2020. 2, 4"
+      },
+      "id": "p91-ref-30",
+      "role": "cited",
+      "label": "You only need adversarial supervision for semantic image synthesis",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Rethinking the inception architecture for computer vision",
+      "authors": "Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jon Shlens, and Zbigniew Wojna",
+      "year": 2016,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Christian Szegedy, Vincent Vanhoucke, Sergey Ioffe, Jon\nShlens, and Zbigniew Wojna. Rethinking the inception archi-\ntecture for computer vision. In Proceedings of the IEEE con-\nference on computer vision and pattern recognition, pages\n2818–2826, 2016. 5"
+      },
+      "id": "p91-ref-31",
+      "role": "cited",
+      "label": "Rethinking the inception architecture for computer vision",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Recurrent flow-guided semantic forecasting",
+      "authors": "Adam M. Terwilliger, Garrick Brazil, and Xiaoming Liu",
+      "year": 2019,
+      "venue": "Proc. IEEE Winter Conference on Application of Computer Vision, Hawaii, January",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Adam M. Terwilliger, Garrick Brazil, and Xiaoming Liu. Re-\ncurrent flow-guided semantic forecasting.\nIn Proc. IEEE\nWinter Conference on Application of Computer Vision,\nHawaii, January 2019. 2"
+      },
+      "id": "p91-ref-32",
+      "role": "cited",
+      "label": "Recurrent flow-guided semantic forecasting",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Tokenize the world into object-level knowledge to address long-tail events in autonomous driving",
+      "authors": "Ran Tian, Boyi Li, Xinshuo Weng, Yuxiao Chen, Edward Schmerling, Yue Wang, Boris Ivanovic, and Marco Pavone",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Ran Tian, Boyi Li, Xinshuo Weng, Yuxiao Chen, Edward\nSchmerling, Yue Wang, Boris Ivanovic, and Marco Pavone.\nTokenize the world into object-level knowledge to address\nlong-tail events in autonomous driving, 2024. 1"
+      },
+      "id": "p91-ref-33",
+      "role": "cited",
+      "label": "Tokenize the world into object-level knowledge to address long-tail events in au",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Fvd: A new metric for video generation",
+      "authors": "Thomas Unterthiner, Sjoerd van Steenkiste, Karol Kurach, Rapha¨el Marinier, Marcin Michalski, and Sylvain Gelly",
+      "year": 2019,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Thomas Unterthiner, Sjoerd van Steenkiste, Karol Kurach,\nRapha¨el Marinier, Marcin Michalski, and Sylvain Gelly.\nFvd: A new metric for video generation. 2019. 5"
+      },
+      "id": "p91-ref-34",
+      "role": "cited",
+      "label": "Fvd",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Videomae v2: Scaling video masked autoencoders with dual masking",
+      "authors": "Limin Wang, Bingkun Huang, Zhiyu Zhao, Zhan Tong, Yinan He, Yi Wang, Yali Wang, and Yu Qiao",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Limin Wang, Bingkun Huang, Zhiyu Zhao, Zhan Tong, Yi-\nnan He, Yi Wang, Yali Wang, and Yu Qiao. Videomae v2:\nScaling video masked autoencoders with dual masking. In\nProceedings of the IEEE/CVF Conference on Computer Vi-\nsion and Pattern Recognition, pages 14549–14560, 2023. 5"
+      },
+      "id": "p91-ref-35",
+      "role": "cited",
+      "label": "Videomae v2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Video-tovideo synthesis",
+      "authors": "Ting-Chun Wang, Ming-Yu Liu, Jun-Yan Zhu, Guilin Liu, Andrew Tao, Jan Kautz, and Bryan Catanzaro",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1808.06601",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Ting-Chun Wang, Ming-Yu Liu, Jun-Yan Zhu, Guilin Liu,\nAndrew Tao, Jan Kautz, and Bryan Catanzaro.\nVideo-to-\nvideo synthesis. arXiv preprint arXiv:1808.06601, 2018. 1,\n2, 4"
+      },
+      "id": "p91-ref-36",
+      "role": "cited",
+      "label": "Video-tovideo synthesis",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivedreamer: Towards real-worlddriven world models for autonomous driving",
+      "authors": "Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jiagang Zhu, and Jiwen Lu",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jia-\ngang Zhu, and Jiwen Lu. Drivedreamer: Towards real-world-\ndriven world models for autonomous driving, 2023. 3"
+      },
+      "id": "p91-ref-37",
+      "role": "cited",
+      "label": "Drivedreamer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dilated residual networks",
+      "authors": "Fisher Yu, Vladlen Koltun, and Thomas Funkhouser",
+      "year": 2017,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Fisher Yu, Vladlen Koltun, and Thomas Funkhouser. Dilated\nresidual networks. In Proceedings of the IEEE conference\non computer vision and pattern recognition, pages 472–480,\n2017. 5"
+      },
+      "id": "p91-ref-38",
+      "role": "cited",
+      "label": "Dilated residual networks",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Semantic image synthesis via diffusion models",
+      "authors": "Wengang Zhou, Weilun Wang, Wengang Zhou, Dongdong Chen, Dong Chen, Lu Yuan, and Houqiang Li",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Wengang Zhou, Weilun Wang, Wengang Zhou, Dongdong\nChen, Dong Chen, Lu Yuan, and Houqiang Li. Semantic\nimage synthesis via diffusion models, 2025. 2"
+      },
+      "id": "p91-ref-39",
+      "role": "cited",
+      "label": "Semantic image synthesis via diffusion models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deformable convnets v2: More deformable, better results",
+      "authors": "Xizhou Zhu, Han Hu, Stephen Lin, and Jifeng Dai",
+      "year": 2018,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Xizhou Zhu, Han Hu, Stephen Lin, and Jifeng Dai.\nDe-\nformable convnets v2:\nMore deformable, better results,\n2018. 2"
+      },
+      "id": "p91-ref-40",
+      "role": "cited",
+      "label": "Deformable convnets v2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Fast-vid2vid: Spatial-temporal compression for video-to-video synthesis",
+      "authors": "Long Zhuo, Guangcong Wang, Shikai Li, Wayne Wu, and Ziwei Liu",
+      "year": 2022,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Long Zhuo, Guangcong Wang, Shikai Li, Wayne Wu, and\nZiwei Liu. Fast-vid2vid: Spatial-temporal compression for\nvideo-to-video synthesis. In European Conference on Com-\nputer Vision, pages 289–305. Springer, 2022. 1, 2"
+      },
+      "id": "p91-ref-41",
+      "role": "cited",
+      "label": "Fast-vid2vid",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Fast-vid2vid++: Spatial-temporal distillation for real-time video-to-video synthesis",
+      "authors": "Long Zhuo, Guangcong Wang, Shikai Li, Wayne Wu, and Ziwei Liu",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Long Zhuo, Guangcong Wang, Shikai Li, Wayne Wu, and\nZiwei Liu. Fast-vid2vid++: Spatial-temporal distillation for\nreal-time video-to-video synthesis.\nIEEE Transactions on\nPattern Analysis and Machine Intelligence, 2024. 2"
+      },
+      "id": "p91-ref-42",
+      "role": "cited",
+      "label": "Fast-vid2vid++",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Warp to the future: Joint forecasting of features and feature motion",
+      "authors": "Josip ˇSari´c, Marin Orˇsi´c, Ton´ci Antunovi´c, Sacha Vraˇzi´c, and Siniˇsa ˇSegvi´c",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Josip ˇSari´c, Marin Orˇsi´c, Ton´ci Antunovi´c, Sacha Vraˇzi´c,\nand Siniˇsa ˇSegvi´c. Warp to the future: Joint forecasting of\nfeatures and feature motion. In 2020 IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR), pages\n10645–10654, 2020. 2"
+      },
+      "id": "p91-ref-43",
+      "role": "cited",
+      "label": "Warp to the future",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 43,
+    "includedReferences": 43,
+    "noteZh": "参考文献区检测到43条，纳入43条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

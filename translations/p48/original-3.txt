@@ -1,0 +1,137 @@
+Table 1. Comparison between the existing datasets and our pro-
+posed dataset. V. and Cate. represent video and category.
+Dataset
+Source
+V. QAs Cate.
+CODA-LM [38]
+CODA [36]
+× 1.5K
+3
+LingoQA [50]
+Self-collected
+✓
+1K
+4
+IDKB [45]
+Internet
+✓20K
+4
+nuScenes-QA [57]
+nuScenes [6]
+✓83K
+5
+DriveLM [61]
+nuScenes [6]
+✓15K
+4
+DriveBench [61]
+nuScenes [6]
+✓21K
+5
+MME-Realworld [82]
+[6, 36, 59]
+×
+5K
+15
+NuInstruct [16]
+nuScenes [6]
+✓16K
+17
+VLADBench
+[6, 47, 48, 71]
+[19, 22, 31, 36]
+[20, 32, 50, 58]
+✓12K
+29
+2.2. VLM-based Autonomous Driving
+End-to-end AD [24, 27] represents a shift from traditional
+modular pipelines to a singular framework, which learns
+relevant features directly from raw sensor data and discov-
+ers effective representations with all modules training to-
+gether. While models trained on specific datasets encounter
+the reliance on ego status [39, 78] and long-tail dilemma,
+i.e., fail to generalize on new scenarios, unexpected events,
+or traffic patterns [10, 63]. Besides, these approaches typi-
+cally lack interpretability, making it difficult to explain their
+actions and hindering trust and regulatory approval.
+To address these problems, several recent works ex-
+plore the potential of VLMs for AD. LingoQA [50] and
+Dolphins [46], for example, employ VQA to bridge the
+gap between data-driven driving and user trust. Besides,
+decision-making and planning are also being integrated
+into VLMs, as seen in DriveVLM [64], DriveLM [61],
+Reason2drive [52], BEV-InMLMM [16], OmniDrive [70],
+where the training data is always divided into perception,
+prediction, and planning components. These models often
+produce outputs via a chain-of-thought (CoT) process, en-
+compassing scene descriptions, action analysis, hierarchi-
+cal planning, etc.
+Approaches such as DriveGPT4 [74],
+VLP [53], AsyncDriver [12] and LMDrive [60] attempt to
+directly map visual and linguistic inputs to planning or low-
+level control signals. The end-to-end AD systems based on
+VLMs offer strong interpretability, trustworthiness, and the
+ability to understand complex scenes.
+2.3. Benchmark and Metrics
+Established evaluation benchmarks like MME [17], Video-
+MME [18], MMBench [44] and Seed-Bench [33], while
+valuable for foundation models, are not ideally suited for
+evaluating AD models, because that these benchmarks pri-
+marily comprise natural images, lacking the specific char-
+acteristics of driving scenarios, such as traffic elements and
+the dynamic interactions of participants.
+Recent works
+have introduced specified AD datasets with extensive VQA
+pairs. Nuscenes-QA [57], CODA-LM [38], VLAAD [56]
+Table 2. Prompt setting of VLADBench. ∗denotes optional.
+Most Question
+[Image / Video] [Visual Prompt]∗[Question] [Tips]∗.
+Select one as the answer from the list below:
+[Choice A, B, C, D, E].
+No explanation is needed. The best answer is:
+Other Question: Detection, Traffic Graph, Trajectory
+[Image / Video] [Visual Prompt]∗[Question] [Tips]∗.
+[Output Format].
+No explanation is needed. The answer is:
+and LingoQA [50] start from scene description and analysis,
+general perception, action reasoning and driving sugges-
+tions. DriveLM [61], NuInstruct [16], Reason2Drive [52]
+divide the data into perception, prediction, and planning
+with reasoning. DriveLM [61] also includes behavior un-
+derstanding, and NuInstruct [16] includes risk estimation.
+IDKB [45] mined plenty of questions about 4 traffic knowl-
+edge domains from various handbooks. DriveBench [73]
+further introduce corruption data for robustness validation.
+With the rapid advancement, a coarse categorization is in-
+sufficient to support a complete analysis of AD models.
+For the metric, language-based metrics like BLEU [54],
+ROUGE [40], METEOR [5] and CIDEr [67], commonly
+used to evaluate question-answering models, however,
+demonstrate poor correlation with human judgment. This
+is problematic because semantically distinct sentences with
+opposite meanings also can receive similar scores, posing
+unacceptable risks in safety-critical AD applications. While
+recent metrics leveraging ChatGPT ratings [38, 74], they
+exhibit positional and stylistic biases and produce inconsis-
+tent scores across iterations. In this paper, we revisit the
+simple yet effective metric: Accuracy. Through the close-
+form instruction annotations, we try to achieve a precise
+evaluation in terms of the no tolerance for evaluation error.
+3. Benchmark
+3.1. Data Source and Annotation
+Data Source.
+A comprehensive and diverse benchmark
+dataset is able to reduce testing bias, which helps probe
+a thorough evaluation of zero-shot generalization capabil-
+ities and better expose the weakness of VLMs in various
+AD scenarios. As shown in Tab. 1, existing benchmarks
+often suffer from a lack of diversity. In contrast, our pro-
+posed dataset VLADBench, covering 5 domains, 11 aspects
+and 29 tasks, constructed from the 12 publicly available
+datasets: GTSDB [22], JAAD [32], PIE [58], HAD [31],
+nuScenes [6], SODA [20], ONCE [48], Argoverse2 [71],
+CODA and CODA2022 [36], DRAMA [47], RS10K [19],
+and LingoQA [50]. The instance counts for the five domains
+TKU, GER, TGG, TAC, and EDP are 2369, 2812, 3090,
+1303 and 2418, respectively. Detailed number for each task
+3

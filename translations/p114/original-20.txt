@@ -1,0 +1,85 @@
+Temporality
+Can nodes be added/removed from
+polygons/polylines after initialization?
+No
+No
+Note: currently not yet compatible with
+interpolation (below); on short-term roadmap
+Temporality
+Should interpolation be enabled?
+Yes
+Yes
+Note: currently not yet compatible with
+adding/removing nodes (above); on short-term
+roadmap
+Categories
+Category
+Label instances?
+To be labeled across all sensors
+& tasks?
+What does it include?
+What does it exclude?
+Comments
+Car
+Yes
+No, only 3D
+●Sedan
+●SUV
+●Minivan
+●All personal/recreational
+vehicles
+●Speed bumps
+●Raised crosswalks
+Truck
+Yes
+No, only 3D
+Emergency Vehicle
+Yes
+No, only 3D
+●Police Cars
+●Ambulance
+Bus
+Yes
+No, only 3D
+Motorcycle/Motorized
+Bike
+Yes
+No, only 3D
+●Motorcycles
+●Electric/Motorized Bike
+●Scooters
+Portable Personal
+Mobility Vehicle
+Yes
+No, only 3D
+●Segway
+●Moped
+Bicycle
+Yes
+No, only 3D
+Pedestrian
+Yes
+No, only 3D
+●Pedestrians crossing
+●Pedestrians with strollers
+(label a single box for both)
+Electric Vehicle (EV)
+Yes
+No, only 3D
+●Data collection golf car
+vehicle
+Trailer
+Yes
+No, only 3D
+●Trailer attached to vehicle
+●Wagon
+●Other vehicles attached to a
+pickup-truck/utility vehicles
+Attributes
+Frame-level attributes
+N/A
+Attribute
+Type
+Options
+Description
+Comments

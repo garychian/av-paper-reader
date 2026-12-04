@@ -1,0 +1,718 @@
+{
+  "paperId": "p105",
+  "title": "V2X-UniPool: Unifying Multimodal Perception and Knowledge Reasoning for Autonomous Driving",
+  "titleZh": "V2X-UniPool：统一多模态感知与知识推理的自动驾驶",
+  "authors": "Xuewen Luo, Fengze Yang, Ding Fan, Xiangbo Gao, Bo Yu, Zihao Li, Zhengzhong Tu, Yang Zhou, Chenxi Liu",
+  "venue": "CVPR 2026 Workshop (DriveX)",
+  "absUrl": "https://arxiv.org/abs/2506.02580",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p105",
+      "role": "center",
+      "label": "V2X-UniPool",
+      "title": "V2X-UniPool: Unifying Multimodal Perception and Knowledge Reasoning for Autonomous Driving",
+      "authors": "Xuewen Luo, Fengze Yang, Ding Fan, Xiangbo Gao, Bo Yu, Zihao Li, Zhengzhong Tu, Yang Zhou, Chenxi Liu",
+      "year": 2026,
+      "venue": "CVPR 2026 Workshop (DriveX)",
+      "libraryId": "p105",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "V2X-UNIPOOL: UNIFYING MULTIMODAL\nPERCEPTION AND KNOWLEDGE REASONING FOR AU-\nTONOMOUS DRIVING\nXuewen Luo\nUniversity of Utah\nxuewen.luo@utah.edu\nFengze Yang∗\nUniversity of Utah\nfengze.yang@utah.edu\nChenxi Liu†\nUniversity of Utah\nchenxi.liu@utah.edu\nFan Ding∗\nMonash University\nfan.ding@monash.edu\nXiangbo Gao\nTexas A&M University\nxiangbo.gao@tamu.edu\nShuo Xing\nTexas A&M University\nshuo.xing@tamu.edu\nYang Zhou\nTexas A&M University\nyang.zhou@tamu.edu\nZhengzhong Tu\nTexas A&M University\nzhengzhong.tu@tamu.edu\nABSTRACT\nAutonomous driving (AD) has achieved significant progress, yet single-vehicle\nperception remains constrained by sensing range and occlusions.\nVehicle-to-\nEverything (V2X) communication addresses these limits by enabling collabo-\nration across vehicles and infrastructure, but it also faces heterogeneity, syn-\nchronization, and latency constraints. Language models offer strong knowledge-\ndriven reasoning and decision-making capabilities, but they are not inherently de-\nsigned to process raw sensor streams and are prone to hallucination. We propose\nV2X-UniPool, the first framework that unifies V2X perception with language-\nbased reasoning for knowledge-driven AD. It transforms multimodal V2X data\ninto structured, language-based knowledge, organizes it in a time-indexed knowl-\nedge pool for temporally consistent reasoning, and employs Retrieval-Augmented\nGeneration (RAG) to ground decisions in real-time context. Experiments on the\nreal-world DAIR-V2X dataset show that V2X-UniPool achieves state-of-the-art\nplanning accuracy and safety while reducing communication cost by more than\n80%, achieving the lowest overhead among evaluated methods. These results\nhighlight the promise of bridging V2X perception and language reasoning to\nadvance scalable and trustworthy driving. Our code is available at: https:\n//github.com/Xuewen2025/V2X-UniPool.\n1\nINTRODUCTION\nAutonomous driving (AD) has achieved remarkable progress, however single-vehicle intelligence\nremains fundamentally constrained by limited sensing range and occlusion. To overcome these chal-\nlenges, Vehicle-to-Everything (V2X) communication has emerged as a promising paradigm, en-\nabling collaborative perception across vehicles and infrastructure (Ignatious et al., 2022; Yoshizawa\net al., 2023; Yusuf et al., 2024). By integrating distributed sensing resources, V2X extends percep-\ntion range and improves safety in complex scenarios (Huang et al., 2023). In parallel, the rapid\nadvancement of language models including large language models (LLMs) and vision–language\nmodels (VLMs) is catalyzing a shift from purely data-driven to knowledge-driven pipelines (Wen\net al., 2023). Equipped with common-sense knowledge and reasoning ability, these models offer the\npotential to support human-like decision-making and more intelligent driving policies in dynamic\ntraffic environments (Yang et al., 2023; Hadi et al., 2024).\n∗Fan Ding and Fengze Yang contributed equally as co-second authors.\n†Corresponding Author\n1\narXiv:2506.02580v2  [cs.AI]  2 Oct 2025\n"
+      }
+    },
+    {
+      "id": "p105-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "Cooperative perception for 3d object detection in driving scenarios using infrastructure sensors",
+      "title": "Cooperative perception for 3d object detection in driving scenarios using infrastructure sensors",
+      "authors": "Eduardo Arnold, Mehrdad Dianati, Robert de Temple, and Saber Fallah.",
+      "year": 2020,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 23(3):1852–1864",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Eduardo Arnold, Mehrdad Dianati, Robert de Temple, and Saber Fallah. Cooperative perception for 3d object detection in driving scenarios using infrastructure sensors. IEEE Transactions on Intelligent Transportation Systems, 23(3):1852–1864, 2020. 2"
+      }
+    },
+    {
+      "id": "p105-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "Cooper",
+      "title": "Cooper: Cooperative perception for connected autonomous vehicles based on 3d point clouds",
+      "authors": "Qi Chen, Sihai Tang, Qing Yang, and Song Fu.",
+      "year": 2019,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Qi Chen, Sihai Tang, Qing Yang, and Song Fu. Cooper: Cooperative perception for connected autonomous vehicles based on 3d point clouds. In 2019 IEEE 39th International Conference on Distributed Computing Systems (ICDCS), pp. 514–524. IEEE, 2019. 2"
+      }
+    },
+    {
+      "id": "p105-ref-5",
+      "role": "cited",
+      "group": "foundation",
+      "label": "V2v-llm",
+      "title": "V2v-llm: Vehicle-to-vehicle cooperative autonomous driving with multi-modal large language models",
+      "authors": "Hsu-kuang Chiu, Ryo Hachiuma, Chien-Yi Wang, Stephen F Smith, Yu-Chiang Frank Wang, and Min-Hung Chen.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.09980",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Hsu-kuang Chiu, Ryo Hachiuma, Chien-Yi Wang, Stephen F Smith, Yu-Chiang Frank Wang, and Min-Hung Chen. V2v-llm: Vehicle-to-vehicle cooperative autonomous driving with multi-modal large language models. arXiv preprint arXiv:2502.09980, 2025. 2"
+      }
+    },
+    {
+      "id": "p105-ref-6",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on multimodal large language models for autonomous driving",
+      "title": "A survey on multimodal large language models for autonomous driving",
+      "authors": "Can Cui, Yunsheng Ma, Xu Cao, Wenqian Ye, Yang Zhou, Kaizhao Liang, Jintai Chen, Juanwu Lu, Zichong Yang, Kuei-Da Liao, et al.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Can Cui, Yunsheng Ma, Xu Cao, Wenqian Ye, Yang Zhou, Kaizhao Liang, Jintai Chen, Juanwu Lu, Zichong Yang, Kuei-Da Liao, et al. A survey on multimodal large language models for autonomous driving. In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, pp. 958–979, 2024. 3"
+      }
+    },
+    {
+      "id": "p105-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Coopernaut",
+      "title": "Coopernaut: End-to-end driving with cooperative perception for networked vehicles",
+      "authors": "Jiaxun Cui, Hang Qiu, Dian Chen, Peter Stone, and Yuke Zhu.",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jiaxun Cui, Hang Qiu, Dian Chen, Peter Stone, and Yuke Zhu. Coopernaut: End-to-end driving with cooperative perception for networked vehicles. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 17252–17262, 2022. 7"
+      }
+    },
+    {
+      "id": "p105-ref-8",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on rag meeting llms",
+      "title": "A survey on rag meeting llms: Towards retrieval-augmented large language models",
+      "authors": "Wenqi Fan, Yujuan Ding, Liangbo Ning, Shijie Wang, Hengyun Li, Dawei Yin, Tat-Seng Chua, and Qing Li.",
+      "year": 2024,
+      "venue": "In Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Wenqi Fan, Yujuan Ding, Liangbo Ning, Shijie Wang, Hengyun Li, Dawei Yin, Tat-Seng Chua, and Qing Li. A survey on rag meeting llms: Towards retrieval-augmented large language models. In Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, pp. 6491–6501, 2024. 3"
+      }
+    },
+    {
+      "id": "p105-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Langcoop",
+      "title": "Langcoop: Collaborative driving with language",
+      "authors": "Xiangbo Gao, Yuheng Wu, Rujia Wang, Chenxi Liu, Yang Zhou, and Zhengzhong Tu.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.13406",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiangbo Gao, Yuheng Wu, Rujia Wang, Chenxi Liu, Yang Zhou, and Zhengzhong Tu. Langcoop: Collaborative driving with language. arXiv preprint arXiv:2504.13406, 2025a. 2"
+      }
+    },
+    {
+      "id": "p105-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "Stamp",
+      "title": "Stamp: Scalable task and model-agnostic collaborative perception",
+      "authors": "Xiangbo Gao, Runsheng Xu, Jiachen Li, Ziran Wang, Zhiwen Fan, and Zhengzhong Tu.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2501.18616",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiangbo Gao, Runsheng Xu, Jiachen Li, Ziran Wang, Zhiwen Fan, and Zhengzhong Tu. Stamp: Scalable task and model-agnostic collaborative perception. arXiv preprint arXiv:2501.18616, 2025b. 2"
+      }
+    },
+    {
+      "id": "p105-ref-11",
+      "role": "cited",
+      "group": "data",
+      "label": "Drivemllm",
+      "title": "Drivemllm: A benchmark for spatial understanding with multimodal large language models in autonomous driving",
+      "authors": "Xianda Guo, Ruijun Zhang, Yiqun Duan, Yuhang He, Chenming Zhang, Shuai Liu, and Long Chen.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.13112",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xianda Guo, Ruijun Zhang, Yiqun Duan, Yuhang He, Chenming Zhang, Shuai Liu, and Long Chen. Drivemllm: A benchmark for spatial understanding with multimodal large language models in autonomous driving. arXiv preprint arXiv:2411.13112, 2024. 3"
+      }
+    },
+    {
+      "id": "p105-ref-12",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Large language models",
+      "title": "Large language models: a comprehensive survey of its applications, challenges, limitations, and future prospects",
+      "authors": "Muhammad Usman Hadi, Qasem Al Tashi, Abbas Shah, Rizwan Qureshi, Amgad Muneer, Muhammad Irfan, Anas Zafar, Muhammad Bilal Shaikh, Naveed Akhtar, Jia Wu, et al.",
+      "year": 2024,
+      "venue": "Authorea Preprints",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Muhammad Usman Hadi, Qasem Al Tashi, Abbas Shah, Rizwan Qureshi, Amgad Muneer, Muhammad Irfan, Anas Zafar, Muhammad Bilal Shaikh, Naveed Akhtar, Jia Wu, et al. Large language models: a comprehensive survey of its applications, challenges, limitations, and future prospects. Authorea Preprints, 2024. 1"
+      }
+    },
+    {
+      "id": "p105-ref-13",
+      "role": "cited",
+      "group": "data",
+      "label": "Collaborative perception in autonomous driving",
+      "title": "Collaborative perception in autonomous driving: Methods, datasets, and challenges",
+      "authors": "Yushan Han, Hui Zhang, Huifang Li, Yi Jin, Congyan Lang, and Yidong Li.",
+      "year": 2023,
+      "venue": "IEEE Intelligent Transportation Systems Magazine",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yushan Han, Hui Zhang, Huifang Li, Yi Jin, Congyan Lang, and Yidong Li. Collaborative perception in autonomous driving: Methods, datasets, and challenges. IEEE Intelligent Transportation Systems Magazine, 2023. 2"
+      }
+    },
+    {
+      "id": "p105-ref-14",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on hallucination in large language models",
+      "title": "A survey on hallucination in large language models: Principles, taxonomy, challenges, and open questions",
+      "authors": "Lei Huang, Weijiang Yu, Weitao Ma, Weihong Zhong, Zhangyin Feng, Haotian Wang, Qianglong Chen, Weihua Peng, Xiaocheng Feng, Bing Qin, et al.",
+      "year": 2025,
+      "venue": "ACM Transactions on Information Systems, 43(2):1–55",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Lei Huang, Weijiang Yu, Weitao Ma, Weihong Zhong, Zhangyin Feng, Haotian Wang, Qianglong Chen, Weihua Peng, Xiaocheng Feng, Bing Qin, et al. A survey on hallucination in large language models: Principles, taxonomy, challenges, and open questions. ACM Transactions on Information Systems, 43(2):1–55, 2025. 2 A survey. arXiv preprint"
+      }
+    },
+    {
+      "id": "p105-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "V2x cooperative perception for autonomous driving",
+      "title": "V2x cooperative perception for autonomous driving: Recent advances and challenges",
+      "authors": "Tao Huang, Jianan Liu, Xi Zhou, Dinh C Nguyen, Mostafa Rahimi Azghadi, Yuxuan Xia, Qing- Long Han, and Sumei Sun.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.03525",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Tao Huang, Jianan Liu, Xi Zhou, Dinh C Nguyen, Mostafa Rahimi Azghadi, Yuxuan Xia, Qing- Long Han, and Sumei Sun. V2x cooperative perception for autonomous driving: Recent advances and challenges. arXiv preprint arXiv:2310.03525, 2023. 1, 2, 5"
+      }
+    },
+    {
+      "id": "p105-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "An overview of sensors in autonomous vehicles",
+      "title": "An overview of sensors in autonomous vehicles",
+      "authors": "Henry Alexander Ignatious, Manzoor Khan, et al.",
+      "year": 2022,
+      "venue": "Procedia Computer Science, 198:736–741",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Henry Alexander Ignatious, Manzoor Khan, et al. An overview of sensors in autonomous vehicles. Procedia Computer Science, 198:736–741, 2022. 1"
+      }
+    },
+    {
+      "id": "p105-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards knowledge-driven autonomous driving",
+      "title": "Towards knowledge-driven autonomous driving",
+      "authors": "Xin Li, Yeqi Bai, Pinlong Cai, Licheng Wen, Daocheng Fu, Bo Zhang, Xuemeng Yang, Xinyu Cai, Tao Ma, Jianfei Guo, et al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.04316",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Xin Li, Yeqi Bai, Pinlong Cai, Licheng Wen, Daocheng Fu, Bo Zhang, Xuemeng Yang, Xinyu Cai, Tao Ma, Jianfei Guo, et al. Towards knowledge-driven autonomous driving. arXiv preprint arXiv:2312.04316, 2023. 3"
+      }
+    },
+    {
+      "id": "p105-ref-18",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Towards vehicle-to-everything autonomous driving",
+      "title": "Towards vehicle-to-everything autonomous driving: A survey on collaborative perception",
+      "authors": "Si Liu, Chen Gao, Yuan Chen, Xingyu Peng, Xianghao Kong, Kun Wang, Runsheng Xu, Wentao Jiang, Hao Xiang, Jiaqi Ma, et al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2308.16714",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Si Liu, Chen Gao, Yuan Chen, Xingyu Peng, Xianghao Kong, Kun Wang, Runsheng Xu, Wentao Jiang, Hao Xiang, Jiaqi Ma, et al. Towards vehicle-to-everything autonomous driving: A survey on collaborative perception. arXiv preprint arXiv:2308.16714, 2023. 2"
+      }
+    },
+    {
+      "id": "p105-ref-20",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Pkrd-cot",
+      "title": "Pkrd-cot: A unified chain-of-thought prompting for multi-modal large language models in autonomous driving",
+      "authors": "Xuewen Luo, Fan Ding, Yinsheng Song, Xiaofeng Zhang, and Junnyong Loo.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.02025",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Xuewen Luo, Fan Ding, Yinsheng Song, Xiaofeng Zhang, and Junnyong Loo. Pkrd-cot: A unified chain-of-thought prompting for multi-modal large language models in autonomous driving. arXiv preprint arXiv:2412.02025, 2024. 3"
+      }
+    },
+    {
+      "id": "p105-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Senserag",
+      "title": "Senserag: Constructing environmental knowledge bases with proactive querying for llm-based autonomous driving",
+      "authors": "Xuewen Luo, Chenxi Liu, Fan Ding, Fengze Yang, Yang Zhou, Junnyong Loo, and Hwa Hui Tew.",
+      "year": 2025,
+      "venue": "In Proceedings of the Winter Conference on Applications of Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Xuewen Luo, Chenxi Liu, Fan Ding, Fengze Yang, Yang Zhou, Junnyong Loo, and Hwa Hui Tew. Senserag: Constructing environmental knowledge bases with proactive querying for llm-based autonomous driving. In Proceedings of the Winter Conference on Applications of Computer Vision, pp. 989–996, 2025. 3"
+      }
+    },
+    {
+      "id": "p105-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Vision-based semantic segmentation in scene understanding for autonomous driving",
+      "title": "Vision-based semantic segmentation in scene understanding for autonomous driving: Recent achievements, challenges, and outlooks",
+      "authors": "Khan Muhammad, Tanveer Hussain, Hayat Ullah, Javier Del Ser, Mahdi Rezaei, Neeraj Kumar, Mohammad Hijji, Paolo Bellavista, and Victor Hugo C de Albuquerque.",
+      "year": 2022,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 23(12):22694–22715",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Khan Muhammad, Tanveer Hussain, Hayat Ullah, Javier Del Ser, Mahdi Rezaei, Neeraj Kumar, Mohammad Hijji, Paolo Bellavista, and Victor Hugo C de Albuquerque. Vision-based semantic segmentation in scene understanding for autonomous driving: Recent achievements, challenges, and outlooks. IEEE Transactions on Intelligent Transportation Systems, 23(12):22694–22715, 2022. 4"
+      }
+    },
+    {
+      "id": "p105-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Set-membership estimation in shared situational awareness for automated vehicles in occluded scenari",
+      "title": "Set-membership estimation in shared situational awareness for automated vehicles in occluded scenarios",
+      "authors": "Vandana Narri, Amr Alanwar, Jonas M˚artensson, Christoffer Nor´en, Laura Dal Col, and Karl Henrik Johansson.",
+      "year": 2021,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Vandana Narri, Amr Alanwar, Jonas M˚artensson, Christoffer Nor´en, Laura Dal Col, and Karl Henrik Johansson. Set-membership estimation in shared situational awareness for automated vehicles in occluded scenarios. In 2021 IEEE Intelligent Vehicles Symposium (IV), pp. 385–392. IEEE, 2021."
+      }
+    },
+    {
+      "id": "p105-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Probing multimodal llms as world models for driving",
+      "title": "Probing multimodal llms as world models for driving",
+      "authors": "Shiva Sreeram, Tsun-Hsuan Wang, Alaa Maalouf, Guy Rosman, Sertac Karaman, and Daniela Rus.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.05956",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Shiva Sreeram, Tsun-Hsuan Wang, Alaa Maalouf, Guy Rosman, Sertac Karaman, and Daniela Rus. Probing multimodal llms as world models for driving. arXiv preprint arXiv:2405.05956, 2024. 2"
+      }
+    },
+    {
+      "id": "p105-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "V2vnet",
+      "title": "V2vnet: Vehicle-to-vehicle communication for joint perception and prediction",
+      "authors": "Tsun-Hsuan Wang, Sivabalan Manivasagam, Ming Liang, Bin Yang, Wenyuan Zeng, and Raquel Urtasun.",
+      "year": 2020,
+      "venue": "Computer vision–ECCV",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Tsun-Hsuan Wang, Sivabalan Manivasagam, Ming Liang, Bin Yang, Wenyuan Zeng, and Raquel Urtasun. V2vnet: Vehicle-to-vehicle communication for joint perception and prediction. Computer vision–ECCV 2020: 16th European conference, Glasgow, UK, August 23–28, 2020, proceedings, part II 16, pp. 605–621. Springer, 2020. 2, 7 and Zhengzhong Tu. Cocmt: In"
+      }
+    },
+    {
+      "id": "p105-ref-30",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Chain-of-thought prompting elicits reasoning in large language models",
+      "title": "Chain-of-thought prompting elicits reasoning in large language models",
+      "authors": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al.",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:24824–24837",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. Advances in neural information processing systems, 35:24824–24837, 2022. 4"
+      }
+    },
+    {
+      "id": "p105-ref-31",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Dilu",
+      "title": "Dilu: A knowledge-driven approach to autonomous driving with large language models",
+      "authors": "Licheng Wen, Daocheng Fu, Xin Li, Xinyu Cai, Tao Ma, Pinlong Cai, Min Dou, Botian Shi, Liang He, and Yu Qiao.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.16292",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Licheng Wen, Daocheng Fu, Xin Li, Xinyu Cai, Tao Ma, Pinlong Cai, Min Dou, Botian Shi, Liang He, and Yu Qiao. Dilu: A knowledge-driven approach to autonomous driving with large language models. arXiv preprint arXiv:2309.16292, 2023. 1"
+      }
+    },
+    {
+      "id": "p105-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Overcoming occlusions",
+      "title": "Overcoming occlusions: Perception task-oriented information sharing in connected and autonomous vehicles",
+      "authors": "Zhu Xiao, Jinmei Shu, Hongbo Jiang, Geyong Min, Hongyang Chen, and Zhu Han.",
+      "year": 2023,
+      "venue": "IEEE Network, 37(4):224–229",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Zhu Xiao, Jinmei Shu, Hongbo Jiang, Geyong Min, Hongyang Chen, and Zhu Han. Overcoming occlusions: Perception task-oriented information sharing in connected and autonomous vehicles. IEEE Network, 37(4):224–229, 2023. 2"
+      }
+    },
+    {
+      "id": "p105-ref-33",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Openemma",
+      "title": "Openemma: Open-source multimodal model for end-to-end autonomous driving",
+      "authors": "Shuo Xing, Chengyuan Qian, Yuping Wang, Hongyuan Hua, Kexin Tian, Yang Zhou, and Zhengzhong Tu.",
+      "year": 2025,
+      "venue": "In Proceedings of the Winter Conference on Applications of Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Shuo Xing, Chengyuan Qian, Yuping Wang, Hongyuan Hua, Kexin Tian, Yang Zhou, and Zhengzhong Tu. Openemma: Open-source multimodal model for end-to-end autonomous driving. In Proceedings of the Winter Conference on Applications of Computer Vision, pp. 1001–1009, 2025. 7"
+      }
+    },
+    {
+      "id": "p105-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "vit",
+      "title": "vit: Vehicle-to-everything cooperative perception with vision transformer",
+      "authors": "Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-Hsuan Yang, and Jiaqi Ma.",
+      "year": 2022,
+      "venue": "In Computer Vision – ECCV",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-Hsuan Yang, and Jiaqi Ma. vit: Vehicle-to-everything cooperative perception with vision transformer. In Computer Vision – ECCV 2022, 2022. 2"
+      }
+    },
+    {
+      "id": "p105-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Comfort-based trajectory and velocity planning for autonomous vehicles",
+      "title": "Comfort-based trajectory and velocity planning for autonomous vehicles",
+      "authors": "Fan Yan, Xiangjun Wang, Lianbo Zhang, and Yan Chen.",
+      "year": 2021,
+      "venue": "International Journal of Automotive Technology, 22(5):1369– 1380",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Fan Yan, Xiangjun Wang, Lianbo Zhang, and Yan Chen. Comfort-based trajectory and velocity planning for autonomous vehicles. International Journal of Automotive Technology, 22(5):1369– 1380, 2021. 9"
+      }
+    },
+    {
+      "id": "p105-ref-36",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Autonomous driving under v2x environment",
+      "title": "Autonomous driving under v2x environment: state-of-the-art survey and challenges",
+      "authors": "Xun Yang, Yunyang Shi, Jiping Xing, and Zhiyuan Liu.",
+      "year": 2022,
+      "venue": "Intelligent Transportation Infrastructure, 1:liac020",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Xun Yang, Yunyang Shi, Jiping Xing, and Zhiyuan Liu. Autonomous driving under v2x environment: state-of-the-art survey and challenges. Intelligent Transportation Infrastructure, 1:liac020, 2022. 2"
+      }
+    },
+    {
+      "id": "p105-ref-37",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llm4drive",
+      "title": "Llm4drive: A survey of large language models for autonomous driving",
+      "authors": "Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.01043",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan. Llm4drive: A survey of large language models for autonomous driving. arXiv preprint arXiv:2311.01043, 2023. 1, 3"
+      }
+    },
+    {
+      "id": "p105-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Lidar-based end-to-end temporal perception for vehicle-infrastructure cooperation",
+      "title": "Lidar-based end-to-end temporal perception for vehicle-infrastructure cooperation",
+      "authors": "Zhenwei Yang, Jilei Mao, Wenxian Yang, Yibo Ai, Yu Kong, Haibao Yu, and Weidong Zhang.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.14927",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Zhenwei Yang, Jilei Mao, Wenxian Yang, Yibo Ai, Yu Kong, Haibao Yu, and Weidong Zhang. Lidar-based end-to-end temporal perception for vehicle-infrastructure cooperation. arXiv preprint arXiv:2411.14927, 2024. 2"
+      }
+    },
+    {
+      "id": "p105-ref-39",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "A survey of security and privacy issues in v2x communication systems",
+      "title": "A survey of security and privacy issues in v2x communication systems",
+      "authors": "Takahito Yoshizawa, Dave Singel´ee, Jan Tobias Muehlberg, Stephane Delbruel, Amir Taherkordi, Danny Hughes, and Bart Preneel.",
+      "year": 2023,
+      "venue": "ACM Computing Surveys, 55(9):1–36",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Takahito Yoshizawa, Dave Singel´ee, Jan Tobias Muehlberg, Stephane Delbruel, Amir Taherkordi, Danny Hughes, and Bart Preneel. A survey of security and privacy issues in v2x communication systems. ACM Computing Surveys, 55(9):1–36, 2023. 1"
+      }
+    },
+    {
+      "id": "p105-ref-40",
+      "role": "cited",
+      "group": "foundation",
+      "label": "V2x-vlm",
+      "title": "V2x-vlm: End-to-end v2x cooperative autonomous driving through large visionlanguage models",
+      "authors": "Junwei You, Haotian Shi, Zhuoyu Jiang, Zilin Huang, Rui Gan, Keshu Wu, Xi Cheng, Xiaopeng Li, and Bin Ran.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.09251",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Junwei You, Haotian Shi, Zhuoyu Jiang, Zilin Huang, Rui Gan, Keshu Wu, Xi Cheng, Xiaopeng Li, and Bin Ran. V2x-vlm: End-to-end v2x cooperative autonomous driving through large visionlanguage models. arXiv preprint arXiv:2408.09251, 2024. 7"
+      }
+    },
+    {
+      "id": "p105-ref-41",
+      "role": "cited",
+      "group": "data",
+      "label": "V2x-seq",
+      "title": "V2x-seq: A large-scale sequential dataset for vehicleinfrastructure cooperative perception and forecasting",
+      "authors": "Haibao Yu, Wenxian Yang, Hongzhi Ruan, Zhenwei Yang, Yingjuan Tang, Xu Gao, Xin Hao, Yifeng Shi, Yifeng Pan, Ning Sun, et al.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Haibao Yu, Wenxian Yang, Hongzhi Ruan, Zhenwei Yang, Yingjuan Tang, Xu Gao, Xin Hao, Yifeng Shi, Yifeng Pan, Ning Sun, et al. V2x-seq: A large-scale sequential dataset for vehicleinfrastructure cooperative perception and forecasting. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 5486–5495, 2023. 6"
+      }
+    },
+    {
+      "id": "p105-ref-42",
+      "role": "cited",
+      "group": "method",
+      "label": "Endto-end autonomous driving through v2x cooperation",
+      "title": "Endto-end autonomous driving through v2x cooperation",
+      "authors": "Haibao Yu, Wenxian Yang, Jiaru Zhong, Zhenwei Yang, Siqi Fan, Ping Luo, and Zaiqing Nie.",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence, volume 39",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Haibao Yu, Wenxian Yang, Jiaru Zhong, Zhenwei Yang, Siqi Fan, Ping Luo, and Zaiqing Nie. Endto-end autonomous driving through v2x cooperation. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 39, pp. 9598–9606, 2025. 7"
+      }
+    },
+    {
+      "id": "p105-ref-43",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Rag-guided large language models for visual spatial description with adaptive hallucination correcto",
+      "title": "Rag-guided large language models for visual spatial description with adaptive hallucination corrector",
+      "authors": "Jun Yu, Yunxiang Zhang, Zerui Zhang, Zhao Yang, Gongpeng Zhao, Fengzhao Sun, Fanrui Zhang, Qingsong Liu, Jianqing Sun, Jiaen Liang, et al.",
+      "year": 2024,
+      "venue": "In Proceedings of the 32nd ACM International Conference on Multimedia",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Jun Yu, Yunxiang Zhang, Zerui Zhang, Zhao Yang, Gongpeng Zhao, Fengzhao Sun, Fanrui Zhang, Qingsong Liu, Jianqing Sun, Jiaen Liang, et al. Rag-guided large language models for visual spatial description with adaptive hallucination corrector. In Proceedings of the 32nd ACM International Conference on Multimedia, pp. 11407–11413, 2024. 3"
+      }
+    },
+    {
+      "id": "p105-ref-44",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Rag-driver",
+      "title": "Rag-driver: Generalisable driving explanations with retrieval-augmented in-context learning in multi-modal large language model",
+      "authors": "Jianhao Yuan, Shuyang Sun, Daniel Omeiza, Bo Zhao, Paul Newman, Lars Kunze, and Matthew Gadd.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.10828",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Jianhao Yuan, Shuyang Sun, Daniel Omeiza, Bo Zhao, Paul Newman, Lars Kunze, and Matthew Gadd. Rag-driver: Generalisable driving explanations with retrieval-augmented in-context learning in multi-modal large language model. arXiv preprint arXiv:2402.10828, 2024. 3 V2x-"
+      }
+    },
+    {
+      "id": "p105-ref-45",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Vehicle-to-everything (v2x) in the autonomous vehicles domain–a technical review of communication, s",
+      "title": "Vehicle-to-everything (v2x) in the autonomous vehicles domain–a technical review of communication, sensor, and ai technologies for road user safety",
+      "authors": "Syed Adnan Yusuf, Arshad Khan, and Riad Souissi.",
+      "year": 2024,
+      "venue": "Transportation Research Interdisciplinary Perspectives, 23:100980",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14
+        ],
+        "reference": "Syed Adnan Yusuf, Arshad Khan, and Riad Souissi. Vehicle-to-everything (v2x) in the autonomous vehicles domain–a technical review of communication, sensor, and ai technologies for road user safety. Transportation Research Interdisciplinary Perspectives, 23:100980, 2024. 1"
+      }
+    },
+    {
+      "id": "p105-ref-46",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Will large language models be a panacea to autonomous driving?",
+      "title": "Will large language models be a panacea to autonomous driving?",
+      "authors": "Yuxuan Zhu, Shiyi Wang, Wenqing Zhong, Nianchen Shen, Yunqi Li, Siqi Wang, Zhiheng Li, Cathy Wu, Zhengbing He, and Li Li.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.14165",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          14,
+          15
+        ],
+        "reference": "Yuxuan Zhu, Shiyi Wang, Wenqing Zhong, Nianchen Shen, Yunqi Li, Siqi Wang, Zhiheng Li, Cathy Wu, Zhengbing He, and Li Li. Will large language models be a panacea to autonomous driving? arXiv preprint arXiv:2409.14165, 2024. 3 A"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入39条可定位引用。抽取候选46条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 39
+  }
+}

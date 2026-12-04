@@ -1,0 +1,63 @@
+## Task
+Given a conversation of multiple cars negotiating to reach consensus, classify each vehicle’s speed
+change into [STOP, SLOWER, KEEP, FASTER] and output the result as a string in format: {’id’: car_id, ’
+speed’: category}.
+
+## Classification rules
+- STOP: Come to a complete stop.
+- SLOWER: Decrease speed.
+- KEEP: Maintain current speed.
+- FASTER: Increase speed.
+
+## Additional rules:
+- If a car request others to yield, it should go faster
+- If a car yield to others, it should stop
+
+## Input conversation:
+{conv}
+Your task is to analyze the given conversations for each vehicle and output the classification as a
+string in the specified format. DO NOT output other content other than the required actions. Ensure the
+ output matches the required structure exactly.
+
+## Output example:
+{"0": {"speed": "STOP"}, "1":{"speed": "SLOWER"}, "2":{"speed": "SLOWER"}...}
+
+                                            Listing 3. LLM negotiation prompt - sum actions
+
+
+
+
+
+Task Description:
+Please analyze the following conversation and determine whether the characters have reached a consensus
+ in the given scenario. Your response should include two parts: the first part is a brief explanation
+of whether a consensus was reached; the second part is a score indicating the degree of consensus,
+ranging from 0 to 100, where 0 means no consensus at all, and 100 means complete consensus.
+
+Scoring Criteria:
+0-20: There are significant disagreements with almost no common ground.
+21-40: While there are some disagreements, there are one or two points where both parties can accept
+each other’s views.
+41-60: There is a moderate level of compromise and understanding on most discussed topics, but
+important disagreements remain unresolved.
+61-80: Consensus has been reached on most issues, with only minor differences of opinion on a few
+details.
+81-100: Almost all issues have been agreed upon by all parties, with only negligible objections
+remaining.
+
+Scenario: On the road, multiple cars may have driving conflicts now. They negotiate with each other to
+avoid conflict.
+Conversation:
+{conv}
+
+Your output format:
+Short analysis: very short sentence to sum the consensus situation of the conversation.
+Consensus score: int
+
+                                    Listing 4. LLM negotiation prompt - consensus score evaluation
+
+
+
+
+
+                                                 5

@@ -1,0 +1,1143 @@
+{
+  "paperId": "p19",
+  "title": "RecEdit-Drive: 3D Reconstruction-Guided Spatiotemporal Video Editing for Autonomous Driving Scenes",
+  "titleZh": "RecEdit-Drive：三维重建引导的自动驾驶场景时空视频编辑",
+  "authors": "Yipeng Wu, Xin Wang, Chenghan Yang, Chong Wang, Dongdong Wu, Wanchao Su, Hengshuang Zhao, Wei Feng, Kairui Yang, Di Lin",
+  "venue": "CVPR 2026",
+  "absUrl": "https://openaccess.thecvf.com/content/CVPR2026/html/Wu_RecEdit-Drive_3D_Reconstruction-Guided_Spatiotemporal_Video_Editing_for_Autonomous_Driving_Scenes_CVPR_2026_paper.html",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p19",
+      "role": "center",
+      "label": "RecEdit-Drive",
+      "title": "RecEdit-Drive: 3D Reconstruction-Guided Spatiotemporal Video Editing for Autonomous Driving Scenes",
+      "authors": "Yipeng Wu, Xin Wang, Chenghan Yang, Chong Wang, Dongdong Wu, Wanchao Su, Hengshuang Zhao, Wei Feng, Kairui Yang, Di Lin",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p19",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "RecEdit-Drive:3D Reconstruction-Guided Spatiotemporal Video Editing for\nAutonomous Driving Scenes\nYipeng Wu1,†\nXin Wang2,†\nChenghan Yang1\nChong Wang3\nDongdong Wu4\nWanchao Su5\nHengshuang Zhao6\nWei Feng1\nKairui Yang1,B\nDi Lin1,B\n1Tianjin University\n2The Hong Kong Polytechnic University\n3University of Science and Technology of China\n4China Fire and Rescue Institute\n5Monash University\n6The University of Hong Kong\nAbstract\nHigh-quality video editing and processing are crucial in do-\nmains such as filmmaking and autonomous driving, where\naccurate visual refinement and data preparation are essen-\ntial.\nHowever, it is challenging to achieve precise con-\ntrol over dynamic objects while maintaining spatiotempo-\nral consistency. Current approaches typically utilize text\nprompts or 2D structural priors for video editing to en-\nsure consistency, yet they struggle to effectively constrain\nthe spatial variations of dynamic 3D objects. In this paper,\nwe introduce RecEdit-Drive, a framework that integrates\nSpatial Feature Warping and Spatiotemporal Collabora-\ntive Modeling to effectively control 3D object variations\nand enhance video consistency. The spatial feature warp-\ning enhances precise control over the edited foreground\n3D objects, enhancing spatial consistency in the gener-\nated videos; and the spatiotemporal collaborative model-\ning seamlessly integrates edited foreground objects into the\nbackground, yielding realistic and consistent edited videos.\nBesides, we design an inference strategy to reconstruct\nan accurate background structure through noise manipu-\nlation, providing a reliable reference for foreground in-\nstance editing at early denoising stages. We perform ex-\ntensive qualitative and quantitative comparisons regard-\ning general video editing and downstream tasks on the\npublic datasets, demonstrating the state-of-the-art perfor-\nmance of our proposed method. Our code is available at\nhttps://github.com/TJU-IDVLab/RecEdit-Drive\n1. Introduction\nVideo editing has long been critical to visual storytelling,\nand its importance now extends to emerging domains such\nas autonomous driving, where videos serve as critical data\nsources. In this setting, real-world driving videos typically\n† Co-first authors.\nB Corresponding authors.\ncontain multiple foreground instances, posing challenges\nfor achieving the contextual and temporal coherence re-\nquired for high-quality video editing. Modern AI-driven\nvideo editing aims to modify static or dynamic foreground\nobjects under various conditions – including text prompts,\nreferenced image, and layout – to enrich video diversity\nand generate challenging exemplars for downstream tasks\nsuch as 3D object detection [6, 36, 49] and BEV segmenta-\ntion [23, 40, 66].\nLatent Diffusion Models (LDMs) [43] have promoted\nprogress in controllable content generation, serving as a\nfoundational generative model for recent video editing\nmethods. Recent LDM-based approaches [8, 18, 25] typ-\nically utilize text prompts to replace foreground objects\nor perform style transfer. Such methods generate reason-\nable editing results for static objects, but they struggle\nto edit dynamic foreground objects due to lack of inter-\nframe consistency. To address this limitation, some meth-\nods [4, 14, 55, 64] have attempted to enhance consistency in\nvideo editing by taking information from auxiliary modal-\nity, such as depth and sketches, as guiding conditions. How-\never, these 2D structural priors remain inadequate for cap-\nturing the complexities in spatial structures and motions of\ndynamic 3D objects, resulting in geometric instability or\nstructural drift in edited videos.\nTo enhance the spatial and contextual control, it is intu-\nitive to explore the fusion of generation and reconstruction\n[34, 35, 37, 48, 58, 62]. Some works [35, 37, 58] utilized\ngenerative priors in reconstruction procedure, enhancing the\ntexture and structure of reference images in video editing.\nHowever, such methods usually struggle in dynamic object\nediting due to the inadequate modeling of spatiotemporal\nconsistency. By leveraging the spatiotemporal modeling ca-\npability of diffusion models, recent works [34, 48, 62] take\n3D structural priors to guide generative diffusion models for\nenhancing spatiotemporal consistency in the editing of dy-\nnamic objects. However, they rely solely on 3D structural\ninformation obtained from a single view within a sequence\nof fixed view sequences for each video frame, which may\nThis CVPR paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n25415\n"
+      }
+    },
+    {
+      "id": "p19-ref-1",
+      "role": "cited",
+      "group": "data",
+      "label": "Stable video diffusion",
+      "title": "Stable video diffusion: Scaling latent video diffusion models to large datasets",
+      "authors": "Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi, Zion English, Vikram Voleti, Adam Letts, et al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.15127",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi, Zion English, Vikram Voleti, Adam Letts, et al. Stable video diffusion: Scaling latent video diffusion models to large datasets. arXiv preprint arXiv:2311.15127, 2023. 3"
+      }
+    },
+    {
+      "id": "p19-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Align your latents",
+      "title": "Align your latents: High-resolution video synthesis with latent diffusion models",
+      "authors": "Andreas Blattmann, Robin Rombach, Huan Ling, Tim Dockhorn, Seung Wook Kim, Sanja Fidler, and Karsten Kreis.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Andreas Blattmann, Robin Rombach, Huan Ling, Tim Dockhorn, Seung Wook Kim, Sanja Fidler, and Karsten Kreis. Align your latents: High-resolution video synthesis with latent diffusion models. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 22563–22575, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-3",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom.",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom. nuscenes: A multimodal dataset for autonomous driving. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 11621–11631, 2020. 5"
+      }
+    },
+    {
+      "id": "p19-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "Stablevideo",
+      "title": "Stablevideo: Text-driven consistency-aware diffusion video editing",
+      "authors": "Wenhao Chai, Xun Guo, Gaoang Wang, and Yan Lu.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Wenhao Chai, Xun Guo, Gaoang Wang, and Yan Lu. Stablevideo: Text-driven consistency-aware diffusion video editing. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 23040–23050, 2023. 1"
+      }
+    },
+    {
+      "id": "p19-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Geodrive",
+      "title": "Geodrive: 3d geometry-informed driving world model with precise action control",
+      "authors": "Anthony Chen, Wenzhao Zheng, Yida Wang, Xueyang Zhang, Kun Zhan, Peng Jia, Kurt Keutzer, and Shanghang Zhang.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.22421",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Anthony Chen, Wenzhao Zheng, Yida Wang, Xueyang Zhang, Kun Zhan, Peng Jia, Kurt Keutzer, and Shanghang Zhang. Geodrive: 3d geometry-informed driving world model with precise action control. arXiv preprint arXiv:2505.22421, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p19-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Focalformer3d",
+      "title": "Focalformer3d: focusing on hard instance for 3d object detection",
+      "authors": "Yilun Chen, Zhiding Yu, Yukang Chen, Shiyi Lan, Anima Anandkumar, Jiaya Jia, and Jose M Alvarez.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Yilun Chen, Zhiding Yu, Yukang Chen, Shiyi Lan, Anima Anandkumar, Jiaya Jia, and Jose M Alvarez. Focalformer3d: focusing on hard instance for 3d object detection. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 8394–8405, 2023. 1"
+      }
+    },
+    {
+      "id": "p19-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Slicedit",
+      "title": "Slicedit: Zeroshot video editing with text-to-image diffusion models using spatio-temporal slices",
+      "authors": "Nathaniel Cohen, Vladimir Kulikov, Matan Kleiner, Inbar Huberman-Spiegelglas, and Tomer Michaeli.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.12211",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Nathaniel Cohen, Vladimir Kulikov, Matan Kleiner, Inbar Huberman-Spiegelglas, and Tomer Michaeli. Slicedit: Zeroshot video editing with text-to-image diffusion models using spatio-temporal slices. arXiv preprint arXiv:2405.12211, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Videdit",
+      "title": "Videdit: Zero-shot and spatially aware text-driven video editing",
+      "authors": "Paul Couairon, Cl´ement Rambour, Jean-Emmanuel Haugeard, and Nicolas Thome.",
+      "year": 2023,
+      "venue": "Transactions on Machine Learning Research",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Paul Couairon, Cl´ement Rambour, Jean-Emmanuel Haugeard, and Nicolas Thome. Videdit: Zero-shot and spatially aware text-driven video editing. Transactions on Machine Learning Research, 2023. 1"
+      }
+    },
+    {
+      "id": "p19-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "4d gaussian videos with motion layering",
+      "title": "4d gaussian videos with motion layering",
+      "authors": "Pinxuan Dai, Peiquan Zhang, Zheng Dong, Ke Xu, Yifan Peng, Dandan Ding, Yujun Shen, Yin Yang, Xinguo Liu, Rynson W. H. Lau, and Weiwei Xu.",
+      "year": 2025,
+      "venue": "ACM Transactions on Graphics (TOG)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Pinxuan Dai, Peiquan Zhang, Zheng Dong, Ke Xu, Yifan Peng, Dandan Ding, Yujun Shen, Yin Yang, Xinguo Liu, Rynson W. H. Lau, and Weiwei Xu. 4d gaussian videos with motion layering. ACM Transactions on Graphics (TOG), 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "Cvsformer",
+      "title": "Cvsformer: Cross-view synthesis transformer for semantic scene completion",
+      "authors": "Haotian Dong, Enhui Ma, Lubo Wang, Miaohui Wang, Wuyuan Xie, Qing Guo, Ping Li, Lingyu Liang, Kairui Yang, and Di Lin.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Haotian Dong, Enhui Ma, Lubo Wang, Miaohui Wang, Wuyuan Xie, Qing Guo, Ping Li, Lingyu Liang, Kairui Yang, and Di Lin. Cvsformer: Cross-view synthesis transformer for semantic scene completion. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 8874– 8883, 2023. 3"
+      }
+    },
+    {
+      "id": "p19-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "Wanalpha",
+      "title": "Wanalpha: High-quality text-to-video generation with alpha channel",
+      "authors": "Haotian Dong, Wenjing Wang, Chen Li, and Di Lin.",
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Haotian Dong, Wenjing Wang, Chen Li, and Di Lin. Wanalpha: High-quality text-to-video generation with alpha channel. arXiv e-prints, pages arXiv–2509, 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Noisecontroller",
+      "title": "Noisecontroller: Towards consistent multi-view video generation via noise decomposition and collaboration",
+      "authors": "Haotian Dong, Xin Wang, Di Lin, Yipeng Wu, Qin Chen, Ruonan Liu, Kairui Yang, Ping Li, and Qing Guo.",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Haotian Dong, Xin Wang, Di Lin, Yipeng Wu, Qin Chen, Ruonan Liu, Kairui Yang, Ping Li, and Qing Guo. Noisecontroller: Towards consistent multi-view video generation via noise decomposition and collaboration. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 14443–14452, 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Gaussian surfel splatting for live human performance capture",
+      "title": "Gaussian surfel splatting for live human performance capture",
+      "authors": "Zheng Dong, Ke Xu, Yaoan Gao, Hujun Bao, Weiwei Xu, and Rynson W. H. Lau.",
+      "year": 2024,
+      "venue": "ACM TOG",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Zheng Dong, Ke Xu, Yaoan Gao, Hujun Bao, Weiwei Xu, and Rynson W. H. Lau. Gaussian surfel splatting for live human performance capture. ACM TOG, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "Structure and content-guided video synthesis with diffusion models",
+      "title": "Structure and content-guided video synthesis with diffusion models",
+      "authors": "Patrick Esser, Johnathan Chiu, Parmida Atighehchian, Jonathan Granskog, and Anastasis Germanidis.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Patrick Esser, Johnathan Chiu, Parmida Atighehchian, Jonathan Granskog, and Anastasis Germanidis. Structure and content-guided video synthesis with diffusion models. In Proceedings of the IEEE/CVF international conference on computer vision, pages 7346–7356, 2023. 1"
+      }
+    },
+    {
+      "id": "p19-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "Freesim",
+      "title": "Freesim: Toward free-viewpoint camera simulation in driving scenes",
+      "authors": "Lue Fan, Hao Zhang, Qitai Wang, Hongsheng Li, and Zhaoxiang Zhang.",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Lue Fan, Hao Zhang, Qitai Wang, Hongsheng Li, and Zhaoxiang Zhang. Freesim: Toward free-viewpoint camera simulation in driving scenes. In Proceedings of the Computer Vision and Pattern Recognition Conference, pages 12004– 12014, 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Ccedit",
+      "title": "Ccedit: Creative and controllable video editing via diffusion models",
+      "authors": "Ruoyu Feng, Wenming Weng, Yanhui Wang, Yuhui Yuan, Jianmin Bao, Chong Luo, Zhibo Chen, and Baining Guo.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Ruoyu Feng, Wenming Weng, Yanhui Wang, Yuhui Yuan, Jianmin Bao, Chong Luo, Zhibo Chen, and Baining Guo. Ccedit: Creative and controllable video editing via diffusion models. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 6712– 6722, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Magicdrive",
+      "title": "Magicdrive: Street view generation with diverse 3d geometry control",
+      "authors": "Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo Li, Dit-Yan Yeung, and Qiang Xu.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.02601",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo Li, Dit-Yan Yeung, and Qiang Xu. Magicdrive: Street view generation with diverse 3d geometry control. arXiv preprint arXiv:2310.02601, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-18",
+      "role": "cited",
+      "group": "method",
+      "label": "Tokenflow",
+      "title": "Tokenflow: Consistent diffusion features for consistent video editing",
+      "authors": "Michal Geyer, Omer Bar-Tal, Shai Bagon, and Tali Dekel.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.10373",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Michal Geyer, Omer Bar-Tal, Shai Bagon, and Tali Dekel. Tokenflow: Consistent diffusion features for consistent video editing. arXiv preprint arXiv:2307.10373, 2023. 1"
+      }
+    },
+    {
+      "id": "p19-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "Videoswap",
+      "title": "Videoswap: Customized video subject swapping with interactive semantic point correspondence",
+      "authors": "Yuchao Gu, Yipin Zhou, Bichen Wu, Licheng Yu, Jia-Wei Liu, Rui Zhao, Jay Zhangjie Wu, David Junhao Zhang, Mike Zheng Shou, and Kevin Tang.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Yuchao Gu, Yipin Zhou, Bichen Wu, Licheng Yu, Jia-Wei Liu, Rui Zhao, Jay Zhangjie Wu, David Junhao Zhang, Mike Zheng Shou, and Kevin Tang. Videoswap: Customized video subject swapping with interactive semantic point correspondence. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 7621– 7630, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "Ggs",
+      "title": "Ggs: Generalizable gaussian splatting for lane switching in autonomous driving",
+      "authors": "Huasong Han, Kaixuan Zhou, Xiaoxiao Long, Yusen Wang, and Chunxia Xiao.",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Huasong Han, Kaixuan Zhou, Xiaoxiao Long, Yusen Wang, and Chunxia Xiao. Ggs: Generalizable gaussian splatting for lane switching in autonomous driving. In Proceedings of the AAAI Conference on Artificial Intelligence, pages 3329– 3337, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p19-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Multiple view geometry in computer vision",
+      "title": "Multiple view geometry in computer vision",
+      "authors": "Richard Hartley and Andrew Zisserman.",
+      "year": 2003,
+      "venue": "Cambridge university press",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Richard Hartley and Andrew Zisserman. Multiple view geometry in computer vision. Cambridge university press, 2003. 4"
+      }
+    },
+    {
+      "id": "p19-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Fiery",
+      "title": "Fiery: Future instance prediction in bird’seye view from surround monocular cameras",
+      "authors": "Anthony Hu, Zak Murez, Nikhil Mohan, Sof´ıa Dudas, Jeffrey Hawke, Vijay Badrinarayanan, Roberto Cipolla, and Alex Kendall.",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[23] Anthony Hu, Zak Murez, Nikhil Mohan, Sof´ıa Dudas, Jeffrey Hawke, Vijay Badrinarayanan, Roberto Cipolla, and Alex Kendall. Fiery: Future instance prediction in bird’seye view from surround monocular cameras. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 15273–15282, 2021. 1"
+      }
+    },
+    {
+      "id": "p19-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Subjectdrive",
+      "title": "Subjectdrive: Scaling generative data in autonomous driving via subject control",
+      "authors": "Binyuan Huang, Yuqing Wen, Yucheng Zhao, Yaosi Hu, Yingfei Liu, Fan Jia, Weixin Mao, Tiancai Wang, Chi Zhang, Chang Wen Chen, et al.",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[24] Binyuan Huang, Yuqing Wen, Yucheng Zhao, Yaosi Hu, Yingfei Liu, Fan Jia, Weixin Mao, Tiancai Wang, Chi Zhang, Chang Wen Chen, et al. Subjectdrive: Scaling generative data in autonomous driving via subject control. In Proceedings of the AAAI Conference on Artificial Intelligence, pages 3617–3625, 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Ground-a-video",
+      "title": "Ground-a-video: Zeroshot grounded video editing using text-to-image diffusion models",
+      "authors": "Hyeonho Jeong and Jong Chul Ye.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.01107",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Hyeonho Jeong and Jong Chul Ye. Ground-a-video: Zeroshot grounded video editing using text-to-image diffusion models. arXiv preprint arXiv:2310.01107, 2023. 1"
+      }
+    },
+    {
+      "id": "p19-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Elucidating the design space of diffusion-based generative models",
+      "title": "Elucidating the design space of diffusion-based generative models",
+      "authors": "Tero Karras, Miika Aittala, Timo Aila, and Samuli Laine.",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:26565–26577",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Tero Karras, Miika Aittala, Timo Aila, and Samuli Laine. Elucidating the design space of diffusion-based generative models. Advances in neural information processing systems, 35:26565–26577, 2022. 3"
+      }
+    },
+    {
+      "id": "p19-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "3d gaussian splatting for real-time radiance field rendering",
+      "title": "3d gaussian splatting for real-time radiance field rendering",
+      "authors": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimk¨uhler, and George Drettakis.",
+      "year": 2023,
+      "venue": "ACM Transactions on Graphics (TOG), 42(4):139–1",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Bernhard Kerbl, Georgios Kopanas, Thomas Leimk¨uhler, and George Drettakis. 3d gaussian splatting for real-time radiance field rendering. ACM Transactions on Graphics (TOG), 42(4):139–1, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Text2video-zero",
+      "title": "Text2video-zero: Textto-image diffusion models are zero-shot video generators",
+      "authors": "Levon Khachatryan, Andranik Movsisyan, Vahram Tadevosyan, Roberto Henschel, Zhangyang Wang, Shant Navasardyan, and Humphrey Shi.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Levon Khachatryan, Andranik Movsisyan, Vahram Tadevosyan, Roberto Henschel, Zhangyang Wang, Shant Navasardyan, and Humphrey Shi. Text2video-zero: Textto-image diffusion models are zero-shot video generators. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 15954–15964, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Infusion",
+      "title": "Infusion: Inject and attention fusion for multi concept zero-shot text-based video editing",
+      "authors": "Anant Khandelwal.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Anant Khandelwal. Infusion: Inject and attention fusion for multi concept zero-shot text-based video editing. In Proceedings of the IEEE/CVF International Conference on Computer Vision, pages 3017–3026, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivingdiffusion",
+      "title": "Drivingdiffusion: layout-guided multi-view driving scenarios video generation with latent diffusion model",
+      "authors": "Xiaofan Li, Yifu Zhang, and Xiaoqing Ye.",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Xiaofan Li, Yifu Zhang, and Xiaoqing Ye. Drivingdiffusion: layout-guided multi-view driving scenarios video generation with latent diffusion model. In European Conference on Computer Vision, pages 469–485. Springer, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Sehdr",
+      "title": "Sehdr: Single-exposure hdr novel view synthesis via 3d gaussian bracketing",
+      "authors": "Yiyu Li, Haoyuan Wang, Ke Xu, Gerhard Petrus Hancke, and Rynson W. H. Lau.",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Yiyu Li, Haoyuan Wang, Ke Xu, Gerhard Petrus Hancke, and Rynson W. H. Lau. Sehdr: Single-exposure hdr novel view synthesis via 3d gaussian bracketing. In Proceedings of the IEEE/CVF International Conference on Computer Vision, 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-33",
+      "role": "cited",
+      "group": "method",
+      "label": "Driveeditor",
+      "title": "Driveeditor: A unified 3d information-guided framework for controllable object editing in driving scenes",
+      "authors": "Yiyuan Liang, Zhiying Yan, Liqun Chen, Jiahuan Zhou, Luxin Yan, Sheng Zhong, and Xu Zou.",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Yiyuan Liang, Zhiying Yan, Liqun Chen, Jiahuan Zhou, Luxin Yan, Sheng Zhong, and Xu Zou. Driveeditor: A unified 3d information-guided framework for controllable object editing in driving scenes. In Proceedings of the AAAI Conference on Artificial Intelligence, pages 5164– 5172, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p19-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Reconx",
+      "title": "Reconx: Reconstruct any scene from sparse views with video diffusion model",
+      "authors": "Fangfu Liu, Wenqiang Sun, Hanyang Wang, Yikai Wang, Haowen Sun, Junliang Ye, Jun Zhang, and Yueqi Duan.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.16767",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Fangfu Liu, Wenqiang Sun, Hanyang Wang, Yikai Wang, Haowen Sun, Junliang Ye, Jun Zhang, and Yueqi Duan. Reconx: Reconstruct any scene from sparse views with video diffusion model. arXiv preprint arXiv:2408.16767, 2024. 1"
+      }
+    },
+    {
+      "id": "p19-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Sketch3dve",
+      "title": "Sketch3dve: Sketch-based 3d-aware scene video editing",
+      "authors": "Feng-Lin Liu, Shi-Yang Li, Yan-Pei Cao, Hongbo Fu, and Lin Gao.",
+      "year": 2025,
+      "venue": "In Proceedings of the Special Interest Group on Computer Graphics and Interactive Techniques Conference Conference Papers",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Feng-Lin Liu, Shi-Yang Li, Yan-Pei Cao, Hongbo Fu, and Lin Gao. Sketch3dve: Sketch-based 3d-aware scene video editing. In Proceedings of the Special Interest Group on Computer Graphics and Interactive Techniques Conference Conference Papers, pages 1–12, 2025. 1"
+      }
+    },
+    {
+      "id": "p19-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Bevfusion",
+      "title": "Bevfusion: Multitask multi-sensor fusion with unified bird’s-eye view representation",
+      "authors": "Zhijian Liu, Haotian Tang, Alexander Amini, Xinyu Yang, Huizi Mao, Daniela Rus, and Song Han.",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2205.13542",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Zhijian Liu, Haotian Tang, Alexander Amini, Xinyu Yang, Huizi Mao, Daniela Rus, and Song Han. Bevfusion: Multitask multi-sensor fusion with unified bird’s-eye view representation. arXiv preprint arXiv:2205.13542, 2022. 1"
+      }
+    },
+    {
+      "id": "p19-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "3denhancer",
+      "title": "3denhancer: Consistent multi-view diffusion for 3d enhancement",
+      "authors": "Yihang Luo, Shangchen Zhou, Yushi Lan, Xingang Pan, and Chen Change Loy.",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Yihang Luo, Shangchen Zhou, Yushi Lan, Xingang Pan, and Chen Change Loy. 3denhancer: Consistent multi-view diffusion for 3d enhancement. In Proceedings of the Computer Vision and Pattern Recognition Conference, pages 16430– 16440, 2025. 1"
+      }
+    },
+    {
+      "id": "p19-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Latte",
+      "title": "Latte: Latent diffusion transformer for video generation",
+      "authors": "Xin Ma, Yaohui Wang, Gengyun Jia, Xinyuan Chen, Ziwei Liu, Yuan-Fang Li, Cunjian Chen, and Yu Qiao.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2401.03048",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Xin Ma, Yaohui Wang, Gengyun Jia, Xinyuan Chen, Ziwei Liu, Yuan-Fang Li, Cunjian Chen, and Yu Qiao. Latte: Latent diffusion transformer for video generation. arXiv preprint arXiv:2401.03048, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Nerf",
+      "title": "Nerf: Representing scenes as neural radiance fields for view synthesis",
+      "authors": "Ben Mildenhall, Pratul P Srinivasan, Matthew Tancik, Jonathan T Barron, Ravi Ramamoorthi, and Ren Ng.",
+      "year": 2021,
+      "venue": "Communications of the ACM, 65(1):99–106",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Ben Mildenhall, Pratul P Srinivasan, Matthew Tancik, Jonathan T Barron, Ravi Ramamoorthi, and Ren Ng. Nerf: Representing scenes as neural radiance fields for view synthesis. Communications of the ACM, 65(1):99–106, 2021."
+      }
+    },
+    {
+      "id": "p19-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Lift, splat, shoot",
+      "title": "Lift, splat, shoot: Encoding images from arbitrary camera rigs by implicitly unprojecting to 3d",
+      "authors": "Jonah Philion and Sanja Fidler.",
+      "year": 2020,
+      "venue": "In European conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Jonah Philion and Sanja Fidler. Lift, splat, shoot: Encoding images from arbitrary camera rigs by implicitly unprojecting to 3d. In European conference on computer vision, pages 194–210. Springer, 2020. 1"
+      }
+    },
+    {
+      "id": "p19-ref-41",
+      "role": "cited",
+      "group": "method",
+      "label": "Lush-nerf",
+      "title": "Lush-nerf: Lighting up and sharpening nerfs for lowlight scenes",
+      "authors": "Zefan Qu, Ke Xu, Gerhard Petrus Hancke, and Rynson WH Lau.",
+      "year": 2024,
+      "venue": "In Advances in Neural Information Processing Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Zefan Qu, Ke Xu, Gerhard Petrus Hancke, and Rynson WH Lau. Lush-nerf: Lighting up and sharpening nerfs for lowlight scenes. In Advances in Neural Information Processing Systems, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-42",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Learning transferable visual models from natural language supervision",
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al.",
+      "year": 2021,
+      "venue": "In International conference on machine learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning transferable visual models from natural language supervision. In International conference on machine learning, pages 8748–8763. PmLR, 2021. 3"
+      }
+    },
+    {
+      "id": "p19-ref-43",
+      "role": "cited",
+      "group": "method",
+      "label": "High-resolution image synthesis with latent diffusion models",
+      "title": "High-resolution image synthesis with latent diffusion models",
+      "authors": "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Bj¨orn Ommer.",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Bj¨orn Ommer. High-resolution image synthesis with latent diffusion models. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 10684–10695, 2022. 1"
+      }
+    },
+    {
+      "id": "p19-ref-44",
+      "role": "cited",
+      "group": "method",
+      "label": "Drag-a-video",
+      "title": "Drag-a-video: Non-rigid video editing with pointbased interaction",
+      "authors": "Yao Teng, Enze Xie, Yue Wu, Haoyu Han, Zhenguo Li, and Xihui Liu.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.02936",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[44] Yao Teng, Enze Xie, Yue Wu, Haoyu Han, Zhenguo Li, and Xihui Liu. Drag-a-video: Non-rigid video editing with pointbased interaction. arXiv preprint arXiv:2312.02936, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-45",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Towards accurate generative models of video",
+      "title": "Towards accurate generative models of video: A new metric & challenges",
+      "authors": "Thomas Unterthiner, Sjoerd Van Steenkiste, Karol Kurach, Raphael Marinier, Marcin Michalski, and Sylvain Gelly.",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1812.01717",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[45] Thomas Unterthiner, Sjoerd Van Steenkiste, Karol Kurach, Raphael Marinier, Marcin Michalski, and Sylvain Gelly. Towards accurate generative models of video: A new metric & challenges. arXiv preprint arXiv:1812.01717, 2018. 5"
+      }
+    },
+    {
+      "id": "p19-ref-46",
+      "role": "cited",
+      "group": "method",
+      "label": "Sv3d",
+      "title": "Sv3d: Novel multi-view synthesis and 3d generation from a single image using latent video diffusion",
+      "authors": "Vikram Voleti, Chun-Han Yao, Mark Boss, Adam Letts, David Pankratz, Dmitry Tochilkin, Christian Laforte, Robin Rombach, and Varun Jampani.",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[46] Vikram Voleti, Chun-Han Yao, Mark Boss, Adam Letts, David Pankratz, Dmitry Tochilkin, Christian Laforte, Robin Rombach, and Varun Jampani. Sv3d: Novel multi-view synthesis and 3d generation from a single image using latent video diffusion. In European Conference on Computer Vision, pages 439–457. Springer, 2024. 3"
+      }
+    },
+    {
+      "id": "p19-ref-47",
+      "role": "cited",
+      "group": "method",
+      "label": "Lighting up nerf via unsupervised decomposition and enhancement",
+      "title": "Lighting up nerf via unsupervised decomposition and enhancement",
+      "authors": "Haoyuan Wang, Xiaogang Xu, Ke Xu, and Rynson W.H. Lau.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[47] Haoyuan Wang, Xiaogang Xu, Ke Xu, and Rynson W.H. Lau. Lighting up nerf via unsupervised decomposition and enhancement. In Proceedings of the IEEE/CVF International Conference on Computer Vision, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-48",
+      "role": "cited",
+      "group": "method",
+      "label": "Videoscene",
+      "title": "Videoscene: Distilling video diffusion model to generate 3d scenes in one step",
+      "authors": "Hanyang Wang, Fangfu Liu, Jiawei Chi, and Yueqi Duan.",
+      "year": 2025,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[48] Hanyang Wang, Fangfu Liu, Jiawei Chi, and Yueqi Duan. Videoscene: Distilling video diffusion model to generate 3d scenes in one step. In 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 16475– 16485. IEEE, 2025. 1"
+      }
+    },
+    {
+      "id": "p19-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "Exploring object-centric temporal modeling for efficient multi-view 3d object detection",
+      "title": "Exploring object-centric temporal modeling for efficient multi-view 3d object detection",
+      "authors": "Shihao Wang, Yingfei Liu, Tiancai Wang, Ying Li, and Xiangyu Zhang.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[49] Shihao Wang, Yingfei Liu, Tiancai Wang, Ying Li, and Xiangyu Zhang. Exploring object-centric temporal modeling for efficient multi-view 3d object detection. In Proceedings of the IEEE/CVF international conference on computer vision, pages 3621–3631, 2023. 1, 6"
+      }
+    },
+    {
+      "id": "p19-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "Editable scene simulation for autonomous driving via collaborative llm-agents",
+      "title": "Editable scene simulation for autonomous driving via collaborative llm-agents",
+      "authors": "Yuxi Wei, Zi Wang, Yifan Lu, Chenxin Xu, Changxing Liu, Hao Zhao, Siheng Chen, and Yanfeng Wang.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[50] Yuxi Wei, Zi Wang, Yifan Lu, Chenxin Xu, Changxing Liu, Hao Zhao, Siheng Chen, and Yanfeng Wang. Editable scene simulation for autonomous driving via collaborative llm-agents. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 15077– 15087, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-51",
+      "role": "cited",
+      "group": "method",
+      "label": "Panacea",
+      "title": "Panacea: Panoramic and controllable video generation for autonomous driving",
+      "authors": "Yuqing Wen, Yucheng Zhao, Yingfei Liu, Fan Jia, Yanhui Wang, Chong Luo, Chi Zhang, Tiancai Wang, Xiaoyan Sun, and Xiangyu Zhang.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[51] Yuqing Wen, Yucheng Zhao, Yingfei Liu, Fan Jia, Yanhui Wang, Chong Luo, Chi Zhang, Tiancai Wang, Xiaoyan Sun, and Xiangyu Zhang. Panacea: Panoramic and controllable video generation for autonomous driving. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 6902–6912, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-52",
+      "role": "cited",
+      "group": "method",
+      "label": "Tune-a-video",
+      "title": "Tune-a-video: One-shot tuning of image diffusion models for text-to-video generation",
+      "authors": "Jay Zhangjie Wu, Yixiao Ge, Xintao Wang, Stan Weixian Lei, Yuchao Gu, Yufei Shi, Wynne Hsu, Ying Shan, Xiaohu Qie, and Mike Zheng Shou.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[52] Jay Zhangjie Wu, Yixiao Ge, Xintao Wang, Stan Weixian Lei, Yuchao Gu, Yufei Shi, Wynne Hsu, Ying Shan, Xiaohu Qie, and Mike Zheng Shou. Tune-a-video: One-shot tuning of image diffusion models for text-to-video generation. In Proceedings of the IEEE/CVF international conference on computer vision, pages 7623–7633, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-53",
+      "role": "cited",
+      "group": "method",
+      "label": "Self-correcting llm-controlled diffusion models",
+      "title": "Self-correcting llm-controlled diffusion models",
+      "authors": "Tsung-Han Wu, Long Lian, Joseph E Gonzalez, Boyi Li, and Trevor Darrell.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[53] Tsung-Han Wu, Long Lian, Joseph E Gonzalez, Boyi Li, and Trevor Darrell. Self-correcting llm-controlled diffusion models. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 6327– 6336, 2024. 2"
+      }
+    },
+    {
+      "id": "p19-ref-54",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Bevcontrol",
+      "title": "Bevcontrol: Accurately controlling streetview elements with multi-perspective consistency via bev sketch layout",
+      "authors": "Kairui Yang, Enhui Ma, Jibin Peng, Qing Guo, Di Lin, and Kaicheng Yu.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2308.01661",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[54] Kairui Yang, Enhui Ma, Jibin Peng, Qing Guo, Di Lin, and Kaicheng Yu. Bevcontrol: Accurately controlling streetview elements with multi-perspective consistency via bev sketch layout. arXiv preprint arXiv:2308.01661, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-55",
+      "role": "cited",
+      "group": "method",
+      "label": "Rerender a video",
+      "title": "Rerender a video: Zero-shot text-guided video-to-video translation",
+      "authors": "Shuai Yang, Yifan Zhou, Ziwei Liu, and Chen Change Loy.",
+      "year": 2023,
+      "venue": "In SIGGRAPH Asia",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[55] Shuai Yang, Yifan Zhou, Ziwei Liu, and Chen Change Loy. Rerender a video: Zero-shot text-guided video-to-video translation. In SIGGRAPH Asia 2023 Conference Papers, pages 1–11, 2023. 1"
+      }
+    },
+    {
+      "id": "p19-ref-56",
+      "role": "cited",
+      "group": "method",
+      "label": "Videograin",
+      "title": "Videograin: Modulating space-time attention for multigrained video editing",
+      "authors": "Xiangpeng Yang, Linchao Zhu, Hehe Fan, and Yi Yang.",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[56] Xiangpeng Yang, Linchao Zhu, Hehe Fan, and Yi Yang. Videograin: Modulating space-time attention for multigrained video editing. In The Thirteenth International Conference on Learning Representations, 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-57",
+      "role": "cited",
+      "group": "data",
+      "label": "Unisim",
+      "title": "Unisim: A neural closed-loop sensor simulator",
+      "authors": "Ze Yang, Yun Chen, Jingkang Wang, Sivabalan Manivasagam, Wei-Chiu Ma, Anqi Joyce Yang, and Raquel Urtasun.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[57] Ze Yang, Yun Chen, Jingkang Wang, Sivabalan Manivasagam, Wei-Chiu Ma, Anqi Joyce Yang, and Raquel Urtasun. Unisim: A neural closed-loop sensor simulator. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 1389–1399, 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-58",
+      "role": "cited",
+      "group": "method",
+      "label": "Sgd",
+      "title": "Sgd: Street view synthesis with gaussian splatting and diffusion prior",
+      "authors": "Zhongrui Yu, Haoran Wang, Jinze Yang, Hanzhang Wang, Jiale Cao, Zhong Ji, and Mingming Sun.",
+      "year": 2025,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[58] Zhongrui Yu, Haoran Wang, Jinze Yang, Hanzhang Wang, Jiale Cao, Zhong Ji, and Mingming Sun. Sgd: Street view synthesis with gaussian splatting and diffusion prior. In 2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), pages 3812–3822. IEEE, 2025. 1"
+      }
+    },
+    {
+      "id": "p19-ref-59",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "The unreasonable effectiveness of deep features as a perceptual metric",
+      "title": "The unreasonable effectiveness of deep features as a perceptual metric",
+      "authors": "Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman, and Oliver Wang.",
+      "year": 2018,
+      "venue": "In Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[59] Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shechtman, and Oliver Wang. The unreasonable effectiveness of deep features as a perceptual metric. In Proceedings of the IEEE conference on computer vision and pattern recognition, pages 586–595, 2018. 6"
+      }
+    },
+    {
+      "id": "p19-ref-61",
+      "role": "cited",
+      "group": "method",
+      "label": "Fastvideoedit",
+      "title": "Fastvideoedit: Leveraging consistency models for efficient text-to-video editing",
+      "authors": "Youyuan Zhang, Xuan Ju, and James J Clark.",
+      "year": 2025,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[61] Youyuan Zhang, Xuan Ju, and James J Clark. Fastvideoedit: Leveraging consistency models for efficient text-to-video editing. In 2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), pages 3657–3666. IEEE, 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-62",
+      "role": "cited",
+      "group": "method",
+      "label": "I2v3d",
+      "title": "I2v3d: Controllable image-to-video generation with 3d guidance",
+      "authors": "Zhiyuan Zhang, Dongdong Chen, and Jing Liao.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.09733",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[62] Zhiyuan Zhang, Dongdong Chen, and Jing Liao. I2v3d: Controllable image-to-video generation with 3d guidance. arXiv preprint arXiv:2503.09733, 2025. 1"
+      }
+    },
+    {
+      "id": "p19-ref-63",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivedreamer4d",
+      "title": "Drivedreamer4d: World models are effective data machines for 4d driving scene representation",
+      "authors": "Guosheng Zhao, Chaojun Ni, Xiaofeng Wang, Zheng Zhu, Xueyang Zhang, Yida Wang, Guan Huang, Xinze Chen, Boyuan Wang, Youyi Zhang, et al.",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[63] Guosheng Zhao, Chaojun Ni, Xiaofeng Wang, Zheng Zhu, Xueyang Zhang, Yida Wang, Guan Huang, Xinze Chen, Boyuan Wang, Youyi Zhang, et al. Drivedreamer4d: World models are effective data machines for 4d driving scene representation. In Proceedings of the Computer Vision and Pattern Recognition Conference, pages 12015–12026, 2025. 2"
+      }
+    },
+    {
+      "id": "p19-ref-64",
+      "role": "cited",
+      "group": "method",
+      "label": "Controlvideo",
+      "title": "Controlvideo: conditional control for one-shot textdriven video editing and beyond",
+      "authors": "Min Zhao, Rongzhen Wang, Fan Bao, Chongxuan Li, and Jun Zhu.",
+      "year": 2025,
+      "venue": "Science China Information Sciences, 68(3):132107",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[64] Min Zhao, Rongzhen Wang, Fan Bao, Chongxuan Li, and Jun Zhu. Controlvideo: conditional control for one-shot textdriven video editing and beyond. Science China Information Sciences, 68(3):132107, 2025. 1"
+      }
+    },
+    {
+      "id": "p19-ref-65",
+      "role": "cited",
+      "group": "method",
+      "label": "Sailor",
+      "title": "Sailor: Synergizing radiance and occupancy fields for live human performance capture",
+      "authors": "Yaoan Gao Qilin Sun Hujun Bao Weiwei Xu Rynson W.H. Lau Zheng Dong, Xu Ke.",
+      "year": 2023,
+      "venue": "ACM Transactions on Graphics (TOG)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[65] Yaoan Gao Qilin Sun Hujun Bao Weiwei Xu Rynson W.H. Lau Zheng Dong, Xu Ke. Sailor: Synergizing radiance and occupancy fields for live human performance capture. ACM Transactions on Graphics (TOG), 2023. 2"
+      }
+    },
+    {
+      "id": "p19-ref-66",
+      "role": "cited",
+      "group": "method",
+      "label": "Cross-view transformers for real-time map-view semantic segmentation",
+      "title": "Cross-view transformers for real-time map-view semantic segmentation",
+      "authors": "Brady Zhou and Philipp Kr¨ahenb¨uhl.",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[66] Brady Zhou and Philipp Kr¨ahenb¨uhl. Cross-view transformers for real-time map-view semantic segmentation. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 13760–13769, 2022. 1"
+      }
+    },
+    {
+      "id": "p19-ref-67",
+      "role": "cited",
+      "group": "method",
+      "label": "Propainter",
+      "title": "Propainter: Improving propagation and transformer for video inpainting",
+      "authors": "Shangchen Zhou, Chongyi Li, Kelvin CK Chan, and Chen Change Loy.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[67] Shangchen Zhou, Chongyi Li, Kelvin CK Chan, and Chen Change Loy. Propainter: Improving propagation and transformer for video inpainting. In Proceedings of the IEEE/CVF international conference on computer vision, pages 10477–10486, 2023. 2"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入64条可定位引用。抽取候选67条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 64,
+    "totalReferences": 67
+  }
+}

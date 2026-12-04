@@ -1,0 +1,250 @@
+{
+  "source": "data/local-documents/p11/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        319,
+        256,
+        553,
+        473
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 2,
+      "rect": [
+        58,
+        71,
+        295,
+        244
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 3,
+      "rect": [
+        58,
+        71,
+        555,
+        376
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        58,
+        71,
+        555,
+        306
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        63,
+        110,
+        550,
+        289
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 5,
+      "rect": [
+        61,
+        338,
+        554,
+        424
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 5,
+      "rect": [
+        61,
+        462,
+        554,
+        548
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 6,
+      "rect": [
+        66,
+        88,
+        548,
+        164
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 6,
+      "rect": [
+        66,
+        188,
+        546,
+        317
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        61,
+        109,
+        295,
+        204
+      ]
+    },
+    {
+      "id": "table7",
+      "page": 8,
+      "rect": [
+        319,
+        87,
+        554,
+        182
+      ]
+    },
+    {
+      "id": "table8",
+      "page": 8,
+      "rect": [
+        320,
+        421,
+        552,
+        472
+      ]
+    },
+    {
+      "id": "table9",
+      "page": 8,
+      "rect": [
+        320,
+        626,
+        552,
+        699
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        88,
+        646,
+        296,
+        676
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        369,
+        334,
+        555,
+        352
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        378,
+        420,
+        555,
+        440
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        350,
+        593,
+        555,
+        612
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        367,
+        657,
+        555,
+        687
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        375,
+        690,
+        555,
+        711
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 6,
+      "rect": [
+        94,
+        357,
+        296,
+        377
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 6,
+      "rect": [
+        71,
+        379,
+        296,
+        398
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 6,
+      "rect": [
+        85,
+        605,
+        296,
+        636
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 6,
+      "rect": [
+        354,
+        633,
+        555,
+        655
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-8 and left column of page9 above References(y403). Page9 right column and pages10-11 references excluded; supplementary pages12-17 excluded.",
+    "Main captions excluded; Figure4 retains substantial embedded English Q/A examples and requires Chinese explanation.",
+    "Original formula8 key/value dimensions print C*N2 while preceding prose says C*N1. Preserve original formula and annotate discrepancy.",
+    "Formula5 puts Xi for non-image tokens; formula6 then adds Xi+Xi_prime, apparently doubling non-image hidden states. Preserve equations without silently changing otherwise branch to0.",
+    "Table2 Average formula max((Accuracy+MAP+BLEU-MAE)/4,0) is printed in caption; translate explicitly.",
+    "Reported absolute improvements in MAP/PDMS etc are points, not relative percent increases.",
+    "NAVSIM is a non-reactive closed-loop/planning proxy benchmark; preserve authors description rather than add strong safety claims."
+  ]
+}

@@ -1,0 +1,1179 @@
+{
+  "paperId": "p50",
+  "title": "UniMLVG: Unified Framework for Multi-view Long Video Generation with Comprehensive Control Capabilities for Autonomous Driving",
+  "titleZh": "UniMLVG：具有全面控制能力的自动驾驶多视图长视频生成统一框架",
+  "authors": "Rui Chen, Zehuan Wu, Yichen Liu, Yuxin Guo, Jingcheng Ni, Haifeng Xia, Siyu Xia",
+  "venue": "ICCV 2025",
+  "absUrl": "http://arxiv.org/abs/2412.04842",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p50",
+      "role": "center",
+      "label": "UniMLVG",
+      "title": "UniMLVG: Unified Framework for Multi-view Long Video Generation with Comprehensive Control Capabilities for Autonomous Driving",
+      "authors": "Rui Chen, Zehuan Wu, Yichen Liu, Yuxin Guo, Jingcheng Ni, Haifeng Xia, Siyu Xia",
+      "year": 2025,
+      "venue": "ICCV 2025",
+      "libraryId": "p50",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "UniMLVG: Unified Framework for Multi-view Long Video Generation with\nComprehensive Control Capabilities for Autonomous Driving\nRui Chen 1†, Zehuan Wu 2∗, Yichen Liu 2, Yuxin Guo 2, Jingcheng Ni 2, Haifeng Xia 1, Siyu Xia 1\n1 School of Automation, Southeast University, China 2 SenseTime Research\n{chenr, hfxia, xsy}@seu.edu.cn; {wuzehuan, liuyichen, guoyuxin, nijingcheng}@sensetime.com\nCode: https://github.com/SenseTime-FVG/OpenDWM\n(a) with reference frames\nfront\nfront left\nback right\nback \nback left\nfront right\n(b) without reference frames\n(c) change CARLA to Realism based on 3d conditions\n(d) change Sunny to Snowy based on text conditions\nt=0s\nt=1s\nt=5s\nt=15s\nt=0s\nt=1s\nt=5s\nt=15s\nt=0s\nFigure 1. Four tasks our model can perform: (a) generating a 20s multi-view video based on reference frames; (b) generating a 20s multi-\nview video without any reference frames; (c) creating a realistic surround-view video from conditions obtained in a simulated environment;\n(d) altering weather conditions from sunny to snowy, driven by text-based prompts.\nAbstract\nThe creation of diverse and realistic driving scenarios has\nbecome essential to enhance perception and planning ca-\npabilities of the autonomous driving system.\nHowever,\ngenerating long-duration, surround-view consistent driving\nvideos remains a significant challenge. To address this, we\npresent UniMLVG, a unified framework designed to gen-\nerate extended street multi-perspective videoscise control.\nBy integrating single- and multi-view driving videos into\nthe training data, our approach updates a DiT-based diffu-\n1† Work during the internship in SenseTime.\n2∗Corresponding authors.\nsion model equipped with cross-frame and cross-view mod-\nules across three stages with multi training objectives, sub-\nstantially boosting the diversity and quality of generated\nvisual content. Importantly, we propose an innovative ex-\nplicit viewpoint modeling approach for multi-view video\ngeneration to effectively improve motion transition consis-\ntency. Capable of handling various input reference formats\n(e.g., text, images, or video), our UniMLVG generates high-\nquality multi-view videos according to the corresponding\ncondition constraints such as 3D bounding boxes or frame-\nlevel text descriptions.ompared to the best models with sim-\nilar capabilities, our framework achieves improvements of\n48.2% in FID and 35.2% in FVD.\narXiv:2412.04842v3  [cs.CV]  6 Mar 2025\n"
+      }
+    },
+    {
+      "id": "p50-ref-1",
+      "role": "cited",
+      "group": "foundation",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Latte: Latent diffusion transformer for video generation.\narXiv preprint arXiv:2401.03048, 2024. 2"
+      },
+      "title": "Latte: Latent diffusion transformer for video generation",
+      "authors": "原参考文献未注明作者",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2401.03048",
+      "label": "Latte",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "URL: https://coda-dataset. github.io/w-coda2024/track2/",
+      "authors": "Multimodal perception and comprehension of corner cases in autonomous driving",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Multimodal perception and comprehension of corner cases in\nautonomous driving. URL: https://coda-dataset.\ngithub.io/w-coda2024/track2/, 2024. 5"
+      },
+      "id": "p50-ref-2",
+      "role": "cited",
+      "label": "URL",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Stable video diffusion: Scaling latent video diffusion models to large datasets",
+      "authors": "Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi, Zion English, Vikram Voleti, Adam Letts, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.15127",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel\nMendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi,\nZion English, Vikram Voleti, Adam Letts, et al. Stable video\ndiffusion: Scaling latent video diffusion models to large\ndatasets. arXiv preprint arXiv:2311.15127, 2023. 3"
+      },
+      "id": "p50-ref-3",
+      "role": "cited",
+      "label": "Stable video diffusion",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Video generation models as world simulators",
+      "authors": "Tim Brooks, Bill Peebles, Connor Holmes, Will DePue, Yufei Guo, Li Jing, David Schnurr, Joe Taylor, Troy Luhman, Eric Luhman, Clarence Ng, Ricky Wang, and Aditya Ramesh",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Tim Brooks, Bill Peebles, Connor Holmes, Will DePue,\nYufei Guo, Li Jing, David Schnurr, Joe Taylor, Troy Luh-\nman, Eric Luhman, Clarence Ng, Ricky Wang, and Aditya\nRamesh.\nVideo generation models as world simulators.\n2024. 2"
+      },
+      "id": "p50-ref-4",
+      "role": "cited",
+      "label": "Video generation models as world simulators",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multi-\nmodal dataset for autonomous driving. In Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 11621–11631, 2020. 5, 7"
+      },
+      "id": "p50-ref-5",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Reproducible scaling laws for contrastive language-image learning",
+      "authors": "Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell Wortsman, Gabriel Ilharco, Cade Gordon, Christoph Schuhmann, Ludwig Schmidt, and Jenia Jitsev",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell\nWortsman, Gabriel Ilharco, Cade Gordon, Christoph Schuh-\nmann, Ludwig Schmidt, and Jenia Jitsev. Reproducible scal-\ning laws for contrastive language-image learning. In Pro-\nceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition, pages 2818–2829, 2023. 4"
+      },
+      "id": "p50-ref-6",
+      "role": "cited",
+      "label": "Reproducible scaling laws for contrastive language-image learning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adversarial video generation on complex datasets",
+      "authors": "Aidan Clark, Jeff Donahue, and Karen Simonyan",
+      "year": 2019,
+      "venue": "arXiv preprint arXiv:1907.06571",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Aidan Clark, Jeff Donahue, and Karen Simonyan. Adver-\nsarial video generation on complex datasets. arXiv preprint\narXiv:1907.06571, 2019. 2"
+      },
+      "id": "p50-ref-7",
+      "role": "cited",
+      "label": "Adversarial video generation on complex datasets",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Stochastic video generation with a learned prior",
+      "authors": "Emily Denton and Rob Fergus",
+      "year": 2018,
+      "venue": "International conference on machine learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Emily Denton and Rob Fergus. Stochastic video generation\nwith a learned prior. In International conference on machine\nlearning, pages 1174–1183. PMLR, 2018. 2"
+      },
+      "id": "p50-ref-8",
+      "role": "cited",
+      "label": "Stochastic video generation with a learned prior",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "Conference on robot learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Anto-\nnio Lopez, and Vladlen Koltun. Carla: An open urban driv-\ning simulator. In Conference on robot learning, pages 1–16.\nPMLR, 2017. 6"
+      },
+      "id": "p50-ref-9",
+      "role": "cited",
+      "label": "Carla",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scaling rectified flow transformers for high-resolution image synthesis",
+      "authors": "Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim Entezari, Jonas M¨uller, Harry Saini, Yam Levi, Dominik Lorenz, Axel Sauer, Frederic Boesel, et al",
+      "year": 2024,
+      "venue": "Forty-first International Conference on Machine Learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim\nEntezari, Jonas M¨uller, Harry Saini, Yam Levi, Dominik\nLorenz, Axel Sauer, Frederic Boesel, et al. Scaling recti-\nfied flow transformers for high-resolution image synthesis.\nIn Forty-first International Conference on Machine Learn-\ning, 2024. 2, 3, 4, 5, 1"
+      },
+      "id": "p50-ref-10",
+      "role": "cited",
+      "label": "Scaling rectified flow transformers for high-resolution image synthesis",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Flux ai studio",
+      "authors": "Flux",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Flux. Flux ai studio. URL: https://fluxai.studio/,\n2024. 3"
+      },
+      "id": "p50-ref-11",
+      "role": "cited",
+      "label": "Flux ai studio",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Magicdrive: Street view generation with diverse 3d geometry control",
+      "authors": "Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo Li, Dit-Yan Yeung, and Qiang Xu",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.02601",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo\nLi, Dit-Yan Yeung, and Qiang Xu. Magicdrive: Street view\ngeneration with diverse 3d geometry control. arXiv preprint\narXiv:2310.02601, 2023. 2, 3, 5, 8, 1"
+      },
+      "id": "p50-ref-12",
+      "role": "cited",
+      "label": "Magicdrive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cat3d: Create anything in 3d with multi-view diffusion models",
+      "authors": "Ruiqi Gao, Aleksander Holynski, Philipp Henzler, Arthur Brussee, Ricardo Martin-Brualla, Pratul Srinivasan, Jonathan T Barron, and Ben Poole",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.10314",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Ruiqi Gao, Aleksander Holynski, Philipp Henzler, Arthur\nBrussee,\nRicardo\nMartin-Brualla,\nPratul\nSrinivasan,\nJonathan T Barron, and Ben Poole. Cat3d: Create anything\nin 3d with multi-view diffusion models.\narXiv preprint\narXiv:2405.10314, 2024. 4"
+      },
+      "id": "p50-ref-13",
+      "role": "cited",
+      "label": "Cat3d",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vista: A generalizable driving world model with high fidelity and versatile controllability",
+      "authors": "Shenyuan Gao, Jiazhi Yang, Li Chen, Kashyap Chitta, Yihang Qiu, Andreas Geiger, Jun Zhang, and Hongyang Li",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.17398",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Shenyuan Gao, Jiazhi Yang, Li Chen, Kashyap Chitta,\nYihang Qiu, Andreas Geiger, Jun Zhang, and Hongyang\nLi.\nVista:\nA generalizable driving world model with\nhigh fidelity and versatile controllability.\narXiv preprint\narXiv:2405.17398, 2024. 2"
+      },
+      "id": "p50-ref-14",
+      "role": "cited",
+      "label": "Vista",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Animatediff: Animate your personalized textto-image diffusion models without specific tuning",
+      "authors": "Yuwei Guo, Ceyuan Yang, Anyi Rao, Zhengyang Liang, Yaohui Wang, Yu Qiao, Maneesh Agrawala, Dahua Lin, and Bo Dai",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.04725",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Yuwei Guo, Ceyuan Yang, Anyi Rao, Zhengyang Liang,\nYaohui Wang, Yu Qiao, Maneesh Agrawala, Dahua Lin,\nand Bo Dai. Animatediff: Animate your personalized text-\nto-image diffusion models without specific tuning.\narXiv\npreprint arXiv:2307.04725, 2023. 2"
+      },
+      "id": "p50-ref-15",
+      "role": "cited",
+      "label": "Animatediff",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Probabilistic video generation using holistic attribute control",
+      "authors": "Jiawei He, Andreas Lehrmann, Joseph Marino, Greg Mori, and Leonid Sigal",
+      "year": 2018,
+      "venue": "Proceedings of the European Conference on Computer Vision (ECCV)",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Jiawei He, Andreas Lehrmann, Joseph Marino, Greg Mori,\nand Leonid Sigal. Probabilistic video generation using holis-\ntic attribute control. In Proceedings of the European Confer-\nence on Computer Vision (ECCV), pages 452–467, 2018. 2"
+      },
+      "id": "p50-ref-16",
+      "role": "cited",
+      "label": "Probabilistic video generation using holistic attribute control",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gans trained by a two time-scale update rule converge to a local nash equilibrium",
+      "authors": "Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler, and Sepp Hochreiter",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems, 30",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Martin Heusel, Hubert Ramsauer, Thomas Unterthiner,\nBernhard Nessler, and Sepp Hochreiter. Gans trained by a\ntwo time-scale update rule converge to a local nash equilib-\nrium. Advances in neural information processing systems,\n30, 2017. 5"
+      },
+      "id": "p50-ref-17",
+      "role": "cited",
+      "label": "Gans trained by a two time-scale update rule converge to a local nash equilibriu",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Video diffusion models",
+      "authors": "Jonathan Ho, Tim Salimans, Alexey Gritsenko, William Chan, Mohammad Norouzi, and David J Fleet",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:8633–8646",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Jonathan Ho, Tim Salimans, Alexey Gritsenko, William\nChan, Mohammad Norouzi, and David J Fleet. Video dif-\nfusion models. Advances in Neural Information Processing\nSystems, 35:8633–8646, 2022. 2, 6"
+      },
+      "id": "p50-ref-18",
+      "role": "cited",
+      "label": "Video diffusion models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning to decompose and disentangle representations for video prediction",
+      "authors": "Jun-Ting Hsieh, Bingbin Liu, De-An Huang, Li F Fei-Fei, and Juan Carlos Niebles",
+      "year": 2018,
+      "venue": "Advances in neural information processing systems, 31",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Jun-Ting Hsieh, Bingbin Liu, De-An Huang, Li F Fei-Fei,\nand Juan Carlos Niebles. Learning to decompose and dis-\nentangle representations for video prediction. Advances in\nneural information processing systems, 31, 2018. 2"
+      },
+      "id": "p50-ref-19",
+      "role": "cited",
+      "label": "Learning to decompose and disentangle representations for video prediction",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gaia-1: A generative world model for autonomous driving",
+      "authors": "Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez, George Fedoseev, Alex Kendall, Jamie Shotton, and Gianluca Corrado",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.17080",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez,\nGeorge Fedoseev, Alex Kendall, Jamie Shotton, and Gian-\nluca Corrado.\nGaia-1: A generative world model for au-\ntonomous driving. arXiv preprint arXiv:2309.17080, 2023."
+      },
+      "id": "p50-ref-20",
+      "role": "cited",
+      "label": "Gaia-1",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, et al",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,\nXizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai\nWang, et al. Planning-oriented autonomous driving. In Pro-\nceedings of the IEEE/CVF Conference on Computer Vision\nand Pattern Recognition, pages 17853–17862, 2023. 2"
+      },
+      "id": "p50-ref-21",
+      "role": "cited",
+      "label": "Planning-oriented autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie\nChen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,\nand Xinggang Wang.\nVad: Vectorized scene representa-\ntion for efficient autonomous driving. In Proceedings of the\nIEEE/CVF International Conference on Computer Vision,\npages 8340–8350, 2023. 2"
+      },
+      "id": "p50-ref-22",
+      "role": "cited",
+      "label": "Vad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dive: Dit-based video generation with enhanced control",
+      "authors": "Junpeng Jiang, Gangyi Hong, Lijun Zhou, Enhui Ma, Hengtong Hu, Xia Zhou, Jie Xiang, Fan Liu, Kaicheng Yu, Haiyang Sun, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.01595",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Junpeng Jiang, Gangyi Hong, Lijun Zhou, Enhui Ma, Heng-\ntong Hu, Xia Zhou, Jie Xiang, Fan Liu, Kaicheng Yu,\nHaiyang Sun, et al. Dive: Dit-based video generation with\nenhanced control. arXiv preprint arXiv:2409.01595, 2024.\n2, 3, 5, 6, 1"
+      },
+      "id": "p50-ref-23",
+      "role": "cited",
+      "label": "Dive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivegan: Towards a controllable high-quality neural simulation",
+      "authors": "Seung Wook Kim, Jonah Philion, Antonio Torralba, and Sanja Fidler",
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[24] Seung Wook Kim, Jonah Philion, Antonio Torralba, and\nSanja Fidler. Drivegan: Towards a controllable high-quality\nneural simulation. In Proceedings of the IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, pages\n5820–5829, 2021. 2, 5"
+      },
+      "id": "p50-ref-24",
+      "role": "cited",
+      "label": "Drivegan",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Storygan: A sequential conditional gan for story visualization",
+      "authors": "Yitong Li, Zhe Gan, Yelong Shen, Jingjing Liu, Yu Cheng, Yuexin Wu, Lawrence Carin, David Carlson, and Jianfeng Gao",
+      "year": 2019,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[25] Yitong Li, Zhe Gan, Yelong Shen, Jingjing Liu, Yu Cheng,\nYuexin Wu, Lawrence Carin, David Carlson, and Jianfeng\nGao. Storygan: A sequential conditional gan for story vi-\nsualization. In Proceedings of the IEEE/CVF conference on\ncomputer vision and pattern recognition, pages 6329–6338,\n2019. 2"
+      },
+      "id": "p50-ref-25",
+      "role": "cited",
+      "label": "Storygan",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Flow matching for generative modeling",
+      "authors": "Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2210.02747",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximil-\nian Nickel, and Matt Le. Flow matching for generative mod-\neling. arXiv preprint arXiv:2210.02747, 2022. 3"
+      },
+      "id": "p50-ref-26",
+      "role": "cited",
+      "label": "Flow matching for generative modeling",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Flow straight and fast: Learning to generate and transfer data with rectified flow",
+      "authors": "Xingchao Liu, Chengyue Gong, and Qiang Liu",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2209.03003",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Xingchao Liu, Chengyue Gong, and Qiang Liu.\nFlow\nstraight and fast: Learning to generate and transfer data with\nrectified flow. arXiv preprint arXiv:2209.03003, 2022. 3"
+      },
+      "id": "p50-ref-27",
+      "role": "cited",
+      "label": "Flow straight and fast",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bevfusion: Multitask multi-sensor fusion with unified bird’s-eye view representation",
+      "authors": "Zhijian Liu, Haotian Tang, Alexander Amini, Xinyu Yang, Huizi Mao, Daniela L Rus, and Song Han",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Zhijian Liu, Haotian Tang, Alexander Amini, Xinyu Yang,\nHuizi Mao, Daniela L Rus, and Song Han. Bevfusion: Multi-\ntask multi-sensor fusion with unified bird’s-eye view repre-\nsentation. In 2023 IEEE international conference on robotics\nand automation (ICRA), pages 2774–2781. IEEE, 2023. 5"
+      },
+      "id": "p50-ref-28",
+      "role": "cited",
+      "label": "Bevfusion",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Fixing weight decay regularization in adam",
+      "authors": "Ilya Loshchilov, Frank Hutter, et al",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1711.05101",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Ilya Loshchilov, Frank Hutter, et al. Fixing weight decay\nregularization in adam. arXiv preprint arXiv:1711.05101, 5,\n2017. 5"
+      },
+      "id": "p50-ref-29",
+      "role": "cited",
+      "label": "Fixing weight decay regularization in adam",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dreamforge: Motion-aware autoregressive video generation for multi-view driving scenes",
+      "authors": "Jianbiao Mei, Yukai Ma, Xuemeng Yang, Licheng Wen, Tiantian Wei, Min Dou, Botian Shi, and Yong Liu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.04003",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Jianbiao Mei, Yukai Ma, Xuemeng Yang, Licheng Wen,\nTiantian Wei, Min Dou, Botian Shi, and Yong Liu. Dream-\nforge:\nMotion-aware autoregressive video generation for\nmulti-view driving scenes. arXiv preprint arXiv:2409.04003,\n2024. 2, 3, 5"
+      },
+      "id": "p50-ref-30",
+      "role": "cited",
+      "label": "Dreamforge",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "T2i-adapter: Learning adapters to dig out more controllable ability for text-to-image diffusion models",
+      "authors": "Chong Mou, Xintao Wang, Liangbin Xie, Yanze Wu, Jian Zhang, Zhongang Qi, and Ying Shan",
+      "year": 2024,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Chong Mou, Xintao Wang, Liangbin Xie, Yanze Wu, Jian\nZhang, Zhongang Qi, and Ying Shan. T2i-adapter: Learning\nadapters to dig out more controllable ability for text-to-image\ndiffusion models. In Proceedings of the AAAI Conference on\nArtificial Intelligence, pages 4296–4304, 2024. 4"
+      },
+      "id": "p50-ref-31",
+      "role": "cited",
+      "label": "T2i-adapter",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Open-sora",
+      "authors": "Open-Sora",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Open-Sora. Open-sora. URL: https://github.com/\nhpcaitech/Open-Sora, 2024. 2, 3"
+      },
+      "id": "p50-ref-32",
+      "role": "cited",
+      "label": "Open-sora",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Film: Visual reasoning with a general conditioning layer",
+      "authors": "Ethan Perez, Florian Strub, Harm De Vries, Vincent Dumoulin, and Aaron Courville",
+      "year": 2018,
+      "venue": "Proceedings of the AAAI conference on artificial intelligence",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Ethan Perez, Florian Strub, Harm De Vries, Vincent Du-\nmoulin, and Aaron Courville. Film: Visual reasoning with a\ngeneral conditioning layer. In Proceedings of the AAAI con-\nference on artificial intelligence, 2018. 4"
+      },
+      "id": "p50-ref-33",
+      "role": "cited",
+      "label": "Film",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Fatezero: Fusing attentions for zero-shot text-based video editing",
+      "authors": "Chenyang Qi, Xiaodong Cun, Yong Zhang, Chenyang Lei, Xintao Wang, Ying Shan, and Qifeng Chen",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Chenyang Qi, Xiaodong Cun, Yong Zhang, Chenyang Lei,\nXintao Wang, Ying Shan, and Qifeng Chen. Fatezero: Fus-\ning attentions for zero-shot text-based video editing.\nIn\nProceedings of the IEEE/CVF International Conference on\nComputer Vision, pages 15932–15942, 2023. 2"
+      },
+      "id": "p50-ref-34",
+      "role": "cited",
+      "label": "Fatezero",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Language models are unsupervised multitask learners",
+      "authors": "Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever, et al",
+      "year": 2019,
+      "venue": "OpenAI blog, 1(8):9",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario\nAmodei, Ilya Sutskever, et al. Language models are unsu-\npervised multitask learners. OpenAI blog, 1(8):9, 2019. 1"
+      },
+      "id": "p50-ref-35",
+      "role": "cited",
+      "label": "Language models are unsupervised multitask learners",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, et al",
+      "year": 2021,
+      "venue": "International conference on machine learning",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya\nRamesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,\nAmanda Askell, Pamela Mishkin, Jack Clark, et al. Learning\ntransferable visual models from natural language supervi-\nsion. In International conference on machine learning, pages\n8748–8763. PMLR, 2021. 4"
+      },
+      "id": "p50-ref-36",
+      "role": "cited",
+      "label": "Learning transferable visual models from natural language supervision",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Exploring the limits of transfer learning with a unified text-to-text transformer",
+      "authors": "Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu",
+      "year": 2020,
+      "venue": "Journal of machine learning research, 21(140):1–67",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee,\nSharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and\nPeter J Liu. Exploring the limits of transfer learning with a\nunified text-to-text transformer. Journal of machine learning\nresearch, 21(140):1–67, 2020. 4"
+      },
+      "id": "p50-ref-37",
+      "role": "cited",
+      "label": "Exploring the limits of transfer learning with a unified text-to-text transforme",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "High-resolution image synthesis with latent diffusion models",
+      "authors": "Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser, and Bj¨orn Ommer",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Robin Rombach, Andreas Blattmann, Dominik Lorenz,\nPatrick Esser, and Bj¨orn Ommer.\nHigh-resolution image\nsynthesis with latent diffusion models.\nIn Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 10684–10695, 2022. 3"
+      },
+      "id": "p50-ref-38",
+      "role": "cited",
+      "label": "High-resolution image synthesis with latent diffusion models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Train sparsely, generate densely: Memoryefficient unsupervised training of high-resolution temporal gan",
+      "authors": "Masaki Saito, Shunta Saito, Masanori Koyama, and Sosuke Kobayashi",
+      "year": 2020,
+      "venue": "International Journal of Computer Vision, 128(10): 2586–2606",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Masaki Saito, Shunta Saito, Masanori Koyama, and So-\nsuke Kobayashi. Train sparsely, generate densely: Memory-\nefficient unsupervised training of high-resolution temporal\ngan.\nInternational Journal of Computer Vision, 128(10):\n2586–2606, 2020. 2"
+      },
+      "id": "p50-ref-39",
+      "role": "cited",
+      "label": "Train sparsely, generate densely",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scene representation transformer: Geometry-free novel view synthesis through set-latent scene representations",
+      "authors": "Mehdi SM Sajjadi, Henning Meyer, Etienne Pot, Urs Bergmann, Klaus Greff, Noha Radwan, Suhani Vora, Mario Luˇci´c, Daniel Duckworth, Alexey Dosovitskiy, et al",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Mehdi SM Sajjadi, Henning Meyer, Etienne Pot, Urs\nBergmann, Klaus Greff, Noha Radwan, Suhani Vora, Mario\nLuˇci´c, Daniel Duckworth, Alexey Dosovitskiy, et al. Scene\nrepresentation transformer: Geometry-free novel view syn-\nthesis through set-latent scene representations. In Proceed-\nings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 6229–6238, 2022. 4"
+      },
+      "id": "p50-ref-40",
+      "role": "cited",
+      "label": "Scene representation transformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scene representation transformer: Geometry-free novel view synthesis through set-latent scene representations",
+      "authors": "Mehdi SM Sajjadi, Henning Meyer, Etienne Pot, Urs Bergmann, Klaus Greff, Noha Radwan, Suhani Vora, Mario Luˇci´c, Daniel Duckworth, Alexey Dosovitskiy, et al",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Mehdi SM Sajjadi, Henning Meyer, Etienne Pot, Urs\nBergmann, Klaus Greff, Noha Radwan, Suhani Vora, Mario\nLuˇci´c, Daniel Duckworth, Alexey Dosovitskiy, et al. Scene\nrepresentation transformer: Geometry-free novel view syn-\nthesis through set-latent scene representations. In Proceed-\nings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 6229–6238, 2022. 4"
+      },
+      "id": "p50-ref-41",
+      "role": "cited",
+      "label": "Scene representation transformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Harp: Autoregressive latent video prediction with high-fidelity image generator",
+      "authors": "Younggyo Seo, Kimin Lee, Fangchen Liu, Stephen James, and Pieter Abbeel",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Younggyo Seo, Kimin Lee, Fangchen Liu, Stephen James,\nand Pieter Abbeel. Harp: Autoregressive latent video pre-\ndiction with high-fidelity image generator. In 2022 IEEE In-\nternational Conference on Image Processing (ICIP), pages\n3943–3947. IEEE, 2022. 2"
+      },
+      "id": "p50-ref-42",
+      "role": "cited",
+      "label": "Harp",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Stylegan-v: A continuous video generator with the price, image quality and perks of stylegan2",
+      "authors": "Ivan Skorokhodov, Sergey Tulyakov, and Mohamed Elhoseiny",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Ivan Skorokhodov, Sergey Tulyakov, and Mohamed Elho-\nseiny. Stylegan-v: A continuous video generator with the\nprice, image quality and perks of stylegan2. In Proceedings\nof the IEEE/CVF conference on computer vision and pattern\nrecognition, pages 3626–3636, 2022. 2"
+      },
+      "id": "p50-ref-43",
+      "role": "cited",
+      "label": "Stylegan-v",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou, Yuning Chai, Benjamin Caine, et al",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[44] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien\nChouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,\nYuning Chai, Benjamin Caine, et al. Scalability in perception\nfor autonomous driving: Waymo open dataset. In Proceed-\nings of the IEEE/CVF conference on computer vision and\npattern recognition, pages 2446–2454, 2020. 5"
+      },
+      "id": "p50-ref-44",
+      "role": "cited",
+      "label": "Scalability in perception for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Any-to-any generation via composable diffusion",
+      "authors": "Zineng Tang, Ziyi Yang, Chenguang Zhu, Michael Zeng, and Mohit Bansal",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 36",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[45] Zineng Tang, Ziyi Yang, Chenguang Zhu, Michael Zeng, and\nMohit Bansal. Any-to-any generation via composable diffu-\nsion. Advances in Neural Information Processing Systems,\n36, 2024. 2"
+      },
+      "id": "p50-ref-45",
+      "role": "cited",
+      "label": "Any-to-any generation via composable diffusion",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards accurate generative models of video: A new metric & challenges",
+      "authors": "Thomas Unterthiner, Sjoerd Van Steenkiste, Karol Kurach, Raphael Marinier, Marcin Michalski, and Sylvain Gelly",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1812.01717",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[46] Thomas Unterthiner, Sjoerd Van Steenkiste, Karol Kurach,\nRaphael Marinier, Marcin Michalski, and Sylvain Gelly. To-\nwards accurate generative models of video: A new metric &\nchallenges. arXiv preprint arXiv:1812.01717, 2018. 5"
+      },
+      "id": "p50-ref-46",
+      "role": "cited",
+      "label": "Towards accurate generative models of video",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Attention is all you need",
+      "authors": "A Vaswani",
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[47] A Vaswani. Attention is all you need. Advances in Neural\nInformation Processing Systems, 2017. 3"
+      },
+      "id": "p50-ref-47",
+      "role": "cited",
+      "label": "Attention is all you need",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Video-tovideo synthesis",
+      "authors": "Ting-Chun Wang, Ming-Yu Liu, Jun-Yan Zhu, Guilin Liu, Andrew Tao, Jan Kautz, and Bryan Catanzaro",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1808.06601",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[48] Ting-Chun Wang, Ming-Yu Liu, Jun-Yan Zhu, Guilin Liu,\nAndrew Tao, Jan Kautz, and Bryan Catanzaro.\nVideo-to-\nvideo synthesis. arXiv preprint arXiv:1808.06601, 2018. 2"
+      },
+      "id": "p50-ref-48",
+      "role": "cited",
+      "label": "Video-tovideo synthesis",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivemlm: Aligning multi-modal large language models with behavioral planning states for autonomous driving",
+      "authors": "Wenhai Wang, Jiangwei Xie, ChuanYang Hu, Haoming Zou, Jianan Fan, Wenwen Tong, Yang Wen, Silei Wu, Hanming Deng, Zhiqi Li, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.09245",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[49] Wenhai Wang, Jiangwei Xie, ChuanYang Hu, Haoming Zou,\nJianan Fan, Wenwen Tong, Yang Wen, Silei Wu, Hanming\nDeng, Zhiqi Li, et al. Drivemlm: Aligning multi-modal large\nlanguage models with behavioral planning states for au-\ntonomous driving. arXiv preprint arXiv:2312.09245, 2023.\n5, 1"
+      },
+      "id": "p50-ref-49",
+      "role": "cited",
+      "label": "Drivemlm",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivedreamer: Towards real-worlddriven world models for autonomous driving",
+      "authors": "Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jiagang Zhu, and Jiwen Lu",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.09777",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[50] Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jia-\ngang Zhu, and Jiwen Lu. Drivedreamer: Towards real-world-\ndriven world models for autonomous driving. arXiv preprint\narXiv:2309.09777, 2023. 2, 3, 5"
+      },
+      "id": "p50-ref-50",
+      "role": "cited",
+      "label": "Drivedreamer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Driving into the future: Multiview visual forecasting and planning with world model for autonomous driving",
+      "authors": "Yuqi Wang, Jiawei He, Lue Fan, Hongxin Li, Yuntao Chen, and Zhaoxiang Zhang",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "[51] Yuqi Wang, Jiawei He, Lue Fan, Hongxin Li, Yuntao Chen,\nand Zhaoxiang Zhang. Driving into the future: Multiview\nvisual forecasting and planning with world model for au-\ntonomous driving. In Proceedings of the IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, pages\n14749–14759, 2024. 2, 3, 5, 1"
+      },
+      "id": "p50-ref-51",
+      "role": "cited",
+      "label": "Driving into the future",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Motionctrl: A unified and flexible motion controller for video generation",
+      "authors": "Zhouxia Wang, Ziyang Yuan, Xintao Wang, Yaowei Li, Tianshui Chen, Menghan Xia, Ping Luo, and Ying Shan",
+      "year": 2024,
+      "venue": "ACM SIGGRAPH",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[52] Zhouxia Wang, Ziyang Yuan, Xintao Wang, Yaowei Li,\nTianshui Chen, Menghan Xia, Ping Luo, and Ying Shan.\nMotionctrl: A unified and flexible motion controller for\nvideo generation. In ACM SIGGRAPH 2024 Conference Pa-\npers, pages 1–11, 2024. 2"
+      },
+      "id": "p50-ref-52",
+      "role": "cited",
+      "label": "Motionctrl",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Argoverse 2: Next generation datasets for self-driving perception and forecasting",
+      "authors": "Benjamin Wilson, William Qi, Tanmay Agarwal, John Lambert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Ratnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2301.00493",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[53] Benjamin Wilson, William Qi, Tanmay Agarwal, John\nLambert, Jagjeet Singh, Siddhesh Khandelwal, Bowen\nPan, Ratnesh Kumar, Andrew Hartnett, Jhony Kaesemodel\nPontes, et al.\nArgoverse 2: Next generation datasets for\nself-driving perception and forecasting.\narXiv preprint\narXiv:2301.00493, 2023. 5"
+      },
+      "id": "p50-ref-53",
+      "role": "cited",
+      "label": "Argoverse 2",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Godiva: Generating open-domain videos from natural descriptions",
+      "authors": "Chenfei Wu, Lun Huang, Qianxi Zhang, Binyang Li, Lei Ji, Fan Yang, Guillermo Sapiro, and Nan Duan",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2104.14806",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[54] Chenfei Wu, Lun Huang, Qianxi Zhang, Binyang Li, Lei Ji,\nFan Yang, Guillermo Sapiro, and Nan Duan. Godiva: Gen-\nerating open-domain videos from natural descriptions. arXiv\npreprint arXiv:2104.14806, 2021. 2"
+      },
+      "id": "p50-ref-54",
+      "role": "cited",
+      "label": "Godiva",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "N¨uwa: Visual synthesis pretraining for neural visual world creation",
+      "authors": "Chenfei Wu, Jian Liang, Lei Ji, Fan Yang, Yuejian Fang, Daxin Jiang, and Nan Duan",
+      "year": 2022,
+      "venue": "European conference on computer vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[55] Chenfei Wu, Jian Liang, Lei Ji, Fan Yang, Yuejian Fang,\nDaxin Jiang, and Nan Duan. N¨uwa: Visual synthesis pre-\ntraining for neural visual world creation. In European con-\nference on computer vision, pages 720–736. Springer, 2022."
+      },
+      "id": "p50-ref-55",
+      "role": "cited",
+      "label": "N¨uwa",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Tune-a-video: One-shot tuning of image diffusion models for text-to-video generation",
+      "authors": "Jay Zhangjie Wu, Yixiao Ge, Xintao Wang, Stan Weixian Lei, Yuchao Gu, Yufei Shi, Wynne Hsu, Ying Shan, Xiaohu Qie, and Mike Zheng Shou",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[56] Jay Zhangjie Wu, Yixiao Ge, Xintao Wang, Stan Weixian\nLei, Yuchao Gu, Yufei Shi, Wynne Hsu, Ying Shan, Xiaohu\nQie, and Mike Zheng Shou. Tune-a-video: One-shot tuning\nof image diffusion models for text-to-video generation. In\nProceedings of the IEEE/CVF International Conference on\nComputer Vision, pages 7623–7633, 2023. 2"
+      },
+      "id": "p50-ref-56",
+      "role": "cited",
+      "label": "Tune-a-video",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Videogpt: Video generation using vq-vae and transformers",
+      "authors": "Wilson Yan, Yunzhi Zhang, Pieter Abbeel, and Aravind Srinivas",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2104.10157",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[57] Wilson Yan, Yunzhi Zhang, Pieter Abbeel, and Aravind\nSrinivas. Videogpt: Video generation using vq-vae and trans-\nformers. arXiv preprint arXiv:2104.10157, 2021. 2"
+      },
+      "id": "p50-ref-57",
+      "role": "cited",
+      "label": "Videogpt",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Generalized predictive model for autonomous driving",
+      "authors": "Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, et al",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[58] Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li,\nBo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo,\net al. Generalized predictive model for autonomous driving.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 14662–14672, 2024.\n2, 5"
+      },
+      "id": "p50-ref-58",
+      "role": "cited",
+      "label": "Generalized predictive model for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Surfelgan: Synthesizing realistic sensor data for autonomous driving",
+      "authors": "Zhenpei Yang, Yuning Chai, Dragomir Anguelov, Yin Zhou, Pei Sun, Dumitru Erhan, Sean Rafferty, and Henrik Kretzschmar",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[59] Zhenpei Yang, Yuning Chai, Dragomir Anguelov, Yin Zhou,\nPei Sun, Dumitru Erhan, Sean Rafferty, and Henrik Kret-\nzschmar. Surfelgan: Synthesizing realistic sensor data for\nautonomous driving. In Proceedings of the IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, pages\n11118–11127, 2020. 2"
+      },
+      "id": "p50-ref-59",
+      "role": "cited",
+      "label": "Surfelgan",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Instructvideo: instructing video diffusion models with human feedback",
+      "authors": "Hangjie Yuan, Shiwei Zhang, Xiang Wang, Yujie Wei, Tao Feng, Yining Pan, Yingya Zhang, Ziwei Liu, Samuel Albanie, and Dong Ni",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[60] Hangjie Yuan, Shiwei Zhang, Xiang Wang, Yujie Wei, Tao\nFeng, Yining Pan, Yingya Zhang, Ziwei Liu, Samuel Al-\nbanie, and Dong Ni. Instructvideo: instructing video dif-\nfusion models with human feedback.\nIn Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 6463–6474, 2024. 2"
+      },
+      "id": "p50-ref-60",
+      "role": "cited",
+      "label": "Instructvideo",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey of autonomous driving: Common practices and emerging technologies",
+      "authors": "Ekim Yurtsever, Jacob Lambert, Alexander Carballo, and Kazuya Takeda",
+      "year": 2020,
+      "venue": "IEEE access, 8:58443– 58469",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[61] Ekim Yurtsever, Jacob Lambert, Alexander Carballo, and\nKazuya Takeda. A survey of autonomous driving: Common\npractices and emerging technologies. IEEE access, 8:58443–\n58469, 2020. 2"
+      },
+      "id": "p50-ref-61",
+      "role": "cited",
+      "label": "A survey of autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adding conditional control to text-to-image diffusion models",
+      "authors": "Lvmin Zhang, Anyi Rao, and Maneesh Agrawala",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[62] Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. Adding\nconditional control to text-to-image diffusion models.\nIn\nProceedings of the IEEE/CVF International Conference on\nComputer Vision, pages 3836–3847, 2023. 3, 6"
+      },
+      "id": "p50-ref-62",
+      "role": "cited",
+      "label": "Adding conditional control to text-to-image diffusion models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivedreamer-2: Llm-enhanced world models for diverse driving video generation",
+      "authors": "Guosheng Zhao, Xiaofeng Wang, Zheng Zhu, Xinze Chen, Guan Huang, Xiaoyi Bao, and Xingang Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.06845",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[63] Guosheng Zhao,\nXiaofeng Wang,\nZheng Zhu,\nXinze\nChen, Guan Huang, Xiaoyi Bao, and Xingang Wang.\nDrivedreamer-2: Llm-enhanced world models for diverse\ndriving video generation. arXiv preprint arXiv:2403.06845,\n2024. 2, 3, 4, 5, 6, 1"
+      },
+      "id": "p50-ref-63",
+      "role": "cited",
+      "label": "Drivedreamer-2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Real-time video generation with pyramid attention broadcast",
+      "authors": "Xuanlei Zhao, Xiaolong Jin, Kai Wang, and Yang You",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.12588",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[64] Xuanlei Zhao, Xiaolong Jin, Kai Wang, and Yang You.\nReal-time video generation with pyramid attention broad-\ncast. arXiv preprint arXiv:2408.12588, 2024. 2"
+      },
+      "id": "p50-ref-64",
+      "role": "cited",
+      "label": "Real-time video generation with pyramid attention broadcast",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cross-view transformers for real-time map-view semantic segmentation",
+      "authors": "Brady Zhou and Philipp Kr¨ahenb¨uhl",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[65] Brady Zhou and Philipp Kr¨ahenb¨uhl. Cross-view transform-\ners for real-time map-view semantic segmentation. In Pro-\nceedings of the IEEE/CVF conference on computer vision\nand pattern recognition, pages 13760–13769, 2022. 5"
+      },
+      "id": "p50-ref-65",
+      "role": "cited",
+      "label": "Cross-view transformers for real-time map-view semantic segmentation",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Champ: Controllable and consistent human image animation with 3d parametric guidance",
+      "authors": "Shenhao Zhu, Junming Leo Chen, Zuozhuo Dai, Qingkun Su, Yinghui Xu, Xun Cao, Yao Yao, Hao Zhu, and Siyu Zhu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.14781",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "[66] Shenhao Zhu, Junming Leo Chen, Zuozhuo Dai, Qingkun\nSu, Yinghui Xu, Xun Cao, Yao Yao, Hao Zhu, and Siyu\nZhu.\nChamp: Controllable and consistent human image\nanimation with 3d parametric guidance.\narXiv preprint\narXiv:2403.14781, 2024. 2\nUniMLVG: Unified Framework for Multi-view Long Video Generation with\nComprehensive Control Capabilities for Autonomous Driving"
+      },
+      "id": "p50-ref-66",
+      "role": "cited",
+      "label": "Champ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 66,
+    "includedReferences": 66,
+    "noteZh": "参考文献区检测到66条，纳入66条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

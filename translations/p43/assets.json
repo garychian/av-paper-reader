@@ -1,0 +1,199 @@
+{
+  "source": "data/local-documents/p43/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        84,
+        211,
+        529,
+        464
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        324,
+        72,
+        549,
+        223
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        85,
+        78,
+        525,
+        284
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 6,
+      "rect": [
+        58,
+        71,
+        555,
+        162
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 6,
+      "rect": [
+        58,
+        324,
+        296,
+        462
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 7,
+      "rect": [
+        58,
+        71,
+        555,
+        314
+      ]
+    },
+    {
+      "id": "figure7",
+      "page": 7,
+      "rect": [
+        58,
+        354,
+        296,
+        469
+      ]
+    },
+    {
+      "id": "figure8",
+      "page": 8,
+      "rect": [
+        58,
+        71,
+        555,
+        227
+      ]
+    },
+    {
+      "id": "figure9",
+      "page": 8,
+      "rect": [
+        317,
+        277,
+        555,
+        354
+      ]
+    },
+    {
+      "id": "figure10",
+      "page": 8,
+      "rect": [
+        317,
+        398,
+        555,
+        458
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        60,
+        249,
+        295,
+        317
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        318,
+        227,
+        553,
+        286
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        81,
+        548,
+        270,
+        587
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        317,
+        402,
+        554,
+        492
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        59,
+        316,
+        295,
+        378
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        63,
+        395,
+        293,
+        436
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        317,
+        392,
+        556,
+        431
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 5,
+      "rect": [
+        120,
+        414,
+        296,
+        432
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-8; references9-11 and supplementary12-18 excluded.",
+    "Main captions excluded from crops; figure5 includes original time axis.",
+    "Table5 image-only VC LPIPS is0.307 vs joint0.316; preserve distinction between image-only and joint models.",
+    "Section4.6 compares image-only VC LPIPS.307 versus joint.316, but Table5 image-only VC LPIPS is.307? Verify table source; retain original figures without mixing baseline definitions.",
+    "Table3 Chamfer10.02 to8.68 corresponds13.37% relative reduction; units not specified in main table.",
+    "Image-only architecture is slightly better on some metrics; joint modality benefit is sensor consistency rather than universal image-quality superiority."
+  ]
+}

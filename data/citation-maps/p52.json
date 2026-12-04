@@ -1,0 +1,888 @@
+{
+  "paperId": "p52",
+  "title": "U-ViLAR: Uncertainty-Aware Visual Localization for Autonomous Driving via Differentiable Association and Registration",
+  "titleZh": "U-ViLAR：通过可微关联与配准实现不确定性感知的自动驾驶视觉定位",
+  "authors": "Xiaofan Li, Zhihao Xu, Chenming Wu, Zhao Yang, Yumeng Zhang, Jiang-Jiang Liu, Haibao Yu, Xiaoqing Ye, Yuan Wang, Shirui Li, Xun Sun, Ji Wan, Jun Wang",
+  "venue": "ICCV 2025",
+  "absUrl": "https://openaccess.thecvf.com/content/ICCV2025/html/Li_U-ViLAR_Uncertainty-Aware_Visual_Localization_for_Autonomous_Driving_via_Differentiable_Association_ICCV_2025_paper.html",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p52",
+      "role": "center",
+      "label": "U-ViLAR",
+      "title": "U-ViLAR: Uncertainty-Aware Visual Localization for Autonomous Driving via Differentiable Association and Registration",
+      "authors": "Xiaofan Li, Zhihao Xu, Chenming Wu, Zhao Yang, Yumeng Zhang, Jiang-Jiang Liu, Haibao Yu, Xiaoqing Ye, Yuan Wang, Shirui Li, Xun Sun, Ji Wan, Jun Wang",
+      "year": 2025,
+      "venue": "ICCV 2025",
+      "libraryId": "p52",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "U-ViLAR: Uncertainty-Aware Visual Localization for Autonomous\nDriving via Diﬀerentiable Association and Registration\nXiaofan Li*, Zhihao Xu*, Chenming Wu†, Zhao Yang, Yumeng Zhang†, Jiang-Jiang Liu,\nHaibao Yu, Xiaoqing Ye, Yuan Wang, Shirui Li, Xun Sun, Ji Wan, Jun Wang\nBaidu Inc.\nAbstract\nAccurate localization using visual information is a crit-\nical yet challenging task, especially in urban environments\nwhere nearby buildings and construction sites signiﬁcantly\ndegrade GNSS (Global Navigation Satellite System) sig-\nnal quality.\nThis issue underscores the importance of\nvisual localization techniques in scenarios where GNSS\nsignals are unreliable. This paper proposes U-ViLAR, a\nnovel uncertainty-aware visual localization framework de-\nsigned to address these challenges while enabling adap-\ntive localization using high-deﬁnition (HD) maps or nav-\nigation maps.\nSpeciﬁcally, our method ﬁrst extracts fea-\ntures from the input visual data and maps them into Bird’s-\nEye-View (BEV) space to enhance spatial consistency with\nthe map input.\nSubsequently, we introduce: a) Percep-\ntual Uncertainty-guided Association, which mitigates er-\nrors caused by perception uncertainty, and b) Localization\nUncertainty-guided Registration, which reduces errors in-\ntroduced by localization uncertainty. By eﬀectively balanc-\ning the coarse-grained large-scale localization capability of\nassociation with the ﬁne-grained precise localization capa-\nbility of registration, our approach achieves robust and ac-\ncurate localization. Experimental results demonstrate that\nour method achieves state-of-the-art performance across\nmultiple localization tasks. Furthermore, our model has un-\ndergone rigorous testing on large-scale autonomous driving\nﬂeets and has demonstrated stable performance in various\nchallenging urban scenarios.\n1. Introduction\nAutonomous vehicles rely signiﬁcantly on Global Nav-\nigation Satellite Systems (GNSS) for outdoor localization.\nHowever, GNSS signals are susceptible to noise caused by\nobstructions from buildings, tunnels, and bridges, which\n∗Equal contribution.\n†Corresponding authors.\nFigure 1. In Fine-grained Localization (left) and Large-scale\nRelocalization (right), U-ViLAR outperforms all existing meth-\nods across all metrics. Lat.’, Lon.’, and Ori.’ represent Lateral,\nLongitudinal, and Orientation, respectively, while R.’ denotes Re-\ncall.\ncomplicates the accuracy of GNSS-based localization. In\nthis context, visual localization using imprecise GNSS data\nis becoming increasingly critical. In autonomous driving\nsystems, localization typically demands centimeter-level ac-\ncuracy [2], whether using high-deﬁnition (HD) maps or\nlightweight navigation maps. Both types of maps are cru-\ncial for autonomous driving due to their precision or cost-\neﬀectiveness. In this regard, an end-to-end visual localiza-\ntion system that can adapt to both map types and coarse\nGNSS signals is essential.\nClassical methods for visual localization rely on estab-\nlishing 2D-3D correspondences between keypoint visual\ndescriptors in images and 3D points in Structure-from-\nMotion (SfM) models.\nTraditional image feature extrac-\ntion techniques, such as SIFT [29], SURF [3], ORB [36],\nFREAK [1, 4], and BRIEF [6, 25], tend to perform poorly\nunder signiﬁcant changes in viewpoint or illumination. Al-\nthough learnable features like SuperPoint [9], R2D2 [34],\nand GIFT [26] have enhanced robustness to some extent,\nthey still face challenges with variations in weather and ap-\npearance. Moreover, constructing large-scale 3D maps is\nhighly expensive, and these maps require frequent updates\nto reﬂect environmental changes. The cost of storing 3D\nmaps in vehicles further complicates their implementation\nThis ICCV paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n24889\n"
+      }
+    },
+    {
+      "title": "Freak: Fast retina keypoint",
+      "authors": "Alexandre Alahi, Raphael Ortiz, and Pierre Vandergheynst",
+      "year": 2012,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Alexandre Alahi, Raphael Ortiz, and Pierre Vandergheynst.\nFreak: Fast retina keypoint. In CVPR, pages 510–517, 2012."
+      },
+      "id": "p52-ref-1",
+      "role": "cited",
+      "label": "Freak",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning to localize using a lidar intensity map",
+      "authors": "Ioan Andrei Bˆarsan, Shenlong Wang, Andrei Pokrovsky, and Raquel Urtasun",
+      "year": 2018,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Ioan Andrei Bˆarsan, Shenlong Wang, Andrei Pokrovsky, and\nRaquel Urtasun. Learning to localize using a lidar intensity\nmap. 2018. 1"
+      },
+      "id": "p52-ref-2",
+      "role": "cited",
+      "label": "Learning to localize using a lidar intensity map",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Surf: Speeded up robust features",
+      "authors": "Herbert Bay, Tinne Tuytelaars, and Luc Van Gool",
+      "year": 2006,
+      "venue": "ECCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Herbert Bay, Tinne Tuytelaars, and Luc Van Gool. Surf:\nSpeeded up robust features.\nIn ECCV, pages 404–417.\nSpringer, 2006. 1"
+      },
+      "id": "p52-ref-3",
+      "role": "cited",
+      "label": "Surf",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vizard: Reliable visual localization for autonomous vehicles in urban outdoor environments",
+      "authors": "Mathias B¨urki, Lukas Schaupp, Marcin Dymczyk, Renaud Dub´e, Cesar Cadena, Roland Siegwart, and Juan Nieto",
+      "year": 2019,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Mathias B¨urki, Lukas Schaupp, Marcin Dymczyk, Renaud\nDub´e, Cesar Cadena, Roland Siegwart, and Juan Nieto.\nVizard: Reliable visual localization for autonomous vehicles\nin urban outdoor environments. pages 1124–1130. IEEE,\n2019. 1"
+      },
+      "id": "p52-ref-4",
+      "role": "cited",
+      "label": "Vizard",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan,\nGiancarlo Baldan, and Oscar Beijbom. nuscenes: A mul-\ntimodal dataset for autonomous driving. In CVPR, pages\n11621–11631, 2020. 6"
+      },
+      "id": "p52-ref-5",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Brief: Binary robust independent elementary features",
+      "authors": "Michael Calonder, Vincent Lepetit, Christoph Strecha, and Pascal Fua",
+      "year": 2010,
+      "venue": "ECCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Michael Calonder, Vincent Lepetit, Christoph Strecha, and\nPascal Fua. Brief: Binary robust independent elementary\nfeatures. In ECCV, pages 778–792. Springer, 2010. 1"
+      },
+      "id": "p52-ref-6",
+      "role": "cited",
+      "label": "Brief",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "U-bev: Heightaware bird’s-eye-view segmentation and neural map-based relocalization",
+      "authors": "Andrea Boscolo Camiletto, Alfredo Bochicchio, Alexander Liniger, Dengxin Dai, and Abel Gawel",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Andrea Boscolo Camiletto, Alfredo Bochicchio, Alexander\nLiniger, Dengxin Dai, and Abel Gawel.\nU-bev: Height-\naware bird’s-eye-view segmentation and neural map-based\nrelocalization. 2024. 7"
+      },
+      "id": "p52-ref-7",
+      "role": "cited",
+      "label": "U-bev",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "I2d-loc: Camera localization via image to lidar depth ﬂow",
+      "authors": "Kuangyi Chen, Huai Yu, Wen Yang, Lei Yu, Sebastian Scherer, and Gui-Song Xia",
+      "year": 2022,
+      "venue": "ISPRS Journal of Photogrammetry and Remote Sensing, 194:209–221",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Kuangyi Chen, Huai Yu, Wen Yang, Lei Yu, Sebastian\nScherer, and Gui-Song Xia. I2d-loc: Camera localization\nvia image to lidar depth ﬂow. ISPRS Journal of Photogram-\nmetry and Remote Sensing, 194:209–221, 2022. 2"
+      },
+      "id": "p52-ref-8",
+      "role": "cited",
+      "label": "I2d-loc",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Superpoint: Self-supervised interest point detection and description",
+      "authors": "Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabinovich",
+      "year": 2018,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabi-\nnovich. Superpoint: Self-supervised interest point detection\nand description. pages 224–236, 2018. 1, 2"
+      },
+      "id": "p52-ref-9",
+      "role": "cited",
+      "label": "Superpoint",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Uncertainty-aware vision-based metric cross-view geolocalization",
+      "authors": "Florian Fervers, Sebastian Bullinger, Christoph Bodensteiner, Michael Arens, and Rainer Stiefelhagen",
+      "year": 2023,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Florian Fervers, Sebastian Bullinger, Christoph Bodensteiner,\nMichael Arens, and Rainer Stiefelhagen. Uncertainty-aware\nvision-based metric cross-view geolocalization. In CVPR,\npages 21621–21631, 2023. 2"
+      },
+      "id": "p52-ref-10",
+      "role": "cited",
+      "label": "Uncertainty-aware vision-based metric cross-view geolocalization",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vision meets robotics: The KITTI dataset",
+      "authors": "Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel Urtasun",
+      "year": 2013,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel\nUrtasun.\nVision meets robotics: The KITTI dataset.\nIn\nCVPR, 2013. 6"
+      },
+      "id": "p52-ref-11",
+      "role": "cited",
+      "label": "Vision meets robotics",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gitnet: Geometric priorbased transformation for birds-eye-view segmentation",
+      "authors": "Shi Gong, Xiaoqing Ye, Xiao Tan, Jingdong Wang, Errui Ding, Yu Zhou, and Xiang Bai",
+      "year": 2022,
+      "venue": "ECCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Shi Gong, Xiaoqing Ye, Xiao Tan, Jingdong Wang, Errui\nDing, Yu Zhou, and Xiang Bai. Gitnet: Geometric prior-\nbased transformation for birds-eye-view segmentation.\nIn\nECCV, 2022. 2"
+      },
+      "id": "p52-ref-12",
+      "role": "cited",
+      "label": "Gitnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Openstreetmap: Usergenerated street maps",
+      "authors": "Mordechai Haklay and Patrick Weber",
+      "year": 2008,
+      "venue": "IEEE Pervasive computing, 7(4):12– 18",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Mordechai Haklay and Patrick Weber. Openstreetmap: User-\ngenerated street maps. IEEE Pervasive computing, 7(4):12–\n18, 2008. 2, 3"
+      },
+      "id": "p52-ref-13",
+      "role": "cited",
+      "label": "Openstreetmap",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deep residual learning for image recognition",
+      "authors": "Kaiming He, X. Zhang, Shaoqing Ren, and Jian Sun",
+      "year": 2016,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Kaiming He, X. Zhang, Shaoqing Ren, and Jian Sun. Deep\nresidual learning for image recognition. Proceedings of the\nIEEE Conference on Computer Vision and Pattern Recogni-\ntion (CVPR), pages 770–778, 2016. 3"
+      },
+      "id": "p52-ref-14",
+      "role": "cited",
+      "label": "Deep residual learning for image recognition",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Egovm: Achieving precise ego-localization using lightweight vectorized maps",
+      "authors": "Yuzhe He, Shuang Liang, Xiaofei Rui, Chengying Cai, and Guowei Wan",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Yuzhe He, Shuang Liang, Xiaofei Rui, Chengying Cai, and\nGuowei Wan. Egovm: Achieving precise ego-localization\nusing lightweight vectorized maps. 2024. 3"
+      },
+      "id": "p52-ref-15",
+      "role": "cited",
+      "label": "Egovm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bevdet: High-performance multi-camera 3d object detection in bird-eye-view",
+      "authors": "Junjie Huang, Guan Huang, Zheng Zhu, and Dalong Du",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2112.11790",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Junjie Huang, Guan Huang, Zheng Zhu, and Dalong Du.\nBevdet: High-performance multi-camera 3d object detection\nin bird-eye-view. arXiv preprint arXiv:2112.11790, 2021. 2"
+      },
+      "id": "p52-ref-16",
+      "role": "cited",
+      "label": "Bevdet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Posenet: A convolutional network for real-time 6-dof camera relocalization",
+      "authors": "Alex Kendall, Matthew Grimes, and Roberto Cipolla",
+      "year": 2015,
+      "venue": "ICCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Alex Kendall, Matthew Grimes, and Roberto Cipolla.\nPosenet: A convolutional network for real-time 6-dof camera\nrelocalization. In ICCV, 2015. 2"
+      },
+      "id": "p52-ref-17",
+      "role": "cited",
+      "label": "Posenet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Slicematch: Geometry-guided aggregation for cross-view pose estimation",
+      "authors": "Ted Lentsch, Zimin Xia, Holger Caesar, and Julian FP Kooij",
+      "year": 2023,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Ted Lentsch, Zimin Xia, Holger Caesar, and Julian FP Kooij.\nSlicematch:\nGeometry-guided aggregation for cross-view\npose estimation. In CVPR, pages 17225–17234, 2023. 2"
+      },
+      "id": "p52-ref-18",
+      "role": "cited",
+      "label": "Slicematch",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Map-based precision vehicle localization in urban environments. volume 4, page 1",
+      "authors": "Jesse Levinson, Michael Montemerlo, and Sebastian Thrun",
+      "year": 2007,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Jesse Levinson, Michael Montemerlo, and Sebastian Thrun.\nMap-based precision vehicle localization in urban environ-\nments. volume 4, page 1, 2007. 2"
+      },
+      "id": "p52-ref-19",
+      "role": "cited",
+      "label": "Map-based precision vehicle localization in urban environments. volume 4, page 1",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Robust vehicle localization in urban environments using probabilistic maps",
+      "authors": "Jesse Levinson and Sebastian Thrun",
+      "year": 2010,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Jesse Levinson and Sebastian Thrun. Robust vehicle localiza-\ntion in urban environments using probabilistic maps. pages\n4372–4378, May 2010. 2"
+      },
+      "id": "p52-ref-20",
+      "role": "cited",
+      "label": "Robust vehicle localization in urban environments using probabilistic maps",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bevdepth: Acquisition of reliable depth for multi-view 3d object detection",
+      "authors": "Yinhao Li, Zheng Ge, Guanyi Yu, Jinrong Yang, Zengran Wang, Yukang Shi, Jianjian Sun, and Zeming Li",
+      "year": 2023,
+      "venue": "AAAI, volume 37",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Yinhao Li, Zheng Ge, Guanyi Yu, Jinrong Yang, Zengran\nWang, Yukang Shi, Jianjian Sun, and Zeming Li. Bevdepth:\nAcquisition of reliable depth for multi-view 3d object detec-\ntion. In AAAI, volume 37, pages 1477–1485, 2023. 2"
+      },
+      "id": "p52-ref-21",
+      "role": "cited",
+      "label": "Bevdepth",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Worldwide pose estimation using 3d point clouds",
+      "authors": "Yunpeng Li, Noah Snavely, Daniel P Huttenlocher, and Pascal Fua",
+      "year": 2016,
+      "venue": "Large-Scale Visual Geo-Localization",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Yunpeng Li, Noah Snavely, Daniel P Huttenlocher, and Pas-\ncal Fua. Worldwide pose estimation using 3d point clouds.\nLarge-Scale Visual Geo-Localization, pages 147–163, 2016."
+      },
+      "id": "p52-ref-22",
+      "role": "cited",
+      "label": "Worldwide pose estimation using 3d point clouds",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bevformer: Learning bird’s-eye-view representation from multi-camera images via spatiotemporal transformers",
+      "authors": "Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chonghao Sima, Tong Lu, Yu Qiao, and Jifeng Dai",
+      "year": 2022,
+      "venue": "Computer Vision–ECCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chonghao\nSima, Tong Lu, Yu Qiao, and Jifeng Dai. Bevformer: Learn-\ning bird’s-eye-view representation from multi-camera images\nvia spatiotemporal transformers. In Computer Vision–ECCV\n2022: 17th European Conference, Tel Aviv, Israel, October\n23–27, 2022, Proceedings, Part IX, pages 1–18. Springer,\n2022. 2, 3"
+      },
+      "id": "p52-ref-23",
+      "role": "cited",
+      "label": "Bevformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pixel-perfect structure-from-motion with featuremetric reﬁnement",
+      "authors": "Philipp Lindenberger, Paul-Edouard Sarlin, Viktor Larsson, and Marc Pollefeys",
+      "year": 2021,
+      "venue": "ICCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[24] Philipp Lindenberger, Paul-Edouard Sarlin, Viktor Larsson,\nand Marc Pollefeys. Pixel-perfect structure-from-motion with\nfeaturemetric reﬁnement. In ICCV, pages 5987–5997, 2021."
+      },
+      "id": "p52-ref-24",
+      "role": "cited",
+      "label": "Pixel-perfect structure-from-motion with featuremetric reﬁnement",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Work smart, not hard: Recalling relevant experiences for vast-scale but time-constrained localisation",
+      "authors": "Chris Linegar, Winston Churchill, and Paul Newman",
+      "year": 2015,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[25] Chris Linegar, Winston Churchill, and Paul Newman. Work\nsmart, not hard: Recalling relevant experiences for vast-scale\nbut time-constrained localisation. pages 90–97, 2015. 1"
+      },
+      "id": "p52-ref-25",
+      "role": "cited",
+      "label": "Work smart, not hard",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gift: A real-time and scalable 3d spatial feature descriptor",
+      "authors": "Yong Liu, Lingjing Fan, Sen Xiang, Jiaqi Pan, Mingliang Cheng, Jinhui Tang, Fei Zhao, Zilei Wang, and Qingxiong Zhao",
+      "year": 2017,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[26] Yong Liu, Lingjing Fan, Sen Xiang, Jiaqi Pan, Mingliang\nCheng, Jinhui Tang, Fei Zhao, Zilei Wang, and Qingxiong\nZhao. Gift: A real-time and scalable 3d spatial feature de-\nscriptor. In CVPR, pages 6783–6791, 2017. 1"
+      },
+      "id": "p52-ref-26",
+      "role": "cited",
+      "label": "Gift",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Petr: Position embedding transformation for multi-view 3d object detection",
+      "authors": "Yingfei Liu, Tiancai Wang, Xiangyu Zhang, and Jian Sun",
+      "year": 2022,
+      "venue": "ECCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[27] Yingfei Liu, Tiancai Wang, Xiangyu Zhang, and Jian Sun.\nPetr: Position embedding transformation for multi-view 3d\nobject detection. In ECCV, pages 531–548, 2022. 2"
+      },
+      "id": "p52-ref-27",
+      "role": "cited",
+      "label": "Petr",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vectormapnet: End-to-end vectorized hd map learning",
+      "authors": "Yicheng Liu, Tianyuan Yuan, Yue Wang, Yilun Wang, and Hang Zhao",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[28] Yicheng Liu, Tianyuan Yuan, Yue Wang, Yilun Wang, and\nHang Zhao. Vectormapnet: End-to-end vectorized hd map\nlearning. pages 22352–22369, 2023. 2"
+      },
+      "id": "p52-ref-28",
+      "role": "cited",
+      "label": "Vectormapnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Distinctive image features from scaleinvariant keypoints",
+      "authors": "David G Lowe",
+      "year": 2004,
+      "venue": "IJCV, 60(2):91–110",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[29] David G Lowe.\nDistinctive image features from scale-\ninvariant keypoints. IJCV, 60(2):91–110, 2004. 1"
+      },
+      "id": "p52-ref-29",
+      "role": "cited",
+      "label": "Distinctive image features from scaleinvariant keypoints",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Automated map reading: image based localisation in 2-d maps using binary semantic descriptors",
+      "authors": "Pilailuck Panphattarasap and Andrew Calway",
+      "year": 2018,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[30] Pilailuck Panphattarasap and Andrew Calway. Automated\nmap reading: image based localisation in 2-d maps using\nbinary semantic descriptors. pages 6341–6348, 2018. 2"
+      },
+      "id": "p52-ref-30",
+      "role": "cited",
+      "label": "Automated map reading",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Monocular localization in hd maps by combining semantic segmentation and distance transform",
+      "authors": "Jan-Hendrik Pauls, K¨ursat Petek, Fabian Poggenhans, and Christoph Stiller",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[31] Jan-Hendrik Pauls, K¨ursat Petek, Fabian Poggenhans, and\nChristoph Stiller.\nMonocular localization in hd maps by\ncombining semantic segmentation and distance transform.\nIn 2020 IEEE/RSJ International Conference on Intelligent\nRobots and Systems (IROS), pages 4595–4601. IEEE, 2020."
+      },
+      "id": "p52-ref-31",
+      "role": "cited",
+      "label": "Monocular localization in hd maps by combining semantic segmentation and distanc",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lift, splat, shoot: Encoding images from arbitrary camera rigs by implicitly unprojecting to 3d",
+      "authors": "Jonah Philion and Sanja Fidler",
+      "year": 2020,
+      "venue": "ECCV",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Jonah Philion and Sanja Fidler. Lift, splat, shoot: Encoding\nimages from arbitrary camera rigs by implicitly unprojecting\nto 3d. In ECCV, pages 194–210, 2020. 2"
+      },
+      "id": "p52-ref-32",
+      "role": "cited",
+      "label": "Lift, splat, shoot",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A sim2real deep learning approach for the transformation of images from multiple vehicle-mounted cameras to a semantically segmented image in bird’s eye view",
+      "authors": "Lennart Reiher, Bastian Lampe, and Lutz Eckstein",
+      "year": 2020,
+      "venue": "International Conference on Intelligent Transportation Systems (ITSC)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Lennart Reiher, Bastian Lampe, and Lutz Eckstein.\nA\nsim2real deep learning approach for the transformation of\nimages from multiple vehicle-mounted cameras to a seman-\ntically segmented image in bird’s eye view. In International\nConference on Intelligent Transportation Systems (ITSC),\npages 1–7, 2020. 2"
+      },
+      "id": "p52-ref-33",
+      "role": "cited",
+      "label": "A sim2real deep learning approach for the transformation of images from multiple",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "R2d2: Reliable and repeatable detectors and descriptors",
+      "authors": "Jerome Revaud, Philippe Weinzaepfel, Ce´esar de Souza, Noe´e Pion, Gabriela Csurka, Yann Cabon, and Martin Humenberger",
+      "year": 2019,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Jerome Revaud, Philippe Weinzaepfel, Ce´esar de Souza,\nNoe´e Pion, Gabriela Csurka, Yann Cabon, and Martin Hu-\nmenberger.\nR2d2: Reliable and repeatable detectors and\ndescriptors. In Advances in Neural Information Processing\nSystems (NeurIPS), pages 12405–12415, 2019. 1, 2"
+      },
+      "id": "p52-ref-34",
+      "role": "cited",
+      "label": "R2d2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Unet: Convolutional networks for biomedical image segmentation",
+      "authors": "Olaf Ronneberger, Philipp Fischer, and Thomas Brox",
+      "year": 2015,
+      "venue": "Medical Image Computing and Computer-Assisted Intervention–MICCAI",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Olaf Ronneberger, Philipp Fischer, and Thomas Brox. U-\nnet: Convolutional networks for biomedical image segmen-\ntation. In Medical Image Computing and Computer-Assisted\nIntervention–MICCAI, pages 234–241, 2015. 3"
+      },
+      "id": "p52-ref-35",
+      "role": "cited",
+      "label": "Unet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Orb: An eﬃcient alternative to sift or surf",
+      "authors": "Ethan Rublee, Vincent Rabaud, Kurt Konolige, and Gary Bradski",
+      "year": 2011,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Ethan Rublee, Vincent Rabaud, Kurt Konolige, and Gary\nBradski. Orb: An eﬃcient alternative to sift or surf. In 2011\nInternational conference on computer vision, pages 2564–\n2571. Ieee, 2011. 1"
+      },
+      "id": "p52-ref-36",
+      "role": "cited",
+      "label": "Orb",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "You are here: Geolocation by embedding maps and images",
+      "authors": "Noe Samano, Mengjie Zhou, and Andrew Calway",
+      "year": 2020,
+      "venue": "ECCV",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Noe Samano, Mengjie Zhou, and Andrew Calway. You are\nhere: Geolocation by embedding maps and images. In ECCV,\npages 502–518. Springer, 2020. 2"
+      },
+      "id": "p52-ref-37",
+      "role": "cited",
+      "label": "You are here",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Superglue: Learning feature matching with graph neural networks",
+      "authors": "Paul-Edouard Sarlin, Daniel DeTone, Tomasz Malisiewicz, and Andrew Rabinovich",
+      "year": 2020,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Paul-Edouard Sarlin, Daniel DeTone, Tomasz Malisiewicz,\nand Andrew Rabinovich. Superglue: Learning feature match-\ning with graph neural networks. In CVPR, pages 4938–4947,\n2020. 2"
+      },
+      "id": "p52-ref-38",
+      "role": "cited",
+      "label": "Superglue",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Orienternet: Visual localization in 2d public maps with neural matching",
+      "authors": "Paul-Edouard Sarlin, Daniel DeTone, Tsun-Yi Yang, Armen Avetisyan, Julian Straub, Tomasz Malisiewicz, Samuel Rota Bul`o, Richard Newcombe, Peter Kontschieder, and Vasileios Balntas",
+      "year": 2023,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Paul-Edouard Sarlin, Daniel DeTone, Tsun-Yi Yang, Armen\nAvetisyan, Julian Straub, Tomasz Malisiewicz, Samuel Rota\nBul`o, Richard Newcombe, Peter Kontschieder, and Vasileios\nBalntas. Orienternet: Visual localization in 2d public maps\nwith neural matching. In CVPR, pages 21632–21642, 2023.\n2, 3"
+      },
+      "id": "p52-ref-39",
+      "role": "cited",
+      "label": "Orienternet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Largescale direct monocular slam",
+      "authors": "Torsten Sattler, Laura Leal-Taix´e, and Marc Pollefeys",
+      "year": 2017,
+      "venue": "Proceedings of the IEEE International Conference on Computer Vision (ICCV)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Torsten Sattler, Laura Leal-Taix´e, and Marc Pollefeys. Large-\nscale direct monocular slam. In Proceedings of the IEEE\nInternational Conference on Computer Vision (ICCV), 2017."
+      },
+      "id": "p52-ref-40",
+      "role": "cited",
+      "label": "Largescale direct monocular slam",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Beyond cross-view image retrieval: Highly accurate vehicle localization using satellite image",
+      "authors": "Yujiao Shi and Hongdong Li",
+      "year": 2022,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Yujiao Shi and Hongdong Li.\nBeyond cross-view image\nretrieval: Highly accurate vehicle localization using satellite\nimage. In CVPR, pages 17010–17020, 2022. 6"
+      },
+      "id": "p52-ref-41",
+      "role": "cited",
+      "label": "Beyond cross-view image retrieval",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scene coordinate regression forests for camera relocalization in rgb-d images",
+      "authors": "Jamie Shotton, Ben Glocker, Christopher Zach, Shahram Izadi, Antonio Criminisi, and Andrew Fitzgibbon",
+      "year": 2013,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Jamie Shotton, Ben Glocker, Christopher Zach, Shahram\nIzadi, Antonio Criminisi, and Andrew Fitzgibbon. Scene co-\nordinate regression forests for camera relocalization in rgb-d\nimages. In Proceedings of the IEEE conference on computer\nvision and pattern recognition, pages 2930–2937, 2013. 2"
+      },
+      "id": "p52-ref-42",
+      "role": "cited",
+      "label": "Scene coordinate regression forests for camera relocalization in rgb-d images",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sensor fusion-based low-cost vehicle localization system for complex urban environments",
+      "authors": "Jae Kyu Suhr, Jeungin Jang, Daehong Min, and Ho Gi Jung",
+      "year": 2016,
+      "venue": "18(5):1078–1086",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Jae Kyu Suhr, Jeungin Jang, Daehong Min, and Ho Gi Jung.\nSensor fusion-based low-cost vehicle localization system for\ncomplex urban environments. 18(5):1078–1086, 2016. 2"
+      },
+      "id": "p52-ref-43",
+      "role": "cited",
+      "label": "Sensor fusion-based low-cost vehicle localization system for complex urban envir",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Loftr: Detector-free local feature matching with transformers",
+      "authors": "Jiaming Sun, Zehong Shen, Yuang Wang, Hujun Bao, and Xiaowei Zhou",
+      "year": 2021,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[44] Jiaming Sun, Zehong Shen, Yuang Wang, Hujun Bao, and\nXiaowei Zhou. Loftr: Detector-free local feature matching\nwith transformers. In CVPR, pages 8922–8931, 2021. 2"
+      },
+      "id": "p52-ref-44",
+      "role": "cited",
+      "label": "Loftr",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Visual semantic localization based on hd map for autonomous vehicles in urban scenarios",
+      "authors": "Huayou Wang, Changliang Xue, Yanxing Zhou, Feng Wen, and Hongbo Zhang",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[45] Huayou Wang, Changliang Xue, Yanxing Zhou, Feng Wen,\nand Hongbo Zhang. Visual semantic localization based on\nhd map for autonomous vehicles in urban scenarios. pages\n11255–11261, 2021. 2"
+      },
+      "id": "p52-ref-45",
+      "role": "cited",
+      "label": "Visual semantic localization based on hd map for autonomous vehicles in urban sc",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Detr3d: 3d object detection from multi-view images via 3d-to-2d queries",
+      "authors": "Yue Wang, Vitor Campagnolo Guizilini, Tianyuan Zhang, Yilun Wang, Hang Zhao, and Justin Solomon",
+      "year": 2022,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[46] Yue Wang, Vitor Campagnolo Guizilini, Tianyuan Zhang,\nYilun Wang, Hang Zhao, and Justin Solomon. Detr3d: 3d\nobject detection from multi-view images via 3d-to-2d queries.\npages 180–191, 2022. 2"
+      },
+      "id": "p52-ref-46",
+      "role": "cited",
+      "label": "Detr3d",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Maplocnet: Coarse-to-ﬁne feature registration for visual re-localization in navigation maps",
+      "authors": "Hang Wu, Zhenghao Zhang, Siyuan Lin, Xiangru Mu, Qiang Zhao, Ming Yang, and Tong Qin",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[47] Hang Wu, Zhenghao Zhang, Siyuan Lin, Xiangru Mu, Qiang\nZhao, Ming Yang, and Tong Qin. Maplocnet: Coarse-to-ﬁne\nfeature registration for visual re-localization in navigation\nmaps. pages 13198–13205. IEEE, 2024. 2"
+      },
+      "id": "p52-ref-47",
+      "role": "cited",
+      "label": "Maplocnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Uncertainty-aware learning for video frame interpolation",
+      "authors": "Haoqiang Zhang, Wenhan Luo, Wenxiu Yu, and Xiaoyong Yang",
+      "year": 2022,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[48] Haoqiang Zhang, Wenhan Luo, Wenxiu Yu, and Xiaoyong\nYang. Uncertainty-aware learning for video frame interpola-\ntion. pages 10543–10554, 2022. 3"
+      },
+      "id": "p52-ref-48",
+      "role": "cited",
+      "label": "Uncertainty-aware learning for video frame interpolation",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bev-locator: An end-to-end visual semantic localization network using multi-view images",
+      "authors": "Zhihuang Zhang, Meng Xu, Wenqiang Zhou, Tao Peng, Liang Li, and Stefan Poslad",
+      "year": 2022,
+      "venue": "ECCV",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[49] Zhihuang Zhang, Meng Xu, Wenqiang Zhou, Tao Peng,\nLiang Li, and Stefan Poslad. Bev-locator: An end-to-end\nvisual semantic localization network using multi-view im-\nages. In ECCV, 2022. 2, 3"
+      },
+      "id": "p52-ref-49",
+      "role": "cited",
+      "label": "Bev-locator",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 49,
+    "includedReferences": 49,
+    "noteZh": "参考文献区检测到49条，纳入49条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

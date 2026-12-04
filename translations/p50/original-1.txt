@@ -1,0 +1,43 @@
+       UniMLVG: Unified Framework for Multi-view Long Video Generation with
+               Comprehensive Control Capabilities for Autonomous Driving
+
+
+           Rui Chen 1†, Zehuan Wu 2∗, Yichen Liu 2, Yuxin Guo 2, Jingcheng Ni 2, Haifeng Xia 1, Siyu Xia 1
+                           1 School of Automation, Southeast University, China 2 SenseTime Research
+            {chenr, hfxia, xsy}@seu.edu.cn; {wuzehuan, liuyichen, guoyuxin, nijingcheng}@sensetime.com
+                            Code: https://github.com/SenseTime-FVG/OpenDWM
+2025
+                     front left       front      front right
+Mar
+             t=0s                         t=1s                         t=5s                        t=15s
+6         back right     back      back left
+                                                                        (a) with reference frames
+
+
+
+
+             t=0st=0s                         t=1s                         t=5s                        t=15s[cs.CV]                                                           (b) without reference frames
+
+
+
+
+
+                    (c) change CARLA to Realism based on 3d conditions              (d) change Sunny to Snowy based on text conditions
+
+
+            Figure 1. Four tasks our model can perform: (a) generating a 20s multi-view video based on reference frames; (b) generating a 20s multi-
+           view video without any reference frames; (c) creating a realistic surround-view video from conditions obtained in a simulated environment;
+              (d) altering weather conditions from sunny to snowy, driven by text-based prompts.arXiv:2412.04842v3
+                          Abstract                             sion model equipped with cross-frame and cross-view mod-
+                                                                            ules across three stages with multi training objectives, sub-
+          The creation of diverse and realistic driving scenarios has      stantially boosting the diversity and quality of generated
+         become essential to enhance perception and planning ca-      visual content. Importantly, we propose an innovative ex-
+             pabilities of the autonomous driving system.  However,       plicit viewpoint modeling approach for multi-view video
+           generating long-duration, surround-view consistent driving     generation to effectively improve motion transition consis-
+           videos remains a significant challenge. To address this, we      tency. Capable of handling various input reference formats
+           present UniMLVG, a unified framework designed to gen-       (e.g., text, images, or video), our UniMLVG generates high-
+            erate extended street multi-perspective videoscise control.      quality multi-view videos according to the corresponding
+         By integrating single- and multi-view driving videos into     condition constraints such as 3D bounding boxes or frame-
+            the training data, our approach updates a DiT-based diffu-      level text descriptions.ompared to the best models with sim-
+                 1†                                                                   ilar capabilities, our framework achieves improvements of               Work during the internship in SenseTime.
+               2∗Corresponding authors.                                48.2% in FID and 35.2% in FVD.

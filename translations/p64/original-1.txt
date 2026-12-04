@@ -1,0 +1,78 @@
+Are VLMs Ready for Autonomous Driving?
+An Empirical Study from the Reliability, Data, and Metric Perspectives
+Shaoyuan Xie†
+Lingdong Kong‡,♢,∗
+Yuhao Dong‡,§
+Chonghao Sima‡,▽
+Wenwei Zhang‡
+Qi Alfred Chen†
+Ziwei Liu§
+Liang Pan‡,B
+†University of California, Irvine
+‡Shanghai AI Laboratory
+♢National University of Singapore
+§S-Lab, Nanyang Technological University
+▽The University of Hong Kong
+ Code & Demo: drive-bench.github.io
+) Dataset & Benchmark: huggingface.co/datasets/drive-bench/arena
+Perception
+Behavior
+Prediction
+Planning
+Q: What is the moving 
+status of the object?
+A: It is appear to be a
+car and is going ahead.
+Bright
+Dark
+Snow
+Fog
+Rain
+Text
+Only
+H.265
+Quant
+Bit
+Error
+Zoom
+Blur
+Motion
+Blur
+Splash
+Lens
+Crash
+Frame
+Saturate
+Drive
+Bench
+Q: Will the object be in
+ego moving direction?
+A: No, it is moving
+toward another way.
+Q: Predict the speed 
+and steering of the ego.
+A: The ego is going
+straight and driving fast.
+Q: What action should
+the ego vehicle take ?
+A: It might keep going
+but at a lower speed.
+Figure 1. Overview of DriveBench. Our benchmark evaluates the reliability and visual grounding of Vision-Language Models (VLMs) in
+autonomous driving across four mainstream driving tasks – perception, prediction, planning, and explanation – under a diverse spectrum
+of 17 settings (clean, corrupted, and text-only inputs). It includes 19, 200 frames and 20, 498 QA pairs spanning three question types:
+multiple-choice, open-ended, and visual grounding. By addressing diverse tasks and conditions, we aim to reveal VLM limitations and
+promote reliable, interpretable autonomous driving.
+Abstract
+Recent advancements in Vision-Language Models (VLMs)
+have sparked interest in their use for autonomous driving,
+particularly in generating interpretable driving decisions
+(∗) Project lead. (B) Corresponding author.
+through natural language. However, the assumption that
+VLMs inherently provide visually grounded, reliable, and
+interpretable explanations for driving remains largely un-
+examined. To address this gap, we introduce DriveBench,
+a benchmark dataset designed to evaluate VLM reliabil-
+ity across 17 settings (clean, corrupted, and text-only
+inputs), encompassing 19, 200 frames, 20, 498 question-
+1
+arXiv:2501.04003v1  [cs.CV]  7 Jan 2025

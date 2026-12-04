@@ -1,0 +1,694 @@
+{
+  "paperId": "p9",
+  "title": "DynamicVGGT: Learning Dynamic Point Maps for 4D Scene Reconstruction in Autonomous Driving",
+  "titleZh": "DynamicVGGT：学习动态点图以重建自动驾驶四维场景",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p9",
+      "role": "center",
+      "label": "DynamicVGGT",
+      "title": "DynamicVGGT: Learning Dynamic Point Maps for 4D Scene Reconstruction in Autonomous Driving",
+      "authors": "Zhuolin He, Jing Li, Guanghao Li, Xiaolei Chen, Jiacheng Tang, Siyang Zhang, Zhounan Jin, Feipeng Cai, Bin Li, Jian Pu, Jia Cai, Xiangyang Xue",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p9",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "DynamicVGGT: Learning Dynamic Point Maps for 4D Scene Reconstruction in\nAutonomous Driving\nZhuolin He1,3\nJing Li2\nGuanghao Li1,4\nXiaolei Chen1\nJiacheng Tang1\nSiyang Zhang3,5\nZhounan Jin2\nFeipeng Cai3\nBin Li1\nJian Pu1B\nJia Cai3\nXiangyang Xue1B\n1Fudan University\n2Huawei\n3Yinwang Intelligent Technology\n4Shanghai Innovation Institute\n5CUHK\n{zlhe22,ghli22,chenxl23,jiachengtang21}@m.fudan.edu.cn\n{libin,jianpu,xyxue}@fudan.edu.cn {lijing470,jinzhounan}@huawei.com\n{caifeipeng,caijia}@yinwang.com siyangzhang@link.cuhk.edu.cn\nAbstract\nDynamic scene reconstruction in autonomous driving re-\nmains a fundamental challenge due to significant tempo-\nral variations, moving objects, and complex scene dynam-\nics. Existing feed-forward 3D models have demonstrated\nstrong performance in static reconstruction but still strug-\ngle to capture dynamic motion. To address these limita-\ntions, we propose DynamicVGGT, a unified feed-forward\nframework that extends VGGT from static 3D perception\nto dynamic 4D reconstruction. Our goal is to model point\nmotion within feed-forward 3D models in a dynamic and\ntemporally coherent manner. To this end, we jointly pre-\ndict the current and future point maps within a shared ref-\nerence coordinate system, allowing the model to implicitly\nlearn dynamic point representations through temporal cor-\nrespondence. To efficiently capture temporal dependencies,\nwe introduce a Motion-aware Temporal Attention (MTA)\nmodule that learns motion continuity. Furthermore, we de-\nsign a Dynamic 3D Gaussian Splatting Head that explicitly\nmodels point motion by predicting Gaussian velocities us-\ning learnable motion tokens under scene flow supervision.\nIt refines dynamic geometry through continuous 3D Gaus-\nsian optimization. Extensive experiments on autonomous\ndriving datasets demonstrate that DynamicVGGT signifi-\ncantly outperforms existing methods in reconstruction ac-\ncuracy, achieving robust feed-forward 4D dynamic scene\nreconstruction under complex driving scenarios.\n1. Introduction\nVisual geometry learning is a fundamental problem in com-\nputer vision and serves as a core foundation for various ap-\nplications in robotics [32] and autonomous driving [29,\n30]. In recent years, feed-forward 3D models [4, 21, 24]\nDynamicVGGT\nCamera\nDepth Map\nPoint Map\nFuture Point\n3D Gaussian\nFigure 1. DynamicVGGT extends static multi-view 3D percep-\ntion to dynamic 4D reconstruction by enabling 3D Gaussian ren-\ndering and adaptively modeling motion across multiple temporal\nscales without explicit camera extrinsic alignment.\nhave achieved remarkable progress in static scene under-\nstanding by directly predicting geometric representations\nsuch as point clouds and 3D Gaussian from image in-\nputs. However, visual geometry learning in autonomous\ndriving scenarios faces much greater complexity than in\nstatic scenes. Real-world driving environments are inher-\nently dynamic, featuring diverse moving objects, changing\nlong-range temporal dependencies. Although feed-forward\narchitectures [26, 27] demonstrate strong performance on\nstatic datasets, they struggle to maintain both geometric ac-\ncuracy and temporal consistency when extended to such dy-\nnamic conditions.\nThis motivates the need for a unified\nfeed-forward framework that can jointly model geometry\nand motion, enabling temporally consistent dynamic scene\nreconstruction.\nCurrent 3D foundation models [3, 9] are typically trained\non large-scale, well-labeled datasets and can achieve con-\nsistent and accurate 3D reconstruction across most scenes.\nHowever, applying them to real-world autonomous driving\nscenarios remains highly challenging. First, autonomous\n1\narXiv:2603.08254v1  [cs.CV]  9 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p9-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vpl-slam: a vertical line supported poin",
+      "title": "Vpl-slam: a vertical line supported point line monocular slam system",
+      "authors": "Qi Chen, Yu Cao, Jiawei Hou, Guanghao Li, Shoumeng Qiu, Bo Chen, Xiangyang Xue, Hong Lu, and Jian Pu",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 25(8):9749–9761",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Qi Chen,\nYu Cao,\nJiawei Hou,\nGuanghao Li,\nShoumeng Qiu, Bo Chen, Xiangyang Xue, Hong Lu,\nand Jian Pu. Vpl-slam: a vertical line supported point\nline monocular slam system. IEEE Transactions on\nIntelligent Transportation Systems, 25(8):9749–9761,\n2024. 2"
+      }
+    },
+    {
+      "id": "p9-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Omnire: Omni urban scene reconstruction",
+      "title": "Omnire: Omni urban scene reconstruction",
+      "authors": "Ziyu Chen, Jiawei Yang, Jiahui Huang, Riccardo de Lutio, Janick Martinez Esturo, Boris Ivanovic, Or Litany, Zan Gojcic, Sanja Fidler, Marco Pavone, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.16760",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ziyu Chen, Jiawei Yang, Jiahui Huang, Riccardo de\nLutio, Janick Martinez Esturo, Boris Ivanovic, Or\nLitany, Zan Gojcic, Sanja Fidler, Marco Pavone, et al.\nOmnire: Omni urban scene reconstruction.\narXiv\npreprint arXiv:2408.16760, 2024. 2"
+      }
+    },
+    {
+      "id": "p9-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Instantsplat: Sparse-view gaussian splat",
+      "title": "Instantsplat: Sparse-view gaussian splatting in seconds",
+      "authors": "Zhiwen Fan, Wenyan Cong, Kairun Wen, Kevin Wang, Jian Zhang, Xinghao Ding, Danfei Xu, Boris Ivanovic, Marco Pavone, Georgios Pavlakos, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.20309",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiwen Fan, Wenyan Cong, Kairun Wen, Kevin\nWang, Jian Zhang, Xinghao Ding, Danfei Xu, Boris\nIvanovic, Marco Pavone, Georgios Pavlakos, et al. In-\nstantsplat: Sparse-view gaussian splatting in seconds.\narXiv preprint arXiv:2403.20309, 2024. 1"
+      }
+    },
+    {
+      "id": "p9-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driv3r: Learning dense 4d reconstruction",
+      "title": "Driv3r: Learning dense 4d reconstruction for autonomous driving",
+      "authors": "Xin Fei, Wenzhao Zheng, Yueqi Duan, Wei Zhan, Masayoshi Tomizuka, Kurt Keutzer, and Jiwen Lu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.06777",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xin Fei, Wenzhao Zheng, Yueqi Duan, Wei Zhan,\nMasayoshi Tomizuka, Kurt Keutzer, and Jiwen Lu.\nDriv3r:\nLearning dense 4d reconstruction for au-\ntonomous driving. arXiv preprint arXiv:2412.06777,\n2024. 1"
+      }
+    },
+    {
+      "id": "p9-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Virtual worlds as proxy for multi-object",
+      "title": "Virtual worlds as proxy for multi-object tracking analysis",
+      "authors": "Adrien Gaidon, Qiao Wang, Yohann Cabon, and Eleonora Vig",
+      "year": 2016,
+      "venue": "In Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Adrien Gaidon, Qiao Wang, Yohann Cabon, and\nEleonora Vig. Virtual worlds as proxy for multi-object\ntracking analysis. In Proceedings of the IEEE con-\nference on computer vision and pattern recognition,\npages 4340–4349, 2016. 6"
+      }
+    },
+    {
+      "id": "p9-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep incomplete multi-view learning via ",
+      "title": "Deep incomplete multi-view learning via cyclic permutation of vaes",
+      "authors": "Xin Gao and Jian Pu",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xin Gao and Jian Pu. Deep incomplete multi-view\nlearning via cyclic permutation of vaes. In The Thir-\nteenth International Conference on Learning Repre-\nsentations, 2025. 2"
+      }
+    },
+    {
+      "id": "p9-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Good: Training-free guided diffusion sam",
+      "title": "Good: Training-free guided diffusion sampling for out-ofdistribution detection",
+      "authors": "Xin Gao, Jiyao Liu, Guanghao Li, Yueming Lyu, Jianxiong Gao, Weichen Yu, Ningsheng Xu, Liang Wang, Caifeng Shan, Ziwei Liu, et al",
+      "year": 2025,
+      "venue": "In The Thirty-ninth Annual Conference on Neural Information Processing Systems",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xin Gao, Jiyao Liu, Guanghao Li, Yueming Lyu,\nJianxiong Gao, Weichen Yu, Ningsheng Xu, Liang\nWang, Caifeng Shan, Ziwei Liu, et al.\nGood:\nTraining-free guided diffusion sampling for out-of-\ndistribution detection.\nIn The Thirty-ninth Annual\nConference on Neural Information Processing Sys-\ntems, 2025. 2"
+      }
+    },
+    {
+      "id": "p9-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deepmvs: Learning multi-view stereopsis",
+      "title": "Deepmvs: Learning multi-view stereopsis",
+      "authors": "Po-Han Huang, Kevin Matzen, Johannes Kopf, Narendra Ahuja, and Jia-Bin Huang",
+      "year": 2018,
+      "venue": "In Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Po-Han Huang, Kevin Matzen, Johannes Kopf, Naren-\ndra Ahuja, and Jia-Bin Huang. Deepmvs: Learning\nmulti-view stereopsis.\nIn Proceedings of the IEEE\nconference on computer vision and pattern recogni-\ntion, pages 2821–2830, 2018. 6"
+      }
+    },
+    {
+      "id": "p9-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Anysplat: Feed-forward 3d gaussian splat",
+      "title": "Anysplat: Feed-forward 3d gaussian splatting from unconstrained views",
+      "authors": "Lihan Jiang, Yucheng Mao, Linning Xu, Tao Lu, Kerui Ren, Yichen Jin, Xudong Xu, Mulin Yu, Jiangmiao Pang, Feng Zhao, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.23716",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Lihan Jiang, Yucheng Mao, Linning Xu, Tao Lu,\nKerui Ren, Yichen Jin, Xudong Xu, Mulin Yu, Jiang-\nmiao Pang, Feng Zhao, et al. Anysplat: Feed-forward\n3d gaussian splatting from unconstrained views. arXiv\npreprint arXiv:2505.23716, 2025. 1, 2"
+      }
+    },
+    {
+      "id": "p9-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "3d gaussian splatting for real-time radi",
+      "title": "3d gaussian splatting for real-time radiance field rendering",
+      "authors": "Bernhard Kerbl, Georgios Kopanas, Thomas Leimk¨uhler, and George Drettakis",
+      "year": 2023,
+      "venue": "ACM Trans. Graph., 42(4):139–1",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bernhard\nKerbl,\nGeorgios\nKopanas,\nThomas\nLeimk¨uhler, and George Drettakis.\n3d gaussian\nsplatting for real-time radiance field rendering. ACM\nTrans. Graph., 42(4):139–1, 2023. 7"
+      }
+    },
+    {
+      "id": "p9-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Grounding image matching in 3d with mast",
+      "title": "Grounding image matching in 3d with mast3r",
+      "authors": "Vincent Leroy, Yohann Cabon, and J´erˆome Revaud",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Vincent Leroy, Yohann Cabon, and J´erˆome Revaud.\nGrounding image matching in 3d with mast3r. In Eu-\nropean Conference on Computer Vision, pages 71–91.\nSpringer, 2024. 7"
+      }
+    },
+    {
+      "id": "p9-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Papl-slam: Principal axis-anchored monoc",
+      "title": "Papl-slam: Principal axis-anchored monocular point-line slam",
+      "authors": "Guanghao Li, Yu Cao, Qi Chen, Xin Gao, Yifan Yang, and Jian Pu",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters, 2025",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Guanghao Li, Yu Cao, Qi Chen, Xin Gao, Yifan\nYang, and Jian Pu. Papl-slam: Principal axis-anchored\nmonocular point-line slam. IEEE Robotics and Au-\ntomation Letters, 2025."
+      }
+    },
+    {
+      "id": "p9-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Constrained gaussian splatting via impli",
+      "title": "Constrained gaussian splatting via implicit tsdf hash grid for dense rgb-d slam",
+      "authors": "Guanghao Li, Qi Chen, Sijia Hu, Yuxiang Yan, and Jian Pu",
+      "year": 2025,
+      "venue": "IEEE Transactions on Artificial Intelligence, 2025",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Guanghao Li, Qi Chen, Sijia Hu, Yuxiang Yan, and\nJian Pu. Constrained gaussian splatting via implicit\ntsdf hash grid for dense rgb-d slam. IEEE Transac-\ntions on Artificial Intelligence, 2025."
+      }
+    },
+    {
+      "id": "p9-ref15",
+      "role": "cited",
+      "group": "tools",
+      "label": "Ecslam: Effectively constrained neural r",
+      "title": "Ecslam: Effectively constrained neural rgb-d slam with tsdf hash encoding and joint optimization",
+      "authors": "Guanghao Li, Qi Chen, Yuxiang Yan, and Jian Pu",
+      "year": 2026,
+      "venue": "Pattern Recognition, 170:112034",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Guanghao Li, Qi Chen, Yuxiang Yan, and Jian Pu. Ec-\nslam: Effectively constrained neural rgb-d slam with\ntsdf hash encoding and joint optimization.\nPattern\nRecognition, 170:112034, 2026. 2"
+      }
+    },
+    {
+      "id": "p9-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Movies: Motion-aware 4d dynamic view syn",
+      "title": "Movies: Motion-aware 4d dynamic view synthesis in one second",
+      "authors": "Chenguo Lin, Yuchen Lin, Panwang Pan, Yifan Yu, Honglei Yan, Katerina Fragkiadaki, and Yadong Mu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.10065",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Chenguo Lin, Yuchen Lin, Panwang Pan, Yifan Yu,\nHonglei Yan, Katerina Fragkiadaki, and Yadong Mu.\nMovies: Motion-aware 4d dynamic view synthesis in\none second. arXiv preprint arXiv:2507.10065, 2025."
+      }
+    },
+    {
+      "id": "p9-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Orb-slam2: An open-source slam system fo",
+      "title": "Orb-slam2: An open-source slam system for monocular, stereo, and rgb-d cameras",
+      "authors": "Raul Mur-Artal and Juan D Tard´os",
+      "year": 2017,
+      "venue": "IEEE transactions on robotics, 33(5): 1255–1262",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Raul Mur-Artal and Juan D Tard´os. Orb-slam2: An\nopen-source slam system for monocular, stereo, and\nrgb-d cameras. IEEE transactions on robotics, 33(5):\n1255–1262, 2017. 2"
+      }
+    },
+    {
+      "id": "p9-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Orb-slam: A versatile and accurate monoc",
+      "title": "Orb-slam: A versatile and accurate monocular slam system",
+      "authors": "Raul Mur-Artal, Jose Maria Martinez Montiel, and Juan D Tardos",
+      "year": 2015,
+      "venue": "IEEE transactions on robotics, 31(5):1147–1163",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Raul Mur-Artal, Jose Maria Martinez Montiel, and\nJuan D Tardos.\nOrb-slam: A versatile and accu-\nrate monocular slam system.\nIEEE transactions on\nrobotics, 31(5):1147–1163, 2015. 2"
+      }
+    },
+    {
+      "id": "p9-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Indoor segmentation and support inferenc",
+      "title": "Indoor segmentation and support inference from rgbd images",
+      "authors": "Pushmeet Kohli Nathan Silberman, Derek Hoiem and Rob Fergus",
+      "year": 2012,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Pushmeet Kohli Nathan Silberman, Derek Hoiem and\nRob Fergus. Indoor segmentation and support infer-\nence from rgbd images. In ECCV, 2012. 6"
+      }
+    },
+    {
+      "id": "p9-ref20",
+      "role": "cited",
+      "group": "tools",
+      "label": "Vision transformers for dense prediction",
+      "title": "Vision transformers for dense prediction",
+      "authors": "Ren´e Ranftl, Alexey Bochkovskiy, and Vladlen Koltun",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ren´e Ranftl,\nAlexey Bochkovskiy,\nand Vladlen\nKoltun. Vision transformers for dense prediction. In\nProceedings of the IEEE/CVF international confer-\nence on computer vision, pages 12179–12188, 2021."
+      }
+    },
+    {
+      "id": "p9-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Splatt3r: Zero-shot gaussian splatting f",
+      "title": "Splatt3r: Zero-shot gaussian splatting from uncalibrated image pairs",
+      "authors": "Brandon Smart, Chuanxia Zheng, Iro Laina, and Victor Adrian Prisacariu",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Brandon Smart, Chuanxia Zheng, Iro Laina, and Vic-\ntor Adrian Prisacariu.\nSplatt3r: Zero-shot gaussian\nsplatting from uncalibrated image pairs. 2024. 1"
+      }
+    },
+    {
+      "id": "p9-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dynamic point maps: A versatile represen",
+      "title": "Dynamic point maps: A versatile representation for dynamic 3d reconstruction",
+      "authors": "Edgar Sucar, Zihang Lai, Eldar Insafutdinov, and Andrea Vedaldi",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.16318",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Edgar Sucar, Zihang Lai, Eldar Insafutdinov, and An-\ndrea Vedaldi. Dynamic point maps: A versatile rep-\nresentation for dynamic 3d reconstruction.\narXiv\npreprint arXiv:2503.16318, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p9-ref23",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in perception for autonomous",
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou, Yuning Chai, Benjamin Caine, et al",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Au-\nrelien Chouard, Vijaysai Patnaik, Paul Tsui, James\nGuo, Yin Zhou, Yuning Chai, Benjamin Caine, et al.\nScalability in perception for autonomous driving:\nWaymo open dataset. In Proceedings of the IEEE/CVF\nconference on computer vision and pattern recogni-\ntion, pages 2446–2454, 2020. 6"
+      }
+    },
+    {
+      "id": "p9-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivingforward: Feed-forward 3d gaussian",
+      "title": "Drivingforward: Feed-forward 3d gaussian splatting for driving scene reconstruction from flexible surround-view input",
+      "authors": "Qijian Tian, Xin Tan, Yuan Xie, and Lizhuang Ma",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Qijian Tian, Xin Tan, Yuan Xie, and Lizhuang Ma.\nDrivingforward:\nFeed-forward 3d gaussian splat-\nting for driving scene reconstruction from flexible\nsurround-view input. In Proceedings of the AAAI Con-\nference on Artificial Intelligence, pages 7374–7382,\n2025. 1, 2"
+      }
+    },
+    {
+      "id": "p9-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sparsity invariant cnns",
+      "title": "Sparsity invariant cnns",
+      "authors": "Jonas Uhrig, Nick Schneider, Lukas Schneider, Uwe Franke, Thomas Brox, and Andreas Geiger",
+      "year": 2017,
+      "venue": "In 2017 international conference on 3D Vision (3DV)",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jonas Uhrig, Nick Schneider, Lukas Schneider, Uwe\nFranke, Thomas Brox, and Andreas Geiger. Sparsity\ninvariant cnns. In 2017 international conference on\n3D Vision (3DV), pages 11–20. IEEE, 2017. 6"
+      }
+    },
+    {
+      "id": "p9-ref26",
+      "role": "cited",
+      "group": "tools",
+      "label": "Vggt: Visual geometry grounded transform",
+      "title": "Vggt: Visual geometry grounded transformer",
+      "authors": "Jianyuan Wang, Minghao Chen, Nikita Karaev, Andrea Vedaldi, Christian Rupprecht, and David Novotny",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jianyuan Wang,\nMinghao Chen,\nNikita Karaev,\nAndrea Vedaldi, Christian Rupprecht, and David\nNovotny.\nVggt: Visual geometry grounded trans-\nformer. In Proceedings of the Computer Vision and\nPattern Recognition Conference, pages 5294–5306,\n2025. 1, 2, 5, 6, 7"
+      }
+    },
+    {
+      "id": "p9-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Moge: Unlocking accurate monocular geome",
+      "title": "Moge: Unlocking accurate monocular geometry estimation for open-domain images with optimal training supervision",
+      "authors": "Ruicheng Wang, Sicheng Xu, Cassie Dai, Jianfeng Xiang, Yu Deng, Xin Tong, and Jiaolong Yang",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ruicheng Wang, Sicheng Xu, Cassie Dai, Jianfeng Xi-\nang, Yu Deng, Xin Tong, and Jiaolong Yang. Moge:\nUnlocking accurate monocular geometry estimation\nfor open-domain images with optimal training super-\nvision. In Proceedings of the Computer Vision and\nPattern Recognition Conference, pages 5261–5271,\n2025. 1, 5"
+      }
+    },
+    {
+      "id": "p9-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dust3r: Geometric 3d vision made easy",
+      "title": "Dust3r: Geometric 3d vision made easy",
+      "authors": "Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris Chidlovskii, and Jerome Revaud",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris\nChidlovskii, and Jerome Revaud. Dust3r: Geometric\n3d vision made easy. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recogni-\ntion, pages 20697–20709, 2024. 2, 7"
+      }
+    },
+    {
+      "id": "p9-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Wam-diff: A masked diffusion vla framewo",
+      "title": "Wam-diff: A masked diffusion vla framework with moe and online reinforcement learning for autonomous driving",
+      "authors": "Mingwang Xu, Jiahao Cui, Feipeng Cai, Hanlin Shang, Zhihao Zhu, Shan Luan, Yifang Xu, Neng Zhang, Yaoyi Li, Jia Cai, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2512.11872",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Mingwang Xu, Jiahao Cui, Feipeng Cai, Hanlin\nShang, Zhihao Zhu, Shan Luan, Yifang Xu, Neng\nZhang, Yaoyi Li, Jia Cai, et al. Wam-diff: A masked\ndiffusion vla framework with moe and online rein-\nforcement learning for autonomous driving.\narXiv\npreprint arXiv:2512.11872, 2025. 1"
+      }
+    },
+    {
+      "id": "p9-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Wam-flow: Parallel coarse-to-fine motion",
+      "title": "Wam-flow: Parallel coarse-to-fine motion planning via discrete flow matching for autonomous driving",
+      "authors": "Yifang Xu, Jiahao Cui, Feipeng Cai, Zhihao Zhu, Hanlin Shang, Shan Luan, Mingwang Xu, Neng Zhang, Yaoyi Li, Jia Cai, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2512.06112",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yifang Xu, Jiahao Cui, Feipeng Cai, Zhihao Zhu,\nHanlin Shang, Shan Luan, Mingwang Xu, Neng\nZhang, Yaoyi Li, Jia Cai, et al.\nWam-flow: Paral-\nlel coarse-to-fine motion planning via discrete flow\nmatching for autonomous driving.\narXiv preprint\narXiv:2512.06112, 2025. 1"
+      }
+    },
+    {
+      "id": "p9-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Street gaussians: Modeling dynamic urban",
+      "title": "Street gaussians: Modeling dynamic urban scenes with gaussian splatting",
+      "authors": "Yunzhi Yan, Haotong Lin, Chenxu Zhou, Weijie Wang, Haiyang Sun, Kun Zhan, Xianpeng Lang, Xiaowei Zhou, and Sida Peng",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yunzhi Yan, Haotong Lin, Chenxu Zhou, Weijie\nWang, Haiyang Sun, Kun Zhan, Xianpeng Lang, Xi-\naowei Zhou, and Sida Peng. Street gaussians: Mod-\neling dynamic urban scenes with gaussian splatting.\nIn European Conference on Computer Vision, pages\n156–173. Springer, 2024. 2"
+      }
+    },
+    {
+      "id": "p9-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning spatial-aware manipulation orde",
+      "title": "Learning spatial-aware manipulation ordering",
+      "authors": "Yuxiang Yan, Zhiyuan Zhou, Xin Gao, Guanghao Li, Shenglin Li, Jiaqi Chen, Qunyan Pu, and Jian Pu",
+      "year": 2025,
+      "venue": "In Advances in Neural Information Processing Systems (NeurIPS)",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yuxiang Yan, Zhiyuan Zhou, Xin Gao, Guanghao\nLi, Shenglin Li, Jiaqi Chen, Qunyan Pu, and Jian\nPu. Learning spatial-aware manipulation ordering. In\nAdvances in Neural Information Processing Systems\n(NeurIPS), 2025. 1"
+      }
+    },
+    {
+      "id": "p9-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Storm: Spatiotemporal reconstruction mod",
+      "title": "Storm: Spatiotemporal reconstruction model for large-scale outdoor scenes",
+      "authors": "Jiawei Yang, Jiahui Huang, Yuxiao Chen, Yan Wang, Boyi Li, Yurong You, Apoorva Sharma, Maximilian Igl, Peter Karkus, Danfei Xu, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2501.00602",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiawei Yang, Jiahui Huang, Yuxiao Chen, Yan Wang,\nBoyi Li, Yurong You, Apoorva Sharma, Maximilian\nIgl, Peter Karkus, Danfei Xu, et al. Storm: Spatio-\ntemporal reconstruction model for large-scale outdoor\nscenes. arXiv preprint arXiv:2501.00602, 2024. 2, 7"
+      }
+    },
+    {
+      "id": "p9-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deformable 3d gaussians for high-fidelit",
+      "title": "Deformable 3d gaussians for high-fidelity monocular dynamic scene reconstruction",
+      "authors": "Ziyi Yang, Xinyu Gao, Wen Zhou, Shaohui Jiao, Yuqing Zhang, and Xiaogang Jin",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ziyi Yang, Xinyu Gao, Wen Zhou, Shaohui Jiao,\nYuqing Zhang, and Xiaogang Jin.\nDeformable 3d\ngaussians for high-fidelity monocular dynamic scene\nreconstruction. In Proceedings of the IEEE/CVF con-\nference on computer vision and pattern recognition,\npages 20331–20341, 2024. 7"
+      }
+    },
+    {
+      "id": "p9-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Monst3r: A simple approach for estimatin",
+      "title": "Monst3r: A simple approach for estimating geometry in the presence of motion",
+      "authors": "Junyi Zhang, Charles Herrmann, Junhwa Hur, Varun Jampani, Trevor Darrell, Forrester Cole, Deqing Sun, and Ming-Hsuan Yang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.03825",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Junyi Zhang, Charles Herrmann, Junhwa Hur, Varun\nJampani, Trevor Darrell, Forrester Cole, Deqing Sun,\nand Ming-Hsuan Yang. Monst3r: A simple approach\nfor estimating geometry in the presence of motion.\narXiv preprint arXiv:2410.03825, 2024. 7"
+      }
+    },
+    {
+      "id": "p9-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gslrm: Large reconstruction model for 3d",
+      "title": "Gslrm: Large reconstruction model for 3d gaussian splatting",
+      "authors": "Kai Zhang, Sai Bi, Hao Tan, Yuanbo Xiangli, Nanxuan Zhao, Kalyan Sunkavalli, and Zexiang Xu",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kai Zhang, Sai Bi, Hao Tan, Yuanbo Xiangli, Nanx-\nuan Zhao, Kalyan Sunkavalli, and Zexiang Xu. Gs-\nlrm: Large reconstruction model for 3d gaussian splat-\nting. In European Conference on Computer Vision,\npages 1–19. Springer, 2024. 7"
+      }
+    },
+    {
+      "id": "p9-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hugs: Holistic urban 3d scene understand",
+      "title": "Hugs: Holistic urban 3d scene understanding via gaussian splatting",
+      "authors": "Hongyu Zhou, Jiahao Shao, Lu Xu, Dongfeng Bai, Weichao Qiu, Bingbing Liu, Yue Wang, Andreas Geiger, and Yiyi Liao",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hongyu Zhou, Jiahao Shao, Lu Xu, Dongfeng Bai,\nWeichao Qiu, Bingbing Liu, Yue Wang, Andreas\nGeiger, and Yiyi Liao. Hugs: Holistic urban 3d scene\nunderstanding via gaussian splatting. In Proceedings\nof the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 21336–21345, 2024. 2"
+      }
+    },
+    {
+      "id": "p9-ref38",
+      "role": "cited",
+      "group": "tools",
+      "label": "Streaming 4d visual geometry transformer",
+      "title": "Streaming 4d visual geometry transformer",
+      "authors": "Dong Zhuo, Wenzhao Zheng, Jiahe Guo, Yuqi Wu, Jie Zhou, and Jiwen Lu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.11539",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Dong Zhuo, Wenzhao Zheng, Jiahe Guo, Yuqi Wu, Jie\nZhou, and Jiwen Lu. Streaming 4d visual geometry\ntransformer. arXiv preprint arXiv:2507.11539, 2025.\n2, 3, 6, 7"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入37/38条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+    "totalReferences": 38,
+    "includedReferences": 37
+  },
+  "omissions": [
+    {
+      "reference": 12,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Guanghao Li, Kerui Ren, Linning Xu, Zhewen Zheng,\nChangjian Jiang, Xin Gao, Bo Dai, Jian Pu, Mulin Yu,\nand Jiangmiao Pang. Artdeco: Toward high-fidelity\non-the-fly reconstruction with hierarchical gaussian\nstructure and feed-forward guidance.\nIn The Four-\nteenth International Conference on Learning Repre-\nsentations. 2"
+      }
+    }
+  ],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

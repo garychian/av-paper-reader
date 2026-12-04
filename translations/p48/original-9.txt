@@ -1,0 +1,129 @@
+References
+[1] Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ah-
+mad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida,
+Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al.
+Gpt-4 technical report.
+arXiv preprint arXiv:2303.08774,
+2023. 2
+[2] Anas Awadalla, Irena Gao, Josh Gardner, Jack Hessel, Yusuf
+Hanafy, Wanrong Zhu, Kalyani Marathe, Yonatan Bitton,
+Samir Gadre, Shiori Sagawa, et al. Openflamingo: An open-
+source framework for training large autoregressive vision-
+language models. arXiv preprint arXiv:2308.01390, 2023.
+1, 5
+[3] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan
+Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren
+Zhou. Qwen-vl: A versatile vision-language model for un-
+derstanding, localization, text reading, and beyond. arXiv
+preprint arXiv:2308.12966, 1(2):3, 2023. 6, 7
+[4] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin
+Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun
+Tang, et al. Qwen2. 5-vl technical report. arXiv preprint
+arXiv:2502.13923, 2025. 6, 7, 8
+[5] Satanjeev Banerjee and Alon Lavie. Meteor: An automatic
+metric for mt evaluation with improved correlation with hu-
+man judgments. In Proceedings of the acl workshop on in-
+trinsic and extrinsic evaluation measures for machine trans-
+lation and/or summarization, pages 65–72, 2005. 3
+[6] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,
+Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-
+ancarlo Baldan, and Oscar Beijbom.
+nuscenes: A multi-
+modal dataset for autonomous driving.
+In Conference on
+Computer Vision and Pattern Recognition, 2020. 3, 8, 1
+[7] Xu Cao, Tong Zhou, Yunsheng Ma, Wenqian Ye, Can
+Cui, Kun Tang, Zhipeng Cao, Kaizhao Liang, Ziran Wang,
+James M Rehg, et al.
+Maplm: A real-world large-scale
+vision-language benchmark for map and traffic scene un-
+derstanding. In Proceedings of the IEEE/CVF Conference
+on Computer Vision and Pattern Recognition, pages 21819–
+21830, 2024. 6, 1
+[8] Kai Chen, Yanze Li, Wenhua Zhang, Yanxin Liu, Pengxiang
+Li, Ruiyuan Gao, Lanqing Hong, Meng Tian, Xinhai Zhao,
+Zhenguo Li, et al.
+Automated evaluation of large vision-
+language models on self-driving corner cases. arXiv preprint
+arXiv:2404.10595, 2024. 1
+[9] Lin Chen, Jisong Li, Xiaoyi Dong, Pan Zhang, Conghui
+He, Jiaqi Wang, Feng Zhao, and Dahua Lin. Sharegpt4v:
+Improving large multi-modal models with better captions.
+arXiv preprint arXiv:2311.12793, 2023. 2
+[10] Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, An-
+dreas Geiger, and Hongyang Li.
+End-to-end autonomous
+driving: Challenges and frontiers. IEEE Transactions on Pat-
+tern Analysis and Machine Intelligence, 2024. 1, 3
+[11] Yinda Chen, Che Liu, Wei Huang, Sibo Cheng, Rossella Ar-
+cucci, and Zhiwei Xiong. Generative text-guided 3d vision-
+language pretraining for unified medical image segmenta-
+tion. arXiv preprint arXiv:2306.04811, 2023. 1
+[12] Yuan Chen, Zi-han Ding, Ziqin Wang, Yan Wang, Lijun
+Zhang, and Si Liu. Asynchronous large language model en-
+hanced planner for autonomous driving. In European Con-
+ference on Computer Vision. Springer, 2024. 3
+[13] Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen,
+Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu,
+Lewei Lu, et al. Internvl: Scaling up vision foundation mod-
+els and aligning for generic visual-linguistic tasks. In Con-
+ference on Computer Vision and Pattern Recognition, 2024.
+2, 6, 7, 1
+[14] Wenliang Dai, Junnan Li, Dongxu Li, Anthony Meng Huat
+Tiong, Junqi Zhao, Weisheng Wang, Boyang Li, Pascale
+Fung, and Steven Hoi.
+Instructblip:
+Towards general-
+purpose vision-language models with instruction tuning,
+2023. 2
+[15] Xinpeng Ding, Jianhua Han, Hang Xu, Wei Zhang, and Xi-
+aomeng Li. Hilm-d: Towards high-resolution understanding
+in multimodal large language models for autonomous driv-
+ing. arXiv preprint arXiv:2309.05186, 2023. 1
+[16] Xinpeng Ding, Jianhua Han, Hang Xu, Xiaodan Liang, Wei
+Zhang, and Xiaomeng Li. Holistic autonomous driving un-
+derstanding by bird’s-eye-view injected multi-modal large
+models.
+In Conference on Computer Vision and Pattern
+Recognition, pages 13668–13677, 2024. 1, 3
+[17] Chaoyou Fu, Peixian Chen, Yunhang Shen, Yulei Qin,
+Mengdan Zhang, Xu Lin, Jinrui Yang, Xiawu Zheng, Ke Li,
+Xing Sun, et al. Mme: A comprehensive evaluation bench-
+mark for multimodal large language models. arXiv preprint
+arXiv:2306.13394, 2023. 3
+[18] Chaoyou Fu, Yuhan Dai, Yondong Luo, Lei Li, Shuhuai Ren,
+Renrui Zhang, Zihan Wang, Chenyu Zhou, Yunhang Shen,
+Mengdan Zhang, et al. Video-mme: The first-ever compre-
+hensive evaluation benchmark of multi-modal llms in video
+analysis. arXiv preprint arXiv:2405.21075, 2024. 3
+[19] Yunfei Guo, Fei Yin, Xiao-hui Li, Xudong Yan, Tao Xue,
+Shuqi Mei, and Cheng-Lin Liu.
+Visual traffic knowledge
+graph generation from scene images. In International Con-
+ference on Computer Vision, pages 21604–21613, 2023. 3,
+6, 1
+[20] Jianhua Han, Xiwen Liang, Hang Xu, Kai Chen, Lanqing
+Hong, Jiageng Mao, Chaoqiang Ye, Wei Zhang, Zhenguo Li,
+Xiaodan Liang, et al. Soda10m: A large-scale 2d self/semi-
+supervised object detection dataset for autonomous driving.
+arXiv preprint arXiv:2106.11118, 2021. 3
+[21] Wenyi Hong, Weihan Wang, Ming Ding, Wenmeng Yu,
+Qingsong Lv, Yan Wang, Yean Cheng, Shiyu Huang, Jun-
+hui Ji, Zhao Xue, et al. Cogvlm2: Visual language mod-
+els for image and video understanding.
+arXiv preprint
+arXiv:2408.16500, 2024. 5
+[22] Sebastian Houben, Johannes Stallkamp, Jan Salmen, Marc
+Schlipsing, and Christian Igel.
+Detection of traffic signs
+in real-world images: The German Traffic Sign Detection
+Benchmark.
+In International Joint Conference on Neural
+Networks, 2013. 3
+[23] Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi
+Yan, and Dacheng Tao. St-p3: End-to-end vision-based au-
+tonomous driving via spatial-temporal feature learning. In
+European Conference on Computer Vision, 2022. 8
+[24] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,
+Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai
+9

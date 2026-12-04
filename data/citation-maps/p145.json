@@ -1,0 +1,667 @@
+{
+  "paperId": "p145",
+  "title": "Revisiting Direct Control: A Field Evaluation of Sensor Fusion Efficacy in Teleoperating Full-Scale Autonomous Vehicles via Bird’s Eye View",
+  "titleZh": "再访直接控制：通过鸟瞰图遥操作全尺寸自动驾驶车辆时传感器融合效能的实地评估",
+  "authors": "Stanisław Kuczma, Slawomir Konrad Tadeja, Michał Nowicki",
+  "venue": "IROS 2026",
+  "absUrl": "https://arxiv.org/abs/2610.35630",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p145",
+      "role": "center",
+      "label": "Revisiting Direct Control",
+      "title": "Revisiting Direct Control: A Field Evaluation of Sensor Fusion Efficacy in Teleoperating Full-Scale Autonomous Vehicles via Bird’s Eye View",
+      "authors": "Stanisław Kuczma, Slawomir Konrad Tadeja, Michał Nowicki",
+      "year": 2026,
+      "venue": "IROS 2026",
+      "libraryId": "p145",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Revisiting Direct Control: A Field Evaluation of Sensor Fusion Efficacy\nin Teleoperating Full-Scale Autonomous Vehicles via Bird’s Eye View\nStanisław Kuczma1, Sławomir K. Tadeja2, Michał R. Nowicki1\nAbstract— In autonomous driving, robot teleoperation serves\nas a critical safety fallback mechanism, requiring operators\nto assume direct control in the event of system failure. While\nrecent research has pivoted toward high-level supervisory con-\ntrol or simulation-based studies, these approaches often fail to\ncapture the physical dynamics and sensory demands of driving\na full-scale vehicle. To address this gap, we evaluated the impact\nof spatial data representation on operator performance using\na real car-sized vehicle in a field experiment with N = 18\nparticipants. We compared three visualization interfaces: (i) a\nstandard camera feed baseline, with two bird’s-eye views (BEV)\nfrom (ii) a raw LiDAR point cloud, and (iii) a sensor fusion of\nLiDAR and camera data streams. Conversely to prior passive-\nobservation studies suggesting that sensor-fusion BEV may hin-\nder awareness, our active-control results demonstrate that such\nrepresentation significantly outperforms the standard LiDAR\nBEV in perceived usability (p ≤0.0001) and cognitive task\nload (p = 0.01, NASA-TLX score: 34.58/100) while also being\nsignificantly better than the Camera-only view (p = 0.043). The\nfused interface also led to statistically significant reductions\nin task completion time (p = 0.0461) and superior usability\n(SUS: 77.9/100) compared to those of the Camera-only and\nLiDAR-only views. By synthesizing objective performance data\nwith comprehensive subjective assessments, we demonstrate\nthat BEV fusion maximizes safety margins while minimizing\nthe operator’s mental demand. These findings challenge existing\nteleoperation conventions and provide an empirically validated\napproach for designing robust remote piloting systems.\nI. INTRODUCTION\nSelf-driving vehicles are rapidly redefining mobility, with\nindustry leaders such as Waymo and Tesla deploying au-\ntonomous technologies in public spaces. While such auto-\nmated driving systems have reached series-level implemen-\ntation, their operational design domains [1] remain restricted\nto specific environments and low speeds. Consequently,\nteleoperation has emerged as a critical bridge technology and\na vital safety fallback, allowing remote human operators to\nassume control when the autonomous system encounters a\nscenario beyond its existing capabilities [2].\nAt the same time, consumer preferences underscore the\nnecessity of human-in-the-loop systems. A recent survey [3]\nS. Kuczma and M.R. Nowicki are with the 1Pozna´n University of\nTechnology., S.K. Tadeja is with the 2Massachusetts Institute of Technology.\nContact: stanislaw.kuczma@put.poznan.pl This paper is based on\nthe thesis by S. Kuczma.\nApproval for experimental procedures was granted by the Pozna´n Univer-\nsity of Technology Ethics Committee (Approval No. 006/2025 29.05.2025).\nThis research was supported by OMAG Sp. z o.o. under the project\n“Wielozadaniowa, bezzałogowa platforma terenowa”, co-financed by the\nEuropean Funds for Małopolska 2021–2027 programme (Agreement\nNo. FEMP.01.01-IP.01-0270/23-00).\nWork by M. R. Nowicki was financed by Poznan University of Technol-\nogy internal grant 0214/SBAD/0256.\nFig. 1.\nDespite the popularity of the bird’s-eye view for machine learning-\nbased perception, robot teleoperation is usually performed with a camera\nvideo stream. We asked 18 participants to teleoperate a car-sized vehicle on\nthe (4) obstacle course with (1–3) varying visualization views to quantify\ntheir impact on the operator’s performance. We collected both subjective\nusability and workload data, and objective performance metrics, including\ndriving time, number of collisions, mean trajectory deviation, and stopping\naccuracy, to judge each validated visualization view.\nfound that 58% of respondents prefer remote human control\nover full autonomy for navigating unexpected or ethically\ncomplex situations [4]. However, the transition to remote\ncontrol introduces a significant physical disconnection be-\ntween the operator and the vehicle. Teleoperators must\ncontend with transmission latency and restricted field of\nview (FoV), lacking the ability to sense vehicle forces [5]\nor hear [6] their immediate surroundings. Effective data\nvisualization is therefore paramount for bridging this sen-\nsory gap and enhancing operator situational awareness [7].\nConversely, poorly designed interfaces risk overloading op-\nerators with irrelevant or unclear information, eroding trust\nin autonomy, and increasing the likelihood of errors [8].\nA critical disparity exists in current literature, i.e. while\nuser interface designs are becoming more sophisticated,\nmany evaluations rely on static clickable prototypes (mock-\nups)\n[9], [10], miniature, non-real-life-size robotic plat-\nforms [11]–[13], and simulations [14], [15]. These low-\nfidelity environments often fail to replicate the complex\nmotion inertia and sensory dynamics inherent in full-scale\nvehicle control [16]. Furthermore, while the bird’s-eye view\n(BEV) has become the state-of-the-art representation for\nmachine learning-based perception tasks [17], it can be\ncharacterized as an inferior or overwhelming visualization\nfor human operators compared to standard camera feeds [18].\narXiv:2610.35630v1  [cs.RO]  26 Oct 2026\n"
+      }
+    },
+    {
+      "id": "p145-ref-1",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Ruling the operational boundaries",
+      "title": "Ruling the operational boundaries: A survey on operational design domains of autonomous driving systems",
+      "authors": "M. A. Mehlhorn, A. Richter, and Y. A. Shardt",
+      "year": 2023,
+      "venue": "IFAC-PapersOnLine, vol. 56, no. 2",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[1] M. A. Mehlhorn, A. Richter, and Y. A. Shardt, “Ruling the operational boundaries: A survey on operational design domains of autonomous driving systems,” IFAC-PapersOnLine, vol. 56, no. 2, 2023."
+      }
+    },
+    {
+      "id": "p145-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Failure Prediction for Autonomous Driving",
+      "title": "Failure Prediction for Autonomous Driving",
+      "authors": "S. Hecker, D. Dai, and L. Van Gool",
+      "year": 2018,
+      "venue": "in IEEE Intell. Veh. Symp",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[2] S. Hecker, D. Dai, and L. Van Gool, “Failure Prediction for Autonomous Driving,” in IEEE Intell. Veh. Symp., pp. 1792–1799, 2018."
+      }
+    },
+    {
+      "id": "p145-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "Are consumers ready for remote driving?",
+      "title": "Are consumers ready for remote driving?",
+      "authors": "K. Heineke, M. Kellner, A. S. Smith, and M. Rebmann",
+      "year": 2024,
+      "venue": "McKinsey & Company",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[3] K. Heineke, M. Kellner, A. S. Smith, and M. Rebmann, “Are consumers ready for remote driving?,” McKinsey & Company, 2024."
+      }
+    },
+    {
+      "id": "p145-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "Autonomous vehicles",
+      "title": "Autonomous vehicles: Evolution of artificial intelligence and the current industry landscape",
+      "authors": "D. Garikapati and S. S. Shetiya",
+      "year": 2024,
+      "venue": "Big Data and Cognitive Computing, vol. 8, no. 4",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[4] D. Garikapati and S. S. Shetiya, “Autonomous vehicles: Evolution of artificial intelligence and the current industry landscape,” Big Data and Cognitive Computing, vol. 8, no. 4, 2024."
+      }
+    },
+    {
+      "id": "p145-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Updating our understanding of situation awareness in relation to remote operators of autonomous vehi",
+      "title": "Updating our understanding of situation awareness in relation to remote operators of autonomous vehicles",
+      "authors": "C. Mutzenich, S. Durant, S. Helman, et al.",
+      "year": 2021,
+      "venue": "Cogn. Res. Princ. Implic., vol. 6, no. 1",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[5] C. Mutzenich, S. Durant, S. Helman, et al., “Updating our understanding of situation awareness in relation to remote operators of autonomous vehicles,” Cogn. Res. Princ. Implic., vol. 6, no. 1, 2021."
+      }
+    },
+    {
+      "id": "p145-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "On the subjective difficulty of Joystick-based robot arm teleoperation with auditory feedback",
+      "title": "On the subjective difficulty of Joystick-based robot arm teleoperation with auditory feedback",
+      "authors": "N. Mavridis, G. Pierris, P. Gallina, et al.",
+      "year": 2015,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[6] N. Mavridis, G. Pierris, P. Gallina, et al., “On the subjective difficulty of Joystick-based robot arm teleoperation with auditory feedback,” in 2015 IEEE GCC Conf. Exhib., pp. 1–6."
+      }
+    },
+    {
+      "id": "p145-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Visualization and visual analytics in autonomous driving",
+      "title": "Visualization and visual analytics in autonomous driving",
+      "authors": "S. K. Routray",
+      "year": 2024,
+      "venue": "IEEE Comp. Graph. Appl., vol. 44, no. 3",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[7] S. K. Routray, “Visualization and visual analytics in autonomous driving,” IEEE Comp. Graph. Appl., vol. 44, no. 3, pp. 43–53, 2024."
+      }
+    },
+    {
+      "id": "p145-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Objective data analysis for a PDA-based human robotic interface",
+      "title": "Objective data analysis for a PDA-based human robotic interface",
+      "authors": "H. Keskinpala and J. Adams",
+      "year": 2004,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[8] H. Keskinpala and J. Adams, “Objective data analysis for a PDA-based human robotic interface,” in 2004 IEEE Int. Conf. Syst. Man Cybern., vol. 3, pp. 2809–2814 vol.3, 2004."
+      }
+    },
+    {
+      "id": "p145-ref-9",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Guiding, Not Driving",
+      "title": "Guiding, Not Driving: Design and Evaluation of a Command-Based User Interface for Teleoperation of Autonomous Vehicles",
+      "authors": "F. Tener and J. Lanir",
+      "year": 2025,
+      "venue": "Int. J. Hum. Comput. Interact",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[9] F. Tener and J. Lanir, “Guiding, Not Driving: Design and Evaluation of a Command-Based User Interface for Teleoperation of Autonomous Vehicles,” Int. J. Hum. Comput. Interact., pp. 1–24, 2025."
+      }
+    },
+    {
+      "id": "p145-ref-10",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "A User-Centered Teleoperation GUI for Automated Vehicles",
+      "title": "A User-Centered Teleoperation GUI for Automated Vehicles: Identifying and Evaluating Information Requirements for Remote Driving and Assistance",
+      "authors": "M.-M. Wolf, H. Schmidt, M. Christl, J. Fank, and F. Diermeyer",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.21563",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[10] M.-M. Wolf, H. Schmidt, M. Christl, J. Fank, and F. Diermeyer, “A User-Centered Teleoperation GUI for Automated Vehicles: Identifying and Evaluating Information Requirements for Remote Driving and Assistance,” arXiv:2504.21563, 2025."
+      }
+    },
+    {
+      "id": "p145-ref-11",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Reality Fusion",
+      "title": "Reality Fusion: Robust Real-time Immersive Mobile Robot Teleoperation with Volumetric Visual Data Fusion",
+      "authors": "K. Li, R. Bacher, S. Schmidt, W. Leemans, and F. Steinicke",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.01225",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[11] K. Li, R. Bacher, S. Schmidt, W. Leemans, and F. Steinicke, “Reality Fusion: Robust Real-time Immersive Mobile Robot Teleoperation with Volumetric Visual Data Fusion,” arXiv:2408.01225, 2024."
+      }
+    },
+    {
+      "id": "p145-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "A User-Centered Teleoperation GUI for Automated Vehicles",
+      "title": "A User-Centered Teleoperation GUI for Automated Vehicles: Application and Comparison of Teleoperation HMIs",
+      "authors": "M.-M. Wolf, N. Krauss, M. Christl, K.-F. Treder, and F. Diermeyer",
+      "year": 2025,
+      "venue": "IEEE Open J. Intell. Transp. Syst., vol. 6",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[12] M.-M. Wolf, N. Krauss, M. Christl, K.-F. Treder, and F. Diermeyer, “A User-Centered Teleoperation GUI for Automated Vehicles: Application and Comparison of Teleoperation HMIs,” IEEE Open J. Intell. Transp. Syst., vol. 6, pp. 1667–1684, 2025."
+      }
+    },
+    {
+      "id": "p145-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Effective remote automated vehicle operation",
+      "title": "Effective remote automated vehicle operation: a mixed reality contextual comparison study",
+      "authors": "M. Gafert, A. G. Mirnig, P. Fr¨ohlich, et al.",
+      "year": 2023,
+      "venue": "Pers. Ubiquitous Comput., vol. 27, p. 2321–2338, Dec",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[13] M. Gafert, A. G. Mirnig, P. Fr¨ohlich, et al., “Effective remote automated vehicle operation: a mixed reality contextual comparison study,” Pers. Ubiquitous Comput., vol. 27, p. 2321–2338, Dec. 2023."
+      }
+    },
+    {
+      "id": "p145-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "A Digital Twin for Teleoperation of Vehicles in Urban Environments",
+      "title": "A Digital Twin for Teleoperation of Vehicles in Urban Environments",
+      "authors": "P. Kremer, N. Nourani-Vatani, and S. Park",
+      "year": 2023,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[14] P. Kremer, N. Nourani-Vatani, and S. Park, “A Digital Twin for Teleoperation of Vehicles in Urban Environments,” in 2023 IEEE Int. Conf. Robot. Autom. (ICRA), pp. 12521–12527, 2023."
+      }
+    },
+    {
+      "id": "p145-ref-16",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Delving into the devils of bird’s-eye-view perception",
+      "title": "Delving into the devils of bird’s-eye-view perception: A review, evaluation and recipe",
+      "authors": "H. Li, C. Sima, J. Dai, W. Wang, et al.",
+      "year": 2024,
+      "venue": "IEEE Trans. Pattern Anal. Mach. Intell., vol. 46, no. 4",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[17] H. Li, C. Sima, J. Dai, W. Wang, et al., “Delving into the devils of bird’s-eye-view perception: A review, evaluation and recipe,” IEEE Trans. Pattern Anal. Mach. Intell., vol. 46, no. 4, pp. 2151–2170, 2024."
+      }
+    },
+    {
+      "id": "p145-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Bird’s Eye View Effect on Situational Awareness in Remote Driving",
+      "title": "Bird’s Eye View Effect on Situational Awareness in Remote Driving",
+      "authors": "A. Boker and J. Lanir",
+      "year": 2023,
+      "venue": "in Adjunct Proc. Int. Conf. Automot. User Interfaces Interact. Veh. Appl., AutomotiveUI ’23 Adjunct, (NY, USA), p. 36–41, ACM",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[18] A. Boker and J. Lanir, “Bird’s Eye View Effect on Situational Awareness in Remote Driving,” in Adjunct Proc. Int. Conf. Automot. User Interfaces Interact. Veh. Appl., AutomotiveUI ’23 Adjunct, (NY, USA), p. 36–41, ACM, 2023."
+      }
+    },
+    {
+      "id": "p145-ref-18",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Survey on teleoperation concepts for automated vehicles",
+      "title": "Survey on teleoperation concepts for automated vehicles",
+      "authors": "D. Majstorovic, S. Hoffmann, F. Pfab, A. Schimpe, M.-M. Wolf, and F. Diermeyer",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2208.08876",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[19] D. Majstorovic, S. Hoffmann, F. Pfab, A. Schimpe, M.-M. Wolf, and F. Diermeyer, “Survey on teleoperation concepts for automated vehicles,” arXiv:2208.08876, 2022."
+      }
+    },
+    {
+      "id": "p145-ref-19",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Development and evaluation of a chase view for uav operations in cluttered environments",
+      "title": "Development and evaluation of a chase view for uav operations in cluttered environments",
+      "authors": "J. T. Hing, K. W. Sevcik, and P. Y. Oh",
+      "year": 2010,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[20] J. T. Hing, K. W. Sevcik, and P. Y. Oh, “Development and evaluation of a chase view for uav operations in cluttered environments,” 2010."
+      }
+    },
+    {
+      "id": "p145-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "Intuitive robot teleoperation through multi-sensor informed mixed reality visual aids",
+      "title": "Intuitive robot teleoperation through multi-sensor informed mixed reality visual aids",
+      "authors": "S. Livatino, D. C. Guastella, G. Muscato, et al.",
+      "year": 2021,
+      "venue": "IEEE Access, vol. 9",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[21] S. Livatino, D. C. Guastella, G. Muscato, et al., “Intuitive robot teleoperation through multi-sensor informed mixed reality visual aids,” IEEE Access, vol. 9, pp. 25795–25808, 2021."
+      }
+    },
+    {
+      "id": "p145-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Radiance Fields for Robotic Teleoperation",
+      "title": "Radiance Fields for Robotic Teleoperation",
+      "authors": "M. Wilder-Smith, V. Patil, and M. Hutter",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2407.20194",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[22] M. Wilder-Smith, V. Patil, and M. Hutter, “Radiance Fields for Robotic Teleoperation,” arXiv:2407.20194, 2025."
+      }
+    },
+    {
+      "id": "p145-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "A system design for teleoperated road vehicles",
+      "title": "A system design for teleoperated road vehicles",
+      "authors": "S. Gnatzig, F. Chucholowski, T. Tang, and M. Lienkamp",
+      "year": 2013,
+      "venue": "in International Conference on Informatics in Control, Automation and Robotics, vol. 2",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[23] S. Gnatzig, F. Chucholowski, T. Tang, and M. Lienkamp, “A system design for teleoperated road vehicles,” in International Conference on Informatics in Control, Automation and Robotics, vol. 2, pp. 231–238, SciTePress, 2013."
+      }
+    },
+    {
+      "id": "p145-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "MR Visualization of Wheel Trajectories of Driving Vehicle by Seeing-Through Dashboard",
+      "title": "MR Visualization of Wheel Trajectories of Driving Vehicle by Seeing-Through Dashboard",
+      "authors": "S. Sasai, I. Kitahara, Y. Kameda, et al.",
+      "year": 2015,
+      "venue": "in IEEE Int. Symp. Mix. Augment. Real. Workshops",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[24] S. Sasai, I. Kitahara, Y. Kameda, et al., “MR Visualization of Wheel Trajectories of Driving Vehicle by Seeing-Through Dashboard,” in IEEE Int. Symp. Mix. Augment. Real. Workshops, pp. 40–46, 2015."
+      }
+    },
+    {
+      "id": "p145-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "An Adaptable and Immersive Real Time Interface for Resolving System Limitations of Automated Vehicle",
+      "title": "An Adaptable and Immersive Real Time Interface for Resolving System Limitations of Automated Vehicles with Teleoperation",
+      "authors": "J.-M. Georg and F. Diermeyer",
+      "year": 2019,
+      "venue": "in IEEE Int. Conf. Syst. Man Cybern. (SMC)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[25] J.-M. Georg and F. Diermeyer, “An Adaptable and Immersive Real Time Interface for Resolving System Limitations of Automated Vehicles with Teleoperation,” in IEEE Int. Conf. Syst. Man Cybern. (SMC), pp. 2659–2664, 2019."
+      }
+    },
+    {
+      "id": "p145-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Teleoperated Driving, a Key Technology for Automated Driving? Comparison of Actual Test Drives with ",
+      "title": "Teleoperated Driving, a Key Technology for Automated Driving? Comparison of Actual Test Drives with a Head Mounted Display and Conventional Monitors",
+      "authors": "J.-M. Georg, J. Feiler, et al.",
+      "year": 2018,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[26] J.-M. Georg, J. Feiler, et al., “Teleoperated Driving, a Key Technology for Automated Driving? Comparison of Actual Test Drives with a Head Mounted Display and Conventional Monitors,” in 2018 21st Conf. Intell. Transp. Syst. (ITSC), pp. 3403–3408, 2018."
+      }
+    },
+    {
+      "id": "p145-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Open source software for teleoperated driving",
+      "title": "Open source software for teleoperated driving",
+      "authors": "A. Schimpe, J. Feiler, S. Hoffmann, D. Majstorovic, and F. Diermeyer",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[27] A. Schimpe, J. Feiler, S. Hoffmann, D. Majstorovic, and F. Diermeyer, “Open source software for teleoperated driving,” 2021."
+      }
+    },
+    {
+      "id": "p145-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "TUM Teleoperation",
+      "title": "TUM Teleoperation: Open Source Software for Remote Driving and Assistance of Automated Vehicles",
+      "authors": "T. Kerbl, D. Brecht, N. Gehrke, N. Karunainayagam, N. Krauss, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.13933",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[28] T. Kerbl, D. Brecht, N. Gehrke, N. Karunainayagam, N. Krauss, et al., “TUM Teleoperation: Open Source Software for Remote Driving and Assistance of Automated Vehicles,” arXiv:2506.13933, 2025."
+      }
+    },
+    {
+      "id": "p145-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Extending Teleoperated Driving",
+      "title": "Extending Teleoperated Driving: Advanced Design for versatile Environments and Communications",
+      "authors": "J. N. Hark, J. Pfeifer, J. Kouril, et al.",
+      "year": 2025,
+      "venue": "in IEEE Veh. Technol. Conf",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[29] J. N. Hark, J. Pfeifer, J. Kouril, et al., “Extending Teleoperated Driving: Advanced Design for versatile Environments and Communications,” in IEEE Veh. Technol. Conf., pp. 1–8, 2025."
+      }
+    },
+    {
+      "id": "p145-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Driving from a distance",
+      "title": "Driving from a distance: Challenges and guidelines for autonomous vehicle teleoperation interfaces",
+      "authors": "F. Tener and J. Lanir",
+      "year": 2022,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[30] F. Tener and J. Lanir, “Driving from a distance: Challenges and guidelines for autonomous vehicle teleoperation interfaces,” 2022."
+      }
+    },
+    {
+      "id": "p145-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Safety, efficiency, and mental workload in simulated teledriving of a vehicle as functions of camera",
+      "title": "Safety, efficiency, and mental workload in simulated teledriving of a vehicle as functions of camera viewpoint",
+      "authors": "O. Musicant, A. Botzer, and B. Richmond-Hacham",
+      "year": 2024,
+      "venue": "Sensors, vol. 24, no. 18",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[31] O. Musicant, A. Botzer, and B. Richmond-Hacham, “Safety, efficiency, and mental workload in simulated teledriving of a vehicle as functions of camera viewpoint,” Sensors, vol. 24, no. 18, 2024."
+      }
+    },
+    {
+      "id": "p145-ref-31",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "BEV perception for autonomous driving",
+      "title": "BEV perception for autonomous driving: State of the art and future perspectives",
+      "authors": "J. Zhao, J. Shi, and L. Zhuo",
+      "year": 2024,
+      "venue": "Expert Syst. Appl., vol. 258, p. 125103",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[32] J. Zhao, J. Shi, and L. Zhuo, “BEV perception for autonomous driving: State of the art and future perspectives,” Expert Syst. Appl., vol. 258, p. 125103, 2024."
+      }
+    },
+    {
+      "id": "p145-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Cognitive layouts of windows and multiple screens for user interfaces",
+      "title": "Cognitive layouts of windows and multiple screens for user interfaces",
+      "authors": "K. L. Norman, L. J. Weldon, and B. Shneiderman",
+      "year": 1986,
+      "venue": "Int. J. Man- Mach. Stud., vol. 25, no. 2",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[33] K. L. Norman, L. J. Weldon, and B. Shneiderman, “Cognitive layouts of windows and multiple screens for user interfaces,” Int. J. Man- Mach. Stud., vol. 25, no. 2, pp. 229–248, 1986."
+      }
+    },
+    {
+      "id": "p145-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Ecological interfaces for improving mobile robot teleoperation",
+      "title": "Ecological interfaces for improving mobile robot teleoperation",
+      "authors": "C. W. Nielsen, M. A. Goodrich, and R. W. Ricks",
+      "year": 2007,
+      "venue": "IEEE Trans. Robot., vol. 23, no. 5",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[35] C. W. Nielsen, M. A. Goodrich, and R. W. Ricks, “Ecological interfaces for improving mobile robot teleoperation,” IEEE Trans. Robot., vol. 23, no. 5, pp. 927–941, 2007."
+      }
+    },
+    {
+      "id": "p145-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "Should teleoperation be like driving in a car? comparison of teleoperation hmis",
+      "title": "Should teleoperation be like driving in a car? comparison of teleoperation hmis",
+      "authors": "M.-M. Wolf, R. Taupitz, and F. Diermeyer",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[38] M.-M. Wolf, R. Taupitz, and F. Diermeyer, “Should teleoperation be like driving in a car? comparison of teleoperation hmis,” 2024."
+      }
+    },
+    {
+      "id": "p145-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "SUS",
+      "title": "SUS: A quick and dirty usability scale",
+      "authors": "J. Brooke",
+      "year": 1995,
+      "venue": "Usability Eval. Ind., vol. 189, 11",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[39] J. Brooke, “SUS: A quick and dirty usability scale,” Usability Eval. Ind., vol. 189, 11 1995."
+      }
+    },
+    {
+      "id": "p145-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Development of NASA-TLX (Task Load Index)",
+      "title": "Development of NASA-TLX (Task Load Index): Results of Empirical and Theoretical Research",
+      "authors": "S. Hart and L. Staveland",
+      "year": 1988,
+      "venue": "in Human Mental Workload, Adv. Psych",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[40] S. Hart and L. Staveland, “Development of NASA-TLX (Task Load Index): Results of Empirical and Theoretical Research,” in Human Mental Workload, Adv. Psych., pp. 139–183, North Holland, 1988."
+      }
+    },
+    {
+      "id": "p145-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Algorithms for nearest neighbor search on moving object trajectories",
+      "title": "Algorithms for nearest neighbor search on moving object trajectories",
+      "authors": "E. Frentzos, K. Gratsias, N. Pelekis, and Y. Theodoridis",
+      "year": 2007,
+      "venue": "Geoinformatica, vol. 11, no. 2",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[41] E. Frentzos, K. Gratsias, N. Pelekis, and Y. Theodoridis, “Algorithms for nearest neighbor search on moving object trajectories,” Geoinformatica, vol. 11, no. 2, pp. 159–193, 2007."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入36条可定位引用。抽取候选41条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 36,
+    "totalReferences": 42
+  }
+}

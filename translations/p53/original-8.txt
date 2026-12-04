@@ -1,0 +1,63 @@
+capture object-level motion, thereby improving predictions
+for dynamic classes (e.g., moving vehicles and pedestrians).
+
+4.3. Cross Data Source Training and Evaluation for
+    Occupancy Forecasting
+
+A key advantage of our unified dataset is the ability to train
+and evaluate models across multiple data sources, thereby
+measuring out-of-distribution (OOD) performance. We use
+our flow-augmented OccWorld [85] to illustrate this cross-
+domain generalization, as it can be trained on large datasets
+with minimal computational overhead.  Our results are
+shown in Table 3. The key insights are summarized below.
+Diverse Data Improves OOD Generalization in Real-
+World Driving.  Models trained on a single data source
+(e.g., only nuScenes) tend to perform well on in-domain
+test data but exhibit weaker transfer to unseen domains (e.g.,
+Waymo). In contrast, the model trained on our unified oc-
+cupancy dataset (combining nuScenes and Waymo) consis-
+tently achieves higher mIoU and IoU scores over a range of
+prediction horizons. This implies the importance of multi-
+domain coverage: exposure to a broader set of scenes and
+motion patterns reduces the severity of domain shift and
+improves OOD performance.  Consequently, our unified
+dataset marks a substantial step toward more robust occu-      Figure 6. Comparisons of the predicted car shapes between the
+pancy forecasting in real-world driving.                       models trained on nuScenes-only and nuScenes + CARLA data
+                                                                       sources. In both cases, we observe a vehicle with a strange shapeDiverse Data Improves Long Term Accuracy. As ex-
+                                                                          in the nuScenes-only forecasting. In contrast, the model trained on
+pected,  forecast accuracy degrades with increased time
+                                                                 both data sources generates more reasonable predictions.
+horizons  (1 s-3 s),  highlighting  the  challenge  of  long-
+horizon occupancy prediction. Yet, this degradation is con-
+                                                                also note that a naive mix of simulation data and real driv-sistently less severe for the models that are trained from
+                                                             ing degrades temporal consistency (after adding CARLA tomulti-domain data (nuScenes and Waymo), which indicates
+                                                          nuScenes, IoUbg degrades by 7.5%). We found that onethat diverse training data helps improve forecasting accu-
+                                                                   potential cause is the mismatch in speed range betweenracy over time.
+                                      CARLA and real-world datasets, since the former tends to
+Simulation Data Enhances Object Shape Learning. As
+                                                       be slower on average. We explore this perspective further in
+is shown in Table 3, incorporating CARLA data alongside
+                                                             Section 8 in the supplementary materials.
+real-world datasets increases the likelihood of accurate ob-
+ject predictions (noted by higher Pcar), especially in sce-
+                                                               4.4. Occupancy Prediction
+narios where object shapes are imperfectly captured by Li-
+DAR or pseudo-labeling in nuScenes and Waymo datasets     Although our UniOcc framework primarily targets 3D oc-
+(see Figure 4). The simulation data, by providing “perfect”     cupancy forecasting from unified voxel grids, it also facil-
+shapes for both static and dynamic elements, enables bet-      itates camera-based models, provided that domain-specific
+ter learning of the geometry of objects. Figure 6 provides a      calibration and pre-processing pipelines are carefully inte-
+qualitative illustration of this improvement.                      grated. We incorporate two open-source camera-based oc-
+Sim-Real Compatibility Remains an Open Challenge.     cupancy prediction approaches, Cam4DOcc [41] and CV-
+As is shown in Table 3, incorporating CARLA data along-    TOcc [79], by aligning their input requirements and out-
+side real-world datasets increases the likelihood of accurate     put grids with our unified evaluation protocol.  Notably,
+object predictions (noted by higher Pcar), especially in sce-    we evaluate each model only on the domain where its of-
+narios where object shapes are imperfectly captured by Li-       ficial weights were originally trained (e.g., Cam4DOcc on
+DAR or pseudo-labeling in nuScenes and Waymo datasets     nuScenes), which enables a fair comparison of methods on
+(see Figure 4). The simulation data, by providing “perfect”     a consistent voxel labeling and metric setup. Table 4 illus-
+shapes for both static and dynamic elements, enables bet-      trates that CVTOcc achieves notably higher object-centric
+ter learning of the geometry of objects. Figure 6 provides    IoU and geometry-aware mIoU than Cam4DOcc due to its
+a qualitative illustration of this improvement. However, we    more flexible cost-volume fusion mechanism.
+
+
+                                                 8

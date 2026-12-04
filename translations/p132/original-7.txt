@@ -1,0 +1,63 @@
+  Generator         FID↓   CLIP↑   FVD↓   NDS↑                      L2 (m) ↓            Collision (%) ↓
+                                                                                      Iter. D-D ↓
+                                                                                  1s    2s    3s   Avg.   1s    2s    3s   Avg.
+  BEVGen            25.54     71.23          -      N/A
+  BEVControl         24.85     82.70          -      N/A         1      0.15   0.50  0.99  1.68  1.06  0.07  0.19  0.53  0.26
+  DriveDreamer         26.8     N/A      353.2    N/A         2      0.11   0.51  0.96  1.65  1.04  0.04  0.17  0.46  0.22
+  DriveDreamer-2       25.0     N/A      105.1    N/A         3      0.09   0.50  0.92  1.53  0.98  0.02  0.14  0.42  0.19
+  WoVoGen            27.6     N/A      417.7    N/A
+  MagicDrive          16.20     82.47     221.90    34.56         Table 7: The effect of multiple iterations of CorrectAD. “Iter.” means
+  Panacea             16.96     84.23     139.0     32.10          the number of iterations. The D-D metric represents the distribution
+  Drive-WM           15.80    N/A      122.7    N/A          of Hellinger Distance between the generated data and the failures in
+  MagicDrive-v2       20.91     85.25     94.84     35.79         the validation set.
+  DriveSora (Ours)    15.08     86.73     94.51     36.58
+
+                                                                                                                Iteration 1                 Iteration 2                Iteration 3
+Table 5: Comparison of DriveSora with state-of-the-art generators in             Val.
+terms of consistency and controllability on the nuScenes validation       on
+set. N/A means not available due to closed-source.                                                                                                                                                                                                                                                                                                                                                                                                                Frequency                                                                                                     Frequency                                                                                                     Frequency                                                                                                                                                                                                                                                                               Failures
+
+                 L2 (m) ↓            Collision (%) ↓
+ Generator
+                 1s   2s   3s  Avg.   1s   2s   3s  Avg.
+
+ Panacea        0.49  0.98  1.62  1.03  0.08  0.18  0.56  0.27                                                                                                                                                                                                                                                                                                                                                  Generation      Frequency                                                                                                     Frequency                                                                                                     Frequency MagicDrive-v2  0.50  0.96  1.55  1.00  0.05  0.13  0.51  0.23
+ DriveSora      0.50  0.92  1.53  0.98  0.02  0.14  0.42  0.19           Our
+                                                                                                               Tag                          Tag                        Tag
+
+Table 6: The effect of using different video generators in CorrectAD.                                                                   Figure 9: Distribution gap between augmented data and failures
+     Front Right      Back Left      Front Right      Back Left     Front Right      Back Left       on the validation set over multi-iterations.
+
+
+                                              E2E models.
+                                               The effect of multiple iterations. Our CorrectAD frame-
+ Time                                                  work is designed as an iterative self-correcting system for
+                                              E2E models. Within the time constraints, we conducted sev-
+                                                                      eral cycles of iteration. As indicated in Tab. 7, both the L2
+                                                                   error and collision rate decreased progressively with more
+                                                                        iterations. Fig. 9 illustrates the distribution differences be-
+                                                         tween the generated data and the failures in the validation set
+       (a) MagicDrive          (b) Panacea                (c) Ours              for each iteration. The visualization demonstrates that, with
+                                                    more iterations, the distribution of the data generated by our
+Figure 8: The visualization comparison of cross-frame consistency.     method increasingly aligns with the distribution of failures,
+                                                      which explains why our method gradually reduces both the
+                                                 L2 error and collision rate. This highlights the self-correctingquantitative and qualitative aspects, comparing our proposed
+                                                                     potential of our CorrectAD framework.DriveSora with previous generative methods. In Tab. 5,
+we report metrics for three aspects: spatial and temporal
+consistency, and sim2real gap, on the nuScenes validation                     Conclusion
+set. In short, our method surpasses state-of-the-art by a      In this paper, we propose a self-correcting agentic system,
+clear margin in video generation tasks. In Fig. 8, we present      CorrectAD, to effectively improve the E2E models in au-
+videos generated by different methods on the same clip.     tonomous driving. We first propose a PM-Agent to analyze
+Our method maintains a consistent spatial and temporal       failure causes and formulate data requirements. Then, we
+appearance, whereas the previous methods failed. It can be      introduce DriveSora to generate high-fidelity training data,
+seen that our method has the powerful ability to generate      thereby correcting the failures of E2E models. Experiments
+high-quality videos with spatiotemporal consistency, which     on multiple datasets proves that CorrectAD shows signifi-
+is beneficial for the training of E2E models.                      cant improvements in L2 error and collision rate, showcasing
+                                                                                   its excellent robustness, and providing a sustainable modelEffects using different video generators in CorrectAD. To
+                                                                     self-correction solution for autonomous driving.further validate the impact of generated data quality on the
+performance of the E2E model, we replace the generative      Limitation and Societal Impact. CorrectAD currently only
+model within CorrectAD with an open source state-of-the-art       treats collisions as failure cases, omitting issues like lane
+method, Panacea. As illastrated in Tab. 6, the model trained       violations and traffic rule breaches. We plan to broaden this
+with data generated by Panacea performs worse than the      scope using more comprehensive benchmarks (Jia et al. 2024;
+model trained with data from DriveSora, which highlights     Dauner et al. 2024) that support such evaluations. Addition-
+the importance of high-quality generated data for training        ally, CorrectAD employs a powerful diffusion transformer

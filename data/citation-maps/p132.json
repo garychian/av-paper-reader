@@ -1,0 +1,991 @@
+{
+  "paperId": "p132",
+  "title": "CorrectAD: A Self-Correcting Agentic System to Improve End-to-end Planning in Autonomous Driving",
+  "titleZh": "CorrectAD：自我纠正的智能体系统以改进端到端自动驾驶规划",
+  "authors": "Enhui Ma, Lijun Zhou, Tao Tang, Jiahuan Zhang, Junpeng Jiang, Zhan Zhang, Dong Han, Kun Zhan, Xueyang Zhang, Xianpeng Lang, Haiyang Sun, Xia Zhou, Di Lin, Kaicheng Yu",
+  "venue": "AAAI 2026",
+  "absUrl": "https://arxiv.org/abs/2511.13297",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p132",
+      "role": "center",
+      "label": "CorrectAD",
+      "title": "CorrectAD: A Self-Correcting Agentic System to Improve End-to-end Planning in Autonomous Driving",
+      "authors": "Enhui Ma, Lijun Zhou, Tao Tang, Jiahuan Zhang, Junpeng Jiang, Zhan Zhang, Dong Han, Kun Zhan, Xueyang Zhang, Xianpeng Lang, Haiyang Sun, Xia Zhou, Di Lin, Kaicheng Yu",
+      "year": 2026,
+      "venue": "AAAI 2026",
+      "libraryId": "p132",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "CorrectAD: A Self-Correcting Agentic System to\nImprove End-to-end Planning in Autonomous Driving\nEnhui Ma1*†, Lijun Zhou2*, Tao Tang2†, Jiahuan Zhang1‡, Junpeng Jiang2†, Zhan Zhang1‡,\nDong Han1‡, Kun Zhan2, Xueyang Zhang2, Xianpeng Lang2, Haiyang Sun2, Xia Zhou2, Di Lin3,\nKaicheng Yu1§\n1Autolab, Westlake University 2Li Auto Inc. 3Tianjin University\n{maenhui, kyu}@westlake.edu.cn\nAbstract\nEnd-to-end planning methods are the de-facto standard of the\ncurrent autonomous driving system, while the robustness of\nthe data-driven approaches suffers due to the notorious “long-\ntail” problem (i.e., rare but safety-critical failure cases). In this\nwork, we explore whether recent diffusion-based video genera-\ntion methods (a.k.a. world models), paired with structured 3D\nlayouts, can enable a fully automated pipeline to self-correct\nsuch failure cases. We first introduce an agent to simulate the\nrole of product manager, dubbed PM-Agent, which formu-\nlates data requirements to collect data similar to the failure\ncases. Then, we use a generative model that can simulate both\ndata collection and annotation. However, existing generative\nmodels struggle to generate high-fidelity data conditioned on\n3D layouts. To address this, we propose DriveSora, which can\ngenerate spatiotemporally consistent videos aligned with the\n3D annotations requested by PM-Agent. We integrate these\ncomponents into our self-correcting agentic system, Correc-\ntAD. Importantly, our pipeline is end-to-end model agnostic\nand can be applied to improve any end-to-end planner. Eval-\nuated on both nuScenes and a more challenging in-house\ndataset across multiple end-to-end planners, CorrectAD cor-\nrects 62.5% and 49.8% of failure cases, reducing collision\nrates by 39% and 27%, respectively.\nIntroduction\nEnd-to-end (E2E) autonomous driving has garnered increas-\ning attention (Hu et al. 2023b; Jiang et al. 2023; Yang et al.\n2023b), which directly learns to plan motions from raw sen-\nsor inputs, thereby reducing heavy reliance on hand-crafted\nrules and avoiding cascading modules. Deploying robust E2E\nmodel is critical for real-world autonomy. However, long-tail\nscenarios encountered on the road can cause catastrophic fail-\nures due to limited representation in training data. To adapt\nto diverse and evolving driving environments, E2E models\nmust be continuously refined. Yet, manually collecting high-\nquality data for such failure scenarios remains costly and\n*Co-first authors\n†Work done during an internship at Li Auto Inc.\n‡Work done during their visiting at Autolab, Westlake University.\n§Corresponding Author\nCopyright © 2026, Association for the Advancement of Artificial\nIntelligence (www.aaai.org). All rights reserved.\nrisky, especially for dangerous situations. This problem leads\nto the emergence of an agentic system that helps E2E models\nself-correct, keeping them adaptable and effective.\nTo address this, we draw inspiration from the current data\ndevelopment paradigm of autonomous driving companies,\nwhich usually consists of the following steps: product man-\nagers receive failure case feedback from the deployment team,\nthen they formulate data requirements and task the data team\nwith collecting and annotating similar scenarios to augment\nthe training set (see Fig. 1(a)). While effective, this manual\nprocess incurs drastically high costs in both data collection\nand annotation, often taking weeks and thousands of dollars\nper scenario. Alternative solutions (Liang et al. 2024) (see\nFig. 1(b)) attempt to retrieve and auto-labeling similar data\nfrom the existing training dataset, but this severely limits\nscene diversity and cannot handle unseen failure cases.\nIn this paper, we propose a fully agentic system to simulate\nsuch process towards a self-correcting loop. As illustrated\nin Fig. 1(c), to substitute the data department’s collection\nand annotation work, we use a generative model, dubbed as\nDriveSora, which can simulate the data collection and an-\nnotation process by generating multi-view videos controlled\nby precise 3D scene annotation. Unlike prior works that ran-\ndomly generate scenes (Gao et al. 2023; Wen et al. 2023b;\nYang et al. 2023a), our system focuses on generating targeted\ndata tailored to failure correction. Yet, the generative model\ncannot directly take a failure case video to generate such data.\nTo this end, we build an agent to simulate product manager,\ndubbed PM-Agent. This agent focuses on analyzing failure\ncauses using VLM’s reasoning abilities, and then formulates\nmultimodal requirements (including bird’s-eye-view layouts\nand scene descriptions) to interact with the generative model.\nFinally, by incorporating the generated data into the training\ndataset, our self-correcting agentic system, CorrectAD, sig-\nnificantly improves the robustness of downstream E2E mod-\nels. Importantly, our approach is agnostic to E2E models and\ncan be applied across diverse planners. We demonstrate the\neffectiveness of CorrectAD on both nuScenes and a challeng-\ning in-house dataset, correcting 62.5% and 49.8% of failure\ncases respectively, and reducing collision rates by 39% and\n27%. Our contributions can be summarized as follows:\n• We introduce an agentic system to improve the E2E model\narXiv:2511.13297v1  [cs.CV]  17 Nov 2025\n"
+      }
+    },
+    {
+      "title": "Align your latents: High-resolution video synthesis with latent diffusion models",
+      "authors": "Blattmann, A.; Rombach, R.; Ling, H.; Dockhorn, T.; Kim, S. W.; Fidler, S.; and Kreis, K",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 22563–22575",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Blattmann, A.; Rombach, R.; Ling, H.; Dockhorn, T.; Kim,\nS. W.; Fidler, S.; and Kreis, K. 2023. Align your latents:\nHigh-resolution video synthesis with latent diffusion models.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, 22563–22575."
+      },
+      "id": "p132-ref-1",
+      "role": "cited",
+      "label": "Align your latents",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Caesar, H.; Bankiti, V.; Lang, A. H.; Vora, S.; Liong, V. E.; Xu, Q.; Krishnan, A.; Pan, Y.; Baldan, G.; and Beijbom, O",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 11621–11631",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Caesar, H.; Bankiti, V.; Lang, A. H.; Vora, S.; Liong, V. E.;\nXu, Q.; Krishnan, A.; Pan, Y.; Baldan, G.; and Beijbom,\nO. 2020. nuscenes: A multimodal dataset for autonomous\ndriving. In Proceedings of the IEEE/CVF conference on\ncomputer vision and pattern recognition, 11621–11631."
+      },
+      "id": "p132-ref-2",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pixart-δ: Fast and controllable image generation with latent consistency models",
+      "authors": "Chen, J.; Wu, Y.; Luo, S.; Xie, E.; Paul, S.; Luo, P.; Zhao, H.; and Li, Z",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2401.05252",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Chen, J.; Wu, Y.; Luo, S.; Xie, E.; Paul, S.; Luo, P.; Zhao,\nH.; and Li, Z. 2024a. Pixart-δ: Fast and controllable image\ngeneration with latent consistency models. arXiv preprint\narXiv:2401.05252."
+      },
+      "id": "p132-ref-3",
+      "role": "cited",
+      "label": "Pixart-δ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "VADv2: Endto-End Vectorized Autonomous Driving via Probabilistic Planning",
+      "authors": "Chen, S.; Jiang, B.; Gao, H.; Liao, B.; Xu, Q.; Zhang, Q.; Huang, C.; Liu, W.; and Wang, X",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.13243",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Chen, S.; Jiang, B.; Gao, H.; Liao, B.; Xu, Q.; Zhang, Q.;\nHuang, C.; Liu, W.; and Wang, X. 2024b. VADv2: End-\nto-End Vectorized Autonomous Driving via Probabilistic\nPlanning. arXiv preprint arXiv:2402.13243."
+      },
+      "id": "p132-ref-4",
+      "role": "cited",
+      "label": "VADv2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Transfuser: Imitation with transformerbased sensor fusion for autonomous driving",
+      "authors": "Chitta, K.; Prakash, A.; Jaeger, B.; Yu, Z.; Renz, K.; and Geiger, A",
+      "year": 2022,
+      "venue": "IEEE transactions on pattern analysis and machine intelligence, 45(11): 12878–12895",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Chitta, K.; Prakash, A.; Jaeger, B.; Yu, Z.; Renz, K.; and\nGeiger, A. 2022. Transfuser: Imitation with transformer-\nbased sensor fusion for autonomous driving. IEEE transac-\ntions on pattern analysis and machine intelligence, 45(11):\n12878–12895."
+      },
+      "id": "p132-ref-5",
+      "role": "cited",
+      "label": "Transfuser",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "DriveMLM: Aligning Multi-Modal Large Language Models with Behavioral Planning States for Autonomous Driving",
+      "authors": "Cui, E.; Wang, W.; Li, Z.; Xie, J.; Zou, H.; Deng, H.; Luo, G.; Lu, L.; Zhu, X.; and Dai, J",
+      "year": 2025,
+      "venue": "3(22)",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Cui, E.; Wang, W.; Li, Z.; Xie, J.; Zou, H.; Deng, H.; Luo,\nG.; Lu, L.; Zhu, X.; and Dai, J. 2025. DriveMLM: Align-\ning Multi-Modal Large Language Models with Behavioral\nPlanning States for Autonomous Driving. 3(22)."
+      },
+      "id": "p132-ref-6",
+      "role": "cited",
+      "label": "DriveMLM",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivellm: Charting the path toward full autonomous driving with large language models",
+      "authors": "Cui, Y.; Huang, S.; Zhong, J.; Liu, Z.; Wang, Y.; Sun, C.; Li, B.; Wang, X.; and Khajepour, A",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Cui, Y.; Huang, S.; Zhong, J.; Liu, Z.; Wang, Y.; Sun, C.; Li,\nB.; Wang, X.; and Khajepour, A. 2023. Drivellm: Charting\nthe path toward full autonomous driving with large language\nmodels. IEEE Transactions on Intelligent Vehicles."
+      },
+      "id": "p132-ref-7",
+      "role": "cited",
+      "label": "Drivellm",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Navsim: Data-driven non-reactive autonomous vehicle simulation and benchmarking",
+      "authors": "Dauner, D.; Hallgarten, M.; Li, T.; Weng, X.; Huang, Z.; Yang, Z.; Li, H.; Gilitschenski, I.; Ivanovic, B.; Pavone, M.; et al",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37: 28706–28719",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Dauner, D.; Hallgarten, M.; Li, T.; Weng, X.; Huang, Z.;\nYang, Z.; Li, H.; Gilitschenski, I.; Ivanovic, B.; Pavone, M.;\net al. 2024. Navsim: Data-driven non-reactive autonomous\nvehicle simulation and benchmarking. Advances in Neural\nInformation Processing Systems, 37: 28706–28719."
+      },
+      "id": "p132-ref-8",
+      "role": "cited",
+      "label": "Navsim",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drive like a human: Rethinking autonomous driving with large language models",
+      "authors": "Fu, D.; Li, X.; Wen, L.; Dou, M.; Cai, P.; Shi, B.; and Qiao, Y",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision, 910– 919",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Fu, D.; Li, X.; Wen, L.; Dou, M.; Cai, P.; Shi, B.; and Qiao,\nY. 2024. Drive like a human: Rethinking autonomous driving\nwith large language models. In Proceedings of the IEEE/CVF\nWinter Conference on Applications of Computer Vision, 910–\n919."
+      },
+      "id": "p132-ref-9",
+      "role": "cited",
+      "label": "Drive like a human",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "MagicDrive-V2: High-Resolution Long Video Generation for Autonomous Driving with Adaptive Control",
+      "authors": "Gao, R.; Chen, K.; Xiao, B.; Hong, L.; Li, Z.; and Xu, Q",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2411.13807",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Gao, R.; Chen, K.; Xiao, B.; Hong, L.; Li, Z.; and Xu, Q.\n2025. MagicDrive-V2: High-Resolution Long Video Genera-\ntion for Autonomous Driving with Adaptive Control. arXiv\npreprint arXiv:2411.13807."
+      },
+      "id": "p132-ref-10",
+      "role": "cited",
+      "label": "MagicDrive-V2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。",
+      "libraryId": "p58"
+    },
+    {
+      "title": "Magicdrive: Street view generation with diverse 3d geometry control",
+      "authors": "Gao, R.; Chen, K.; Xie, E.; Hong, L.; Li, Z.; Yeung, D.-Y.; and Xu, Q",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.02601",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Gao, R.; Chen, K.; Xie, E.; Hong, L.; Li, Z.; Yeung, D.-Y.;\nand Xu, Q. 2023. Magicdrive: Street view generation with di-\nverse 3d geometry control. arXiv preprint arXiv:2310.02601."
+      },
+      "id": "p132-ref-11",
+      "role": "cited",
+      "label": "Magicdrive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Flexible diffusion modeling of long videos",
+      "authors": "Harvey, W.; Naderiparizi, S.; Masrani, V.; Weilbach, C.; and Wood, F",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35: 27953–27965",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Harvey, W.; Naderiparizi, S.; Masrani, V.; Weilbach, C.;\nand Wood, F. 2022. Flexible diffusion modeling of long\nvideos. Advances in Neural Information Processing Systems,\n35: 27953–27965."
+      },
+      "id": "p132-ref-12",
+      "role": "cited",
+      "label": "Flexible diffusion modeling of long videos",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gans trained by a two time-scale update rule converge to a local nash equilibrium",
+      "authors": "Heusel, M.; Ramsauer, H.; Unterthiner, T.; Nessler, B.; and Hochreiter, S",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems, 30. H¨oppe, T. 2022. Diffusion Models for Video Prediction and Infilling: Training a conditional video diffusion model for arbitrary video completion tasks",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Heusel, M.; Ramsauer, H.; Unterthiner, T.; Nessler, B.; and\nHochreiter, S. 2017. Gans trained by a two time-scale update\nrule converge to a local nash equilibrium. Advances in neural\ninformation processing systems, 30.\nH¨oppe, T. 2022. Diffusion Models for Video Prediction and\nInfilling: Training a conditional video diffusion model for\narbitrary video completion tasks."
+      },
+      "id": "p132-ref-13",
+      "role": "cited",
+      "label": "Gans trained by a two time-scale update rule converge to a local nash equilibriu",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gaia-1: A generative world model for autonomous driving",
+      "authors": "Hu, A.; Russell, L.; Yeo, H.; Murez, Z.; Fedoseev, G.; Kendall, A.; Shotton, J.; and Corrado, G",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.17080",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Hu, A.; Russell, L.; Yeo, H.; Murez, Z.; Fedoseev, G.;\nKendall, A.; Shotton, J.; and Corrado, G. 2023a. Gaia-1:\nA generative world model for autonomous driving. arXiv\npreprint arXiv:2309.17080."
+      },
+      "id": "p132-ref-14",
+      "role": "cited",
+      "label": "Gaia-1",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Stp3: End-to-end vision-based autonomous driving via spatialtemporal feature learning",
+      "authors": "Hu, S.; Chen, L.; Wu, P.; Li, H.; Yan, J.; and Tao, D",
+      "year": 2022,
+      "venue": "European Conference on Computer Vision (ECCV)",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Hu, S.; Chen, L.; Wu, P.; Li, H.; Yan, J.; and Tao, D. 2022. St-\np3: End-to-end vision-based autonomous driving via spatial-\ntemporal feature learning. In European Conference on Com-\nputer Vision (ECCV)."
+      },
+      "id": "p132-ref-15",
+      "role": "cited",
+      "label": "Stp3",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Hu, Y.; Yang, J.; Chen, L.; Li, K.; Sima, C.; Zhu, X.; Chai, S.; Du, S.; Lin, T.; Wang, W.; et al",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 17853– 17862",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Hu, Y.; Yang, J.; Chen, L.; Li, K.; Sima, C.; Zhu, X.; Chai,\nS.; Du, S.; Lin, T.; Wang, W.; et al. 2023b. Planning-oriented\nautonomous driving. In Proceedings of the IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, 17853–\n17862."
+      },
+      "id": "p132-ref-16",
+      "role": "cited",
+      "label": "Planning-oriented autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adriver-i: A general world model for autonomous driving",
+      "authors": "Jia, F.; Mao, W.; Liu, Y.; Zhao, Y.; Wen, Y.; Zhang, C.; Zhang, X.; and Wang, T",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.13549",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Jia, F.; Mao, W.; Liu, Y.; Zhao, Y.; Wen, Y.; Zhang, C.; Zhang,\nX.; and Wang, T. 2023. Adriver-i: A general world model for\nautonomous driving. arXiv preprint arXiv:2311.13549."
+      },
+      "id": "p132-ref-17",
+      "role": "cited",
+      "label": "Adriver-i",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bench2drive: Towards multi-ability benchmarking of closedloop end-to-end autonomous driving",
+      "authors": "Jia, X.; Yang, Z.; Li, Q.; Zhang, Z.; and Yan, J",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37: 819–844",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Jia, X.; Yang, Z.; Li, Q.; Zhang, Z.; and Yan, J. 2024.\nBench2drive: Towards multi-ability benchmarking of closed-\nloop end-to-end autonomous driving. Advances in Neural\nInformation Processing Systems, 37: 819–844."
+      },
+      "id": "p132-ref-18",
+      "role": "cited",
+      "label": "Bench2drive",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "VAD: Vectorized Scene Representation for Efficient Autonomous Driving",
+      "authors": "Jiang, B.; Chen, S.; Xu, Q.; Liao, B.; Chen, J.; Zhou, H.; Zhang, Q.; Liu, W.; Huang, C.; and Wang, X",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Jiang, B.; Chen, S.; Xu, Q.; Liao, B.; Chen, J.; Zhou, H.;\nZhang, Q.; Liu, W.; Huang, C.; and Wang, X. 2023. VAD:\nVectorized Scene Representation for Efficient Autonomous\nDriving. 2023 IEEE/CVF International Conference on Com-\nputer Vision (ICCV), 8306–8316."
+      },
+      "id": "p132-ref-19",
+      "role": "cited",
+      "label": "VAD",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dive: Ditbased video generation with enhanced control",
+      "authors": "Jiang, J.; Hong, G.; Zhou, L.; Ma, E.; Hu, H.; Zhou, X.; Xiang, J.; Liu, F.; Yu, K.; Sun, H.; et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.01595",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Jiang, J.; Hong, G.; Zhou, L.; Ma, E.; Hu, H.; Zhou, X.;\nXiang, J.; Liu, F.; Yu, K.; Sun, H.; et al. 2024. Dive: Dit-\nbased video generation with enhanced control. arXiv preprint\narXiv:2409.01595."
+      },
+      "id": "p132-ref-20",
+      "role": "cited",
+      "label": "Dive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "AVD2: Accident Video Diffusion for Accident Video Description",
+      "authors": "Li, C.; Zhou, K.; Liu, T.; Wang, Y.; Zhuang, M.; Gao, H.- a.; Jin, B.; and Zhao, H",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.14801",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Li, C.; Zhou, K.; Liu, T.; Wang, Y.; Zhuang, M.; Gao, H.-\na.; Jin, B.; and Zhao, H. 2025.\nAVD2: Accident Video\nDiffusion for Accident Video Description. arXiv preprint\narXiv:2502.14801."
+      },
+      "id": "p132-ref-21",
+      "role": "cited",
+      "label": "AVD2",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+      "authors": "Li, J.; Li, D.; Savarese, S.; and Hoi, S",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2301.12597",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Li, J.; Li, D.; Savarese, S.; and Hoi, S. 2023.\nBLIP-2:\nBootstrapping Language-Image Pre-training with Frozen Im-\nage Encoders and Large Language Models. arXiv preprint\narXiv:2301.12597."
+      },
+      "id": "p132-ref-22",
+      "role": "cited",
+      "label": "BLIP-2",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Is ego status all you need for open-loop end-toend autonomous driving?",
+      "authors": "Li, Z.; Yu, Z.; Lan, S.; Li, J.; Kautz, J.; Lu, T.; and Alvarez, J. M",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 14864–14873",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Li, Z.; Yu, Z.; Lan, S.; Li, J.; Kautz, J.; Lu, T.; and Alvarez,\nJ. M. 2024. Is ego status all you need for open-loop end-to-\nend autonomous driving? In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\n14864–14873."
+      },
+      "id": "p132-ref-23",
+      "role": "cited",
+      "label": "Is ego status all you need for open-loop end-toend autonomous driving?",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "AIDE: An Automatic Data Engine for Object Detection in Autonomous Driving",
+      "authors": "Liang, M.; Su, J.-C.; Schulter, S.; Garg, S.; Zhao, S.; Wu, Y.; and Chandraker, M",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.17373",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Liang, M.; Su, J.-C.; Schulter, S.; Garg, S.; Zhao, S.; Wu, Y.;\nand Chandraker, M. 2024. AIDE: An Automatic Data Engine\nfor Object Detection in Autonomous Driving. arXiv preprint\narXiv:2403.17373."
+      },
+      "id": "p132-ref-24",
+      "role": "cited",
+      "label": "AIDE",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Wovogen: World volume-aware diffusion for controllable multi-camera driving scene generation",
+      "authors": "Lu, J.; Huang, Z.; Yang, Z.; Zhang, J.; and Zhang, L",
+      "year": 2025,
+      "venue": "European Conference on Computer Vision, 329–345. Springer",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Lu, J.; Huang, Z.; Yang, Z.; Zhang, J.; and Zhang, L. 2025.\nWovogen: World volume-aware diffusion for controllable\nmulti-camera driving scene generation. In European Confer-\nence on Computer Vision, 329–345. Springer."
+      },
+      "id": "p132-ref-25",
+      "role": "cited",
+      "label": "Wovogen",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Unleashing generalization of end-to-end autonomous driving with controllable long video generation",
+      "authors": "Ma, E.; Zhou, L.; Tang, T.; Zhang, Z.; Han, D.; Jiang, J.; Zhan, K.; Jia, P.; Lang, X.; Sun, H.; et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.01349",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ma, E.; Zhou, L.; Tang, T.; Zhang, Z.; Han, D.; Jiang, J.; Zhan,\nK.; Jia, P.; Lang, X.; Sun, H.; et al. 2024. Unleashing gener-\nalization of end-to-end autonomous driving with controllable\nlong video generation. arXiv preprint arXiv:2406.01349."
+      },
+      "id": "p132-ref-26",
+      "role": "cited",
+      "label": "Unleashing generalization of end-to-end autonomous driving with controllable lon",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Self-refine: Iterative refinement with selffeedback",
+      "authors": "Madaan, A.; Tandon, N.; Gupta, P.; Hallinan, S.; Gao, L.; Wiegreffe, S.; Alon, U.; Dziri, N.; Prabhumoye, S.; Yang, Y.; et al",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 36",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Madaan, A.; Tandon, N.; Gupta, P.; Hallinan, S.; Gao, L.;\nWiegreffe, S.; Alon, U.; Dziri, N.; Prabhumoye, S.; Yang,\nY.; et al. 2024. Self-refine: Iterative refinement with self-\nfeedback. Advances in Neural Information Processing Sys-\ntems, 36."
+      },
+      "id": "p132-ref-27",
+      "role": "cited",
+      "label": "Self-refine",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Nerf: Representing scenes as neural radiance fields for view synthesis",
+      "authors": "Mildenhall, B.; Srinivasan, P. P.; Tancik, M.; Barron, J. T.; Ramamoorthi, R.; and Ng, R",
+      "year": 2021,
+      "venue": "Communications of the ACM, 65(1): 99–106",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Mildenhall, B.; Srinivasan, P. P.; Tancik, M.; Barron, J. T.; Ra-\nmamoorthi, R.; and Ng, R. 2021. Nerf: Representing scenes\nas neural radiance fields for view synthesis. Communications\nof the ACM, 65(1): 99–106."
+      },
+      "id": "p132-ref-28",
+      "role": "cited",
+      "label": "Nerf",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Never-ending learning",
+      "authors": "Mitchell, T.; Cohen, W.; Hruschka, E.; Talukdar, P.; Yang, B.; Betteridge, J.; Carlson, A.; Dalvi, B.; Gardner, M.; Kisiel, B.; et al",
+      "year": 2018,
+      "venue": "Communications of the ACM, 61(5): 103–115",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Mitchell, T.; Cohen, W.; Hruschka, E.; Talukdar, P.; Yang, B.;\nBetteridge, J.; Carlson, A.; Dalvi, B.; Gardner, M.; Kisiel, B.;\net al. 2018. Never-ending learning. Communications of the\nACM, 61(5): 103–115."
+      },
+      "id": "p132-ref-29",
+      "role": "cited",
+      "label": "Never-ending learning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Glide: Towards photorealistic image generation and editing with textguided diffusion models",
+      "authors": "Nichol, A.; Dhariwal, P.; Ramesh, A.; Shyam, P.; Mishkin, P.; McGrew, B.; Sutskever, I.; and Chen, M",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2112.10741",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Nichol, A.; Dhariwal, P.; Ramesh, A.; Shyam, P.; Mishkin,\nP.; McGrew, B.; Sutskever, I.; and Chen, M. 2021. Glide: To-\nwards photorealistic image generation and editing with text-\nguided diffusion models. arXiv preprint arXiv:2112.10741."
+      },
+      "id": "p132-ref-30",
+      "role": "cited",
+      "label": "Glide",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Automatically correcting large language models: Surveying the landscape of diverse self-correction strategies",
+      "authors": "Pan, L.; Saxon, M.; Xu, W.; Nathani, D.; Wang, X.; and Wang, W. Y",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2308.03188",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Pan, L.; Saxon, M.; Xu, W.; Nathani, D.; Wang, X.; and\nWang, W. Y. 2023. Automatically correcting large language\nmodels: Surveying the landscape of diverse self-correction\nstrategies. arXiv preprint arXiv:2308.03188.\nPich´e, A.; Milios, A.; Bahdanau, D.; and Pal, C. 2024. Self-\nevaluation and self-prompting to improve the reliability of\nLLMs. In ICLR 2024 Workshop on Secure and Trustworthy\nLarge Language Models."
+      },
+      "id": "p132-ref-31",
+      "role": "cited",
+      "label": "Automatically correcting large language models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Exploring the limits of transfer learning with a unified textto-text transformer",
+      "authors": "Raffel, C.; Shazeer, N.; Roberts, A.; Lee, K.; et al",
+      "year": 2020,
+      "venue": "Journal of machine learning research, 21(140): 1–67",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Raffel, C.; Shazeer, N.; Roberts, A.; Lee, K.; et al. 2020.\nExploring the limits of transfer learning with a unified text-\nto-text transformer. Journal of machine learning research,\n21(140): 1–67."
+      },
+      "id": "p132-ref-32",
+      "role": "cited",
+      "label": "Exploring the limits of transfer learning with a unified textto-text transformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "High-resolution image synthesis with latent diffusion models",
+      "authors": "Rombach, R.; Blattmann, A.; Lorenz, D.; Esser, P.; and Ommer, B",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 10684–10695",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Rombach, R.; Blattmann, A.; Lorenz, D.; Esser, P.; and Om-\nmer, B. 2022. High-resolution image synthesis with latent dif-\nfusion models. In Proceedings of the IEEE/CVF conference\non computer vision and pattern recognition, 10684–10695."
+      },
+      "id": "p132-ref-33",
+      "role": "cited",
+      "label": "High-resolution image synthesis with latent diffusion models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dreambooth: Fine tuning text-to-image diffusion models for subject-driven generation",
+      "authors": "Ruiz, N.; Li, Y.; Jampani, V.; Pritch, Y.; Rubinstein, M.; and Aberman, K",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 22500–22510",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ruiz, N.; Li, Y.; Jampani, V.; Pritch, Y.; Rubinstein, M.; and\nAberman, K. 2023. Dreambooth: Fine tuning text-to-image\ndiffusion models for subject-driven generation. In Proceed-\nings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, 22500–22510."
+      },
+      "id": "p132-ref-34",
+      "role": "cited",
+      "label": "Dreambooth",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Street-View Image Generation from a Bird’s-Eye View Layout",
+      "authors": "Swerdlow, A.; Xu, R.; and Zhou, B",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2301.04634",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Swerdlow, A.; Xu, R.; and Zhou, B. 2023. Street-View Image\nGeneration from a Bird’s-Eye View Layout. arXiv preprint\narXiv:2301.04634."
+      },
+      "id": "p132-ref-35",
+      "role": "cited",
+      "label": "Street-View Image Generation from a Bird’s-Eye View Layout",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "OmniGen: Unified Multimodal Sensor Generation for Autonomous Driving",
+      "authors": "Tang, T.; Ma, E.; Zhou, X.; Wang, L.; Yan, T.; Zhang, X.; Zhan, K.; Jia, P.; Lang, X.; Bian, J.-W.; et al",
+      "year": 2025,
+      "venue": "Proceedings of the 33rd ACM International Conference on Multimedia, 9365–9374",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tang, T.; Ma, E.; Zhou, X.; Wang, L.; Yan, T.; Zhang, X.;\nZhan, K.; Jia, P.; Lang, X.; Bian, J.-W.; et al. 2025. Omni-\nGen: Unified Multimodal Sensor Generation for Autonomous\nDriving. In Proceedings of the 33rd ACM International Con-\nference on Multimedia, 9365–9374."
+      },
+      "id": "p132-ref-36",
+      "role": "cited",
+      "label": "OmniGen",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards accurate generative models of video: A new metric & challenges",
+      "authors": "Unterthiner, T.; Van Steenkiste, S.; Kurach, K.; Marinier, R.; Michalski, M.; and Gelly, S",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1812.01717",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Unterthiner, T.; Van Steenkiste, S.; Kurach, K.; Marinier,\nR.; Michalski, M.; and Gelly, S. 2018. Towards accurate\ngenerative models of video: A new metric & challenges.\narXiv preprint arXiv:1812.01717."
+      },
+      "id": "p132-ref-37",
+      "role": "cited",
+      "label": "Towards accurate generative models of video",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Can large language models really improve by self-critiquing their own plans?",
+      "authors": "Valmeekam, K.; Marquez, M.; and Kambhampati, S",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.08118",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Valmeekam, K.; Marquez, M.; and Kambhampati, S. 2023.\nCan large language models really improve by self-critiquing\ntheir own plans? arXiv preprint arXiv:2310.08118."
+      },
+      "id": "p132-ref-38",
+      "role": "cited",
+      "label": "Can large language models really improve by self-critiquing their own plans?",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Exploring Object-Centric Temporal Modeling for Efficient Multi-View 3D Object Detection",
+      "authors": "Wang, S.; Liu, Y.; Wang, T.; Li, Y.; and Zhang, X",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.11926",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wang, S.; Liu, Y.; Wang, T.; Li, Y.; and Zhang, X. 2023a.\nExploring Object-Centric Temporal Modeling for Effi-\ncient Multi-View 3D Object Detection.\narXiv preprint\narXiv:2303.11926."
+      },
+      "id": "p132-ref-39",
+      "role": "cited",
+      "label": "Exploring Object-Centric Temporal Modeling for Efficient Multi-View 3D Object De",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivedreamer: Towards real-world-driven world models for autonomous driving",
+      "authors": "Wang, X.; Zhu, Z.; Huang, G.; Chen, X.; and Lu, J",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.09777",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wang, X.; Zhu, Z.; Huang, G.; Chen, X.; and Lu, J. 2023b.\nDrivedreamer: Towards real-world-driven world models for\nautonomous driving. arXiv preprint arXiv:2309.09777."
+      },
+      "id": "p132-ref-40",
+      "role": "cited",
+      "label": "Drivedreamer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Driving into the future: Multiview visual forecasting and planning with world model for autonomous driving",
+      "authors": "Wang, Y.; He, J.; Fan, L.; Li, H.; Chen, Y.; and Zhang, Z",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.17918",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wang, Y.; He, J.; Fan, L.; Li, H.; Chen, Y.; and Zhang, Z.\n2023c. Driving into the future: Multiview visual forecast-\ning and planning with world model for autonomous driving.\narXiv preprint arXiv:2311.17918."
+      },
+      "id": "p132-ref-41",
+      "role": "cited",
+      "label": "Driving into the future",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dilu: A knowledge-driven approach to autonomous driving with large language models",
+      "authors": "Wen, L.; Fu, D.; Li, X.; Cai, X.; Ma, T.; Cai, P.; Dou, M.; Shi, B.; He, L.; and Qiao, Y",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.16292",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wen, L.; Fu, D.; Li, X.; Cai, X.; Ma, T.; Cai, P.; Dou, M.; Shi,\nB.; He, L.; and Qiao, Y. 2023a. Dilu: A knowledge-driven\napproach to autonomous driving with large language models.\narXiv preprint arXiv:2309.16292."
+      },
+      "id": "p132-ref-42",
+      "role": "cited",
+      "label": "Dilu",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Panacea: Panoramic and Controllable Video Generation for Autonomous Driving",
+      "authors": "Wen, Y.; Zhao, Y.; Liu, Y.; Jia, F.; Wang, Y.; Luo, C.; Zhang, C.; Wang, T.; Sun, X.; and Zhang, X",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.16813",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wen, Y.; Zhao, Y.; Liu, Y.; Jia, F.; Wang, Y.; Luo, C.;\nZhang, C.; Wang, T.; Sun, X.; and Zhang, X. 2023b.\nPanacea: Panoramic and Controllable Video Generation for\nAutonomous Driving. arXiv preprint arXiv:2311.16813."
+      },
+      "id": "p132-ref-43",
+      "role": "cited",
+      "label": "Panacea",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Glad: A streaming scene generator for autonomous driving",
+      "authors": "Xie, B.; Liu, Y.; Wang, T.; Cao, J.; and Zhang, X",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.00045",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xie, B.; Liu, Y.; Wang, T.; Cao, J.; and Zhang, X. 2025. Glad:\nA streaming scene generator for autonomous driving. arXiv\npreprint arXiv:2503.00045."
+      },
+      "id": "p132-ref-44",
+      "role": "cited",
+      "label": "Glad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "SANA: Efficient High-Resolution Image Synthesis with Linear Diffusion Transformers",
+      "authors": "Xie, E.; Chen, J.; Chen, J.; Cai, H.; Lin, Y.; Zhang, Z.; Li, M.; Lu, Y.; and Han, S",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.10629",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xie, E.; Chen, J.; Chen, J.; Cai, H.; Lin, Y.; Zhang, Z.; Li, M.;\nLu, Y.; and Han, S. 2024. SANA: Efficient High-Resolution\nImage Synthesis with Linear Diffusion Transformers. arXiv\npreprint arXiv:2410.10629."
+      },
+      "id": "p132-ref-45",
+      "role": "cited",
+      "label": "SANA",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Street gaussians: Modeling dynamic urban scenes with gaussian splatting",
+      "authors": "Yan, Y.; Lin, H.; Zhou, C.; Wang, W.; Sun, H.; Zhan, K.; Lang, X.; Zhou, X.; and Peng, S",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision, 156–173. Springer",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yan, Y.; Lin, H.; Zhou, C.; Wang, W.; Sun, H.; Zhan, K.;\nLang, X.; Zhou, X.; and Peng, S. 2024. Street gaussians: Mod-\neling dynamic urban scenes with gaussian splatting. In Euro-\npean Conference on Computer Vision, 156–173. Springer."
+      },
+      "id": "p132-ref-46",
+      "role": "cited",
+      "label": "Street gaussians",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "BEVControl: Accurately controlling street-view elements with multi-perspective consistency via bev sketch layout",
+      "authors": "Yang, K.; Ma, E.; Peng, J.; Guo, Q.; Lin, D.; and Yu, K",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2308.01661",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yang, K.; Ma, E.; Peng, J.; Guo, Q.; Lin, D.; and Yu, K. 2023a.\nBEVControl: Accurately controlling street-view elements\nwith multi-perspective consistency via bev sketch layout.\narXiv preprint arXiv:2308.01661."
+      },
+      "id": "p132-ref-47",
+      "role": "cited",
+      "label": "BEVControl",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Visual Point Cloud Forecasting enables Scalable Autonomous Driving",
+      "authors": "Yang, Z.; Chen, L.; Sun, Y.; and Li, H",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.17655",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yang, Z.; Chen, L.; Sun, Y.; and Li, H. 2023b. Visual Point\nCloud Forecasting enables Scalable Autonomous Driving.\narXiv preprint arXiv:2312.17655."
+      },
+      "id": "p132-ref-48",
+      "role": "cited",
+      "label": "Visual Point Cloud Forecasting enables Scalable Autonomous Driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "LLM4Drive: A survey of large language models for autonomous driving",
+      "authors": "Yang, Z.; Jia, X.; Li, H.; and Yan, J",
+      "year": 2023,
+      "venue": "NeurIPS 2024 Workshop on Open-World Agents",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yang, Z.; Jia, X.; Li, H.; and Yan, J. 2023c. LLM4Drive: A\nsurvey of large language models for autonomous driving. In\nNeurIPS 2024 Workshop on Open-World Agents."
+      },
+      "id": "p132-ref-49",
+      "role": "cited",
+      "label": "LLM4Drive",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Ascending the Infinite Ladder: Benchmarking Spatial Deformation Reasoning in Vision-Language Models",
+      "authors": "Zhang, J.; Bai, S.; Wang, T.; Guo, K.; Han, K.; Rao, G.; and Yu, K",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.02978",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhang, J.; Bai, S.; Wang, T.; Guo, K.; Han, K.; Rao, G.; and\nYu, K. 2025a. Ascending the Infinite Ladder: Benchmarking\nSpatial Deformation Reasoning in Vision-Language Models.\narXiv preprint arXiv:2507.02978."
+      },
+      "id": "p132-ref-50",
+      "role": "cited",
+      "label": "Ascending the Infinite Ladder",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sr-llm: Rethinking the structured representation in large language model",
+      "authors": "Zhang, J.; Wang, T.; Huang, Z.; Wu, Y.; Wu, H.; DongbaiChen, D.; Song, L.; Zhang, Y.; Rao, G.; and Yu, K",
+      "year": 2025,
+      "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 3443–3462",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhang, J.; Wang, T.; Huang, Z.; Wu, Y.; Wu, H.; Dong-\nbaiChen, D.; Song, L.; Zhang, Y.; Rao, G.; and Yu, K. 2025b.\nSr-llm: Rethinking the structured representation in large lan-\nguage model. In Proceedings of the 63rd Annual Meeting\nof the Association for Computational Linguistics (Volume 1:\nLong Papers), 3443–3462."
+      },
+      "id": "p132-ref-51",
+      "role": "cited",
+      "label": "Sr-llm",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adding conditional control to text-to-image diffusion models",
+      "authors": "Zhang, L.; and Agrawala, M",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2302.05543",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhang, L.; and Agrawala, M. 2023. Adding conditional\ncontrol to text-to-image diffusion models. arXiv preprint\narXiv:2302.05543."
+      },
+      "id": "p132-ref-52",
+      "role": "cited",
+      "label": "Adding conditional control to text-to-image diffusion models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Webpilot: A versatile and autonomous multi-agent system for web task execution with strategic exploration",
+      "authors": "Zhang, Y.; Ma, Z.; Ma, Y.; Han, Z.; Wu, Y.; and Tresp, V",
+      "year": 2025,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence, volume 39, 23378–23386",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhang, Y.; Ma, Z.; Ma, Y.; Han, Z.; Wu, Y.; and Tresp, V.\n2025c. Webpilot: A versatile and autonomous multi-agent\nsystem for web task execution with strategic exploration. In\nProceedings of the AAAI Conference on Artificial Intelligence,\nvolume 39, 23378–23386."
+      },
+      "id": "p132-ref-53",
+      "role": "cited",
+      "label": "Webpilot",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "DriveDreamer-2: LLM-Enhanced World Models for Diverse Driving Video Generation",
+      "authors": "Zhao, G.; Wang, X.; Zhu, Z.; Chen, X.; Huang, G.; Bao, X.; and Wang, X",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.06845",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhao, G.; Wang, X.; Zhu, Z.; Chen, X.; Huang, G.; Bao, X.;\nand Wang, X. 2024. DriveDreamer-2: LLM-Enhanced World\nModels for Diverse Driving Video Generation. arXiv preprint\narXiv:2403.06845."
+      },
+      "id": "p132-ref-54",
+      "role": "cited",
+      "label": "DriveDreamer-2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Open-Sora: Democratizing Efficient Video Production for All",
+      "authors": "Zheng, Z.; Peng, X.; Yang, T.; Shen, C.; Li, S.; Liu, H.; Zhou, Y.; Li, T.; and You, Y",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zheng, Z.; Peng, X.; Yang, T.; Shen, C.; Li, S.; Liu, H.; Zhou,\nY.; Li, T.; and You, Y. 2024. Open-Sora: Democratizing\nEfficient Video Production for All."
+      },
+      "id": "p132-ref-55",
+      "role": "cited",
+      "label": "Open-Sora",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 55,
+    "includedReferences": 55,
+    "noteZh": "参考文献区检测到55条，纳入55条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

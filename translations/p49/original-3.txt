@@ -1,0 +1,129 @@
+(     ,     ,     )
+Multi-view images
+Backbone
+FPN
+Multi-scale features
+agent
+Temporal Interaction 
+Module
+Collaborative 
+Interaction Module
+Task Deformable 
+Attention Module
+Collaborative Attention Mask
+map
+plan
+agent
+map
+plan
+Unified Decoder Layer
+agent
+map
+plan
+agent (w/ motion)
+map
+task
+ query
+temporal task query
+task
+anchor
+updated
+task  query
+box
+ployline
+ployline
+multi-granularity 
+planning query
+Alignment
+Fusion Module
+Detection Head
+Map Head
+× L
+Temporal waypoints
+Spatial waypoints
+reg heads
+cls heads
+topk
+control
+ego car
+agent
+Driving-style waypoints
+outputs
+Driving-style planning query
+Spatial planning query
+Temporal planning query
+updated multi-granularity
+ planning query
+Planning Head
+(      ,       )
+Figure 3. The overall framework of HiP-AD. It comprises a Backbone with FPN for image feature extraction, a Uniﬁed Decoder for
+iterative query reﬁnement, and various Heads for multi-task prediction. The inputs of the Uniﬁed Decoder are task anchors and queries
+(agent, map, and planning), where planning query consists of multi-granularity waypoints representations. Within each decoder layer, the
+task queries ﬁrst interact with temporal query separately, then collaboratively with each other, and ﬁnally engage the image features in an
+iterative manner. Last, the updated task queries are sent to the corresponding heads for perception, prediction, and planning. The planning
+results including various waypoints with different granularity for precise action control.
+2. Related Work
+2.1. Dynamic and Static Perception
+Dynamic object detection can be broadly categorized into
+BEV-based methods and sparse query-based methods. The
+BEV-based methods [17, 26, 27, 39] detect objects by con-
+structing bird’s-eye view (BEV) features, either by ﬂattening
+voxel features with estimated depth or by injecting perspec-
+tive features into BEV grids. In contrast, sparse query-based
+methods [32, 35, 52, 53] directly compute detection results
+through techniques such as geometric embedding and an-
+chor projection with deformable attention, reducing the need
+for extensive construction of BEV features and leading to a
+more efﬁcient detection process.
+Static map element detection tasks are dominated by BEV
+representation methods. Rasterized-based methods [25] pre-
+dict static elements through techniques such as segmentation
+and lane detection, followed by a post-processing step. In
+contrast, vectorized representation methods [30, 36] directly
+model vectorized instances without post-processing, leading
+to improved efﬁciency and higher performance. Building on
+this paradigm, advancements such as long-sequence tempo-
+ral fusion [56] and multi-points scatter strategies [37] further
+enhance the robustness of static element detection.
+2.2. Motion Prediction and Planning
+Motion prediction methods predict vehicle trajectories from
+LiDAR points or rendered HD maps. For example, Intent-
+Net [3] develops a one-stage detector and forecaster with 3D
+point clouds and dynamic maps. VectorNet [14] proposes an
+efﬁcient graph neural network for predicting the behaviors
+of multiple agents. PnPNet [29] develops a multi-object
+tracker that simultaneously performs perception and motion
+forecasting, leveraging rich temporal context for enhanced
+performance. ViP3D [15] proposes a fully differentiable
+vision-based trajectory prediction approach.
+Traditional planning has often been treated as an inde-
+pendent task, relying on the outputs from perception and
+prediction modules. Early works utilize rule-based plan-
+ners [1, 11, 51] or optimization-based methods [13, 47, 60]
+for planning.
+In contrast, learning-based methods have
+gained prominence, offering new paradigms for planning
+tasks. Some works [8, 9, 41, 42] directly predict planning
+trajectories or control signals without intermediate results,
+while other methods [10, 44] optimize planning by utilizing
+outputs of perception and prediction for great interpretability.
+Additionally, reinforcement learning [4, 5, 24, 50] has shown
+signiﬁcant promise in autonomous driving.
+2.3. End-to-end Autonomous Driving
+Different from the traditional standalone or multi-task
+paradigm [11, 40, 51], End-to-End autonomous driving
+methods alleviate potential cumulative errors by applying a
+uniﬁed pipeline that integrates perception, prediction, and
+planning tasks. For example, UniAD [16] pioneeringly in-
+tegrates various tasks into a single model. VAD [6, 23]
+simpliﬁes the scene representation to vectorized elements,
+enhancing both efﬁciency and robustness. PPAD [7] formu-
+lates a hierarchical dynamic key object attention to model
+the interactions in an interleaving and autoregressive manner.
+Instead of constructing dense BEV features, SparseAD [58]
+and SparseDrive [49] utilize a sparse query-based framework,
+achieving greater efﬁciency and more accurate results. Based
+on this manner, DiFSD [48] iteratively reﬁnes the ego trajec-
+tory from coarse-to-ﬁne through geometric information. In
+contrast to the sequential scheme, Para-Drive [54] employs
+25607

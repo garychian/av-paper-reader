@@ -1,0 +1,801 @@
+{
+  "paperId": "p35",
+  "title": "Perceiving the Near, Reasoning the Distant: Coherent Long-Horizon Trajectory Prediction for Autonomous Driving",
+  "titleZh": "感知近处、推理远处：自动驾驶中连贯的长时域轨迹预测",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p35",
+      "role": "center",
+      "label": "Perceiving the Near, Reasoning the Distant",
+      "title": "Perceiving the Near, Reasoning the Distant: Coherent Long-Horizon Trajectory Prediction for Autonomous Driving",
+      "authors": "Hua Hu, Zikang Zhou, Qian Zhou, Zihao Wen, Junjie Hu, Xinhong Chen, Zhengmin Jiang, Yung-Hui Li, Jianping Wang",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p35",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Perceiving the Near, Reasoning the Distant:\nCoherent Long-Horizon Trajectory Prediction for Autonomous Driving\nHua Hu1\nZikang Zhou1\nQian Zhou1\nZihao Wen1\nJunjie Hu2\nXinhong Chen1\nZhengmin Jiang1\nYung-Hui Li3\nJianping Wang1\n1City University of Hong Kong\n2Information Technology R&D Innovation Center of Peking University\n3Hon Hai Research Institute\n{huahu3-c, zikanzhou2-c, zihaowen2-c}@my.cityu.edu.hk\n{qian.zhou, xinhong.chen, zhengmin.jiang, jianwang}@cityu.edu.hk\njjhu@aiit.org.cn\nyunghui.li@foxconn.com\nAbstract\nReliable long-horizon trajectory prediction requires both\nhigh positional accuracy and physically plausible tempo-\nral motion consistency.\nHowever, existing methods suf-\nfer from two fundamental limitations. First, they overlook\nthe inherent difference in prediction logic: near-future tra-\njectories are primarily governed by historical dynamics,\nwhereas distant-future behaviors are driven by high-level\nsemantic context. Yet, most methods employ a unified de-\ncoding pathway that blurs the temporal distinction. Sec-\nond, although the near future is relatively easier to predict,\nexisting methods lack mechanisms for coherent trajectory\npropagation across time horizons, often resulting in kine-\nmatically implausible predictions with inconsistent heading\nevolution and degraded long-horizon performance. To ad-\ndress these challenges, we propose NDPNet, a dual-stage\narchitecture that decouples near- and distant-horizon mod-\neling into specialized pathways, with a dedicated transition\nmodule ensuring smooth temporal bridging. Furthermore,\nwe introduce a novel motion-aware coherence loss that ex-\nplicitly embeds kinematic priors to enforce trajectory con-\nsistency. Extensive experiments show that NDPNet achieves\nSOTA performance on Argoverse 2 and WOMD. Notably, on\nWOMD, it ranks 1st in both minFDE6 and minADE6 across\nall standard horizons (3s, 5s, 8s) without ensemble learn-\ning or NMS post-processing, and is the first to achieve sub-\n1.75 minFDE6 for 8s prediction, surpassing prior meth-\nods by a large margin.\nCode is available at https:\n//github.com/HuaHu-yizhou/NDPNet.git.\n1. Introduction\nThe safety-critical operation of autonomous driving sys-\ntems hinges on reliable long-horizon trajectory prediction\nFigure 1. Comparison of different prediction pipelines. (a) One-\nshot prediction generates the whole trajectory all at once. (b) it-\nerative prediction generates the trajectory patch-by-patch. (c) our\ndual-stage near-to-distant trajectory prediction framework.\nof surrounding agents (e.g., vehicles, pedestrians). Achiev-\ning such reliability requires both high positional accuracy,\nmeasured by displacement error, and trajectory coherence,\ncharacterized by smooth and physically plausible evolu-\ntion of heading. Although recent learning-based methods\nhave achieved significant progress through vectorized scene\nrepresentations [4, 10] and advanced multi-agent model-\ning [29, 40, 41], existing approaches still struggle to satisfy\nboth requirements simultaneously over extended horizons\n(6–8s), due to two unresolved limitations that critically un-\ndermine the reliability of the autonomy pipeline.\nFirst, a core contradiction arises from the differing dy-\nnamical regimes governing near- and distant-future mo-\ntion. Near-horizon predictions (0–3s) are largely governed\nby motion inertia and thus amenable to accurate forecast-\ning based on historical dynamics.\nIn contrast, distant-\nThis CVPR paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n24875\n"
+      }
+    },
+    {
+      "id": "p35-ref1",
+      "role": "cited",
+      "group": "tools",
+      "label": "End-toend object detection with transfor",
+      "title": "End-toend object detection with transformers",
+      "authors": "Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas Usunier, Alexander Kirillov, and Sergey Zagoruyko",
+      "year": 2020,
+      "venue": "In European Conference on Computer Vision, 2020",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas\nUsunier, Alexander Kirillov, and Sergey Zagoruyko. End-to-\nend object detection with transformers. In European Confer-\nence on Computer Vision, 2020. iv"
+      }
+    },
+    {
+      "id": "p35-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multipath: Multiple probabilistic anchor",
+      "title": "Multipath: Multiple probabilistic anchor trajectory hypotheses for behavior prediction",
+      "authors": "Yuning Chai, Benjamin Sapp, Mayank Bansal, and Dragomir Anguelov",
+      "year": 2020,
+      "venue": "In Proceedings of the Conference on Robot Learning, 2020",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuning Chai, Benjamin Sapp, Mayank Bansal, and Dragomir\nAnguelov. Multipath: Multiple probabilistic anchor trajec-\ntory hypotheses for behavior prediction. In Proceedings of\nthe Conference on Robot Learning, 2020. ii"
+      }
+    },
+    {
+      "id": "p35-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Scept: Scene-consistent, policy-based tr",
+      "title": "Scept: Scene-consistent, policy-based trajectory predictions for planning",
+      "authors": "Yuxiao Chen, Boris Ivanovic, and Marco Pavone",
+      "year": 2022,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuxiao Chen, Boris Ivanovic, and Marco Pavone.\nScept:\nScene-consistent, policy-based trajectory predictions for\nplanning. In IEEE/CVF Conference on Computer Vision and\nPattern Recognition, 2022. ii"
+      }
+    },
+    {
+      "id": "p35-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gorela: Go relative for viewpoint-invari",
+      "title": "Gorela: Go relative for viewpoint-invariant motion forecasting",
+      "authors": "Alexander Cui, Sergio Casas, Kelvin Wong, Simon Suo, and Raquel Urtasun",
+      "year": 2023,
+      "venue": "In IEEE International Conference on Robotics and Automation, 2023",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexander Cui, Sergio Casas, Kelvin Wong, Simon Suo, and\nRaquel Urtasun. Gorela: Go relative for viewpoint-invariant\nmotion forecasting.\nIn IEEE International Conference on\nRobotics and Automation, 2023. i, vi"
+      }
+    },
+    {
+      "id": "p35-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multimodal trajectory predictions for au",
+      "title": "Multimodal trajectory predictions for autonomous driving using deep convolutional networks",
+      "authors": "Henggang Cui, Vladan Radosavljevic, Fang-Chieh Chou, Tsung-Han Lin, Thi Nguyen, Tzu-Kuo Huang, Jeff Schneider, and Nemanja Djuric",
+      "year": 2019,
+      "venue": "In IEEE International Conference on Robotics and Automation, 2019",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Henggang Cui, Vladan Radosavljevic, Fang-Chieh Chou,\nTsung-Han Lin, Thi Nguyen, Tzu-Kuo Huang, Jeff Schnei-\nder, and Nemanja Djuric. Multimodal trajectory predictions\nfor autonomous driving using deep convolutional networks.\nIn IEEE International Conference on Robotics and Automa-\ntion, 2019. ii, iii"
+      }
+    },
+    {
+      "id": "p35-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep kinematic models for kinematically ",
+      "title": "Deep kinematic models for kinematically feasible vehicle trajectory predictions",
+      "authors": "Henggang Cui, Thi Nguyen, Fang-Chieh Chou, Tsung-Han Lin, Jeff Schneider, David Bradley, and Nemanja Djuric",
+      "year": 2020,
+      "venue": "In IEEE International Conference on Robotics and Automation, 2020",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Henggang Cui, Thi Nguyen, Fang-Chieh Chou, Tsung-Han\nLin, Jeff Schneider, David Bradley, and Nemanja Djuric.\nDeep kinematic models for kinematically feasible vehicle\ntrajectory predictions. In IEEE International Conference on\nRobotics and Automation, 2020. iii"
+      }
+    },
+    {
+      "id": "p35-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Scaling motion forecasting models with e",
+      "title": "Scaling motion forecasting models with ensemble distillation",
+      "authors": "Scott Ettinger, Kratarth Goel, Avikalp Srivastava, and Rami Al-Rfou",
+      "year": 2024,
+      "venue": "In IEEE International Conference on Robotics and Automation, 2024",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Scott Ettinger, Kratarth Goel, Avikalp Srivastava, and Rami\nAl-Rfou. Scaling motion forecasting models with ensemble\ndistillation. In IEEE International Conference on Robotics\nand Automation, 2024. vii"
+      }
+    },
+    {
+      "id": "p35-ref8",
+      "role": "cited",
+      "group": "data",
+      "label": "Large scale interactive motion forecasti",
+      "title": "Large scale interactive motion forecasting for autonomous driving : The waymo open motion dataset",
+      "authors": "Scott M. Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Benjamin Sapp, C. Qi, Yin Zhou, Zoey Yang, Aurelien Chouard, Pei Sun, Jiquan Ngiam, Vijay Vasudevan, Alexander McCauley, Jonathon Shlens, and Drago Anguelov",
+      "year": 2021,
+      "venue": "In IEEE/CVF International Conference on Computer Vision, 2021",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Scott M. Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi\nLiu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Benjamin\nSapp, C. Qi, Yin Zhou, Zoey Yang, Aurelien Chouard, Pei\nSun, Jiquan Ngiam, Vijay Vasudevan, Alexander McCauley,\nJonathon Shlens, and Drago Anguelov. Large scale interac-\ntive motion forecasting for autonomous driving : The waymo\nopen motion dataset. In IEEE/CVF International Conference\non Computer Vision, 2021. ii"
+      }
+    },
+    {
+      "id": "p35-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Bidirectional agent-map interaction feat",
+      "title": "Bidirectional agent-map interaction feature learning leveraged by map-related tasks for trajectory prediction in autonomous driving",
+      "authors": "Bin Fan, Haifeng Yuan, Yinke Dong, Zhengyu Zhu, and Hongmin Liu",
+      "year": 2025,
+      "venue": "IEEE Transactions on Automation Science and Engineering, 22:10801–10813, 2025",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bin Fan, Haifeng Yuan, Yinke Dong, Zhengyu Zhu, and\nHongmin Liu. Bidirectional agent-map interaction feature\nlearning leveraged by map-related tasks for trajectory pre-\ndiction in autonomous driving. IEEE Transactions on Au-\ntomation Science and Engineering, 22:10801–10813, 2025.\nvi"
+      }
+    },
+    {
+      "id": "p35-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vectornet: Encoding hd maps and agent dy",
+      "title": "Vectornet: Encoding hd maps and agent dynamics from vectorized representation",
+      "authors": "Jiyang Gao, Chen Sun, Hang Zhao, Yi Shen, Dragomir Anguelov, Congcong Li, and Cordelia Schmid",
+      "year": 2020,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2020",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jiyang Gao, Chen Sun, Hang Zhao, Yi Shen, Dragomir\nAnguelov, Congcong Li, and Cordelia Schmid. Vectornet:\nEncoding hd maps and agent dynamics from vectorized rep-\nresentation. In IEEE/CVF Conference on Computer Vision\nand Pattern Recognition, 2020. i, iii"
+      }
+    },
+    {
+      "id": "p35-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Thomas: Trajectory heatmap output with l",
+      "title": "Thomas: Trajectory heatmap output with learned multi-agent sampling",
+      "authors": "Thomas Gilles, Stefano Sabatini, Dzmitry Tsishkou, Bogdan Stanciulescu, and Fabien Moutarde",
+      "year": 2022,
+      "venue": "In International Conference on Learning Representations, 2022",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Thomas Gilles, Stefano Sabatini, Dzmitry Tsishkou, Bog-\ndan Stanciulescu, and Fabien Moutarde. Thomas: Trajectory\nheatmap output with learned multi-agent sampling. In Inter-\nnational Conference on Learning Representations, 2022. vi"
+      }
+    },
+    {
+      "id": "p35-ref12",
+      "role": "cited",
+      "group": "tools",
+      "label": "Latent variable sequential set transform",
+      "title": "Latent variable sequential set transformers for joint multi-agent motion prediction",
+      "authors": "Roger Girgis, Florian Golemo, Felipe Codevilla, Martin Weiss, Jim Aldon D’Souza, Samira Ebrahimi Kahou, Felix Heide, and Christopher Joseph Pal",
+      "year": 2021,
+      "venue": "In International Conference on Learning Representations, 2021",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Roger Girgis, Florian Golemo, Felipe Codevilla, Martin\nWeiss, Jim Aldon D’Souza, Samira Ebrahimi Kahou, Felix\nHeide, and Christopher Joseph Pal. Latent variable sequen-\ntial set transformers for joint multi-agent motion prediction.\nIn International Conference on Learning Representations,\n2021. iv"
+      }
+    },
+    {
+      "id": "p35-ref13",
+      "role": "cited",
+      "group": "tools",
+      "label": "Gameformer: Game-theoretic modeling and ",
+      "title": "Gameformer: Game-theoretic modeling and learning of transformer-based interactive prediction and planning for autonomous driving",
+      "authors": "Zhiyu Huang, Haochen Liu, and Chen Lv",
+      "year": 2023,
+      "venue": "In IEEE/CVF International Conference on Computer Vision, 2023",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiyu Huang, Haochen Liu, and Chen Lv.\nGameformer:\nGame-theoretic modeling and learning of transformer-based\ninteractive prediction and planning for autonomous driving.\nIn IEEE/CVF International Conference on Computer Vision,\n2023. ii, iii"
+      }
+    },
+    {
+      "id": "p35-ref14",
+      "role": "cited",
+      "group": "tools",
+      "label": "Hdgt: Heterogeneous driving graph transf",
+      "title": "Hdgt: Heterogeneous driving graph transformer for multi-agent trajectory prediction via scene encoding",
+      "authors": "Xiaosong Jia, Peng Wu, Li Chen, Hongyang Li, Yu Sen Liu, and Junchi Yan",
+      "year": 2022,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 45:13860–13875, 2022",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xiaosong Jia, Peng Wu, Li Chen, Hongyang Li, Yu Sen Liu,\nand Junchi Yan. Hdgt: Heterogeneous driving graph trans-\nformer for multi-agent trajectory prediction via scene encod-\ning. IEEE Transactions on Pattern Analysis and Machine\nIntelligence, 45:13860–13875, 2022. vi, vii"
+      }
+    },
+    {
+      "id": "p35-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Kinematics-aware trajectory generation a",
+      "title": "Kinematics-aware trajectory generation and prediction with latent stochastic differential modeling",
+      "authors": "Ruochen Jiao, Yixuan Wang, Xiangguo Liu, Simon Sinong Zhan, Chao Huang, and Qi Zhu",
+      "year": 2024,
+      "venue": "In IEEE/RSJ International Conference on Intelligent Robots and Systems, 2024",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ruochen Jiao, Yixuan Wang, Xiangguo Liu, Simon Sinong\nZhan, Chao Huang, and Qi Zhu. Kinematics-aware trajec-\ntory generation and prediction with latent stochastic differ-\nential modeling. In IEEE/RSJ International Conference on\nIntelligent Robots and Systems, 2024. iii"
+      }
+    },
+    {
+      "id": "p35-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Desire: Distant future prediction in dyn",
+      "title": "Desire: Distant future prediction in dynamic scenes with interacting agents",
+      "authors": "Namhoon Lee, Wongun Choi, Paul Vernaza, Christopher B Choy, Philip HS Torr, and Manmohan Chandraker",
+      "year": 2017,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Namhoon Lee, Wongun Choi, Paul Vernaza, Christopher B\nChoy, Philip HS Torr, and Manmohan Chandraker. Desire:\nDistant future prediction in dynamic scenes with interacting\nagents. In IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 336–345, 2017. v"
+      }
+    },
+    {
+      "id": "p35-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Desire: Distant future prediction in dyn",
+      "title": "Desire: Distant future prediction in dynamic scenes with interacting agents",
+      "authors": "Namhoon Lee, Wongun Choi, Paul Vernaza, Christopher Bongsoo Choy, Philip H. S. Torr, and Manmohan Chandraker",
+      "year": 2017,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2017",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Namhoon Lee, Wongun Choi, Paul Vernaza, Christo-\npher Bongsoo Choy, Philip H. S. Torr, and Manmohan Chan-\ndraker. Desire: Distant future prediction in dynamic scenes\nwith interacting agents. In IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition, 2017. ii"
+      }
+    },
+    {
+      "id": "p35-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Stochastic multiple choice learning for ",
+      "title": "Stochastic multiple choice learning for training diverse deep ensembles",
+      "authors": "Stefan Lee, Senthil Purushwalkam Shiva Prakash, Michael Cogswell, Viresh Ranjan, David Crandall, and Dhruv Batra",
+      "year": 2016,
+      "venue": "Advances in Neural Information Processing Systems, 29, 2016",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Stefan Lee, Senthil Purushwalkam Shiva Prakash, Michael\nCogswell, Viresh Ranjan, David Crandall, and Dhruv Batra.\nStochastic multiple choice learning for training diverse deep\nensembles. Advances in Neural Information Processing Sys-\ntems, 29, 2016. v"
+      }
+    },
+    {
+      "id": "p35-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning lane graph representations for ",
+      "title": "Learning lane graph representations for motion forecasting",
+      "authors": "Ming Liang, Bin Yang, Rui Hu, Yun Chen, Renjie Liao, Song Feng, and Raquel Urtasun",
+      "year": 2020,
+      "venue": "In European Conference on Computer Vision, 2020",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ming Liang, Bin Yang, Rui Hu, Yun Chen, Renjie Liao, Song\nFeng, and Raquel Urtasun. Learning lane graph representa-\ntions for motion forecasting.\nIn European Conference on\nComputer Vision, 2020. iii"
+      }
+    },
+    {
+      "id": "p35-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Eda: Evolving and distinct anchors for m",
+      "title": "Eda: Evolving and distinct anchors for multimodal motion prediction",
+      "authors": "Longzhong Lin, Xuewu Lin, Tianwei Lin, Lichao Huang, Rong Xiong, and Yue Wang",
+      "year": 2024,
+      "venue": "In AAAI Conference on Artificial Intelligence, 2024",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Longzhong Lin, Xuewu Lin, Tianwei Lin, Lichao Huang,\nRong Xiong, and Yue Wang. Eda: Evolving and distinct an-\nchors for multimodal motion prediction. In AAAI Conference\non Artificial Intelligence, 2024. vii"
+      }
+    },
+    {
+      "id": "p35-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fast and furious: Real time end-to-end 3",
+      "title": "Fast and furious: Real time end-to-end 3d detection, tracking and motion forecasting with a single convolutional net",
+      "authors": "Wenjie Luo, Binh Yang, and Raquel Urtasun",
+      "year": 2018,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wenjie Luo, Binh Yang, and Raquel Urtasun. Fast and furi-\nous: Real time end-to-end 3d detection, tracking and motion\nforecasting with a single convolutional net. In IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\npages 3569–3577, 2018. iii"
+      }
+    },
+    {
+      "id": "p35-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fast and furious: Real time end-to-end 3",
+      "title": "Fast and furious: Real time end-to-end 3d detection, tracking and motion forecasting with a single convolutional net",
+      "authors": "Wenjie Luo, Binh Yang, and Raquel Urtasun",
+      "year": 2018,
+      "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2018",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wenjie Luo, Binh Yang, and Raquel Urtasun. Fast and furi-\nous: Real time end-to-end 3d detection, tracking and motion\nforecasting with a single convolutional net. IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, 2018.\niii"
+      }
+    },
+    {
+      "id": "p35-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep learning-based vehicle behavior pre",
+      "title": "Deep learning-based vehicle behavior prediction for autonomous driving applications: A review",
+      "authors": "Sajjad Mozaffari, Omar Y. Al-Jarrah, Mehrdad Dianati, Paul Jennings, and Alexandros Mouzakitis",
+      "year": 2022,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 23:33–47, 2022",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Sajjad Mozaffari, Omar Y. Al-Jarrah, Mehrdad Dianati, Paul\nJennings, and Alexandros Mouzakitis. Deep learning-based\nvehicle behavior prediction for autonomous driving applica-\ntions: A review. IEEE Transactions on Intelligent Trans-\nportation Systems, 23:33–47, 2022. iii"
+      }
+    },
+    {
+      "id": "p35-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Wayformer: Motion forecasting via simple",
+      "title": "Wayformer: Motion forecasting via simple & efficient attention networks",
+      "authors": "Nigamaa Nayakanti, Rami Al-Rfou, Aurick Zhou, Kratarth Goel, Khaled S. Refaat, and Benjamin Sapp",
+      "year": 2023,
+      "venue": "In IEEE International Conference on Robotics and Automation, 2023",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Nigamaa Nayakanti, Rami Al-Rfou, Aurick Zhou, Kratarth\nGoel, Khaled S. Refaat, and Benjamin Sapp. Wayformer:\nMotion forecasting via simple & efficient attention networks.\nIn IEEE International Conference on Robotics and Automa-\ntion, 2023. iv, vi, vii"
+      }
+    },
+    {
+      "id": "p35-ref25",
+      "role": "cited",
+      "group": "tools",
+      "label": "Scene transformer: A unified architectur",
+      "title": "Scene transformer: A unified architecture for predicting multiple agent trajectories",
+      "authors": "Jiquan Ngiam, Benjamin Caine, Vijay Vasudevan, Zhengdong Zhang, Hao-Tien Lewis Chiang, Jeffrey Ling, Rebecca Roelofs, Alex Bewley, Chenxi Liu, Ashish Venugopal, David Weiss, Ben Sapp, Zhifeng Chen, and Jonathon Shlens",
+      "year": 2022,
+      "venue": "In International Conference on Learning Representations, 2022",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiquan Ngiam, Benjamin Caine, Vijay Vasudevan, Zheng-\ndong Zhang, Hao-Tien Lewis Chiang, Jeffrey Ling, Rebecca\nRoelofs, Alex Bewley, Chenxi Liu, Ashish Venugopal, David\nWeiss, Ben Sapp, Zhifeng Chen, and Jonathon Shlens. Scene\ntransformer: A unified architecture for predicting multiple\nagent trajectories. In International Conference on Learning\nRepresentations, 2022. ii, vi, vii"
+      }
+    },
+    {
+      "id": "p35-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sophie: An attentive gan for predicting ",
+      "title": "Sophie: An attentive gan for predicting paths compliant to social and physical constraints",
+      "authors": "Amir Sadeghian, Vineet Kosaraju, Ali Sadeghian, Noriaki Hirose, Hamid Rezatofighi, and Silvio Savarese",
+      "year": 2019,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2019",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Amir Sadeghian, Vineet Kosaraju, Ali Sadeghian, Noriaki\nHirose, Hamid Rezatofighi, and Silvio Savarese.\nSophie:\nAn attentive gan for predicting paths compliant to social and\nphysical constraints. In IEEE/CVF Conference on Computer\nVision and Pattern Recognition, 2019. iii"
+      }
+    },
+    {
+      "id": "p35-ref27",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Motionlm: Multi-agent motion forecasting",
+      "title": "Motionlm: Multi-agent motion forecasting as language modeling",
+      "authors": "Ari Seff, Brian Cera, Dian Chen, Mason Ng, Aurick Zhou, Nigamaa Nayakanti, Khaled S. Refaat, Rami Al-Rfou, and Benjamin Sapp",
+      "year": 2023,
+      "venue": "In IEEE/CVF International Conference on Computer Vision, 2023",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ari Seff, Brian Cera, Dian Chen, Mason Ng, Aurick Zhou,\nNigamaa Nayakanti, Khaled S. Refaat, Rami Al-Rfou, and\nBenjamin Sapp. Motionlm: Multi-agent motion forecasting\nas language modeling. In IEEE/CVF International Confer-\nence on Computer Vision, 2023. iii"
+      }
+    },
+    {
+      "id": "p35-ref28",
+      "role": "cited",
+      "group": "tools",
+      "label": "Motion transformer with global intention",
+      "title": "Motion transformer with global intention localization and local movement refinement",
+      "authors": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele",
+      "year": 2022,
+      "venue": "In Advances in Neural Information Processing Systems, 2022",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele.\nMotion transformer with global intention localization and lo-\ncal movement refinement. In Advances in Neural Informa-\ntion Processing Systems, 2022. v, vi, vii"
+      }
+    },
+    {
+      "id": "p35-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mtr++: Multi-agent motion prediction wit",
+      "title": "Mtr++: Multi-agent motion prediction with symmetric scene modeling and guided intention querying",
+      "authors": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 46:3955– 3971, 2024",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele.\nMtr++: Multi-agent motion prediction with symmetric scene\nmodeling and guided intention querying. IEEE Transactions\non Pattern Analysis and Machine Intelligence, 46:3955–\n3971, 2024. i, v, vi, vii"
+      }
+    },
+    {
+      "id": "p35-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rmp-yolo: A robust motion predictor for ",
+      "title": "Rmp-yolo: A robust motion predictor for partially observable scenarios even if you only look once",
+      "authors": "Jiawei Sun, Jiahui Li, Tingchen Liu, Chengran Yuan, Shuo Sun, Zefan Huang, Anthony Wong, Keng Peng Tee, and Marcelo H Ang",
+      "year": 2025,
+      "venue": "In IEEE International Conference on Robotics and Automation",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiawei Sun, Jiahui Li, Tingchen Liu, Chengran Yuan, Shuo\nSun, Zefan Huang, Anthony Wong, Keng Peng Tee, and\nMarcelo H Ang. Rmp-yolo: A robust motion predictor for\npartially observable scenarios even if you only look once. In\nIEEE International Conference on Robotics and Automation,\npages 1024–1031, 2025. vii"
+      }
+    },
+    {
+      "id": "p35-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fourier features let networks learn high",
+      "title": "Fourier features let networks learn high frequency functions in low dimensional domains",
+      "authors": "Matthew Tancik, Pratul Srinivasan, Ben Mildenhall, Sara Fridovich-Keil, Nithin Raghavan, Utkarsh Singhal, Ravi Ramamoorthi, Jonathan Barron, and Ren Ng",
+      "year": 2020,
+      "venue": "In Advances in Neural Information Processing Systems, 2020",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Matthew Tancik, Pratul Srinivasan, Ben Mildenhall, Sara\nFridovich-Keil, Nithin Raghavan, Utkarsh Singhal, Ravi Ra-\nmamoorthi, Jonathan Barron, and Ren Ng. Fourier features\nlet networks learn high frequency functions in low dimen-\nsional domains. In Advances in Neural Information Process-\ning Systems, 2020. iii"
+      }
+    },
+    {
+      "id": "p35-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multiple futures prediction",
+      "title": "Multiple futures prediction",
+      "authors": "Yichuan Tang and Ruslan Salakhutdinov",
+      "year": 2019,
+      "venue": "In Advances in Neural Information Processing Systems, 2019",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yichuan Tang and Ruslan Salakhutdinov. Multiple futures\nprediction. In Advances in Neural Information Processing\nSystems, 2019. iii"
+      }
+    },
+    {
+      "id": "p35-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multipath++: Efficient information fusio",
+      "title": "Multipath++: Efficient information fusion and trajectory aggregation for behavior prediction",
+      "authors": "Balakrishnan Varadarajan, Ahmed Hefny, Avikalp Srivastava, Khaled S Refaat, Nigamaa Nayakanti, Andre Cornman, Kan Chen, Bertrand Douillard, Chi Pang Lam, Dragomir Anguelov, et al",
+      "year": 2022,
+      "venue": "In IEEE International Conference on Robotics and Automation, 2022",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Balakrishnan Varadarajan, Ahmed Hefny, Avikalp Srivas-\ntava, Khaled S Refaat, Nigamaa Nayakanti, Andre Cornman,\nKan Chen, Bertrand Douillard, Chi Pang Lam, Dragomir\nAnguelov, et al.\nMultipath++: Efficient information fu-\nsion and trajectory aggregation for behavior prediction. In\nIEEE International Conference on Robotics and Automation,\n2022. ii, iii, vi"
+      }
+    },
+    {
+      "id": "p35-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Ganet: Goal area network for motion fore",
+      "title": "Ganet: Goal area network for motion forecasting",
+      "authors": "Mingkun Wang, Xinge Zhu, Changqian Yu, Wei Li, Yuexin Ma, Ruochun Jin, Xiaoguang Ren, Dongchun Ren, Mingxu Wang, and Wenjing Yang",
+      "year": 2023,
+      "venue": "In IEEE International Conference on Robotics and Automation, 2023",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Mingkun Wang, Xinge Zhu, Changqian Yu, Wei Li, Yuexin\nMa, Ruochun Jin, Xiaoguang Ren, Dongchun Ren, Mingxu\nWang, and Wenjing Yang. Ganet: Goal area network for\nmotion forecasting.\nIn IEEE International Conference on\nRobotics and Automation, 2023. vi"
+      }
+    },
+    {
+      "id": "p35-ref35",
+      "role": "cited",
+      "group": "data",
+      "label": "Argoverse 2: Next generation datasets fo",
+      "title": "Argoverse 2: Next generation datasets for self-driving perception and forecasting",
+      "authors": "Benjamin Wilson, William Qi, Tanmay Agarwal, John Lambert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Ratnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes, Deva Ramanan, Peter Carr, and James Hays",
+      "year": 2021,
+      "venue": "In Advances in Neural Information Processing Systems, 2021",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Benjamin Wilson, William Qi, Tanmay Agarwal, John Lam-\nbert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Rat-\nnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes,\nDeva Ramanan, Peter Carr, and James Hays. Argoverse 2:\nNext generation datasets for self-driving perception and fore-\ncasting. In Advances in Neural Information Processing Sys-\ntems, 2021. ii, vi"
+      }
+    },
+    {
+      "id": "p35-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Intention-aware long horizon trajectory ",
+      "title": "Intention-aware long horizon trajectory prediction of surrounding vehicles using dual lstm networks",
+      "authors": "Long Xin, Pin Wang, Ching-Yao Chan, Jianyu Chen, Shengbo Eben Li, and Bo Cheng",
+      "year": 2018,
+      "venue": "In International Conference on Intelligent Transportation Systems",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Long Xin, Pin Wang, Ching-Yao Chan, Jianyu Chen,\nShengbo Eben Li, and Bo Cheng. Intention-aware long hori-\nzon trajectory prediction of surrounding vehicles using dual\nlstm networks. In International Conference on Intelligent\nTransportation Systems, pages 1441–1446, 2018. iii"
+      }
+    },
+    {
+      "id": "p35-ref37",
+      "role": "cited",
+      "group": "tools",
+      "label": "Agentformer: Agent-aware transformers fo",
+      "title": "Agentformer: Agent-aware transformers for socio-temporal multi-agent forecasting",
+      "authors": "Ye Yuan, Xinshuo Weng, Yanglan Ou, and Kris Kitani",
+      "year": 2021,
+      "venue": "In IEEE/CVF International Conference on Computer Vision, 2021",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ye Yuan, Xinshuo Weng, Yanglan Ou, and Kris Kitani.\nAgentformer: Agent-aware transformers for socio-temporal\nmulti-agent forecasting. In IEEE/CVF International Confer-\nence on Computer Vision, 2021. iii"
+      }
+    },
+    {
+      "id": "p35-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Demo: Decoupling motion forecasting into",
+      "title": "Demo: Decoupling motion forecasting into directional intentions and dynamic states",
+      "authors": "Bozhou Zhang, Nan Song, and Li Zhang",
+      "year": 2024,
+      "venue": "In Advances in Neural Information Processing Systems, 2024",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Bozhou Zhang, Nan Song, and Li Zhang. Demo: Decou-\npling motion forecasting into directional intentions and dy-\nnamic states. In Advances in Neural Information Processing\nSystems, 2024. vi"
+      }
+    },
+    {
+      "id": "p35-ref39",
+      "role": "cited",
+      "group": "tools",
+      "label": "Real-time motion prediction via heteroge",
+      "title": "Real-time motion prediction via heterogeneous polyline transformer with relative pose encoding",
+      "authors": "Zhejun Zhang, Alexander Liniger, Christos Sakaridis, Fisher Yu, and Luc V Gool",
+      "year": 2023,
+      "venue": "In Advances in Neural Information Processing Systems, 2023",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhejun Zhang, Alexander Liniger, Christos Sakaridis, Fisher\nYu, and Luc V Gool. Real-time motion prediction via hetero-\ngeneous polyline transformer with relative pose encoding. In\nAdvances in Neural Information Processing Systems, 2023.\nvi, vii"
+      }
+    },
+    {
+      "id": "p35-ref40",
+      "role": "cited",
+      "group": "tools",
+      "label": "Hivt: Hierarchical vector transformer fo",
+      "title": "Hivt: Hierarchical vector transformer for multi-agent motion prediction",
+      "authors": "Zikang Zhou, Luyao Ye, Jianping Wang, Kui Wu, and Kejie Lu",
+      "year": 2022,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2022",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zikang Zhou, Luyao Ye, Jianping Wang, Kui Wu, and Kejie\nLu. Hivt: Hierarchical vector transformer for multi-agent\nmotion prediction. In IEEE/CVF Conference on Computer\nVision and Pattern Recognition, 2022. i, ii, iii, v, vi, vii"
+      }
+    },
+    {
+      "id": "p35-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "Query-centric trajectory prediction",
+      "title": "Query-centric trajectory prediction",
+      "authors": "Zikang Zhou, Jianping Wang, Yung-Hui Li, and Yu-Kai Huang",
+      "year": 2023,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2023",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zikang Zhou, Jianping Wang, Yung-Hui Li, and Yu-Kai\nHuang. Query-centric trajectory prediction. In IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\n2023. i, iii, iv, v, vi, vii"
+      }
+    },
+    {
+      "id": "p35-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Qcnext: A next-generation framework for ",
+      "title": "Qcnext: A next-generation framework for joint multi-agent trajectory prediction",
+      "authors": "Zikang Zhou, Zihao Wen, Jianping Wang, Yung-Hui Li, and Yu-Kai Huang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2306.10508",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zikang Zhou, Zihao Wen, Jianping Wang, Yung-Hui Li,\nand Yu-Kai Huang. Qcnext: A next-generation framework\nfor joint multi-agent trajectory prediction.\narXiv preprint\narXiv:2306.10508, 2023. iv"
+      }
+    },
+    {
+      "id": "p35-ref43",
+      "role": "cited",
+      "group": "methods",
+      "label": "Modeseq: Taming sparse multimodal motion",
+      "title": "Modeseq: Taming sparse multimodal motion prediction with sequential mode modeling",
+      "authors": "Zikang Zhou, Hengjian Zhou, Haibo Hu, Zihao Wen, Jianping Wang, Yung-Hui Li, and Yu-Kai Huang",
+      "year": 2025,
+      "venue": "In IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zikang Zhou, Hengjian Zhou, Haibo Hu, Zihao Wen, Jian-\nping Wang, Yung-Hui Li, and Yu-Kai Huang.\nModeseq:\nTaming sparse multimodal motion prediction with sequen-\ntial mode modeling. In IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 1612–1621, 2025. vii"
+      }
+    },
+    {
+      "id": "p35-ref44",
+      "role": "cited",
+      "group": "methods",
+      "label": "A recurrent neural network solution for ",
+      "title": "A recurrent neural network solution for predicting driver intention at unsignalized intersections",
+      "authors": "Alex Zyner, Stewart Worrall, and Eduardo Mario Nebot",
+      "year": 2018,
+      "venue": "IEEE Robotics and Automation Letters, 3:1759–1764, 2018",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Alex Zyner, Stewart Worrall, and Eduardo Mario Nebot. A\nrecurrent neural network solution for predicting driver inten-\ntion at unsignalized intersections. IEEE Robotics and Au-\ntomation Letters, 3:1759–1764, 2018. iii"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入44/44条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 44,
+    "includedReferences": 44
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

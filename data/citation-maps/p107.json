@@ -1,0 +1,1347 @@
+{
+  "paperId": "p107",
+  "title": "Drive Like Humans, Plan Like Machines: An Explicit Sense and Safety Aware Autonomous Driving Framework",
+  "titleZh": "像人一样感知、像机器一样规划：显式感知与安全意识的自动驾驶框架",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p107",
+      "role": "center",
+      "label": "Drive Like Humans, Plan Like Machines",
+      "title": "Drive Like Humans, Plan Like Machines: An Explicit Sense and Safety Aware Autonomous Driving Framework",
+      "authors": "Xia Wang, Ziyan An, Yuhang Zhang, Meiyi Ma, Daniel B. Work, Jonathan Sprinkle",
+      "year": 2026,
+      "venue": "CVPR 2026 Workshop (AUTOPILOT)",
+      "libraryId": "p107",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Drive Like Humans, Plan Like Machines:\nAn Explicit Sense and Safety Aware Autonomous Driving Framework\nXia Wang\nZiyan An\nYuhang Zhang\nMeiyi Ma\nDaniel B. Work\nJonathan Sprinkle\nVanderbilt University, Nashville, TN, USA\n{xia.wang, ziyan.an, yuhang.zhang.1, meiyi.ma, dan.work, jonathan.sprinkle}@vanderbilt.edu\nAbstract\nHumans master driving after only a few trials by blend-\ning two complementary faculties: physical common sense,\nthe intuitive grasp of which objects and motions matter\nin a glance; and safety, comfort awareness, the embod-\nied sense of speed, curvature, and smoothness that guides\ncontinuous control.\nModern end-to-end (E2E) planners\nlearn such priors only implicitly from data, leaving them\nfragile under distribution shifts and long-tail events. We\nintroduce NeoAD, an explicit-sense autonomous driving\nframework that internalizes human-like intuition and safety\nawareness as first-class, auditable planning tokens. At the\nsame time, autonomous systems possess representational\nadvantages that humans do not, most notably the Bird’s-\nEye-View (BEV) representation, which provides a global,\ntop-down spatial context ideal for planning. NeoAD inte-\ngrates human-inspired inductive priors with machine-level\ncomputational advantages to achieve safe, robust, and in-\nterpretable autonomous planning. NeoAD exhibits strong\nscaling efficiency with low-resolution BEV inputs, achiev-\ning an average L2 error of 0.12, representing a 5–6× im-\nprovement over existing baselines. With higher-resolution\nBEV features, the collision rate approaches zero, estab-\nlishing state-of-the-art performance in open-loop evalua-\ntion on nuScenes while approaching the expert upper bound\nin closed-loop test.\nThe code is available at https:\n//github.com/Summer72Wang/NeoAD.\n1. Introduction\nHumans acquire driving proficiency remarkably quickly.\nAfter only a few trials, a novice driver can already execute\nbasic maneuvers and refine them through experience. Two\ncomplementary capabilities make this efficiency possible.\nThe first is physical common sense, the intuitive ability to\ninstantly recognize which objects deserve attention, antici-\npate their potential motions, and sketch a rough movement\nplan with just a glance. The second is safety and comfort\nPhysical Common \nSense\nEmbodied Safety \n& Comfort Sense\nAn intuitive understand \nof which obj & motion \nmatter at a glance\nWe name our system NeoAD, \ninspired by Neo from The Matrix, \nsymbolizing awakening—an \nautonomous driving framework \nthat sees beyond machine.\nAn embodied experience \nof speed, curvature, and \nsmoothness\nMachine’s version of \nphysical common sense\nNeoAD uses a large-model \nreasoning module to mimic \nhuman physical common sense, \nhighlighting salient agents as \nattention-object tokens to capture \na human-like focus of attention.\nNeoAD uses a robustness map \nto mimic human safety and \ncomfort sense, encoding spatial \ncues of risk, smoothness, and \nenvironmental uncertainty to \nguide trajectory planning.\nMachine’s version of \nsafety & comfort sense\nFigure 1. Conceptual overview of NeoAD. NeoAD bridges hu-\nman intuition and machine reasoning: it mimics physical common\nsense via large-model reasoning that highlights salient agents, and\nsafety, comfort sense via a robustness map encoding spatial cues\nof risk, smoothness, and uncertainty.\nawareness, an embodied sense of speed, curvature, and jerk\nthat enables humans to perceive whether a maneuver feels\nsmooth, stable, or risky even before explicit reasoning oc-\ncurs. Together, these mechanisms allow humans to drive\neffectively under uncertainty, generalize across unseen con-\nditions, and recover gracefully from surprises.\nModern E2E planners aspire to learn these priors di-\nrectly from data by mapping perception inputs to control\nactions. Although powerful, such purely data-driven mod-\nels encode common-sense and safety priors only implicitly,\nburied within high-dimensional parameters.\nAs a result,\nthey often lack robustness in long-tail scenarios, demand\nlarge-scale supervision, and offer little interpretability when\nfailures occur. Recent work has shown that distilling knowl-\nedge from large models can reduce long-tail errors [21].\nHowever, most prior efforts inject such knowledge only as\nlatent alignment signals, not as explicit planning variables\nthat the controller honors in an audible and interpretable\nway. Consequently, the planner remains a black box with\nrespect to what it attends to and why it deems a trajec-\ntory safe. We argue that an autonomous driving (AD) plan-\nner should internalize common sense and safety awareness\nas explicit, auditable representations that directly condition\nThis CVPR Workshop paper is the Open Access version, provided by the Computer Vision\nFoundation. Except for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n695\n"
+      }
+    },
+    {
+      "id": "p107-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "Semantic probabilistic layers for neuro-",
+      "title": "Semantic probabilistic layers for neuro-symbolic learning",
+      "authors": "Kareem Ahmed, Stefano Teso, Kai-Wei Chang, Guy Van den Broeck, and Antonio Vergari",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:29944–29959",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kareem Ahmed, Stefano Teso, Kai-Wei Chang, Guy Van den\nBroeck, and Antonio Vergari. Semantic probabilistic layers\nfor neuro-symbolic learning. Advances in Neural Informa-\ntion Processing Systems, 35:29944–29959, 2022. 2"
+      }
+    },
+    {
+      "id": "p107-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Runtime monitoring of accidents in drivi",
+      "title": "Runtime monitoring of accidents in driving recordings with multi-type logic in empirical models",
+      "authors": "Ziyan An, Xia Wang, Taylor T. Johnson, Jonathan Sprinkle, and Meiyi Ma",
+      "year": 2023,
+      "venue": "In International Conference on Runtime Verification",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ziyan An, Xia Wang, Taylor T. Johnson, Jonathan Sprinkle,\nand Meiyi Ma. Runtime monitoring of accidents in driving\nrecordings with multi-type logic in empirical models. In In-\nternational Conference on Runtime Verification, pages 376–\n388. Springer, 2023. 2"
+      }
+    },
+    {
+      "id": "p107-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Combining llms with logic-based framewor",
+      "title": "Combining llms with logic-based framework to explain mcts",
+      "authors": "Ziyan An, Xia Wang, Hendrik Baier, Zirong Chen, Abhishek Dubey, Taylor T Johnson, Jonathan Sprinkle, Ayan Mukhopadhyay, and Meiyi Ma",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.00610",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ziyan An, Xia Wang, Hendrik Baier, Zirong Chen, Ab-\nhishek Dubey, Taylor T Johnson, Jonathan Sprinkle, Ayan\nMukhopadhyay, and Meiyi Ma.\nCombining llms with\nlogic-based framework to explain mcts.\narXiv preprint\narXiv:2505.00610, 2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cosmos-reason1: From physical common sen",
+      "title": "Cosmos-reason1: From physical common sense to embodied reasoning",
+      "authors": "Alisson Azzolini, Junjie Bai, Hannah Brandon, Jiaxin Cao, Prithvijit Chattopadhyay, Huayu Chen, Jinju Chu, Yin Cui, Jenna Diamond, Yifan Ding, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.15558",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alisson Azzolini, Junjie Bai, Hannah Brandon, Jiaxin Cao,\nPrithvijit Chattopadhyay, Huayu Chen, Jinju Chu, Yin Cui,\nJenna Diamond, Yifan Ding, et al. Cosmos-reason1: From\nphysical common sense to embodied reasoning.\narXiv\npreprint arXiv:2503.15558, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p107-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Chauffeurnet: Learning to drive by imita",
+      "title": "Chauffeurnet: Learning to drive by imitating the best and synthesizing the worst",
+      "authors": "Mayank Bansal, Alex Krizhevsky, and Abhijit Ogale",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1812.03079",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Mayank Bansal, Alex Krizhevsky, and Abhijit Ogale. Chauf-\nfeurnet: Learning to drive by imitating the best and synthe-\nsizing the worst. arXiv preprint arXiv:1812.03079, 2018. 2"
+      }
+    },
+    {
+      "id": "p107-ref6",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes: A multimodal dataset for auton",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multi-\nmodal dataset for autonomous driving. In Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 11621–11631, 2020. 2, 3"
+      }
+    },
+    {
+      "id": "p107-ref7",
+      "role": "cited",
+      "group": "data",
+      "label": "nuplan: A closed-loop ml-based planning ",
+      "title": "nuplan: A closed-loop ml-based planning benchmark for autonomous vehicles",
+      "authors": "Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit Fong, Eric Wolff, Alex Lang, Luke Fletcher, Oscar Beijbom, and Sammy Omari",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.11810",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit\nFong, Eric Wolff, Alex Lang, Luke Fletcher, Oscar Beijbom,\nand Sammy Omari. nuplan: A closed-loop ml-based plan-\nning benchmark for autonomous vehicles.\narXiv preprint\narXiv:2106.11810, 2021. 5"
+      }
+    },
+    {
+      "id": "p107-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fastdrivevla: Efficient end-to-end drivi",
+      "title": "Fastdrivevla: Efficient end-to-end driving via plugand-play reconstruction-based token pruning",
+      "authors": "Jiajun Cao, Qizhe Zhang, Peidong Jia, Xuhui Zhao, Bo Lan, Xiaoan Zhang, Zhuo Li, Xiaobao Wei, Sixiang Chen, Liyun Li, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.23318",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jiajun Cao, Qizhe Zhang, Peidong Jia, Xuhui Zhao, Bo Lan,\nXiaoan Zhang, Zhuo Li, Xiaobao Wei, Sixiang Chen, Liyun\nLi, et al. Fastdrivevla: Efficient end-to-end driving via plug-\nand-play reconstruction-based token pruning. arXiv preprint\narXiv:2507.23318, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning from all vehicles",
+      "title": "Learning from all vehicles",
+      "authors": "Dian Chen and Philipp Kr¨ahenb¨uhl",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dian Chen and Philipp Kr¨ahenb¨uhl. Learning from all vehi-\ncles. In Proceedings of the IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition, pages 17222–17231,\n2022. 2"
+      }
+    },
+    {
+      "id": "p107-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning by cheating",
+      "title": "Learning by cheating",
+      "authors": "Dian Chen, Brady Zhou, Vladlen Koltun, and Philipp Kr¨ahenb¨uhl",
+      "year": 2020,
+      "venue": "In Conference on robot learning",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dian Chen, Brady Zhou, Vladlen Koltun, and Philipp\nKr¨ahenb¨uhl. Learning by cheating. In Conference on robot\nlearning, pages 66–75. PMLR, 2020. 2"
+      }
+    },
+    {
+      "id": "p107-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vadv2: End-to-end vectorized autonomous ",
+      "title": "Vadv2: End-to-end vectorized autonomous driving via probabilistic planning",
+      "authors": "Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing Xu, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.13243",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing\nXu, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang\nWang. Vadv2: End-to-end vectorized autonomous driving\nvia probabilistic planning. arXiv preprint arXiv:2402.13243,\n2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Ppad: Iterative interactions of predicti",
+      "title": "Ppad: Iterative interactions of prediction and planning for end-to-end autonomous driving",
+      "authors": "Zhili Chen, Maosheng Ye, Shuangjie Xu, Tongyi Cao, and Qifeng Chen",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhili Chen, Maosheng Ye, Shuangjie Xu, Tongyi Cao, and\nQifeng Chen. Ppad: Iterative interactions of prediction and\nplanning for end-to-end autonomous driving. In European\nConference on Computer Vision, pages 239–256. Springer,\n2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rethinking imitation-based planners for ",
+      "title": "Rethinking imitation-based planners for autonomous driving",
+      "authors": "Jie Cheng, Yingbing Chen, Xiaodong Mei, Bowen Yang, Bo Li, and Ming Liu",
+      "year": 2024,
+      "venue": "In 2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jie Cheng, Yingbing Chen, Xiaodong Mei, Bowen Yang, Bo\nLi, and Ming Liu. Rethinking imitation-based planners for\nautonomous driving. In 2024 IEEE International Conference\non Robotics and Automation (ICRA), pages 14123–14130.\nIEEE, 2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end driving via conditional imita",
+      "title": "End-to-end driving via conditional imitation learning",
+      "authors": "Felipe Codevilla, Matthias M¨uller, Antonio L´opez, Vladlen Koltun, and Alexey Dosovitskiy",
+      "year": 2018,
+      "venue": "In 2018 IEEE international conference on robotics and automation (ICRA)",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Felipe Codevilla, Matthias M¨uller, Antonio L´opez, Vladlen\nKoltun, and Alexey Dosovitskiy.\nEnd-to-end driving via\nconditional imitation learning. In 2018 IEEE international\nconference on robotics and automation (ICRA), pages 4693–\n4700. IEEE, 2018. 2"
+      }
+    },
+    {
+      "id": "p107-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Exploring the limitations of behavior cl",
+      "title": "Exploring the limitations of behavior cloning for autonomous driving",
+      "authors": "Felipe Codevilla, Eder Santana, Antonio M L´opez, and Adrien Gaidon",
+      "year": 2019,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Felipe Codevilla, Eder Santana, Antonio M L´opez, and\nAdrien Gaidon.\nExploring the limitations of behavior\ncloning for autonomous driving.\nIn Proceedings of the\nIEEE/CVF international conference on computer vision,\npages 9329–9338, 2019. 2"
+      }
+    },
+    {
+      "id": "p107-ref16",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on multimodal large language mo",
+      "title": "A survey on multimodal large language models for autonomous driving",
+      "authors": "Can Cui, Yunsheng Ma, Xu Cao, Wenqian Ye, Yang Zhou, Kaizhao Liang, Jintai Chen, Juanwu Lu, Zichong Yang, Kuei-Da Liao, et al",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF winter conference on applications of computer vision",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Can Cui, Yunsheng Ma, Xu Cao, Wenqian Ye, Yang Zhou,\nKaizhao Liang, Jintai Chen, Juanwu Lu, Zichong Yang,\nKuei-Da Liao, et al.\nA survey on multimodal large lan-\nguage models for autonomous driving. In Proceedings of the\nIEEE/CVF winter conference on applications of computer\nvision, pages 958–979, 2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref17",
+      "role": "cited",
+      "group": "data",
+      "label": "Navsim: Data-driven non-reactive autonom",
+      "title": "Navsim: Data-driven non-reactive autonomous vehicle simulation and benchmarking",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Tianyu Li, Xinshuo Weng, Zhiyu Huang, Zetong Yang, Hongyang Li, Igor Gilitschenski, Boris Ivanovic, Marco Pavone, et al",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:28706–28719",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Daniel Dauner, Marcel Hallgarten, Tianyu Li, Xinshuo\nWeng, Zhiyu Huang, Zetong Yang, Hongyang Li, Igor\nGilitschenski, Boris Ivanovic, Marco Pavone, et al. Navsim:\nData-driven non-reactive autonomous vehicle simulation and\nbenchmarking. Advances in Neural Information Processing\nSystems, 37:28706–28719, 2024. 5"
+      }
+    },
+    {
+      "id": "p107-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dualad: Disentangling the dynamic and st",
+      "title": "Dualad: Disentangling the dynamic and static world for end-to-end driving",
+      "authors": "Simon Doll, Niklas Hanselmann, Lukas Schneider, Richard Schulz, Marius Cordts, Markus Enzweiler, and Hendrik Lensch",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Simon Doll, Niklas Hanselmann, Lukas Schneider, Richard\nSchulz, Marius Cordts, Markus Enzweiler, and Hendrik\nLensch. Dualad: Disentangling the dynamic and static world\nfor end-to-end driving.\nIn Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\npages 14728–14737, 2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref19",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla: An open urban driving simulator",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "In Conference on robot learning",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Anto-\nnio Lopez, and Vladlen Koltun. Carla: An open urban driv-\ning simulator. In Conference on robot learning, pages 1–16.\nPMLR, 2017. 5"
+      }
+    },
+    {
+      "id": "p107-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end autonomous driving without co",
+      "title": "End-to-end autonomous driving without costly modularization and 3d manual annotation",
+      "authors": "Mingzhe Guo, Zhipeng Zhang, Yuan He, Ke Wang, Liping Jing, and Haibin Ling",
+      "year": 2025,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Mingzhe Guo, Zhipeng Zhang, Yuan He, Ke Wang, Liping\nJing, and Haibin Ling. End-to-end autonomous driving with-\nout costly modularization and 3d manual annotation. IEEE\nTransactions on Pattern Analysis and Machine Intelligence,\n2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref21",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Distilling multi-modal large language mo",
+      "title": "Distilling multi-modal large language models for autonomous driving",
+      "authors": "Deepti Hegde, Rajeev Yasarla, Hong Cai, Shizhong Han, Apratim Bhattacharyya, Shweta Mahajan, Litian Liu, Risheek Garrepalli, Vishal M Patel, and Fatih Porikli",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Deepti Hegde, Rajeev Yasarla, Hong Cai, Shizhong Han,\nApratim Bhattacharyya,\nShweta Mahajan,\nLitian Liu,\nRisheek Garrepalli, Vishal M Patel, and Fatih Porikli. Dis-\ntilling multi-modal large language models for autonomous\ndriving. In Proceedings of the Computer Vision and Pattern\nRecognition Conference, pages 27575–27585, 2025. 1, 2, 8"
+      }
+    },
+    {
+      "id": "p107-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Neurosymbolic artificial intelligence: T",
+      "title": "Neurosymbolic artificial intelligence: The state of the art",
+      "authors": "Pascal Hitzler and Md Kamruzzaman Sarker",
+      "year": 2022,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Pascal Hitzler and Md Kamruzzaman Sarker.\nNeuro-\nsymbolic artificial intelligence: The state of the art. 2022."
+      }
+    },
+    {
+      "id": "p107-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "A survey of decision-making and planning",
+      "title": "A survey of decision-making and planning methods for self-driving vehicles",
+      "authors": "Jun Hu, Yuefeng Wang, Shuai Cheng, Jinghan Xu, Ningjia Wang, Bingjie Fu, Zuotao Ning, Jingyao Li, Hualin Chen, Chaolu Feng, et al",
+      "year": 2025,
+      "venue": "Frontiers in Neurorobotics, 19:1451923",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jun Hu, Yuefeng Wang, Shuai Cheng, Jinghan Xu, Ningjia\nWang, Bingjie Fu, Zuotao Ning, Jingyao Li, Hualin Chen,\nChaolu Feng, et al. A survey of decision-making and plan-\nning methods for self-driving vehicles. Frontiers in Neuro-\nrobotics, 19:1451923, 2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "St-p3: End-to-end vision-based autonomou",
+      "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning",
+      "authors": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, and Dacheng Tao",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi\nYan, and Dacheng Tao. St-p3: End-to-end vision-based au-\ntonomous driving via spatial-temporal feature learning. In\nEuropean Conference on Computer Vision, pages 533–549.\nSpringer, 2022. 8"
+      }
+    },
+    {
+      "id": "p107-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Planning-oriented autonomous driving",
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and Hongyang Li",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,\nXizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai\nWang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu\nQiao, and Hongyang Li. Planning-oriented autonomous driv-\ning. In Proceedings of the IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition (CVPR), pages 17853–\n17862, 2023. 2, 8"
+      }
+    },
+    {
+      "id": "p107-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Emma: End-to-end multimodal model for au",
+      "title": "Emma: End-to-end multimodal model for autonomous driving",
+      "authors": "Jyh-Jing Hwang, Runsheng Xu, Hubert Lin, Wei-Chih Hung, Jingwei Ji, Kristy Choi, Di Huang, Tong He, Paul Covington, Benjamin Sapp, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.23262",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jyh-Jing Hwang, Runsheng Xu, Hubert Lin, Wei-Chih Hung,\nJingwei Ji, Kristy Choi, Di Huang, Tong He, Paul Covington,\nBenjamin Sapp, et al. Emma: End-to-end multimodal model\nfor autonomous driving. arXiv preprint arXiv:2410.23262,\n2024. 2, 8"
+      }
+    },
+    {
+      "id": "p107-ref27",
+      "role": "cited",
+      "group": "data",
+      "label": "Bench2drive: Towards multi-ability bench",
+      "title": "Bench2drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving",
+      "authors": "Xiaosong Jia, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, and Junchi Yan",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:819–",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xiaosong Jia, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, and\nJunchi Yan.\nBench2drive: Towards multi-ability bench-\nmarking of closed-loop end-to-end autonomous driving. Ad-\nvances in Neural Information Processing Systems, 37:819–\n844, 2024. 5"
+      }
+    },
+    {
+      "id": "p107-ref28",
+      "role": "cited",
+      "group": "tools",
+      "label": "Drivetransformer: Unified transformer fo",
+      "title": "Drivetransformer: Unified transformer for scalable end-toend autonomous driving",
+      "authors": "Xiaosong Jia, Junqi You, Zhiyuan Zhang, and Junchi Yan",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.07656",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xiaosong Jia, Junqi You, Zhiyuan Zhang, and Junchi Yan.\nDrivetransformer: Unified transformer for scalable end-to-\nend autonomous driving. arXiv preprint arXiv:2503.07656,\n2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vad: Vectorized scene representation for",
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie\nChen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,\nand Xinggang Wang.\nVad: Vectorized scene representa-\ntion for efficient autonomous driving.\nIn Proceedings of\nthe IEEE/CVF International Conference on Computer Vision\n(ICCV), pages 8340–8350, 2023. 2, 8"
+      }
+    },
+    {
+      "id": "p107-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Navigation-guided sparse scene represent",
+      "title": "Navigation-guided sparse scene representation for end-to-end autonomous driving",
+      "authors": "Peidong Li and Dixiao Cui",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.18341",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Peidong Li and Dixiao Cui. Navigation-guided sparse scene\nrepresentation for end-to-end autonomous driving.\narXiv\npreprint arXiv:2409.18341, 2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Enhancing end-to-end autonomous driving ",
+      "title": "Enhancing end-to-end autonomous driving with latent world model",
+      "authors": "Yingyan Li, Lue Fan, Jiawei He, Yuqi Wang, Yuntao Chen, Zhaoxiang Zhang, and Tieniu Tan",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.08481",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yingyan Li, Lue Fan, Jiawei He, Yuqi Wang, Yuntao Chen,\nZhaoxiang Zhang, and Tieniu Tan. Enhancing end-to-end\nautonomous driving with latent world model. arXiv preprint\narXiv:2406.08481, 2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drive-r1: Bridging reasoning and plannin",
+      "title": "Drive-r1: Bridging reasoning and planning in vlms for autonomous driving with reinforcement learning",
+      "authors": "Yue Li, Meng Tian, Dechang Zhu, Jiangtong Zhu, Zhenyu Lin, Zhiwei Xiong, and Xinhai Zhao",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.18234",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yue Li, Meng Tian, Dechang Zhu, Jiangtong Zhu, Zhenyu\nLin, Zhiwei Xiong, and Xinhai Zhao. Drive-r1: Bridging\nreasoning and planning in vlms for autonomous driving with\nreinforcement learning.\narXiv preprint arXiv:2506.18234,\n2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Neurosymbolic learning yielding logical ",
+      "title": "Neurosymbolic learning yielding logical constraints",
+      "authors": "Zenan Li, Yunpeng Huang, Zhaoyu Li, Yuan Yao, Jingwei Xu, Taolue Chen, Xiaoxing Ma, and Jian Lu",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems, 36:21635–21657",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zenan Li, Yunpeng Huang, Zhaoyu Li, Yuan Yao, Jing-\nwei Xu, Taolue Chen, Xiaoxing Ma, and Jian Lu. Neuro-\nsymbolic learning yielding logical constraints. Advances in\nNeural Information Processing Systems, 36:21635–21657,\n2023. 2"
+      }
+    },
+    {
+      "id": "p107-ref34",
+      "role": "cited",
+      "group": "tools",
+      "label": "Bevformer: learning bird’s-eye-view repr",
+      "title": "Bevformer: learning bird’s-eye-view representation from lidar-camera via spatiotemporal transformers",
+      "authors": "Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chonghao Sima, Tong Lu, Qiao Yu, and Jifeng Dai",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chong-\nhao Sima, Tong Lu, Qiao Yu, and Jifeng Dai. Bevformer:\nlearning bird’s-eye-view representation from lidar-camera\nvia spatiotemporal transformers. IEEE Transactions on Pat-\ntern Analysis and Machine Intelligence, 2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Is ego status all you need for openloop ",
+      "title": "Is ego status all you need for openloop end-to-end autonomous driving",
+      "authors": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M Alvarez",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong\nLu, and Jose M Alvarez. Is ego status all you need for open-\nloop end-to-end autonomous driving?\nIn Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 14864–14873, 2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusiondrive: Truncated diffusion mode",
+      "title": "Diffusiondrive: Truncated diffusion model for end-to-end autonomous driving",
+      "authors": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng Wang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang, Qian Zhang, et al",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng\nWang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang,\nQian Zhang, et al. Diffusiondrive: Truncated diffusion model\nfor end-to-end autonomous driving. In Proceedings of the\nComputer Vision and Pattern Recognition Conference, pages\n12037–12047, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vlm-e2e: Enhancing end-to-end autonomous",
+      "title": "Vlm-e2e: Enhancing end-to-end autonomous driving with multimodal driver attention fusion",
+      "authors": "Pei Liu, Haipeng Liu, Haichao Liu, Xin Liu, Jinxin Ni, and Jun Ma",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.18042",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Pei Liu, Haipeng Liu, Haichao Liu, Xin Liu, Jinxin Ni, and\nJun Ma. Vlm-e2e: Enhancing end-to-end autonomous driv-\ning with multimodal driver attention fusion. arXiv preprint\narXiv:2502.18042, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Omniscene: Attention-augmented multimoda",
+      "title": "Omniscene: Attention-augmented multimodal 4d scene understanding for autonomous driving",
+      "authors": "Pei Liu, Hongliang Lu, Haichao Liu, Haipeng Liu, Xin Liu, Ruoyu Yao, Shengbo Eben Li, and Jun Ma",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2509.19973",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Pei Liu, Hongliang Lu, Haichao Liu, Haipeng Liu, Xin Liu,\nRuoyu Yao, Shengbo Eben Li, and Jun Ma.\nOmniscene:\nAttention-augmented multimodal 4d scene understanding\nfor autonomous driving. arXiv preprint arXiv:2509.19973,\n2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "dvlm-ad: Enhance diffusion visionlanguag",
+      "title": "dvlm-ad: Enhance diffusion visionlanguage-model for driving via controllable reasoning",
+      "authors": "Yingzi Ma, Yulong Cao, Wenhao Ding, Shuibai Zhang, Yan Wang, Boris Ivanovic, Ming Jiang, Marco Pavone, and Chaowei Xiao",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2512.04459",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yingzi Ma, Yulong Cao, Wenhao Ding, Shuibai Zhang,\nYan Wang, Boris Ivanovic, Ming Jiang, Marco Pavone,\nand Chaowei Xiao.\ndvlm-ad: Enhance diffusion vision-\nlanguage-model for driving via controllable reasoning. arXiv\npreprint arXiv:2512.04459, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Monitoring temporal properties of contin",
+      "title": "Monitoring temporal properties of continuous signals",
+      "authors": "Oded Maler and Dejan Nickovic",
+      "year": 2004,
+      "venue": "In International symposium on formal techniques in real-time and fault-tolerant systems",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Oded Maler and Dejan Nickovic. Monitoring temporal prop-\nerties of continuous signals.\nIn International symposium\non formal techniques in real-time and fault-tolerant systems,\npages 152–166. Springer, 2004. 4"
+      }
+    },
+    {
+      "id": "p107-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "Knowledge integration strategies in auto",
+      "title": "Knowledge integration strategies in autonomous vehicle prediction and planning: A comprehensive survey",
+      "authors": "Kumar Manas and Adrian Paschke",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.10477",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kumar Manas and Adrian Paschke. Knowledge integration\nstrategies in autonomous vehicle prediction and planning:\nA comprehensive survey. arXiv preprint arXiv:2502.10477,\n2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Integrating legal and logical specificat",
+      "title": "Integrating legal and logical specifications in perception, prediction, and planning for automated driving: A survey of methods",
+      "authors": "Kumar Manas, Mert Keser, and Alois Knoll",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.25386",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kumar Manas, Mert Keser, and Alois Knoll. Integrating le-\ngal and logical specifications in perception, prediction, and\nplanning for automated driving: A survey of methods. arXiv\npreprint arXiv:2510.25386, 2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref43",
+      "role": "cited",
+      "group": "methods",
+      "label": "A language agent for autonomous driving",
+      "title": "A language agent for autonomous driving",
+      "authors": "Jiageng Mao, Junjie Ye, Yuxi Qian, Marco Pavone, and Yue Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.10813",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiageng Mao, Junjie Ye, Yuxi Qian, Marco Pavone, and Yue\nWang.\nA language agent for autonomous driving.\narXiv\npreprint arXiv:2311.10813, 2023. 8"
+      }
+    },
+    {
+      "id": "p107-ref44",
+      "role": "cited",
+      "group": "methods",
+      "label": "Formal methods to comply with rules of t",
+      "title": "Formal methods to comply with rules of the road in autonomous driving: State of the art and grand challenges",
+      "authors": "Noushin Mehdipour, Matthias Althoff, Radboud Duintjer Tebbens, and Calin Belta",
+      "year": 2023,
+      "venue": "Automatica, 152:110692",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Noushin Mehdipour, Matthias Althoff, Radboud Duintjer\nTebbens, and Calin Belta. Formal methods to comply with\nrules of the road in autonomous driving: State of the art and\ngrand challenges. Automatica, 152:110692, 2023. 2"
+      }
+    },
+    {
+      "id": "p107-ref45",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vlp: Vision language planning for autono",
+      "title": "Vlp: Vision language planning for autonomous driving",
+      "authors": "Chenbin Pan, Burhaneddin Yaman, Tommaso Nesti, Abhirup Mallik, Alessandro G Allievi, Senem Velipasalar, and Liu Ren",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Chenbin Pan, Burhaneddin Yaman, Tommaso Nesti, Abhirup\nMallik, Alessandro G Allievi, Senem Velipasalar, and Liu\nRen. Vlp: Vision language planning for autonomous driving.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 14760–14769, 2024."
+      }
+    },
+    {
+      "id": "p107-ref46",
+      "role": "cited",
+      "group": "tools",
+      "label": "Multimodal fusion transformer for end-to",
+      "title": "Multimodal fusion transformer for end-to-end autonomous driving",
+      "authors": "Aditya Prakash, Kashyap Chitta, and Andreas Geiger",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Aditya Prakash, Kashyap Chitta, and Andreas Geiger. Multi-\nmodal fusion transformer for end-to-end autonomous driv-\ning. In Proceedings of the IEEE/CVF conference on com-\nputer vision and pattern recognition, pages 7077–7087,\n2021. 2"
+      }
+    },
+    {
+      "id": "p107-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "Risk-aware autonomous driving with linea",
+      "title": "Risk-aware autonomous driving with linear temporal logic specifications",
+      "authors": "Shuhao Qi, Zengjie Zhang, Zhiyong Sun, and Sofie Haesaert",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.09769",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Shuhao Qi, Zengjie Zhang, Zhiyong Sun, and Sofie Haesaert.\nRisk-aware autonomous driving with linear temporal logic\nspecifications. arXiv preprint arXiv:2409.09769, 2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref48",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fasionad++: Integrating high-level instr",
+      "title": "Fasionad++: Integrating high-level instruction and information bottleneck in fat-slow fusion systems for enhanced safety in autonomous driving with adaptive feedback",
+      "authors": "Kangan Qian, Ziang Luo, Sicong Jiang, Zilin Huang, Jinyu Miao, Zhikun Ma, Tianze Zhu, Jiayin Li, Yangfan He, Zheng Fu, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.08162",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Kangan Qian, Ziang Luo, Sicong Jiang, Zilin Huang, Jinyu\nMiao, Zhikun Ma, Tianze Zhu, Jiayin Li, Yangfan He, Zheng\nFu, et al.\nFasionad++: Integrating high-level instruction\nand information bottleneck in fat-slow fusion systems for en-\nhanced safety in autonomous driving with adaptive feedback.\narXiv preprint arXiv:2503.08162, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref49",
+      "role": "cited",
+      "group": "tools",
+      "label": "Safety-enhanced autonomous driving using",
+      "title": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "authors": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and Yu Liu",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [49]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and\nYu Liu. Safety-enhanced autonomous driving using inter-\npretable sensor fusion transformer. In Conference on Robot\nLearning, pages 726–737. PMLR, 2023. 4"
+      }
+    },
+    {
+      "id": "p107-ref50",
+      "role": "cited",
+      "group": "methods",
+      "label": "Towards safe autonomous driving policies",
+      "title": "Towards safe autonomous driving policies using a neuro-symbolic deep reinforcement learning approach",
+      "authors": "Iman Sharifi, Mustafa Yildirim, and Saber Fallah",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.01316",
+      "noteZh": "原论文参考文献 [50]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Iman Sharifi, Mustafa Yildirim, and Saber Fallah. Towards\nsafe autonomous driving policies using a neuro-symbolic\ndeep reinforcement learning approach.\narXiv preprint\narXiv:2307.01316, 2023. 2"
+      }
+    },
+    {
+      "id": "p107-ref51",
+      "role": "cited",
+      "group": "methods",
+      "label": "Neurosymbolic program search for autonom",
+      "title": "Neurosymbolic program search for autonomous driving decision module design",
+      "authors": "Jiankai Sun, Hao Sun, Tian Han, and Bolei Zhou",
+      "year": 2021,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [51]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jiankai Sun, Hao Sun, Tian Han, and Bolei Zhou. Neuro-\nsymbolic program search for autonomous driving decision\nmodule design.\nIn Conference on Robot Learning, pages\n21–30. PMLR, 2021. 2"
+      }
+    },
+    {
+      "id": "p107-ref52",
+      "role": "cited",
+      "group": "methods",
+      "label": "Tokenize the world into object-level kno",
+      "title": "Tokenize the world into object-level knowledge to address long-tail events in autonomous driving",
+      "authors": "Ran Tian, Boyi Li, Xinshuo Weng, Yuxiao Chen, Edward Schmerling, Yue Wang, Boris Ivanovic, and Marco Pavone",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.00959",
+      "noteZh": "原论文参考文献 [52]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ran Tian, Boyi Li, Xinshuo Weng, Yuxiao Chen, Edward\nSchmerling, Yue Wang, Boris Ivanovic, and Marco Pavone.\nTokenize the world into object-level knowledge to address\nlong-tail events in autonomous driving.\narXiv preprint\narXiv:2407.00959, 2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref53",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Drivevlm: The convergence of autonomous ",
+      "title": "Drivevlm: The convergence of autonomous driving and large vision-language models",
+      "authors": "Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang, Zhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and Hang Zhao",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.12289",
+      "noteZh": "原论文参考文献 [53]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang,\nZhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and\nHang Zhao.\nDrivevlm: The convergence of autonomous\ndriving and large vision-language models.\narXiv preprint\narXiv:2402.12289, 2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref54",
+      "role": "cited",
+      "group": "methods",
+      "label": "Traffic scenario logic: A spatial-tempor",
+      "title": "Traffic scenario logic: A spatial-temporal logic for modeling and reasoning of urban traffic scenarios",
+      "authors": "Ruolin Wang, Yuejiao Xu, and Jianmin Ji",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [54]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ruolin Wang, Yuejiao Xu, and Jianmin Ji. Traffic scenario\nlogic: A spatial-temporal logic for modeling and reasoning\nof urban traffic scenarios. In Proceedings of the AAAI Con-\nference on Artificial Intelligence, pages 15195–15202, 2025."
+      }
+    },
+    {
+      "id": "p107-ref55",
+      "role": "cited",
+      "group": "data",
+      "label": "Omnidrive: A holistic vision-language da",
+      "title": "Omnidrive: A holistic vision-language dataset for autonomous driving with counterfactual reasoning",
+      "authors": "Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min Shi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Alvarez",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [55]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min\nShi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Al-\nvarez. Omnidrive: A holistic vision-language dataset for au-\ntonomous driving with counterfactual reasoning. In Proceed-\nings of the Computer Vision and Pattern Recognition Confer-\nence, pages 22442–22452, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref56",
+      "role": "cited",
+      "group": "methods",
+      "label": "Interpretable finite state machine contr",
+      "title": "Interpretable finite state machine controller: a case study on lane merge yield mode",
+      "authors": "Xia Wang, Yuwei Yang, Yifan Shangguan, Weiyu Yan, Ziyan An, Matthew Bunting, Matthew Nice, Thomas Beckers, Meiyi Ma, Dan Work, et al",
+      "year": 2024,
+      "venue": "In 2024 IEEE 27th International Conference on Intelligent Transportation Systems (ITSC)",
+      "noteZh": "原论文参考文献 [56]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xia Wang, Yuwei Yang, Yifan Shangguan, Weiyu Yan, Ziyan\nAn, Matthew Bunting, Matthew Nice, Thomas Beckers,\nMeiyi Ma, Dan Work, et al. Interpretable finite state machine\ncontroller: a case study on lane merge yield mode. In 2024\nIEEE 27th International Conference on Intelligent Trans-\nportation Systems (ITSC), pages 3823–3828. IEEE, 2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref57",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivedreamer: Towards real-worlddrive wo",
+      "title": "Drivedreamer: Towards real-worlddrive world models for autonomous driving",
+      "authors": "Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jiagang Zhu, and Jiwen Lu",
+      "year": 2024,
+      "venue": "In European conference on computer vision",
+      "noteZh": "原论文参考文献 [57]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jia-\ngang Zhu, and Jiwen Lu. Drivedreamer: Towards real-world-\ndrive world models for autonomous driving. In European\nconference on computer vision, pages 55–72. Springer, 2024."
+      }
+    },
+    {
+      "id": "p107-ref58",
+      "role": "cited",
+      "group": "methods",
+      "label": "Robustness verification for knowledge-ba",
+      "title": "Robustness verification for knowledge-based logic of risky driving scenes",
+      "authors": "Xia Wang, Anda Liang, Jonathan Sprinkle, and Taylor T Johnson",
+      "year": 2025,
+      "venue": "In Future of information and communication conference",
+      "noteZh": "原论文参考文献 [58]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xia Wang, Anda Liang, Jonathan Sprinkle, and Taylor T\nJohnson. Robustness verification for knowledge-based logic\nof risky driving scenes. In Future of information and com-\nmunication conference, pages 572–585. Springer, 2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref59",
+      "role": "cited",
+      "group": "methods",
+      "label": "A safety-driven interpretable model for ",
+      "title": "A safety-driven interpretable model for vehicle control with impact on traffic",
+      "authors": "Xia Wang, Yuwei Yang, Yifan Shangguan, Weiyu Yan, Ziyan An, Matthew Bunting, Matthew Nice, Thomas Beckers, Meiyi Ma, Dan Work, et al",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "原论文参考文献 [59]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xia Wang, Yuwei Yang, Yifan Shangguan, Weiyu Yan, Ziyan\nAn, Matthew Bunting, Matthew Nice, Thomas Beckers,\nMeiyi Ma, Dan Work, et al. A safety-driven interpretable\nmodel for vehicle control with impact on traffic. IEEE Trans-\nactions on Intelligent Transportation Systems, 2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref60",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving into the future: Multiview visua",
+      "title": "Driving into the future: Multiview visual forecasting and planning with world model for autonomous driving",
+      "authors": "Yuqi Wang, Jiawei He, Lue Fan, Hongxin Li, Yuntao Chen, and Zhaoxiang Zhang",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [60]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yuqi Wang, Jiawei He, Lue Fan, Hongxin Li, Yuntao Chen,\nand Zhaoxiang Zhang. Driving into the future: Multiview\nvisual forecasting and planning with world model for au-\ntonomous driving. In Proceedings of the IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, pages\n14749–14759, 2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref61",
+      "role": "cited",
+      "group": "methods",
+      "label": "Para-drive: Parallelized architecture fo",
+      "title": "Para-drive: Parallelized architecture for realtime autonomous driving",
+      "authors": "Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and Marco Pavone",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [61]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and\nMarco Pavone. Para-drive: Parallelized architecture for real-\ntime autonomous driving. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\npages 15449–15458, 2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref62",
+      "role": "cited",
+      "group": "methods",
+      "label": "Openemma: Open-source multimodal model f",
+      "title": "Openemma: Open-source multimodal model for end-to-end autonomous driving",
+      "authors": "Shuo Xing, Chengyuan Qian, Yuping Wang, Hongyuan Hua, Kexin Tian, Yang Zhou, and Zhengzhong Tu",
+      "year": 2025,
+      "venue": "In Proceedings of the Winter Conference on Applications of Computer Vision",
+      "noteZh": "原论文参考文献 [62]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Shuo Xing, Chengyuan Qian, Yuping Wang, Hongyuan Hua,\nKexin Tian, Yang Zhou, and Zhengzhong Tu. Openemma:\nOpen-source multimodal model for end-to-end autonomous\ndriving. In Proceedings of the Winter Conference on Appli-\ncations of Computer Vision, pages 1001–1009, 2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref63",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Drivegpt4: Interpretable end-to-end auto",
+      "title": "Drivegpt4: Interpretable end-to-end autonomous driving via large language model",
+      "authors": "Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo, Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao",
+      "year": 2024,
+      "venue": "IEEE Robotics and Automation Letters",
+      "noteZh": "原论文参考文献 [63]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo,\nKwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao.\nDrivegpt4: Interpretable end-to-end autonomous driving via\nlarge language model. IEEE Robotics and Automation Let-\nters, 2024. 2"
+      }
+    },
+    {
+      "id": "p107-ref64",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Large language models for traffic and tr",
+      "title": "Large language models for traffic and transportation research: Methodologies, state of the art, and future opportunities",
+      "authors": "Yimo Yan, Yejia Liao, Guanhao Xu, Ruili Yao, Huiying Fan, Jingran Sun, Xia Wang, Jonathan Sprinkle, Ziyan An, Meiyi Ma, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.21330",
+      "noteZh": "原论文参考文献 [64]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yimo Yan, Yejia Liao, Guanhao Xu, Ruili Yao, Huiying Fan,\nJingran Sun, Xia Wang, Jonathan Sprinkle, Ziyan An, Meiyi\nMa, et al. Large language models for traffic and transporta-\ntion research: Methodologies, state of the art, and future op-\nportunities. arXiv preprint arXiv:2503.21330, 2025. 2"
+      }
+    },
+    {
+      "id": "p107-ref65",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving in the occupancy world: Vision-c",
+      "title": "Driving in the occupancy world: Vision-centric 4d occupancy forecasting and planning via world models for autonomous driving",
+      "authors": "Yu Yang, Jianbiao Mei, Yukai Ma, Siliang Du, Wenqing Chen, Yijie Qian, Yuxiang Feng, and Yong Liu",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [65]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Yu Yang, Jianbiao Mei, Yukai Ma, Siliang Du, Wenqing\nChen, Yijie Qian, Yuxiang Feng, and Yong Liu. Driving in\nthe occupancy world: Vision-centric 4d occupancy forecast-\ning and planning via world models for autonomous driving.\nIn Proceedings of the AAAI Conference on Artificial Intelli-\ngence, pages 9327–9335, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref66",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llm4drive: A survey of large language mo",
+      "title": "Llm4drive: A survey of large language models for autonomous driving",
+      "authors": "Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.01043",
+      "noteZh": "原论文参考文献 [66]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan.\nLlm4drive:\nA survey of large language models for au-\ntonomous driving. arXiv preprint arXiv:2311.01043, 2023."
+      }
+    },
+    {
+      "id": "p107-ref67",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Rag-driver: Generalisable driving explan",
+      "title": "Rag-driver: Generalisable driving explanations with retrieval-augmented incontext learning in multi-modal large language model",
+      "authors": "Jianhao Yuan, Shuyang Sun, Daniel Omeiza, Bo Zhao, Paul Newman, Lars Kunze, and Matthew Gadd",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.10828",
+      "noteZh": "原论文参考文献 [67]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jianhao Yuan, Shuyang Sun, Daniel Omeiza, Bo Zhao, Paul\nNewman, Lars Kunze, and Matthew Gadd. Rag-driver: Gen-\neralisable driving explanations with retrieval-augmented in-\ncontext learning in multi-modal large language model. arXiv\npreprint arXiv:2402.10828, 2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref68",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-toend interpretable neural motion pl",
+      "title": "End-toend interpretable neural motion planner",
+      "authors": "Wenyuan Zeng, Wenjie Luo, Simon Suo, Abbas Sadat, Bin Yang, Sergio Casas, and Raquel Urtasun",
+      "year": 2019,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [68]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Wenyuan Zeng, Wenjie Luo, Simon Suo, Abbas Sadat,\nBin Yang, Sergio Casas, and Raquel Urtasun.\nEnd-to-\nend interpretable neural motion planner. In Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 8660–8669, 2019. 2"
+      }
+    },
+    {
+      "id": "p107-ref69",
+      "role": "cited",
+      "group": "data",
+      "label": "Rethinking the open-loop evaluation of e",
+      "title": "Rethinking the open-loop evaluation of end-to-end autonomous driving in nuscenes",
+      "authors": "Jiang-Tian Zhai, Ze Feng, Jinhao Du, Yongqiang Mao, Jiang-Jiang Liu, Zichang Tan, Yifu Zhang, Xiaoqing Ye, and Jingdong Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2305.10430",
+      "noteZh": "原论文参考文献 [69]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "Jiang-Tian Zhai, Ze Feng, Jinhao Du, Yongqiang Mao,\nJiang-Jiang Liu, Zichang Tan, Yifu Zhang, Xiaoqing Ye,\nand Jingdong Wang. Rethinking the open-loop evaluation of\nend-to-end autonomous driving in nuscenes. arXiv preprint\narXiv:2305.10430, 2023. 8"
+      }
+    },
+    {
+      "id": "p107-ref70",
+      "role": "cited",
+      "group": "methods",
+      "label": "Reasoning-vla: A fast and general vision",
+      "title": "Reasoning-vla: A fast and general visionlanguage-action reasoning model for autonomous driving",
+      "authors": "Dapeng Zhang, Zhenlong Yuan, Zhangquan Chen, ChihTing Liao, Yinda Chen, Fei Shen, Qingguo Zhou, and TatSeng Chua",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2511.19912",
+      "noteZh": "原论文参考文献 [70]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Dapeng Zhang, Zhenlong Yuan, Zhangquan Chen, Chih-\nTing Liao, Yinda Chen, Fei Shen, Qingguo Zhou, and Tat-\nSeng Chua.\nReasoning-vla: A fast and general vision-\nlanguage-action reasoning model for autonomous driving.\narXiv preprint arXiv:2511.19912, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref71",
+      "role": "cited",
+      "group": "methods",
+      "label": "Occworld: Learning a 3d occupancy world ",
+      "title": "Occworld: Learning a 3d occupancy world model for autonomous driving",
+      "authors": "Wenzhao Zheng, Weiliang Chen, Yuanhui Huang, Borui Zhang, Yueqi Duan, and Jiwen Lu",
+      "year": 2024,
+      "venue": "In European conference on computer vision",
+      "noteZh": "原论文参考文献 [71]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wenzhao Zheng, Weiliang Chen, Yuanhui Huang, Borui\nZhang, Yueqi Duan, and Jiwen Lu. Occworld: Learning a 3d\noccupancy world model for autonomous driving. In Euro-\npean conference on computer vision, pages 55–72. Springer,\n2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref72",
+      "role": "cited",
+      "group": "methods",
+      "label": "Genad: Generative end-to-end autonomous ",
+      "title": "Genad: Generative end-to-end autonomous driving",
+      "authors": "Wenzhao Zheng, Ruiqi Song, Xianda Guo, Chenming Zhang, and Long Chen",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [72]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wenzhao Zheng, Ruiqi Song, Xianda Guo, Chenming\nZhang, and Long Chen. Genad: Generative end-to-end au-\ntonomous driving.\nIn European Conference on Computer\nVision, pages 87–104. Springer, 2024. 2, 8"
+      }
+    },
+    {
+      "id": "p107-ref73",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gaussianad: Gaussian-centric end-toend a",
+      "title": "Gaussianad: Gaussian-centric end-toend autonomous driving",
+      "authors": "Wenzhao Zheng, Junjie Wu, Yao Zheng, Sicheng Zuo, Zixun Xie, Longchao Yang, Yong Pan, Zhihui Hao, Peng Jia, Xianpeng Lang, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.10371",
+      "noteZh": "原论文参考文献 [73]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wenzhao Zheng, Junjie Wu, Yao Zheng, Sicheng Zuo, Zixun\nXie, Longchao Yang, Yong Pan, Zhihui Hao, Peng Jia, Xi-\nanpeng Lang, et al. Gaussianad: Gaussian-centric end-to-\nend autonomous driving. arXiv preprint arXiv:2412.10371,\n2024. 8"
+      }
+    },
+    {
+      "id": "p107-ref74",
+      "role": "cited",
+      "group": "methods",
+      "label": "World4drive: End-to-end autonomous drivi",
+      "title": "World4drive: End-to-end autonomous driving via intention-aware physical latent world model",
+      "authors": "Yupeng Zheng, Pengxuan Yang, Zebin Xing, Qichao Zhang, Yuhang Zheng, Yinfeng Gao, Pengfei Li, Teng Zhang, Zhongpu Xia, Peng Jia, et al",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [74]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Yupeng Zheng, Pengxuan Yang, Zebin Xing, Qichao Zhang,\nYuhang Zheng, Yinfeng Gao, Pengfei Li, Teng Zhang,\nZhongpu Xia, Peng Jia, et al. World4drive: End-to-end au-\ntonomous driving via intention-aware physical latent world\nmodel. In Proceedings of the IEEE/CVF International Con-\nference on Computer Vision, pages 28632–28642, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref75",
+      "role": "cited",
+      "group": "methods",
+      "label": "Opendrivevla: Towards endto-end autonomo",
+      "title": "Opendrivevla: Towards endto-end autonomous driving with large vision language action model",
+      "authors": "Xingcheng Zhou, Xuyuan Han, Feng Yang, Yunpu Ma, Volker Tresp, and Alois Knoll",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.23463",
+      "noteZh": "原论文参考文献 [75]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Xingcheng Zhou, Xuyuan Han, Feng Yang, Yunpu Ma,\nVolker Tresp, and Alois Knoll. Opendrivevla: Towards end-\nto-end autonomous driving with large vision language action\nmodel. arXiv preprint arXiv:2503.23463, 2025. 8"
+      }
+    },
+    {
+      "id": "p107-ref76",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sparsead: Sparse query-centric paradigm ",
+      "title": "Sparsead: Sparse query-centric paradigm for efficient end-to-end autonomous driving",
+      "authors": "Runwen Zhu, Jianbo Zhao, Diankun Zhang, Guoan Wang, Xiwu Chen, Siyu Zhang, Jiahao Gong, Qibin Zhou, Wenyuan Zhang, Ningzi Wang, et al",
+      "year": 2025,
+      "venue": "IEEE Transactions on Artificial Intelligence, 2025",
+      "noteZh": "原论文参考文献 [76]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Runwen Zhu, Jianbo Zhao, Diankun Zhang, Guoan Wang,\nXiwu Chen,\nSiyu Zhang,\nJiahao Gong,\nQibin Zhou,\nWenyuan Zhang, Ningzi Wang, et al.\nSparsead: Sparse\nquery-centric paradigm for efficient end-to-end autonomous\ndriving. IEEE Transactions on Artificial Intelligence, 2025."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入76/76条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 76,
+    "includedReferences": 76
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

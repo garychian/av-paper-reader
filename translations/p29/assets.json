@@ -1,0 +1,179 @@
+{
+  "source": "data/local-documents/p29/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        58,
+        205,
+        555,
+        393
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        62,
+        283,
+        550,
+        391
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        58,
+        72,
+        296,
+        231
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 5,
+      "rect": [
+        59,
+        299,
+        296,
+        445
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 5,
+      "rect": [
+        317,
+        72,
+        555,
+        261
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 6,
+      "rect": [
+        317,
+        412,
+        555,
+        504
+      ]
+    },
+    {
+      "id": "figure7",
+      "page": 6,
+      "rect": [
+        317,
+        566,
+        555,
+        658
+      ]
+    },
+    {
+      "id": "figure8",
+      "page": 7,
+      "rect": [
+        317,
+        520,
+        555,
+        692
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 2,
+      "rect": [
+        317,
+        71,
+        555,
+        198
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 3,
+      "rect": [
+        76,
+        71,
+        555,
+        220
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 4,
+      "rect": [
+        64,
+        71,
+        550,
+        240
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        59,
+        568,
+        295,
+        679
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        58,
+        71,
+        555,
+        291
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        64,
+        339,
+        290,
+        399
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 6,
+      "rect": [
+        112,
+        90,
+        296,
+        119
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 6,
+      "rect": [
+        96,
+        230,
+        296,
+        293
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-8 plus Acknowledgments left page9y74-144. References9-11 and supplement12-30 excluded.",
+    "Main captions excluded from crops. Figure5 language support set and Figure8 failure labels contain embedded English; translate separately.",
+    "R-Precision equals Recall@Kc with Kc=number relevant images for class, not Recall@fixedK.",
+    "MAP/MRP in tables are percentages; 14.27% is not14.27 in [0,1] scale.",
+    "Summary423K frames90classes vs exact tables423798frames90classes513265boxes. Training+validation344966images, not entire dataset.",
+    "Fine-tuning BLIP2 image retrieval11.13% does not exceed zero-shot NARADIO text retrieval14.27%; compare each modality separately."
+  ]
+}

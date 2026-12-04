@@ -1,0 +1,141 @@
+{
+  "source": "data/local-documents/p23/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        247,
+        554,
+        364
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        58,
+        71,
+        554,
+        302
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        81,
+        71,
+        526,
+        278
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 5,
+      "rect": [
+        87,
+        71,
+        524,
+        271
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 8,
+      "rect": [
+        58,
+        71,
+        554,
+        196
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 8,
+      "rect": [
+        58,
+        237,
+        295,
+        402
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        73,
+        86,
+        539,
+        255
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        317,
+        99,
+        554,
+        222
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        317,
+        257,
+        554,
+        354
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 8,
+      "rect": [
+        359,
+        296,
+        512,
+        361
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        317,
+        419,
+        554,
+        504
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 6,
+      "rect": [
+        371,
+        486,
+        554,
+        525
+      ]
+    }
+  ],
+  "notes": [
+    "Mainbody1-8;refs9-10,supplement11-16excluded.",
+    "Table3titleNVISIMtypo forNAVSIM; preserve mention.",
+    "Table1lowestcollisionappliesKnowValHENet++Avg .12UniADprotocol/.03VADprotocol,notalltimes:1s0tiesothers.",
+    "Table2SR69.03-67.27=1.76percentagepoints,notrelative1.76%;DS3.35points.",
+    "Table4L2.91to1.51increase.60mnotjustinsignificant;deviationmaynotmeanqualitydeclinebutseparateclaim.",
+    "Table5knowledgeonlyB84.91/67.03worsebaseline85.07/67.27;combineddesignhelpsnotallmoduleadditionsmonotonic.",
+    "Preference160KlabelsinitialQwenVLMaxwithmanualreview,notpurehumanlabelledall.",
+    "Eq1decaygammaassumeddecaybutnomaintextexplicitrange;donotinvent."
+  ]
+}

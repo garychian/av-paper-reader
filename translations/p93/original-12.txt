@@ -1,0 +1,64 @@
+              GASP: Unifying Geometric and Semantic Self-Supervised
+                             Pre-trained for Autonomous Driving
+
+                                        Appendix
+
+
+
+A. Baseline reimplementation                         applying our training recipe from Sec. 4 further enhances
+                                                           performance, while additional training improvements, such
+We base our work on the method described in [2]. How-                                                              as rotation augmentation (Sec. 3.2) and handling missing
+ever, since their implementation is closed-source we reim-                                                              rays (Sec. 3.2), provide an extra boost.  For a fair com-
+plemented their method according to their paper, their pre-                                                              parison of our main contributions, we refer to the best-
+decessor [1] as well as personal correspondence with the                                                          performing version as UnO.
+authors [47]. To verify our reimplementation, we report the
+number of parameters in the original implementation and
+                                                 Name    Details        R@P 70%
+our version in Tab. 4. Note that the decoder head matches
+perfectly (up to the value number reported in the original          UnO†    reported in [2]         67.0
+paper) and that the encoder is within a 3% margin.                UnOr   reimplemented         72.0
+                                              UnO+   our training recipe     77.6
+   Parameter count  Uno encoder  Uno decoder            UnO    our improvements      79.4
+    Reported            17.4M       0.06M              GASP   proposed method       81.6
+    Reimplementation     16.9M       0.06M
+                                                                  Table 5. 4D occupancy recall at precision 70% for our reimple-
+Table 4. Parameter count in original UnO (as reported in the paper)      mentation and original implementation [2].
+and our reimplementation.
+
+
+   In addition, we also verify our reimplementation by run-
+ning identical experiments and comparing to the results re-
+ported in the paper. In Fig. 10, we show the Average Pre-
+cision for semantic forecasting across number of training
+samples for fine-tuning with both frozen and unfrozen sen-
+sor encoder.
+
+
+
+   80
+
+   70
+
+   60
+
+   50Precision
+   40
+
+   30
+                            Reimplemented UnO UnfrozenAverage 20                       Reimplemented UnO Frozen
+   10                         Reported UnO Unfrozen
+                              Reported UnO Frozen
+
+     1         10        100         1k         10k        100k
+                Number of training samples
+
+Figure 10.  Semantic forecasting AP across number of training
+samples for our reimplemented baseline (solid) and the results re-
+ported in [2] (dashed).
+
+
+   Lastly, we show the results for 4D-occupancy in Tab. 5
+using recall at precision 70% as the metric, following the
+original paper [2]. Our results show higher performance
+numbers, which may be due to either improvements in our
+set-up or slight differences in evaluation settings. Moreover,

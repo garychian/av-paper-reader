@@ -1,0 +1,279 @@
+Table 6. The improvement rate of accuracy on traffic graph generation aspect. S.S. RL.: Sign-Sign Relation, S.L.RL.: Sign-Lane Relation,
+L.L.RL.: Light-Lane Relation, L.S. RL.: Lane Speed Relation, L.C. RL.: Lane Change Relation.
+VU
+IXC2.5
+VILA
+CV
+LoV
+QW
+MCV
+IVL2
+QW2
+OV
+QW2.5
+LV
+VILA
+OV
+LV
+IVL2
+QW2
+QW2.5
+GEM
+GPT
+Task
+8B
+8B
+8B
+8B
+8B
+7B
+8B
+8B
+7B
+7B
+7B
+7B
+40B
+72B
+72B
+72B
+72B
+72B
+1.5pro
+4o
+S.S.RL
+0.52
+0.26
+0.78
+0.00
+0.26
+0.26
+3.65
+0.78
+0.00
+0.00
+0.26
+0.26
+0.78
+1.04
+1.04
+0.00
+0.00
+0.78
+3.13
+5.21
+S.L.RL
+5.60
+5.50
+6.16
+6.86
+6.25
+4.99
+5.13
+5.60
+6.16
+5.18
+3.78
+4.62
+6.39
+3.87
+4.94
+5.60
+5.32
+10.03
+9.14
+10.63
+L.L.RL
+6.48
+4.99
+2.92
+11.11
+5.27
+6.62
+6.41
+7.55
+5.48
+5.27
+5.91
+2.99
+3.92
+12.61
+13.11
+8.05
+8.90
+8.55
+10.75
+8.19
+MEAN
+5.42
+4.81
+4.48
+7.71
+5.32
+5.11
+5.44
+5.82
+5.32
+4.70
+4.20
+3.61
+4.96
+6.71
+7.48
+5.93
+6.08
+8.60
+9.13
+9.23
+L.S.RL
+4.56
+14.26
+4.85
+6.18
+2.06
+0.29
+8.97
+9.12
+12.65
+8.24
+14.26
+8.97
+7.94
+12.06
+12.06
+15.88
+17.79
+17.06
+12.94
+17.21
+L.C.RL
+0.00
+4.21
+7.97
+14.54
+7.91
+11.35
+13.84
+8.35
+7.72
+17.22
+7.78
+17.28
+7.97
+19.32
+17.98
+7.72
+13.39
+18.88
+19.77
+15.69
+MEAN
+1.38
+7.25
+7.03
+12.01
+6.14
+8.01
+12.37
+8.59
+9.21
+14.50
+9.74
+14.77
+7.96
+17.13
+16.19
+10.19
+14.72
+18.33
+17.70
+16.15
+Table 7. The improvement rate of accuracy on traffic graph gener-
+ation aspect. The results are from the domain-specific models.
+Task
+Dols Senna DriLM DriMM DriLM-B IVL2 Ours
+9B
+7B
+4B
+7B
+4B
+4B
+4B
+S.S.RL. 0.78 0.00
+0.78
+1.82
+0.00
+0.00 0.52
+S.L.RL. 4.20 0.42
+1.40
+6.86
+4.24
+2.85 7.00
+L.L.RL. 4.34 0.07
+9.33
+4.70
+7.34
+3.99 8.69
+MEAN 3.92 0.25
+4.17
+5.60
+4.93
+2.98 6.97
+L.S.RL. 0.00 0.00
+7.21
+7.50
+8.38
+9.12 7.79
+L.C.RL. 7.72 17.28 0.00
+0.00
+7.72
+7.79 11.80
+MEAN 5.38 12.06 2.18
+2.27
+7.92
+8.14 10.59
+focusing on only one capability when adapting a founda-
+tional model to an autonomous driving domain is subop-
+timal. This approach prevents other relevant autonomous
+driving capabilities from improving and may even lead to
+significant performance degradation.
+10. Detailed Results
+The detailed results of the tertiary tasks are listed in Tab. 10,
+and more motion planning results are presented in Tab. 9.
+11. Examples of VLADBench
+Figure 5. Examples of Pavement Marking.
+Pavement Marking refers to markings painted or applied
+to roads, pavements, and other traffic areas to guide drivers,
+cyclists, and pedestrians. In this task, the questions include
+the type (a total of 20) and meaning of various pavement
+markings, including lane lines, arrows, symbols, text, etc.,
+as illustrated by the samples in Fig. 5.
+According to the directional sign within the red box in the image, 
+where will the autonomous vehicle head if it turns left? [Choice List]
+The lane sign within the red box in the image indicates a bus-only 
+lane. Based on the image, could you please specify the designated 
+operating hours for this lane? [Choice List]
+Figure 6. Examples of Traffic Sign.
+Traffic Sign refers to a visual display placed at the road-
+side or above a road to inform drivers, cyclists, and pedes-
+trians about the road, its conditions, and traffic regulations.
+The category includes lane signs, directional signs, regula-
+tory signs, prohibitory signs, warning signs and construc-
+tion signs, encompassing a total of 168 types. Specifically,
+we present two important and intriguing questions in Fig. 6,
+which are designed to conduct an in-depth evaluation of
+VLM-based AD.
+Traffic Light refers to a signaling device used to control the
+flow of traffic at intersections and other locations. The types
+include the motor vehicle light, non-motorized light, pedes-
+trian crossing light, lane light, and arrow light. The traffic
+light statuses include red, yellow, green and malfunction.
+In addition to the type and status, we also incorporate ques-
+tions regarding countdown timers, as illustrated in Fig. 7.
+Right Of Way refers to the legal right of a person or vehicle
+to proceed before an ego vehicle at an intersection or other
+point on a road. Examples are illustrated in Fig. 8. Addi-
+tionally, we provide descriptions of the actions to take when
+there are no visual prompts.
+VRU Recognition refers to the classification and detection
+2

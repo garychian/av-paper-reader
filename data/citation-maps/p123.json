@@ -1,0 +1,514 @@
+{
+  "paperId": "p123",
+  "title": "Detecting Temporal Misalignment Attacks in Multimodal Fusion for Autonomous Driving",
+  "titleZh": "检测自动驾驶多模态融合中的时间错位攻击",
+  "authors": "Md Hasan Shahriar, Mohaimin Al Barat, Harshavardhan Sundar, Ning Zhang, Naren Ramakrishnan, Thomas Hou, Wenjing Lou",
+  "venue": "ICLR 2026",
+  "absUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/9d80ec75f819bc1899399e261f47f829-Abstract-Conference.html",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p123",
+      "role": "center",
+      "label": "Detecting Temporal Misalignment Attacks in Multimodal Fusion for Autonomous Driving",
+      "title": "Detecting Temporal Misalignment Attacks in Multimodal Fusion for Autonomous Driving",
+      "authors": "Md Hasan Shahriar, Mohaimin Al Barat, Harshavardhan Sundar, Ning Zhang, Naren Ramakrishnan, Thomas Hou, Wenjing Lou",
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "libraryId": "p123",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Published as a conference paper at ICLR 2026\nDETECTING TEMPORAL MISALIGNMENT ATTACKS IN\nMULTIMODAL FUSION FOR AUTONOMOUS DRIVING\nMd Hasan Shahriar†\nMd Mohaimin Al Barat†\nHarshavardhan Sundar‡\nNaren Ramakrishnan†\nNing Zhang§\nY. Thomas Hou†\nWenjing Lou†\n†Virginia Tech, Blacksburg, VA, USA\n{hshahriar, barat, naren, thou, wjlou}@vt.edu\n‡Amazon.com, Inc., Seattle, WA, USA\nhsundar427@gmail.com\n§Washington University in St. Louis, St. Louis, MO, USA\nzhang.ning@wustl.edu\nABSTRACT\nMultimodal fusion (MMF) is crucial for autonomous driving perception, combin-\ning camera and LiDAR streams for reliable scene understanding. However, its re-\nliance on precise temporal synchronization introduces a vulnerability: adversaries\ncan exploit network-induced delays to subtly misalign sensor streams, degrading\nMMF performance. To address this, we propose AION, a lightweight, plug-in\ndefense tailored for the autonomous driving scenario. AION integrates continuity-\naware contrastive learning to learn smooth multimodal representations and a\nDTW-based detection mechanism to trace temporal alignment paths and generate\nmisalignment scores. AION demonstrates strong and consistent robustness against\na wide range of temporal misalignment attacks on KITTI and nuScenes, achieving\nhigh average AUROC for camera-only (0.9493) and LiDAR-only (0.9495) attacks,\nwhile sustaining robust performance under joint cross-modal attacks (0.9195 on\nmost attacks) with low false-positive rates across fusion backbones. Code is avail-\nable at: https://github.com/shahriar0651/AION.\n1\nINTRODUCTION\nAutonomous vehicles rely on multimodal fusion (MMF) of complementary sensors such as cameras\nand LiDAR to achieve robust perception (Zhang et al., 2023; Feng et al., 2020; Chen et al., 2017).\nWhile cameras provide rich semantic texture and LiDAR delivers accurate geometric depth, their\nintegration crucially depends on precise temporal synchronization. Misalignments in frames can\ncause fusion models to miss objects or generate spurious detections, leading to significant safety\nhazards in downstream planning and control (Kuhse et al., 2024).\nRecent studies, including our prior work, have shown that temporal desynchronization is not only\na benign calibration issue but also a potential attack vector, known as a temporal misalignment\n(TMA) attack (Shahriar et al., 2026). Network-induced delays or timestamp manipulation can be\nexploited by adversaries to misalign sensor streams in time, thereby degrading the performance of\ndetection and tracking without altering sensor content (Finkenzeller et al., 2025). Specifically, we\ndemonstrated that even a single-frame LiDAR delay can reduce average precision by more than 88%\nacross multiple detection models (Shahriar et al., 2026).\nExisting efforts to handle temporal inconsistency primarily focus on calibration and benign jitter\ncompensation, such as filtering or offline timestamp alignment (Taylor & Nieto, 2016; Zhao et al.,\n2021). While effective for clock drift or noise, these methods assume cooperative settings and do\nnot detect deliberate, adversarial misalignments. On the defense side, most work has targeted ad-\nversarial examples or sensor spoofing (Sato et al., 2025; Gao et al., 2021), rely on spatial, semantic,\nor cross-modal inconsistencies through consistency checks, autoencoders, or hardware safeguards,\nleaving the temporal dimension of fusion largely unaddressed. Man et al. (2023) enforces track–label\nconsistency but ignores timestamp validity; Li et al. (2020) detects context violations yet fails on\ntime-shifted data; and Xu et al. (2024) catches gross spoofing but overlooks subtle desynchroniza-\n1\n"
+      }
+    },
+    {
+      "title": "Using dynamic time warping to find patterns in time series",
+      "authors": "Donald J Berndt and James Clifford",
+      "year": 1994,
+      "venue": "Proceedings of the 3rd international conference on knowledge discovery and data mining",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Donald J Berndt and James Clifford. Using dynamic time warping to find patterns in time series.\nIn Proceedings of the 3rd international conference on knowledge discovery and data mining, pp.\n359–370, 1994."
+      },
+      "id": "p123-ref-1",
+      "role": "cited",
+      "label": "Using dynamic time warping to find patterns in time series",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush\nKrishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom. nuscenes: A multimodal dataset for\nautonomous driving. In Proceedings of the IEEE/CVF conference on computer vision and pattern\nrecognition, pp. 11621–11631, 2020."
+      },
+      "id": "p123-ref-2",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Comprehensive experimental analyses of automotive attack surfaces",
+      "authors": "Stephen Checkoway, Damon McCoy, Brian Kantor, Danny Anderson, Hovav Shacham, Stefan Savage, Karl Koscher, Alexei Czeskis, Franziska Roesner, and Tadayoshi Kohno",
+      "year": 2011,
+      "venue": "20th USENIX security symposium (USENIX Security 11)",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Stephen Checkoway, Damon McCoy, Brian Kantor, Danny Anderson, Hovav Shacham, Stefan Sav-\nage, Karl Koscher, Alexei Czeskis, Franziska Roesner, and Tadayoshi Kohno. Comprehensive ex-\nperimental analyses of automotive attack surfaces. In 20th USENIX security symposium (USENIX\nSecurity 11), 2011."
+      },
+      "id": "p123-ref-3",
+      "role": "cited",
+      "label": "Comprehensive experimental analyses of automotive attack surfaces",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-view 3d object detection network for autonomous driving",
+      "authors": "Xiaozhi Chen, Huimin Ma, Ji Wan, Bo Li, and Tian Xia",
+      "year": 2017,
+      "venue": "Proceedings of the IEEE conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiaozhi Chen, Huimin Ma, Ji Wan, Bo Li, and Tian Xia. Multi-view 3d object detection network\nfor autonomous driving. In Proceedings of the IEEE conference on Computer Vision and Pattern\nRecognition, pp. 1907–1915, 2017."
+      },
+      "id": "p123-ref-4",
+      "role": "cited",
+      "label": "Multi-view 3d object detection network for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "On the (in) security of secure ros2",
+      "authors": "Gelei Deng, Guowen Xu, Yuan Zhou, Tianwei Zhang, and Yang Liu",
+      "year": 2022,
+      "venue": "Proceedings of the",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Gelei Deng, Guowen Xu, Yuan Zhou, Tianwei Zhang, and Yang Liu. On the (in) security of secure\nros2. In Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications\nSecurity, pp. 739–753, 2022."
+      },
+      "id": "p123-ref-5",
+      "role": "cited",
+      "label": "On the (in) security of secure ros2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deep multi-modal object detection and semantic segmentation for autonomous driving: Datasets, methods, and challenges",
+      "authors": "Di Feng, Christian Haase-Sch¨utz, Lars Rosenbaum, Heinz Hertlein, Claudius Glaeser, Fabian Timm, Werner Wiesbeck, and Klaus Dietmayer",
+      "year": 2020,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 22(3):1341–1360",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Di Feng, Christian Haase-Sch¨utz, Lars Rosenbaum, Heinz Hertlein, Claudius Glaeser, Fabian Timm,\nWerner Wiesbeck, and Klaus Dietmayer. Deep multi-modal object detection and semantic seg-\nmentation for autonomous driving: Datasets, methods, and challenges. IEEE Transactions on\nIntelligent Transportation Systems, 22(3):1341–1360, 2020."
+      },
+      "id": "p123-ref-6",
+      "role": "cited",
+      "label": "Deep multi-modal object detection and semantic segmentation for autonomous drivi",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sensor fusion desynchronization attacks",
+      "authors": "Andreas Finkenzeller, Andrew Roberts, Mauro Bellone, Olaf Maennel, Mohammad Hamad, and Sebastian Steinhorst",
+      "year": 2025,
+      "venue": "37th Euromicro Conference on Real-Time Systems (ECRTS",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Andreas Finkenzeller, Andrew Roberts, Mauro Bellone, Olaf Maennel, Mohammad Hamad, and\nSebastian Steinhorst. Sensor fusion desynchronization attacks. In 37th Euromicro Conference on\nReal-Time Systems (ECRTS 2025), pp. 6–1. Schloss Dagstuhl–Leibniz-Zentrum f¨ur Informatik,\n2025."
+      },
+      "id": "p123-ref-7",
+      "role": "cited",
+      "label": "Sensor fusion desynchronization attacks",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Fast and vulnerable: A story of telematic failures",
+      "authors": "Ian Foster, Andrew Prudhomme, Karl Koscher, and Stefan Savage",
+      "year": 2015,
+      "venue": "9th USENIX Workshop on Offensive Technologies (WOOT 15)",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ian Foster, Andrew Prudhomme, Karl Koscher, and Stefan Savage. Fast and vulnerable: A story of\ntelematic failures. In 9th USENIX Workshop on Offensive Technologies (WOOT 15), 2015."
+      },
+      "id": "p123-ref-8",
+      "role": "cited",
+      "label": "Fast and vulnerable",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Autonomous driving security: State of the art and challenges",
+      "authors": "Cong Gao, Geng Wang, Weisong Shi, Zhongmin Wang, and Yanping Chen",
+      "year": 2021,
+      "venue": "IEEE Internet of Things Journal, 9(10):7572–7595",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Cong Gao, Geng Wang, Weisong Shi, Zhongmin Wang, and Yanping Chen. Autonomous driving\nsecurity: State of the art and challenges. IEEE Internet of Things Journal, 9(10):7572–7595,\n2021."
+      },
+      "id": "p123-ref-9",
+      "role": "cited",
+      "label": "Autonomous driving security",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Are we ready for autonomous driving? the kitti vision benchmark suite",
+      "authors": "Andreas Geiger, Philip Lenz, and Raquel Urtasun",
+      "year": 2012,
+      "venue": "In",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we ready for autonomous driving? the kitti\nvision benchmark suite. In 2012 IEEE conference on computer vision and pattern recognition,\npp. 3354–3361. IEEE, 2012."
+      },
+      "id": "p123-ref-10",
+      "role": "cited",
+      "label": "Are we ready for autonomous driving? the kitti vision benchmark suite",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Secure over-the-air software update for connected vehicles",
+      "authors": "Amrita Ghosal, Subir Halder, and Mauro Conti",
+      "year": 2022,
+      "venue": "Computer Networks, 218:109394",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Amrita Ghosal, Subir Halder, and Mauro Conti. Secure over-the-air software update for connected\nvehicles. Computer Networks, 218:109394, 2022."
+      },
+      "id": "p123-ref-11",
+      "role": "cited",
+      "label": "Secure over-the-air software update for connected vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deep residual learning for image recognition",
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun",
+      "year": 2016,
+      "venue": "Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recog-\nnition. In Proceedings of the IEEE conference on computer vision and pattern recognition, pp.\n770–778, 2016."
+      },
+      "id": "p123-ref-12",
+      "role": "cited",
+      "label": "Deep residual learning for image recognition",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sync or sink? the robustness of sensor fusion against temporal misalignment",
+      "authors": "Daniel Kuhse, Nils Holscher, Mario Gunzel, Harun Teper, Georg Von Der Bruggen, Jian-Jia Chen, and Ching-Chi Lin",
+      "year": 2024,
+      "venue": "IEEE Real-Time and Embedded Technology and Applications Symposium",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Daniel Kuhse, Nils Holscher, Mario Gunzel, Harun Teper, Georg Von Der Bruggen, Jian-Jia Chen,\nand Ching-Chi Lin. Sync or sink? the robustness of sensor fusion against temporal misalignment.\nIn IEEE Real-Time and Embedded Technology and Applications Symposium, pp. 122–134, 2024."
+      },
+      "id": "p123-ref-13",
+      "role": "cited",
+      "label": "Sync or sink? the robustness of sensor fusion against temporal misalignment",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pointpillars: Fast encoders for object detection from point clouds",
+      "authors": "Alex H Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar Beijbom",
+      "year": 2019,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Alex H Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar Beijbom. Point-\npillars: Fast encoders for object detection from point clouds. In Proceedings of the IEEE/CVF\nconference on computer vision and pattern recognition, pp. 12697–12705, 2019."
+      },
+      "id": "p123-ref-14",
+      "role": "cited",
+      "label": "Pointpillars",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Connecting the dots: Detecting adversarial perturbations using context inconsistency",
+      "authors": "Shasha Li, Shitong Zhu, Sudipta Paul, Amit Roy-Chowdhury, Chengyu Song, Srikanth Krishnamurthy, Ananthram Swami, and Kevin S Chan",
+      "year": 2020,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Shasha Li, Shitong Zhu, Sudipta Paul, Amit Roy-Chowdhury, Chengyu Song, Srikanth Krishna-\nmurthy, Ananthram Swami, and Kevin S Chan. Connecting the dots: Detecting adversarial pertur-\nbations using context inconsistency. In European Conference on Computer Vision, pp. 396–413.\nSpringer, 2020."
+      },
+      "id": "p123-ref-15",
+      "role": "cited",
+      "label": "Connecting the dots",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Relaxing contrastiveness in multimodal representation learning",
+      "authors": "Zudi Lin, Erhan Bas, Kunwar Yashraj Singh, Gurumurthy Swaminathan, and Rahul Bhotika",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF winter conference on applications of computer vision",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Zudi Lin, Erhan Bas, Kunwar Yashraj Singh, Gurumurthy Swaminathan, and Rahul Bhotika. Re-\nlaxing contrastiveness in multimodal representation learning. In Proceedings of the IEEE/CVF\nwinter conference on applications of computer vision, pp. 2227–2236, 2023."
+      },
+      "id": "p123-ref-16",
+      "role": "cited",
+      "label": "Relaxing contrastiveness in multimodal representation learning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bevfusion: Multi-task multi-sensor fusion with unified bird’s-eye view representation",
+      "authors": "Zhijian Liu, Haotian Tang, Alexander Amini, Xinyu Yang, Huizi Mao, Daniela L Rus, and Song Han",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Zhijian Liu, Haotian Tang, Alexander Amini, Xinyu Yang, Huizi Mao, Daniela L Rus, and Song\nHan. Bevfusion: Multi-task multi-sensor fusion with unified bird’s-eye view representation. In\n2023 IEEE international conference on robotics and automation (ICRA), pp. 2774–2781. IEEE,\n2023."
+      },
+      "id": "p123-ref-17",
+      "role": "cited",
+      "label": "Bevfusion",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "That person moves like a car: Misclassification attack detection for autonomous systems using spatiotemporal consistency",
+      "authors": "Yanmao Man, Raymond Muller, Ming Li, Z Berkay Celik, and Ryan Gerdes",
+      "year": 2023,
+      "venue": "32nd USENIX Security Symposium (USENIX Security 23)",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Yanmao Man, Raymond Muller, Ming Li, Z Berkay Celik, and Ryan Gerdes. That person moves\nlike a car: Misclassification attack detection for autonomous systems using spatiotemporal con-\nsistency. In 32nd USENIX Security Symposium (USENIX Security 23), pp. 6929–6946, 2023."
+      },
+      "id": "p123-ref-18",
+      "role": "cited",
+      "label": "That person moves like a car",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Remote exploitation of an unaltered passenger vehicle",
+      "authors": "Charlie Miller and Chris Valasek",
+      "year": 2015,
+      "venue": "Black Hat USA",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Charlie Miller and Chris Valasek. Remote exploitation of an unaltered passenger vehicle. Black Hat\nUSA, 2015(S 91):1–91, 2015."
+      },
+      "id": "p123-ref-19",
+      "role": "cited",
+      "label": "Remote exploitation of an unaltered passenger vehicle",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "On the realism of lidar spoofing attacks against autonomous driving vehicle at high speed and long distance",
+      "authors": "Takami Sato, Ryo Suzuki, Yuki Hayakawa, Kazuma Ikeda, Ozora Sako, Rokuto Nagata, Ryo Yoshida, Qi Alfred Chen, and Kentaro Yoshioka",
+      "year": 2025,
+      "venue": "Proceedings of the Network and Distributed System Security Symposium (NDSS)",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Takami Sato, Ryo Suzuki, Yuki Hayakawa, Kazuma Ikeda, Ozora Sako, Rokuto Nagata, Ryo\nYoshida, Qi Alfred Chen, and Kentaro Yoshioka. On the realism of lidar spoofing attacks against\nautonomous driving vehicle at high speed and long distance. In Proceedings of the Network and\nDistributed System Security Symposium (NDSS), 2025."
+      },
+      "id": "p123-ref-20",
+      "role": "cited",
+      "label": "On the realism of lidar spoofing attacks against autonomous driving vehicle at h",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Temporal misalignment attacks against multimodal perception in autonomous driving",
+      "authors": "Md Hasan Shahriar, Md Mohaimin Al Barat, Harshavardhan Sundar, Naren Ramakrishnan, Y Thomas Hou, and Wenjing Lou",
+      "year": 2026,
+      "venue": "In",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Md Hasan Shahriar, Md Mohaimin Al Barat, Harshavardhan Sundar, Naren Ramakrishnan,\nY Thomas Hou, and Wenjing Lou. Temporal misalignment attacks against multimodal perception\nin autonomous driving. In 2026 IEEE Conference on Secure and Trustworthy Machine Learning\n(SaTML). IEEE, 2026."
+      },
+      "id": "p123-ref-21",
+      "role": "cited",
+      "label": "Temporal misalignment attacks against multimodal perception in autonomous drivin",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Motion-based calibration of multimodal sensor extrinsics and timing offset estimation",
+      "authors": "Zachary Taylor and Juan Nieto",
+      "year": 2016,
+      "venue": "IEEE Transactions on Robotics, 32(5):1215–1229",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Zachary Taylor and Juan Nieto. Motion-based calibration of multimodal sensor extrinsics and timing\noffset estimation. IEEE Transactions on Robotics, 32(5):1215–1229, 2016."
+      },
+      "id": "p123-ref-22",
+      "role": "cited",
+      "label": "Motion-based calibration of multimodal sensor extrinsics and timing offset estim",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Openpcdet: An open-source toolbox for 3d object detection from point clouds",
+      "authors": "OpenPCDet Development Team",
+      "year": 2020,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "OpenPCDet Development Team. Openpcdet: An open-source toolbox for 3d object detection from\npoint clouds. https://github.com/open-mmlab/OpenPCDet, 2020."
+      },
+      "id": "p123-ref-23",
+      "role": "cited",
+      "label": "Openpcdet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Physcout: Detecting sensor spoofing attacks via spatio-temporal consistency",
+      "authors": "Yuan Xu, Gelei Deng, Xingshuo Han, Guanlin Li, Han Qiu, and Tianwei Zhang",
+      "year": 2024,
+      "venue": "Proceedings of the",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Yuan Xu, Gelei Deng, Xingshuo Han, Guanlin Li, Han Qiu, and Tianwei Zhang. Physcout: Detect-\ning sensor spoofing attacks via spatio-temporal consistency. In Proceedings of the 2024 on ACM\nSIGSAC Conference on Computer and Communications Security, pp. 1879–1893, 2024."
+      },
+      "id": "p123-ref-24",
+      "role": "cited",
+      "label": "Physcout",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A multi-factor authenticated blockchain-based ota update framework for connected autonomous vehicles",
+      "authors": "Sadia Yeasmin and Anwar Haque",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Sadia Yeasmin and Anwar Haque. A multi-factor authenticated blockchain-based ota update frame-\nwork for connected autonomous vehicles. In 2021 IEEE 94th Vehicular Technology Conference\n(VTC2021-Fall), pp. 1–6. IEEE, 2021."
+      },
+      "id": "p123-ref-25",
+      "role": "cited",
+      "label": "A multi-factor authenticated blockchain-based ota update framework for connected",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-modal fusion technology based on vehicle information: A survey",
+      "authors": "Xinyu Zhang, Yan Gong, Jianli Lu, Jiayi Wu, Zhiwei Li, Dafeng Jin, and Jun Li",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Vehicles, 8 (6):3605–3619",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Xinyu Zhang, Yan Gong, Jianli Lu, Jiayi Wu, Zhiwei Li, Dafeng Jin, and Jun Li. Multi-modal fusion\ntechnology based on vehicle information: A survey. IEEE Transactions on Intelligent Vehicles, 8\n(6):3605–3619, 2023."
+      },
+      "id": "p123-ref-26",
+      "role": "cited",
+      "label": "Multi-modal fusion technology based on vehicle information",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Calibdnn: multimodal sensor calibration for perception using deep neural networks",
+      "authors": "Ganning Zhao, Jiesi Hu, Suya You, and C-C Jay Kuo",
+      "year": 2021,
+      "venue": "Signal Processing, Sensor/Information Fusion, and Target Recognition XXX, volume 11756",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "Ganning Zhao, Jiesi Hu, Suya You, and C-C Jay Kuo. Calibdnn: multimodal sensor calibration for\nperception using deep neural networks. In Signal Processing, Sensor/Information Fusion, and\nTarget Recognition XXX, volume 11756, pp. 324–335. SPIE, 2021."
+      },
+      "id": "p123-ref-27",
+      "role": "cited",
+      "label": "Calibdnn",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 27,
+    "includedReferences": 27,
+    "noteZh": "参考文献区检测到27条，纳入27条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

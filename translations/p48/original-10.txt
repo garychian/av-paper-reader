@@ -1,0 +1,129 @@
+Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu
+Qiao, and Hongyang Li. Planning-oriented autonomous driv-
+ing. In Conference on Computer Vision and Pattern Recog-
+nition, 2023. 3
+[25] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,
+Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai
+Wang, et al. Planning-oriented autonomous driving. In Con-
+ference on Computer Vision and Pattern Recognition, 2023.
+8
+[26] Zhijian Huang, Chengjian Feng, Feng Yan, Baihui Xiao, Ze-
+qun Jie, Yujie Zhong, Xiaodan Liang, and Lin Ma. Drivemm:
+All-in-one large multimodal model for autonomous driving.
+arXiv preprint arXiv:2412.07689, 2024. 2, 6, 7
+[27] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie
+Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,
+and Xinggang Wang. Vad: Vectorized scene representation
+for efficient autonomous driving. In International Confer-
+ence on Computer Vision, 2023. 3
+[28] Bo Jiang, Shaoyu Chen, Bencheng Liao, Xingyu Zhang,
+Wei Yin, Qian Zhang, Chang Huang, Wenyu Liu, and Xing-
+gang Wang. Senna: Bridging large vision-language mod-
+els and end-to-end autonomous driving.
+arXiv preprint
+arXiv:2410.22313, 2024. 6
+[29] Siddharth Karamcheti, Suraj Nair, Annie S Chen, Thomas
+Kollar, Chelsea Finn, Dorsa Sadigh, and Percy Liang.
+Language-driven representation learning for robotics. arXiv
+preprint arXiv:2302.12766, 2023. 1
+[30] Jinkyu Kim, Anna Rohrbach, Trevor Darrell, John Canny,
+and Zeynep Akata. Textual explanations for self-driving ve-
+hicles. In European conference on computer vision, 2018.
+6
+[31] Jinkyu Kim, Teruhisa Misu, Yi-Ting Chen, Ashish Tawari,
+and John Canny.
+Grounding human-to-vehicle advice for
+self-driving vehicles. In Conference on Computer Vision and
+Pattern Recognition, 2019. 3, 6, 1
+[32] Iuliia Kotseruba, Amir Rasouli, and John K Tsotsos. Joint
+attention in autonomous driving (jaad).
+arXiv preprint
+arXiv:1609.04741, 2016. 3
+[33] Bohao Li, Yuying Ge, Yixiao Ge, Guangzhi Wang, Rui
+Wang, Ruimao Zhang, and Ying Shan. Seed-bench: Bench-
+marking multimodal large language models. In Conference
+on Computer Vision and Pattern Recognition, 2024. 3
+[34] Bo Li, Yuanhan Zhang, Dong Guo, Renrui Zhang, Feng
+Li, Hao Zhang, Kaichen Zhang, Yanwei Li, Ziwei Liu, and
+Chunyuan Li.
+Llava-onevision: Easy visual task transfer.
+arXiv preprint arXiv:2408.03326, 2024. 6, 8
+[35] Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi.
+BLIP-2:
+bootstrapping language-image pre-training with
+frozen image encoders and large language models. In ICML,
+2023. 2
+[36] Kaican Li, Kai Chen, Haoyu Wang, Lanqing Hong, Chao-
+qiang Ye, Jianhua Han, Yukuai Chen, Wei Zhang, Chunjing
+Xu, Dit-Yan Yeung, et al. Coda: A real-world road corner
+case dataset for object detection in autonomous driving. In
+European Conference on Computer Vision. Springer, 2022.
+3, 6
+[37] KunChang Li, Yinan He, Yi Wang, Yizhuo Li, Wenhai
+Wang, Ping Luo, Yali Wang, Limin Wang, and Yu Qiao.
+Videochat: Chat-centric video understanding. arXiv preprint
+arXiv:2305.06355, 2023. 1
+[38] Yanze Li, Wenhua Zhang, Kai Chen, Yanxin Liu, Pengxiang
+Li, Ruiyuan Gao, Lanqing Hong, Meng Tian, Xinhai Zhao,
+Zhenguo Li, et al.
+Automated evaluation of large vision-
+language models on self-driving corner cases. arXiv preprint
+arXiv:2404.10595, 2024. 3
+[39] Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong
+Lu, and Jose M Alvarez. Is ego status all you need for open-
+loop end-to-end autonomous driving?
+In Conference on
+Computer Vision and Pattern Recognition, 2024. 3
+[40] Chin-Yew Lin. Rouge: A package for automatic evaluation
+of summaries. In Text summarization branches out, pages
+74–81, 2004. 3
+[41] Ji Lin, Hongxu Yin, Wei Ping, Pavlo Molchanov, Moham-
+mad Shoeybi, and Song Han. Vila: On pre-training for vi-
+sual language models. In Conference on Computer Vision
+and Pattern Recognition, pages 26689–26699, 2024. 2
+[42] Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee.
+Visual instruction tuning. Advances in neural information
+processing systems, 36, 2023. 1, 2
+[43] Haotian Liu, Chunyuan Li, Yuheng Li, Bo Li, Yuanhan
+Zhang, Sheng Shen, and Yong Jae Lee.
+Llava-next: Im-
+proved reasoning, ocr, and world knowledge, 2024. 2
+[44] Yuan Liu, Haodong Duan, Yuanhan Zhang, Bo Li, Songyang
+Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He,
+Ziwei Liu, et al. Mmbench: Is your multi-modal model an
+all-around player?
+In European Conference on Computer
+Vision. Springer, 2024. 3
+[45] Yuhang Lu, Yichen Yao, Jiadong Tu, Jiangnan Shao, Yuexin
+Ma, and Xinge Zhu. Can lvlms obtain a driver’s license?
+a benchmark towards reliable agi for autonomous driving.
+arXiv preprint arXiv:2409.02914, 2024. 3, 6, 1
+[46] Yingzi Ma, Yulong Cao, Jiachen Sun, Marco Pavone, and
+Chaowei Xiao. Dolphins: Multimodal language model for
+driving. In European Conference on Computer Vision, 2024.
+3, 6, 7, 1
+[47] Srikanth Malla, Chiho Choi, Isht Dwivedi, Joon Hee Choi,
+and Jiachen Li. Drama: Joint risk localization and caption-
+ing in driving. In Winter Conference on Applications of Com-
+puter Vision, 2023. 3, 6, 1
+[48] Jiageng Mao, Minzhe Niu, Chenhan Jiang, Hanxue Liang,
+Jingheng Chen, Xiaodan Liang, Yamin Li, Chaoqiang Ye,
+Wei Zhang, Zhenguo Li, et al.
+One million scenes
+for autonomous driving:
+Once dataset.
+arXiv preprint
+arXiv:2106.11037, 2021. 3
+[49] Jiageng Mao, Yuxi Qian, Junjie Ye, Hang Zhao, and Yue
+Wang. Gpt-driver: Learning to drive with gpt. arXiv preprint
+arXiv:2310.01415, 2023. 1, 6
+[50] Ana-Maria Marcu, Long Chen, Jan H¨unermann, Alice Karn-
+sund, Benoit Hanotte, Prajwal Chidananda, Saurabh Nair,
+Vijay Badrinarayanan, Alex Kendall, Jamie Shotton, et al.
+Lingoqa: Visual question answering for autonomous driv-
+ing. In European Conference on Computer Vision, 2024. 1,
+3, 6
+[51] Michael Moor, Qian Huang, Shirley Wu, Michihiro Ya-
+sunaga, Yash Dalmia, Jure Leskovec, Cyril Zakka, Ed-
+uardo Pontes Reis, and Pranav Rajpurkar. Med-flamingo: a
+10

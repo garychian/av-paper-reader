@@ -1,0 +1,769 @@
+{
+  "paperId": "p136",
+  "title": "SparseCoop: Cooperative Perception with Kinematic-Grounded Queries",
+  "titleZh": "SparseCoop：带运动学根基查询的协同感知",
+  "authors": "Jiahao Wang, Zhongwei Jiang, Wenchao Sun, Jiaru Zhong, Haibao Yu, Yuner Zhang, Chenyang Lu, Chuang Zhang, Lei He, Shaobing Xu, Jianqiang Wang",
+  "venue": "AAAI 2026",
+  "absUrl": "https://arxiv.org/abs/2512.06838",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p136",
+      "role": "center",
+      "label": "SparseCoop",
+      "title": "SparseCoop: Cooperative Perception with Kinematic-Grounded Queries",
+      "authors": "Jiahao Wang, Zhongwei Jiang, Wenchao Sun, Jiaru Zhong, Haibao Yu, Yuner Zhang, Chenyang Lu, Chuang Zhang, Lei He, Shaobing Xu, Jianqiang Wang",
+      "year": 2026,
+      "venue": "AAAI 2026",
+      "libraryId": "p136",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "SparseCoop: Cooperative Perception with Kinematic-Grounded Queries\nJiahao Wang1, Zhongwei Jiang2, Wenchao Sun1, Jiaru Zhong3, Haibao Yu4, Yuner Zhang5,\nChenyang Lu1, Chuang Zhang1, Lei He1, Shaobing Xu1 * , Jianqiang Wang1 *†\n1Tsinghua University. 2Nanyang Technological University. 3The Hong Kong Polytechnic University.\n4The University of Hong Kong. 5University of Pennsylvania.\nAbstract\nCooperative perception is critical for autonomous driving,\novercoming the inherent limitations of a single vehicle, such\nas occlusions and constrained fields-of-view. However, cur-\nrent approaches sharing dense Bird’s-Eye-View (BEV) fea-\ntures are constrained by quadratically-scaling communication\ncosts and the lack of flexibility and interpretability for pre-\ncise alignment across asynchronous or disparate viewpoints.\nWhile emerging sparse query-based methods offer an alter-\nnative, they often suffer from inadequate geometric represen-\ntations, suboptimal fusion strategies, and training instability.\nIn this paper, we propose SparseCoop, a fully sparse coop-\nerative perception framework for 3D detection and tracking\nthat completely discards intermediate BEV representations.\nOur framework features a trio of innovations: a kinematic-\ngrounded instance query that uses an explicit state vector\nwith 3D geometry and velocity for precise spatio-temporal\nalignment; a coarse-to-fine aggregation module for robust fu-\nsion; and a cooperative instance denoising task to accelerate\nand stabilize training. Experiments on V2X-Seq and Grif-\nfin datasets show SparseCoop achieves state-of-the-art per-\nformance. Notably, it delivers this with superior computa-\ntional efficiency, low transmission cost, and strong robust-\nness to communication latency. Code is available at https:\n//github.com/wang-jh18-SVM/SparseCoop.\n1\nIntroduction\nA robust perception system is fundamental for autonomous\ndriving, but systems confined to a single vehicle are in-\nherently limited by sensor field-of-view constraints, long-\nrange sensing fall-off, and severe occlusions. These chal-\nlenges create a critical bottleneck, preventing autonomous\nsystems from achieving the comprehensive awareness nec-\nessary for safe deployment in complex scenarios. To over-\ncome these individual limitations, cooperative perception\nhas emerged as a key paradigm. By enabling information ex-\nchange between multiple agents—such as vehicles (V2V),\n*Corresponding authors: Jianqiang Wang and Shaobing Xu\n(wjqlws@tsinghua.edu.cn, shaobxu@tsinghua.edu.cn)\n†This work was supported by the National Natural Science\nFoundation of China for the Science Fund for Creative Research\nGroups (No. 52221005) and the Key Project (No. 52131201).\nCopyright © 2026, Association for the Advancement of Artificial\nIntelligence (www.aaai.org). All rights reserved.\n(a) Dense BEV Feature\nSequential Images\nFrom Other Agents\n(a.1) Selected/Compressed BEV Feature\n(a.2) Sparse Query with Anchor Point\n(b) Sparse Kinematic-Grounded Query\nFigure 1: Comparison of cooperative perception pipelines.\nExisting methods (a) are bottlenecked by the intermediate\ndense BEV features, even when these features are selected,\ncompressed (a.1) or encoded into sparse queries anchored to\nreference points (a.2). In contrast, SparseCoop (b) is a fully\nsparse paradigm that bypasses BEV step, directly extracting\nqueries grounded by rich state vectors from image features.\ninfrastructure (V2I), and drones (V2D)—it creates a col-\nlective sensing system with capabilities far beyond a single\nvehicle’s. Among various strategies, feature-level fusion is\nwidely researched for its effective balance between preserv-\ning rich information and maintaining manageable commu-\nnication bandwidth (Gao et al. 2024; Han et al. 2023).\nThe central challenge in feature-level fusion lies in find-\ning a representation that is both efficient for transmission\nand expressive for robust fusion. The dominant approach\nhas been to share dense Bird’s-Eye-View (BEV) feature\nmaps, which provide a unified spatial grid (Xu et al. 2022b,\n2023; Hu et al. 2023), as shown in Figure 1(a.1). How-\never, this paradigm suffers from fundamental drawbacks: it\ncreates prohibitive communication and computational costs\nthat scale quadratically with perception range, and its ab-\nstract scene-level features are difficult to align precisely\nacross agents, especially under temporal asynchrony. To ad-\ndress these inefficiencies, recent research has shifted to-\nwards sparse, query-based methods that represent the scene\nwith a compact set of object-centric queries.\nWhile this emerging sparse paradigm promises greater ef-\nficiency and interpretability, it introduces its own set of unre-\narXiv:2512.06838v1  [cs.CV]  7 Dec 2025\n"
+      }
+    },
+    {
+      "title": "Cooperative Perception for 3D Object Detection in Driving Scenarios Using Infrastructure Sensors",
+      "authors": "Arnold, E.; Dianati, M.; De Temple, R.; and Fallah, S",
+      "year": 2022,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 23(3): 1852–1864",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Arnold, E.; Dianati, M.; De Temple, R.; and Fallah, S. 2022.\nCooperative Perception for 3D Object Detection in Driving\nScenarios Using Infrastructure Sensors. IEEE Transactions\non Intelligent Transportation Systems, 23(3): 1852–1864."
+      },
+      "id": "p136-ref-1",
+      "role": "cited",
+      "label": "Cooperative Perception for 3D Object Detection in Driving Scenarios Using Infras",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuScenes: A Multimodal Dataset for Autonomous Driving",
+      "authors": "Caesar, H.; Bankiti, V.; Lang, A. H.; Vora, S.; Liong, V. E.; Xu, Q.; Krishnan, A.; Pan, Y.; Baldan, G.; and Beijbom, O",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Caesar, H.; Bankiti, V.; Lang, A. H.; Vora, S.; Liong, V. E.;\nXu, Q.; Krishnan, A.; Pan, Y.; Baldan, G.; and Beijbom, O.\n2020.\nnuScenes: A Multimodal Dataset for Autonomous\nDriving. In 2020 IEEE/CVF Conference on Computer Vi-\nsion and Pattern Recognition (CVPR), 11618–11628."
+      },
+      "id": "p136-ref-2",
+      "role": "cited",
+      "label": "nuScenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Survey on Cooperative Perception in an Automotive Context",
+      "authors": "Caillot, A.; Ouerghi, S.; Vasseur, P.; Boutteau, R.; and Dupuis, Y",
+      "year": 2022,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 23(9): 14204–14223",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Caillot, A.; Ouerghi, S.; Vasseur, P.; Boutteau, R.; and\nDupuis, Y. 2022.\nSurvey on Cooperative Perception in\nan Automotive Context. IEEE Transactions on Intelligent\nTransportation Systems, 23(9): 14204–14223."
+      },
+      "id": "p136-ref-3",
+      "role": "cited",
+      "label": "Survey on Cooperative Perception in an Automotive Context",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cooper: Cooperative Perception for Connected Autonomous Vehicles Based on 3D Point Clouds",
+      "authors": "Chen, Q.; Tang, S.; Yang, Q.; and Fu, S",
+      "year": 2019,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Chen, Q.; Tang, S.; Yang, Q.; and Fu, S. 2019.\nCooper:\nCooperative Perception for Connected Autonomous Vehi-\ncles Based on 3D Point Clouds.\nIn 2019 IEEE 39th In-\nternational Conference on Distributed Computing Systems\n(ICDCS), 514–524."
+      },
+      "id": "p136-ref-4",
+      "role": "cited",
+      "label": "Cooper",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "TransIFF: An InstanceLevel Feature Fusion Framework for Vehicle-Infrastructure Cooperative 3D Detection with Transformers",
+      "authors": "Chen, Z.; Shi, Y.; and Jia, J",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Chen, Z.; Shi, Y.; and Jia, J. 2023. TransIFF: An Instance-\nLevel Feature Fusion Framework for Vehicle-Infrastructure\nCooperative 3D Detection with Transformers.\nIn 2023\nIEEE/CVF International Conference on Computer Vision\n(ICCV), 18159–18168. Paris, France: IEEE. ISBN 979-8-\n3503-0718-4."
+      },
+      "id": "p136-ref-5",
+      "role": "cited",
+      "label": "TransIFF",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "QUEST: Query Stream for Practical Cooperative Perception",
+      "authors": "Fan, S.; Yu, H.; Yang, W.; Yuan, J.; and Nie, Z",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Fan, S.; Yu, H.; Yang, W.; Yuan, J.; and Nie, Z. 2024.\nQUEST: Query Stream for Practical Cooperative Percep-\ntion. In 2024 IEEE International Conference on Robotics\nand Automation (ICRA), 18436–18442."
+      },
+      "id": "p136-ref-6",
+      "role": "cited",
+      "label": "QUEST",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vehicle-Road-Cloud Collaborative Perception Framework and Key Technologies: A Review",
+      "authors": "Gao, B.; Liu, J.; Zou, H.; Chen, J.; He, L.; and Li, K",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 25(12): 19295–19318",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Gao, B.; Liu, J.; Zou, H.; Chen, J.; He, L.; and Li, K. 2024.\nVehicle-Road-Cloud Collaborative Perception Framework\nand Key Technologies: A Review. IEEE Transactions on\nIntelligent Transportation Systems, 25(12): 19295–19318."
+      },
+      "id": "p136-ref-7",
+      "role": "cited",
+      "label": "Vehicle-Road-Cloud Collaborative Perception Framework and Key Technologies",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Collaborative Perception in Autonomous Driving: Methods, Datasets, and Challenges",
+      "authors": "Han, Y.; Zhang, H.; Li, H.; Jin, Y.; Lang, C.; and Li, Y",
+      "year": 2023,
+      "venue": "IEEE Intelligent Transportation Systems Magazine, 15(6): 131–151",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Han, Y.; Zhang, H.; Li, H.; Jin, Y.; Lang, C.; and Li, Y. 2023.\nCollaborative Perception in Autonomous Driving: Methods,\nDatasets, and Challenges. IEEE Intelligent Transportation\nSystems Magazine, 15(6): 131–151."
+      },
+      "id": "p136-ref-8",
+      "role": "cited",
+      "label": "Collaborative Perception in Autonomous Driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Research Challenges and Progress in the End-to-End V2X Cooperative Autonomous Driving Competition",
+      "authors": "Hao, R.; Yu, H.; Zhong, J.; Wang, C.; Wang, J.; Kan, Y.; Yang, W.; Fan, S.; Yin, H.; Qiu, J.; Mu, Y.; Sun, J.; Chen, L.; Zimmer, W.; Zhang, D.; Zhang, S.; Schwager, M.; Luo, P.; and Nie, Z",
+      "year": 2025,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision, 1828–1839",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Hao, R.; Yu, H.; Zhong, J.; Wang, C.; Wang, J.; Kan, Y.;\nYang, W.; Fan, S.; Yin, H.; Qiu, J.; Mu, Y.; Sun, J.; Chen, L.;\nZimmer, W.; Zhang, D.; Zhang, S.; Schwager, M.; Luo, P.;\nand Nie, Z. 2025. Research Challenges and Progress in the\nEnd-to-End V2X Cooperative Autonomous Driving Compe-\ntition. In Proceedings of the IEEE/CVF International Con-\nference on Computer Vision, 1828–1839."
+      },
+      "id": "p136-ref-9",
+      "role": "cited",
+      "label": "Research Challenges and Progress in the End-to-End V2X Cooperative Autonomous Dr",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Where2comm: Communication-Efficient Collaborative Perception via Spatial Confidence Maps",
+      "authors": "Hu, Y.; Fang, S.; Lei, Z.; Zhong, Y.; and Chen, S",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, volume 35, 4874–4886",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Hu, Y.; Fang, S.; Lei, Z.; Zhong, Y.; and Chen, S. 2022.\nWhere2comm: Communication-Efficient Collaborative Per-\nception via Spatial Confidence Maps. In Advances in Neural\nInformation Processing Systems, volume 35, 4874–4886."
+      },
+      "id": "p136-ref-10",
+      "role": "cited",
+      "label": "Where2comm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Collaboration Helps Camera Overtake LiDAR in 3D Detection",
+      "authors": "Hu, Y.; Lu, Y.; Xu, R.; Xie, W.; Chen, S.; and Wang, Y",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Hu, Y.; Lu, Y.; Xu, R.; Xie, W.; Chen, S.; and Wang, Y. 2023.\nCollaboration Helps Camera Overtake LiDAR in 3D Detec-\ntion. In 2023 IEEE/CVF Conference on Computer Vision\nand Pattern Recognition (CVPR), 9243–9252."
+      },
+      "id": "p136-ref-11",
+      "role": "cited",
+      "label": "Collaboration Helps Camera Overtake LiDAR in 3D Detection",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Communication-Efficient Collaborative Perception via Information Filling with Codebook",
+      "authors": "Hu, Y.; Peng, J.; Liu, S.; Ge, J.; Liu, S.; and Chen, S",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 15481–15490",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Hu, Y.; Peng, J.; Liu, S.; Ge, J.; Liu, S.; and Chen, S.\n2024.\nCommunication-Efficient Collaborative Perception\nvia Information Filling with Codebook. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, 15481–15490."
+      },
+      "id": "p136-ref-12",
+      "role": "cited",
+      "label": "Communication-Efficient Collaborative Perception via Information Filling with Co",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "DN-DETR: Accelerate DETR Training by Introducing Query DeNoising",
+      "authors": "Li, F.; Zhang, H.; Liu, S.; Guo, J.; Ni, L. M.; and Zhang, L",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 46(4): 2239–2251",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Li, F.; Zhang, H.; Liu, S.; Guo, J.; Ni, L. M.; and Zhang, L.\n2024. DN-DETR: Accelerate DETR Training by Introduc-\ning Query DeNoising. IEEE Transactions on Pattern Anal-\nysis and Machine Intelligence, 46(4): 2239–2251."
+      },
+      "id": "p136-ref-13",
+      "role": "cited",
+      "label": "DN-DETR",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Mask DINO: Towards A Unified Transformer-based Framework for Object Detection and Segmentation",
+      "authors": "Li, F.; Zhang, H.; Xu, H.; Liu, S.; Zhang, L.; Ni, L. M.; and Shum, H.-Y",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Li, F.; Zhang, H.; Xu, H.; Liu, S.; Zhang, L.; Ni, L. M.;\nand Shum, H.-Y. 2023.\nMask DINO: Towards A Uni-\nfied Transformer-based Framework for Object Detection and\nSegmentation. In 2023 IEEE/CVF Conference on Computer\nVision and Pattern Recognition (CVPR), 3041–3050."
+      },
+      "id": "p136-ref-14",
+      "role": "cited",
+      "label": "Mask DINO",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning Distilled Collaboration Graph for MultiAgent Perception",
+      "authors": "Li, Y.; Ren, S.; Wu, P.; Chen, S.; Feng, C.; and Zhang, W",
+      "year": 2021,
+      "venue": "Advances in Neural Information Processing Systems, volume 34, 29541–29552. Curran Associates, Inc",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Li, Y.; Ren, S.; Wu, P.; Chen, S.; Feng, C.; and Zhang, W.\n2021.\nLearning Distilled Collaboration Graph for Multi-\nAgent Perception. In Advances in Neural Information Pro-\ncessing Systems, volume 34, 29541–29552. Curran Asso-\nciates, Inc."
+      },
+      "id": "p136-ref-15",
+      "role": "cited",
+      "label": "Learning Distilled Collaboration Graph for MultiAgent Perception",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sparse4D: Multi-View 3D Object Detection with Sparse Spatial-Temporal Fusion",
+      "authors": "Lin, X.; Lin, T.; Pei, Z.; Huang, L.; and Su, Z",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2211.10581",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Lin, X.; Lin, T.; Pei, Z.; Huang, L.; and Su, Z. 2023a.\nSparse4D: Multi-View 3D Object Detection with Sparse\nSpatial-Temporal Fusion. arXiv:2211.10581."
+      },
+      "id": "p136-ref-16",
+      "role": "cited",
+      "label": "Sparse4D",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sparse4D v2: Recurrent Temporal Fusion with Sparse Model",
+      "authors": "Lin, X.; Lin, T.; Pei, Z.; Huang, L.; and Su, Z",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2305.14018",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Lin, X.; Lin, T.; Pei, Z.; Huang, L.; and Su, Z. 2023b.\nSparse4D v2: Recurrent Temporal Fusion with Sparse\nModel. arXiv:2305.14018."
+      },
+      "id": "p136-ref-17",
+      "role": "cited",
+      "label": "Sparse4D v2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sparse4D v3: Advancing End-to-End 3D Detection and Tracking",
+      "authors": "Lin, X.; Pei, Z.; Lin, T.; Huang, L.; and Su, Z",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.11722",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Lin, X.; Pei, Z.; Lin, T.; Huang, L.; and Su, Z. 2023c.\nSparse4D v3: Advancing End-to-End 3D Detection and\nTracking. arXiv:2311.11722."
+      },
+      "id": "p136-ref-18",
+      "role": "cited",
+      "label": "Sparse4D v3",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "SparseComm: An Efficient Sparse Communication Framework for Vehicle-Infrastructure Cooperative 3D Detection",
+      "authors": "Liu, H.; Chu, H.; Zhuo, J.; Zou, B.; Chen, J.; and Ma, H",
+      "year": 2025,
+      "venue": "Pattern Recognition, 158: 110961",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Liu, H.; Chu, H.; Zhuo, J.; Zou, B.; Chen, J.; and Ma, H.\n2025. SparseComm: An Efficient Sparse Communication\nFramework for Vehicle-Infrastructure Cooperative 3D De-\ntection. Pattern Recognition, 158: 110961."
+      },
+      "id": "p136-ref-19",
+      "role": "cited",
+      "label": "SparseComm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "PETR: Position Embedding Transformation for Multi-View 3D Object Detection",
+      "authors": "Liu, Y.; Wang, T.; Zhang, X.; and Sun, J",
+      "year": 2022,
+      "venue": "Lecture Notes in Computer Science, Lecture Notes in Computer Science, 531–548. Cham: Springer Nature Switzerland. ISBN 978-3-031-19812-0",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Liu, Y.; Wang, T.; Zhang, X.; and Sun, J. 2022. PETR: Posi-\ntion Embedding Transformation for Multi-View 3D Object\nDetection. In Lecture Notes in Computer Science, Lecture\nNotes in Computer Science, 531–548. Cham: Springer Na-\nture Switzerland. ISBN 978-3-031-19812-0."
+      },
+      "id": "p136-ref-20",
+      "role": "cited",
+      "label": "PETR",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "PETRv2: A Unified Framework for 3D Perception from Multi-Camera Images",
+      "authors": "Liu, Y.; Yan, J.; Jia, F.; Li, S.; Gao, A.; Wang, T.; and Zhang, X",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision, 3262–3272",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Liu, Y.; Yan, J.; Jia, F.; Li, S.; Gao, A.; Wang, T.; and Zhang,\nX. 2023. PETRv2: A Unified Framework for 3D Percep-\ntion from Multi-Camera Images.\nIn Proceedings of the\nIEEE/CVF International Conference on Computer Vision,\n3262–3272."
+      },
+      "id": "p136-ref-21",
+      "role": "cited",
+      "label": "PETRv2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Robust Collaborative 3D Object Detection in Presence of Pose Errors",
+      "authors": "Lu, Y.; Li, Q.; Liu, B.; Dianati, M.; Feng, C.; Chen, S.; and Wang, Y",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Lu, Y.; Li, Q.; Liu, B.; Dianati, M.; Feng, C.; Chen, S.; and\nWang, Y. 2023. Robust Collaborative 3D Object Detection\nin Presence of Pose Errors. In 2023 IEEE International Con-\nference on Robotics and Automation (ICRA), 4812–4818."
+      },
+      "id": "p136-ref-22",
+      "role": "cited",
+      "label": "Robust Collaborative 3D Object Detection in Presence of Pose Errors",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Controlling Steering Angle for Cooperative Self-driving Vehicles Utilizing CNN and LSTM-based Deep Networks",
+      "authors": "Valiente, R.; Zaman, M.; Ozer, S.; and Fallah, Y. P",
+      "year": 2019,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Valiente, R.; Zaman, M.; Ozer, S.; and Fallah, Y. P. 2019.\nControlling Steering Angle for Cooperative Self-driving Ve-\nhicles Utilizing CNN and LSTM-based Deep Networks. In\n2019 IEEE Intelligent Vehicles Symposium (IV), 2423–2428."
+      },
+      "id": "p136-ref-23",
+      "role": "cited",
+      "label": "Controlling Steering Angle for Cooperative Self-driving Vehicles Utilizing CNN a",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; Kaiser, Ł.; and Polosukhin, I",
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems, volume 30. Curran Associates, Inc",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones,\nL.; Gomez, A. N.; Kaiser, Ł.; and Polosukhin, I. 2017. At-\ntention Is All You Need. In Advances in Neural Information\nProcessing Systems, volume 30. Curran Associates, Inc."
+      },
+      "id": "p136-ref-24",
+      "role": "cited",
+      "label": "Attention Is All You Need",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Griffin: Aerial-Ground Cooperative Detection and Tracking Dataset and Benchmark",
+      "authors": "Wang, J.; Cao, X.; Zhong, J.; Zhang, Y.; Han, Z.; Yu, H.; Zhang, C.; He, L.; Xu, S.; and Wang, J",
+      "year": 2026,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Wang, J.; Cao, X.; Zhong, J.; Zhang, Y.; Han, Z.; Yu, H.;\nZhang, C.; He, L.; Xu, S.; and Wang, J. 2026.\nGriffin:\nAerial-Ground Cooperative Detection and Tracking Dataset\nand Benchmark. Proceedings of the AAAI Conference on\nArtificial Intelligence."
+      },
+      "id": "p136-ref-25",
+      "role": "cited",
+      "label": "Griffin",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "CoCMT: Communication-Efficient Cross-Modal Transformer for Collaborative Perception",
+      "authors": "Wang, R.; Gao, X.; Xiang, H.; Xu, R.; and Tu, Z",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.13504",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Wang, R.; Gao, X.; Xiang, H.; Xu, R.; and Tu, Z. 2025a.\nCoCMT: Communication-Efficient Cross-Modal Trans-\nformer for Collaborative Perception. arXiv:2503.13504."
+      },
+      "id": "p136-ref-26",
+      "role": "cited",
+      "label": "CoCMT",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "IFTR: An Instance-Level Fusion Transformer for Visual Collaborative Perception",
+      "authors": "Wang, S.; Bin, L.; Xiao, X.; Xiang, Z.; Shan, H.; and Liu, E",
+      "year": 2025,
+      "venue": "Computer Vision – ECCV 2024, 124–141. Cham: Springer Nature Switzerland. ISBN 978-3-031-73021-4",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wang, S.; Bin, L.; Xiao, X.; Xiang, Z.; Shan, H.; and Liu, E.\n2025b. IFTR: An Instance-Level Fusion Transformer for Vi-\nsual Collaborative Perception. In Computer Vision – ECCV\n2024, 124–141. Cham: Springer Nature Switzerland. ISBN\n978-3-031-73021-4."
+      },
+      "id": "p136-ref-27",
+      "role": "cited",
+      "label": "IFTR",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "V2VNet: Vehicle-to-Vehicle Communication for Joint Perception and Prediction",
+      "authors": "Wang, T.-H.; Manivasagam, S.; Liang, M.; Yang, B.; Zeng, W.; and Urtasun, R",
+      "year": 2020,
+      "venue": "Computer Vision – ECCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wang, T.-H.; Manivasagam, S.; Liang, M.; Yang, B.; Zeng,\nW.; and Urtasun, R. 2020.\nV2VNet: Vehicle-to-Vehicle\nCommunication for Joint Perception and Prediction.\nIn\nComputer Vision – ECCV 2020, Lecture Notes in Computer\nScience, 605–621. Cham: Springer International Publishing.\nISBN 978-3-030-58536-5."
+      },
+      "id": "p136-ref-28",
+      "role": "cited",
+      "label": "V2VNet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "DETR3D: 3D Object Detection from Multi-View Images via 3D-to-2D Queries",
+      "authors": "Wang, Y.; Guizilini, V. C.; Zhang, T.; Wang, Y.; Zhao, H.; and Solomon, J",
+      "year": 2022,
+      "venue": "Proceedings of the 5th Conference on Robot Learning, 180–191. PMLR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wang, Y.; Guizilini, V. C.; Zhang, T.; Wang, Y.; Zhao, H.;\nand Solomon, J. 2022. DETR3D: 3D Object Detection from\nMulti-View Images via 3D-to-2D Queries. In Proceedings\nof the 5th Conference on Robot Learning, 180–191. PMLR."
+      },
+      "id": "p136-ref-29",
+      "role": "cited",
+      "label": "DETR3D",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "EMIFF: Enhanced Multi-scale Image Feature Fusion for Vehicle-Infrastructure Cooperative 3D Object Detection",
+      "authors": "Wang, Z.; Fan, S.; Huo, X.; Xu, T.; Wang, Y.; Liu, J.; Chen, Y.; and Zhang, Y.-Q",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wang, Z.; Fan, S.; Huo, X.; Xu, T.; Wang, Y.; Liu, J.; Chen,\nY.; and Zhang, Y.-Q. 2024. EMIFF: Enhanced Multi-scale\nImage Feature Fusion for Vehicle-Infrastructure Coopera-\ntive 3D Object Detection. In 2024 IEEE International Con-\nference on Robotics and Automation (ICRA), 16388–16394.\nYokohama, Japan: IEEE. ISBN 979-8-3503-8457-4."
+      },
+      "id": "p136-ref-30",
+      "role": "cited",
+      "label": "EMIFF",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "CoopDETR: A Unified Cooperative Perception Framework for 3D Detection via Object Query",
+      "authors": "Wang, Z.; Xu, S.; Zhuang, X.; Xu, T.; Wang, Y.; Liu, J.; Chen, Y.; and Zhang, Y.-Q",
+      "year": 2025,
+      "venue": "IEEE International Conference on Robotics and Automation, ICRA",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wang, Z.; Xu, S.; Zhuang, X.; Xu, T.; Wang, Y.; Liu, J.;\nChen, Y.; and Zhang, Y.-Q. 2025c.\nCoopDETR: A Uni-\nfied Cooperative Perception Framework for 3D Detection\nvia Object Query.\nIn IEEE International Conference on\nRobotics and Automation, ICRA 2025, Atlanta, GA, USA,\nMay 19-23, 2025, 2732–2739. IEEE."
+      },
+      "id": "p136-ref-31",
+      "role": "cited",
+      "label": "CoopDETR",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "CoBEVT: Cooperative Bird’s Eye View Semantic Segmentation with Sparse Transformers",
+      "authors": "Xu, R.; Tu, Z.; Xiang, H.; Shao, W.; Zhou, B.; and Ma, J",
+      "year": 2023,
+      "venue": "Proceedings of The 6th Conference on Robot Learning, 989–1000. PMLR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xu, R.; Tu, Z.; Xiang, H.; Shao, W.; Zhou, B.; and Ma, J.\n2023.\nCoBEVT: Cooperative Bird’s Eye View Semantic\nSegmentation with Sparse Transformers. In Proceedings of\nThe 6th Conference on Robot Learning, 989–1000. PMLR."
+      },
+      "id": "p136-ref-32",
+      "role": "cited",
+      "label": "CoBEVT",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "V2X-ViT: Vehicle-to-Everything Cooperative Perception with Vision Transformer",
+      "authors": "Xu, R.; Xiang, H.; Tu, Z.; Xia, X.; Yang, M.-H.; and Ma, J",
+      "year": 2022,
+      "venue": "Lecture Notes in Computer Science, Lecture Notes in Computer Science, 107– 124. Cham: Springer Nature Switzerland. ISBN 978-3-03119842-7",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xu, R.; Xiang, H.; Tu, Z.; Xia, X.; Yang, M.-H.; and Ma, J.\n2022a. V2X-ViT: Vehicle-to-Everything Cooperative Per-\nception with Vision Transformer. In Lecture Notes in Com-\nputer Science, Lecture Notes in Computer Science, 107–\n124. Cham: Springer Nature Switzerland. ISBN 978-3-031-\n19842-7."
+      },
+      "id": "p136-ref-33",
+      "role": "cited",
+      "label": "V2X-ViT",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "OPV2V: An Open Benchmark Dataset and Fusion Pipeline for Perception with Vehicle-to-Vehicle Communication",
+      "authors": "Xu, R.; Xiang, H.; Xia, X.; Han, X.; Li, J.; and Ma, J",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xu, R.; Xiang, H.; Xia, X.; Han, X.; Li, J.; and Ma, J. 2022b.\nOPV2V: An Open Benchmark Dataset and Fusion Pipeline\nfor Perception with Vehicle-to-Vehicle Communication. In\n2022 International Conference on Robotics and Automation\n(ICRA), 2583–2589."
+      },
+      "id": "p136-ref-34",
+      "role": "cited",
+      "label": "OPV2V",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "V2VFormer++: Multi-Modal Vehicleto-Vehicle Cooperative Perception via Global-Local Transformer",
+      "authors": "Yin, H.; Tian, D.; Lin, C.; Duan, X.; Zhou, J.; Zhao, D.; and Cao, D",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 25(2): 2153–2166",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yin, H.; Tian, D.; Lin, C.; Duan, X.; Zhou, J.; Zhao, D.;\nand Cao, D. 2024. V2VFormer++: Multi-Modal Vehicle-\nto-Vehicle Cooperative Perception via Global-Local Trans-\nformer.\nIEEE Transactions on Intelligent Transportation\nSystems, 25(2): 2153–2166."
+      },
+      "id": "p136-ref-35",
+      "role": "cited",
+      "label": "V2VFormer++",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Flow-Based Feature Fusion for Vehicle-Infrastructure Cooperative 3D Object Detection",
+      "authors": "Yu, H.; Tang, Y.; Xie, E.; Mao, J.; Luo, P.; and Nie, Z",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems, 36: 34493–34503",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yu, H.; Tang, Y.; Xie, E.; Mao, J.; Luo, P.; and Nie, Z. 2023a.\nFlow-Based Feature Fusion for Vehicle-Infrastructure Coop-\nerative 3D Object Detection. Advances in Neural Informa-\ntion Processing Systems, 36: 34493–34503."
+      },
+      "id": "p136-ref-36",
+      "role": "cited",
+      "label": "Flow-Based Feature Fusion for Vehicle-Infrastructure Cooperative 3D Object Detec",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "V2X-seq: A Large-Scale Sequential Dataset for Vehicle-Infrastructure Cooperative Perception and Forecasting",
+      "authors": "Yu, H.; Yang, W.; Ruan, H.; Yang, Z.; Tang, Y.; Gao, X.; Hao, X.; Shi, Y.; Pan, Y.; Sun, N.; Song, J.; Yuan, J.; Luo, P.; and Nie, Z",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yu, H.; Yang, W.; Ruan, H.; Yang, Z.; Tang, Y.; Gao, X.;\nHao, X.; Shi, Y.; Pan, Y.; Sun, N.; Song, J.; Yuan, J.; Luo,\nP.; and Nie, Z. 2023b.\nV2X-seq: A Large-Scale Sequen-\ntial Dataset for Vehicle-Infrastructure Cooperative Percep-\ntion and Forecasting.\nIn 2023 IEEE/CVF Conference on\nComputer Vision and Pattern Recognition (CVPR), 5486–\n5495."
+      },
+      "id": "p136-ref-37",
+      "role": "cited",
+      "label": "V2X-seq",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "End-to-End Autonomous Driving Through V2X Cooperation",
+      "authors": "Yu, H.; Yang, W.; Zhong, J.; Yang, Z.; Fan, S.; Luo, P.; and Nie, Z",
+      "year": 2025,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence, 39(9): 9598–9606",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yu, H.; Yang, W.; Zhong, J.; Yang, Z.; Fan, S.; Luo, P.; and\nNie, Z. 2025.\nEnd-to-End Autonomous Driving Through\nV2X Cooperation. Proceedings of the AAAI Conference on\nArtificial Intelligence, 39(9): 9598–9606."
+      },
+      "id": "p136-ref-38",
+      "role": "cited",
+      "label": "End-to-End Autonomous Driving Through V2X Cooperation",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Generating Evidential BEV Maps in Continuous Driving Space",
+      "authors": "Yuan, Y.; Cheng, H.; Yang, M. Y.; and Sester, M",
+      "year": 2023,
+      "venue": "ISPRS Journal of Photogrammetry and Remote Sensing, 204: 27–41",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuan, Y.; Cheng, H.; Yang, M. Y.; and Sester, M. 2023.\nGenerating Evidential BEV Maps in Continuous Driving\nSpace. ISPRS Journal of Photogrammetry and Remote Sens-\ning, 204: 27–41."
+      },
+      "id": "p136-ref-39",
+      "role": "cited",
+      "label": "Generating Evidential BEV Maps in Continuous Driving Space",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "SparseAlign: A Fully Sparse Framework for Cooperative Object Detection",
+      "authors": "Yuan, Y.; Xia, Y.; Cremers, D.; and Sester, M",
+      "year": 2025,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference, 22296–22305",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuan, Y.; Xia, Y.; Cremers, D.; and Sester, M. 2025.\nSparseAlign: A Fully Sparse Framework for Cooperative\nObject Detection. In Proceedings of the Computer Vision\nand Pattern Recognition Conference, 22296–22305."
+      },
+      "id": "p136-ref-40",
+      "role": "cited",
+      "label": "SparseAlign",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "CoopTrack: Exploring End-to-End Learning for Efficient Cooperative Sequential Perception",
+      "authors": "Zhong, J.; Wang, J.; Xu, J.; Li, X.; Nie, Z.; and Yu, H",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhong, J.; Wang, J.; Xu, J.; Li, X.; Nie, Z.; and Yu, H. 2025.\nCoopTrack: Exploring End-to-End Learning for Efficient\nCooperative Sequential Perception. In 2025 IEEE/CVF In-\nternational Conference on Computer Vision (ICCV), 26954–\n26965."
+      },
+      "id": "p136-ref-41",
+      "role": "cited",
+      "label": "CoopTrack",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Leveraging Temporal Contexts to Enhance Vehicle-Infrastructure Cooperative Perception",
+      "authors": "Zhong, J.; Yu, H.; Zhu, T.; Xu, J.; Yang, W.; Nie, Z.; and Sun, C",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhong, J.; Yu, H.; Zhu, T.; Xu, J.; Yang, W.; Nie, Z.; and\nSun, C. 2024. Leveraging Temporal Contexts to Enhance\nVehicle-Infrastructure Cooperative Perception.\nIn 2024\nIEEE 27th International Conference on Intelligent Trans-\nportation Systems (ITSC), 915–922."
+      },
+      "id": "p136-ref-42",
+      "role": "cited",
+      "label": "Leveraging Temporal Contexts to Enhance Vehicle-Infrastructure Cooperative Perce",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 42,
+    "includedReferences": 42,
+    "noteZh": "参考文献区检测到42条，纳入42条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

@@ -1,0 +1,88 @@
+Figure 5. Label quality of Mixed Signals and existing datasets.
+We aggregate labels of an object across a entire snippet. Labels in
+Mixed Signals are consistent across time steps and viewpoints.
+observed from other sensors, back onto its coordinate frame
+to visualize label consistency. Details of the class descrip-
+tions and labeling instructions are presented in Appendix
+Sec. B. While agents in our dataset are synchronized at 10
+Hz, we sample keyframes at 1 Hz for manual annotation.
+To obtain annotations in a non-key frame, we linearly inter-
+polate the pose of annotations of its closest preceding and
+succeeding keyframes based on their timestamp.
+Category Labels.
+The Mixed Signals dataset categories
+consist of road agents in 10 categories of vehicle types
+and pedestrians including: Car, Truck, Emergency Vehicle,
+Bus, Motorcycle, Motorized Bike, Portable Personal Mobil-
+ity Vehicle, (traditional) Bicycle, Electric Vehicle, Trailer,
+and Pedestrian. Detailed definition of each category can be
+found in the appendix.
+3.4. Dataset Analysis
+Statistics. In our benchmark, we group 10 categories into 3
+detection classes according to Table 2. Figure 7 shows the
+distribution of annotations of three classes with respect to
+their polar coordinate in the coordinate system of TOP. Fig-
+ure 8 shows the distribution of dimensions and yaw angle of
+annotations of three classes. Figure 6 shows the number of
+annotations of each class in the training set and test set. Fig-
+ure 9 analyzes track lengths in the training and test set. For
+both splits, most tracks are under 10 seconds. This is due
+to the dynamic and typical speeds at the intersection envi-
+ronment. A sharp peak at 30 seconds indicates the presence
+of static objects detected primarily by the RSU for the en-
+tire sequence duration. Figure 10 depicts the aggregation of
+point clouds from 5 agents and ground truth annotations in
+the coordinate system of TOP during a 4-second time span,
+which amounts to 40 time steps. The consistent pose of
+static objects and the smooth trajectory of dynamic objects
+visually demonstrate the quality of our annotation.
+4. Proposed Tasks and Benchmarks
+Our dataset includes multiple agents and annotations in the
+form of 3D bounding boxes with track IDs. This enables
+Detection Class
+Annotation Classes
+Vehicle
+car, truck, emergency vehicle,
+bus, electric vehicle, trailer
+Bike
+motorbike, bicycle,
+portable personal mobility
+Pedestrian
+pedestrian
+Table 2.
+Definition of detection classes.
+The Mixed Signals
+dataset includes 10 fine-grained annotation classes for traffic par-
+ticipants, organized into 3 broader detection classes.
+Figure 6. Number of objects by class. The y-axis is in log scale.
+the development of methods for various collaborative per-
+ception tasks, such as object detection, tracking, and motion
+forecasting. Given the importance of object detection in au-
+tonomous driving, we focus on collaborative detection tasks
+in the main text and report preliminary tracking benchmark
+results in Appendix B.2.
+4.1. Definition of Tasks
+We define two tasks that are distinguished by the collabo-
+ration setting: Collaborative Object Detection and Single-
+Vehicle Object Detection enhanced by communication to
+RSU, which we describe in the following sections.
+Collaborative Object Detection. This is the classical col-
+laborative object detection task [22, 36], where every con-
+nected agent (i.e., vehicles and RSUs) uses a shared model
+to (i) extract features from their point clouds, (ii) generate
+messages to send to other agents, and (iii) fuse the features
+of their point clouds with messages received from others.
+The goal is to detect every visible object in a region of in-
+terest. We define visibility by comparing the number of Li-
+DAR points contained within an object’s bounding box to
+a threshold. In this task, these LiDAR points are sourced
+from any agents present within the region of interest.
+Object Detection Enhanced by Communication to RSU.
+This task assumes that the RSU model is designed and
+trained by a different provider than the one responsible for
+the CAVs’ models.
+In this task, the RSU model is pre-
+trained in the single-vehicle detection setting to detect ob-
+jects visible to its LiDARs. After the pre-training process,
+the RSU model is fixed. CAVs in the proximity of the RSU
+5

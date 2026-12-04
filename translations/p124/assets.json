@@ -1,0 +1,170 @@
+{
+  "source": "data/local-documents/p124/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 2,
+      "rect": [
+        70,
+        50,
+        542,
+        205
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        70,
+        461,
+        542,
+        617
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 6,
+      "rect": [
+        91,
+        59,
+        516,
+        204
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        58,
+        59,
+        542,
+        338
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 9,
+      "rect": [
+        70,
+        50,
+        542,
+        338
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 7,
+      "rect": [
+        70,
+        436,
+        542,
+        585
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 8,
+      "rect": [
+        70,
+        491,
+        542,
+        595
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 9,
+      "rect": [
+        91,
+        513,
+        515,
+        595
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 10,
+      "rect": [
+        70,
+        84,
+        544,
+        185
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        252,
+        507,
+        544,
+        523
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        208,
+        544,
+        544,
+        570
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        216,
+        596,
+        544,
+        620
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        161,
+        231,
+        544,
+        257
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        196,
+        374,
+        544,
+        418
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        206,
+        590,
+        544,
+        607
+      ]
+    }
+  ],
+  "notes": [
+    "Body1–10beforeReferences;references10–13 andappendix14–18excluded.",
+    "Haiyang Sun dagger isProjectLeader;JinXie/JianYang correspondence.",
+    "Eq1s0noise/s1data andEq3backwardintegration withx-noise field have apparent direction inconsistency; implementation unspecified,retainoriginal.",
+    "Table1noisylatent FID6.51 worseUniScene6.12 despite claimbestboth; FVD60.84table vs60.87prose.",
+    "Table4a mAP29.34table vs29.32prose; gain4.79 uses29.34.",
+    "NovelviewFID/FVD compared shiftedgeneratedframes tooriginalGT, notsame shiftedcamera groundtruth.",
+    "Table3D omitsEnhanced;A–Efivevariantsalthoughprosesaysfour."
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "paperId": "p118",
+  "title": "Roadside LiDAR for Cooperative Safety Auditing at Urban Intersections: Toward Auditable V2X Infrastructure Intelligence",
+  "titleZh": "路侧激光雷达用于城市交叉口的协同安全审计：迈向可审计的车联网基础设施智能",
+  "authors": "Bo Shang, Yiqiao Li",
+  "venue": "CVPR 2026 Workshop (DriveX)",
+  "absUrl": "https://arxiv.org/abs/2604.10419",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p118",
+      "role": "center",
+      "label": "Roadside LiDAR for Cooperative Safety Auditing at Urban Intersections",
+      "title": "Roadside LiDAR for Cooperative Safety Auditing at Urban Intersections: Toward Auditable V2X Infrastructure Intelligence",
+      "authors": "Bo Shang, Yiqiao Li",
+      "year": 2026,
+      "venue": "CVPR 2026 Workshop (DriveX)",
+      "libraryId": "p118",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Roadside LiDAR for Cooperative Safety Auditing at Urban Intersections:\nToward Auditable V2X Infrastructure Intelligence\nBo Shang, Yiqiao Li\nThe City College of New York\n{bshang, yli4}@ccny.cuny.edu\nAbstract\nUrban intersections expose the limitations of single-vehicle\nperception under occlusion and partial observability. In\nthis study, we present an auditable roadside LiDAR frame-\nwork for infrastructure-assisted safety analysis at a sig-\nnalized urban intersection in New York City, developed\nand evaluated using real-world data. The proposed frame-\nwork integrates trajectory construction, iterative human-in-\nthe-loop quality assurance (QA), and interpretable near-\nmiss analytics to produce defensible safety evidence from\ninfrastructure sensing.\nUsing a human-labeled heavy\nvehicle–bicycle interaction as an anchor case, we show that\ndirection-agnostic time-to-collision (TTC) drops below 1 s,\nwhile longitudinal TTC remains above conservative braking\nthresholds, revealing a lateral-intrusion-dominated conflict\nmechanism. Beyond individual cases, continuous-window\nevaluation and multi-round QA analysis demonstrate that\nthe framework systematically reduces failure modes such as\ntrack fragmentation, spurious TTC triggers, unstable geom-\netry, and cross-lane false conflicts. These results position\nroadside LiDAR as a practical post-hoc auditing mecha-\nnism for cooperative perception systems, with broader sta-\ntistical validation discussed. This work provides a pathway\ntoward scalable, data-driven safety auditing of urban inter-\nsections, enabling transportation agencies to identify and\nmitigate high-risk interactions beyond crash-based analy-\nses.\n1. Introduction\nAutonomous driving has advanced rapidly in 3D detec-\ntion, tracking, and scene understanding, yet most deployed\npipelines remain fundamentally single-vehicle-centric and\ntherefore constrained by occlusion, limited viewpoints, and\npartial observability. These limitations are especially acute\nat urban intersections, where safety-critical interactions of-\nten unfold across crosswalks, turning lanes, and transient\nblind zones.\nVehicle-to-Everything (V2X) and infrastructure-assisted\nperception offer a complementary paradigm by extending\nobservability beyond the ego vehicle. In this paper, we fo-\ncus on a key subproblem within full-stack cooperative au-\ntonomy: how can roadside sensing provide auditable and\ninterpretable safety evidence for reviewing safety-critical\ninteractions at intersections? We study auditability and in-\nterpretability in the context of infrastructure-based evalua-\ntion, with a scope that focuses on evidentiary transparency\nand reviewability, rather than encompassing broader trust-\nworthiness dimensions such as communication robustness,\ncybersecurity or regulatory compliance.\nWe investigate this question through a real-world pi-\nlot deployment of a roadside LiDAR–first safety-auditing\npipeline at a site-specific urban intersection in New\nYork City.\nThe pipeline integrates 3D object detection,\nmulti-object tracking, conservative trajectory refinement, a\ndynamics-aware post-tracking stabilization stage, and struc-\ntured human-in-the-loop Quality Assurance (QA) to con-\nstruct auditable trajectories for downstream surrogate safety\nanalysis. The primary contribution lies in system design and\nvalidation methodology: how standard perception compo-\nnents are constrained, stabilized, reviewed, and interpreted\nto produce defensible safety evidence.\nWe use a human-labeled heavy vehicle–bicycle near-\nmiss as an anchor case. Standard direction-agnostic Time-\nTo-Collision (TTC) rapidly collapses below 1 s, while lon-\ngitudinal TTC relative to the heavy vehicle heading stays\nabove conservative braking thresholds.\nThis divergence\nsuggests a lateral-intrusion-dominated interaction rather\nthan insufficient longitudinal stopping capacity.\nBeyond\nthis anchor case, we evaluate the tracking pipeline on\ncontinuous frame windows with stitched ground-truth tra-\njectories and summarize repeated QA rounds that expose\nthe dominant failure modes of infrastructure-side near-miss\nmining.\nThe paper makes four major contributions.\nFirst, we\npresent an end-to-end roadside LiDAR pipeline for au-\nditable safety analysis at a real-world urban intersection.\nSecond, we establish an 8,000-frame manually annotated\narXiv:2604.10419v1  [cs.ET]  12 Apr 2026\n"
+      }
+    },
+    {
+      "id": "p118-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "Simple online and realtime tracking",
+      "title": "Simple online and realtime tracking",
+      "authors": "Alex Bewley, Zongyuan Ge, Lionel Ott, Fabio Ramos, and Ben Upcroft.",
+      "year": 2016,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[1] Alex Bewley, Zongyuan Ge, Lionel Ott, Fabio Ramos, and Ben Upcroft. Simple online and realtime tracking. In 2016 IEEE International Conference on Image Processing (ICIP), pages 3464–3468, 2016."
+      }
+    },
+    {
+      "id": "p118-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Surrogate safety measures from traffic simulation models",
+      "title": "Surrogate safety measures from traffic simulation models",
+      "authors": "D. Gettman and L. Head.",
+      "year": 2003,
+      "venue": "Technical Report FHWA-RD-03-050, Federal Highway Administration (FHWA)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[2] D. Gettman and L. Head. Surrogate safety measures from traffic simulation models. Technical Report FHWA-RD-03-050, Federal Highway Administration (FHWA), 2003. HTML landing page: https://www.fhwa.dot.gov/publications/research/safety/03050/07.cfm."
+      }
+    },
+    {
+      "id": "p118-ref-3",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Vehicle-to-everything cooperative perception for autonomous driving",
+      "title": "Vehicle-to-everything cooperative perception for autonomous driving: A survey",
+      "authors": "T. Huang et al.",
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[3] T. Huang et al. Vehicle-to-everything cooperative perception for autonomous driving: A survey. arXiv preprint, 2023."
+      }
+    },
+    {
+      "id": "p118-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "The swedish traffic conflicts technique",
+      "title": "The swedish traffic conflicts technique",
+      "authors": "Christer Hyd´en.",
+      "year": 1987,
+      "venue": "Technical report / calibration study",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[4] Christer Hyd´en. The swedish traffic conflicts technique. Technical report / calibration study, 1987."
+      }
+    },
+    {
+      "id": "p118-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Collision Avoidance Theory",
+      "title": "Collision Avoidance Theory: with Application to Automotive Collision Mitigation",
+      "authors": "Jonas Jansson.",
+      "year": 2005,
+      "venue": "Phd dissertation, Link¨oping University, Link¨oping, Sweden",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[5] Jonas Jansson. Collision Avoidance Theory: with Application to Automotive Collision Mitigation. Phd dissertation, Link¨oping University, Link¨oping, Sweden, 2005."
+      }
+    },
+    {
+      "id": "p118-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "A relative approach to the validation of surrogate measures of safety",
+      "title": "A relative approach to the validation of surrogate measures of safety",
+      "authors": "C. Johnsson et al.",
+      "year": 2021,
+      "venue": "Accident Analysis & Prevention",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[7] C. Johnsson et al. A relative approach to the validation of surrogate measures of safety. Accident Analysis & Prevention, 2021."
+      }
+    },
+    {
+      "id": "p118-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Vehicle detection and tracking with roadside lidar using low-latency edge computing",
+      "title": "Vehicle detection and tracking with roadside lidar using low-latency edge computing",
+      "authors": "C. Lin et al.",
+      "year": 2023,
+      "venue": "Sensors",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[8] C. Lin et al. Vehicle detection and tracking with roadside lidar using low-latency edge computing. Sensors, 2023."
+      }
+    },
+    {
+      "id": "p118-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Enhanced perception for autonomous vehicles at intersections using roadside sensing and v2x communic",
+      "title": "Enhanced perception for autonomous vehicles at intersections using roadside sensing and v2x communication",
+      "authors": "Y. Mo et al.",
+      "year": 2024,
+      "venue": "Sensors",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[9] Y. Mo et al. Enhanced perception for autonomous vehicles at intersections using roadside sensing and v2x communication. Sensors, 2024."
+      }
+    },
+    {
+      "id": "p118-ref-10",
+      "role": "cited",
+      "group": "data",
+      "label": "Urbaning-v2x",
+      "title": "Urbaning-v2x: A large-scale multi-vehicle, multiinfrastructure dataset across multiple intersections for cooperative perception",
+      "authors": "Karthikeyan Chandra Sekaran, Markus Geisler, Dominik R¨oßle, Adithya Mohan, Daniel Cremers, Wolfgang Utschick, Michael Botsch, Werner Huber, and Torsten Sch¨on.",
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Karthikeyan Chandra Sekaran, Markus Geisler, Dominik R¨oßle, Adithya Mohan, Daniel Cremers, Wolfgang Utschick, Michael Botsch, Werner Huber, and Torsten Sch¨on. Urbaning-v2x: A large-scale multi-vehicle, multiinfrastructure dataset across multiple intersections for cooperative perception. arXiv preprint, 2025. Code/dataset: https://github.com/thi-ad/UrbanIng-V2X."
+      }
+    },
+    {
+      "id": "p118-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "Extending time to collision for probabilistic reasoning in general traffic scenarios",
+      "title": "Extending time to collision for probabilistic reasoning in general traffic scenarios",
+      "authors": "James R. Ward, Gabriel Agamennoni, Stewart Worrall, Asher Bender, and Eduardo Nebot.",
+      "year": 2015,
+      "venue": "Transportation Research Part C: Emerging Technologies, 51:66–82",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] James R. Ward, Gabriel Agamennoni, Stewart Worrall, Asher Bender, and Eduardo Nebot. Extending time to collision for probabilistic reasoning in general traffic scenarios. Transportation Research Part C: Emerging Technologies, 51:66–82, 2015."
+      }
+    },
+    {
+      "id": "p118-ref-12",
+      "role": "cited",
+      "group": "data",
+      "label": "Collaborative perception datasets in autonomous driving",
+      "title": "Collaborative perception datasets in autonomous driving",
+      "authors": "M. Yazgan et al.",
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] M. Yazgan et al. Collaborative perception datasets in autonomous driving. arXiv preprint, 2024."
+      }
+    },
+    {
+      "id": "p118-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Centerbased 3d object detection and tracking",
+      "title": "Centerbased 3d object detection and tracking",
+      "authors": "Tianwei Yin, Xingyi Zhou, and Philipp Kr¨ahenb¨uhl.",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Tianwei Yin, Xingyi Zhou, and Philipp Kr¨ahenb¨uhl. Centerbased 3d object detection and tracking. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 11784–11793, 2021."
+      }
+    },
+    {
+      "id": "p118-ref-14",
+      "role": "cited",
+      "group": "data",
+      "label": "Dair-v2x",
+      "title": "Dair-v2x: A large-scale dataset for vehicleinfrastructure cooperative 3d object detection",
+      "authors": "Haibao Yu et al.",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Haibao Yu et al. Dair-v2x: A large-scale dataset for vehicleinfrastructure cooperative 3d object detection. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022."
+      }
+    },
+    {
+      "id": "p118-ref-15",
+      "role": "cited",
+      "group": "data",
+      "label": "V2x-seq",
+      "title": "V2x-seq: A large-scale sequential dataset for vehicle-infrastructure cooperative perception and forecasting",
+      "authors": "Haibao Yu et al.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Haibao Yu et al. V2x-seq: A large-scale sequential dataset for vehicle-infrastructure cooperative perception and forecasting. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023."
+      }
+    },
+    {
+      "id": "p118-ref-16",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Roadside lidar-based scene understanding toward intelligent traffic perception",
+      "title": "Roadside lidar-based scene understanding toward intelligent traffic perception: A comprehensive review",
+      "authors": "Jiaxing Zhang, Chengjun Ge, Wen Xiao, Miao Tang, Jon Mills, Benjamin Coifman, and Nengcheng Chen.",
+      "year": 2026,
+      "venue": "ISPRS Journal of Photogrammetry and Remote Sensing",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Jiaxing Zhang, Chengjun Ge, Wen Xiao, Miao Tang, Jon Mills, Benjamin Coifman, and Nengcheng Chen. Roadside lidar-based scene understanding toward intelligent traffic perception: A comprehensive review. ISPRS Journal of Photogrammetry and Remote Sensing, 2026."
+      }
+    },
+    {
+      "id": "p118-ref-17",
+      "role": "cited",
+      "group": "data",
+      "label": "Tumtraf v2x cooperative perception dataset",
+      "title": "Tumtraf v2x cooperative perception dataset",
+      "authors": "Walter Zimmer et al.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Walter Zimmer et al. Tumtraf v2x cooperative perception dataset. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024. Project page: https://tum-traffic-dataset.github.io/tumtrafv2x/ ; arXiv: https://arxiv.org/abs/2403.01316."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入16条可定位引用。抽取候选17条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 16,
+    "totalReferences": 17
+  }
+}

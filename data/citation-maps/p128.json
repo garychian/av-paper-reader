@@ -1,0 +1,870 @@
+{
+  "paperId": "p128",
+  "title": "ScenePilot: Controllable Boundary-Driven Critical Scenario Generation for Autonomous Driving",
+  "titleZh": "ScenePilot：可控、边界驱动的自动驾驶关键场景生成",
+  "authors": "Qiyu Ruan, Yuxuan Wang, He Li, Zhenning Li, Cheng-zhong Xu",
+  "venue": "ICML 2026",
+  "absUrl": "https://arxiv.org/abs/2605.21168",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p128",
+      "role": "center",
+      "label": "ScenePilot",
+      "title": "ScenePilot: Controllable Boundary-Driven Critical Scenario Generation for Autonomous Driving",
+      "authors": "Qiyu Ruan, Yuxuan Wang, He Li, Zhenning Li, Cheng-zhong Xu",
+      "year": 2026,
+      "venue": "ICML 2026",
+      "libraryId": "p128",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "ScenePilot: Controllable Boundary-Driven Critical Scenario Generation for\nAutonomous Driving\nQiyu Ruan * 1 Yuxuan Wang * 1 He Li 1 Zhenning Li 1 Chengzhong Xu 1 2\nAbstract\nSafety-critical scenarios are central to evaluat-\ning autonomous driving systems, yet their rar-\nity in naturalistic logs makes simulation-based\nstress testing indispensable. Most scenario gen-\neration methods treat surrounding agents as ad-\nversaries, but they either (i) induce failures with-\nout explicitly modeling vehicle-road physical lim-\nits, yielding visually extreme yet physically un-\nsolvable crashes, or (ii) enforce physical feasi-\nbility or policy feasibility in isolation, which\ncan over-focus on aggressive maneuvers or re-\nmain tied to a controller-dependent capability\nboundary. We propose ScenePilot, a feasibility-\nguided, boundary-driven framework that targets\nthe boundary band: scenarios that are physi-\ncally solvable in principle yet still cause the de-\nployed autonomy stack to fail. We formulate\ngeneration as constrained multi-objective rein-\nforcement learning, combining an RSS-derived\nphysical-feasibility score σ with an online-learned\nAV-risk predictor Φ, and introduce step-level\nfeasibility-aware shielding to keep exploration\nnear the feasibility boundary while avoiding in-\nfeasible artifacts. Experiments on SafeBench with\nmultiple planners show that ScenePilot yields\nsubstantially higher collision rates (+6.2 per-\ncentage points) while preserving physical va-\nlidity, and that adversarial fine-tuning on these\nboundary-band scenarios consistently reduces\ndownstream crash rates. The code is available\nat https://github.com/QiyuRuan/ScenePilot.\n*Equal contribution\n1State Key Laboratory of Internet of\nThings for Smart City (SKL-IOTSC), University of Macau,\nMacau, China 2Faculty of Science and Technology, University\nof Macau, Macau, China. Correspondence to: Chengzhong Xu\n<czxu@um.edu.mo>, Zhenning Li <zhenningli@um.edu.mo>.\nProceedings of the 43 rd International Conference on Machine\nLearning, Seoul, South Korea. PMLR 306, 2026. Copyright 2026\nby the author(s).\nFigure 1. Illustration of four interaction regimes relative to AV\ncontroller and physical feasibility.\n1. Introduction\nSafety-critical scenarios are rare in real traffic but deci-\nsive for autonomous vehicles (AVs).\nLarge-scale natu-\nralistic driving logs cover everyday interactions and sup-\nport AV behavior modeling (Liao et al., 2025; 2024; Wang\net al., 2025), yet truly high-consequence events occupy\nonly a tiny fraction of the data (Fig. 1(a)) (Liu & Feng,\n2024). As a result, AV stacks that appear reliable under\npassive replay may still fail on rare but consequential edge\ncases. Although traffic-rule compliance, online verifica-\ntion, intelligent-transportation studies, and crash-severity\nanalysis can support AV safety from runtime-assurance or\nrisk-analysis perspectives (Althoff et al., 2025; Althoff &\nDolan, 2014; Li et al., 2024a;b), they are not active tools\nfor discovering diverse failure-inducing interactions. This\nmotivates simulation-based scenario generation as a com-\nplementary evaluation tool for systematically exposing rare\nand informative safety-critical scenarios (Sun et al., 2021).\nIn simulation, critical scenario generation is commonly\nposed as an adversarial problem: surrounding vehicles are\ntreated as agents that perturb the ego vehicle toward failure\nand are trained with reinforcement learning or generative\nmodels to induce collisions beyond naturalistic replay fre-\nquency (Wachi, 2019). While effective at increasing fail-\nure counts, many approaches implicitly optimize a single\ngoal—make the ego crash—without controlling whether\nthe resulting failures are informative or even physically\n1\narXiv:2605.21168v3  [cs.AI]  29 May 2026\n"
+      }
+    },
+    {
+      "id": "p128-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "Online verification of automated road vehicles using reachability analysis",
+      "title": "Online verification of automated road vehicles using reachability analysis",
+      "authors": "Althoff, M. and Dolan, J. M.",
+      "year": 2014,
+      "venue": "IEEE Transactions on Robotics, 30(4):903–918",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Althoff, M. and Dolan, J. M. Online verification of automated road vehicles using reachability analysis. IEEE Transactions on Robotics, 30(4):903–918, 2014. doi: 10.1109/TRO.2014.2312453."
+      }
+    },
+    {
+      "id": "p128-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "No more traffic tickets",
+      "title": "No more traffic tickets: A tutorial to ensure traffic-rule compliance of automated vehicles",
+      "authors": "Althoff, M., Maierhofer, S., W¨ursching, G., Lin, Y., Lercher, F., and Stolz, R.",
+      "year": 2025,
+      "venue": "Proceedings of the IEEE",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Althoff, M., Maierhofer, S., W¨ursching, G., Lin, Y., Lercher, F., and Stolz, R. No more traffic tickets: A tutorial to ensure traffic-rule compliance of automated vehicles. Proceedings of the IEEE, pp. 1–30, 2025. doi: 10.1109/JPROC.2025.3570483."
+      }
+    },
+    {
+      "id": "p128-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "Adversarial stress test for autonomous vehicle via series reinforcement learning tasks with reward s",
+      "title": "Adversarial stress test for autonomous vehicle via series reinforcement learning tasks with reward shaping",
+      "authors": "Cai, X., Bai, X., Cui, Z., Hang, P., Yu, H., and Ren, Y.",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Cai, X., Bai, X., Cui, Z., Hang, P., Yu, H., and Ren, Y. Adversarial stress test for autonomous vehicle via series reinforcement learning tasks with reward shaping. IEEE Transactions on Intelligent Vehicles, 2024. CARLA Scenario Runner Contributors. CARLA Scenario Runner. https://github.com/ carla-simulator/scenario_runner, 2019. GitHub repository, accessed 2026-01-24."
+      }
+    },
+    {
+      "id": "p128-ref-4",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Adversarial evaluation of autonomous vehicles in lane-change scenarios",
+      "title": "Adversarial evaluation of autonomous vehicles in lane-change scenarios",
+      "authors": "Chen, B., Chen, X., Wu, Q., and Li, L.",
+      "year": 2021,
+      "venue": "IEEE transactions on intelligent transportation systems, 23(8):10333–10342",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Chen, B., Chen, X., Wu, Q., and Li, L. Adversarial evaluation of autonomous vehicles in lane-change scenarios. IEEE transactions on intelligent transportation systems, 23(8):10333–10342, 2021."
+      }
+    },
+    {
+      "id": "p128-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Frea",
+      "title": "Frea: Feasibility-guided generation of safety-critical scenarios with reasonable adversariality",
+      "authors": "Chen, K., Lei, Y., Cheng, H., Wu, H., Sun, W., and Zheng, S.",
+      "year": 2025,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Chen, K., Lei, Y., Cheng, H., Wu, H., Sun, W., and Zheng, S. Frea: Feasibility-guided generation of safety-critical scenarios with reasonable adversariality. In Conference on Robot Learning, pp. 566–586. PMLR, 2025."
+      }
+    },
+    {
+      "id": "p128-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning to collide",
+      "title": "Learning to collide: An adaptive safety-critical scenarios generating method",
+      "authors": "Ding, W., Chen, B., Xu, M., and Zhao, D.",
+      "year": 2020,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ding, W., Chen, B., Xu, M., and Zhao, D. Learning to collide: An adaptive safety-critical scenarios generating method. In 2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 2243–2250, 2020. doi: 10.1109/IROS45743.2020.9340696."
+      }
+    },
+    {
+      "id": "p128-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Multimodal safety-critical scenarios generation for decisionmaking algorithms evaluation",
+      "title": "Multimodal safety-critical scenarios generation for decisionmaking algorithms evaluation",
+      "authors": "Ding, W., Chen, B., Li, B., Eun, K. J., and Zhao, D.",
+      "year": 2021,
+      "venue": "IEEE Robotics and Automation Letters, 6(2):1551–1558",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ding, W., Chen, B., Li, B., Eun, K. J., and Zhao, D. Multimodal safety-critical scenarios generation for decisionmaking algorithms evaluation. IEEE Robotics and Automation Letters, 6(2):1551–1558, 2021."
+      }
+    },
+    {
+      "id": "p128-ref-8",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "A survey on safety-critical driving scenario generation—a methodological perspective",
+      "title": "A survey on safety-critical driving scenario generation—a methodological perspective",
+      "authors": "Ding, W., Xu, C., Arief, M., Lin, H., Li, B., and Zhao, D.",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 24(7):6971–6988",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ding, W., Xu, C., Arief, M., Lin, H., Li, B., and Zhao, D. A survey on safety-critical driving scenario generation—a methodological perspective. IEEE Transactions on Intelligent Transportation Systems, 24(7):6971–6988, 2023."
+      }
+    },
+    {
+      "id": "p128-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Semantically adversarial scene generation with explicit knowledge guidance",
+      "title": "Semantically adversarial scene generation with explicit knowledge guidance",
+      "authors": "Ding, W., Lin, H., Li, B., and Zhao, D.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 26(2):1510–1521",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ding, W., Lin, H., Li, B., and Zhao, D. Semantically adversarial scene generation with explicit knowledge guidance. IEEE Transactions on Intelligent Transportation Systems, 26(2):1510–1521, 2025. doi: 10.1109/TITS. 2024.3510515."
+      }
+    },
+    {
+      "id": "p128-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "Safe driving adversarial trajectory can mislead",
+      "title": "Safe driving adversarial trajectory can mislead: Toward more stealthy adversarial attack against autonomous driving prediction module",
+      "authors": "Dong, Y., Wang, L., Li, Z., Li, H., Tang, P., Hu, C., and Guo, S.",
+      "year": 2025,
+      "venue": "ACM Transactions on Privacy and Security, 28(2):1–28",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Dong, Y., Wang, L., Li, Z., Li, H., Tang, P., Hu, C., and Guo, S. Safe driving adversarial trajectory can mislead: Toward more stealthy adversarial attack against autonomous driving prediction module. ACM Transactions on Privacy and Security, 28(2):1–28, 2025."
+      }
+    },
+    {
+      "id": "p128-ref-11",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Dosovitskiy, A., Ros, G., Codevilla, F., Lopez, A., and Koltun, V.",
+      "year": 2017,
+      "venue": "In Conference on robot learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Dosovitskiy, A., Ros, G., Codevilla, F., Lopez, A., and Koltun, V. Carla: An open urban driving simulator. In Conference on robot learning, pp. 1–16. PMLR, 2017."
+      }
+    },
+    {
+      "id": "p128-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Intelligent driving intelligence test for autonomous vehicles with naturalistic and adversarial envi",
+      "title": "Intelligent driving intelligence test for autonomous vehicles with naturalistic and adversarial environment",
+      "authors": "Feng, S., Yan, X., Sun, H., Feng, Y., and Liu, H. X.",
+      "year": 2021,
+      "venue": "Nature communications, 12(1):748",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Feng, S., Yan, X., Sun, H., Feng, Y., and Liu, H. X. Intelligent driving intelligence test for autonomous vehicles with naturalistic and adversarial environment. Nature communications, 12(1):748, 2021."
+      }
+    },
+    {
+      "id": "p128-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Addressing function approximation error in actor-critic methods",
+      "title": "Addressing function approximation error in actor-critic methods",
+      "authors": "Fujimoto, S., Hoof, H., and Meger, D.",
+      "year": 2018,
+      "venue": "In International conference on machine learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Fujimoto, S., Hoof, H., and Meger, D. Addressing function approximation error in actor-critic methods. In International conference on machine learning, pp. 1587–1596. PMLR, 2018."
+      }
+    },
+    {
+      "id": "p128-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "Generating and characterizing scenarios for safety testing of autonomous vehicles",
+      "title": "Generating and characterizing scenarios for safety testing of autonomous vehicles",
+      "authors": "Ghodsi, Z., Hari, S. K. S., Frosio, I., Tsai, T., Troccoli, A., Keckler, S. W., Garg, S., and Anandkumar, A.",
+      "year": 2021,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ghodsi, Z., Hari, S. K. S., Frosio, I., Tsai, T., Troccoli, A., Keckler, S. W., Garg, S., and Anandkumar, A. Generating and characterizing scenarios for safety testing of autonomous vehicles. In 2021 IEEE Intelligent Vehicles Symposium (IV), pp. 157–164. IEEE, 2021."
+      }
+    },
+    {
+      "id": "p128-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "Soft actor-critic",
+      "title": "Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor",
+      "authors": "Haarnoja, T., Zhou, A., Abbeel, P., and Levine, S.",
+      "year": 2018,
+      "venue": "In International conference on machine learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Haarnoja, T., Zhou, A., Abbeel, P., and Levine, S. Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor. In International conference on machine learning, pp. 1861–1870. Pmlr, 2018."
+      }
+    },
+    {
+      "id": "p128-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "King",
+      "title": "King: Generating safety-critical driving scenarios for robust imitation via kinematics gradients",
+      "authors": "Hanselmann, N., Renz, K., Chitta, K., Bhattacharyya, A., and Geiger, A.",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Hanselmann, N., Renz, K., Chitta, K., Bhattacharyya, A., and Geiger, A. King: Generating safety-critical driving scenarios for robust imitation via kinematics gradients. In European Conference on Computer Vision, pp. 335–352. Springer, 2022."
+      }
+    },
+    {
+      "id": "p128-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Adversarial safety-critical scenario generation using naturalistic human driving priors",
+      "title": "Adversarial safety-critical scenario generation using naturalistic human driving priors",
+      "authors": "Hao, K., Cui, W., Luo, Y., Xie, L., Bai, Y., Yang, J., Yan, S., Pan, Y., and Yang, Z.",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Hao, K., Cui, W., Luo, Y., Xie, L., Bai, Y., Yang, J., Yan, S., Pan, Y., and Yang, Z. Adversarial safety-critical scenario generation using naturalistic human driving priors. IEEE Transactions on Intelligent Vehicles, 2023."
+      }
+    },
+    {
+      "id": "p128-ref-18",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Efficiency performance and safety evaluation of the responsibilitysensitive safety in freeway car-fo",
+      "title": "Efficiency performance and safety evaluation of the responsibilitysensitive safety in freeway car-following scenarios using automated longitudinal controls",
+      "authors": "Hassanin, O., Wang, X., Wu, X., and Xu, X.",
+      "year": 2022,
+      "venue": "Accident Analysis & Prevention, 177:106799",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Hassanin, O., Wang, X., Wu, X., and Xu, X. Efficiency performance and safety evaluation of the responsibilitysensitive safety in freeway car-following scenarios using automated longitudinal controls. Accident Analysis & Prevention, 177:106799, 2022."
+      }
+    },
+    {
+      "id": "p128-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "A dynamic test scenario generation method for autonomous vehicles based on conditional generative ad",
+      "title": "A dynamic test scenario generation method for autonomous vehicles based on conditional generative adversarial imitation learning",
+      "authors": "Jia, L., Yang, D., Ren, Y., Qian, C., Feng, Q., Sun, B., and Wang, Z.",
+      "year": 2024,
+      "venue": "Accident Analysis & Prevention, 194:107279",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jia, L., Yang, D., Ren, Y., Qian, C., Feng, Q., Sun, B., and Wang, Z. A dynamic test scenario generation method for autonomous vehicles based on conditional generative adversarial imitation learning. Accident Analysis & Prevention, 194:107279, 2024."
+      }
+    },
+    {
+      "id": "p128-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "SCSG",
+      "title": "SCSG: Real-world report–augmented safety-critical scenario generation for autonomous vehicles",
+      "authors": "Karacik, N. D., Xu, Y., Li, X., Hu, Y., and Liu, Y.",
+      "year": 2025,
+      "venue": "In Embodied and Safe-Assured Robotic Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Karacik, N. D., Xu, Y., Li, X., Hu, Y., and Liu, Y. SCSG: Real-world report–augmented safety-critical scenario generation for autonomous vehicles. In Embodied and Safe-Assured Robotic Systems, 2025. URL https: //openreview.net/forum?id=hk3JfyDR1l."
+      }
+    },
+    {
+      "id": "p128-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Training adversarial agents to exploit weaknesses in deep control policies",
+      "title": "Training adversarial agents to exploit weaknesses in deep control policies",
+      "authors": "Kuutti, S., Fallah, S., and Bowden, R.",
+      "year": 2020,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Kuutti, S., Fallah, S., and Bowden, R. Training adversarial agents to exploit weaknesses in deep control policies. In 2020 IEEE International Conference on Robotics and Automation (ICRA), pp. 108–114. IEEE, 2020."
+      }
+    },
+    {
+      "id": "p128-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Aads",
+      "title": "Aads: Augmented autonomous driving simulation using data-driven algorithms",
+      "authors": "Li, W., Pan, C., Zhang, R., Ren, J., Ma, Y., Fang, J., Yan, F., Geng, Q., Huang, X., Gong, H., et al.",
+      "year": 2019,
+      "venue": "Science robotics, 4(28):eaaw0863",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Li, W., Pan, C., Zhang, R., Ren, J., Ma, Y., Fang, J., Yan, F., Geng, Q., Huang, X., Gong, H., et al. Aads: Augmented autonomous driving simulation using data-driven algorithms. Science robotics, 4(28):eaaw0863, 2019."
+      }
+    },
+    {
+      "id": "p128-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Steering the future",
+      "title": "Steering the future: Redefining intelligent transportation systems with foundation models",
+      "authors": "Li, Z., Cui, Z., Liao, H., Ash, J., Zhang, G., Xu, C., and Wang, Y.",
+      "year": 2024,
+      "venue": "Chain, 1 (1):46–53",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Li, Z., Cui, Z., Liao, H., Ash, J., Zhang, G., Xu, C., and Wang, Y. Steering the future: Redefining intelligent transportation systems with foundation models. Chain, 1 (1):46–53, 2024a."
+      }
+    },
+    {
+      "id": "p128-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Efficient and robust estimation of single-vehicle crash severity",
+      "title": "Efficient and robust estimation of single-vehicle crash severity: A mixed logit model with heterogeneity in means and variances",
+      "authors": "Li, Z., Wang, C., Liao, H., Li, G., and Xu, C.",
+      "year": 2024,
+      "venue": "Accident Analysis & Prevention, 196:107446",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Li, Z., Wang, C., Liao, H., Li, G., and Xu, C. Efficient and robust estimation of single-vehicle crash severity: A mixed logit model with heterogeneity in means and variances. Accident Analysis & Prevention, 196:107446, 2024b."
+      }
+    },
+    {
+      "id": "p128-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "A cognitive-driven trajectory prediction model for autonomous driving in mixed autonomy environments",
+      "title": "A cognitive-driven trajectory prediction model for autonomous driving in mixed autonomy environments",
+      "authors": "Liao, H., Li, Z., Wang, C., Wang, B., Kong, H., Guan, Y., Li, G., and Cui, Z.",
+      "year": 2024,
+      "venue": "In Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Liao, H., Li, Z., Wang, C., Wang, B., Kong, H., Guan, Y., Li, G., and Cui, Z. A cognitive-driven trajectory prediction model for autonomous driving in mixed autonomy environments. In Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence, pp. 5936–5944, 2024."
+      }
+    },
+    {
+      "id": "p128-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Minds on the move",
+      "title": "Minds on the move: Decoding trajectory prediction in autonomous driving with cognitive insights",
+      "authors": "Liao, H., Wang, C., Zhu, K., Ren, Y., Gao, B., Li, S. E., Xu, C., and Li, Z.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Liao, H., Wang, C., Zhu, K., Ren, Y., Gao, B., Li, S. E., Xu, C., and Li, Z. Minds on the move: Decoding trajectory prediction in autonomous driving with cognitive insights. IEEE Transactions on Intelligent Transportation Systems, 2025."
+      }
+    },
+    {
+      "id": "p128-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Safetycritical scenario generation via reinforcement learning based editing",
+      "title": "Safetycritical scenario generation via reinforcement learning based editing",
+      "authors": "Liu, H., Zhang, L., Hari, S. K. S., and Zhao, J.",
+      "year": 2024,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Liu, H., Zhang, L., Hari, S. K. S., and Zhao, J. Safetycritical scenario generation via reinforcement learning based editing. In 2024 IEEE International Conference on Robotics and Automation (ICRA), pp. 14405–14412. IEEE, 2024."
+      }
+    },
+    {
+      "id": "p128-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Adversarial generation and collaborative evolution of safety-critical scenarios for autonomous vehic",
+      "title": "Adversarial generation and collaborative evolution of safety-critical scenarios for autonomous vehicles",
+      "authors": "Liu, J., Guo, Y., Zhong, F., Zhang, T., Jing, Z., Liang, S., Wang, J., Zhang, M., Liu, A., and Liu, X.",
+      "year": 2026,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence, volume 40",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Liu, J., Guo, Y., Zhong, F., Zhang, T., Jing, Z., Liang, S., Wang, J., Zhang, M., Liu, A., and Liu, X. Adversarial generation and collaborative evolution of safety-critical scenarios for autonomous vehicles. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 40, pp. 38926–38934, 2026."
+      }
+    },
+    {
+      "id": "p128-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Efficient discovery of pareto front for multiobjective reinforcement learning",
+      "title": "Efficient discovery of pareto front for multiobjective reinforcement learning",
+      "authors": "Liu, R., Pan, Y., Xu, L., Song, L., You, P., Chen, Y., and Bian, J.",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Liu, R., Pan, Y., Xu, L., Song, L., You, P., Chen, Y., and Bian, J. Efficient discovery of pareto front for multiobjective reinforcement learning. In The Thirteenth International Conference on Learning Representations, 2025. URL https://openreview.net/forum? id=fDGPIuCdGi."
+      }
+    },
+    {
+      "id": "p128-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning configurations of operating environment of autonomous vehicles to maximize their collisions",
+      "title": "Learning configurations of operating environment of autonomous vehicles to maximize their collisions",
+      "authors": "Lu, C., Shi, Y., Zhang, H., Zhang, M., Wang, T., Yue, T., and Ali, S.",
+      "year": 2022,
+      "venue": "IEEE Transactions on Software Engineering, 49(1):384– 402",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Lu, C., Shi, Y., Zhang, H., Zhang, M., Wang, T., Yue, T., and Ali, S. Learning configurations of operating environment of autonomous vehicles to maximize their collisions. IEEE Transactions on Software Engineering, 49(1):384– 402, 2022."
+      }
+    },
+    {
+      "id": "p128-ref-32",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Realistic corner case generation for autonomous vehicles with multimodal large language model",
+      "title": "Realistic corner case generation for autonomous vehicles with multimodal large language model",
+      "authors": "Lu, Q., Ma, M., Wang, Z., Lu, W., Ma, M., Zhao, G., and Feng, S.",
+      "year": 2026,
+      "venue": "Tsinghua Science and Technology, 31(3):1440–1459",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Lu, Q., Ma, M., Wang, Z., Lu, W., Ma, M., Zhao, G., and Feng, S. Realistic corner case generation for autonomous vehicles with multimodal large language model. Tsinghua Science and Technology, 31(3):1440–1459, 2026."
+      }
+    },
+    {
+      "id": "p128-ref-33",
+      "role": "cited",
+      "group": "method",
+      "label": "Fundamental considerations around scenario-based testing for automated driving",
+      "title": "Fundamental considerations around scenario-based testing for automated driving",
+      "authors": "Neurohr, C., Westhofen, L., Henning, T., De Graaff, T., M¨ohlmann, E., and B¨ode, E.",
+      "year": 2020,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Neurohr, C., Westhofen, L., Henning, T., De Graaff, T., M¨ohlmann, E., and B¨ode, E. Fundamental considerations around scenario-based testing for automated driving. In 2020 IEEE intelligent vehicles symposium (IV), pp. 121– 127. IEEE, 2020."
+      }
+    },
+    {
+      "id": "p128-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Policy invariance under reward transformations",
+      "title": "Policy invariance under reward transformations: Theory and application to reward shaping",
+      "authors": "Ng, A. Y., Harada, D., and Russell, S.",
+      "year": 1999,
+      "venue": "In Icml, volume 99",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ng, A. Y., Harada, D., and Russell, S. Policy invariance under reward transformations: Theory and application to reward shaping. In Icml, volume 99, pp. 278–287. Citeseer, 1999."
+      }
+    },
+    {
+      "id": "p128-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "Generating useful accident-prone driving scenarios via a learned traffic prior",
+      "title": "Generating useful accident-prone driving scenarios via a learned traffic prior",
+      "authors": "Rempe, D., Philion, J., Guibas, L. J., Fidler, S., and Litany, O.",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Rempe, D., Philion, J., Guibas, L. J., Fidler, S., and Litany, O. Generating useful accident-prone driving scenarios via a learned traffic prior. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 17305–17315, 2022."
+      }
+    },
+    {
+      "id": "p128-ref-38",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Proximal policy optimization algorithms",
+      "title": "Proximal policy optimization algorithms",
+      "authors": "Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and Klimov, O.",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1707.06347",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and Klimov, O. Proximal policy optimization algorithms. arXiv preprint arXiv:1707.06347, 2017."
+      }
+    },
+    {
+      "id": "p128-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "On a formal model of safe and scalable self-driving cars",
+      "title": "On a formal model of safe and scalable self-driving cars",
+      "authors": "Shalev-Shwartz, S., Shammah, S., and Shashua, A.",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1708.06374",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Shalev-Shwartz, S., Shammah, S., and Shashua, A. On a formal model of safe and scalable self-driving cars. arXiv preprint arXiv:1708.06374, 2017."
+      }
+    },
+    {
+      "id": "p128-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Discovering adversarial driving maneuvers against autonomous vehicles",
+      "title": "Discovering adversarial driving maneuvers against autonomous vehicles",
+      "authors": "Song, R., Ozmen, M. O., Kim, H., Muller, R., Celik, Z. B., and Bianchi, A.",
+      "year": 2023,
+      "venue": "In 32nd USENIX Security Symposium (USENIX Security 23)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Song, R., Ozmen, M. O., Kim, H., Muller, R., Celik, Z. B., and Bianchi, A. Discovering adversarial driving maneuvers against autonomous vehicles. In 32nd USENIX Security Symposium (USENIX Security 23), pp. 2957–2974, 2023."
+      }
+    },
+    {
+      "id": "p128-ref-41",
+      "role": "cited",
+      "group": "method",
+      "label": "Seal",
+      "title": "Seal: Towards safe autonomous driving via skill-enabled adversary learning for closed-loop scenario generation",
+      "authors": "Stoler, B., Navarro, I., Francis, J., and Oh, J.",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters, 10(9):9320–9327",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Stoler, B., Navarro, I., Francis, J., and Oh, J. Seal: Towards safe autonomous driving via skill-enabled adversary learning for closed-loop scenario generation. IEEE Robotics and Automation Letters, 10(9):9320–9327, 2025."
+      }
+    },
+    {
+      "id": "p128-ref-42",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Scenariobased test automation for highly automated vehicles",
+      "title": "Scenariobased test automation for highly automated vehicles: A review and paving the way for systematic safety assurance",
+      "authors": "Sun, J., Zhang, H., Zhou, H., Yu, R., and Tian, Y.",
+      "year": 2021,
+      "venue": "IEEE transactions on intelligent transportation systems, 23(9):14088–14103",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Sun, J., Zhang, H., Zhou, H., Yu, R., and Tian, Y. Scenariobased test automation for highly automated vehicles: A review and paving the way for systematic safety assurance. IEEE transactions on intelligent transportation systems, 23(9):14088–14103, 2021."
+      }
+    },
+    {
+      "id": "p128-ref-43",
+      "role": "cited",
+      "group": "method",
+      "label": "Failure-scenario maker for rule-based agent using multi-agent adversarial reinforcement learning and",
+      "title": "Failure-scenario maker for rule-based agent using multi-agent adversarial reinforcement learning and its application to autonomous driving",
+      "authors": "Wachi, A.",
+      "year": 2019,
+      "venue": "In International Joint Conference on Artificial Intelligence. International Joint Conferences on Artificial Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wachi, A. Failure-scenario maker for rule-based agent using multi-agent adversarial reinforcement learning and its application to autonomous driving. In International Joint Conference on Artificial Intelligence. International Joint Conferences on Artificial Intelligence, 2019."
+      }
+    },
+    {
+      "id": "p128-ref-44",
+      "role": "cited",
+      "group": "method",
+      "label": "Safe reinforcement learning using advantage-based intervention",
+      "title": "Safe reinforcement learning using advantage-based intervention",
+      "authors": "Wagener, N. C., Boots, B., and Cheng, C.-A.",
+      "year": 2021,
+      "venue": "In International Conference on Machine Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wagener, N. C., Boots, B., and Cheng, C.-A. Safe reinforcement learning using advantage-based intervention. In International Conference on Machine Learning, pp. 10630–10640. PMLR, 2021."
+      }
+    },
+    {
+      "id": "p128-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "Nest",
+      "title": "Nest: A neuromodulated small-world hypergraph trajectory prediction model for autonomous driving",
+      "authors": "Wang, C., Liao, H., Wang, B., Guan, Y., Rao, B., Pu, Z., Cui, Z., Xu, C.-Z., and Li, Z.",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence, volume 39",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wang, C., Liao, H., Wang, B., Guan, Y., Rao, B., Pu, Z., Cui, Z., Xu, C.-Z., and Li, Z. Nest: A neuromodulated small-world hypergraph trajectory prediction model for autonomous driving. In Proceedings of the AAAI Conference on Artificial Intelligence, volume 39, pp. 808–816, 2025."
+      }
+    },
+    {
+      "id": "p128-ref-46",
+      "role": "cited",
+      "group": "method",
+      "label": "Advsim",
+      "title": "Advsim: Generating safetycritical scenarios for self-driving vehicles",
+      "authors": "Wang, J., Pun, A., Tu, J., Manivasagam, S., Sadat, A., Casas, S., Ren, M., and Urtasun, R.",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wang, J., Pun, A., Tu, J., Manivasagam, S., Sadat, A., Casas, S., Ren, M., and Urtasun, R. Advsim: Generating safetycritical scenarios for self-driving vehicles. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 9909–9918, 2021."
+      }
+    },
+    {
+      "id": "p128-ref-47",
+      "role": "cited",
+      "group": "method",
+      "label": "Interactive critical scenario generation for autonomous vehicles testing based on in-depth crash dat",
+      "title": "Interactive critical scenario generation for autonomous vehicles testing based on in-depth crash data using reinforcement learning",
+      "authors": "Wei, Z., Huang, H., Zhang, G., Zhou, R., Luo, X., Li, S., and Zhou, H.",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Wei, Z., Huang, H., Zhang, G., Zhou, R., Luo, X., Li, S., and Zhou, H. Interactive critical scenario generation for autonomous vehicles testing based on in-depth crash data using reinforcement learning. IEEE Transactions on Intelligent Vehicles, 2024."
+      }
+    },
+    {
+      "id": "p128-ref-48",
+      "role": "cited",
+      "group": "data",
+      "label": "Safebench",
+      "title": "Safebench: A benchmarking platform for safety evaluation of autonomous vehicles",
+      "authors": "Xu, C., Ding, W., Lyu, W., Liu, Z., Wang, S., He, Y., Hu, H., Zhao, D., and Li, B.",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35: 25667–25682",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Xu, C., Ding, W., Lyu, W., Liu, Z., Wang, S., He, Y., Hu, H., Zhao, D., and Li, B. Safebench: A benchmarking platform for safety evaluation of autonomous vehicles. Advances in Neural Information Processing Systems, 35: 25667–25682, 2022."
+      }
+    },
+    {
+      "id": "p128-ref-49",
+      "role": "cited",
+      "group": "data",
+      "label": "Unisim",
+      "title": "Unisim: A neural closedloop sensor simulator",
+      "authors": "Yang, Z., Chen, Y., Wang, J., Manivasagam, S., Ma, W.-C., Yang, A. J., and Urtasun, R.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Yang, Z., Chen, Y., Wang, J., Manivasagam, S., Ma, W.-C., Yang, A. J., and Urtasun, R. Unisim: A neural closedloop sensor simulator. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 1389–1399, 2023."
+      }
+    },
+    {
+      "id": "p128-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards safe reinforcement learning with a safety editor policy",
+      "title": "Towards safe reinforcement learning with a safety editor policy",
+      "authors": "Yu, H., Xu, W., and Zhang, H.",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:2608–2621",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Yu, H., Xu, W., and Zhang, H. Towards safe reinforcement learning with a safety editor policy. Advances in Neural Information Processing Systems, 35:2608–2621, 2022."
+      }
+    },
+    {
+      "id": "p128-ref-51",
+      "role": "cited",
+      "group": "method",
+      "label": "Chatscene",
+      "title": "Chatscene: Knowledgeenabled safety-critical scenario generation for autonomous vehicles",
+      "authors": "Zhang, J., Xu, C., and Li, B.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "Zhang, J., Xu, C., and Li, B. Chatscene: Knowledgeenabled safety-critical scenario generation for autonomous vehicles. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 15459–15469, 2024."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入48条可定位引用。抽取候选51条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 48
+  }
+}

@@ -1,0 +1,1555 @@
+{
+  "paperId": "p53",
+  "title": "UniOcc: A Unified Benchmark for Occupancy Forecasting and Prediction in Autonomous Driving",
+  "titleZh": "UniOcc：自动驾驶占用预测与预报的统一基准",
+  "authors": "Yuping Wang, Xiangyu Huang, Xiaokang Sun, Mingxuan Yan, Shuo Xing, Zhengzhong Tu, Jiachen Li",
+  "venue": "ICCV 2025",
+  "absUrl": "http://arxiv.org/abs/2503.24381",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p53",
+      "role": "center",
+      "label": "UniOcc",
+      "title": "UniOcc: A Unified Benchmark for Occupancy Forecasting and Prediction in Autonomous Driving",
+      "authors": "Yuping Wang, Xiangyu Huang, Xiaokang Sun, Mingxuan Yan, Shuo Xing, Zhengzhong Tu, Jiachen Li",
+      "year": 2025,
+      "venue": "ICCV 2025",
+      "libraryId": "p53",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "UniOcc: A Unified Benchmark for Occupancy Forecasting and Prediction\nin Autonomous Driving\nYuping Wang1,2,4,∗Xiangyu Huang3,†\nXiaokang Sun1,†\nMingxuan Yan1\nShuo Xing4\nZhengzhong Tu4\nJiachen Li1,‡\n1University of California, Riverside\n2University of Michigan\n3University of Wisconsin, Madison\n4Texas A&M University\nFigure 1.\nOur UniOcc framework incorporates various occupancy label generation methods from multiple data sources, provides the\ntraining/testing pipeline & toolkit for a variety of occupancy tasks, and supports comprehensive evaluation metrics.\nAbstract\nWe introduce UniOcc, a comprehensive, unified benchmark\nand toolkit for occupancy forecasting (i.e., predicting future\noccupancies based on historical information) and occu-\npancy prediction (i.e., predicting current-frame occupancy\nfrom camera images. UniOcc unifies the data from multi-\nple real-world datasets (i.e., nuScenes, Waymo) and high-\nfidelity driving simulators (i.e., CARLA, OpenCOOD), pro-\nviding 2D/3D occupancy labels and annotating innova-\ntive per-voxel flows. Unlike existing studies that rely on\nsuboptimal pseudo labels for evaluation, UniOcc incor-\nporates novel evaluation metrics that do not depend on\nground-truth labels, enabling robust assessment on addi-\ntional aspects of occupancy quality. Through extensive ex-\nperiments on state-of-the-art models, we demonstrate that\nlarge-scale, diverse training data and explicit flow informa-\ntion significantly enhance occupancy prediction and fore-\ncasting performance. Our data and code are available at\nhttps://uniocc.github.io/.\n∗ypw@umich.edu, †Equal contribution\n‡jiachen.li@ucr.edu, Corresponding author\n1. Introduction\nOccupancy grid map (OGM) has been an effective represen-\ntation of traffic scenes. It provides a rasterized view of the\nenvironment by discretizing the space into a grid of 2D or\n3D cells, each indicating the presence or absence of objects\nsuch as vehicles, pedestrians, and static obstacles [81]. Ob-\ntaining robust occupancy representations of the dynamic en-\nvironments is essential for safe motion planning, end-to-end\ndriving systems, and various off-board applications (e.g.,\ndata generation for model development). There are two rep-\nresentative tasks in the context of autonomous driving: a)\nOccupancy forecasting [2, 41, 59, 85] aims to predict future\noccupancies based on historical occupancy/image observa-\ntions, which enables autonomous systems to anticipate dy-\nnamic changes in the environment; b) Occupancy prediction\n[1, 79] focuses on estimating the current occupancy grid\nmap from raw sensor data, which reconstructs the surround-\ning scene in a structured and interpretable format. While\nrecent work has made significant progress, several critical\nissues have to be addressed.\nSuboptimal Occupancy Labels and Metrics. Widely\nused driving datasets (e.g., nuScenes [3] and Waymo [51])\n1\narXiv:2503.24381v2  [cs.CV]  14 Aug 2025\n"
+      }
+    },
+    {
+      "title": "Uno: Unsupervised occupancy fields for perception and forecasting",
+      "authors": "B. Agro, Q. Sykora, S. Casas, T. Gilles, and R. Urtasun",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] B. Agro, Q. Sykora, S. Casas, T. Gilles, and R. Urtasun. Uno:\nUnsupervised occupancy fields for perception and forecast-\ning. In Proceedings of the IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition, pages 14487–14496,\n2024. 1"
+      },
+      "id": "p53-ref-1",
+      "role": "cited",
+      "label": "Uno",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dynamiccity: Large-scale occupancy generation from dynamic scenes",
+      "authors": "H. Bian, L. Kong, H. Xie, L. Pan, Y. Qiao, and Z. Liu",
+      "year": 2025,
+      "venue": "Proceedings of the International Conference on Learning Representations (ICLR)",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] H. Bian, L. Kong, H. Xie, L. Pan, Y. Qiao, and Z. Liu. Dy-\nnamiccity: Large-scale occupancy generation from dynamic\nscenes. In Proceedings of the International Conference on\nLearning Representations (ICLR), 2025. 1, 3, 6"
+      },
+      "id": "p53-ref-2",
+      "role": "cited",
+      "label": "Dynamiccity",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong, Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom",
+      "year": 2019,
+      "venue": "arXiv preprint arXiv:1903.11027",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong,\nQ. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom.\nnuscenes: A multimodal dataset for autonomous driving.\narXiv preprint arXiv:1903.11027, 2019. 1, 2, 4"
+      },
+      "id": "p53-ref-3",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Spectral temporal graph neural network for trajectory prediction",
+      "authors": "D. Cao, J. Li, H. Ma, and M. Tomizuka",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] D. Cao, J. Li, H. Ma, and M. Tomizuka. Spectral tempo-\nral graph neural network for trajectory prediction. In 2021\nIEEE International Conference on Robotics and Automation\n(ICRA), pages 1839–1845. IEEE, 2021. 3"
+      },
+      "id": "p53-ref-4",
+      "role": "cited",
+      "label": "Spectral temporal graph neural network for trajectory prediction",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Shared cross-modal trajectory prediction for autonomous driving",
+      "authors": "C. Choi, J. H. Choi, J. Li, and S. Malla",
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] C. Choi, J. H. Choi, J. Li, and S. Malla. Shared cross-modal\ntrajectory prediction for autonomous driving. In Proceed-\nings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 244–253, 2021."
+      },
+      "id": "p53-ref-5",
+      "role": "cited",
+      "label": "Shared cross-modal trajectory prediction for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Disentangled neural relational inference for interpretable motion prediction",
+      "authors": "V. M. Dax, J. Li, E. Sachdeva, N. Agarwal, and M. J. Kochenderfer",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters, 9(2):1452–1459",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] V. M. Dax, J. Li, E. Sachdeva, N. Agarwal, and M. J.\nKochenderfer. Disentangled neural relational inference for\ninterpretable motion prediction. IEEE Robotics and Automa-\ntion Letters, 9(2):1452–1459, 2023. 3"
+      },
+      "id": "p53-ref-6",
+      "role": "cited",
+      "label": "Disentangled neural relational inference for interpretable motion prediction",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Covis: A collaborative framework for fine-grained graphic visual understanding",
+      "authors": "X. Deng, Z. Kang, X. Li, Y. Zhang, and T. Guo",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.18764",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] X. Deng, Z. Kang, X. Li, Y. Zhang, and T. Guo. Covis: A\ncollaborative framework for fine-grained graphic visual un-\nderstanding. arXiv preprint arXiv:2411.18764, 2024. 1"
+      },
+      "id": "p53-ref-7",
+      "role": "cited",
+      "label": "Covis",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Carla: An open urban driving simulator",
+      "authors": "A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and V. Koltun",
+      "year": 2017,
+      "venue": "Conference on robot learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] A. Dosovitskiy, G. Ros, F. Codevilla, A. Lopez, and\nV. Koltun. Carla: An open urban driving simulator. In Con-\nference on robot learning, pages 1–16. PMLR, 2017. 2, 4"
+      },
+      "id": "p53-ref-8",
+      "role": "cited",
+      "label": "Carla",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Unitraj: A unified framework for scalable vehicle trajectory prediction",
+      "authors": "L. Feng, M. Bahari, K. M. B. Amor, ´E. Zablocki, M. Cord, and A. Alahi",
+      "year": 2025,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] L. Feng, M. Bahari, K. M. B. Amor, ´E. Zablocki, M. Cord,\nand A. Alahi. Unitraj: A unified framework for scalable ve-\nhicle trajectory prediction. In European Conference on Com-\nputer Vision, pages 106–123. Springer, 2025. 2"
+      },
+      "id": "p53-ref-9",
+      "role": "cited",
+      "label": "Unitraj",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Airv2x: Unified air-ground vehicle-toeverything collaboration",
+      "authors": "X. Gao, Y. Wu, X. Luo, K. Wu, X. Chen, Y. Wang, C. Liu, Y. Zhou, and Z. Tu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.19283",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] X. Gao, Y. Wu, X. Luo, K. Wu, X. Chen, Y. Wang, C. Liu,\nY. Zhou, and Z. Tu. Airv2x: Unified air-ground vehicle-to-\neverything collaboration. arXiv preprint arXiv:2506.19283,\n2025. 1"
+      },
+      "id": "p53-ref-10",
+      "role": "cited",
+      "label": "Airv2x",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Langcoop: Collaborative driving with language",
+      "authors": "X. Gao, Y. Wu, R. Wang, C. Liu, Y. Zhou, and Z. Tu",
+      "year": 2025,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] X. Gao, Y. Wu, R. Wang, C. Liu, Y. Zhou, and Z. Tu. Lang-\ncoop: Collaborative driving with language. In Proceedings\nof the Computer Vision and Pattern Recognition Conference,\npages 4226–4237, 2025. 1"
+      },
+      "id": "p53-ref-11",
+      "role": "cited",
+      "label": "Langcoop",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Loki: Long term and key intentions for trajectory prediction",
+      "authors": "H. Girase, H. Gang, S. Malla, J. Li, A. Kanehara, K. Mangalam, and C. Choi",
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] H. Girase, H. Gang, S. Malla, J. Li, A. Kanehara, K. Man-\ngalam, and C. Choi. Loki: Long term and key intentions for\ntrajectory prediction. In Proceedings of the IEEE/CVF Inter-\nnational Conference on Computer Vision, pages 9803–9812,\n2021. 3"
+      },
+      "id": "p53-ref-12",
+      "role": "cited",
+      "label": "Loki",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dome: Taming diffusion model into highfidelity controllable occupancy world model",
+      "authors": "S. Gu, W. Yin, B. Jin, X. Guo, J. Wang, H. Li, Q. Zhang, and X. Long",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.10429",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] S. Gu, W. Yin, B. Jin, X. Guo, J. Wang, H. Li, Q. Zhang,\nand X. Long.\nDome: Taming diffusion model into high-\nfidelity controllable occupancy world model. arXiv preprint\narXiv:2410.10429, 2024. 3"
+      },
+      "id": "p53-ref-13",
+      "role": "cited",
+      "label": "Dome",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p53-ref-14",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] C. Hetang and Y. Wang. Novel view synthesis from a single\nrgbd image for indoor scenes. In 2023 International Con-\nference on Image Processing, Computer Vision and Machine\nLearning (ICICML), pages 447–450. IEEE, 2023. 1"
+      },
+      "title": "Novel view synthesis from a single rgbd image for indoor scenes",
+      "authors": "C. Hetang and Y. Wang",
+      "year": 2023,
+      "venue": "International Conference on Image Processing, Computer Vision and Machine Learning (ICICML)",
+      "label": "Novel view synthesis from a single rgbd image for indoor scenes",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Bevdet: High-performance multi-camera 3d object detection in birdeye-view",
+      "authors": "J. Huang, G. Huang, Z. Zhu, Y. Ye, and D. Du",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2112.11790",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] J. Huang, G. Huang, Z. Zhu, Y. Ye, and D. Du.\nBevdet:\nHigh-performance multi-camera 3d object detection in bird-\neye-view. arXiv preprint arXiv:2112.11790, 2021. 2"
+      },
+      "id": "p53-ref-15",
+      "role": "cited",
+      "label": "Bevdet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey on trajectory-prediction methods for autonomous driving",
+      "authors": "Y. Huang, J. Du, Z. Yang, Z. Zhou, L. Zhang, and H. Chen",
+      "year": 2022,
+      "venue": "IEEE transactions on intelligent vehicles, 7(3):652– 674",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Y. Huang, J. Du, Z. Yang, Z. Zhou, L. Zhang, and H. Chen.\nA survey on trajectory-prediction methods for autonomous\ndriving. IEEE transactions on intelligent vehicles, 7(3):652–\n674, 2022. 3"
+      },
+      "id": "p53-ref-16",
+      "role": "cited",
+      "label": "A survey on trajectory-prediction methods for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Triperspective view for vision-based 3d semantic occupancy prediction",
+      "authors": "Y. Huang, W. Zheng, Y. Zhang, J. Zhou, and J. Lu",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[17] Y. Huang, W. Zheng, Y. Zhang, J. Zhou, and J. Lu.\nTri-\nperspective view for vision-based 3d semantic occupancy\nprediction. In Proceedings of the IEEE/CVF conference on\ncomputer vision and pattern recognition, pages 9223–9232,\n2023. 2"
+      },
+      "id": "p53-ref-17",
+      "role": "cited",
+      "label": "Triperspective view for vision-based 3d semantic occupancy prediction",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lp-detr: Layer-wise progressive relation for object detection",
+      "authors": "Z. Kang, Y. Zhang, X. Deng, X. Li, and Y. Zhang",
+      "year": 2025,
+      "venue": "International Conference on Intelligent Computing",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[18] Z. Kang, Y. Zhang, X. Deng, X. Li, and Y. Zhang. Lp-detr:\nLayer-wise progressive relation for object detection. In Inter-\nnational Conference on Intelligent Computing, pages 144–\n156. Springer, 2025. 1"
+      },
+      "id": "p53-ref-18",
+      "role": "cited",
+      "label": "Lp-detr",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scaling laws for neural language models",
+      "authors": "J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu, and D. Amodei",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2001.08361",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[19] J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown,\nB. Chess, R. Child, S. Gray, A. Radford, J. Wu, and\nD. Amodei. Scaling laws for neural language models. arXiv\npreprint arXiv:2001.08361, 2020. 1"
+      },
+      "id": "p53-ref-19",
+      "role": "cited",
+      "label": "Scaling laws for neural language models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Self-supervised multi-future occupancy forecasting for autonomous driving",
+      "authors": "B. Lange, M. Itkina, J. Li, and M. J. Kochenderfer",
+      "year": 2025,
+      "venue": "Robotics: Science and Systems (RSS)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[20] B. Lange, M. Itkina, J. Li, and M. J. Kochenderfer.\nSelf-supervised multi-future occupancy forecasting for au-\ntonomous driving. In Robotics: Science and Systems (RSS),\n2025. 3"
+      },
+      "id": "p53-ref-20",
+      "role": "cited",
+      "label": "Self-supervised multi-future occupancy forecasting for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scene informer: Anchor-based occlusion inference and trajectory prediction in partially observable environments",
+      "authors": "B. Lange, J. Li, and M. J. Kochenderfer",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[21] B. Lange, J. Li, and M. J. Kochenderfer. Scene informer:\nAnchor-based occlusion inference and trajectory prediction\nin partially observable environments. In 2024 IEEE Inter-\nnational Conference on Robotics and Automation (ICRA),\npages 14138–14145. IEEE, 2024. 3"
+      },
+      "id": "p53-ref-21",
+      "role": "cited",
+      "label": "Scene informer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-agent dynamic relational reasoning for social robot navigation",
+      "authors": "J. Li, C. Hua, H. Ma, J. Park, V. Dax, and M. J. Kochenderfer",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2401.12275",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[22] J. Li, C. Hua, H. Ma, J. Park, V. Dax, and M. J. Kochen-\nderfer. Multi-agent dynamic relational reasoning for social\nrobot navigation. arXiv preprint arXiv:2401.12275, 2024. 3"
+      },
+      "id": "p53-ref-22",
+      "role": "cited",
+      "label": "Multi-agent dynamic relational reasoning for social robot navigation",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adaptive prediction ensemble: Improving out-of-distribution generalization of motion forecasting",
+      "authors": "J. Li, J. Li, S. Bae, and D. Isele",
+      "year": 2024,
+      "venue": "IEEE Robotics and Automation Letters",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[23] J. Li, J. Li, S. Bae, and D. Isele. Adaptive prediction ensem-\nble: Improving out-of-distribution generalization of motion\nforecasting. IEEE Robotics and Automation Letters, 2024. 3"
+      },
+      "id": "p53-ref-23",
+      "role": "cited",
+      "label": "Adaptive prediction ensemble",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Comamba: Real-time cooperative perception unlocked with state space models",
+      "authors": "J. Li, X. Liu, B. Li, R. Xu, J. Li, H. Yu, and Z. Tu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.10699",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[24] J. Li, X. Liu, B. Li, R. Xu, J. Li, H. Yu, and Z. Tu. Comamba:\nReal-time cooperative perception unlocked with state space\nmodels. arXiv preprint arXiv:2409.10699, 2024. 2"
+      },
+      "id": "p53-ref-24",
+      "role": "cited",
+      "label": "Comamba",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pedestrian crossing action recognition and trajectory prediction with 3d human keypoints",
+      "authors": "J. Li, X. Shi, F. Chen, J. Stroud, Z. Zhang, T. Lan, J. Mao, J. Kang, K. S. Refaat, W. Yang, et al",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] J. Li, X. Shi, F. Chen, J. Stroud, Z. Zhang, T. Lan, J. Mao,\nJ. Kang, K. S. Refaat, W. Yang, et al.\nPedestrian cross-\ning action recognition and trajectory prediction with 3d hu-\nman keypoints. In 2023 IEEE International Conference on\nRobotics and Automation (ICRA), pages 1463–1470. IEEE,\n2023. 3"
+      },
+      "id": "p53-ref-25",
+      "role": "cited",
+      "label": "Pedestrian crossing action recognition and trajectory prediction with 3d human k",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Evolvegraph: Multi-agent trajectory prediction with dynamic relational reasoning",
+      "authors": "J. Li, F. Yang, M. Tomizuka, and C. Choi",
+      "year": 2020,
+      "venue": "Advances in neural information processing systems, 33:19783–19794",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] J. Li, F. Yang, M. Tomizuka, and C. Choi.\nEvolvegraph:\nMulti-agent trajectory prediction with dynamic relational\nreasoning. Advances in neural information processing sys-\ntems, 33:19783–19794, 2020. 3"
+      },
+      "id": "p53-ref-26",
+      "role": "cited",
+      "label": "Evolvegraph",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Game theory-based simultaneous prediction and planning for autonomous vehicle navigation in crowded environments",
+      "authors": "K. Li, Y. Chen, M. Shan, J. Li, S. Worrall, and E. Nebot",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] K. Li, Y. Chen, M. Shan, J. Li, S. Worrall, and E. Nebot.\nGame theory-based simultaneous prediction and planning\nfor autonomous vehicle navigation in crowded environments.\nIn 2023 IEEE 26th International Conference on Intelligent\nTransportation Systems (ITSC), pages 2977–2984. IEEE,\n2023. 3"
+      },
+      "id": "p53-ref-27",
+      "role": "cited",
+      "label": "Game theory-based simultaneous prediction and planning for autonomous vehicle na",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Safeflow: A principled protocol for trustworthy and transactional autonomous agent systems",
+      "authors": "P. Li, X. Zou, Z. Wu, R. Li, S. Xing, H. Zheng, Z. Hu, Y. Wang, H. Li, Q. Yuan, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.07564",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] P. Li, X. Zou, Z. Wu, R. Li, S. Xing, H. Zheng, Z. Hu,\nY. Wang, H. Li, Q. Yuan, et al. Safeflow: A principled proto-\ncol for trustworthy and transactional autonomous agent sys-\ntems. arXiv preprint arXiv:2506.07564, 2025. 1"
+      },
+      "id": "p53-ref-28",
+      "role": "cited",
+      "label": "Safeflow",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bevdepth: Acquisition of reliable depth for multiview 3d object detection",
+      "authors": "Y. Li, Z. Ge, G. Yu, J. Yang, Z. Wang, Y. Shi, J. Sun, and Z. Li",
+      "year": 2023,
+      "venue": "Proceedings of the AAAI conference on artificial intelligence, volume 37",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Y. Li, Z. Ge, G. Yu, J. Yang, Z. Wang, Y. Shi, J. Sun, and\nZ. Li. Bevdepth: Acquisition of reliable depth for multi-\nview 3d object detection. In Proceedings of the AAAI confer-\nence on artificial intelligence, volume 37, pages 1477–1485,\n2023. 2"
+      },
+      "id": "p53-ref-29",
+      "role": "cited",
+      "label": "Bevdepth",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bevformer: Learning bird’s-eye-view representation from multi-camera images via spatiotemporal transformers",
+      "authors": "Z. Li, W. Wang, H. Li, E. Xie, C. Sima, T. Lu, Y. Qiao, and J. Dai",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2203.17270",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Z. Li, W. Wang, H. Li, E. Xie, C. Sima, T. Lu, Y. Qiao, and\nJ. Dai. Bevformer: Learning bird’s-eye-view representation\nfrom multi-camera images via spatiotemporal transformers.\narXiv preprint arXiv:2203.17270, 2022. 2"
+      },
+      "id": "p53-ref-30",
+      "role": "cited",
+      "label": "Bevformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A strong view-free baseline approach for single-view image guided point cloud completion",
+      "authors": "F. Lin, Z. Dai, R. Sanku, S. Hou, K. D. Yamada, H. K. Zhang, and Z. Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.15747",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] F. Lin, Z. Dai, R. Sanku, S. Hou, K. D. Yamada, H. K.\nZhang, and Z. Zhang. A strong view-free baseline approach\nfor single-view image guided point cloud completion. arXiv\npreprint arXiv:2506.15747, 2025. 1"
+      },
+      "id": "p53-ref-31",
+      "role": "cited",
+      "label": "A strong view-free baseline approach for single-view image guided point cloud co",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Hyperbolic chamfer distance for point cloud completion",
+      "authors": "F. Lin, Y. Yue, S. Hou, X. Yu, Y. Xu, K. D. Yamada, and Z. Zhang",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF international conference on computer vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] F. Lin, Y. Yue, S. Hou, X. Yu, Y. Xu, K. D. Yamada, and\nZ. Zhang. Hyperbolic chamfer distance for point cloud com-\npletion. In Proceedings of the IEEE/CVF international con-\nference on computer vision, pages 14595–14606, 2023."
+      },
+      "id": "p53-ref-32",
+      "role": "cited",
+      "label": "Hyperbolic chamfer distance for point cloud completion",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Infocd: A contrastive chamfer distance loss for point cloud completion",
+      "authors": "F. Lin, Y. Yue, Z. Zhang, S. Hou, K. Yamada, V. Kolachalama, and V. Saligrama",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems, 36:76960–76973",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] F. Lin, Y. Yue, Z. Zhang, S. Hou, K. Yamada, V. Kolacha-\nlama, and V. Saligrama. Infocd: A contrastive chamfer dis-\ntance loss for point cloud completion. Advances in Neural\nInformation Processing Systems, 36:76960–76973, 2023. 1"
+      },
+      "id": "p53-ref-33",
+      "role": "cited",
+      "label": "Infocd",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Strajnet: Occupancy flow prediction via multi-modal swin transformer",
+      "authors": "H. Liu, Z. Huang, and C. Lv",
+      "year": 2022,
+      "venue": "arXiv preprint",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] H. Liu, Z. Huang, and C. Lv. Strajnet: Occupancy flow pre-\ndiction via multi-modal swin transformer. arXiv preprint,\n2022. 3"
+      },
+      "id": "p53-ref-34",
+      "role": "cited",
+      "label": "Strajnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-modal hierarchical transformer for occupancy flow field prediction in autonomous driving",
+      "authors": "H. Liu, Z. Huang, and C. Lv",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] H. Liu, Z. Huang, and C. Lv. Multi-modal hierarchical trans-\nformer for occupancy flow field prediction in autonomous\ndriving. In 2023 IEEE International Conference on Robotics\nand Automation (ICRA), pages 1449–1455. IEEE, 2023. 3, 4"
+      },
+      "id": "p53-ref-35",
+      "role": "cited",
+      "label": "Multi-modal hierarchical transformer for occupancy flow field prediction in auto",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Toward the unification of generative and discriminative visual foundation model: A survey",
+      "authors": "X. Liu, T. Zhou, C. Wang, Y. Wang, Y. Wang, Q. Cao, W. Du, Y. Yang, J. He, Y. Qiao, et al",
+      "year": 2024,
+      "venue": "The Visual Computer",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] X. Liu, T. Zhou, C. Wang, Y. Wang, Y. Wang, Q. Cao, W. Du,\nY. Yang, J. He, Y. Qiao, et al. Toward the unification of gen-\nerative and discriminative visual foundation model: A sur-\nvey. The Visual Computer, pages 1–42, 2024. 1"
+      },
+      "id": "p53-ref-36",
+      "role": "cited",
+      "label": "Toward the unification of generative and discriminative visual foundation model",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Let occ flow: Self-supervised 3d occupancy flow prediction",
+      "authors": "Y. Liu, L. Mou, X. Yu, C. Han, S. Mao, R. Xiong, and Y. Wang",
+      "year": 2025,
+      "venue": "P. Agrawal, O. Kroemer, and W. Burgard, editors, Proceedings of The 8th Conference on Robot Learning, volume 270 of Proceedings of Machine Learning Research",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Y. Liu, L. Mou, X. Yu, C. Han, S. Mao, R. Xiong, and\nY. Wang. Let occ flow: Self-supervised 3d occupancy flow\nprediction. In P. Agrawal, O. Kroemer, and W. Burgard, edi-\ntors, Proceedings of The 8th Conference on Robot Learning,\nvolume 270 of Proceedings of Machine Learning Research,\npages 2895–2912. PMLR, 06–09 Nov 2025. 3"
+      },
+      "id": "p53-ref-37",
+      "role": "cited",
+      "label": "Let occ flow",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multiobjective diverse human motion prediction with knowledge distillation",
+      "authors": "H. Ma, J. Li, R. Hosseini, M. Tomizuka, and C. Choi",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] H. Ma, J. Li, R. Hosseini, M. Tomizuka, and C. Choi. Multi-\nobjective diverse human motion prediction with knowledge\ndistillation.\nIn Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition, pages 8161–\n8171, 2022. 3"
+      },
+      "id": "p53-ref-38",
+      "role": "cited",
+      "label": "Multiobjective diverse human motion prediction with knowledge distillation",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-agent driving behavior prediction across different scenarios with selfsupervised domain knowledge",
+      "authors": "H. Ma, Y. Sun, J. Li, and M. Tomizuka",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] H. Ma, Y. Sun, J. Li, and M. Tomizuka. Multi-agent driv-\ning behavior prediction across different scenarios with self-\nsupervised domain knowledge. In 2021 IEEE International\nIntelligent Transportation Systems Conference (ITSC), pages\n3122–3129. IEEE, 2021. 3"
+      },
+      "id": "p53-ref-39",
+      "role": "cited",
+      "label": "Multi-agent driving behavior prediction across different scenarios with selfsupe",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Continual multi-agent interaction behavior prediction with conditional generative memory",
+      "authors": "H. Ma, Y. Sun, J. Li, M. Tomizuka, and C. Choi",
+      "year": 2021,
+      "venue": "IEEE Robotics and Automation Letters, 6(4):8410–8417",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] H. Ma, Y. Sun, J. Li, M. Tomizuka, and C. Choi. Continual\nmulti-agent interaction behavior prediction with conditional\ngenerative memory. IEEE Robotics and Automation Letters,\n6(4):8410–8417, 2021. 3"
+      },
+      "id": "p53-ref-40",
+      "role": "cited",
+      "label": "Continual multi-agent interaction behavior prediction with conditional generativ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cam4docc: Benchmark for camera-only 4d occupancy forecasting in autonomous driving applications",
+      "authors": "J. Ma, X. Chen, J. Huang, J. Xu, Z. Luo, J. Xu, W. Gu, R. Ai, and H. Wang",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] J. Ma, X. Chen, J. Huang, J. Xu, Z. Luo, J. Xu, W. Gu, R. Ai,\nand H. Wang. Cam4docc: Benchmark for camera-only 4d\noccupancy forecasting in autonomous driving applications.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 21486–21495, 2024.\n1, 3, 8, 9"
+      },
+      "id": "p53-ref-41",
+      "role": "cited",
+      "label": "Cam4docc",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cotr: Compact occupancy transformer for vision-based 3d occupancy prediction",
+      "authors": "Q. Ma, X. Tan, Y. Qu, L. Ma, Z. Zhang, and Y. Xie",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Q. Ma, X. Tan, Y. Qu, L. Ma, Z. Zhang, and Y. Xie. Cotr:\nCompact occupancy transformer for vision-based 3d occu-\npancy prediction.\nIn Proceedings of the IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, pages\n19936–19945, 2024. 2"
+      },
+      "id": "p53-ref-42",
+      "role": "cited",
+      "label": "Cotr",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p53-ref-43",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "[43] Y. Ma, W. Ye, C. Cui, H. Zhang, S. Xing, F. Ke, J. Wang,\nC. Miao, J. Chen, H. Rezatofighi, et al. Position: Prospec-\ntive of autonomous driving-multimodal llms world models\nembodied intelligence ai alignment and mamba. In Proceed-\nings of the Winter Conference on Applications of Computer\nVision, pages 1010–1026, 2025. 1"
+      },
+      "title": "Position: Prospective of autonomous driving-multimodal llms world models embodied intelligence ai alignment and mamba",
+      "authors": "Y. Ma, W. Ye, C. Cui, H. Zhang, S. Xing, F. Ke, J. Wang, C. Miao, J. Chen, H. Rezatofighi, et al.",
+      "year": 2025,
+      "venue": "Proceedings of the Winter Conference on Applications of Computer Vision",
+      "label": "Position",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Occupancy flow fields for motion forecasting in autonomous driving",
+      "authors": "R. Mahjourian, J. Kim, Y. Chai, M. Tan, B. Sapp, and D. Anguelov",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters, 7(2):5639–5646",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[44] R. Mahjourian, J. Kim, Y. Chai, M. Tan, B. Sapp, and\nD. Anguelov.\nOccupancy flow fields for motion forecast-\ning in autonomous driving. IEEE Robotics and Automation\nLetters, 7(2):5639–5646, 2022. 3"
+      },
+      "id": "p53-ref-44",
+      "role": "cited",
+      "label": "Occupancy flow fields for motion forecasting in autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Plum: Prompt learning using metaheuristics",
+      "authors": "R. Pan, S. Xing, S. Diao, W. Sun, X. Liu, K. Shum, J. Zhang, R. Pi, and T. Zhang",
+      "year": 2024,
+      "venue": "Findings of the Association for Computational Linguistics: ACL",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[45] R. Pan, S. Xing, S. Diao, W. Sun, X. Liu, K. Shum, J. Zhang,\nR. Pi, and T. Zhang. Plum: Prompt learning using meta-\nheuristics. In Findings of the Association for Computational\nLinguistics: ACL 2024, pages 2177–2197, 2024. 1"
+      },
+      "id": "p53-ref-45",
+      "role": "cited",
+      "label": "Plum",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Human motion trajectory prediction: A survey",
+      "authors": "A. Rudenko, L. Palmieri, M. Herman, K. M. Kitani, D. M. Gavrila, and K. O. Arras",
+      "year": 2020,
+      "venue": "The International Journal of Robotics Research, 39(8):895–935",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[46] A. Rudenko, L. Palmieri, M. Herman, K. M. Kitani, D. M.\nGavrila, and K. O. Arras. Human motion trajectory predic-\ntion: A survey. The International Journal of Robotics Re-\nsearch, 39(8):895–935, 2020. 3"
+      },
+      "id": "p53-ref-46",
+      "role": "cited",
+      "label": "Human motion trajectory prediction",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Trajectron++: Dynamically-feasible trajectory forecasting with heterogeneous data",
+      "authors": "T. Salzmann, B. Ivanovic, P. Chakravarty, and M. Pavone",
+      "year": 2020,
+      "venue": "Computer Vision–ECCV",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[47] T. Salzmann, B. Ivanovic, P. Chakravarty, and M. Pavone.\nTrajectron++: Dynamically-feasible trajectory forecasting\nwith heterogeneous data. In Computer Vision–ECCV 2020:\n16th European Conference, Glasgow, UK, August 23–28,\n2020, Proceedings, Part XVIII 16, pages 683–700. Springer,\n2020. 3"
+      },
+      "id": "p53-ref-47",
+      "role": "cited",
+      "label": "Trajectron++",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Collaborative semantic occupancy prediction with hybrid feature fusion in connected automated vehicles",
+      "authors": "R. Song, C. Liang, H. Cao, Z. Yan, W. Zimmer, M. Gross, A. Festag, and A. Knoll",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[48] R. Song, C. Liang, H. Cao, Z. Yan, W. Zimmer, M. Gross,\nA. Festag, and A. Knoll. Collaborative semantic occupancy\nprediction with hybrid feature fusion in connected automated\nvehicles. In Proceedings of the IEEE/CVF Conference on\nComputer Vision and Pattern Recognition, pages 17996–\n18006, 2024. 2"
+      },
+      "id": "p53-ref-48",
+      "role": "cited",
+      "label": "Collaborative semantic occupancy prediction with hybrid feature fusion in connec",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Collaborative semantic occupancy prediction with hybrid feature fusion in connected automated vehicles",
+      "authors": "R. Song, C. Liang, H. Cao, Z. Yan, W. Zimmer, M. Gross, A. Festag, and A. Knoll",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[49] R. Song, C. Liang, H. Cao, Z. Yan, W. Zimmer, M. Gross,\nA. Festag, and A. Knoll.\nCollaborative semantic occu-\npancy prediction with hybrid feature fusion in connected au-\ntomated vehicles. In 2024 IEEE/CVF International Confer-\nence on Computer Vision and Pattern Recognition (CVPR).\nIEEE/CVF, 2024. 2, 3, 4, 9"
+      },
+      "id": "p53-ref-49",
+      "role": "cited",
+      "label": "Collaborative semantic occupancy prediction with hybrid feature fusion in connec",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Interaction modeling with multiplex attention",
+      "authors": "F.-Y. Sun, I. Kauvar, R. Zhang, J. Li, M. J. Kochenderfer, J. Wu, and N. Haber",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:20038–20050",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[50] F.-Y. Sun, I. Kauvar, R. Zhang, J. Li, M. J. Kochenderfer,\nJ. Wu, and N. Haber. Interaction modeling with multiplex\nattention. Advances in Neural Information Processing Sys-\ntems, 35:20038–20050, 2022. 3"
+      },
+      "id": "p53-ref-50",
+      "role": "cited",
+      "label": "Interaction modeling with multiplex attention",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "P. Sun, H. Kretzschmar, X. Dotiwalla, A. Chouard, V. Patnaik, P. Tsui, J. Guo, Y. Zhou, Y. Chai, B. Caine, V. Vasudevan, W. Han, J. Ngiam, H. Zhao, A. Timofeev, S. Ettinger, M. Krivokon, A. Gao, A. Joshi, Y. Zhang, J. Shlens, Z. Chen, and D. Anguelov",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), June",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[51] P. Sun, H. Kretzschmar, X. Dotiwalla, A. Chouard, V. Pat-\nnaik, P. Tsui, J. Guo, Y. Zhou, Y. Chai, B. Caine, V. Va-\nsudevan, W. Han, J. Ngiam, H. Zhao, A. Timofeev, S. Et-\ntinger, M. Krivokon, A. Gao, A. Joshi, Y. Zhang, J. Shlens,\nZ. Chen, and D. Anguelov. Scalability in perception for au-\ntonomous driving: Waymo open dataset. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), June 2020. 1, 2, 4"
+      },
+      "id": "p53-ref-51",
+      "role": "cited",
+      "label": "Scalability in perception for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Occ3d: A large-scale 3d occupancy prediction benchmark for autonomous driving",
+      "authors": "X. Tian, T. Jiang, L. Yun, Y. Mao, H. Yang, Y. Wang, Y. Wang, and H. Zhao",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 36",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[52] X. Tian, T. Jiang, L. Yun, Y. Mao, H. Yang, Y. Wang,\nY. Wang, and H. Zhao. Occ3d: A large-scale 3d occupancy\nprediction benchmark for autonomous driving. Advances in\nNeural Information Processing Systems, 36, 2024. 2, 4, 5, 7"
+      },
+      "id": "p53-ref-52",
+      "role": "cited",
+      "label": "Occ3d",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scene as occupancy",
+      "authors": "W. Tong, C. Sima, T. Wang, L. Chen, S. Wu, H. Deng, Y. Gu, L. Lu, P. Luo, D. Lin, et al",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[53] W. Tong, C. Sima, T. Wang, L. Chen, S. Wu, H. Deng,\nY. Gu, L. Lu, P. Luo, D. Lin, et al. Scene as occupancy.\nIn Proceedings of the IEEE/CVF International Conference\non Computer Vision, pages 8406–8415, 2023. 2"
+      },
+      "id": "p53-ref-53",
+      "role": "cited",
+      "label": "Scene as occupancy",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Solving geometric problems with the rotating calipers",
+      "authors": "G. T. Toussaint",
+      "year": 1983,
+      "venue": "Proc. IEEE Melecon, volume 83, page A10",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[54] G. T. Toussaint. Solving geometric problems with the rotat-\ning calipers. In Proc. IEEE Melecon, volume 83, page A10,\n1983. 5"
+      },
+      "id": "p53-ref-54",
+      "role": "cited",
+      "label": "Solving geometric problems with the rotating calipers",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dynamics-aware spatiotemporal occupancy prediction in urban environments",
+      "authors": "M. Toyungyernsub, E. Yel, J. Li, and M. J. Kochenderfer",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[55] M. Toyungyernsub, E. Yel, J. Li, and M. J. Kochenderfer.\nDynamics-aware spatiotemporal occupancy prediction in ur-\nban environments.\nIn 2022 IEEE/RSJ International Con-\nference on Intelligent Robots and Systems (IROS), pages\n10836–10841. IEEE, 2022. 2"
+      },
+      "id": "p53-ref-55",
+      "role": "cited",
+      "label": "Dynamics-aware spatiotemporal occupancy prediction in urban environments",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Predicting future spatiotemporal occupancy grids with semantics for autonomous driving",
+      "authors": "M. Toyungyernsub, E. Yel, J. Li, and M. J. Kochenderfer",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[56] M. Toyungyernsub, E. Yel, J. Li, and M. J. Kochenderfer.\nPredicting future spatiotemporal occupancy grids with se-\nmantics for autonomous driving. In 2024 IEEE Intelligent\nVehicles Symposium (IV), pages 2855–2861. IEEE, 2024. 3"
+      },
+      "id": "p53-ref-56",
+      "role": "cited",
+      "label": "Predicting future spatiotemporal occupancy grids with semantics for autonomous d",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Attention is all you need",
+      "authors": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems, 30",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[57] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones,\nA. N. Gomez, Ł. Kaiser, and I. Polosukhin. Attention is all\nyou need. Advances in neural information processing sys-\ntems, 30, 2017. 7"
+      },
+      "id": "p53-ref-57",
+      "role": "cited",
+      "label": "Attention is all you need",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Trends in motion prediction toward deployable and generalizable autonomy: A revisit and perspectives",
+      "authors": "L. Wang, M.-A. Lavoie, S. Papais, B. Nisar, Y. Chen, W. Ding, B. Ivanovic, H. Shao, A. Abuduweili, E. Cook, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.09074",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[58] L. Wang, M.-A. Lavoie, S. Papais, B. Nisar, Y. Chen,\nW. Ding, B. Ivanovic, H. Shao, A. Abuduweili, E. Cook,\net al. Trends in motion prediction toward deployable and\ngeneralizable autonomy: A revisit and perspectives. arXiv\npreprint arXiv:2505.09074, 2025. 3"
+      },
+      "id": "p53-ref-58",
+      "role": "cited",
+      "label": "Trends in motion prediction toward deployable and generalizable autonomy",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Occsora: 4d occupancy generation models as world simulators for autonomous driving",
+      "authors": "L. Wang, W. Zheng, Y. Ren, H. Jiang, Z. Cui, H. Yu, and J. Lu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.20337",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[59] L. Wang, W. Zheng, Y. Ren, H. Jiang, Z. Cui, H. Yu,\nand J. Lu.\nOccsora: 4d occupancy generation models as\nworld simulators for autonomous driving.\narXiv preprint\narXiv:2405.20337, 2024. 1, 3, 6"
+      },
+      "id": "p53-ref-59",
+      "role": "cited",
+      "label": "Occsora",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Openoccupancy: A large scale benchmark for surrounding semantic occupancy perception",
+      "authors": "X. Wang, Z. Zhu, W. Xu, Y. Zhang, Y. Wei, X. Chi, Y. Ye, D. Du, J. Lu, and X. Wang",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[60] X. Wang, Z. Zhu, W. Xu, Y. Zhang, Y. Wei, X. Chi, Y. Ye,\nD. Du, J. Lu, and X. Wang. Openoccupancy: A large scale\nbenchmark for surrounding semantic occupancy perception.\nIn Proceedings of the IEEE/CVF International Conference\non Computer Vision, pages 17850–17859, 2023. 2, 4"
+      },
+      "id": "p53-ref-60",
+      "role": "cited",
+      "label": "Openoccupancy",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p53-ref-61",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[61] Y. Wang and J. Chen. Eqdrive: Efficient equivariant motion\nforecasting with multi-modality for autonomous driving. In\n2023 8th International Conference on Robotics and Automa-\ntion Engineering (ICRAE), pages 224–229. IEEE, 2023. 1"
+      },
+      "title": "Eqdrive: Efficient equivariant motion forecasting with multi-modality for autonomous driving",
+      "authors": "Y. Wang and J. Chen",
+      "year": 2023,
+      "venue": "8th International Conference on Robotics and Automation Engineering (ICRAE)",
+      "label": "Eqdrive",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "id": "p53-ref-62",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[62] Y. Wang and J. Chen. Equivariant map and agent geome-\ntry for autonomous driving motion prediction. In 2023 In-\nternational Conference on Electrical, Computer and Energy\nTechnologies (ICECET), pages 1–6. IEEE, 2023. 3, 1"
+      },
+      "title": "Equivariant map and agent geometry for autonomous driving motion prediction",
+      "authors": "Y. Wang and J. Chen",
+      "year": 2023,
+      "venue": "International Conference on Electrical, Computer and Energy Technologies (ICECET)",
+      "label": "Equivariant map and agent geometry for autonomous driving motion prediction",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Generative ai for autonomous driving: Frontiers and opportunities",
+      "authors": "Y. Wang, S. Xing, C. Can, R. Li, H. Hua, K. Tian, Z. Mo, X. Gao, K. Wu, S. Zhou, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.08854",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[63] Y. Wang, S. Xing, C. Can, R. Li, H. Hua, K. Tian,\nZ. Mo, X. Gao, K. Wu, S. Zhou, et al. Generative ai for\nautonomous driving: Frontiers and opportunities.\narXiv\npreprint arXiv:2505.08854, 2025. 1"
+      },
+      "id": "p53-ref-63",
+      "role": "cited",
+      "label": "Generative ai for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cmp: Cooperative motion prediction with multi-agent communication",
+      "authors": "Z. Wang, Y. Wang, Z. Wu, H. Ma, Z. Li, H. Qiu, and J. Li",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[64] Z. Wang, Y. Wang, Z. Wu, H. Ma, Z. Li, H. Qiu, and J. Li.\nCmp: Cooperative motion prediction with multi-agent com-\nmunication. IEEE Robotics and Automation Letters, pages\n1–8, 2025. 2"
+      },
+      "id": "p53-ref-64",
+      "role": "cited",
+      "label": "Cmp",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Occllama: An occupancy-language-action generative world model for autonomous driving",
+      "authors": "J. Wei, S. Yuan, P. Li, Q. Hu, Z. Gan, and W. Ding",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.03272",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[65] J. Wei, S. Yuan, P. Li, Q. Hu, Z. Gan, and W. Ding. Occllama:\nAn occupancy-language-action generative world model for\nautonomous driving.\narXiv preprint arXiv:2409.03272,\n2024. 3, 6"
+      },
+      "id": "p53-ref-65",
+      "role": "cited",
+      "label": "Occllama",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Autonomous driving strategies at intersections: Scenarios, state-of-theart, and future outlooks",
+      "authors": "L. Wei, Z. Li, J. Gong, C. Gong, and J. Li",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[66] L. Wei, Z. Li, J. Gong, C. Gong, and J. Li. Autonomous\ndriving strategies at intersections: Scenarios, state-of-the-\nart, and future outlooks.\nIn 2021 IEEE International In-\ntelligent Transportation Systems Conference (ITSC), pages\n44–51. IEEE, 2021. 3"
+      },
+      "id": "p53-ref-66",
+      "role": "cited",
+      "label": "Autonomous driving strategies at intersections",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Surroundocc: Multi-camera 3d occupancy prediction for autonomous driving",
+      "authors": "Y. Wei, L. Zhao, W. Zheng, Z. Zhu, J. Zhou, and J. Lu",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[67] Y. Wei, L. Zhao, W. Zheng, Z. Zhu, J. Zhou, and J. Lu.\nSurroundocc: Multi-camera 3d occupancy prediction for au-\ntonomous driving. In Proceedings of the IEEE/CVF Interna-\ntional Conference on Computer Vision, pages 21729–21740,\n2023. 2, 4"
+      },
+      "id": "p53-ref-67",
+      "role": "cited",
+      "label": "Surroundocc",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p53-ref-68",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "[68] J. Wilson, J. Song, Y. Fu, A. Zhang, A. Capodieci, P. Jayaku-\nmar, K. Barton, and M. Ghaffari. Motionsc: Data set and\nnetwork for real-time semantic mapping in dynamic environ-\nments. IEEE Robotics and Automation Letters, 7(3):8439–\n8446, 2022. 2, 3"
+      },
+      "title": "Motionsc: Data set and network for real-time semantic mapping in dynamic environments",
+      "authors": "J. Wilson, J. Song, Y. Fu, A. Zhang, A. Capodieci, P. Jayakumar, K. Barton, and M. Ghaffari",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters, 7(3):8439–8446",
+      "label": "Motionsc",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "A cognition-inspired trajectory prediction method for vehicles in interactive scenarios",
+      "authors": "S. Xie, J. Li, and J. Wang",
+      "year": 2023,
+      "venue": "IET Intelligent Transport Systems, 17(8):1544–1559",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[69] S. Xie, J. Li, and J. Wang. A cognition-inspired trajectory\nprediction method for vehicles in interactive scenarios. IET\nIntelligent Transport Systems, 17(8):1544–1559, 2023. 3"
+      },
+      "id": "p53-ref-69",
+      "role": "cited",
+      "label": "A cognition-inspired trajectory prediction method for vehicles in interactive sc",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Demystifying the visual quality paradox in multimodal large language models",
+      "authors": "S. Xing, L. Guo, H. Hua, S. Lee, P. Li, Y. Wang, Z. Wang, and Z. Tu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.15645",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[70] S. Xing, L. Guo, H. Hua, S. Lee, P. Li, Y. Wang,\nZ. Wang, and Z. Tu. Demystifying the visual quality para-\ndox in multimodal large language models. arXiv preprint\narXiv:2506.15645, 2025. 1"
+      },
+      "id": "p53-ref-70",
+      "role": "cited",
+      "label": "Demystifying the visual quality paradox in multimodal large language models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Autotrust: Benchmarking trustworthiness in large vision language models for autonomous driving",
+      "authors": "S. Xing, H. Hua, X. Gao, S. Zhu, R. Li, K. Tian, X. Li, H. Huang, T. Yang, Z. Wang, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.15206",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[71] S. Xing, H. Hua, X. Gao, S. Zhu, R. Li, K. Tian, X. Li,\nH. Huang, T. Yang, Z. Wang, et al. Autotrust: Benchmark-\ning trustworthiness in large vision language models for au-\ntonomous driving. arXiv preprint arXiv:2412.15206, 2024."
+      },
+      "id": "p53-ref-71",
+      "role": "cited",
+      "label": "Autotrust",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Openemma: Open-source multimodal model for end-to-end autonomous driving",
+      "authors": "S. Xing, C. Qian, Y. Wang, H. Hua, K. Tian, Y. Zhou, and Z. Tu",
+      "year": 2025,
+      "venue": "Proceedings of the Winter Conference on Applications of Computer Vision",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[72] S. Xing, C. Qian, Y. Wang, H. Hua, K. Tian, Y. Zhou, and\nZ. Tu.\nOpenemma: Open-source multimodal model for\nend-to-end autonomous driving. In Proceedings of the Win-\nter Conference on Applications of Computer Vision, pages\n1001–1009, 2025. 1"
+      },
+      "id": "p53-ref-72",
+      "role": "cited",
+      "label": "Openemma",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Can large vision language models read maps like a human?",
+      "authors": "S. Xing, Z. Sun, S. Xie, K. Chen, Y. Huang, Y. Wang, J. Li, D. Song, and Z. Tu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.14607",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[73] S. Xing, Z. Sun, S. Xie, K. Chen, Y. Huang, Y. Wang, J. Li,\nD. Song, and Z. Tu. Can large vision language models read\nmaps like a human? arXiv preprint arXiv:2503.14607, 2025."
+      },
+      "id": "p53-ref-73",
+      "role": "cited",
+      "label": "Can large vision language models read maps like a human?",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Re-align: Aligning vision language models via retrieval-augmented direct preference optimization",
+      "authors": "S. Xing, Y. Wang, P. Li, R. Bai, Y. Wang, C. Qian, H. Yao, and Z. Tu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13146",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[74] S. Xing, Y. Wang, P. Li, R. Bai, Y. Wang, C. Qian, H. Yao,\nand Z. Tu. Re-align: Aligning vision language models via\nretrieval-augmented direct preference optimization.\narXiv\npreprint arXiv:2502.13146, 2025. 1"
+      },
+      "id": "p53-ref-74",
+      "role": "cited",
+      "label": "Re-align",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Opv2v: An open benchmark dataset and fusion pipeline for perception with vehicle-to-vehicle communication",
+      "authors": "R. Xu, H. Xiang, X. Xia, X. Han, J. Li, and J. Ma",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[75] R. Xu, H. Xiang, X. Xia, X. Han, J. Li, and J. Ma. Opv2v:\nAn open benchmark dataset and fusion pipeline for percep-\ntion with vehicle-to-vehicle communication. In 2022 Inter-\nnational Conference on Robotics and Automation (ICRA),\npages 2583–2589. IEEE, 2022. 2, 4, 9"
+      },
+      "id": "p53-ref-75",
+      "role": "cited",
+      "label": "Opv2v",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cobevt: Cooperative bird’s eye view semantic segmentation with sparse transformers",
+      "authors": "R. X. Xu, Z. Tu, H. Xiang, W. Shao, B. Zhou, and J. Ma",
+      "year": 2022,
+      "venue": "Conference on Robot Learning (CoRL)",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[76] R. X. Xu, Z. Tu, H. Xiang, W. Shao, B. Zhou, and J. Ma.\nCobevt: Cooperative bird’s eye view semantic segmentation\nwith sparse transformers. In Conference on Robot Learning\n(CoRL), 2022. 2"
+      },
+      "id": "p53-ref-76",
+      "role": "cited",
+      "label": "Cobevt",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Matrix: Multi-agent trajectory generation with diverse contexts",
+      "authors": "Z. Xu, R. Zhou, Y. Yin, H. Gao, M. Tomizuka, and J. Li",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[77] Z. Xu, R. Zhou, Y. Yin, H. Gao, M. Tomizuka, and J. Li.\nMatrix: Multi-agent trajectory generation with diverse con-\ntexts. In 2024 IEEE International Conference on Robotics\nand Automation (ICRA), pages 12650–12657. IEEE, 2024. 3"
+      },
+      "id": "p53-ref-77",
+      "role": "cited",
+      "label": "Matrix",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards generalizable safety in crowd navigation via conformal uncertainty handling",
+      "authors": "J. Yao, X. Zhang, Y. Xia, A. K. Roy-Chowdhury, and J. Li",
+      "year": 2025,
+      "venue": "Conference on Robot Learning (CoRL)",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[78] J. Yao, X. Zhang, Y. Xia, A. K. Roy-Chowdhury, and J. Li.\nTowards generalizable safety in crowd navigation via confor-\nmal uncertainty handling. In Conference on Robot Learning\n(CoRL), 2025. 3"
+      },
+      "id": "p53-ref-78",
+      "role": "cited",
+      "label": "Towards generalizable safety in crowd navigation via conformal uncertainty handl",
+      "group": "method",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Cvt-occ: Cost volume temporal fusion for 3d occupancy prediction",
+      "authors": "Z. Ye, T. Jiang, C. Xu, Y. Li, and H. Zhao",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[79] Z. Ye, T. Jiang, C. Xu, Y. Li, and H. Zhao. Cvt-occ: Cost\nvolume temporal fusion for 3d occupancy prediction.\nIn\nEuropean Conference on Computer Vision, pages 381–397.\nSpringer, 2024. 1, 2, 6, 8, 9"
+      },
+      "id": "p53-ref-79",
+      "role": "cited",
+      "label": "Cvt-occ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Point set voting for partial point cloud analysis",
+      "authors": "J. Zhang, W. Chen, Y. Wang, R. Vasudevan, and M. JohnsonRoberson",
+      "year": 2021,
+      "venue": "IEEE Robotics and Automation Letters, 6(2):596–603",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[80] J. Zhang, W. Chen, Y. Wang, R. Vasudevan, and M. Johnson-\nRoberson. Point set voting for partial point cloud analysis.\nIEEE Robotics and Automation Letters, 6(2):596–603, 2021."
+      },
+      "id": "p53-ref-80",
+      "role": "cited",
+      "label": "Point set voting for partial point cloud analysis",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Visionbased 3d occupancy prediction in autonomous driving: a review and outlook",
+      "authors": "Y. Zhang, J. Zhang, Z. Wang, J. Xu, and D. Huang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.02595",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[81] Y. Zhang, J. Zhang, Z. Wang, J. Xu, and D. Huang. Vision-\nbased 3d occupancy prediction in autonomous driving: a re-\nview and outlook. arXiv preprint arXiv:2405.02595, 2024."
+      },
+      "id": "p53-ref-81",
+      "role": "cited",
+      "label": "Visionbased 3d occupancy prediction in autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gps: A probabilistic distributional similarity with gumbel priors for set-to-set matching",
+      "authors": "Z. Zhang, F. Lin, H. Liu, J. Morales, H. Zhang, K. Yamada, V. B. Kolachalama, and V. Saligrama",
+      "year": 2025,
+      "venue": "The Thirteenth International Conference on Learning Representations",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[82] Z. Zhang, F. Lin, H. Liu, J. Morales, H. Zhang, K. Yamada,\nV. B. Kolachalama, and V. Saligrama. Gps: A probabilis-\ntic distributional similarity with gumbel priors for set-to-set\nmatching.\nIn The Thirteenth International Conference on\nLearning Representations, 2025. 1"
+      },
+      "id": "p53-ref-82",
+      "role": "cited",
+      "label": "Gps",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lowrankocc: tensor decomposition and low-rank recovery for vision-based 3d semantic occupancy prediction",
+      "authors": "L. Zhao, X. Xu, Z. Wang, Y. Zhang, B. Zhang, W. Zheng, D. Du, J. Zhou, and J. Lu",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[83] L. Zhao, X. Xu, Z. Wang, Y. Zhang, B. Zhang, W. Zheng,\nD. Du, J. Zhou, and J. Lu. Lowrankocc: tensor decompo-\nsition and low-rank recovery for vision-based 3d semantic\noccupancy prediction. In Proceedings of the IEEE/CVF Con-\nference on Computer Vision and Pattern Recognition, pages\n9806–9815, 2024. 2"
+      },
+      "id": "p53-ref-83",
+      "role": "cited",
+      "label": "Lowrankocc",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Trajevo: Trajectory prediction heuristics design via llmdriven evolution",
+      "authors": "Z. Zhao, C. Hua, F. Berto, K. Lee, Z. Ma, J. Li, and J. Park",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2508.05616",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[84] Z. Zhao, C. Hua, F. Berto, K. Lee, Z. Ma, J. Li, and J. Park.\nTrajevo:\nTrajectory prediction heuristics design via llm-\ndriven evolution. arXiv preprint arXiv:2508.05616, 2025."
+      },
+      "id": "p53-ref-84",
+      "role": "cited",
+      "label": "Trajevo",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Occworld: Learning a 3d occupancy world model for autonomous driving",
+      "authors": "W. Zheng, W. Chen, Y. Huang, B. Zhang, Y. Duan, and J. Lu",
+      "year": 2025,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[85] W. Zheng, W. Chen, Y. Huang, B. Zhang, Y. Duan, and J. Lu.\nOccworld: Learning a 3d occupancy world model for au-\ntonomous driving.\nIn European Conference on Computer\nVision, pages 55–72. Springer, 2025. 1, 3, 5, 6, 7, 8"
+      },
+      "id": "p53-ref-85",
+      "role": "cited",
+      "label": "Occworld",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Grouptron: Dynamic multi-scale graph convolutional networks for group-aware dense crowd trajectory forecasting",
+      "authors": "R. Zhou, H. Zhou, H. Gao, M. Tomizuka, J. Li, and Z. Xu",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[86] R. Zhou, H. Zhou, H. Gao, M. Tomizuka, J. Li, and Z. Xu.\nGrouptron: Dynamic multi-scale graph convolutional net-\nworks for group-aware dense crowd trajectory forecasting.\nIn 2022 International Conference on Robotics and Automa-\ntion (ICRA), pages 805–811. IEEE, 2022. 3"
+      },
+      "id": "p53-ref-86",
+      "role": "cited",
+      "label": "Grouptron",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Hivt: Hierarchical vector transformer for multi-agent motion prediction",
+      "authors": "Z. Zhou, L. Ye, J. Wang, K. Wu, and K. Lu",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[87] Z. Zhou, L. Ye, J. Wang, K. Wu, and K. Lu. Hivt: Hierar-\nchical vector transformer for multi-agent motion prediction.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 8823–8833, 2022. 1"
+      },
+      "id": "p53-ref-87",
+      "role": "cited",
+      "label": "Hivt",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Exploring the vulnerability of the content moderation guardrail in large language models via intent manipulation",
+      "authors": "J. Zhuang, H. Jin, Y. Zhang, Z. Kang, W. Zhang, G. G. Dagher, and H. Wang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.18556",
+      "source": {
+        "pages": [
+          12,
+          13
+        ],
+        "reference": "[88] J. Zhuang, H. Jin, Y. Zhang, Z. Kang, W. Zhang, G. G.\nDagher, and H. Wang. Exploring the vulnerability of the con-\ntent moderation guardrail in large language models via intent\nmanipulation. arXiv preprint arXiv:2505.18556, 2025. 1\nUniOcc: A Unified Benchmark for Occupancy Forecasting and Prediction\nin Autonomous Driving"
+      },
+      "id": "p53-ref-88",
+      "role": "cited",
+      "label": "Exploring the vulnerability of the content moderation guardrail in large languag",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 88,
+    "includedReferences": 88,
+    "noteZh": "参考文献区检测到88条，纳入88条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

@@ -1,0 +1,58 @@
+•   \pik are the mixing coefficients, with \DOT_{k=1}^K=1            .
+• \p r  otect{R}^ 3 are the mean vectors.
+• \p r otect\mathbf{R}^{3\times3}are the covariance matrices (usually symmet-
+  ric and positive-definite).
+  We   fit  the GMM  parameters  via  the  standard
+expectation-maximization(EM)  algorithm  so  that  each
+GMM component is “pulled” toward the points with high
+responsibility for the component. Rather than manually set-
+ting the number of components Kand the covariance type,
+we perform a hyperparameter search using the Bayesian
+Information Criterion (BIC). Given a dataset of bounding
+box dimensions for a category, we fit multiple GMMs with
+varying numbers of components Kand covariance types to
+find the optimal configuration.
+   Let           \mathcal{B}be the set of extracted bounding box dimensions:       Figure 7. We compute the probability of a car by comparing its
+                                                               dimensions to the dimensional distribution of all cars in the data
+          \m ath cal   { B} =   \ { < l _ i,  w_i,h_i>\midi=\dotsn\},                                                                       source.
+where  l ,  w,hdenote length, width, and height. To introduce
+robustness to the dimension data from occupancy predic-
+tions, we apply slight random perturbations corresponding
+to the voxel resolution:
+                                                       ϵl ←l+ϵl,  w ←w+ϵw,  h ←h+ϵh,   ϵ ∼U(−ϵ                                               2, 2).
+
+  We then perform a grid search over:
+•   K  \i n  \ { 1 , 2,\dots20\}(number of components)
+• Covariance types: spherical, tied, diag, full
+   For each candidate model, we compute the BIC score
+and select the best configuration:
+
+               ˆK, ˆΣ = arg min BIC(K, Σ).
+                       K,Σ
+
+This ensures that the selected GMM balances model com-
+plexity and data fit. With the learned GMM, we can eval-
+uate how well each detected object fits the learned shape
+distribution, enabling object classification and outlier iden-
+tification.
+  Once we acquire the GMM distribution, we measure the
+dimension of the predicted/forecasted objects and compare
+it with the distribution to estimate its probability of being a
+true object corresponding to that category. Figure 7 illus-
+trates this process.
+
+7.3. Ego Localization in the Occupancy Space
+
+By design, the results of 3D occupancy forecasting do not
+inherently include the future poses of the ego vehicle. How-
+ever, such information is critical for downstream tasks such
+as object tracking, behavior prediction, and motion plan-
+ning. To address this gap, we propose a method to estimate
+the ego motion directly from a sequence of occupancy grids
+and associated flow fields. Specifically, we leverage the 3D
+flow vectors observed on static voxels (e.g., road), under the
+assumption that their apparent motion arises solely from the
+ego vehicle’s movement between frames.
+                                                                            Figure 8. Occupancy space localization steps.
+
+                                                 2

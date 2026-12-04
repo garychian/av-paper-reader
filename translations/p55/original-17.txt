@@ -1,0 +1,63 @@
+     scenes as neural radiance fields for view synthesis,”     [48] Y. Wang, Y. Liu, S. Zhao, J. Li, and L. Zhang, “Camix-
+    Communications of the ACM, vol. 65, no. 1, pp. 99–            ersr: Only details need more” attention”,” in Proceed-
+     106, 2021. 4                                                  ings of the IEEE/CVF Conference on Computer Vision
+                                                        and Pattern Recognition, pp. 25837–25846, 2024. 7
+[39] L. Zhang, A. Rao, and M. Agrawala, “Adding con-
+      ditional control to text-to-image diffusion models,” in     [49] D.  Robinson,   F.  Haldi,   P.  Leroux,  D.  Perez,
+     Proceedings of the IEEE/CVF International Confer-         A. Rasheed, and U. Wilke, “Citysim: Comprehensive
+     ence on Computer Vision, pp. 3836–3847, 2023. 4, 7,          micro-simulation of resource flows for sustainable ur-
+    13                                                    ban planning,” in Proceedings of the Eleventh Interna-
+                                                                        tional IBPSA Conference, pp. 1083–1090, 2009. 12,
+[40] Z. Li, Z. Yu, S. Lan, J. Li, J. Kautz, T. Lu, and J. M.         13
+     Alvarez, “Is ego status all you need for open-loop end-
+     to-end autonomous driving?,” in Proceedings of the     [50] U.S. Department of Transportation Federal High-
+    IEEE/CVF Conference on Computer Vision and Pat-        way Administration, “Next Generation Simulation
+     tern Recognition, pp. 14864–14873, 2024. 5, 10, 14         (NGSIM) Vehicle Trajectories and Supporting Data.”
+                                                                     Dataset, 2016. Accessed YYYY-MM-DD. 12, 13
+[41] J.-T. Zhai, Z. Feng, J. Du, Y. Mao, J.-J. Liu, Z. Tan,
+     Y. Zhang, X. Ye, and J. Wang, “Rethinking the open-     [51] X.  Jia,  Z. Yang, Q.  Li,  Z. Zhang, and  J. Yan,
+     loop evaluation of end-to-end autonomous driving in          “Bench2drive:  Towards multi-ability benchmarking
+     nuscenes,” arXiv preprint arXiv:2305.10430, 2023. 5           of closed-loop end-to-end autonomous driving,” arXiv
+                                                                     preprint arXiv:2406.03877, 2024. 13
+[42] W. Wang, J. Xie, C. Hu, H. Zou, J. Fan, W. Tong,
+                                                              [52] C. Sima, K. Renz, K. Chitta, L. Chen, H. Zhang,     Y. Wen, S. Wu, H. Deng, Z. Li, et al., “Drivemlm:
+                                                             C. Xie,  P. Luo, A. Geiger, and H. Li, “Drivelm:     Aligning multi-modal large language models with
+                                                                Driving with graph visual question answering,” arXiv     behavioral planning states for autonomous driving,”
+                                                                     preprint arXiv:2312.14150, 2023. 13     arXiv preprint arXiv:2312.09245, 2023. 5, 14
+
+                                                              [53] X. Wang, Z. Zhu, G. Huang, X. Chen, and J. Lu,[43] S. Hu, L. Chen, P. Wu, H. Li, J. Yan, and D. Tao, “St-
+                                                               “Drivedreamer:  Towards  real-world-driven  world     p3: End-to-end vision-based autonomous driving via
+                                                          models  for autonomous  driving,”  arXiv  preprint     spatial-temporal feature learning,” in European Con-
+                                                               arXiv:2309.09777, 2023. 13     ference on Computer Vision, pp. 533–549, Springer,
+     2022. 5, 14                                                              [54] Y. Zhou, M. Simon, Z. Peng, S. Mo, H. Zhu, M. Guo,
+                                                          and B. Zhou, “Simgen: Simulator-conditioned driving
+[44] D. Dauner, M. Hallgarten, T. Li, X. Weng, Z. Huang,
+                                                               scene generation,” arXiv preprint arXiv:2406.09386,
+     Z.  Yang,  H.  Li,   I.  Gilitschenski,  B.  Ivanovic,
+                                                               2024. 13, 14
+    M. Pavone, A. Geiger, and K. Chitta, “Navsim: Data-
+     driven non-reactive autonomous vehicle simulation     [55]  J. Zhao, J. Zhuang, Q. Zhou, T. Ban, Z. Xu, H. Zhou,
+     and benchmarking,” arXiv, vol. 2406.15349, 2024. 6               J. Wang, G. Wang,  Z.  Li, and B.  Li,  “Kigras:
+                                                                Kinematic-driven generative model for realistic agent
+[45] CARLA Team, Intel Autonomous Agents Lab, the
+                                                                      simulation,” arXiv preprint arXiv:2407.12940, 2024.
+    Embodied AI Foundation, and AlphaDrive, “The
+                                                        13
+      carla autonomous driving leaderboard.” https://
+    leaderboard.carla.org/, 2023. 6                 [56] W. Wu, X. Feng, Z. Gao, and Y. Kan, “Smart: Scal-
+                                                                    able multi-agent real-time simulation via next-token
+[46] R. Rombach, A. Blattmann, D. Lorenz,  P. Esser,                                                                        prediction,” arXiv preprint arXiv:2405.15677, 2024.
+     and B. Ommer,  “High-resolution image synthesis                                                        13
+     with latent diffusion models,” in Proceedings of the
+    IEEE/CVF conference on computer vision and pattern     [57] D. Bogdoll, Y. Yang, and  J. M.  Z¨ollner, “Muvo:
+     recognition, pp. 10684–10695, 2022. 7              A  multimodal  generative  world  model  for  au-
+                                                         tonomous driving with geometric representations,”
+[47] X. Wang,  Z. Zhu,  Y. Zhang, G. Huang,  Y. Ye,                                                               arXiv preprint arXiv:2311.11762, 2023. 13
+    W. Xu, Z. Chen, and X. Wang, “Are we ready for
+      vision-centric driving streaming perception? the asap     [58] S. Gao, J. Yang, L. Chen, K. Chitta, Y. Qiu, A. Geiger,
+     benchmark,” in Proceedings of the IEEE/CVF Con-              J. Zhang, and H. Li, “Vista: A generalizable driving
+     ference on Computer Vision and Pattern Recognition,          world model with high fidelity and versatile controlla-
+     pp. 9600–9610, 2023. 7                                                 bility,” arXiv preprint arXiv:2405.17398, 2024. 13
+
+
+                                                 17

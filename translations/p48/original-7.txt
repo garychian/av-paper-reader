@@ -1,0 +1,120 @@
+8.67 
+2.83 
+5.36 
+4.23 
+5.49 
+14.50 
+4.00 
+7.19 
+9.04 
+5.79 
+7.17 
+8.11 
+1.28 
+-2.44 
+14.64 
+4.14 
+-8.57
+13.01 
+13.15 
+12.09 
+8.31 
+9.35 
+8.05 
+9.67 
+18.73 
+15.41 
+9.05 
+15.35 
+15.27 
+20.41 
+-4
+1
+6
+11
+16
+21
+TKU-Data
+GER-Data
+TGG-Data
+TAC-Data
+P-Data
+ED
+All-Data
+TKU: Traffic Knowledge Understanding
+TGG: Traffic Graph Generation
+GER: General Element Recognition
+TAC: Target Attribute Comprehension
+EDP: Ego Decision Planning
+Figure 4. Gain chart of the five key domains. This chart shows the performance improvements of models trained on datasets categorized
+by the five key domains, evaluated on ADBench, compared to the base model.
+large room for performance improvement.
+• On Signal Element Relation aspect, GPT-4o and QW2.5-
+72B [4] showcase the superiority, where it outperforms
+the second best model by nearly 20%, demonstrating the
+excellent spatial reasoning capability for AD scenarios.
+• On Intention Judgment aspect, almost all the models ex-
+hibit unsatisfactory performance. However, QW-7B [3],
+trained without sequential data, achieves promising re-
+sults, suggesting that VLMs can predict potential sequen-
+tial events through training on non-sequential events.
+Large-scale vs. Small-scale VLMs. To investigate how
+the performance of a general model varies with scalability,
+we present 6 large-scale models in Tab. 4. Firstly, the large-
+scale VLM models do not always surpass the small-scale
+models. Among the large-scale models, only half outper-
+form the best small-scale VLM model LV-7B [81]. Sec-
+ondly, for a given model, scaling up the language model typ-
+ically results in a performance improvement. However, this
+trend is not universally consistent in AD. For instance, with
+LV[81], the larger model generally outperforms its smaller
+counterpart across most aspects, yet it underperforms in the
+important intention judgment and meta decision-making
+aspects, resulting in a lower final score.
+Domain-specific Results. As training data from the AD
+domain is incorporated, the DS model exhibits outstand-
+ing performance in certain tasks, e.g., Dols[46] on vehicle
+cut-in task (86.70 ranked 1st), DriLM[61] on traffic light
+task (75.14 ranked 1st), DriMM[26] on foreground aspect
+(60.52 ranked 2nd). However, these DS models always per-
+form poorly in TAC domain. By comparing DriLM[61] and
+DriLM-B[61] with the base model IVL2-4B [13], we can
+further observe that biased domain-specific data will lead to
+a loss of generalization ability in unseen tasks. DriLM[61]
+outperforms the base model in fundamental traffic knowl-
+edge but performs significantly worse in the TAC domain.
+Meanwhile, DriLM-B[61] excels in intention Judgment but
+falls short in meta decision-making compared to the base
+model. DS Data bias will influences the model capabilities,
+and single-direction optimization may lead to a loss of gen-
+eralization in other tasks even within the same domain.
+4.2.2. Interactions in Key Domains of VLADBench
+As discussed above, biased domain-specific training data
+can enhance the performance in certain specialized areas of
+autonomous driving but may loss the generalization ability
+in tasks that require broader and more general knowledge.
+To deeply explore the interrelationships among the 5 key
+domains, we train DS models using different DS datasets
+(with generic data kept constant) and test them on VLAD-
+Bench. The gain chart, comparing these models to the base
+model, is shown in Fig. 4. It can be concluded that:
+• The role of each domain data is not isolated, it also posi-
+tively influences other domains. For example, TKU data
+boosts the EDP domain significantly, GER data benefits
+TAC domain (especially intention judgment), TGG data
+enhance the understanding of the traffic element (lanes
+and traffic signs).
+• Synergy effect occurs when combining all the datasets
+for training. When all the data trained together, the per-
+formance across all domains (except for TGG) is higher
+than when training each domain individually, e.g., TKU
+performance increased by 67%.
+• Although the all-data model achieved significant im-
+provements in the TGG domain, models trained on GER
+and EDP data both experienced negative gains in the
+TGG domain, suggesting that the collected GER and EDP
+training datasets are still basised for TGG domain.
+• Adjusting the data ratio between different domains may
+lead to better training results. For example, both TKU
+data and GER data contribute more to TAC than TAC
+7

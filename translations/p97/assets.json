@@ -1,0 +1,161 @@
+{
+  "source": "data/local-documents/p97/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        318,
+        212,
+        556,
+        402
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 2,
+      "rect": [
+        58,
+        72,
+        554,
+        307
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 3,
+      "rect": [
+        317,
+        73,
+        555,
+        158
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 4,
+      "rect": [
+        58,
+        72,
+        296,
+        179
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 4,
+      "rect": [
+        317,
+        72,
+        555,
+        195
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 5,
+      "rect": [
+        58,
+        72,
+        555,
+        285
+      ]
+    },
+    {
+      "id": "figure7",
+      "page": 6,
+      "rect": [
+        58,
+        72,
+        296,
+        195
+      ]
+    },
+    {
+      "id": "figure8",
+      "page": 8,
+      "rect": [
+        58,
+        72,
+        555,
+        328
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 7,
+      "rect": [
+        130,
+        96,
+        480,
+        247
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        68,
+        268,
+        283,
+        329
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        328,
+        268,
+        541,
+        348
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 8,
+      "rect": [
+        67,
+        387,
+        281,
+        466
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 5,
+      "rect": [
+        112,
+        625,
+        297,
+        658
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 5,
+      "rect": [
+        315,
+        552,
+        555,
+        581
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 5,
+      "rect": [
+        388,
+        635,
+        555,
+        651
+      ]
+    }
+  ]
+}

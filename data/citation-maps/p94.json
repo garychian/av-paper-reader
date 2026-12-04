@@ -1,0 +1,600 @@
+{
+  "paperId": "p94",
+  "title": "WorkZone3D: A Multimodal Dataset for 3D Work Zone Perception in Autonomous Driving",
+  "titleZh": "WorkZone3D：自动驾驶中三维施工区感知的多模态数据集",
+  "authors": "Shounak Sural, Nishad Sahu, Ragunathan Rajkumar",
+  "venue": "WACV 2026",
+  "absUrl": "https://openaccess.thecvf.com/content/WACV2026/html/Sural_WorkZone3D_A_Multimodal_Dataset_for_3D_Work_Zone_Perception_in_WACV_2026_paper.html",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p94",
+      "role": "center",
+      "label": "WorkZone3D",
+      "title": "WorkZone3D: A Multimodal Dataset for 3D Work Zone Perception in Autonomous Driving",
+      "authors": "Shounak Sural, Nishad Sahu, Ragunathan Rajkumar",
+      "year": 2026,
+      "venue": "WACV 2026",
+      "libraryId": "p94",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "WorkZone3D: A Multimodal Dataset for 3D Work Zone Perception in\nAutonomous Driving\nShounak Sural*\nCarnegie Mellon University\nPittsburgh, USA\nssural@andrew.cmu.edu\nNishad Sahu∗\nCarnegie Mellon University\nPittsburgh, USA\nnsahu@andrew.cmu.edu\nRagunathan (Raj) Rajkumar\nCarnegie Mellon University\nPittsburgh, USA\nrajkumar@andrew.cmu.edu\nFigure 1. Snapshots of WorkZone3D dataset showing images captured by cameras with varying zooms across many operating conditions.\nThese images have been captured by driving our autonomous vehicle through real work zones at day-time, night-time, sunset and across\nsunny conditions, glare from the sun, rainy and snowy weather. These are captured across test-track, urban, rural and highway scenarios.\nAbstract\nWork zones are essential to maintain, repair and upgrade\nour roadways. However, they introduce complex, dynamic\nand challenging environments for autonomous vehicles to\nnavigate safely. To help address this challenge, we intro-\nduce the first publicly available, large-scale, multimodal\nwork zone dataset collected with an autonomous vehi-\ncle consisting of multiple synchronized lidars and high-\nresolution cameras. Our WorkZone3D dataset covers var-\nious work zone elements such as cones, barrels, and chan-\nnelizers, and provides 3D annotation boxes for these ob-\njects. We also propose a auto-annotation pipeline that can\nproduce high-quality 3D labels, assimilating data across\n*Equal Contribution\nframes, even for rare classes which do not have pre-trained\n3D object detection models to start with. We evaluate uni-\nmodal and multimodal models on our dataset, showing the\ncritical role of sensor fusion in accurate 3D localization\nof such small objects at a distance, often having very few\nlidar points on them. Our results demonstrate the useful-\nness of WorkZone3D for generalization to real-world sce-\nnarios. Our code and dataset are available at https:\n//github.com/ssuralcmu/WorkZone3D.git.\n1. Introduction\nAutonomous vehicles (AVs) aim to reduce automotive fa-\ntalities, injuries and crashes. While AV research has made\nsignificant strides in recent years, full-scale deployment of\nAVs requires reliable perception and navigation in various\nThis WACV paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n3972\n"
+      }
+    },
+    {
+      "title": "Zoedepth: Zero-shot transfer by combining relative and metric depth",
+      "authors": "Shariq Farooq Bhat, Reiner Birkl, Diana Wofk, Peter Wonka, and Matthias M¨uller",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Shariq Farooq Bhat, Reiner Birkl, Diana Wofk, Peter\nWonka, and Matthias M¨uller.\nZoedepth: Zero-shot\ntransfer by combining relative and metric depth, 2023."
+      },
+      "id": "p94-ref-1",
+      "role": "cited",
+      "label": "Zoedepth",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Depth pro: Sharp monocular metric depth in less than a second",
+      "authors": "Aleksei Bochkovskii, Ama¨el Delaunoy, Hugo Germain, Marcel Santos, Yichao Zhou, Stephan R. Richter, and Vladlen Koltun",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Aleksei Bochkovskii, Ama¨el Delaunoy, Hugo Ger-\nmain, Marcel Santos, Yichao Zhou, Stephan R.\nRichter, and Vladlen Koltun.\nDepth pro:\nSharp\nmonocular metric depth in less than a second, 2025."
+      },
+      "id": "p94-ref-2",
+      "role": "cited",
+      "label": "Depth pro",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh\nVora, Venice Erin Liong, Qiang Xu, Anush Krish-\nnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multimodal dataset for autonomous driv-\ning.\nIn 2020 IEEE/CVF Conference on Computer\nVision and Pattern Recognition, CVPR 2020, Seat-\ntle, WA, USA, June 13-19, 2020, pages 11618–11628.\nIEEE, 2020. 2, 3, 4"
+      },
+      "id": "p94-ref-3",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Emerging properties in self-supervised vision transformers",
+      "authors": "Mathilde Caron, Hugo Touvron, Ishan Misra, Herv´e J´egou, Julien Mairal, Piotr Bojanowski, and Armand Joulin",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2104.14294",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Mathilde Caron, Hugo Touvron, Ishan Misra, Herv´e\nJ´egou, Julien Mairal, Piotr Bojanowski, and Armand\nJoulin. Emerging properties in self-supervised vision\ntransformers. arXiv preprint arXiv:2104.14294, 2021."
+      },
+      "id": "p94-ref-4",
+      "role": "cited",
+      "label": "Emerging properties in self-supervised vision transformers",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Improving autonomous vehicle mapping and navigation in work zones using crowdsourcing vehicle trajectories",
+      "authors": "Hanlin Chen, Renyuan Luo, and Yiheng Feng",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2301.09194",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Hanlin Chen, Renyuan Luo, and Yiheng Feng. Im-\nproving autonomous vehicle mapping and navigation\nin work zones using crowdsourcing vehicle trajecto-\nries. arXiv preprint arXiv:2301.09194, 2023. 2"
+      },
+      "id": "p94-ref-5",
+      "role": "cited",
+      "label": "Improving autonomous vehicle mapping and navigation in work zones using crowdsou",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "MMDetection3D: OpenMMLab next-generation platform for general 3D object detection",
+      "authors": "MMDetection3D Contributors",
+      "year": 2020,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] MMDetection3D Contributors.\nMMDetection3D:\nOpenMMLab next-generation platform for general 3D\nobject detection. https://github.com/open-\nmmlab/mmdetection3d, 2020. 7"
+      },
+      "id": "p94-ref-6",
+      "role": "cited",
+      "label": "MMDetection3D",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "CARLA: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "Proceedings of the 1st Annual Conference on Robot Learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Alexey Dosovitskiy, German Ros, Felipe Codevilla,\nAntonio Lopez, and Vladlen Koltun.\nCARLA: An\nopen urban driving simulator. In Proceedings of the\n1st Annual Conference on Robot Learning, pages 1–\n16, 2017. 2"
+      },
+      "id": "p94-ref-7",
+      "role": "cited",
+      "label": "CARLA",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Offboard 3d object detection from point cloud sequences",
+      "authors": "Charles R Qi et al",
+      "year": 2021,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Charles R Qi et al. Offboard 3d object detection from\npoint cloud sequences. In CVPR, 2021. 6"
+      },
+      "id": "p94-ref-8",
+      "role": "cited",
+      "label": "Offboard 3d object detection from point cloud sequences",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Enhancing flagman gesture recognition with virtual augmentation",
+      "authors": "Mengwen He et al",
+      "year": 2022,
+      "venue": "ITSC",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Mengwen He et al. Enhancing flagman gesture recog-\nnition with virtual augmentation. In ITSC, 2022. 2"
+      },
+      "id": "p94-ref-9",
+      "role": "cited",
+      "label": "Enhancing flagman gesture recognition with virtual augmentation",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Are we ready for autonomous driving? the kitti vision benchmark suite",
+      "authors": "Andreas Geiger, Philip Lenz, and Raquel Urtasun",
+      "year": 2012,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are\nwe ready for autonomous driving?\nthe kitti vision\nbenchmark suite. In 2012 IEEE Conference on Com-\nputer Vision and Pattern Recognition, pages 3354–\n3361, 2012. 2, 4"
+      },
+      "id": "p94-ref-10",
+      "role": "cited",
+      "label": "Are we ready for autonomous driving? the kitti vision benchmark suite",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Roadwork dataset: Learning to recognize, observe, analyze and drive through work zones",
+      "authors": "Anurag Ghosh, Robert Tamburo, Shen Zheng, Juan R Alvarez-Padilla, Hailiang Zhu, Michael Cardei, Nicholas Dunn, Christoph Mertz, and Srinivasa G Narasimhan",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.07661",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Anurag Ghosh, Robert Tamburo, Shen Zheng, Juan R\nAlvarez-Padilla,\nHailiang\nZhu,\nMichael\nCardei,\nNicholas Dunn, Christoph Mertz, and Srinivasa G\nNarasimhan. Roadwork dataset: Learning to recog-\nnize, observe, analyze and drive through work zones.\narXiv preprint arXiv:2406.07661, 2024. 3"
+      },
+      "id": "p94-ref-11",
+      "role": "cited",
+      "label": "Roadwork dataset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Selfsupervised online camera calibration for automated driving and parking applications",
+      "authors": "Ciar´an Hogan, Ganesh Sistu, and Ciar´an Eising",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2308.08495",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Ciar´an Hogan, Ganesh Sistu, and Ciar´an Eising. Self-\nsupervised online camera calibration for automated\ndriving and parking applications.\narXiv preprint\narXiv:2308.08495, 2023. 5"
+      },
+      "id": "p94-ref-12",
+      "role": "cited",
+      "label": "Selfsupervised online camera calibration for automated driving and parking appli",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "The apolloscape dataset for autonomous driving",
+      "authors": "Xinyu Huang, Xinjing Cheng, Qichuan Geng, Binbin Cao, Dingfu Zhou, Peng Wang, Yuanqing Lin, and Ruigang Yang",
+      "year": 2018,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Xinyu Huang, Xinjing Cheng, Qichuan Geng, Bin-\nbin Cao, Dingfu Zhou, Peng Wang, Yuanqing Lin,\nand Ruigang Yang. The apolloscape dataset for au-\ntonomous driving. In 2018 IEEE/CVF Conference on\nComputer Vision and Pattern Recognition Workshops\n(CVPRW), pages 1067–10676, 2018. 3"
+      },
+      "id": "p94-ref-13",
+      "role": "cited",
+      "label": "The apolloscape dataset for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "RoSA dataset: Road construct zone segmentation for autonomous driving",
+      "authors": "Jinwoo Kim, Kyounghwan An, and Donghwan Lee",
+      "year": 2024,
+      "venue": "ECCV",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Jinwoo Kim, Kyounghwan An, and Donghwan Lee.\nRoSA dataset: Road construct zone segmentation for\nautonomous driving.\nIn ECCV 2024 Workshop on\nMultimodal Perception and Comprehension of Corner\nCases in Autonomous Driving, 2024. 3"
+      },
+      "id": "p94-ref-14",
+      "role": "cited",
+      "label": "RoSA dataset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Segment anything",
+      "authors": "Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao, Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer Whitehead, Alexander C. Berg, Wan-Yen Lo, Piotr Doll´ar, and Ross Girshick",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2304.02643",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi\nMao, Chloe Rolland, Laura Gustafson, Tete Xiao,\nSpencer Whitehead, Alexander C. Berg, Wan-Yen Lo,\nPiotr Doll´ar, and Ross Girshick. Segment anything.\narXiv preprint arXiv:2304.02643, 2023. 6"
+      },
+      "id": "p94-ref-15",
+      "role": "cited",
+      "label": "Segment anything",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Online camera-to-ground calibration for autonomous driving",
+      "authors": "Binbin Li, Xinyu Du, Yao Hu, Hao Yu, and Wende Zhang",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Binbin Li, Xinyu Du, Yao Hu, Hao Yu, and Wende\nZhang. Online camera-to-ground calibration for au-\ntonomous driving, 2023. 5"
+      },
+      "id": "p94-ref-16",
+      "role": "cited",
+      "label": "Online camera-to-ground calibration for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Waymo’s robotaxis under investigation after crashes and traffic mishaps",
+      "authors": "O’Kane",
+      "year": 2024,
+      "venue": "TechCrunch（原URL含2024/05/14日期）",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] O’Kane.\nWaymo’s robotaxis under investigation\nafter crashes and traffic mishaps.\nhttps://\ntechcrunch.com/2024/05/14/. [Online; ac-\ncessed 18-July-2025]. 2"
+      },
+      "id": "p94-ref-19",
+      "role": "cited",
+      "label": "Waymo’s robotaxis under investigation after crashes and traffic mishaps",
+      "group": "dataset",
+      "noteZh": "原参考条目为新闻网页；年份依据所列URL的发布日期，访问日期2025不当作出版年。"
+    },
+    {
+      "title": "You only look once: Unified, real-time object detection",
+      "authors": "Joseph Redmon, Santosh Divvala, Ross Girshick, and Ali Farhadi",
+      "year": 2016,
+      "venue": "arXiv preprint arXiv:1506.02640",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Joseph Redmon, Santosh Divvala, Ross Girshick, and\nAli Farhadi. You only look once: Unified, real-time\nobject detection.\narXiv preprint arXiv:1506.02640,\n2016. 6"
+      },
+      "id": "p94-ref-20",
+      "role": "cited",
+      "label": "You only look once",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Faster r-cnn: towards real-time object detection with region proposal networks",
+      "authors": "Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun",
+      "year": 2015,
+      "venue": "Proceedings of the 29th International Conference on Neural Information Processing Systems - Volume 1, page 91–99, Cambridge, MA, USA",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Shaoqing Ren, Kaiming He, Ross Girshick, and Jian\nSun.\nFaster r-cnn: towards real-time object detec-\ntion with region proposal networks. In Proceedings\nof the 29th International Conference on Neural Infor-\nmation Processing Systems - Volume 1, page 91–99,\nCambridge, MA, USA, 2015. MIT Press. 7"
+      },
+      "id": "p94-ref-21",
+      "role": "cited",
+      "label": "Faster r-cnn",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Imvoxelnet: Image to voxels projection for monocular and multi-view general-purpose 3d object detection",
+      "authors": "Danila Rukhovich, Anna Vorontsova, and Anton Konushin",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Danila Rukhovich, Anna Vorontsova, and Anton\nKonushin.\nImvoxelnet: Image to voxels projection\nfor monocular and multi-view general-purpose 3d ob-\nject detection. In 2022 IEEE/CVF Winter Conference\non Applications of Computer Vision (WACV), pages\n1265–1274, 2022. 7"
+      },
+      "id": "p94-ref-22",
+      "role": "cited",
+      "label": "Imvoxelnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Saferoute: Risk-minimizing cooperative realtime route and behavioral planning for autonomous vehicles",
+      "authors": "Nishad Sahu, Anand Bhat, and Ragunathan Rajkumar",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[23] Nishad Sahu, Anand Bhat, and Ragunathan Rajku-\nmar.\nSaferoute: Risk-minimizing cooperative real-\ntime route and behavioral planning for autonomous\nvehicles. In 2024 IEEE 27th International Conference\non Intelligent Transportation Systems (ITSC), pages\n2346–2353, 2024. 2, 4"
+      },
+      "id": "p94-ref-23",
+      "role": "cited",
+      "label": "Saferoute",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards the safe operation of autonomous vehicles in work zones",
+      "authors": "Nishad Sahu, Gregory T Su, Shounak Sural, Sean Brennan, and Ragunathan Raj Rajkumar",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[24] Nishad Sahu, Gregory T Su, Shounak Sural, Sean\nBrennan, and Ragunathan Raj Rajkumar. Towards the\nsafe operation of autonomous vehicles in work zones.\nIn 2025 IEEE Intelligent Vehicles Symposium (IV),\npages 2380–2387. IEEE, 2025. 2"
+      },
+      "id": "p94-ref-24",
+      "role": "cited",
+      "label": "Towards the safe operation of autonomous vehicles in work zones",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p94-ref-25",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] MS Seliman, A W Sadek, and He. ”Automated vehicle\ncontrol at freeway lane-drops: a deep reinforcement\nlearning approach”. Journal of Big Data Analytics in\nTransportation, 2(2):147–166, 2020. 2"
+      },
+      "title": "Automated vehicle control at freeway lane-drops: a deep reinforcement learning approach",
+      "authors": "MS Seliman, A W Sadek, and He",
+      "year": 2020,
+      "venue": "Journal of Big Data Analytics in Transportation, 2(2):147–166",
+      "label": "Automated vehicle control at freeway lane-drops",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Pointrcnn: 3d object proposal generation and detection from point cloud",
+      "authors": "Shaoshuai Shi, Xiaogang Wang, and Hongsheng Li",
+      "year": 2019,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Shaoshuai Shi, Xiaogang Wang, and Hongsheng Li.\nPointrcnn: 3d object proposal generation and detec-\ntion from point cloud. In 2019 IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR),\npages 770–779, 2019. 7"
+      },
+      "id": "p94-ref-26",
+      "role": "cited",
+      "label": "Pointrcnn",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Work zone detection for autonomous vehicles",
+      "authors": "Weijing Shi and Ragunathan Raj Rajkumar",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Weijing Shi and Ragunathan Raj Rajkumar.\nWork\nzone detection for autonomous vehicles. In 2021 IEEE\nInternational Intelligent Transportation Systems Con-\nference (ITSC), pages 1585–1591, 2021. 2"
+      },
+      "id": "p94-ref-27",
+      "role": "cited",
+      "label": "Work zone detection for autonomous vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Mvx-net: Multimodal voxelnet for 3d object detection",
+      "authors": "Vishwanath A. Sindagi, Yin Zhou, and Oncel Tuzel",
+      "year": 2019,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Vishwanath A. Sindagi, Yin Zhou, and Oncel Tuzel.\nMvx-net: Multimodal voxelnet for 3d object detec-\ntion. In 2019 International Conference on Robotics\nand Automation (ICRA), pages 7276–7282, 2019. 7"
+      },
+      "id": "p94-ref-28",
+      "role": "cited",
+      "label": "Mvx-net",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou, Yuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han, Jiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Ettinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang, Jonathon Shlens, Zhifeng Chen, and Dragomir Anguelov",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Au-\nrelien Chouard, Vijaysai Patnaik, Paul Tsui, James\nGuo, Yin Zhou, Yuning Chai, Benjamin Caine, Vi-\njay Vasudevan, Wei Han, Jiquan Ngiam, Hang Zhao,\nAleksei Timofeev, Scott Ettinger, Maxim Krivokon,\nAmy Gao, Aditya Joshi, Yu Zhang, Jonathon Shlens,\nZhifeng Chen, and Dragomir Anguelov. Scalability\nin perception for autonomous driving: Waymo open\ndataset. In Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition (CVPR),\n2020. 2, 4"
+      },
+      "id": "p94-ref-29",
+      "role": "cited",
+      "label": "Scalability in perception for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cosim: A co-simulation framework for testing autonomous vehicles in adverse operating conditions",
+      "authors": "Shounak Sural, Gregory Su, Nishad Sahu, Naren, and Ragunathan Raj Rajkumar",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Shounak Sural, Gregory Su, Nishad Sahu, Naren, and\nRagunathan Raj Rajkumar. Cosim: A co-simulation\nframework for testing autonomous vehicles in adverse\noperating conditions.\nIn 2023 IEEE 26th Interna-\ntional Conference on Intelligent Transportation Sys-\ntems (ITSC), pages 2098–2105, 2023. 2"
+      },
+      "id": "p94-ref-30",
+      "role": "cited",
+      "label": "Cosim",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "V2v4real: A real-world large-scale dataset for vehicle-to-vehicle cooperative perception",
+      "authors": "Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo Zhang, Zhengzhong Tu, Zonglin Meng, Hao Xiang, Xiaoyu Dong, Rui Song, Hongkai Yu, Bolei Zhou, and Jiaqi Ma",
+      "year": 2023,
+      "venue": "The IEEE/CVF Computer Vision and Pattern Recognition Conference (CVPR)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo\nZhang, Zhengzhong Tu, Zonglin Meng, Hao Xiang,\nXiaoyu Dong, Rui Song, Hongkai Yu, Bolei Zhou, and\nJiaqi Ma. V2v4real: A real-world large-scale dataset\nfor vehicle-to-vehicle cooperative perception. In The\nIEEE/CVF Computer Vision and Pattern Recognition\nConference (CVPR), 2023. 2"
+      },
+      "id": "p94-ref-31",
+      "role": "cited",
+      "label": "V2v4real",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Depth anything v2",
+      "authors": "Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, and Hengshuang Zhao",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.09414",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao,\nXiaogang Xu, Jiashi Feng, and Hengshuang Zhao.\nDepth anything v2. arXiv:2406.09414, 2024. 6"
+      },
+      "id": "p94-ref-32",
+      "role": "cited",
+      "label": "Depth anything v2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dair-v2x: A largescale dataset for vehicle-infrastructure cooperative 3d object detection",
+      "authors": "Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang Yang, Yifeng Shi, Zhenglong Guo, Hanyu Li, Xing Hu, Jirui Yuan, and Zaiqing Nie",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang\nYang, Yifeng Shi, Zhenglong Guo, Hanyu Li, Xing\nHu, Jirui Yuan, and Zaiqing Nie. Dair-v2x: A large-\nscale dataset for vehicle-infrastructure cooperative 3d\nobject detection.\nIn Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recog-\nnition, pages 21361–21370, 2022. 2"
+      },
+      "id": "p94-ref-33",
+      "role": "cited",
+      "label": "Dair-v2x",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Tumtraf intersection dataset: All you need for urban 3d camera-lidar roadside perception",
+      "authors": "Walter Zimmer, Christian Creß, Huu Tung Nguyen, and Alois C. Knoll",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Walter Zimmer, Christian Creß, Huu Tung Nguyen,\nand Alois C. Knoll. Tumtraf intersection dataset: All\nyou need for urban 3d camera-lidar roadside percep-\ntion.\nIn 2023 IEEE 26th International Conference\non Intelligent Transportation Systems (ITSC), pages\n1030–1037, 2023. 2"
+      },
+      "id": "p94-ref-34",
+      "role": "cited",
+      "label": "Tumtraf intersection dataset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 34,
+    "includedReferences": 32,
+    "noteZh": "参考文献区检测到34条，纳入32条，另2条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

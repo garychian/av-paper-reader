@@ -1,0 +1,193 @@
+{
+  "source": "data/local-documents/p137/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 2,
+      "rect": [
+        80,
+        510,
+        274,
+        575
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        94,
+        49,
+        518,
+        234
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        313,
+        557,
+        560,
+        612
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        54,
+        511,
+        300,
+        576
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 7,
+      "rect": [
+        323,
+        49,
+        550,
+        154
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 2,
+      "rect": [
+        313,
+        363,
+        559,
+        500
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        80,
+        66,
+        532,
+        284
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        316,
+        401,
+        558,
+        510
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        54,
+        187,
+        300,
+        324
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        127,
+        689,
+        301,
+        706
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        325,
+        653,
+        560,
+        684
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        87,
+        380,
+        301,
+        399
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        131,
+        404,
+        301,
+        422
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        96,
+        653,
+        301,
+        696
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        342,
+        482,
+        560,
+        526
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "algorithm1",
+      "page": 4,
+      "rect": [
+        50,
+        485,
+        301,
+        685
+      ]
+    },
+    {
+      "id": "algorithm2",
+      "page": 5,
+      "rect": [
+        54,
+        173,
+        300,
+        351
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-6 plus page7 both columns, excluding right References fromy581.5. Page7 Acknowledgment included. References8-9 excluded.",
+    "Main captions excluded from crops; algorithms include original title and complete pseudocode.",
+    "Source diversity formula5 includes trajectory i in union over all j, so per-trajectory intersection reduces to itself; preserve original equation without removing i.",
+    "Loss equation3 includes a gradient operator rather than scalar loss; preserve original and do not rederive.",
+    "Algorithm2 title uses Lreg while returned value/equation4 use Lrep; treat as source naming variation.",
+    "Main abstract PDMS94.85 is more precise than tables94.9 rounded.",
+    "SectionIII-C states8-step action sequence while experimental setup outputs8 waypoints across4s; T denotes both trajectory sequence length and diffusion timestep count in local contexts.",
+    "Transfuser paragraph says autoregressive while earlier overview says our denoising model; preserve local comparison rather than silently naming models."
+  ]
+}

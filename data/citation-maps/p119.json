@@ -1,0 +1,736 @@
+{
+  "paperId": "p119",
+  "title": "V2U4Real: A Real-world Large-scale Dataset for Vehicle-to-UAV Cooperative Perception",
+  "titleZh": "V2U4Real：面向车—无人机协同感知的大规模真实数据集",
+  "authors": "Weijia Li, Haoen Xiang, Tianxu Wang, Shuaibing Wu, Qiming Xia, Cheng Wang, Chenglu Wen",
+  "venue": "CVPR 2026",
+  "absUrl": "https://arxiv.org/abs/2603.25275",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p119",
+      "role": "center",
+      "label": "V2U4Real",
+      "title": "V2U4Real: A Real-world Large-scale Dataset for Vehicle-to-UAV Cooperative Perception",
+      "authors": "Weijia Li, Haoen Xiang, Tianxu Wang, Shuaibing Wu, Qiming Xia, Cheng Wang, Chenglu Wen",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p119",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "V2U4Real: A Real-world Large-scale Dataset for Vehicle-to-UAV Cooperative\nPerception\nWeijia Li1,2*, Haoen Xiang1,2*, Tianxu Wang1,2, Shuaibing Wu1,2,\nQiming Xia1,2, Cheng Wang1,2, Chenglu Wen1,2†\n1Fujian Key Laboratory of Urban Intelligent Sensing and Computing, Xiamen University, China\n2Key Laboratory of Multimedia Trusted Perception and Efficient Computing,\nMinistry of Education of China, Xiamen University, China\nFigure 1. An example data frame from V2U4Real. (a) Ground-view aggregated LiDAR data. (b) Aerial-view aggregated LiDAR data.\n(c) V2U cooperation paradigm, where the ground vehicle serves as the ego. Purple points are captured by the ground vehicle. Red points are\ncaptured by the UAV. Green bounding boxes are the ground truth. More qualitative examples are provided in the supplementary material.\nAbstract\nModern autonomous vehicle perception systems are of-\nten constrained by occlusions, blind spots, and limited\nsensing range.\nWhile existing cooperative perception\nparadigms, such as Vehicle-to-Vehicle (V2V) and Vehicle-\nto-Infrastructure (V2I), have demonstrated their effective-\nness in mitigating these challenges, they remain limited to\nground-level collaboration and cannot fully address large-\nscale occlusions or long-range perception in complex en-\nvironments. To advance research in cross-view coopera-\ntive perception, we present V2U4Real, the first large-scale\nreal-world multi-modal dataset for Vehicle-to-UAV (V2U)\n* These authors contributed equally to this work.\n† Corresponding Author: clwen@xmu.edu.cn\ncooperative object perception. V2U4Real is collected by\na ground vehicle and a UAV equipped with multi-view Li-\nDARs and RGB cameras. The dataset covers urban streets,\nuniversity campuses, and rural roads under diverse traffic\nscenarios, comprising over 56K LiDAR frames, 56K multi-\nview camera images, and 700K annotated 3D bounding\nboxes across four classes. To support a wide range of re-\nsearch tasks, we establish benchmarks for single-agent 3D\nobject detection, cooperative 3D object detection, and ob-\nject tracking. Comprehensive evaluations of several state-\nof-the-art models demonstrate the effectiveness of V2U co-\noperation in enhancing perception robustness and long-\nrange awareness. The V2U4Real dataset and codebase is\navailable at https://github.com/VjiaLi/V2U4Real.\narXiv:2603.25275v1  [cs.CV]  26 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p119-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "Simple online and realtime tracking",
+      "title": "Simple online and realtime tracking",
+      "authors": "Alex Bewley, Zongyuan Ge, Lionel Ott, Fabio Ramos, and Ben Upcroft.",
+      "year": 2016,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Alex Bewley, Zongyuan Ge, Lionel Ott, Fabio Ramos, and Ben Upcroft. Simple online and realtime tracking. In 2016 IEEE International Conference on Image Processing (ICIP). IEEE, 2016. 7"
+      }
+    },
+    {
+      "id": "p119-ref-2",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom.",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom. nuscenes: A multimodal dataset for autonomous driving. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 11621–11631, 2020. 7"
+      }
+    },
+    {
+      "id": "p119-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "Cooper",
+      "title": "Cooper: Cooperative perception for connected autonomous vehicles based on 3d point clouds",
+      "authors": "Qi Chen, Sihai Tang, Qing Yang, and Song Fu.",
+      "year": 2019,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Qi Chen, Sihai Tang, Qing Yang, and Song Fu. Cooper: Cooperative perception for connected autonomous vehicles based on 3d point clouds. In 2019 IEEE 39th International Conference on Distributed Computing Systems (ICDCS), pages 514–524. IEEE, 2019. 3"
+      }
+    },
+    {
+      "id": "p119-ref-4",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun.",
+      "year": 2017,
+      "venue": "In Proceedings of the 1st Annual Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun. Carla: An open urban driving simulator. In Proceedings of the 1st Annual Conference on Robot Learning, pages 1–16. PMLR, 2017. 2"
+      }
+    },
+    {
+      "id": "p119-ref-5",
+      "role": "cited",
+      "group": "data",
+      "label": "U2udata",
+      "title": "U2udata: A large-scale cooperative perception dataset for swarm uavs autonomous flight",
+      "authors": "Tongtong Feng, Xin Wang, Feilin Han, Leping Zhang, and Wenwu Zhu.",
+      "year": 2024,
+      "venue": "In Proceedings of the 32nd ACM International Conference on Multimedia",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Tongtong Feng, Xin Wang, Feilin Han, Leping Zhang, and Wenwu Zhu. U2udata: A large-scale cooperative perception dataset for swarm uavs autonomous flight. In Proceedings of the 32nd ACM International Conference on Multimedia, pages 7600–7608, 2024. 3"
+      }
+    },
+    {
+      "id": "p119-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Airv2x",
+      "title": "Airv2x: Unified airground vehicle-to-everything collaboration",
+      "authors": "Xiangbo Gao, Yuheng Wu, Fengze Yang, Xuewen Luo, Keshu Wu, Xinghao Chen, Yuping Wang, Chenxi Liu, Yang Zhou, and Zhengzhong Tu.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.19283",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Xiangbo Gao, Yuheng Wu, Fengze Yang, Xuewen Luo, Keshu Wu, Xinghao Chen, Yuping Wang, Chenxi Liu, Yang Zhou, and Zhengzhong Tu. Airv2x: Unified airground vehicle-to-everything collaboration. arXiv preprint arXiv:2506.19283, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p119-ref-7",
+      "role": "cited",
+      "group": "data",
+      "label": "Are we ready for autonomous driving? the kitti vision benchmark suite",
+      "title": "Are we ready for autonomous driving? the kitti vision benchmark suite",
+      "authors": "Andreas Geiger, Philip Lenz, and Raquel Urtasun.",
+      "year": 2012,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we ready for autonomous driving? the kitti vision benchmark suite. In 2012 IEEE conference on computer vision and pattern recognition, pages 3354–3361. IEEE, 2012. 6"
+      }
+    },
+    {
+      "id": "p119-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Automatic camera and range sensor calibration using a single shot",
+      "title": "Automatic camera and range sensor calibration using a single shot",
+      "authors": "Andreas Geiger, Frank Moosmann, ¨Omer Car, and Bernhard Schuster.",
+      "year": 2012,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Andreas Geiger, Frank Moosmann, ¨Omer Car, and Bernhard Schuster. Automatic camera and range sensor calibration using a single shot. In 2012 IEEE international conference on robotics and automation, pages 3936–3943. IEEE, 2012. 4"
+      }
+    },
+    {
+      "id": "p119-ref-9",
+      "role": "cited",
+      "group": "data",
+      "label": "Rcooper",
+      "title": "Rcooper: A real-world large-scale dataset for roadside cooperative perception",
+      "authors": "Ruiyang Hao, Siqi Fan, Yingru Dai, Zhenlin Zhang, Chenxi Li, Yuntian Wang, Haibao Yu, Wenxian Yang, Jirui Yuan, and Zaiqing Nie.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Ruiyang Hao, Siqi Fan, Yingru Dai, Zhenlin Zhang, Chenxi Li, Yuntian Wang, Haibao Yu, Wenxian Yang, Jirui Yuan, and Zaiqing Nie. Rcooper: A real-world large-scale dataset for roadside cooperative perception. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 22347–22357, 2024. 3"
+      }
+    },
+    {
+      "id": "p119-ref-10",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Where2comm",
+      "title": "Where2comm: Communication-efficient collaborative perception via spatial confidence maps",
+      "authors": "Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Siheng Chen.",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:4874–4886",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Siheng Chen. Where2comm: Communication-efficient collaborative perception via spatial confidence maps. Advances in neural information processing systems, 35:4874–4886, 2022. 2, 3, 7, 8, 4, 5"
+      }
+    },
+    {
+      "id": "p119-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "A new approach to linear filtering and prediction problems",
+      "title": "A new approach to linear filtering and prediction problems",
+      "authors": "Rudolph Emil Kalman.",
+      "year": 1960,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Rudolph Emil Kalman. A new approach to linear filtering and prediction problems. 1960. 7"
+      }
+    },
+    {
+      "id": "p119-ref-12",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Adam",
+      "title": "Adam: A method for stochastic optimization",
+      "authors": "Diederik P Kingma.",
+      "year": 2014,
+      "venue": "arXiv preprint arXiv:1412.6980",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Diederik P Kingma. Adam: A method for stochastic optimization. arXiv preprint arXiv:1412.6980, 2014. 8"
+      }
+    },
+    {
+      "id": "p119-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Voxelized gicp for fast and accurate 3d point cloud registration",
+      "title": "Voxelized gicp for fast and accurate 3d point cloud registration",
+      "authors": "Kenji Koide, Masashi Yokozuka, Shuji Oishi, and Atsuhiko Banno.",
+      "year": 2021,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Kenji Koide, Masashi Yokozuka, Shuji Oishi, and Atsuhiko Banno. Voxelized gicp for fast and accurate 3d point cloud registration. In 2021 IEEE international conference on robotics and automation (ICRA), pages 11054–11059. IEEE, 2021. 4"
+      }
+    },
+    {
+      "id": "p119-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "The hungarian method for the assignment problem",
+      "title": "The hungarian method for the assignment problem",
+      "authors": "Harold W Kuhn.",
+      "year": 1955,
+      "venue": "Naval research logistics quarterly, 2(1-2):83–97",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Harold W Kuhn. The hungarian method for the assignment problem. Naval research logistics quarterly, 2(1-2):83–97, 1955. 7"
+      }
+    },
+    {
+      "id": "p119-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Pointpillars",
+      "title": "Pointpillars: Fast encoders for object detection from point clouds",
+      "authors": "Alex H Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar Beijbom.",
+      "year": 2019,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Alex H Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar Beijbom. Pointpillars: Fast encoders for object detection from point clouds. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 12697–12705, 2019. 3, 6, 7, 4"
+      }
+    },
+    {
+      "id": "p119-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Sustech points",
+      "title": "Sustech points: A portable 3d point cloud interactive annotation platform system",
+      "authors": "E Li, Shuaijun Wang, Chengyang Li, Dachuan Li, Xiangbin Wu, and Qi Hao.",
+      "year": 2020,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] E Li, Shuaijun Wang, Chengyang Li, Dachuan Li, Xiangbin Wu, and Qi Hao. Sustech points: A portable 3d point cloud interactive annotation platform system. In 2020 IEEE Intelligent Vehicles Symposium (IV), pages 1108–1115. IEEE, 2020. 4"
+      }
+    },
+    {
+      "id": "p119-ref-18",
+      "role": "cited",
+      "group": "data",
+      "label": "V2x-sim",
+      "title": "V2x-sim: Multi-agent collaborative perception dataset and benchmark for autonomous driving",
+      "authors": "Yiming Li, Dekun Ma, Ziyan An, Zixun Wang, Yiqi Zhong, Siheng Chen, and Chen Feng.",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters, 7(4):10914– 10921",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Yiming Li, Dekun Ma, Ziyan An, Zixun Wang, Yiqi Zhong, Siheng Chen, and Chen Feng. V2x-sim: Multi-agent collaborative perception dataset and benchmark for autonomous driving. IEEE Robotics and Automation Letters, 7(4):10914– 10921, 2022. 2, 3"
+      }
+    },
+    {
+      "id": "p119-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "Robust collaborative 3d object detection in presence of pose errors",
+      "title": "Robust collaborative 3d object detection in presence of pose errors",
+      "authors": "Yifan Lu, Quanhao Li, Baoan Liu, Mehrdad Dianati, Chen Feng, Siheng Chen, and Yanfeng Wang.",
+      "year": 2023,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Yifan Lu, Quanhao Li, Baoan Liu, Mehrdad Dianati, Chen Feng, Siheng Chen, and Yanfeng Wang. Robust collaborative 3d object detection in presence of pose errors. In 2023 IEEE International Conference on Robotics and Automation (ICRA), pages 4812–4818. IEEE, 2023. 3, 7, 8, 4, 5"
+      }
+    },
+    {
+      "id": "p119-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Efficient nonmaximum suppression",
+      "title": "Efficient nonmaximum suppression",
+      "authors": "Alexander Neubeck and Luc Van Gool.",
+      "year": 2006,
+      "venue": "In 18th international conference on pattern recognition (ICPR’06)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Alexander Neubeck and Luc Van Gool. Efficient nonmaximum suppression. In 18th international conference on pattern recognition (ICPR’06), pages 850–855. IEEE, 2006."
+      }
+    },
+    {
+      "id": "p119-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Collaborative automated driving",
+      "title": "Collaborative automated driving: A machine learning-based method to enhance the accuracy of shared information",
+      "authors": "Zaydoun Yahya Rawashdeh and Zheng Wang.",
+      "year": 2018,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Zaydoun Yahya Rawashdeh and Zheng Wang. Collaborative automated driving: A machine learning-based method to enhance the accuracy of shared information. In 2018 21st International Conference on Intelligent Transportation Systems (ITSC), pages 3961–3966. IEEE, 2018. 3"
+      }
+    },
+    {
+      "id": "p119-ref-23",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Airsim",
+      "title": "Airsim: High-fidelity visual and physical simulation for autonomous vehicles",
+      "authors": "Shital Shah, Debadeepta Dey, Chris Lovett, and Ashish Kapoor.",
+      "year": 2017,
+      "venue": "In Field and service robotics: Results of the 11th international conference",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Shital Shah, Debadeepta Dey, Chris Lovett, and Ashish Kapoor. Airsim: High-fidelity visual and physical simulation for autonomous vehicles. In Field and service robotics: Results of the 11th international conference, pages 621–635. Springer, 2017. 2"
+      }
+    },
+    {
+      "id": "p119-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Pv-rcnn",
+      "title": "Pv-rcnn: Pointvoxel feature set abstraction for 3d object detection",
+      "authors": "Shaoshuai Shi, Chaoxu Guo, Li Jiang, Zhe Wang, Jianping Shi, Xiaogang Wang, and Hongsheng Li.",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[24] Shaoshuai Shi, Chaoxu Guo, Li Jiang, Zhe Wang, Jianping Shi, Xiaogang Wang, and Hongsheng Li. Pv-rcnn: Pointvoxel feature set abstraction for 3d object detection. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 10529–10538, 2020. 3, 6, 7,"
+      }
+    },
+    {
+      "id": "p119-ref-25",
+      "role": "cited",
+      "group": "data",
+      "label": "Uav3d",
+      "title": "Uav3d: A large-scale 3d perception benchmark for unmanned aerial vehicles",
+      "authors": "Rajshekhar Sunderraman, Jonathan Shihao Ji, et al.",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:55425–55442",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[25] Rajshekhar Sunderraman, Jonathan Shihao Ji, et al. Uav3d: A large-scale 3d perception benchmark for unmanned aerial vehicles. Advances in Neural Information Processing Systems, 37:55425–55442, 2024. 2, 3"
+      }
+    },
+    {
+      "id": "p119-ref-26",
+      "role": "cited",
+      "group": "data",
+      "label": "Griffin",
+      "title": "Griffin: Aerial-ground cooperative detection and tracking dataset and benchmark",
+      "authors": "Jiahao Wang, Xiangyu Cao, Jiaru Zhong, Yuner Zhang, Haibao Yu, Lei He, and Shaobing Xu.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.06983",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[26] Jiahao Wang, Xiangyu Cao, Jiaru Zhong, Yuner Zhang, Haibao Yu, Lei He, and Shaobing Xu. Griffin: Aerial-ground cooperative detection and tracking dataset and benchmark. arXiv preprint arXiv:2503.06983, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p119-ref-27",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "3d multi-object tracking",
+      "title": "3d multi-object tracking: A baseline and new evaluation metrics",
+      "authors": "Xinshuo Weng, Jianren Wang, David Held, and Kris Kitani.",
+      "year": 2020,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Xinshuo Weng, Jianren Wang, David Held, and Kris Kitani. 3d multi-object tracking: A baseline and new evaluation metrics. In 2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 10359–10366. IEEE, 2020. 7"
+      }
+    },
+    {
+      "id": "p119-ref-29",
+      "role": "cited",
+      "group": "data",
+      "label": "V2x-real",
+      "title": "V2x-real: a largs-scale dataset for vehicle-to-everything cooperative perception",
+      "authors": "Hao Xiang, Zhaoliang Zheng, Xin Xia, Runsheng Xu, Letian Gao, Zewei Zhou, Xu Han, Xinkai Ji, Mingxi Li, Zonglin Meng, et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.16034",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Hao Xiang, Zhaoliang Zheng, Xin Xia, Runsheng Xu, Letian Gao, Zewei Zhou, Xu Han, Xinkai Ji, Mingxi Li, Zonglin Meng, et al. V2x-real: a largs-scale dataset for vehicle-to-everything cooperative perception. arXiv preprint arXiv:2403.16034, 2024. 2, 3"
+      }
+    },
+    {
+      "id": "p119-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Opencda",
+      "title": "Opencda: an open cooperative driving automation framework integrated with co-simulation",
+      "authors": "Runsheng Xu, Yi Guo, Xu Han, Xin Xia, Hao Xiang, and Jiaqi Ma.",
+      "year": 2021,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Runsheng Xu, Yi Guo, Xu Han, Xin Xia, Hao Xiang, and Jiaqi Ma. Opencda: an open cooperative driving automation framework integrated with co-simulation. In 2021 IEEE International Intelligent Transportation Systems Conference (ITSC), pages 1155–1162. IEEE, 2021. 2"
+      }
+    },
+    {
+      "id": "p119-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Cobevt",
+      "title": "Cobevt: Cooperative bird’s eye view semantic segmentation with sparse transformers",
+      "authors": "Runsheng Xu, Zhengzhong Tu, Hao Xiang, Wei Shao, Bolei Zhou, and Jiaqi Ma.",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2207.02202",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Runsheng Xu, Zhengzhong Tu, Hao Xiang, Wei Shao, Bolei Zhou, and Jiaqi Ma. Cobevt: Cooperative bird’s eye view semantic segmentation with sparse transformers. arXiv preprint arXiv:2207.02202, 2022. 3, 7, 8, 4"
+      }
+    },
+    {
+      "id": "p119-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "V2x-vit",
+      "title": "V2x-vit: Vehicle-to-everything cooperative perception with vision transformer",
+      "authors": "Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming- Hsuan Yang, and Jiaqi Ma.",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming- Hsuan Yang, and Jiaqi Ma. V2x-vit: Vehicle-to-everything cooperative perception with vision transformer. In European Conference on Computer Vision, pages 107–124. Springer, 2022. 2, 3, 6, 7, 8, 4"
+      }
+    },
+    {
+      "id": "p119-ref-33",
+      "role": "cited",
+      "group": "data",
+      "label": "Opv2v",
+      "title": "Opv2v: An open benchmark dataset and fusion pipeline for perception with vehicle-to-vehicle communication",
+      "authors": "Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and Jiaqi Ma.",
+      "year": 2022,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and Jiaqi Ma. Opv2v: An open benchmark dataset and fusion pipeline for perception with vehicle-to-vehicle communication. In 2022 International Conference on Robotics and Automation (ICRA), pages 2583–2589, 2022. 2, 3, 7, 8, 4, 5"
+      }
+    },
+    {
+      "id": "p119-ref-34",
+      "role": "cited",
+      "group": "data",
+      "label": "V2v4real",
+      "title": "V2v4real: A real-world large-scale dataset for vehicle-to-vehicle cooperative perception",
+      "authors": "Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo Zhang, Zhengzhong Tu, Zonglin Meng, Hao Xiang, Xiaoyu Dong, Rui Song, et al.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo Zhang, Zhengzhong Tu, Zonglin Meng, Hao Xiang, Xiaoyu Dong, Rui Song, et al. V2v4real: A real-world large-scale dataset for vehicle-to-vehicle cooperative perception. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 13712–13722, 2023. 2, 3, 6, 7, 4"
+      }
+    },
+    {
+      "id": "p119-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Second",
+      "title": "Second: Sparsely embedded convolutional detection",
+      "authors": "Yan Yan, Yuxing Mao, and Bo Li.",
+      "year": 2018,
+      "venue": "Sensors, 18(10):3337",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Yan Yan, Yuxing Mao, and Bo Li. Second: Sparsely embedded convolutional detection. Sensors, 18(10):3337, 2018. 3, 6, 7, 4"
+      }
+    },
+    {
+      "id": "p119-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Centerbased 3d object detection and tracking",
+      "title": "Centerbased 3d object detection and tracking",
+      "authors": "Tianwei Yin, Xingyi Zhou, and Philipp Krahenbuhl.",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Tianwei Yin, Xingyi Zhou, and Philipp Krahenbuhl. Centerbased 3d object detection and tracking. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 11784–11793, 2021. 3, 6, 7, 4"
+      }
+    },
+    {
+      "id": "p119-ref-37",
+      "role": "cited",
+      "group": "data",
+      "label": "Dair-v2x",
+      "title": "Dair-v2x: A large-scale dataset for vehicleinfrastructure cooperative 3d object detection",
+      "authors": "Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang Yang, Yifeng Shi, Zhenglong Guo, Hanyu Li, Xing Hu, Jirui Yuan, et al.",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang Yang, Yifeng Shi, Zhenglong Guo, Hanyu Li, Xing Hu, Jirui Yuan, et al. Dair-v2x: A large-scale dataset for vehicleinfrastructure cooperative 3d object detection. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 21361–21370, 2022. 2, 3, 6"
+      }
+    },
+    {
+      "id": "p119-ref-38",
+      "role": "cited",
+      "group": "data",
+      "label": "V2x-seq",
+      "title": "V2x-seq: A large-scale sequential dataset for vehicle-infrastructure cooperative perception and forecasting",
+      "authors": "Haibao Yu, Wenxian Yang, Hongzhi Ruan, Zhenwei Yang, Yingjuan Tang, Xu Gao, Xin Hao, Yifeng Shi, Yifeng Pan, Ning Sun, et al.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Haibao Yu, Wenxian Yang, Hongzhi Ruan, Zhenwei Yang, Yingjuan Tang, Xu Gao, Xin Hao, Yifeng Shi, Yifeng Pan, Ning Sun, et al. V2x-seq: A large-scale sequential dataset for vehicle-infrastructure cooperative perception and forecasting. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 5486–5495, 2023. 2, 3"
+      }
+    },
+    {
+      "id": "p119-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Ermvp",
+      "title": "Ermvp: Communication-efficient and collaboration-robust multi-vehicle perception in challenging environments",
+      "authors": "Jingyu Zhang, Kun Yang, Yilei Wang, Hanqi Wang, Peng Sun, and Liang Song.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Jingyu Zhang, Kun Yang, Yilei Wang, Hanqi Wang, Peng Sun, and Liang Song. Ermvp: Communication-efficient and collaboration-robust multi-vehicle perception in challenging environments. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 12575–12584, 2024. 3, 7, 8"
+      }
+    },
+    {
+      "id": "p119-ref-41",
+      "role": "cited",
+      "group": "method",
+      "label": "Dsrc",
+      "title": "Dsrc: Learning density-insensitive and semantic-aware collaborative representation against corruptions",
+      "authors": "Jingyu Zhang, Yilei Wang, Lang Qian, Peng Sun, Zengwen Li, Sudong Jiang, Maolin Liu, and Liang Song.",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Jingyu Zhang, Yilei Wang, Lang Qian, Peng Sun, Zengwen Li, Sudong Jiang, Maolin Liu, and Liang Song. Dsrc: Learning density-insensitive and semantic-aware collaborative representation against corruptions. In Proceedings of the AAAI Conference on Artificial Intelligence, pages 9942– 9950, 2025. 3, 7, 8, 4, 5"
+      }
+    },
+    {
+      "id": "p119-ref-42",
+      "role": "cited",
+      "group": "method",
+      "label": "A flexible new technique for camera calibration",
+      "title": "A flexible new technique for camera calibration",
+      "authors": "Zhengyou Zhang.",
+      "year": 2002,
+      "venue": "IEEE Transactions on pattern analysis and machine intelligence, 22(11):1330–1334",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Zhengyou Zhang. A flexible new technique for camera calibration. IEEE Transactions on pattern analysis and machine intelligence, 22(11):1330–1334, 2002. 4"
+      }
+    },
+    {
+      "id": "p119-ref-43",
+      "role": "cited",
+      "group": "data",
+      "label": "Coped-advancing multi-robot collaborative perception",
+      "title": "Coped-advancing multi-robot collaborative perception: A comprehensive dataset in real-world environments",
+      "authors": "Yang Zhou, Long Quang, Carlos Nieto-Granda, and Giuseppe Loianno.",
+      "year": 2024,
+      "venue": "IEEE Robotics and Automation Letters, 9(7): 6416–6423",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Yang Zhou, Long Quang, Carlos Nieto-Granda, and Giuseppe Loianno. Coped-advancing multi-robot collaborative perception: A comprehensive dataset in real-world environments. IEEE Robotics and Automation Letters, 9(7): 6416–6423, 2024. 2, 3"
+      }
+    },
+    {
+      "id": "p119-ref-44",
+      "role": "cited",
+      "group": "data",
+      "label": "Tumtraf v2x cooperative perception dataset",
+      "title": "Tumtraf v2x cooperative perception dataset",
+      "authors": "Walter Zimmer, Gerhard Arya Wardana, Suren Sritharan, Xingcheng Zhou, Rui Song, and Alois C Knoll.",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "[44] Walter Zimmer, Gerhard Arya Wardana, Suren Sritharan, Xingcheng Zhou, Rui Song, and Alois C Knoll. Tumtraf v2x cooperative perception dataset. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 22668–22677, 2024. 3 V2U4Real: A Real-world Large-scale Dataset for Vehicle-to-UAV Cooperative Perception"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入40条可定位引用。抽取候选44条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 40,
+    "totalReferences": 44
+  }
+}

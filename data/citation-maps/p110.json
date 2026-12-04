@@ -1,0 +1,871 @@
+{
+  "paperId": "p110",
+  "title": "4-D Radar Meets LiDAR and Camera: Cooperative Perception under Adverse Weather",
+  "titleZh": "四维雷达遇见激光雷达与相机：恶劣天气下的协同感知",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p110",
+      "role": "center",
+      "label": "4-D Radar Meets LiDAR and Camera",
+      "title": "4-D Radar Meets LiDAR and Camera: Cooperative Perception under Adverse Weather",
+      "authors": "Melih Yazgan, Iramm Hamdard, Qiyuan Wu, Svetlana Pavlitska, J. Marius Zöllner",
+      "year": 2026,
+      "venue": "CVPR 2026 Workshop (DriveX)",
+      "libraryId": "p110",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "4D Radar Meets LiDAR and Camera: Cooperative Perception under Adverse\nWeather\nMelih Yazgan1,2†\nIramm Hamdard1,2†\nQiyuan Wu2\nJ. Marius Zoellner1,2\n1FZI Research Center for Information Technology, 2Karlsruhe Institute of Technology\nlast.name@fzi.de\n†These authors contributed equally.\nAbstract\nCooperative perception is important for autonomous driv-\ning but remains fragile when cameras and LiDAR degrade\nin adverse weather.\nWe address this challenge by inte-\ngrating 4D imaging radar as a weather-robust modality\ninto collaborative perception and introducing a Doppler-\nguided spatial attention mechanism for multi-agent fusion.\nOur approach extends two representative backbones: a\nradar-camera pipeline where radar substitutes LiDAR, and\na LiDAR-radar pipeline where radar complements LiDAR.\nTo support evaluation, we release radar-augmented bench-\nmarks, OPV2V-R and Adver-City-R, with physics-based Li-\nDAR degradation.\nExperiments show strong robustness\ngains in fog and rain, including substantial improvements\nwhen radar replaces degraded LiDAR. Additional valida-\ntion on MAN TruckScenes demonstrates transfer beyond\nsimulation. Overall, our results highlight 4D imaging radar\nas a robust modality for all-weather collaborative percep-\ntion. Dataset and code are available at: https://url.\nfzi.de/SlimComm.\n1. Introduction\nThe safe deployment of autonomous vehicles hinges on re-\nliable perception. While autonomous driving has made re-\nmarkable progress in recent years, particularly in environ-\nmental perception [16, 18, 33], failures in perception di-\nrectly translate into safety risks. Robust perception remains\na prerequisite for large-scale deployment [26], yet adverse\nweather such as rain and fog can severely degrade camera-\nand LiDAR-based systems [32]. Cameras suffer from re-\nduced visibility, while LiDAR suffers from scattering and\nattenuation, leading to degraded detection and tracking per-\nformance.\nTo mitigate these vulnerabilities, modern autonomous\nplatforms adopt multi-sensor fusion strategies that exploit\ncomplementary strengths across modalities [6, 32, 37].\nFigure 1. Impact of adverse weather on LiDAR and radar per-\nception. Top: LiDAR point clouds degrade heavily under fog and\nrain, losing density and range. Bottom: Radar remains stable, with\nDoppler cues highlighting movers. This complementary robust-\nness motivates our radar-augmented collaborative fusion. (Simu-\nlated via CARLA [2] and the LISA [12] framework).\nAmong them, four-dimensional (4D) imaging radar has at-\ntracted growing interest because it remains robust in poor\nvisibility and directly provides Doppler velocity measure-\nments [24, 45]. Its resilience makes 4D radar a promis-\ning complementary modality for all-weather perception,\nyet it remains underexplored in collaborative frameworks.\nA parallel trend is collaborative perception, where con-\nnected vehicles and infrastructure share sensor information\nto overcome occlusion and extend perceptual range. Recent\nsurveys and benchmarks highlight its potential and open\nchallenges [8, 9, 40].\nHowever, the majority of collab-\norative perception methods have been evaluated predom-\ninantly under clear-weather conditions, with limited sys-\ntematic treatment of multi-modal sensor degradation un-\nder adverse weather [42]. LiDAR, the dominant modal-\nity in collaborative frameworks, is also fragile in adverse\nweather, as illustrated in Fig. 1. Progress is further bot-\ntlenecked by the absence of suitable datasets.\nWidely\nused resources such as OPV2V [35], Adver-City [11], and\nDAIR-V2X [44] each miss essential requirements such as\nsynchronized 4D radar, realistic weather degradation, or\nThis CVPR Workshop paper is the Open Access version, provided by the Computer Vision\nFoundation. Except for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n805\n"
+      }
+    },
+    {
+      "id": "p110-ref1",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes: A multimodal dataset for auton",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yuning Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8,
+          9
+        ],
+        "reference": "Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yuning Pan,\nGiancarlo Baldan, and Oscar Beijbom. nuscenes: A mul-\ntimodal dataset for autonomous driving. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), pages 11618–11628, 2020. 2"
+      }
+    },
+    {
+      "id": "p110-ref2",
+      "role": "cited",
+      "group": "data",
+      "label": "CARLA: An open urban driving simulator",
+      "title": "CARLA: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "In Proceedings of the 1st Annual Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio\nLopez, and Vladlen Koltun. CARLA: An open urban driving\nsimulator. In Proceedings of the 1st Annual Conference on\nRobot Learning, pages 1–16, 2017. 1, 5"
+      }
+    },
+    {
+      "id": "p110-ref3",
+      "role": "cited",
+      "group": "data",
+      "label": "Man truckscenes: A multimodal dataset fo",
+      "title": "Man truckscenes: A multimodal dataset for autonomous trucking in diverse conditions",
+      "authors": "Felix Fent, Fabian Kuttenreich, Florian Ruch, Farija Rizwin, Stefan Juergens, Lorenz Lechermann, Christian Nissler, Andrea Perl, Ulrich Voll, Min Yan, and Markus Lienkamp",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Felix Fent, Fabian Kuttenreich, Florian Ruch, Farija Rizwin,\nStefan Juergens, Lorenz Lechermann, Christian Nissler, An-\ndrea Perl, Ulrich Voll, Min Yan, and Markus Lienkamp. Man\ntruckscenes: A multimodal dataset for autonomous trucking\nin diverse conditions, 2024. 2, 5, 8"
+      }
+    },
+    {
+      "id": "p110-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Ramp-cnn: A novel neural network for enh",
+      "title": "Ramp-cnn: A novel neural network for enhanced automotive radar object recognition",
+      "authors": "Xiangyu Gao, Guanbin Xing, Sumit Roy, and Hui Liu",
+      "year": 2021,
+      "venue": "IEEE Sensors Journal, 21(4): 5119–5132",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xiangyu Gao, Guanbin Xing, Sumit Roy, and Hui Liu.\nRamp-cnn: A novel neural network for enhanced automo-\ntive radar object recognition. IEEE Sensors Journal, 21(4):\n5119–5132, 2021. 2"
+      }
+    },
+    {
+      "id": "p110-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Doppdrive: Doppler-driven temporal aggre",
+      "title": "Doppdrive: Doppler-driven temporal aggregation for improved radar object detection",
+      "authors": "Yuval Haitman and Oded Bialer",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuval Haitman and Oded Bialer. Doppdrive: Doppler-driven\ntemporal aggregation for improved radar object detection. In\nProceedings of the IEEE/CVF International Conference on\nComputer Vision, pages 26085–26094, 2025. 8"
+      }
+    },
+    {
+      "id": "p110-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Simple-bev: What really matters for mult",
+      "title": "Simple-bev: What really matters for multi-sensor bev perception",
+      "authors": "Adam W Harley, Zhaoyuan Fang, Jie Li, Rares Ambrus, and Katerina Fragkiadaki",
+      "year": 2023,
+      "venue": "In 2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Adam W Harley, Zhaoyuan Fang, Jie Li, Rares Ambrus,\nand Katerina Fragkiadaki.\nSimple-bev: What really mat-\nters for multi-sensor bev perception?\nIn 2023 IEEE Inter-\nnational Conference on Robotics and Automation (ICRA),\npages 2759–2765. IEEE, 2023. 1"
+      }
+    },
+    {
+      "id": "p110-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Where2comm: Communication-efﬁcient colla",
+      "title": "Where2comm: Communication-efﬁcient collaborative perception via spatial conﬁdence maps",
+      "authors": "Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Siheng Chen",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:4874–4886",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Si-\nheng Chen. Where2comm: Communication-efﬁcient collab-\norative perception via spatial conﬁdence maps.\nAdvances\nin neural information processing systems, 35:4874–4886,\n2022. 3, 6, 7"
+      }
+    },
+    {
+      "id": "p110-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "V2x cooperative perception for autonomou",
+      "title": "V2x cooperative perception for autonomous driving: Recent advances and challenges",
+      "authors": "Tao Huang, Jianan Liu, Xi Zhou, Dinh C. Nguyen, Mostafa Rahimi Azghadi, Yuxuan Xia, Qing-Long Han, and Sumei Sun",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tao Huang,\nJianan Liu, Xi Zhou,\nDinh C. Nguyen,\nMostafa Rahimi Azghadi, Yuxuan Xia, Qing-Long Han, and\nSumei Sun.\nV2x cooperative perception for autonomous\ndriving: Recent advances and challenges, 2024. 1"
+      }
+    },
+    {
+      "id": "p110-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "V2x-r: Cooperative lidar-4d radar fusion",
+      "title": "V2x-r: Cooperative lidar-4d radar fusion with denoising diffusion for 3d object detection",
+      "authors": "Xun Huang, Jinlong Wang, Qiming Xia, Siheng Chen, Bisheng Yang, Xin Li, Cheng Wang, and Chenglu Wen",
+      "year": 2025,
+      "venue": "In 2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xun Huang, Jinlong Wang, Qiming Xia, Siheng Chen,\nBisheng Yang, Xin Li, Cheng Wang, and Chenglu Wen.\nV2x-r: Cooperative lidar-4d radar fusion with denoising dif-\nfusion for 3d object detection. In 2025 IEEE/CVF Confer-\nence on Computer Vision and Pattern Recognition (CVPR),\npages 27390–27400, 2025. 1, 2, 6, 7"
+      }
+    },
+    {
+      "id": "p110-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Weatheraware collaborative perception wi",
+      "title": "Weatheraware collaborative perception with uncertainty reduction",
+      "authors": "Ping Jiang, Xiaoheng Deng, Weishang Wu, Lixin Lin, Xuechen Chen, Chen Chen, and Shaohua Wan",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 25 (12):20059–20072",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ping Jiang, Xiaoheng Deng, Weishang Wu, Lixin Lin,\nXuechen Chen, Chen Chen, and Shaohua Wan. Weather-\naware collaborative perception with uncertainty reduction.\nIEEE Transactions on Intelligent Transportation Systems, 25\n(12):20059–20072, 2024. 2"
+      }
+    },
+    {
+      "id": "p110-ref11",
+      "role": "cited",
+      "group": "data",
+      "label": "Adver-city: Open-source multi-modal data",
+      "title": "Adver-city: Open-source multi-modal dataset for collaborative perception under adverse weather conditions",
+      "authors": "Mateus Karvat and Sidney Givigi",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Mateus Karvat and Sidney Givigi. Adver-city: Open-source\nmulti-modal dataset for collaborative perception under ad-\nverse weather conditions, 2025. 1, 2, 5"
+      }
+    },
+    {
+      "id": "p110-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Lidar light scattering augmentation (lis",
+      "title": "Lidar light scattering augmentation (lisa): Physics-based simulation of adverse weather conditions for 3d object detection",
+      "authors": "Velat Kilic, Deepti Hegde, Vishwanath Sindagi, A Brinton Cooper, Mark A Foster, and Vishal M Patel",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2107.07004",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Velat Kilic, Deepti Hegde, Vishwanath Sindagi, A Brinton\nCooper, Mark A Foster, and Vishal M Patel.\nLidar light\nscattering augmentation (lisa): Physics-based simulation of\nadverse weather conditions for 3d object detection. arXiv\npreprint arXiv:2107.07004, 2021. 1, 5"
+      }
+    },
+    {
+      "id": "p110-ref13",
+      "role": "cited",
+      "group": "tools",
+      "label": "Craft: Camera-radar 3d object detection ",
+      "title": "Craft: Camera-radar 3d object detection with spatio-contextual fusion transformer",
+      "authors": "Youngseok Kim, Sanmin Kim, Jun Won Choi, and Dongsuk Kum",
+      "year": 2023,
+      "venue": "In Proceedings of the AAAI Conference on Artiﬁcial Intelligence",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Youngseok Kim, Sanmin Kim, Jun Won Choi, and Dong-\nsuk Kum.\nCraft: Camera-radar 3d object detection with\nspatio-contextual fusion transformer. In Proceedings of the\nAAAI Conference on Artiﬁcial Intelligence, pages 1160–\n1168, 2023. 2"
+      }
+    },
+    {
+      "id": "p110-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Pointpillars: Fast encoders for object d",
+      "title": "Pointpillars: Fast encoders for object detection from point clouds",
+      "authors": "Alex H. Lang, Sourabh Vora, Holger Caesar, Lubing Zhou, Jiong Yang, and Oscar Beijbom",
+      "year": 2019,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alex H. Lang, Sourabh Vora, Holger Caesar, Lubing Zhou,\nJiong Yang, and Oscar Beijbom. Pointpillars: Fast encoders\nfor object detection from point clouds. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), 2019. 8"
+      }
+    },
+    {
+      "id": "p110-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "V2x-dgw: Domain generalization for multi",
+      "title": "V2x-dgw: Domain generalization for multi-agent perception under adverse weather conditions",
+      "authors": "Baolu Li, Jinlong Li, Xinyu Liu, Runsheng Xu, Zhengzhong Tu, Jiacheng Guo, Xiaopeng Li, and Hongkai Yu",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Baolu Li, Jinlong Li, Xinyu Liu, Runsheng Xu, Zhengzhong\nTu, Jiacheng Guo, Xiaopeng Li, and Hongkai Yu. V2x-dgw:\nDomain generalization for multi-agent perception under ad-\nverse weather conditions, 2025. 2"
+      }
+    },
+    {
+      "id": "p110-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Autonomous vehicles: A critical review (",
+      "title": "Autonomous vehicles: A critical review (2004-2024) and a vision for the future",
+      "authors": "Henry Liu, Zhong Cao, Xintao Yan, Shuo Feng, and Qiujing Lu",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Henry Liu, Zhong Cao, Xintao Yan, Shuo Feng, and Qiujing\nLu. Autonomous vehicles: A critical review (2004-2024)\nand a vision for the future. 2025. 1"
+      }
+    },
+    {
+      "id": "p110-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mssf: A 4d radar and camera fusion frame",
+      "title": "Mssf: A 4d radar and camera fusion framework with multi-stage sampling for 3d object detection in autonomous driving",
+      "authors": "Hongsi Liu, Jun Liu, Guangfeng Jiang, and Xin Jin",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 26(6): 8641–8656",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Hongsi Liu, Jun Liu, Guangfeng Jiang, and Xin Jin. Mssf: A\n4d radar and camera fusion framework with multi-stage sam-\npling for 3d object detection in autonomous driving. IEEE\nTransactions on Intelligent Transportation Systems, 26(6):\n8641–8656, 2025. 2"
+      }
+    },
+    {
+      "id": "p110-ref18",
+      "role": "cited",
+      "group": "data",
+      "label": "A survey on autonomous driving datasets:",
+      "title": "A survey on autonomous driving datasets: Statistics, annotation quality, and a future outlook",
+      "authors": "Mingyu Liu, Ekim Yurtsever, Jonathan Fossaert, Xingcheng Zhou, Walter Zimmer, Yuning Cui, Bare Luka Zagar, and Alois C. Knoll",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Mingyu Liu, Ekim Yurtsever, Jonathan Fossaert, Xingcheng\nZhou, Walter Zimmer, Yuning Cui, Bare Luka Zagar, and\nAlois C. Knoll. A survey on autonomous driving datasets:\nStatistics, annotation quality, and a future outlook, 2024. 1"
+      }
+    },
+    {
+      "id": "p110-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Radarpillars: Efﬁcient object detection ",
+      "title": "Radarpillars: Efﬁcient object detection from 4d radar point clouds",
+      "authors": "Alexander Musiat, Laurenz Reichardt, Michael Schulze, and Oliver Wasenm¨uller",
+      "year": 2024,
+      "venue": "In 2024 IEEE 27th International Conference on Intelligent Transportation Systems (ITSC)",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexander Musiat, Laurenz Reichardt, Michael Schulze, and\nOliver Wasenm¨uller.\nRadarpillars: Efﬁcient object detec-\ntion from 4d radar point clouds. In 2024 IEEE 27th Inter-\nnational Conference on Intelligent Transportation Systems\n(ITSC), pages 1656–1663, 2024. 2, 3"
+      }
+    },
+    {
+      "id": "p110-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Centerfusion: Center-based radar and cam",
+      "title": "Centerfusion: Center-based radar and camera fusion for 3d object detection",
+      "authors": "Ramin Nabati and Hairong Qi",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ramin Nabati and Hairong Qi. Centerfusion: Center-based\nradar and camera fusion for 3d object detection. In Proceed-\nings of the IEEE/CVF Winter Conference on Applications of\nComputer Vision (WACV), pages 1527–1536, 2021. 2"
+      }
+    },
+    {
+      "id": "p110-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "A deep learning-based radar and camera s",
+      "title": "A deep learning-based radar and camera sensor fusion architecture for object detection",
+      "authors": "Felix Nobis, Maximilian Geisslinger, Markus Weber, Johannes Betz, and Markus Lienkamp",
+      "year": 2019,
+      "venue": "In 2019 Symposium on Sensor Data Fusion: Trends, Solutions, Applications (SDF)",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Felix Nobis, Maximilian Geisslinger, Markus Weber, Jo-\nhannes Betz, and Markus Lienkamp. A deep learning-based\nradar and camera sensor fusion architecture for object detec-\ntion. In 2019 Symposium on Sensor Data Fusion: Trends,\nSolutions, Applications (SDF), pages 1–7, 2019. 2"
+      }
+    },
+    {
+      "id": "p110-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "K-radar: 4d radar object detection for a",
+      "title": "K-radar: 4d radar object detection for autonomous driving in various weather conditions",
+      "authors": "Dong-Hee Paek, Seung-Hyun Kong, and Kevin Tirta Wijaya",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:3819–3829",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dong-Hee Paek, Seung-Hyun Kong, and Kevin Tirta Wijaya.\nK-radar: 4d radar object detection for autonomous driving in\nvarious weather conditions. Advances in Neural Information\nProcessing Systems, 35:3819–3829, 2022. 2"
+      }
+    },
+    {
+      "id": "p110-ref23",
+      "role": "cited",
+      "group": "data",
+      "label": "Multi-class road user detection with 3+1",
+      "title": "Multi-class road user detection with 3+1d radar in the view-of-delft dataset",
+      "authors": "Andras Palffy, Ewoud Pool, Srimannarayana Baratam, Julian F. P. Kooij, and Dariu M. Gavrila",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters, 7(2):4961–4968",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Andras Palffy, Ewoud Pool, Srimannarayana Baratam, Ju-\nlian F. P. Kooij, and Dariu M. Gavrila. Multi-class road user\ndetection with 3+1d radar in the view-of-delft dataset. IEEE\nRobotics and Automation Letters, 7(2):4961–4968, 2022. 6"
+      }
+    },
+    {
+      "id": "p110-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "4d mmwave radar for sensing enhancement ",
+      "title": "4d mmwave radar for sensing enhancement in adverse environments: Advances and challenges",
+      "authors": "Xiangyuan Peng, Miao Tang, Huawei Sun, Kay Bierzynski, Lorenzo Servadei, and Robert Wille",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xiangyuan Peng, Miao Tang, Huawei Sun, Kay Bierzyn-\nski, Lorenzo Servadei, and Robert Wille. 4d mmwave radar\nfor sensing enhancement in adverse environments: Advances\nand challenges, 2025. 1"
+      }
+    },
+    {
+      "id": "p110-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Adaptive feature fusion for cooperative ",
+      "title": "Adaptive feature fusion for cooperative perception using lidar point clouds",
+      "authors": "Donghao Qiao and Farhana Zulkernine",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF winter conference on applications of computer vision",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Donghao Qiao and Farhana Zulkernine. Adaptive feature fu-\nsion for cooperative perception using lidar point clouds. In\nProceedings of the IEEE/CVF winter conference on applica-\ntions of computer vision, pages 1186–1195, 2023. 2, 6"
+      }
+    },
+    {
+      "id": "p110-ref26",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in perception for autonomous",
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou, Yuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han, Jiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Ettinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Sheng Zhao, Shuyang Cheng, Yu Zhang, Jonathon Shlens, Zhifeng Chen, and Dragomir Anguelov",
+      "year": 2020,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien\nChouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,\nYuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han,\nJiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Ettinger,\nMaxim Krivokon, Amy Gao, Aditya Joshi, Sheng Zhao,\nShuyang Cheng, Yu Zhang, Jonathon Shlens, Zhifeng Chen,\nand Dragomir Anguelov. Scalability in perception for au-\ntonomous driving: Waymo open dataset, 2020. 1"
+      }
+    },
+    {
+      "id": "p110-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Simulating realistic rain, snow, and fog",
+      "title": "Simulating realistic rain, snow, and fog variations for comprehensive performance characterization of lidar perception",
+      "authors": "Sven Teufel, Georg Volk, Alexander Von Bernuth, and Oliver Bringmann",
+      "year": 2022,
+      "venue": "In 2022 IEEE 95th Vehicular Technology Conference: (VTC2022-Spring)",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Sven Teufel, Georg Volk, Alexander Von Bernuth, and Oliver\nBringmann. Simulating realistic rain, snow, and fog varia-\ntions for comprehensive performance characterization of li-\ndar perception.\nIn 2022 IEEE 95th Vehicular Technology\nConference: (VTC2022-Spring), pages 1–7, 2022. 2"
+      }
+    },
+    {
+      "id": "p110-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Perception for connected autonomous vehi",
+      "title": "Perception for connected autonomous vehicles under adverse weather conditions",
+      "authors": "Dimitra Tsakmakopoulou and Konstantinos Moustakas",
+      "year": 2024,
+      "venue": "In 2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Dimitra Tsakmakopoulou and Konstantinos Moustakas. Per-\nception for connected autonomous vehicles under adverse\nweather conditions. In 2024 IEEE/RSJ International Confer-\nence on Intelligent Robots and Systems (IROS), pages 3161–\n3166, 2024. 2"
+      }
+    },
+    {
+      "id": "p110-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Perception methods for adverse weather b",
+      "title": "Perception methods for adverse weather based on vehicle infrastructure cooperation system: A review",
+      "authors": "Jizhao Wang, Zhizhou Wu, Yunyi Liang, Jinjun Tang, and Huimiao Chen",
+      "year": 2024,
+      "venue": "Sensors, 24(2)",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jizhao Wang, Zhizhou Wu, Yunyi Liang, Jinjun Tang, and\nHuimiao Chen.\nPerception methods for adverse weather\nbased on vehicle infrastructure cooperation system: A re-\nview. Sensors, 24(2), 2024. 2"
+      }
+    },
+    {
+      "id": "p110-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Interfusion: Interaction-based 4d radar ",
+      "title": "Interfusion: Interaction-based 4d radar and lidar fusion for 3d object detection",
+      "authors": "Li Wang, Xinyu Zhang, Baowei Xv, Jinzhao Zhang, Rong Fu, Xiaoyu Wang, Lei Zhu, Haibing Ren, Pingping Lu, Jun Li, and Huaping Liu",
+      "year": 2022,
+      "venue": "In 2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Li Wang, Xinyu Zhang, Baowei Xv, Jinzhao Zhang, Rong\nFu, Xiaoyu Wang, Lei Zhu, Haibing Ren, Pingping Lu, Jun\nLi, and Huaping Liu. Interfusion: Interaction-based 4d radar\nand lidar fusion for 3d object detection. In 2022 IEEE/RSJ\nInternational Conference on Intelligent Robots and Systems\n(IROS), pages 12247–12253, 2022. 2"
+      }
+    },
+    {
+      "id": "p110-ref31",
+      "role": "cited",
+      "group": "data",
+      "label": "Collaborative perception datasets for au",
+      "title": "Collaborative perception datasets for autonomous driving: A review",
+      "authors": "Naibang Wang, Deyong Shang, Yan Gong, Xiaoxi Hu, Ziying Song, Lei Yang, Yuhan Huang, Xiaoyu Wang, and Jianli Lu",
+      "year": 2025,
+      "venue": "IEEE Sensors Journal",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Naibang Wang, Deyong Shang, Yan Gong, Xiaoxi Hu, Ziy-\ning Song, Lei Yang, Yuhan Huang, Xiaoyu Wang, and Jianli\nLu. Collaborative perception datasets for autonomous driv-\ning: A review. IEEE Sensors Journal, 2025. 2"
+      }
+    },
+    {
+      "id": "p110-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multi-sensor fusion in automated driving",
+      "title": "Multi-sensor fusion in automated driving: A survey",
+      "authors": "Zhangjing Wang, Yu Wu, and Qingqing Niu",
+      "year": 2020,
+      "venue": "IEEE Access, 8: 2847–2868",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhangjing Wang, Yu Wu, and Qingqing Niu. Multi-sensor\nfusion in automated driving: A survey.\nIEEE Access, 8:\n2847–2868, 2020. 1"
+      }
+    },
+    {
+      "id": "p110-ref33",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Foundation models for autonomous driving",
+      "title": "Foundation models for autonomous driving system: An initial roadmap",
+      "authors": "Xiongfei Wu, Mingfei Cheng, Qiang Hu, Jianlang Chen, Yuheng Huang, Manabu Okada, Michio Hayashi, Tomoyuki Tsuchiya, Xiaofei Xie, and Lei Ma",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xiongfei Wu, Mingfei Cheng, Qiang Hu, Jianlang Chen,\nYuheng Huang, Manabu Okada, Michio Hayashi, Tomoyuki\nTsuchiya, Xiaofei Xie, and Lei Ma. Foundation models for\nautonomous driving system: An initial roadmap, 2025. 1"
+      }
+    },
+    {
+      "id": "p110-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Lxl: Lidar excluded lean 3d object detec",
+      "title": "Lxl: Lidar excluded lean 3d object detection with 4d imaging radar and camera fusion",
+      "authors": "Weiyi Xiong, Jianan Liu, Tao Huang, Qing-Long Han, Yuxuan Xia, and Bing Zhu",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles, 9(1):79–92",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Weiyi Xiong, Jianan Liu, Tao Huang, Qing-Long Han, Yux-\nuan Xia, and Bing Zhu. Lxl: Lidar excluded lean 3d object\ndetection with 4d imaging radar and camera fusion. IEEE\nTransactions on Intelligent Vehicles, 9(1):79–92, 2024. 2"
+      }
+    },
+    {
+      "id": "p110-ref35",
+      "role": "cited",
+      "group": "data",
+      "label": "Opv2v: An open benchmark dataset and fus",
+      "title": "Opv2v: An open benchmark dataset and fusion pipeline for perception with vehicle-to-vehicle communication",
+      "authors": "Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and Jiaqi Ma",
+      "year": 2022,
+      "venue": "In 2022 International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and\nJiaqi Ma. Opv2v: An open benchmark dataset and fusion\npipeline for perception with vehicle-to-vehicle communica-\ntion. In 2022 International Conference on Robotics and Au-\ntomation (ICRA), pages 2583–2589. IEEE, 2022. 1, 2, 6"
+      }
+    },
+    {
+      "id": "p110-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Radarnet: Exploiting radar for robust pe",
+      "title": "Radarnet: Exploiting radar for robust perception of dynamic objects",
+      "authors": "Bin Yang, Runsheng Guo, Ming Liang, Sergio Casas, and Raquel Urtasun",
+      "year": 2020,
+      "venue": "In European conference on computer vision",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Bin Yang, Runsheng Guo, Ming Liang, Sergio Casas, and\nRaquel Urtasun. Radarnet: Exploiting radar for robust per-\nception of dynamic objects. In European conference on com-\nputer vision, pages 496–512. Springer, 2020. 3"
+      }
+    },
+    {
+      "id": "p110-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "A review of environmental perception tec",
+      "title": "A review of environmental perception technology based on multi-sensor information fusion in autonomous driving",
+      "authors": "Boquan Yang, Jixiong Li, and Ting Zeng",
+      "year": 2025,
+      "venue": "World Electric Vehicle Journal, 16(1)",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Boquan Yang, Jixiong Li, and Ting Zeng. A review of envi-\nronmental perception technology based on multi-sensor in-\nformation fusion in autonomous driving. World Electric Ve-\nhicle Journal, 16(1), 2025. 1"
+      }
+    },
+    {
+      "id": "p110-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Spatio-temporal domain awareness for mul",
+      "title": "Spatio-temporal domain awareness for multi-agent collaborative perception",
+      "authors": "Kun Yang, Dingkang Yang, Jingyu Zhang, Mingcheng Li, Yang Liu, Jing Liu, Hanqi Wang, Peng Sun, and Liang Song",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kun Yang, Dingkang Yang, Jingyu Zhang, Mingcheng Li,\nYang Liu, Jing Liu, Hanqi Wang, Peng Sun, and Liang Song.\nSpatio-temporal domain awareness for multi-agent collab-\norative perception.\nIn Proceedings of the IEEE/CVF In-\nternational Conference on Computer Vision (ICCV), pages\n23383–23392, 2023. 6"
+      }
+    },
+    {
+      "id": "p110-ref39",
+      "role": "cited",
+      "group": "data",
+      "label": "V2x-radar: A multi-modal dataset with 4d",
+      "title": "V2x-radar: A multi-modal dataset with 4d radar for cooperative perception",
+      "authors": "Lei Yang, Xinyu Zhang, Jun Li, Chen Wang, Jiaqi Ma, Zhiying Song, Tong Zhao, Ziying Song, Li Wang, Mo Zhou, Yang Shen, and Chen Lv",
+      "year": 2025,
+      "venue": "Advances in Neural Information Processing Systems (NeurIPS)",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Lei Yang, Xinyu Zhang, Jun Li, Chen Wang, Jiaqi Ma, Zhiy-\ning Song, Tong Zhao, Ziying Song, Li Wang, Mo Zhou, Yang\nShen, and Chen Lv. V2x-radar: A multi-modal dataset with\n4d radar for cooperative perception. Advances in Neural In-\nformation Processing Systems (NeurIPS), 2025. 2"
+      }
+    },
+    {
+      "id": "p110-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Radar-camera fusion for object detection",
+      "title": "Radar-camera fusion for object detection and semantic segmentation in autonomous driving: A comprehensive review",
+      "authors": "Shanliang Yao, Runwei Guan, Xiaoyu Huang, Zhuoxiao Li, Xiangyu Sha, Yong Yue, Eng Gee Lim, Hyungjoon Seo, Ka Lok Man, Xiaohui Zhu, and Yutao Yue",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles, 9(1):2094–2128",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shanliang Yao, Runwei Guan, Xiaoyu Huang, Zhuoxiao Li,\nXiangyu Sha, Yong Yue, Eng Gee Lim, Hyungjoon Seo,\nKa Lok Man, Xiaohui Zhu, and Yutao Yue. Radar-camera\nfusion for object detection and semantic segmentation in au-\ntonomous driving: A comprehensive review. IEEE Transac-\ntions on Intelligent Vehicles, 9(1):2094–2128, 2024. 1"
+      }
+    },
+    {
+      "id": "p110-ref41",
+      "role": "cited",
+      "group": "data",
+      "label": "Collaborative perception datasets in aut",
+      "title": "Collaborative perception datasets in autonomous driving: A survey",
+      "authors": "Melih Yazgan, Mythra Varun Akkanapragada, and J. Marius Z¨ollner",
+      "year": 2024,
+      "venue": "In 2024 IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Melih Yazgan, Mythra Varun Akkanapragada, and J. Mar-\nius Z¨ollner. Collaborative perception datasets in autonomous\ndriving: A survey. In 2024 IEEE Intelligent Vehicles Sympo-\nsium (IV), pages 2269–2276, 2024. 2"
+      }
+    },
+    {
+      "id": "p110-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Real-world problems in collaborative per",
+      "title": "Real-world problems in collaborative perception: A categorized review of intermediate fusion methods",
+      "authors": "Melih Yazgan, Thomas Graf, Min Liu, Tobias Fleck, and J Marius Z¨ollner",
+      "year": 2024,
+      "venue": "IEEE IV",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Melih Yazgan, Thomas Graf, Min Liu, Tobias Fleck, and\nJ Marius Z¨ollner. Real-world problems in collaborative per-\nception: A categorized review of intermediate fusion meth-\nods. IEEE IV, 2024. 1"
+      }
+    },
+    {
+      "id": "p110-ref43",
+      "role": "cited",
+      "group": "methods",
+      "label": "Slimcomm: Doppler-guided sparse queries ",
+      "title": "Slimcomm: Doppler-guided sparse queries for bandwidth-efﬁcient cooperative 3-d perception",
+      "authors": "Melih Yazgan, Qiyuan Wu, Iramm Hamdard, Shiqi Li, and J Marius Zoellner",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Melih Yazgan, Qiyuan Wu, Iramm Hamdard, Shiqi Li, and\nJ Marius Zoellner.\nSlimcomm:\nDoppler-guided sparse\nqueries for bandwidth-efﬁcient cooperative 3-d perception.\nIn Proceedings of the IEEE/CVF International Conference\non Computer Vision, pages 1782–1791, 2025. 2, 3, 6, 7"
+      }
+    },
+    {
+      "id": "p110-ref44",
+      "role": "cited",
+      "group": "data",
+      "label": "Dair-v2x: A large-scale dataset for vehi",
+      "title": "Dair-v2x: A large-scale dataset for vehicleinfrastructure cooperative 3d object detection",
+      "authors": "Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang Yang, Yifeng Shi, Zhenglong Guo, Hanyu Li, Xing Hu, Jirui Yuan, and Zaiqing Nie",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang Yang,\nYifeng Shi, Zhenglong Guo, Hanyu Li, Xing Hu, Jirui Yuan,\nand Zaiqing Nie. Dair-v2x: A large-scale dataset for vehicle-\ninfrastructure cooperative 3d object detection. In Proceed-\nings of the IEEE/CVF Conference on Computer Vision and\nPattern Recognition, pages 21361–21370, 2022. 1, 2"
+      }
+    },
+    {
+      "id": "p110-ref45",
+      "role": "cited",
+      "group": "methods",
+      "label": "Perception and sensing for autonomous ve",
+      "title": "Perception and sensing for autonomous vehicles under adverse weather conditions: A survey",
+      "authors": "Yuxiao Zhang, Alexander Carballo, Hanting Yang, and Kazuya Takeda",
+      "year": 2023,
+      "venue": "ISPRS Journal of Photogrammetry and Remote Sensing, 196:146–",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yuxiao Zhang, Alexander Carballo, Hanting Yang, and\nKazuya Takeda. Perception and sensing for autonomous ve-\nhicles under adverse weather conditions: A survey. ISPRS\nJournal of Photogrammetry and Remote Sensing, 196:146–\n177, 2023. 1, 2, 5"
+      }
+    },
+    {
+      "id": "p110-ref46",
+      "role": "cited",
+      "group": "methods",
+      "label": "Bm2cp: Efﬁcient collaborative perception",
+      "title": "Bm2cp: Efﬁcient collaborative perception with lidar-camera modalities",
+      "authors": "Binyu Zhao, Wei ZHANG, and Zhaonian Zou",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Binyu Zhao, Wei ZHANG, and Zhaonian Zou. Bm2cp: Efﬁ-\ncient collaborative perception with lidar-camera modalities.\nIn Conference on Robot Learning, pages 1022–1035. PMLR,\n2023. 3, 6, 7"
+      }
+    },
+    {
+      "id": "p110-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rcfusion: Fusing 4-d radar and camera wi",
+      "title": "Rcfusion: Fusing 4-d radar and camera with bird’s-eye view features for 3-d object detection",
+      "authors": "Lianqing Zheng, Sen Li, Bin Tan, Long Yang, Sihan Chen, Libo Huang, Jie Bai, Xichan Zhu, and Zhixiong Ma",
+      "year": 2023,
+      "venue": "IEEE Transactions on Instrumentation and Measurement, 72:1–14",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Lianqing Zheng, Sen Li, Bin Tan, Long Yang, Sihan Chen,\nLibo Huang, Jie Bai, Xichan Zhu, and Zhixiong Ma. Rc-\nfusion: Fusing 4-d radar and camera with bird’s-eye view\nfeatures for 3-d object detection. IEEE Transactions on In-\nstrumentation and Measurement, 72:1–14, 2023. 2"
+      }
+    },
+    {
+      "id": "p110-ref48",
+      "role": "cited",
+      "group": "data",
+      "label": "Tumtraf v2x cooperative perception datas",
+      "title": "Tumtraf v2x cooperative perception dataset",
+      "authors": "Walter Zimmer, Gerhard Arya Wardana, Suren Sritharan, Xingcheng Zhou, Rui Song, and Alois C. Knoll",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Walter Zimmer, Gerhard Arya Wardana, Suren Sritharan,\nXingcheng Zhou, Rui Song, and Alois C. Knoll.\nTum-\ntraf v2x cooperative perception dataset. In Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), pages 22668–22677, 2024. 2"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入48/48条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 48,
+    "includedReferences": 48
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

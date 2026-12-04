@@ -1,0 +1,221 @@
+Dataset
+Hetero.
+Location
+Driving
+# Roadside
+# CAV
+# Point
+# 3D
+# Classes
+# Vulnerable
+Track
+Fleet
+Side
+LiDARs
+Clouds (K)
+Boxes (K)
+Classes
+ID
+V2X-Sim [23]
+✗
+CARLA
+(Sim.)
+Right
+1
+5
+10.0
+26.6
+1
+0
+✓
+OPV2V [42]
+✗
+Right
+0
+2-7
+11.4
+232.9
+1
+0
+✗
+V2X-Set [41]
+✗
+Right
+2-7
+2-7
+33.0
+230.0
+1
+0
+✗
+DAIR-V2X-C‡ [45]
+✗
+China
+Right
+2
+1
+39.0
+464.0
+10
+4
+✗
+V2X-Seq (SPD)‡ [46]
+✗
+China
+Right
+2
+1
+15.0
+10.4
+10
+4
+✓
+RCooper‡ [12]
+✗
+China
+Right
+3
+0
+30.0
+N/A
+10
+3
+✗
+HoloVIC‡ [26]
+✗
+China
+Right
+2
+1
+100.0
+1800
+3
+2
+✓
+Open Mars [24]
+✗
+USA
+Right
+0
+2-3
+15.0
+0
+N/A
+N/A
+✗
+V2V4Real [43]
+Height
+USA
+Right
+0
+2
+20.0
+240.0
+5
+0
+✓
+V2X-Real [38]
+Height
+USA
+Right
+2
+2
+33.0
+1200.0
+10
+2
+✓
+TUMTrafV2X [48]
+✗
+Germany
+Right
+2
+1
+2.0
+30.0
+8
+3
+✓
+Mixed Signals
+Height, Tilt
+AUS
+Left
+2
+3
+45.1
+240.6
+10
+4
+✓
+Table 1. Comparison of Mixed Signals and existing V2X datasets. To our best knowledge, Mixed Signals is the first dataset to include
+heterogeneous CAV LiDAR configurations, and also the first one that is collected in a left-hand driving country. It captures complex,
+real-world traffic scenarios and features a diverse range of traffic participants. Those marked with ‡ are valuable datasets, but are only
+accessible from certain geographical regions.
+While single-vehicle perception datasets are abundant
+across diverse driving conditions [4, 5, 9, 11, 16, 18, 27,
+28, 30, 33, 39], real-world V2X datasets remain limited in
+availability, diversity, and quality. Only a handful of pub-
+licly available V2X datasets exist [24, 38, 43, 48], with
+some of them accessible only within specific geographi-
+cal regions [12, 26, 45, 46]. These data are collected ex-
+clusively from three right-hand traffic locations, overlook-
+ing the unique traffic dynamics in left-hand traffic countries
+which make up about a third of the world [40]. Furthermore,
+as collaborative perception becomes more widespread, it is
+valuable for vehicles equipped with different sensor config-
+urations to communicate. However, in prior datasets, the
+connected autonomous vehicles (CAVs) share identical or
+very similar LiDAR configurations. Finally, as the V2X
+setting involves multiple agents and sensors, data collection
+and alignment present additional challenges. Often times,
+difficulty with pose estimation and faulty localization sys-
+tems result in poor alignment (Figure 4). Such inaccura-
+cies can lead to suboptimal performance for detector train-
+ing [41].
+To address these limitations, we introduce the Mixed
+Signals dataset, designed to support diverse real-world V2X
+research scenarios with clean, high-quality data. Notably,
+Mixed Signals is the first V2X dataset that provides hetero-
+geneous CAV LiDAR configurations in both position and
+orientation, and features a left-handing traffic country, Aus-
+tralia. The dataset includes 45.1k point clouds and 240.6k
+bounding boxes, collected from three CAVs equipped with
+two configurations of LiDAR sensors, along with a roadside
+unit with two LiDARs. It captures a diverse range of traffic
+participants across 10 different classes, including 4 vulner-
+able road user categories. Furthermore, compared to exist-
+ing datasets, Mixed Signals offers significantly more pre-
+cise alignment and consistent annotations across time and
+viewpoints. We emphasize that our dataset is ready-to-use;
+a subset is provided in the supplementary materials, along
+with the corresponding video visualization showcasing the
+quality of our collected data and annotations. To summa-
+rize, our contributions are:
+• We introduce the Mixed Signals dataset, a high qual-
+ity, large-scale, publicly available V2X dataset created
+through careful processing and precise annotations.
+• To the best of our knowledge, we are the first real-world
+V2X dataset that encompasses CAV LiDAR configura-
+tions that differ in both position and orientation, as well
+as left-hand traffic scenarios.
+• We provide detailed analysis of the dataset’s statistics,
+and conduct comprehensive benchmarking of existing
+V2X methods across various settings.
+2. Related Works
+While existing collaborative perception datasets have the
+same sensor setup for their CAVs, our dataset contains three
+vehicles with two different sensor configurations, including
+the height and tilt of LiDAR and the type of vehicle. This
+difference introduces heterogeneity to our fleet of vehicles,
+thus making our data more closely resemble the real-world
+collaboration deployment. To the best of our knowledge, we
+have the largest fleet of CAVs with the most diverse sensors
+of any prior works.
+Vehicle-to-Everything Communication.
+One of V2X’s
+objectives is to enhance the perception capabilities of CAVs,
+facilitating their deployment in urban environments. These
+areas usually have a high presence of Vulnerable Road
+Users (VRUs), which are defined as people not inside vehi-
+cles [32]. Despite this, VRUs are under represented in prior
+2

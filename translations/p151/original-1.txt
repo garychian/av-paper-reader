@@ -1,0 +1,57 @@
+    Seeking to Collide: Online Safety-Critical Scenario
+    Generation for Autonomous Driving with Retrieval
+         Augmented Large Language Models
+
+
+             Yuewen Mei                  Tong Nie                      Jian Sun           Ye Tian
+               Dept. of Traf. Eng.            Dept. of Civ. & Envir. Eng.          Dept. of Traf. Eng.      Dept. of Traf. Eng.
+                 Tongji University       The Hong Kong Polytechnic University      Tongji University        Tongji University
+                Shanghai, China            Hong Kong SAR, China             Shanghai, China        Shanghai, China
+           meiyuewen@tongji.edu.cn         tong.nie@connect.polyu.hk         sunjian@tongji.edu.cn   tianye@tongji.edu.cn
+
+
+
+
+           Abstract—Simulation-based testing  is crucial for validating   scenarios, but their outputs remain anchored to the training2025
+        autonomous  vehicles  (AVs),  yet  existing  scenario  generation   distribution [4]. In practice, this means safety-critical corner
+        methods either overfit to common driving patterns or operate                                                                             cases, i.e., the long tail of rare events are often overlooked,Jul   in an offline, non-interactive manner that fails to expose rare,                                                                        leaving AVs untested on precisely the situations they must           safety-critical corner cases. In this paper, we introduce an online,
+                                                                         eventually handle.         retrieval-augmented                          Large Language                                        Models (LLMs)                                                    framework15          for generating safety-critical                                      driving scenarios.                                          Our method                                                                                         first
+        employs an LLM-based behavior analyzer to infer the most
+         dangerous intent of the background vehicle from the observed           Challenge 1: Online Adaptation
+           state, then queries additional LLM agents to synthesize feasi-
+          ble adversarial trajectories. To mitigate catastrophic forgetting           OFFLINE              ONLINE
+        and accelerate adaptation, we augment the framework with         Pertubation    Real trajectory                   Prediction[cs.AI]        a dynamic memorization and retrieval bank of intent-planner                 Replay trajectory                         Pertubation&
+           pairs, automatically expanding its behavioral library when novel
+          intents arise. Evaluations using the Waymo Open Motion Dataset
+         demonstrate that our model reduces the mean minimum time-
+                                                                                                 History / Replay trajectory          History & Future trajectory           to-collision from 1.62 to 1.08 s and incurs a 75% collision rate,
+          substantially outperforming baselines.                                  Interactivity in Safety-critical Scenario Generation
+           Index Terms—Safety-critical Scenario Generation, Large Lan-
+        guage Models, Autonomous Driving, Retrieval Augmented Gen-           Challenge 2: OOD Generalization
+          eration, Memory Mechanism                                         Existing Methods             Ours
+
+                                        I. INTRODUCTION
+                                                                                                                                                                                                                                                                                                                                                                                                                                           ...                                                    ...           Simulations are indispensable for developing and testing           OOD
+                                                                                                                 Training distribution  Test distribution     Behavior Library    Updated Library        autonomous  vehicles (AVs), as real-world on-road  testing
+                                                                                                                                  Fixed
+         cannot feasibly encounter the vast space of possible driving                                    behavior
+          conditions. A central challenge  is to generate realistic and                                    type
+                                                                                                            Trained models              RAG adapts to chaning distributions
+         diverse  traffic  scenarios  that capture complex  multi-agent
+                                                                              Generalizability of Learned Adversarial PriorsarXiv:2505.00972v2   interactions. Early simulators used rule-based or handcrafted
+         models, but these lack human-like variability [1]. Data-driven
+        methods such as the imitation learning (IL) from driving logs    Fig. 1. Challenges of interactive safety-critical scenario generation. This
+          [2] or generative models [3] have become popular to model   paper highlights two basic challenges in safety-critical scenario generation:
+                                                                                                 (1) online adaptation, where adversarial priors must interact with an agent’s
+         agent behaviors more faithfully. However, such approaches   evolving behaviors in the future, and (2) out-of-distribution (OOD) generaliza-
+         often overfit the naturalistic driving distribution: they tend to    tion, where learned priors must remain effective under novel test distributions.
+         reproduce common traffic patterns while rare or adversarial    Existing offline methods only perturb historical trajectories under a fixed
+                                                                                       behavior distribution. Our proposed framework generates scenarios in online
+         events are underrepresented. For example, IL methods typi-   and continually updates safety-critical behavior library using LLMs.
+          cally learn a policy to reconstruct the realistic behaviors using
+        ground truth trajectories as supervision. Likewise, generative    To alleviate the “curse of rarity” issue [5] of safety-critical
+         techniques such as GANs or diffusion can synthesize new   scenario generation, recent studies have developed adversarial
+                                                              methods to intentionally generate such scenarios [6]–[13].
+            *Research supported by the National Natural Science Foundation of China
+          under Grants [524B2164, 52125208, 52422215].                      However, existing approaches largely focus on complex opti-
+             †Corresponding author: Tong Nie (tong.nie@connect.polyu.hk).           mization processes, which are often computationally intensive

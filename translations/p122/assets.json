@@ -1,0 +1,160 @@
+{
+  "source": "data/local-documents/p122/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 5,
+      "rect": [
+        99,
+        94,
+        519,
+        248
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 7,
+      "rect": [
+        96,
+        97,
+        513,
+        254
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 8,
+      "rect": [
+        144,
+        94,
+        477,
+        173
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        99,
+        207,
+        523,
+        346
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 9,
+      "rect": [
+        98,
+        94,
+        519,
+        265
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 9,
+      "rect": [
+        254,
+        501,
+        386,
+        582
+      ]
+    },
+    {
+      "id": "figure7",
+      "page": 9,
+      "rect": [
+        391,
+        500,
+        522,
+        581
+      ]
+    },
+    {
+      "id": "figure8",
+      "page": 10,
+      "rect": [
+        348,
+        122,
+        520,
+        254
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 7,
+      "rect": [
+        139,
+        467,
+        475,
+        524
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 8,
+      "rect": [
+        144,
+        531,
+        467,
+        598
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 10,
+      "rect": [
+        182,
+        405,
+        427,
+        465
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 5,
+      "rect": [
+        214,
+        494,
+        523,
+        520
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 5,
+      "rect": [
+        209,
+        554,
+        523,
+        579
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 6,
+      "rect": [
+        198,
+        217,
+        523,
+        238
+      ]
+    }
+  ],
+  "notes": [
+    "Body1–10 plusack11;refs11–13/appendix14–21excluded.",
+    "Conformal terminology inspiredonlinequantilegating, notstandardcalibratedcoverageguarantee.",
+    "Proposition1statesbiasfactor(1-eps), textvarianceclaimnotestablishedbysingleproposition.",
+    "Table1SwissCheese10Mbps<ours11.16Mbps, notlowestallentries;networksummary11.6vs11.16inconsistent.",
+    "45.54%claimnotdirectlyreconstructablefrommainTable1;preservewithoutassumingpercentagepoint.",
+    "Figure4captionstaticframe1600 butimage1700.",
+    "FPSandperframelatencytable3notstrictreciprocals."
+  ]
+}

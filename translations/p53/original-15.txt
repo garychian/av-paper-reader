@@ -1,0 +1,63 @@
+  Given a temporal sequence of dense 3D occupancy grid      3. Compute residuals:
+G ∈{0, . . . , C}T ×L×W ×H and a corresponding flow field
+                                                                                                                                          =  \ tF ∈RT ×L×W ×H×3, we isolate static scene elements and             \       ilos n _ ilef
+                                                                                                             |\mathbfV_{s,3}^t+\mathbf\widetilde3}^{t+1}}\right\|_2estimate the ego vehicle’s SE(3) transformation via robust                            varep           \
+point cloud registration. This procedure is performed inde-                                                                     4. Count inliers with   \ v  arepsilon_i<\tau, where     \tauis a fixed threshold.
+pendently at each frame to recover the frame-to-frame ego                                                                     5. Retain the transform with the largest inlier count.
+motion.
+                                                    Once RANSAC converges, we re-estimate the final rigid
+7.3.1. Estimating Rigid Transform from 3D Motion          transformation using all inliers to improve accuracy. In our
+                                                             experiments, we set the inlier threshold  \ tau =0.01and runGiven that each voxel in the forecasted 3D occupancy grid
+                                                                   for a maximum of 100 iterations, which provides a goodis associated with a semantic class, we can isolate voxels
+                                                                   trade-off between accuracy and efficiency.corresponding to static scene elements (e.g., roads, build-
+ings). Let V st denote the set of static voxels at time t, and      7.3.3. Ego Motion via Inversion
+let F st represent the corresponding 3D flow vectors.
+                                                  The estimated transformation  (\ mathbf\mathbf{t}) maps voxel points
+   According to our flow definition in Eq. (16), the esti-
+                                                     from time  t to t +1.  Since the scene is assumed static,
+mated position of each static voxel in the next frame can be
+                                                                        this transform is the inverse of the ego motion, which is
+computed as:
+                                                                   therefore:
+
+
+                        d                     \wi e t li d e {V_{s}^{t+1}}V_s^tF_s^t               (18)                                                                                               \m a thb   f {R } _{\text\mathbf{R}^\top\mathbf{t}_{\text-\mathbf{R}^\top\mathbf{t}
+  We aim to estimate a rigid-body transformation (R, t) ∈
+                                                             This yields the relative ego pose between frames  tandSE(3) that aligns the original static voxel set with its pre-
+                                  t +1, expressed in the ego’s initial frame. The steps abovedicted next-frame positions:
+                                                                are illustrated in Figure 8.
+
+
+                       d                     \wi e ti dl e          {V_{s}^{t+1}}\mathbf{R}V_s^t\mathbf{t}               (19)      7.3.4. Accumulating Camera Poses
+   Similar to the centroid extraction in Eq. (4), we compute    To obtain the ego’s trajectory, we recursively compose rela-
+the centroids of the voxels. We then re-center them by sub-      tive ego motion transforms:
+          ]t+1
+tracting the centroids, and we denote them as V s     , V ts .                                                                                \ h at  {\   mathb f {T } }_0 =\mathbf{I}_{4\times4},{\mathbf{T}}_{t+1}={\mathbf\mathbf{T}_{t+1}
+  To estimate the optimal rigid transformation, we apply
+the Kabsch algorithm:                                         This yields the ego pose \h a t   {\mathbf{T}}_t\in\mathrm{SE}(3)in the coordinate
+1. Compute cross-covariance matrix:                        frame of the initial timestep.
+
+                  \                                  7.4. Occupancy Space Tracking, Alignment and       b                           {H   = \sum       m f                                  }                                                 Comparison Process
+                         ath
+                                                              In Section 3.4.2, we discuss the process for occupancy
+2. Perform SVD:  \ mathbf                                  tracking, alignment, and shape comparison.  In Figure 9,
+3. Recover rotation:                              we further illustrate it with an example. We begin with two
+                                                             consecutive model-forecasted occupancy grids (e.g., from
+                                    \mathbf                      OccWorld [85]) at  t   =0\,\text{s}and  t   =,1\,\text{s} each containing
+                                                            voxel-wise semantic labels and flow vectors. In this exam-
+4.  If  \det ( \mathbf,{R})0negate the third column of                 \mathbf{V}to ensure a                                                                       ple, we choose car as an example, so we isolate the vox-
+   proper rotation.                                                                      els with semantic label car. Using the occupancy grid at
+5. Compute translation:                      t   =,0\,\text{s} we perform a single-step forward estimation by
+                                                         adding the forward flow vectors to the occupied voxels to      \ath          t
+                  m b  f  { }\widetilde{V_{s}^{t+1}}\mathbfV_s^t                       obtain their predicted coordinates in the next frame.
+                                                              Next, we compute the centroids of all segmented objects
+7.3.2. Robust Estimation with RANSAC                                                                   in both the estimated and forecasted grids. We apply bi-
+To improve robustness against noise and outliers in the flow      partite Hungarian matching to associate corresponding ob-
+field, we adopt a RANSAC-based procedure for estimating      ject instances across frames, completing the tracking step.
+the ego-motion transform. At each iteration, we perform the    To evaluate shape consistency, we apply the alignment pro-
+following steps:                                            cedure described in Algorithm 1, which aligns the voxel
+1. Randomly sample 3 point-motion pairs V s,3,t  F s,3.t               sets by rotating the estimated objects to match the fore-
+2. Estimate a rigid transform (\ mathbf\mathbf{t})like above.                casted ones using principal axis alignment. Once aligned,
+
+
+                                                 3

@@ -1,0 +1,71 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+
+To this end, we constructed nuScenesR²-6K, a dataset of 6,000 image-trajectory pairs enriched
+with high-fidelity chain-of-thought (CoT) reasoning. The dataset was created through a meticulous
+"generate-then-validate" pipeline. First, we curated an initial pool of approximately 8,000 image-
+trajectory pairs from the nuScenes training set. We then leveraged the Qwen2.5-VL-72B model to
+synthesize initial CoT reasoning sequences for these pairs.  Crucially, to ensure data quality, we
+employed the closed-source Qwen-VL-Max model as an expert validator to score and review each
+generated chain.  Chains containing factual errors or logical inconsistencies were systematically
+discarded. This rigorous filtering process yielded the final 6,000 high-fidelity samples for SFT.
+
+Moreover, we observe that many existing approaches rely on universal prompts for problem-to-
+answer reasoning, lacking structured guidance for rational analysis. While this strategy proves ef-
+fective for simple tasks, it frequently fails when confronted with complex mathematical or logical
+problems. To address this limitation, our CoT prompt design systematically decomposes trajectory
+planning into three interdependent reasoning stages:
+
+• Image-Driven Analysis: Establishing foundational scene understanding (e.g., obstacle and lane
+  localization, traffic sign detection) to anchor subsequent reasoning.
+• Physics-based Calculation: Leveraging kinematic equations (e.g., angular momentum conserva-
+  tion) to translate abstract observations into quantifiable predictions.
+• Contextual Logic Synthesis:  Integrating domain-specific knowledge (e.g., intersection traffic
+  rules) to ensure predictions align with real-world driving regulations.
+
+To further enhance robustness and the correctness of answers, we explicitly introduce a self-
+reflection phase as the fourth step, inspired by mathematical reasoning frameworks that validate
+conclusions through backward-checking. This allows the model to verify the coherence of its rea-
+soning and correct potential contradictions. Our prompt implements a four-step logic chain:
+
+                   Observation →Calculation →Logic →Reflection,
+
+
+which delivers both systematic and error-resilient reasoning. Ultimately, the nuScenesR²-6K dataset
+is adopted for supervised fine-tuning Qwen2-VL-7B model, thus yielding our stage-1 model.
+
+
+2.2  GROUP RELATIVE POLICY OPTIMIZATION (GRPO)
+
+We follow the GRPO algorithm (Jiang et al., 2025) to train the model. Unlike traditional approaches
+that rely on critic networks to estimate value functions, GRPO introduces a pairwise comparison
+mechanism among candidate response.  This design not only simplifies the architecture but also
+reduces computational overhead during training. The methodology begins by generating G distinct
+candidate responses o = {o1, . . . , oG} for a given input question q through policy sampling. For our
+specific task, we implement two rule-based verifiable reward functions to assess response quality:
+
+Accuracy Reward To better adapt to trajectory planning task, we define a physics-grounded ac-
+curacy rewards racc which integrates spatial, kinematic, and temporal constraints for evaluation.
+Details are specified in the following section.
+
+Format Reward The  format reward  racc  enforces  strict  adherence  to  the  required  out-
+put  format.   The model must produce responses  in  the form:  "<think>thinking process
+here</think><answer>(x1, y1), ...,(xn, yn)</answer>". A value of 1 is assigned if the format
+is correct, otherwise 0.  In summary, the total reward for a response oi is calculated as:  ri =
+riacc + riformat. To quantify the relative quality of all responses {r1, . . . , rG}, GRPO normalizes these
+scores by subtracting the group mean and dividing by the standard deviation. Consequently, the
+advantage for each response can be formulated by:
+
+                                              ri −mean({ri}Gi=1)
+                            Ai =                               ,                                  (1)
+                                          std({ri}Gi=1)
+
+
+where Ai is the relative advantage of the i-th answer. Then the optimization objective further incor-
+porates a regularization term to ensure the updated policy πθ remains close to the original reference
+
+
+                                       4

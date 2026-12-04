@@ -1,0 +1,68 @@
+1. Introduction                                          over 1,000 hours of driving scene data for model training.
+                                                        Regarding multi-condition control, we integrate 3D con-
+Autonomous driving technology [21, 22, 61] is poised to                                                        ditions—such as 3D bounding boxes and high-definition
+transform human transportation and significantly enhance                                                 maps (HDmaps)—alongside image-wise textual descrip-
+traffic safety. To achieve this, substantial data collection                                                                       tions. In conclusion, UniMLVG effectively supports text-
+becomes necessary yet seriously increases both economic                                                              to-video (T2V), image-to-video (I2V), and video-to-video
+burden and labor costs.  This situation motivates the ex-                                                  (V2V) generation, demonstrating exceptional performance
+ploration and adoption of simulation data.  However, the                                                                   in both text-based and 3D condition-based editing, as illus-
+disparity between simulated and real-world scenarios still                                                                    trated in Fig. 1. The primary contributions:
+obstructs practical application and perception algorithm.
+                                                                          • To simulate the practical traffic scenarios, a novel multi-
+For this issue, generative  artificial intelligence provides
+                                                                        task, multi-condition, multi-stage training strategy is de-
+a promising solution by synthesizing high-quality traffic
+                                                            veloped into UniMLVG and improves training stability.
+data [14, 51, 59]. Meanwhile, the recent studies [50, 63]
+                                                                          • To enhance the motion coherence and the consistency
+have demonstrated that these synthetic driving videos ef-
+                                                                across multiple views, we inject spatially physical knowl-
+fectively support safe vehicle maneuvering, bridging criti-
+                                                         edge through explicit perspective rays modeling.
+cal gaps in real-world readiness.
+                                                                          • Extensive empirical analyses reveal that leveraging multi-
+   Recent advancements in generating driving videos high-
+                                                                  ple datasets and image-level descriptions significantly en-
+light  several key  requirements:   long-term  multi-view
+                                                           hances the diversity and text-based controllability of gen-
+consistency, condition-based controllability, and diversity.
+                                                                  erated videos across various weather and times.
+However, existing generative algorithms fail to satisfy these
+                                                                          • According to experimental results, our UniMLVG sur-
+requirements simultaneously. For instance, DriveGAN [24]
+                                                               passes the existing street video generation techniques in
+and DriveDreamer [50] introduce action-based autoregres-
+                                                            temporal consistency and frame quality, especially in its
+sive techniques to generate next-frame driving images.
+                                                                    capability to perform diverse generation tasks.
+Nevertheless, they both overlook the importance of multi-
+view perspectives in autonomous driving, limiting their
+ability to generate comprehensive multi-view data. Mag-     2. Related Works
+icDrive [12] addresses this by incorporating 3D control in-                                                               2.1. Video Generation and Editting
+formation and cross-view modules to create multi-view im-
+ages. Although they leverage the approach [56] to produce     Video generation and editing hold vital importance in vari-
+videos, the outputs are short in duration and lack temporal     ous fields, particularly in autonomous driving. These tech-
+consistency. More recent efforts [23, 30, 51] have shifted     nologies enable the creation and manipulation of realistic
+focus toward generating controllable, multi-view videos     video content, which is crucial for improving the percep-
+over longer sequences.  However, due to the constraints      tion and planning of autonomous systems in diverse scenar-
+of single-objective training and small-scale datasets, these      ios. Traditional methods for video generation widely adopt
+methods still struggle with achieving both temporal con-     techniques including Autoencoder [8, 16, 19], Generative
+sistency and diversity. Notably, all of these works rely on     Adversarial Network (GAN) [7, 25, 39, 43, 48] and Autore-
+scene-level descriptions to generate corresponding videos,      gressive Model [42, 54, 55, 57]. However, these approaches
+but they neglect the inclusion of fine-grained textual condi-     often fail to create realistic and diverse video and are unable
+tions, which limits their overall quality and controllability.       to precisely control the content through text or layout.
+  To address the limitations outlined above, this paper        In recent years, the advancement of diffusion models has
+introduces a novel generative framework, UniMLVG, de-      revolutionized the field of image and video generation. In-
+signed to generate highly consistent and controllable multi-      tegrating the aforementioned techniques into the diffusion
+view long videos. Building on a DiT-based image genera-     models, diffusion-based approaches [1, 15, 18, 34, 45, 52,
+tion model [10], UniMLVG integrates temporal and cross-     60, 64, 66] has become the mainstream of video genera-
+view modules to capture dynamic sequences and multi-view      tion and editing, due to their ability to produce high-quality
+information.  To mitigate error accumulation caused by     videos with comprehensive control capabilities.  Further-
+long-term autoregressive generation, we propose a multi-     more, the promising results of large-scale generative mod-
+task training objective.   Additionally, to ensure consis-      els like [4, 32] have inspired researchers to use these models
+tent motion across views, we introduce explicit perspective     as real-world simulators, significantly influencing the field
+modeling.  Unlike previous methods that directly encode     of driving simulation [20, 50, 58].  For instance, Drive-
+camera intrinsic and extrinsic parameters, our approach en-     Dreamer [50] takes the reference frame, the road struc-
+codes camera rays within a unified spatial framework, in-      tural information and text description as input and employs
+jecting spatially informed physical knowledge.  For en-      three types of attention blocks within the diffusion mode
+hancing the diversity of generated instances, we leverage      to predict the future frames. GenAD [58] leverages a large

@@ -1,0 +1,321 @@
+{
+  "source": "data/local-documents/p118/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 3,
+      "rect": [
+        132,
+        298,
+        481,
+        487
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 5,
+      "rect": [
+        69,
+        71,
+        285,
+        233
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        317,
+        83,
+        555,
+        266
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 6,
+      "rect": [
+        58,
+        71,
+        296,
+        283
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 7,
+      "rect": [
+        325,
+        73,
+        540,
+        244
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 8,
+      "rect": [
+        58,
+        72,
+        296,
+        235
+      ]
+    },
+    {
+      "id": "figure7",
+      "page": 8,
+      "rect": [
+        59,
+        332,
+        296,
+        508
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 3,
+      "rect": [
+        58,
+        92,
+        562,
+        286
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        58,
+        430,
+        297,
+        539
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        62,
+        622,
+        292,
+        674
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 6,
+      "rect": [
+        317,
+        92,
+        555,
+        181
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 6,
+      "rect": [
+        318,
+        226,
+        552,
+        375
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 7,
+      "rect": [
+        80,
+        125,
+        275,
+        195
+      ]
+    },
+    {
+      "id": "table7",
+      "page": 7,
+      "rect": [
+        93,
+        259,
+        265,
+        329
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        356,
+        604,
+        555,
+        639
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        128,
+        115,
+        296,
+        144
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        128,
+        168,
+        296,
+        186
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        97,
+        212,
+        296,
+        230
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        63,
+        267,
+        296,
+        305
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        71,
+        455,
+        296,
+        476
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 4,
+      "rect": [
+        110,
+        530,
+        296,
+        583
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 4,
+      "rect": [
+        83,
+        667,
+        296,
+        718
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 4,
+      "rect": [
+        322,
+        140,
+        555,
+        168
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 4,
+      "rect": [
+        332,
+        346,
+        555,
+        376
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 5,
+      "rect": [
+        89,
+        425,
+        296,
+        443
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 5,
+      "rect": [
+        64,
+        441,
+        296,
+        497
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 4,
+      "rect": [
+        98,
+        414,
+        255,
+        430
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 7,
+      "rect": [
+        373,
+        374,
+        498,
+        391
+      ]
+    },
+    {
+      "id": "equation15",
+      "page": 7,
+      "rect": [
+        373,
+        396,
+        498,
+        414
+      ]
+    },
+    {
+      "id": "equation16",
+      "page": 7,
+      "rect": [
+        359,
+        415,
+        511,
+        460
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-7 and page8 left column plus right column above References(y402.4). Page9 references excluded.",
+    "Equation1-12 map original numbered1-12. Local13=unnumbered wrapped angular difference(page4left); local14=longitudinal distance(page7right);15=longitudinal relativevelocity(page7right);16=longitudinal TTC(page7right).",
+    "Captions excluded except original embedded diagram/plot labels retained.",
+    "Original Eq7 r_t uses min((s_t-smin)/(smin+.75),1) with no lower clamp, so can be negative below smin. Eq8/text reliability interpretation should be read with this source ambiguity, not silently clamped.",
+    "Eq8 otherwise branchbeta=1 gives full motionheading when angle disagreement exceeds20deg, source text says rawyaw reliability; preserve original formulas.",
+    "Signed minimum separation negative denotes proxy footprint overlap, not physical collision proof; it is based on BEV circumscribed radii.",
+    "Anchor directionalTTC table0.62human/.55model vs longitudinalTTC valley~3.09s must not be conflated.",
+    "TTC screening Eq12 uses distance-agnostic closestapproach time, not guaranteedcollisiontime; source defines it as directionagnostic surrogate."
+  ]
+}

@@ -1,0 +1,1073 @@
+{
+  "paperId": "p16",
+  "title": "An Instance-Centric Panoptic Occupancy Prediction Benchmark for Autonomous Driving",
+  "titleZh": "面向自动驾驶的实例中心全景占用预测基准",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p16",
+      "role": "center",
+      "label": "An Instance-Centric Panoptic Occupancy Prediction Benchmark for Autonomous Driving",
+      "title": "An Instance-Centric Panoptic Occupancy Prediction Benchmark for Autonomous Driving",
+      "authors": "Yi Feng, Junwu E, Zizhan Guo, Yu Ma, Hanli Wang, Rui Fan",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p16",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "An Instance-Centric Panoptic Occupancy Prediction Benchmark\nfor Autonomous Driving\nYi Feng1*\nJunwu E1*\nZizhan Guo1\nYu Ma1\nHanli Wang1\nRui Fan1†\n1Tongji University\nPanoptic Mesh\nVoxel Size=0.05\nVoxel Size=0.2\nPanoptic Occupancy\nRGB Image\nFigure 1. Overview of the proposed benchmark. ADMesh provides the first large-scale, semantically structured 3D mesh library for au-\ntonomous driving. CarlaOcc leverages these assets to construct a multi-modal, high-fidelity, and physically consistent panoptic occupancy\ndataset, featuring variable voxel resolutions and rich instance-level annotations for comprehensive 3D perception benchmarking.\nAbstract\nPanoptic occupancy prediction aims to jointly infer voxel-\nwise semantics and instance identities within a unified 3D\nscene representation. Nevertheless, progress in this field\nremains constrained by the absence of high-quality 3D\nmesh resources, instance-level annotations, and physically\nconsistent occupancy datasets. Existing benchmarks typi-\ncally provide incomplete and low-resolution geometry with-\nout instance-level annotations, limiting the development of\nmodels capable of achieving precise geometric reconstruc-\ntion, reliable occlusion reasoning, and holistic 3D under-\nstanding. To address these challenges, this paper presents\nan instance-centric benchmark for the 3D panoptic occu-\npancy prediction task. Specifically, we introduce ADMesh,\nthe first unified 3D mesh library tailored for autonomous\ndriving, which integrates over 15K high-quality 3D models\nwith diverse textures and rich semantic annotations. Build-\ning upon ADMesh, we further construct CarlaOcc, a large-\nscale, physically consistent panoptic occupancy dataset\n*Equal Contribution.\n†Corresponding author.\ngenerated using the CARLA simulator. This dataset con-\ntains over 100K frames with fine-grained, instance-level oc-\ncupancy ground truth at voxel resolutions as fine as 0.05 m.\nFurthermore, standardized evaluation metrics are intro-\nduced to quantify the quality of existing occupancy datasets.\nFinally, a systematic benchmark of representative models is\nestablished on the proposed dataset, which provides a uni-\nfied platform for fair comparison and reproducible research\nin the field of 3D panoptic perception. Code and dataset are\navailable at https://mias.group/CarlaOcc.\n1. Introduction\nAs a fundamental component of autonomous driving, 3D\nscene perception empowers a holistic understanding of sur-\nrounding environments, recognition of objects, and reason-\ning about their spatial relationships for safe and reliable\nnavigation [14, 15, 28, 58, 59].\nRecent advances in 3D\nperception have evolved from purely semantic occupancy\nprediction toward fine-grained, instance-aware scene under-\nstanding. This shift has led to the task of Panoptic Occu-\n1\narXiv:2603.27238v1  [cs.CV]  28 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p16-ref1",
+      "role": "cited",
+      "group": "data",
+      "label": "SemanticKITTI: A Dataset for Semantic Sc",
+      "title": "SemanticKITTI: A Dataset for Semantic Scene Understanding of LiDAR Sequences",
+      "authors": "Jens Behley et al",
+      "year": 2019,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Jens Behley et al. SemanticKITTI: A Dataset for Semantic\nScene Understanding of LiDAR Sequences.\nIn Int. Conf.\nComput. Vis., pages 9297–9307, 2019. 3, 5, 7, 8"
+      }
+    },
+    {
+      "id": "p16-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "MiDaS v3.1 – A Model Zoo for Robust Mono",
+      "title": "MiDaS v3.1 – A Model Zoo for Robust Monocular Relative Depth Estimation",
+      "authors": "Reiner Birkl et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.14460",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Reiner Birkl et al.\nMiDaS v3.1 – A Model Zoo for Ro-\nbust Monocular Relative Depth Estimation. arXiv preprint\narXiv:2307.14460, 2023. 15"
+      }
+    },
+    {
+      "id": "p16-ref3",
+      "role": "cited",
+      "group": "data",
+      "label": "MeshFleet: Filtered and Annotated 3D Veh",
+      "title": "MeshFleet: Filtered and Annotated 3D Vehicle Dataset for Domain Specific Generative Modeling",
+      "authors": "Damian Boborzi et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.14002",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Damian Boborzi et al. MeshFleet: Filtered and Annotated\n3D Vehicle Dataset for Domain Specific Generative Model-\ning. arXiv preprint arXiv:2503.14002, 2025. 2, 3, 4"
+      }
+    },
+    {
+      "id": "p16-ref4",
+      "role": "cited",
+      "group": "data",
+      "label": "nuScenes: A Multimodal Dataset for Auton",
+      "title": "nuScenes: A Multimodal Dataset for Autonomous Driving",
+      "authors": "Holger Caesar et al",
+      "year": 2020,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Holger Caesar et al. nuScenes: A Multimodal Dataset for\nAutonomous Driving. In IEEE Conf. Comput. Vis. Pattern\nRecog., pages 11621–11631, 2020. 3, 5"
+      }
+    },
+    {
+      "id": "p16-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "PaSCo: Urban 3D Panoptic Scene Completio",
+      "title": "PaSCo: Urban 3D Panoptic Scene Completion with Uncertainty Awareness",
+      "authors": "Anh-Quan Cao et al",
+      "year": 2024,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Anh-Quan Cao et al.\nPaSCo: Urban 3D Panoptic Scene\nCompletion with Uncertainty Awareness.\nIn IEEE Conf.\nComput. Vis. Pattern Recog., pages 14554–14564, 2024. 2"
+      }
+    },
+    {
+      "id": "p16-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "ShapeNet: An Information-Rich 3D Model R",
+      "title": "ShapeNet: An Information-Rich 3D Model Repository",
+      "authors": "Angel X. Chang et al",
+      "year": 2015,
+      "venue": "arXiv preprint arXiv:1512.03012",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Angel X. Chang et al. ShapeNet: An Information-Rich 3D\nModel Repository. arXiv preprint arXiv:1512.03012, 2015.\n2, 3, 4"
+      }
+    },
+    {
+      "id": "p16-ref7",
+      "role": "cited",
+      "group": "data",
+      "label": "ABO: Dataset and Benchmarks for Real-Wor",
+      "title": "ABO: Dataset and Benchmarks for Real-World 3D Object Understanding",
+      "authors": "Jasmine Collins et al",
+      "year": 2022,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Jasmine Collins et al. ABO: Dataset and Benchmarks for\nReal-World 3D Object Understanding. In IEEE Conf. Com-\nput. Vis. Pattern Recog., pages 21126–21136, 2022. 3"
+      }
+    },
+    {
+      "id": "p16-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Objaverse-XL: A Universe of 10M+ 3D Obje",
+      "title": "Objaverse-XL: A Universe of 10M+ 3D Objects",
+      "authors": "Matt Deitke et al",
+      "year": 2023,
+      "venue": "Adv. Neural Inform. Process. Syst., 36:35799–",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Matt Deitke et al.\nObjaverse-XL: A Universe of 10M+\n3D Objects. Adv. Neural Inform. Process. Syst., 36:35799–\n35813, 2023. 2, 3"
+      }
+    },
+    {
+      "id": "p16-ref9",
+      "role": "cited",
+      "group": "data",
+      "label": "CARLA: An Open Urban Driving Simulator",
+      "title": "CARLA: An Open Urban Driving Simulator",
+      "authors": "Alexey Dosovitskiy et al",
+      "year": 2017,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Alexey Dosovitskiy et al. CARLA: An Open Urban Driving\nSimulator. In Conference on Robot Learning, pages 1–16,\n2017. 2, 3, 4"
+      }
+    },
+    {
+      "id": "p16-ref10",
+      "role": "cited",
+      "group": "data",
+      "label": "3DRealCar: An In-the-wild RGB-D Car Data",
+      "title": "3DRealCar: An In-the-wild RGB-D Car Dataset with 360-degree Views",
+      "authors": "Xiaobiao Du et al",
+      "year": 2025,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Xiaobiao Du et al. 3DRealCar: An In-the-wild RGB-D Car\nDataset with 360-degree Views. In Int. Conf. Comput. Vis.,\npages 26488–26498, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p16-ref11",
+      "role": "cited",
+      "group": "data",
+      "label": "DrivAerNet++: A Large-Scale Multimodal C",
+      "title": "DrivAerNet++: A Large-Scale Multimodal Car Dataset with Computational Fluid Dynamics Simulations and Deep Learning Benchmarks",
+      "authors": "Mohamed Elrefaie et al",
+      "year": 2024,
+      "venue": "Adv. Neural Inform. Process. Syst., 37:499–536",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Mohamed Elrefaie et al. DrivAerNet++: A Large-Scale Mul-\ntimodal Car Dataset with Computational Fluid Dynamics\nSimulations and Deep Learning Benchmarks. Adv. Neural\nInform. Process. Syst., 37:499–536, 2024. 3"
+      }
+    },
+    {
+      "id": "p16-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Unreal Engine 5",
+      "title": "Unreal Engine 5",
+      "authors": "Epic Games",
+      "year": 2022,
+      "venue": "https://www. unrealengine.com/en-US/unreal-engine-5",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Epic Games.\nUnreal Engine 5.\nhttps://www.\nunrealengine.com/en-US/unreal-engine-5,\n2022. 2, 4"
+      }
+    },
+    {
+      "id": "p16-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "D2NT: A High-Performing Depth-toNormal T",
+      "title": "D2NT: A High-Performing Depth-toNormal Translator",
+      "authors": "Yi Feng et al",
+      "year": 2023,
+      "venue": "In 2023 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Yi Feng et al.\nD2NT: A High-Performing Depth-to-\nNormal Translator. In 2023 IEEE International Conference\non Robotics and Automation (ICRA), pages 12360–12366,\n2023. 7"
+      }
+    },
+    {
+      "id": "p16-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "SCIPaD: Incorporating Spatial Clues into",
+      "title": "SCIPaD: Incorporating Spatial Clues into Unsupervised Pose-Depth Joint Learning",
+      "authors": "Yi Feng et al",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Yi Feng et al. SCIPaD: Incorporating Spatial Clues into Un-\nsupervised Pose-Depth Joint Learning. IEEE Transactions\non Intelligent Vehicles, 2024. 1"
+      }
+    },
+    {
+      "id": "p16-ref15",
+      "role": "cited",
+      "group": "foundation",
+      "label": "ViPOcc: Leveraging Visual Priors from Vi",
+      "title": "ViPOcc: Leveraging Visual Priors from Vision Foundation Models for Single-View 3D Occupancy Prediction",
+      "authors": "Yi Feng et al",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Yi Feng et al. ViPOcc: Leveraging Visual Priors from Vision\nFoundation Models for Single-View 3D Occupancy Predic-\ntion. In Proceedings of the AAAI Conference on Artificial\nIntelligence, pages 17165–17175, 2025. 1"
+      }
+    },
+    {
+      "id": "p16-ref16",
+      "role": "cited",
+      "group": "data",
+      "label": "Are We Ready for Autonomous Driving? The",
+      "title": "Are We Ready for Autonomous Driving? The KITTI Vision Benchmark Suite",
+      "authors": "Andreas Geiger et al",
+      "year": 2012,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Andreas Geiger et al. Are We Ready for Autonomous Driv-\ning? The KITTI Vision Benchmark Suite. In IEEE Conf.\nComput. Vis. Pattern Recog., pages 3354–3361, 2012. 3"
+      }
+    },
+    {
+      "id": "p16-ref17",
+      "role": "cited",
+      "group": "data",
+      "label": "Vision Meets Robotics: The KITTI Dataset",
+      "title": "Vision Meets Robotics: The KITTI Dataset",
+      "authors": "Andreas Geiger et al",
+      "year": 2013,
+      "venue": "International Journal of Robotics Research, 32(11): 1231–1237",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Andreas Geiger et al. Vision Meets Robotics: The KITTI\nDataset. International Journal of Robotics Research, 32(11):\n1231–1237, 2013. 3"
+      }
+    },
+    {
+      "id": "p16-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Waymax: An Accelerated, Data-Driven Simu",
+      "title": "Waymax: An Accelerated, Data-Driven Simulator for Large-Scale Autonomous Driving Research",
+      "authors": "Cole Gulino et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.08710",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Cole Gulino et al. Waymax: An Accelerated, Data-Driven\nSimulator for Large-Scale Autonomous Driving Research.\narXiv preprint arXiv:2310.08710, 2023. 2, 3"
+      }
+    },
+    {
+      "id": "p16-ref19",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Lotus: Diffusion-Based Visual Foundation",
+      "title": "Lotus: Diffusion-Based Visual Foundation Model for High-Quality Dense Prediction",
+      "authors": "Jing He et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.18124",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Jing He et al.\nLotus: Diffusion-Based Visual Foundation\nModel for High-Quality Dense Prediction. arXiv preprint\narXiv:2409.18124, 2024. 15, 16"
+      }
+    },
+    {
+      "id": "p16-ref20",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Metric3D v2: A Versatile Monocular Geome",
+      "title": "Metric3D v2: A Versatile Monocular Geometric Foundation Model for Zero-Shot Metric Depth and Surface Normal Estimation",
+      "authors": "Mu Hu et al",
+      "year": 2024,
+      "venue": "IEEE Trans. Pattern Anal. Mach. Intell",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Mu Hu et al. Metric3D v2: A Versatile Monocular Geomet-\nric Foundation Model for Zero-Shot Metric Depth and Sur-\nface Normal Estimation. IEEE Trans. Pattern Anal. Mach.\nIntell., 2024. 15, 16"
+      }
+    },
+    {
+      "id": "p16-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Tri-Perspective View for Vision-Based 3D",
+      "title": "Tri-Perspective View for Vision-Based 3D Semantic Occupancy Prediction",
+      "authors": "Yuanhui Huang et al",
+      "year": 2023,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Yuanhui Huang et al. Tri-Perspective View for Vision-Based\n3D Semantic Occupancy Prediction. In IEEE Conf. Comput.\nVis. Pattern Recog., pages 9223–9232, 2023. 2"
+      }
+    },
+    {
+      "id": "p16-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "GaussianFormer: Scene as Gaussians for V",
+      "title": "GaussianFormer: Scene as Gaussians for Vision-Based 3D Semantic Occupancy Prediction",
+      "authors": "Yuanhui Huang et al",
+      "year": 2024,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Yuanhui Huang et al. GaussianFormer: Scene as Gaussians\nfor Vision-Based 3D Semantic Occupancy Prediction.\nIn\nEur. Conf. Comput. Vis., pages 376–393, 2024. 8"
+      }
+    },
+    {
+      "id": "p16-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "GaussianFormer-2: Probabilistic Gaussian",
+      "title": "GaussianFormer-2: Probabilistic Gaussian Superposition for Efficient 3D Occupancy Prediction",
+      "authors": "Yuanhui Huang et al",
+      "year": 2025,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Yuanhui Huang et al. GaussianFormer-2: Probabilistic Gaus-\nsian Superposition for Efficient 3D Occupancy Prediction.\nIn IEEE Conf. Comput. Vis. Pattern Recog., pages 27477–\n27486, 2025. 8, 14, 15"
+      }
+    },
+    {
+      "id": "p16-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Symphonize 3D Semantic Scene Completion ",
+      "title": "Symphonize 3D Semantic Scene Completion with Contextual Instance Queries",
+      "authors": "Haoyi Jiang et al",
+      "year": 2024,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "Haoyi Jiang et al. Symphonize 3D Semantic Scene Comple-\ntion with Contextual Instance Queries. In IEEE Conf. Com-\nput. Vis. Pattern Recog., pages 20258–20267, 2024. 8, 14,"
+      }
+    },
+    {
+      "id": "p16-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Poisson Surface Reconstruction",
+      "title": "Poisson Surface Reconstruction",
+      "authors": "Michael Kazhdan et al",
+      "year": 2006,
+      "venue": "In Proceedings of the fourth Eurographics symposium on Geometry processing",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Michael Kazhdan et al. Poisson Surface Reconstruction. In\nProceedings of the fourth Eurographics symposium on Ge-\nometry processing, 2006. 2"
+      }
+    },
+    {
+      "id": "p16-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Repurposing Diffusion-Based Image Genera",
+      "title": "Repurposing Diffusion-Based Image Generators for Monocular Depth Estimation",
+      "authors": "Bingxin Ke et al",
+      "year": 2024,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Bingxin Ke et al. Repurposing Diffusion-Based Image Gen-\nerators for Monocular Depth Estimation.\nIn IEEE Conf.\nComput. Vis. Pattern Recog., pages 9492–9502, 2024. 15"
+      }
+    },
+    {
+      "id": "p16-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Panoptic Segmentation",
+      "title": "Panoptic Segmentation",
+      "authors": "Alexander Kirillov et al",
+      "year": 2019,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Alexander Kirillov et al. Panoptic Segmentation. In IEEE\nConf. Comput. Vis. Pattern Recog., pages 9404–9413, 2019.\n2, 8"
+      }
+    },
+    {
+      "id": "p16-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "UniScene: Unified Occupancy-centric Driv",
+      "title": "UniScene: Unified Occupancy-centric Driving Scene Generation",
+      "authors": "Bohan Li et al",
+      "year": 2025,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Bohan Li et al. UniScene: Unified Occupancy-centric Driv-\ning Scene Generation. In IEEE Conf. Comput. Vis. Pattern\nRecog., pages 11971–11981, 2025. 1"
+      }
+    },
+    {
+      "id": "p16-ref29",
+      "role": "cited",
+      "group": "tools",
+      "label": "VoxFormer: Sparse Voxel Transformer for ",
+      "title": "VoxFormer: Sparse Voxel Transformer for Camera-Based 3D Semantic Scene Completion",
+      "authors": "Yiming Li et al",
+      "year": 2023,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yiming Li et al. VoxFormer: Sparse Voxel Transformer for\nCamera-Based 3D Semantic Scene Completion.\nIn IEEE\nConf. Comput. Vis. Pattern Recog., pages 9087–9098, 2023."
+      }
+    },
+    {
+      "id": "p16-ref30",
+      "role": "cited",
+      "group": "data",
+      "label": "Sscbench: A Large-Scale 3D Semantic Scen",
+      "title": "Sscbench: A Large-Scale 3D Semantic Scene Completion Benchmark for Autonomous Driving",
+      "authors": "Yiming Li et al",
+      "year": 2024,
+      "venue": "In IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yiming Li et al.\nSscbench: A Large-Scale 3D Seman-\ntic Scene Completion Benchmark for Autonomous Driving.\nIn IEEE/RSJ International Conference on Intelligent Robots\nand Systems (IROS), pages 13333–13340, 2024. 2, 3, 5, 7, 8,\n12, 13"
+      }
+    },
+    {
+      "id": "p16-ref31",
+      "role": "cited",
+      "group": "data",
+      "label": "KITTI-360: A Novel Dataset and Benchmark",
+      "title": "KITTI-360: A Novel Dataset and Benchmarks for Urban Scene Understanding in 2D and 3D",
+      "authors": "Yiyi Liao et al",
+      "year": 2023,
+      "venue": "IEEE Trans. Pattern Anal. Mach. Intell., 45(3):3292–3310",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yiyi Liao et al. KITTI-360: A Novel Dataset and Bench-\nmarks for Urban Scene Understanding in 2D and 3D. IEEE\nTrans. Pattern Anal. Mach. Intell., 45(3):3292–3310, 2023.\n3, 5, 9"
+      }
+    },
+    {
+      "id": "p16-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sparse4D: Multi-view 3D Object Detection",
+      "title": "Sparse4D: Multi-view 3D Object Detection with Sparse Spatial-Temporal Fusion",
+      "authors": "Shaoyu Lin et al",
+      "year": 2024,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Shaoyu Lin et al. Sparse4D: Multi-view 3D Object Detection\nwith Sparse Spatial-Temporal Fusion. In Eur. Conf. Comput.\nVis., pages 87–104, 2024. 16"
+      }
+    },
+    {
+      "id": "p16-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fully Sparse 3D Occupancy Prediction",
+      "title": "Fully Sparse 3D Occupancy Prediction",
+      "authors": "Haisong Liu et al",
+      "year": 2024,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Haisong Liu et al. Fully Sparse 3D Occupancy Prediction.\nIn Eur. Conf. Comput. Vis., pages 54–71, 2024. 2, 8, 15"
+      }
+    },
+    {
+      "id": "p16-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "PETR: Position Embedding Transformation ",
+      "title": "PETR: Position Embedding Transformation for Multi-View 3D Object Detection",
+      "authors": "Yingfei Liu et al",
+      "year": 2022,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yingfei Liu et al. PETR: Position Embedding Transforma-\ntion for Multi-View 3D Object Detection. In Eur. Conf. Com-\nput. Vis., pages 531–548, 2022. 16"
+      }
+    },
+    {
+      "id": "p16-ref35",
+      "role": "cited",
+      "group": "tools",
+      "label": "COTR: Compact Occupancy TRansformer for ",
+      "title": "COTR: Compact Occupancy TRansformer for Vision-based 3D Occupancy Prediction",
+      "authors": "Qihang Ma et al",
+      "year": 2024,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Qihang Ma et al. COTR: Compact Occupancy TRansformer\nfor Vision-based 3D Occupancy Prediction. In IEEE Conf.\nComput. Vis. Pattern Recog., pages 19936–19945, 2024. 8"
+      }
+    },
+    {
+      "id": "p16-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mask-Based Panoptic LiDAR Segmentation f",
+      "title": "Mask-Based Panoptic LiDAR Segmentation for Autonomous Driving",
+      "authors": "Rodrigo Marcuzzi et al",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters, 8(2):1141–1148",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Rodrigo Marcuzzi et al. Mask-Based Panoptic LiDAR Seg-\nmentation for Autonomous Driving. IEEE Robotics and Au-\ntomation Letters, 8(2):1141–1148, 2023. 2"
+      }
+    },
+    {
+      "id": "p16-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Object Scene Flow for Autonomous Vehicle",
+      "title": "Object Scene Flow for Autonomous Vehicles",
+      "authors": "Moritz Menze and Andreas Geiger",
+      "year": 2015,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Moritz Menze and Andreas Geiger. Object Scene Flow for\nAutonomous Vehicles. In IEEE Conf. Comput. Vis. Pattern\nRecog., pages 3061–3070, 2015. 3"
+      }
+    },
+    {
+      "id": "p16-ref38",
+      "role": "cited",
+      "group": "data",
+      "label": "SemanticPOSS: A Point Cloud Dataset with",
+      "title": "SemanticPOSS: A Point Cloud Dataset with Large Quantity of Dynamic Instances",
+      "authors": "Yuying Pan et al",
+      "year": 2020,
+      "venue": "In IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yuying Pan et al. SemanticPOSS: A Point Cloud Dataset\nwith Large Quantity of Dynamic Instances. In IEEE Intelli-\ngent Vehicles Symposium (IV), pages 687–693, 2020. 3"
+      }
+    },
+    {
+      "id": "p16-ref39",
+      "role": "cited",
+      "group": "data",
+      "label": "SynthCity: A Large Scale Synthetic Point",
+      "title": "SynthCity: A Large Scale Synthetic Point Cloud Dataset for 3D Scene Understanding",
+      "authors": "Quang-Hieu Pham et al",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2010.00593",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Quang-Hieu Pham et al. SynthCity: A Large Scale Synthetic\nPoint Cloud Dataset for 3D Scene Understanding.\narXiv\npreprint arXiv:2010.00593, 2020. 3"
+      }
+    },
+    {
+      "id": "p16-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "UniDepthV2: Universal Monocular Metric D",
+      "title": "UniDepthV2: Universal Monocular Metric Depth Estimation Made Simpler",
+      "authors": "Luigi Piccinelli et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.20110",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Luigi Piccinelli et al.\nUniDepthV2: Universal Monocu-\nlar Metric Depth Estimation Made Simpler. arXiv preprint\narXiv:2502.20110, 2025. 15, 16"
+      }
+    },
+    {
+      "id": "p16-ref41",
+      "role": "cited",
+      "group": "tools",
+      "label": "Vision Transformers for Dense Prediction",
+      "title": "Vision Transformers for Dense Prediction",
+      "authors": "Ren´e Ranftl et al",
+      "year": 2021,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Ren´e Ranftl et al. Vision Transformers for Dense Prediction.\nIn Int. Conf. Comput. Vis., pages 12179–12188, 2021. 15"
+      }
+    },
+    {
+      "id": "p16-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "LGSVL Simulator: A High Fidelity Simulat",
+      "title": "LGSVL Simulator: A High Fidelity Simulator for Autonomous Driving",
+      "authors": "Guodong Rong et al",
+      "year": 2020,
+      "venue": "In IEEE Intelligent Transportation Systems Conference (ITSC)",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Guodong Rong et al. LGSVL Simulator: A High Fidelity\nSimulator for Autonomous Driving.\nIn IEEE Intelligent\nTransportation Systems Conference (ITSC), pages 1–6, 2020."
+      }
+    },
+    {
+      "id": "p16-ref43",
+      "role": "cited",
+      "group": "methods",
+      "label": "BuildingNet: Learning to Label 3D Buildi",
+      "title": "BuildingNet: Learning to Label 3D Buildings",
+      "authors": "Pratheba Selvaraju et al",
+      "year": 2021,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Pratheba Selvaraju et al. BuildingNet: Learning to Label 3D\nBuildings. In Int. Conf. Comput. Vis., pages 10397–10407,\n2021. 2, 3, 4"
+      }
+    },
+    {
+      "id": "p16-ref44",
+      "role": "cited",
+      "group": "methods",
+      "label": "Collaborative Hallucination for Full-Fra",
+      "title": "Collaborative Hallucination for Full-Frame 3D Occupancy Forecasting",
+      "authors": "Zeyu Song et al",
+      "year": 2024,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Zeyu Song et al. Collaborative Hallucination for Full-Frame\n3D Occupancy Forecasting. In IEEE Conf. Comput. Vis. Pat-\ntern Recog., 2024. 2, 3, 5"
+      }
+    },
+    {
+      "id": "p16-ref45",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in Perception for Autonomous",
+      "title": "Scalability in Perception for Autonomous Driving: Waymo Open Dataset",
+      "authors": "Pei Sun et al",
+      "year": 2020,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Pei Sun et al. Scalability in Perception for Autonomous Driv-\ning: Waymo Open Dataset. In IEEE Conf. Comput. Vis. Pat-\ntern Recog., pages 2446–2454, 2020. 3"
+      }
+    },
+    {
+      "id": "p16-ref46",
+      "role": "cited",
+      "group": "data",
+      "label": "Occ3D: A Large-Scale 3D Occupancy Predic",
+      "title": "Occ3D: A Large-Scale 3D Occupancy Prediction Benchmark for Autonomous Driving",
+      "authors": "Xiaoyu Tian et al",
+      "year": 2023,
+      "venue": "In Adv. Neural Inform. Process. Syst",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Xiaoyu Tian et al. Occ3D: A Large-Scale 3D Occupancy\nPrediction Benchmark for Autonomous Driving.\nIn Adv.\nNeural Inform. Process. Syst., pages 64318–64330, 2023. 2,\n3, 5, 7, 12, 13"
+      }
+    },
+    {
+      "id": "p16-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "OPUS: Occupancy Prediction Using a Spars",
+      "title": "OPUS: Occupancy Prediction Using a Sparse Set",
+      "authors": "Jiabao Wang et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.09350",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Jiabao Wang et al. OPUS: Occupancy Prediction Using a\nSparse Set. arXiv preprint arXiv:2409.09350, 2024. 8, 15"
+      }
+    },
+    {
+      "id": "p16-ref48",
+      "role": "cited",
+      "group": "data",
+      "label": "OpenOccupancy: A Large Scale Benchmark f",
+      "title": "OpenOccupancy: A Large Scale Benchmark for Surrounding Semantic Occupancy Perception",
+      "authors": "Xiaofeng Wang et al",
+      "year": 2023,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Xiaofeng Wang et al.\nOpenOccupancy: A Large Scale\nBenchmark for Surrounding Semantic Occupancy Percep-\ntion. In Int. Conf. Comput. Vis., pages 17850–17859, 2023."
+      }
+    },
+    {
+      "id": "p16-ref49",
+      "role": "cited",
+      "group": "methods",
+      "label": "DETR3D: 3D Object Detection from Multivi",
+      "title": "DETR3D: 3D Object Detection from Multiview Images via 3D-to-2D Queries",
+      "authors": "Yue Wang et al",
+      "year": 2021,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [49]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yue Wang et al. DETR3D: 3D Object Detection from Multi-\nview Images via 3D-to-2D Queries. In Conference on Robot\nLearning, pages 180–191, 2021. 16"
+      }
+    },
+    {
+      "id": "p16-ref50",
+      "role": "cited",
+      "group": "methods",
+      "label": "PanoOcc: Unified Occupancy Representatio",
+      "title": "PanoOcc: Unified Occupancy Representation for Camera-Based 3D Panoptic Segmentation",
+      "authors": "Yuqi Wang et al",
+      "year": 2024,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [50]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yuqi Wang et al. PanoOcc: Unified Occupancy Representa-\ntion for Camera-Based 3D Panoptic Segmentation. In IEEE\nConf. Comput. Vis. Pattern Recog., pages 17158–17168,\n2024. 2, 8"
+      }
+    },
+    {
+      "id": "p16-ref51",
+      "role": "cited",
+      "group": "methods",
+      "label": "SurroundOcc: Multi-Camera 3D Occupancy P",
+      "title": "SurroundOcc: Multi-Camera 3D Occupancy Prediction for Autonomous Driving",
+      "authors": "Yi Wei et al",
+      "year": 2023,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [51]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yi Wei et al. SurroundOcc: Multi-Camera 3D Occupancy\nPrediction for Autonomous Driving. In Int. Conf. Comput.\nVis., pages 21729–21740, 2023. 2, 3, 5, 7, 8"
+      }
+    },
+    {
+      "id": "p16-ref52",
+      "role": "cited",
+      "group": "methods",
+      "label": "MotionSC: Data Set and Network for Real-",
+      "title": "MotionSC: Data Set and Network for Real-Time Semantic Mapping in Dynamic Environments",
+      "authors": "Joey Wilson et al",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters, 7(3):8439–8446",
+      "noteZh": "原论文参考文献 [52]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Joey Wilson et al.\nMotionSC: Data Set and Network for\nReal-Time Semantic Mapping in Dynamic Environments.\nIEEE Robotics and Automation Letters, 7(3):8439–8446,\n2022. 2, 3, 5, 7, 8, 12, 13"
+      }
+    },
+    {
+      "id": "p16-ref53",
+      "role": "cited",
+      "group": "data",
+      "label": "OmniObject3D: Large-Vocabulary 3D Object",
+      "title": "OmniObject3D: Large-Vocabulary 3D Object Dataset for Realistic Perception, Reconstruction and Generation",
+      "authors": "Tong Wu et al",
+      "year": 2023,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [53]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Tong Wu et al. OmniObject3D: Large-Vocabulary 3D Object\nDataset for Realistic Perception, Reconstruction and Gener-\nation.\nIn IEEE Conf. Comput. Vis. Pattern Recog., pages\n803–814, 2023. 2, 3"
+      }
+    },
+    {
+      "id": "p16-ref54",
+      "role": "cited",
+      "group": "methods",
+      "label": "Depth Anything v2",
+      "title": "Depth Anything v2",
+      "authors": "Lihe Yang et al",
+      "year": 2024,
+      "venue": "Adv. Neural Inform. Process. Syst., 37:21875–21911",
+      "noteZh": "原论文参考文献 [54]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Lihe Yang et al. Depth Anything v2. Adv. Neural Inform.\nProcess. Syst., 37:21875–21911, 2024. 15"
+      }
+    },
+    {
+      "id": "p16-ref55",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning To Recover 3D Scene Shape From ",
+      "title": "Learning To Recover 3D Scene Shape From a Single Image",
+      "authors": "Wei Yin et al",
+      "year": 2021,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [55]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Wei Yin et al. Learning To Recover 3D Scene Shape From\na Single Image. In IEEE Conf. Comput. Vis. Pattern Recog.,\npages 204–213, 2021. 15"
+      }
+    },
+    {
+      "id": "p16-ref56",
+      "role": "cited",
+      "group": "tools",
+      "label": "Context and Geometry Aware Voxel Transfo",
+      "title": "Context and Geometry Aware Voxel Transformer for Semantic Scene Completion",
+      "authors": "Zhu Yu et al",
+      "year": 2024,
+      "venue": "Adv. Neural Inform. Process. Syst., 37:1531–1555",
+      "noteZh": "原论文参考文献 [56]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Zhu Yu et al. Context and Geometry Aware Voxel Trans-\nformer for Semantic Scene Completion. Adv. Neural Inform.\nProcess. Syst., 37:1531–1555, 2024. 8"
+      }
+    },
+    {
+      "id": "p16-ref57",
+      "role": "cited",
+      "group": "methods",
+      "label": "Panoptic-FlashOcc: An Efficient Baseline",
+      "title": "Panoptic-FlashOcc: An Efficient Baseline to Marry Semantic Occupancy with Panoptic via Instance Center",
+      "authors": "Zichen Yu et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.10527",
+      "noteZh": "原论文参考文献 [57]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Zichen Yu et al. Panoptic-FlashOcc: An Efficient Baseline to\nMarry Semantic Occupancy with Panoptic via Instance Cen-\nter. arXiv preprint arXiv:2406.10527, 2024. 2, 8"
+      }
+    },
+    {
+      "id": "p16-ref58",
+      "role": "cited",
+      "group": "methods",
+      "label": "VisionPAD: A Vision-Centric Pretraining ",
+      "title": "VisionPAD: A Vision-Centric Pretraining Paradigm for Autonomous Driving",
+      "authors": "Haiming Zhang et al",
+      "year": 2025,
+      "venue": "In IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "原论文参考文献 [58]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Haiming Zhang et al.\nVisionPAD: A Vision-Centric Pre-\ntraining Paradigm for Autonomous Driving. In IEEE Conf.\nComput. Vis. Pattern Recog., pages 3004–3012, 2025. 1"
+      }
+    },
+    {
+      "id": "p16-ref59",
+      "role": "cited",
+      "group": "methods",
+      "label": "DCPI-Depth: Explicitly Infusing Dense Co",
+      "title": "DCPI-Depth: Explicitly Infusing Dense Correspondence Prior to Unsupervised Monocular Depth Estimation",
+      "authors": "Mengtan Zhang et al",
+      "year": 2025,
+      "venue": "IEEE Transactions on Image Processing, 34:4258–4272",
+      "noteZh": "原论文参考文献 [59]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Mengtan Zhang et al.\nDCPI-Depth: Explicitly Infusing\nDense Correspondence Prior to Unsupervised Monocular\nDepth Estimation. IEEE Transactions on Image Processing,\n34:4258–4272, 2025. 1"
+      }
+    },
+    {
+      "id": "p16-ref60",
+      "role": "cited",
+      "group": "tools",
+      "label": "OccFormer: Dual-path Transformer for Vis",
+      "title": "OccFormer: Dual-path Transformer for Vision-based 3D Semantic Occupancy Prediction",
+      "authors": "Yunpeng Zhang et al",
+      "year": 2023,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [60]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "Yunpeng Zhang et al. OccFormer: Dual-path Transformer\nfor Vision-based 3D Semantic Occupancy Prediction. In Int.\nConf. Comput. Vis., pages 9433–9443, 2023. 8"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入60/60条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 60,
+    "includedReferences": 60
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

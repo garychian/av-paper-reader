@@ -1,0 +1,751 @@
+{
+  "paperId": "p20",
+  "title": "Diffusion Forcing Planner: History-Annealed Planning with Time-Dependent Guidance for Autonomous Driving",
+  "titleZh": "Diffusion Forcing Planner：历史退火与时变引导的自动驾驶规划",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p20",
+      "role": "center",
+      "label": "Diffusion Forcing Planner",
+      "title": "Diffusion Forcing Planner: History-Annealed Planning with Time-Dependent Guidance for Autonomous Driving",
+      "authors": "Zehan Zhang, Yaoyi Li, Neng Zhang, Jia Cai",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p20",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Diffusion Forcing Planner: History-Annealed Planning with Time-Dependent\nGuidance for Autonomous Driving\nZehan Zhang1,3*†\nYaoyi Li2‡\nNeng Zhang2*\nJia Cai2\n1University of Science and Technology of China\n2Yinwang Intelligent Technology Co., Ltd\n3Hefei Institutes of Physical Science, Chinese Academy of Sciences\nzhzhang@mail.ustc.edu.cn\nzhangneng3@huawei.com\n{liyaoyi,caijia}@yinwang.com\nAbstract\nLearning-based motion planners, despite recent progress,\noften suffer from temporal inconsistency. Small perturba-\ntions across frames can accumulate into unstable trajecto-\nries, degrading comfort and safety in closed-loop driving.\nSeveral methods attempt to inject history as a static condi-\ntioning signal to stabilize outputs, only to induce the plan-\nner to copy historical patterns instead of adapting to en-\nvironment contexts. To address this limitation, we propose\nDiffusion Forcing Planner (DFP), a diffusion-based plan-\nning framework driven by history-guided control. Specifi-\ncally, DFP decomposes the full trajectory into history, cur-\nrent and future segments, and assign independent noise lev-\nels to each segment. The model jointly denoises the his-\ntorical and the future segments, enforcing a heterogeneous\njoint diffusion process. At inference, classifier-free guid-\nance (CFG) is applied to steer future sampling using an-\nnealed history in a controllable manner. Closed-loop eval-\nuation and comprehensive ablations on nuPlan show that\nDFP achieves competitive performance while producing\ncontinuous, stable, and controllable motion plans in com-\nplex driving scenarios.\n1. Introduction\nDiffusion models[17] have recently shown strong promise\nfor autonomous driving thanks to their ability to represent\nmulti-modal distributions and generate high-quality long-\nhorizon outputs.\nThey are naturally suited to planning\ntasks that require multi-modal trajectory outputs and long-\n*Equal contribution.\n†Work done during an internship at Yinwang Intelligent Technology\nCo., Ltd.\n‡Corresponding author.\nhorizon action generation[3, 12]. Recent work[3, 4, 27, 37,\n39] has integrated diffusion models into end-to-end (E2E)\npipelines and vision–language–action (VLA) frameworks\nto improve the human-like driving behavior of autonomous\nsystems.\nDespite the advantages, diffusion-based policies trained\nvia imitation learning remain sensitive to noise in demon-\nstrations and scene contexts[30]. Even in seemingly similar\nenvironments, the policy can drift substantially in response\nto small perturbations in the scene contexts, leading to no-\nticeable frame-to-frame instability in trajectories[5]. As a\nresult, improving the temporal consistency and robustness\nof planned trajectories has become a key open challenge.\nTo address this challenge, we leverage the historical tra-\njectory to guide the generation of future plans, thereby\nimproving frame-to-frame consistency. From a decision-\nmodeling perspective, motion planning is inherently non-\nMarkovian: a reasonable action depends not only on the\ncurrent observation, but also on past observations and\nactions[36].\nHowever, in complex traffic scenes, if his-\ntory is treated as a static condition on equal footing with\nthe environment, the model often tends to replicate histor-\nical patterns rather than adjust future decisions in response\nto environment changes[9, 11, 15, 26]. This motivates a\nparadigm in which history is used in a controllable way:\nit should neither be ignored nor imposed as an uncondi-\ntional hard constraint. We draw inspiration from Diffusion\nForcing Transformer (DFoT) in video diffusion[32], which\nuses a noising-as-masking mechanism to selectively expose\nand anneal historical segments, thereby balancing genera-\ntion quality and stability.\nBuilding on this insight, we propose Diffusion Forc-\ning Planner (DFP), a history-guided, chunkwise diffusion\nframework for planning. The core idea is to partition the\nfull trajectory into history, current, and future chunks, and to\nThis CVPR paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n39796\n"
+      }
+    },
+    {
+      "id": "p20-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "Is conditional generative modeling all y",
+      "title": "Is conditional generative modeling all you need for decision making",
+      "authors": "Anurag Ajay, Yilun Du, Abhi Gupta, Joshua B. Tenenbaum, Tommi S. Jaakkola, and Pulkit Agrawal",
+      "year": 2023,
+      "venue": "In The Eleventh International Conference on Learning Representations",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Anurag Ajay, Yilun Du, Abhi Gupta, Joshua B. Tenenbaum,\nTommi S. Jaakkola, and Pulkit Agrawal. Is conditional gen-\nerative modeling all you need for decision making? In The\nEleventh International Conference on Learning Representa-\ntions, 2023. 2"
+      }
+    },
+    {
+      "id": "p20-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Chauffeurnet: Learning to drive by imita",
+      "title": "Chauffeurnet: Learning to drive by imitating the best and synthesizing the worst",
+      "authors": "Mayank Bansal, Alex Krizhevsky, and Abhijit Ogale",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1812.03079",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Mayank Bansal, Alex Krizhevsky, and Abhijit Ogale. Chauf-\nfeurnet: Learning to drive by imitating the best and synthe-\nsizing the worst. arXiv preprint arXiv:1812.03079, 2018. 2"
+      }
+    },
+    {
+      "id": "p20-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "π0: A vision-languageaction flow model f",
+      "title": "π0: A vision-languageaction flow model for general robot control",
+      "authors": "Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom, Karol Hausman, Brian Ichter, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.24164",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8,
+          9
+        ],
+        "reference": "Kevin Black, Noah Brown, Danny Driess, Adnan Esmail,\nMichael Equi, Chelsea Finn, Niccolo Fusai, Lachy Groom,\nKarol Hausman, Brian Ichter, et al. π0: A vision-language-\naction flow model for general robot control. arXiv preprint\narXiv:2410.24164, 2024. 1"
+      }
+    },
+    {
+      "id": "p20-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "π0: A vision-language-action model with ",
+      "title": "π0: A vision-language-action model with open-world generalization",
+      "authors": "Kevin Black, Noah Brown, James Darpinian, Karan Dhabalia, Danny Driess, Adnan Esmail, Michael Robert Equi, Chelsea Finn, Niccolo Fusai, Manuel Y Galliker, et al",
+      "year": 2025,
+      "venue": "In 9th Annual Conference on Robot Learning, 2025",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kevin Black, Noah Brown, James Darpinian, Karan Dha-\nbalia, Danny Driess, Adnan Esmail, Michael Robert Equi,\nChelsea Finn, Niccolo Fusai, Manuel Y Galliker, et al. π0: A\nvision-language-action model with open-world generaliza-\ntion. In 9th Annual Conference on Robot Learning, 2025."
+      }
+    },
+    {
+      "id": "p20-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Realtime execution of action chunking fl",
+      "title": "Realtime execution of action chunking flow policies",
+      "authors": "Kevin Black, Manuel Y Galliker, and Sergey Levine",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.07339",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kevin Black, Manuel Y Galliker, and Sergey Levine. Real-\ntime execution of action chunking flow policies.\narXiv\npreprint arXiv:2506.07339, 2025. 1, 2"
+      }
+    },
+    {
+      "id": "p20-ref6",
+      "role": "cited",
+      "group": "data",
+      "label": "nuplan: A closed-loop ml-based planning ",
+      "title": "nuplan: A closed-loop ml-based planning benchmark for autonomous vehicles",
+      "authors": "Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit Fong, Eric Wolff, Alex Lang, Luke Fletcher, Oscar Beijbom, and Sammy Omari",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.11810",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit\nFong, Eric Wolff, Alex Lang, Luke Fletcher, Oscar Beijbom,\nand Sammy Omari. nuplan: A closed-loop ml-based plan-\nning benchmark for autonomous vehicles.\narXiv preprint\narXiv:2106.11810, 2021. 2"
+      }
+    },
+    {
+      "id": "p20-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end autonomous driving: Challenge",
+      "title": "End-to-end autonomous driving: Challenges and frontiers",
+      "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, and Hongyang Li",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, An-\ndreas Geiger, and Hongyang Li.\nEnd-to-end autonomous\ndriving: Challenges and frontiers. IEEE Transactions on Pat-\ntern Analysis and Machine Intelligence, 2024. 2"
+      }
+    },
+    {
+      "id": "p20-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vadv2: End-to-end vectorized autonomous ",
+      "title": "Vadv2: End-to-end vectorized autonomous driving via probabilistic planning",
+      "authors": "Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing Xu, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.13243",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing\nXu, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang\nWang. Vadv2: End-to-end vectorized autonomous driving\nvia probabilistic planning. arXiv preprint arXiv:2402.13243,\n2024. 2"
+      }
+    },
+    {
+      "id": "p20-ref9",
+      "role": "cited",
+      "group": "tools",
+      "label": "Drivinggpt: Unifying driving world model",
+      "title": "Drivinggpt: Unifying driving world modeling and planning with multi-modal autoregressive transformers",
+      "authors": "Yuntao Chen, Yuqi Wang, and Zhaoxiang Zhang",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuntao Chen, Yuqi Wang, and Zhaoxiang Zhang. Driving-\ngpt: Unifying driving world modeling and planning with\nmulti-modal autoregressive transformers. In Proceedings of\nthe IEEE/CVF International Conference on Computer Vi-\nsion, pages 26890–26900, 2025. 1"
+      }
+    },
+    {
+      "id": "p20-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Pluto: Pushing the limit of imitation le",
+      "title": "Pluto: Pushing the limit of imitation learning-based planning for autonomous driving",
+      "authors": "Jie Cheng, Yingbing Chen, and Qifeng Chen",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.14327",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jie Cheng, Yingbing Chen, and Qifeng Chen. Pluto: Push-\ning the limit of imitation learning-based planning for au-\ntonomous driving. arXiv preprint arXiv:2404.14327, 2024.\n2, 5"
+      }
+    },
+    {
+      "id": "p20-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rethinking imitation-based planners for ",
+      "title": "Rethinking imitation-based planners for autonomous driving",
+      "authors": "Jie Cheng, Yingbing Chen, Xiaodong Mei, Bowen Yang, Bo Li, and Ming Liu",
+      "year": 2024,
+      "venue": "In 2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jie Cheng, Yingbing Chen, Xiaodong Mei, Bowen Yang, Bo\nLi, and Ming Liu. Rethinking imitation-based planners for\nautonomous driving. In 2024 IEEE International Conference\non Robotics and Automation (ICRA), pages 14123–14130.\nIEEE, 2024. 1, 2, 5"
+      }
+    },
+    {
+      "id": "p20-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusion policy: Visuomotor policy lear",
+      "title": "Diffusion policy: Visuomotor policy learning via action diffusion",
+      "authors": "Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin Burchfiel, Russ Tedrake, and Shuran Song",
+      "year": 2025,
+      "venue": "The International Journal of Robotics Research, 44 (10-11):1684–1704",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun\nDu, Benjamin Burchfiel, Russ Tedrake, and Shuran Song.\nDiffusion policy: Visuomotor policy learning via action dif-\nfusion. The International Journal of Robotics Research, 44\n(10-11):1684–1704, 2025. 1, 2"
+      }
+    },
+    {
+      "id": "p20-ref13",
+      "role": "cited",
+      "group": "tools",
+      "label": "Transfuser: Imitation with transformer-b",
+      "title": "Transfuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, and Andreas Geiger",
+      "year": 2022,
+      "venue": "IEEE transactions on pattern analysis and machine intelligence, 45(11):12878–12895",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu,\nKatrin Renz, and Andreas Geiger.\nTransfuser: Imitation\nwith transformer-based sensor fusion for autonomous driv-\ning. IEEE transactions on pattern analysis and machine in-\ntelligence, 45(11):12878–12895, 2022. 2"
+      }
+    },
+    {
+      "id": "p20-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Parting with misconceptions about learni",
+      "title": "Parting with misconceptions about learningbased vehicle motion planning",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and Kashyap Chitta",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and\nKashyap Chitta. Parting with misconceptions about learning-\nbased vehicle motion planning.\nIn Conference on Robot\nLearning, pages 1268–1281. PMLR, 2023. 5"
+      }
+    },
+    {
+      "id": "p20-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Causal confusion in imitation learning",
+      "title": "Causal confusion in imitation learning",
+      "authors": "Pim De Haan, Dinesh Jayaraman, and Sergey Levine",
+      "year": 2019,
+      "venue": "Advances in neural information processing systems",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Pim De Haan, Dinesh Jayaraman, and Sergey Levine. Causal\nconfusion in imitation learning. Advances in neural informa-\ntion processing systems, 32, 2019. 1, 2"
+      }
+    },
+    {
+      "id": "p20-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Classifier-free diffusion guidance",
+      "title": "Classifier-free diffusion guidance",
+      "authors": "Jonathan Ho and Tim Salimans",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2207.12598",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jonathan Ho and Tim Salimans.\nClassifier-free diffusion\nguidance. arXiv preprint arXiv:2207.12598, 2022. 2"
+      }
+    },
+    {
+      "id": "p20-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Denoising diffusion probabilistic models",
+      "title": "Denoising diffusion probabilistic models",
+      "authors": "Jonathan Ho, Ajay Jain, and Pieter Abbeel",
+      "year": 2020,
+      "venue": "Advances in neural information processing systems, 33:6840–6851",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising dif-\nfusion probabilistic models. Advances in neural information\nprocessing systems, 33:6840–6851, 2020. 1, 2"
+      }
+    },
+    {
+      "id": "p20-ref18",
+      "role": "cited",
+      "group": "tools",
+      "label": "Gameformer: Game-theoretic modeling and ",
+      "title": "Gameformer: Game-theoretic modeling and learning of transformer-based interactive prediction and planning for autonomous driving",
+      "authors": "Zhiyu Huang, Haochen Liu, and Chen Lv",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiyu Huang, Haochen Liu, and Chen Lv.\nGameformer:\nGame-theoretic modeling and learning of transformer-based\ninteractive prediction and planning for autonomous driving.\nIn Proceedings of the IEEE/CVF International Conference\non Computer Vision, pages 3903–3913, 2023. 2, 5"
+      }
+    },
+    {
+      "id": "p20-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Emma: End-to-end multimodal model for au",
+      "title": "Emma: End-to-end multimodal model for autonomous driving",
+      "authors": "Jyh-Jing Hwang, Runsheng Xu, Hubert Lin, Wei-Chih Hung, Jingwei Ji, Kristy Choi, Di Huang, Tong He, Paul Covington, Benjamin Sapp, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.23262",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jyh-Jing Hwang, Runsheng Xu, Hubert Lin, Wei-Chih Hung,\nJingwei Ji, Kristy Choi, Di Huang, Tong He, Paul Covington,\nBenjamin Sapp, et al. Emma: End-to-end multimodal model\nfor autonomous driving. arXiv preprint arXiv:2410.23262,\n2024. 2"
+      }
+    },
+    {
+      "id": "p20-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Planning with diffusion for flexible beh",
+      "title": "Planning with diffusion for flexible behavior synthesis",
+      "authors": "Michael Janner, Yilun Du, Joshua B. Tenenbaum, and Sergey Levine",
+      "year": 2022,
+      "venue": "In International Conference on Machine Learning, 2022",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Michael Janner, Yilun Du, Joshua B. Tenenbaum, and Sergey\nLevine. Planning with diffusion for flexible behavior synthe-\nsis. In International Conference on Machine Learning, 2022."
+      }
+    },
+    {
+      "id": "p20-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vad: Vectorized scene representation for",
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie\nChen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,\nand Xinggang Wang.\nVad: Vectorized scene representa-\ntion for efficient autonomous driving. In Proceedings of the\nIEEE/CVF International Conference on Computer Vision,\npages 8340–8350, 2023. 2"
+      }
+    },
+    {
+      "id": "p20-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Streaming flow policy: Simplifying diffu",
+      "title": "Streaming flow policy: Simplifying diffusion/flow-matching policies by treating action trajectories as flow trajectories",
+      "authors": "Sunshine Jiang, Xiaolin Fang, Nicholas Roy, Tom´as LozanoP´erez, Leslie Pack Kaelbling, and Siddharth Ancha",
+      "year": 2025,
+      "venue": "In 9th Annual Conference on Robot Learning, CoRL 2025, Seoul, Korea",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sunshine Jiang, Xiaolin Fang, Nicholas Roy, Tom´as Lozano-\nP´erez, Leslie Pack Kaelbling, and Siddharth Ancha. Stream-\ning flow policy: Simplifying diffusion/flow-matching poli-\ncies by treating action trajectories as flow trajectories. In 9th\nAnnual Conference on Robot Learning, CoRL 2025, Seoul,\nKorea, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p20-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning to drive in a day",
+      "title": "Learning to drive in a day",
+      "authors": "Alex Kendall, Jeffrey Hawke, David Janz, Przemyslaw Mazur, Daniele Reda, John-Mark Allen, Vinh-Dieu Lam, Alex Bewley, and Amar Shah",
+      "year": 2019,
+      "venue": "In 2019 international conference on robotics and automation (ICRA)",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alex Kendall, Jeffrey Hawke, David Janz, Przemyslaw\nMazur, Daniele Reda, John-Mark Allen, Vinh-Dieu Lam,\nAlex Bewley, and Amar Shah. Learning to drive in a day.\nIn 2019 international conference on robotics and automation\n(ICRA), pages 8248–8254. IEEE, 2019. 2"
+      }
+    },
+    {
+      "id": "p20-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Traffic flow dynamics: data, models and ",
+      "title": "Traffic flow dynamics: data, models and simulation",
+      "authors": "Arne Kesting and Martin Treiber",
+      "year": 2013,
+      "venue": "No. Book, Whole)(Springer Berlin Heidelberg, Berlin, Heidelberg",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Arne Kesting and Martin Treiber.\nTraffic flow dynamics:\ndata, models and simulation.\nNo. Book, Whole)(Springer\nBerlin Heidelberg, Berlin, Heidelberg, 2013. 5"
+      }
+    },
+    {
+      "id": "p20-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hydra-mdp: End-to-end multimodal plannin",
+      "title": "Hydra-mdp: End-to-end multimodal planning with multitarget hydra-distillation",
+      "authors": "Zhenxin Li, Kailin Li, Shihao Wang, Shiyi Lan, Zhiding Yu, Yishen Ji, Zhiqi Li, Ziyue Zhu, Jan Kautz, Zuxuan Wu, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.06978",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhenxin Li, Kailin Li, Shihao Wang, Shiyi Lan, Zhiding Yu,\nYishen Ji, Zhiqi Li, Ziyue Zhu, Jan Kautz, Zuxuan Wu, et al.\nHydra-mdp: End-to-end multimodal planning with multi-\ntarget hydra-distillation. arXiv preprint arXiv:2406.06978,\n2024. 2"
+      }
+    },
+    {
+      "id": "p20-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Is ego status all you need for openloop ",
+      "title": "Is ego status all you need for openloop end-to-end autonomous driving",
+      "authors": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M Alvarez",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong\nLu, and Jose M Alvarez. Is ego status all you need for open-\nloop end-to-end autonomous driving?\nIn Proceedings of\nthe IEEE/CVF Conference on Computer Vision and Pattern\nRecognition, pages 14864–14873, 2024. 1, 2"
+      }
+    },
+    {
+      "id": "p20-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusiondrive: Truncated diffusion mode",
+      "title": "Diffusiondrive: Truncated diffusion model for end-to-end autonomous driving",
+      "authors": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng Wang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang, Qian Zhang, and Xinggang Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.15139",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng\nWang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang,\nQian Zhang, and Xinggang Wang. Diffusiondrive: Truncated\ndiffusion model for end-to-end autonomous driving. arXiv\npreprint arXiv:2411.15139, 2024. 1, 2"
+      }
+    },
+    {
+      "id": "p20-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Bidirectional decoding: Improving action",
+      "title": "Bidirectional decoding: Improving action chunking via guided test-time sampling",
+      "authors": "Yuejiang Liu, Jubayer Ibn Hamid, Annie Xie, Yoonho Lee, Max Du, and Chelsea Finn",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuejiang Liu, Jubayer Ibn Hamid, Annie Xie, Yoonho Lee,\nMax Du, and Chelsea Finn. Bidirectional decoding: Improv-\ning action chunking via guided test-time sampling. In The\nThirteenth International Conference on Learning Represen-\ntations, 2025. 2, 3"
+      }
+    },
+    {
+      "id": "p20-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dpm-solver: A fast ode solver for diffus",
+      "title": "Dpm-solver: A fast ode solver for diffusion probabilistic model sampling in around 10 steps",
+      "authors": "Cheng Lu, Yuhao Zhou, Fan Bao, Jianfei Chen, Chongxuan Li, and Jun Zhu",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:5775–",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Cheng Lu, Yuhao Zhou, Fan Bao, Jianfei Chen, Chongxuan\nLi, and Jun Zhu. Dpm-solver: A fast ode solver for diffu-\nsion probabilistic model sampling in around 10 steps. Ad-\nvances in neural information processing systems, 35:5775–\n5787, 2022. 6"
+      }
+    },
+    {
+      "id": "p20-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "What matters in learning from offline hu",
+      "title": "What matters in learning from offline human demonstrations for robot manipulation",
+      "authors": "Ajay Mandlekar, Danfei Xu, Josiah Wong, Soroush Nasiriany, Chen Wang, Rohun Kulkarni, Li Fei-Fei, Silvio Savarese, Yuke Zhu, and Roberto Mart´ın-Mart´ın",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2108.03298",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ajay Mandlekar, Danfei Xu, Josiah Wong, Soroush Nasiri-\nany, Chen Wang, Rohun Kulkarni, Li Fei-Fei, Silvio\nSavarese, Yuke Zhu, and Roberto Mart´ın-Mart´ın. What mat-\nters in learning from offline human demonstrations for robot\nmanipulation. arXiv preprint arXiv:2108.03298, 2021. 1"
+      }
+    },
+    {
+      "id": "p20-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Urban driver: Learning to drive from rea",
+      "title": "Urban driver: Learning to drive from real-world demonstrations using policy gradients",
+      "authors": "Oliver Scheel, Luca Bergamini, Maciej Wolczyk, Bła˙zej Osi´nski, and Peter Ondruska",
+      "year": 2022,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Oliver Scheel, Luca Bergamini, Maciej Wolczyk, Bła˙zej\nOsi´nski, and Peter Ondruska.\nUrban driver: Learning to\ndrive from real-world demonstrations using policy gradients.\nIn Conference on Robot Learning, pages 718–728. PMLR,\n2022. 5"
+      }
+    },
+    {
+      "id": "p20-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "History-guided video diffusion",
+      "title": "History-guided video diffusion",
+      "authors": "Kiwhan Song, Boyuan Chen, Max Simchowitz, Yilun Du, Russ Tedrake, and Vincent Sitzmann",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.06764",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kiwhan Song, Boyuan Chen, Max Simchowitz, Yilun Du,\nRuss Tedrake, and Vincent Sitzmann. History-guided video\ndiffusion. arXiv preprint arXiv:2502.06764, 2025. 1, 2"
+      }
+    },
+    {
+      "id": "p20-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Score-based generative modeling through ",
+      "title": "Score-based generative modeling through stochastic differential equations",
+      "authors": "Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Abhishek Kumar, Stefano Ermon, and Ben Poole",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2011.13456",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Ab-\nhishek Kumar, Stefano Ermon, and Ben Poole. Score-based\ngenerative modeling through stochastic differential equa-\ntions. arXiv preprint arXiv:2011.13456, 2020. 2"
+      }
+    },
+    {
+      "id": "p20-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Generalizing motion planners with mixtur",
+      "title": "Generalizing motion planners with mixture of experts for autonomous driving",
+      "authors": "Qiao Sun, Huimin Wang, Jiahao Zhan, Fan Nie, Xin Wen, Leimeng Xu, Kun Zhan, Peng Jia, Xianpeng Lang, and Hang Zhao",
+      "year": 2025,
+      "venue": "In 2025 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Qiao Sun, Huimin Wang, Jiahao Zhan, Fan Nie, Xin Wen,\nLeimeng Xu, Kun Zhan, Peng Jia, Xianpeng Lang, and Hang\nZhao. Generalizing motion planners with mixture of experts\nfor autonomous driving. In 2025 IEEE International Confer-\nence on Robotics and Automation (ICRA), pages 6033–6039.\nIEEE, 2025. 2"
+      }
+    },
+    {
+      "id": "p20-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Flow matching-based autonomous driving p",
+      "title": "Flow matching-based autonomous driving planning with advanced interactive behavior modeling",
+      "authors": "Tianyi Tan, Yinan Zheng, Ruiming Liang, Zexu Wang, Kexin Zheng, Jinliang Zheng, Jianxiong Li, Xianyuan Zhan, and Jingjing Liu",
+      "year": 2025,
+      "venue": "In The Thirty-ninth Annual Conference on Neural Information Processing Systems",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Tianyi Tan, Yinan Zheng, Ruiming Liang, Zexu Wang,\nKexin Zheng, Jinliang Zheng, Jianxiong Li, Xianyuan Zhan,\nand Jingjing Liu. Flow matching-based autonomous driving\nplanning with advanced interactive behavior modeling. In\nThe Thirty-ninth Annual Conference on Neural Information\nProcessing Systems, 2025. 2"
+      }
+    },
+    {
+      "id": "p20-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning long-context diffusion policies",
+      "title": "Learning long-context diffusion policies via past-token prediction",
+      "authors": "Marcel Torne, Andy Tang, Yuejiang Liu, and Chelsea Finn",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Marcel Torne, Andy Tang, Yuejiang Liu, and Chelsea Finn.\nLearning long-context diffusion policies via past-token pre-\ndiction, 2025. 1, 2"
+      }
+    },
+    {
+      "id": "p20-ref37",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Diffusion-vla: Generalizable and interpr",
+      "title": "Diffusion-vla: Generalizable and interpretable robot foundation model via self-generated reasoning",
+      "authors": "Junjie Wen, Minjie Zhu, Yichen Zhu, Zhibin Tang, Jinming Li, Zhongyi Zhou, Chengmeng Li, Xiaoyu Liu, Yaxin Peng, Chaomin Shen, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.03293",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Junjie Wen, Minjie Zhu, Yichen Zhu, Zhibin Tang, Jinming\nLi, Zhongyi Zhou, Chengmeng Li, Xiaoyu Liu, Yaxin Peng,\nChaomin Shen, et al. Diffusion-vla: Generalizable and inter-\npretable robot foundation model via self-generated reason-\ning. arXiv preprint arXiv:2412.03293, 2024. 1"
+      }
+    },
+    {
+      "id": "p20-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Goalflow: Goaldriven flow matching for m",
+      "title": "Goalflow: Goaldriven flow matching for multimodal trajectories generation in end-to-end autonomous driving",
+      "authors": "Zebin Xing, Xingyu Zhang, Yang Hu, Bo Jiang, Tong He, Qian Zhang, Xiaoxiao Long, and Wei Yin",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zebin Xing, Xingyu Zhang, Yang Hu, Bo Jiang, Tong He,\nQian Zhang, Xiaoxiao Long, and Wei Yin. Goalflow: Goal-\ndriven flow matching for multimodal trajectories generation\nin end-to-end autonomous driving.\nIn Proceedings of the\nComputer Vision and Pattern Recognition Conference, pages\n1602–1611, 2025. 2"
+      }
+    },
+    {
+      "id": "p20-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffe2e: Rethinking end-to-end driving w",
+      "title": "Diffe2e: Rethinking end-to-end driving with a hybrid action diffusion and supervised policy",
+      "authors": "Rui Zhao, Yuze Fan, Ziguo Chen, Fei Gao, and Zhenhai Gao",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.19516",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Rui Zhao, Yuze Fan, Ziguo Chen, Fei Gao, and Zhenhai\nGao.\nDiffe2e: Rethinking end-to-end driving with a hy-\nbrid action diffusion and supervised policy. arXiv preprint\narXiv:2505.19516, 2025. 1"
+      }
+    },
+    {
+      "id": "p20-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusion-based planning for autonomous ",
+      "title": "Diffusion-based planning for autonomous driving with flexible guidance",
+      "authors": "Yinan Zheng, Ruiming Liang, Kexin ZHENG, Jinliang Zheng, Liyuan Mao, Jianxiong Li, Weihao Gu, Rui Ai, Shengbo Eben Li, Xianyuan Zhan, and Jingjing Liu",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yinan Zheng, Ruiming Liang, Kexin ZHENG, Jinliang\nZheng, Liyuan Mao, Jianxiong Li, Weihao Gu, Rui Ai,\nShengbo Eben Li, Xianyuan Zhan, and Jingjing Liu.\nDiffusion-based planning for autonomous driving with flexi-\nble guidance. In The Thirteenth International Conference on\nLearning Representations, 2025. 2, 6"
+      }
+    },
+    {
+      "id": "p20-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "Coplanner: An interactive motion planner",
+      "title": "Coplanner: An interactive motion planner with contingency-aware diffusion for autonomous driving",
+      "authors": "Ruiguo Zhong, Ruoyu Yao, Pei Liu, Xiaolong Chen, Rui Yang, and Jun Ma",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2509.17080",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ruiguo Zhong, Ruoyu Yao, Pei Liu, Xiaolong Chen, Rui\nYang, and Jun Ma. Coplanner: An interactive motion plan-\nner with contingency-aware diffusion for autonomous driv-\ning. arXiv preprint arXiv:2509.17080, 2025. 6"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入41/41条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 41,
+    "includedReferences": 41
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

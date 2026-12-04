@@ -1,0 +1,55 @@
+Li, Z.; Yu, Z.; Lan, S.; Li, J.; Kautz, J.; Lu, T.; and Alvarez,      Swerdlow, A.; Xu, R.; and Zhou, B. 2023. Street-View Image
+J. M. 2024. Is ego status all you need for open-loop end-to-      Generation from a Bird’s-Eye View Layout. arXiv preprint
+end autonomous driving? In Proceedings of the IEEE/CVF      arXiv:2301.04634.
+Conference on Computer Vision and Pattern Recognition,                                                           Tang, T.; Ma, E.; Zhou, X.; Wang, L.; Yan, T.; Zhang, X.;
+14864–14873.                                                         Zhan, K.; Jia, P.; Lang, X.; Bian, J.-W.; et al. 2025. Omni-
+Liang, M.; Su, J.-C.; Schulter, S.; Garg, S.; Zhao, S.; Wu, Y.;      Gen: Unified Multimodal Sensor Generation for Autonomous
+and Chandraker, M. 2024. AIDE: An Automatic Data Engine       Driving. In Proceedings of the 33rd ACM International Con-
+for Object Detection in Autonomous Driving. arXiv preprint       ference on Multimedia, 9365–9374.
+arXiv:2403.17373.                                               Unterthiner, T.; Van Steenkiste, S.; Kurach, K.; Marinier,
+Lu, J.; Huang, Z.; Yang, Z.; Zhang, J.; and Zhang, L. 2025.      R.; Michalski, M.; and Gelly, S. 2018. Towards accurate
+Wovogen: World volume-aware diffusion for controllable      generative models of video: A new metric & challenges.
+multi-camera driving scene generation. In European Confer-      arXiv preprint arXiv:1812.01717.
+ence on Computer Vision, 329–345. Springer.                 Valmeekam, K.; Marquez, M.; and Kambhampati, S. 2023.
+Ma, E.; Zhou, L.; Tang, T.; Zhang, Z.; Han, D.; Jiang, J.; Zhan,     Can large language models really improve by self-critiquing
+K.; Jia, P.; Lang, X.; Sun, H.; et al. 2024. Unleashing gener-       their own plans? arXiv preprint arXiv:2310.08118.
+alization of end-to-end autonomous driving with controllable     Wang, S.; Liu, Y.; Wang, T.; Li, Y.; and Zhang, X. 2023a.
+long video generation. arXiv preprint arXiv:2406.01349.        Exploring Object-Centric Temporal Modeling  for  Effi-
+Madaan, A.; Tandon, N.; Gupta, P.; Hallinan, S.; Gao, L.;       cient Multi-View 3D Object Detection.  arXiv preprint
+Wiegreffe, S.; Alon, U.; Dziri, N.; Prabhumoye, S.; Yang,      arXiv:2303.11926.
+Y.; et al. 2024.  Self-refine: Iterative refinement with self-     Wang, X.; Zhu, Z.; Huang, G.; Chen, X.; and Lu, J. 2023b.
+feedback. Advances in Neural Information Processing Sys-      Drivedreamer: Towards real-world-driven world models for
+tems, 36.                                               autonomous driving. arXiv preprint arXiv:2309.09777.
+Mildenhall, B.; Srinivasan, P. P.; Tancik, M.; Barron, J. T.; Ra-     Wang, Y.; He, J.; Fan, L.; Li, H.; Chen, Y.; and Zhang, Z.
+mamoorthi, R.; and Ng, R. 2021. Nerf: Representing scenes      2023c. Driving into the future: Multiview visual forecast-
+as neural radiance fields for view synthesis. Communications      ing and planning with world model for autonomous driving.
+of the ACM, 65(1): 99–106.                                   arXiv preprint arXiv:2311.17918.
+Mitchell, T.; Cohen, W.; Hruschka, E.; Talukdar, P.; Yang, B.;     Wen, L.; Fu, D.; Li, X.; Cai, X.; Ma, T.; Cai, P.; Dou, M.; Shi,
+Betteridge, J.; Carlson, A.; Dalvi, B.; Gardner, M.; Kisiel, B.;      B.; He, L.; and Qiao, Y. 2023a. Dilu: A knowledge-driven
+et al. 2018. Never-ending learning. Communications of the      approach to autonomous driving with large language models.
+ACM, 61(5): 103–115.                                        arXiv preprint arXiv:2309.16292.
+Nichol, A.; Dhariwal, P.; Ramesh, A.; Shyam, P.; Mishkin,     Wen, Y.; Zhao, Y.; Liu, Y.; Jia, F.; Wang, Y.; Luo, C.;
+P.; McGrew, B.; Sutskever, I.; and Chen, M. 2021. Glide: To-     Zhang, C.; Wang,  T.; Sun, X.; and Zhang, X. 2023b.
+wards photorealistic image generation and editing with text-      Panacea: Panoramic and Controllable Video Generation for
+guided diffusion models. arXiv preprint arXiv:2112.10741.     Autonomous Driving. arXiv preprint arXiv:2311.16813.
+Pan, L.; Saxon, M.; Xu, W.; Nathani, D.; Wang, X.; and       Xie, B.; Liu, Y.; Wang, T.; Cao, J.; and Zhang, X. 2025. Glad:
+Wang, W. Y. 2023. Automatically correcting large language    A streaming scene generator for autonomous driving. arXiv
+models: Surveying the landscape of diverse self-correction       preprint arXiv:2503.00045.
+strategies. arXiv preprint arXiv:2308.03188.                     Xie, E.; Chen, J.; Chen, J.; Cai, H.; Lin, Y.; Zhang, Z.; Li, M.;
+Pich´e, A.; Milios, A.; Bahdanau, D.; and Pal, C. 2024. Self-      Lu, Y.; and Han, S. 2024. SANA: Efficient High-Resolution
+evaluation and self-prompting to improve the reliability of     Image Synthesis with Linear Diffusion Transformers. arXiv
+LLMs. In ICLR 2024 Workshop on Secure and Trustworthy       preprint arXiv:2410.10629.
+Large Language Models.                                    Yan, Y.; Lin, H.; Zhou, C.; Wang, W.; Sun, H.; Zhan, K.;
+Raffel, C.; Shazeer, N.; Roberts, A.; Lee, K.; et al. 2020.      Lang, X.; Zhou, X.; and Peng, S. 2024. Street gaussians: Mod-
+Exploring the limits of transfer learning with a unified text-      eling dynamic urban scenes with gaussian splatting. In Euro-
+to-text transformer. Journal of machine learning research,     pean Conference on Computer Vision, 156–173. Springer.
+21(140): 1–67.                                              Yang, K.; Ma, E.; Peng, J.; Guo, Q.; Lin, D.; and Yu, K. 2023a.
+Rombach, R.; Blattmann, A.; Lorenz, D.; Esser, P.; and Om-     BEVControl: Accurately controlling street-view elements
+mer, B. 2022. High-resolution image synthesis with latent dif-      with multi-perspective consistency via bev sketch layout.
+fusion models. In Proceedings of the IEEE/CVF conference      arXiv preprint arXiv:2308.01661.
+on computer vision and pattern recognition, 10684–10695.      Yang, Z.; Chen, L.; Sun, Y.; and Li, H. 2023b. Visual Point
+                                                      Cloud Forecasting enables Scalable Autonomous Driving.Ruiz, N.; Li, Y.; Jampani, V.; Pritch, Y.; Rubinstein, M.; and
+                                                            arXiv preprint arXiv:2312.17655.Aberman, K. 2023. Dreambooth: Fine tuning text-to-image
+diffusion models for subject-driven generation. In Proceed-     Yang, Z.; Jia, X.; Li, H.; and Yan, J. 2023c. LLM4Drive: A
+ings of the IEEE/CVF Conference on Computer Vision and      survey of large language models for autonomous driving. In
+Pattern Recognition, 22500–22510.                         NeurIPS 2024 Workshop on Open-World Agents.

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, it } from "node:test";
 import { buildCitationGraph, placeCitationNodes } from "./citation-map";
 import { getCitationMap } from "./load-citation-map";
@@ -63,7 +63,7 @@ describe("citation map", () => {
   });
 
   it("returns nothing for a paper without a map or an unsafe id", () => {
-    assert.equal(getCitationMap("p123"), null);
+    assert.equal(getCitationMap("no-such-paper"), null);
     assert.equal(getCitationMap("../papers"), null);
     assert.equal(getCitationMap("p121.json"), null);
     assert.equal(getCitationMap(""), null);
@@ -79,5 +79,56 @@ describe("citation map", () => {
     const distances = cited.map((node) => Math.hypot(node.x - 400, node.y - 300));
     assert.ok(Math.min(...distances) > 80);
     assert.equal(new Set(cited.map((node) => `${node.x.toFixed(3)},${node.y.toFixed(3)}`)).size, cited.length);
+  });
+
+  it("rejects provenance that cannot identify an original PDF page", () => {
+    const raw = JSON.parse(readFileSync(new URL("../../data/citation-maps/p121.json", import.meta.url), "utf8"));
+    raw.nodes[1].source = { pages: [0], reference: "example" };
+    assert.throws(() => buildCitationGraph(raw), /来源页码/);
+  });
+
+  it("keeps source evidence and the declared limits of a partial map", () => {
+    const raw = JSON.parse(readFileSync(new URL("../../data/citation-maps/p121.json", import.meta.url), "utf8"));
+    raw.nodes[1].source = { pages: [9, 10, 9], reference: "A reference spanning two PDF pages." };
+    raw.coverage = { status: "partial", noteZh: "部分条目尚未核实。", totalReferences: 60, includedReferences: 999 };
+    const result = buildCitationGraph(raw);
+    assert.deepEqual(result.nodes[1].source?.pages, [9, 10]);
+    assert.equal(result.nodes[1].source?.reference, raw.nodes[1].source.reference);
+    assert.equal(result.coverage?.status, "partial");
+    assert.equal(result.coverage?.includedReferences, 53);
+    assert.equal(result.coverage?.totalReferences, 60);
+  });
+});
+
+describe("library citation coverage", () => {
+  const papers = JSON.parse(readFileSync(new URL("../../data/papers.json", import.meta.url), "utf8")) as { id: string; title: string }[];
+  const normalize = (text: string) => text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const byId = new Map(papers.map((paper) => [paper.id, paper]));
+
+  it("has a valid map for every paper, with no stale extra files", () => {
+    const files = readdirSync(new URL("../../data/citation-maps/", import.meta.url)).filter((name) => name.endsWith(".json"));
+    assert.deepEqual(files.sort(), papers.map((paper) => `${paper.id}.json`).sort());
+    for (const paper of papers) {
+      const map = getCitationMap(paper.id);
+      assert.ok(map, paper.id);
+      assert.ok(map.edges.length > 0, `${paper.id}: empty citation map`);
+      const center = map.nodes.find((node) => node.role === "center");
+      assert.equal(center?.libraryId, paper.id);
+      if (paper.id === "p121") continue; // Preserve the existing manually reviewed map.
+      assert.ok(map.coverage?.noteZh, `${paper.id}: coverage must be explicit`);
+      assert.equal(map.coverage.includedReferences, map.edges.length);
+      for (const node of map.nodes.filter((node) => node.role === "cited")) {
+        const context = `${paper.id}/${node.id}`;
+        assert.ok(node.source?.pages.length, `${context}: no source pages`);
+        assert.ok(normalize(node.source.reference).includes(normalize(node.title)), `${context}: title not in reference`);
+        assert.ok(node.source.reference.includes(String(node.year)), `${context}: year not in reference`);
+        if (node.libraryId) {
+          const linked = byId.get(node.libraryId);
+          assert.ok(linked, `${context}: broken library link`);
+          const a = normalize(node.title), b = normalize(linked.title);
+          assert.ok(a.length >= 20 && (a.includes(b) || b.includes(a)), `${context}: library title mismatch`);
+        }
+      }
+    }
   });
 });

@@ -1,0 +1,906 @@
+{
+  "paperId": "p137",
+  "title": "TransDiffuser: Diverse Trajectory Generation with Decorrelated Multi-modal Representation for End-to-end Autonomous Driving",
+  "titleZh": "TransDiffuser：用去相关多模态表征生成多样的端到端驾驶轨迹",
+  "authors": "Xuefeng Jiang, Yuan Ma, Pengxiang Li, Leimeng Xu, Xin Wen, Kun Zhan, Zhongpu Xia, Peng Jia, Xianpeng Lang, Sheng Sun",
+  "venue": "ICRA 2026",
+  "absUrl": "https://arxiv.org/abs/2505.09315",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p137",
+      "role": "center",
+      "label": "TransDiffuser",
+      "title": "TransDiffuser: Diverse Trajectory Generation with Decorrelated Multi-modal Representation for End-to-end Autonomous Driving",
+      "authors": "Xuefeng Jiang, Yuan Ma, Pengxiang Li, Leimeng Xu, Xin Wen, Kun Zhan, Zhongpu Xia, Peng Jia, Xianpeng Lang, Sheng Sun",
+      "year": 2026,
+      "venue": "ICRA 2026",
+      "libraryId": "p137",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "TransDiffuser: Diverse Trajectory Generation with Decorrelated\nMulti-modal Representation for End-to-end Autonomous Driving\nXuefeng Jiang1,2, Yuan Ma1,3, Pengxiang Li1,3, Leimeng Xu1, Xin Wen1,\nKun Zhan1†, Zhongpu Xia1, Peng Jia1, Xianpeng Lang1, Sheng Sun2†\nAbstract— In recent years, diffusion models have demon-\nstrated remarkable potential across diverse domains, from vision\ngeneration to language modeling. Transferring its generative\ncapabilities to modern end-to-end autonomous driving systems\nhas also emerged as a promising direction. However, existing\ndiffusion-based trajectory generative models often exhibit mode\ncollapse where different random noises converge to similar\ntrajectories after the denoising process. Therefore, state-of-\nthe-art models often rely on anchored trajectories from pre-\ndefined trajectory vocabulary or scene priors in the training\nset to mitigate collapse and enrich the diversity of generated\ntrajectories, but such inductive bias are not available in real-\nworld deployment, which can be challenged when generalizing\nto unseen scenarios. In this work, we investigate the possibility\nof effectively tackling the mode collapse challenge without the\nassumption of predefined trajectory vocabulary or pre-computed\nscene priors. Specifically, we propose TransDiffuser, an encoder-\ndecoder based generative trajectory planning model, where the\nencoded scene information and motion states serve as the multi-\nmodal conditional input of the denoising decoder. Different\nfrom existing approaches, we exploit a simple yet effective multi-\nmodal representation decorrelation optimization mechanism\nduring the denoising process to enrich the latent representation\nspace which better guides the downstream generation. Without\nany pre-defined trajectory anchors or pre-computed scene\npriors, TransDiffuser achieves the PDMS of 94.85 on the\nclosed-loop planning-oriented benchmark NAVSIM, surpassing\nprevious state-of-the-art methods. Qualitative evaluation further\nshowcases TransDiffuser generates more diverse and plausible\ntrajectories which explore more drivable area.\nI. INTRODUCTION\nRecently, substantial advancements have been attained\nacross a diverse range of autonomous driving tasks including\nreal-time localization [1], [2] and scene perception [3], [4].\nAmong them, planning-oriented autonomous driving [4], [5]\nhas gained widespread attention from both academia and\nindustry for its potential in improving traffic safety and\nefficiency. Early planning approach usually adopts a sequential\nprocess of perception, prediction, and subsequent planning,\nwhich causes information loss and cascading latency [6]. Over\nthe past few years, developing fully end-to-end planning-\noriented autonomous driving systems [5] has emerged as a\nkey research direction. Taking raw sensor data as input, an\nend-to-end driving model is expected to directly output an\noptimal trajectory for guiding future motion planning. Early\nworks [5], [7] aim to generate a single plausible trajectory\n1 LiAuto Inc\n2 Institute of Computing Technology, Chinese Academy of Sciences\n3 School of Vehicle and Mobility, Tsinghua University\n† Corresponding authors.\nB: jiangxuefeng21b@ict.ac.cn, zhankun@lixiang.com\nin an auto-regressive manner by simply imitating annotated\nhuman expert driving behaviors in the training dataset.\nHowever, this data-driven paradigm can be not fully capable\nto generalize to unseen and real-world scenarios. Considering\nthe existence of diverse yet complex driving scenarios and\ndifferent feasible driving styles [8], there is rarely single\nfeasible trajectory [9]. Recent attempts [10], [11], [9] have\nincreasingly focused on generating multi-mode trajectories as\nfeasible candidates1. To generate multi-mode trajectories from\nthe continuous action space, one research line, represented by\nHydra-MDP series [11], [12], [13], simplifies this challenge\ninto selecting feasible candidates from a fixed planning vocab-\nulary to discretize the action space. Another emerging research\nline [9], [14], [8] aims to transfer the success of diffusion\nmodels [15], [16] to generate multi-mode trajectories, using\nscene and motion information as conditional input to produce\nmulti-mode trajectories as candidates. GoalFlow [9] imposes\na constraint on the trajectory generation process with scene\npriors, which is achieved by establishing a dense vocabulary\nof goal points. DiffusionDrive [14] further highlights the\nchallenge of mode collapse, wherein generated trajectories\nlack diversity as different noise inputs tend to converge to\nsimilar trajectory distribution after denoising. It partitions the\nGaussian distribution into multiple sub-Gaussian distributions\ncentered around prior anchor trajectories for initialization.\nNotably, both previous research lines often require the pre-\ndefinition of trajectory vocabulary for anchor trajectories or\npre-computation of scene priors. This introduces inductive\nbias which can face challenges for unseen scenarios.\nFollowing the intuition of the above Diffusion based\napproach, we propose TransDiffuser, an encoder-decoder\nbased multi-mode trajectory generation model. We utilize\nthe frozen Transfuser backbone [7] to encode the scene\nperception information from front-viewed cameras and Li-\nDAR. The scene information and motion information of\nthe current ego vehicle is then encoded as the conditional\ninput of the Diffusion based denoising decoder. Unlike\nprevious works, we identify another underlying bottleneck\nthat leads to mode collapse in generated trajectories: The\nunder-utilization of the encoded multi-modal representation\nfrom the conditional input of different modalities. To explore\nthe possibility of generating diverse and feasible trajectories\nwithout any anchors or scene priors, inspired by recent\nadvance in self-supervised representation learning, we exploit\n1In this paper, multi-mode trajectories denote generating multiple possibly\nfeasible candidate trajectories.\narXiv:2505.09315v2  [cs.RO]  16 Sep 2025\n"
+      }
+    },
+    {
+      "id": "p137-ref-1",
+      "role": "cited",
+      "group": "method",
+      "label": "Vips-odom",
+      "title": "Vips-odom: Visual-inertial odometry tightlycoupled with parking slots for autonomous parking",
+      "authors": "X. Jiang, F. Wang, R. Zheng, H. Liu, Y. Huo, J. Peng, L. Tian, and E. Barsoum",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.05017",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[1] X. Jiang, F. Wang, R. Zheng, H. Liu, Y. Huo, J. Peng, L. Tian, and E. Barsoum, “Vips-odom: Visual-inertial odometry tightlycoupled with parking slots for autonomous parking,” arXiv preprint arXiv:2407.05017, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Edgeloc",
+      "title": "Edgeloc: A communication-adaptive parallel system for real-time localization in infrastructure-assisted autonomous driving",
+      "authors": "B. Liu, J. Tong, and Y. Zhuang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.12120",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[2] B. Liu, J. Tong, and Y. Zhuang, “Edgeloc: A communication-adaptive parallel system for real-time localization in infrastructure-assisted autonomous driving,” arXiv preprint arXiv:2405.12120, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "Unitr",
+      "title": "Unitr: A unified and efficient multi-modal transformer for bird’s-eyeview representation",
+      "authors": "H. Wang, H. Tang, S. Shi, A. Li, Z. Li, B. Schiele, and L. Wang",
+      "year": 2023,
+      "venue": "in Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[3] H. Wang, H. Tang, S. Shi, A. Li, Z. Li, B. Schiele, and L. Wang, “Unitr: A unified and efficient multi-modal transformer for bird’s-eyeview representation,” in Proceedings of the IEEE/CVF international conference on computer vision, 2023, pp. 6792–6802."
+      }
+    },
+    {
+      "id": "p137-ref-4",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Drivevlm",
+      "title": "Drivevlm: The convergence of autonomous driving and large vision-language models",
+      "authors": "X. Tian, J. Gu, B. Li, Y. Liu, Y. Wang, Z. Zhao, K. Zhan, P. Jia, X. Lang, and H. Zhao",
+      "year": 2023,
+      "venue": "in 8th Annual Conference on Robot Learning. autonomous driving,” in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7,
+          8
+        ],
+        "reference": "[4] X. Tian, J. Gu, B. Li, Y. Liu, Y. Wang, Z. Zhao, K. Zhan, P. Jia, X. Lang, and H. Zhao, “Drivevlm: The convergence of autonomous driving and large vision-language models,” in 8th Annual Conference on Robot Learning. autonomous driving,” in Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, 2023, pp. 17 853–17 862."
+      }
+    },
+    {
+      "id": "p137-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Transfuser",
+      "title": "Transfuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "K. Chitta, A. Prakash, B. Jaeger, Z. Yu, K. Renz, and A. Geiger",
+      "year": 2022,
+      "venue": "IEEE transactions on pattern analysis and machine intelligence, vol. 45, no. 11",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[7] K. Chitta, A. Prakash, B. Jaeger, Z. Yu, K. Renz, and A. Geiger, “Transfuser: Imitation with transformer-based sensor fusion for autonomous driving,” IEEE transactions on pattern analysis and machine intelligence, vol. 45, no. 11, pp. 12 878–12 895, 2022."
+      }
+    },
+    {
+      "id": "p137-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Finetuning generative trajectory model with reinforcement learning from human feedback",
+      "title": "Finetuning generative trajectory model with reinforcement learning from human feedback",
+      "authors": "D. Li, J. Ren, Y. Wang, X. Wen, and et. al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.10434",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[8] D. Li, J. Ren, Y. Wang, X. Wen, and et. al., “Finetuning generative trajectory model with reinforcement learning from human feedback,” arXiv preprint arXiv:2503.10434, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Goalflow",
+      "title": "Goalflow: Goal-driven flow matching for multimodal trajectories generation in end-to-end autonomous driving",
+      "authors": "Z. Xing, X. Zhang, Y. Hu, B. Jiang, T. He, Q. Zhang, X. Long, and W. Yin",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.05689",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[9] Z. Xing, X. Zhang, Y. Hu, B. Jiang, T. He, Q. Zhang, X. Long, and W. Yin, “Goalflow: Goal-driven flow matching for multimodal trajectories generation in end-to-end autonomous driving,” arXiv preprint arXiv:2503.05689, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Vad",
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "B. Jiang, S. Chen, Q. Xu, B. Liao, J. Chen, H. Zhou, Q. Zhang, W. Liu, C. Huang, and X. Wang",
+      "year": 2023,
+      "venue": "in Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[10] B. Jiang, S. Chen, Q. Xu, B. Liao, J. Chen, H. Zhou, Q. Zhang, W. Liu, C. Huang, and X. Wang, “Vad: Vectorized scene representation for efficient autonomous driving,” in Proceedings of the IEEE/CVF International Conference on Computer Vision, 2023, pp. 8340–8350."
+      }
+    },
+    {
+      "id": "p137-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "Hydra-mdp",
+      "title": "Hydra-mdp: End-to-end multimodal planning with multi-target hydra-distillation",
+      "authors": "Z. Li, K. Li, S. Wang, S. Lan, Z. Yu, Y. Ji, Z. Li, Z. Zhu, J. Kautz, Z. Wu, and et. al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.06978",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[11] Z. Li, K. Li, S. Wang, S. Lan, Z. Yu, Y. Ji, Z. Li, Z. Zhu, J. Kautz, Z. Wu, and et. al., “Hydra-mdp: End-to-end multimodal planning with multi-target hydra-distillation,” arXiv preprint arXiv:2406.06978, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "Hydra-mdp++",
+      "title": "Hydra-mdp++: Advancing end-to-end driving via expertguided hydra-distillation",
+      "authors": "K. Li, Z. Li, S. Lan, Y. Xie, Z. Zhang, J. Liu, Z. Wu, Z. Yu, and J. M. Alvarez",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.12820",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[12] K. Li, Z. Li, S. Lan, Y. Xie, Z. Zhang, J. Liu, Z. Wu, Z. Yu, and J. M. Alvarez, “Hydra-mdp++: Advancing end-to-end driving via expertguided hydra-distillation,” arXiv preprint arXiv:2503.12820, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Hydra-next",
+      "title": "Hydra-next: Robust closed-loop driving with open-loop training",
+      "authors": "Z. Li, S. Wang, S. Lan, Z. Yu, Z. Wu, and J. M. Alvarez",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.12030",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[13] Z. Li, S. Wang, S. Lan, Z. Yu, Z. Wu, and J. M. Alvarez, “Hydra-next: Robust closed-loop driving with open-loop training,” arXiv preprint arXiv:2503.12030, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Diffusiondrive",
+      "title": "Diffusiondrive: Truncated diffusion model for end-to-end autonomous driving",
+      "authors": "B. Liao, S. Chen, H. Yin, B. Jiang, and et. al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.15139",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[14] B. Liao, S. Chen, H. Yin, B. Jiang, and et. al., “Diffusiondrive: Truncated diffusion model for end-to-end autonomous driving,” arXiv preprint arXiv:2411.15139, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "Denoising diffusion probabilistic models",
+      "title": "Denoising diffusion probabilistic models",
+      "authors": "J. Ho, A. Jain, and P. Abbeel",
+      "year": 2020,
+      "venue": "Advances in neural information processing systems, vol. 33",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[15] J. Ho, A. Jain, and P. Abbeel, “Denoising diffusion probabilistic models,” Advances in neural information processing systems, vol. 33, pp. 6840– 6851, 2020."
+      }
+    },
+    {
+      "id": "p137-ref-15",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Diffusion policy policy optimization",
+      "title": "Diffusion policy policy optimization",
+      "authors": "A. Z. Ren, J. Lidard, L. L. Ankile, A. Simeonov, P. Agrawal, A. Majumdar, B. Burchfiel, H. Dai, and M. Simchowitz",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.00588",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[16] A. Z. Ren, J. Lidard, L. L. Ankile, A. Simeonov, P. Agrawal, A. Majumdar, B. Burchfiel, H. Dai, and M. Simchowitz, “Diffusion policy policy optimization,” arXiv preprint arXiv:2409.00588, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Paradrive",
+      "title": "Paradrive: Parallelized architecture for real-time autonomous driving",
+      "authors": "X. Weng, B. Ivanovic, Y. Wang, Y. Wang, and M. Pavone",
+      "year": 2024,
+      "venue": "in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[17] X. Weng, B. Ivanovic, Y. Wang, Y. Wang, and M. Pavone, “Paradrive: Parallelized architecture for real-time autonomous driving,” in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024, pp. 15 449–15 458."
+      }
+    },
+    {
+      "id": "p137-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Vadv2",
+      "title": "Vadv2: End-toend vectorized autonomous driving via probabilistic planning",
+      "authors": "S. Chen, B. Jiang, H. Gao, B. Liao, and et. al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.13243",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[18] S. Chen, B. Jiang, H. Gao, B. Liao, and et. al., “Vadv2: End-toend vectorized autonomous driving via probabilistic planning,” arXiv preprint arXiv:2402.13243, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-18",
+      "role": "cited",
+      "group": "method",
+      "label": "Centaur",
+      "title": "Centaur: Robust end-to-end autonomous driving with test-time training",
+      "authors": "C. Sima, K. Chitta, Z. Yu, S. Lan, P. Luo, A. Geiger, H. Li, and J. M. Alvarez",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.11650",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[19] C. Sima, K. Chitta, Z. Yu, S. Lan, P. Luo, A. Geiger, H. Li, and J. M. Alvarez, “Centaur: Robust end-to-end autonomous driving with test-time training,” arXiv preprint arXiv:2503.11650, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "End-to-end driving with online trajectory evaluation via bev world model",
+      "title": "End-to-end driving with online trajectory evaluation via bev world model",
+      "authors": "Y. Li, Y. Wang, Y. Liu, J. He, L. Fan, and Z. Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.01941",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[20] Y. Li, Y. Wang, Y. Liu, J. He, L. Fan, and Z. Zhang, “End-to-end driving with online trajectory evaluation via bev world model,” arXiv preprint arXiv:2504.01941, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "Reinforced refinement with self-aware expansion for end-to-end autonomous driving",
+      "title": "Reinforced refinement with self-aware expansion for end-to-end autonomous driving",
+      "authors": "H. Liu, T. Li, H. Yang, L. Chen, and et. al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.09800",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[21] H. Liu, T. Li, H. Yang, L. Chen, and et. al., “Reinforced refinement with self-aware expansion for end-to-end autonomous driving,” arXiv preprint arXiv:2506.09800, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Bevformer",
+      "title": "Bevformer: learning bird’s-eye-view representation from lidarcamera via spatiotemporal transformers",
+      "authors": "Z. Li, W. Wang, H. Li, E. Xie, C. Sima, T. Lu, Q. Yu, and J. Dai",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[22] Z. Li, W. Wang, H. Li, E. Xie, C. Sima, T. Lu, Q. Yu, and J. Dai, “Bevformer: learning bird’s-eye-view representation from lidarcamera via spatiotemporal transformers,” IEEE Transactions on Pattern Analysis and Machine Intelligence, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Breaking imitation bottlenecks",
+      "title": "Breaking imitation bottlenecks: Reinforced diffusion powers diverse trajectory generation",
+      "authors": "Z. Song, L. Liu, H. Pan, B. Liao, M. Guo, L. Yang, Y. Zhang, S. Xu, C. Jia, and Y. Luo",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.04049",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[23] Z. Song, L. Liu, H. Pan, B. Liao, M. Guo, L. Yang, Y. Zhang, S. Xu, C. Jia, and Y. Luo, “Breaking imitation bottlenecks: Reinforced diffusion powers diverse trajectory generation,” arXiv preprint arXiv:2507.04049, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Generative adversarial networks",
+      "title": "Generative adversarial networks",
+      "authors": "I. Goodfellow, J. Pouget-Abadie, M. Mirza, B. Xu, D. Warde-Farley, S. Ozair, A. Courville, and Y. Bengio",
+      "year": 2020,
+      "venue": "Communications of the ACM, vol. 63, no. 11",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[24] I. Goodfellow, J. Pouget-Abadie, M. Mirza, B. Xu, D. Warde-Farley, S. Ozair, A. Courville, and Y. Bengio, “Generative adversarial networks,” Communications of the ACM, vol. 63, no. 11, pp. 139–144, 2020."
+      }
+    },
+    {
+      "id": "p137-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Auto-encoding variational bayes",
+      "title": "Auto-encoding variational bayes",
+      "authors": "D. P. Kingma, M. Welling, and et. al.",
+      "year": 2013,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[25] D. P. Kingma, M. Welling, and et. al., “Auto-encoding variational bayes,” 2013."
+      }
+    },
+    {
+      "id": "p137-ref-25",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Gpt-4 technical report",
+      "title": "Gpt-4 technical report",
+      "authors": "J. Achiam, S. Adler, S. Agarwal, L. Ahmad, I. Akkaya, F. L. Aleman, D. Almeida, J. Altenschmidt, S. Altman, S. Anadkat, and et. al.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.08774",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[26] J. Achiam, S. Adler, S. Agarwal, L. Ahmad, I. Akkaya, F. L. Aleman, D. Almeida, J. Altenschmidt, S. Altman, S. Anadkat, and et. al., “Gpt-4 technical report,” arXiv preprint arXiv:2303.08774, 2023."
+      }
+    },
+    {
+      "id": "p137-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Fair text-to-image diffusion via fair mapping",
+      "title": "Fair text-to-image diffusion via fair mapping",
+      "authors": "J. Li, L. Hu, J. Zhang, T. Zheng, H. Zhang, and D. Wang",
+      "year": 2023,
+      "venue": "CoRR, vol. abs/2311.17695",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[28] J. Li, L. Hu, J. Zhang, T. Zheng, H. Zhang, and D. Wang, “Fair text-to-image diffusion via fair mapping,” CoRR, vol. abs/2311.17695, 2023. [Online]. Available: https://doi.org/10.48550/arXiv.2311.17695"
+      }
+    },
+    {
+      "id": "p137-ref-28",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Dip-go",
+      "title": "Dip-go: A diffusion pruner via few-step gradient optimization",
+      "authors": "H. Zhu, D. Tang, J. Liu, M. Lu, J. Zheng, J. Peng, D. Li, Y. Wang, F. Jiang, L. Tian, and et. al.",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, vol. 37",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[29] H. Zhu, D. Tang, J. Liu, M. Lu, J. Zheng, J. Peng, D. Li, Y. Wang, F. Jiang, L. Tian, and et. al., “Dip-go: A diffusion pruner via few-step gradient optimization,” Advances in Neural Information Processing Systems, vol. 37, pp. 92 581–92 604, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Text guided image editing with automatic concept locating and forgetting",
+      "title": "Text guided image editing with automatic concept locating and forgetting",
+      "authors": "J. Li, L. Hu, Z. He, J. Zhang, T. Zheng, and D. Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.19708",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[30] J. Li, L. Hu, Z. He, J. Zhang, T. Zheng, and D. Wang, “Text guided image editing with automatic concept locating and forgetting,” arXiv preprint arXiv:2405.19708, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Large language diffusion models",
+      "title": "Large language diffusion models",
+      "authors": "S. Nie, F. Zhu, Z. You, X. Zhang, and et. al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.09992",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[31] S. Nie, F. Zhu, Z. You, X. Zhang, and et. al., “Large language diffusion models,” arXiv preprint arXiv:2502.09992, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "On feature decorrelation in self-supervised learning",
+      "title": "On feature decorrelation in self-supervised learning",
+      "authors": "T. Hua, W. Wang, Z. Xue, S. Ren, Y. Wang, and H. Zhao",
+      "year": 2021,
+      "venue": "in Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[32] T. Hua, W. Wang, Z. Xue, S. Ren, Y. Wang, and H. Zhao, “On feature decorrelation in self-supervised learning,” in Proceedings of the IEEE/CVF international conference on computer vision, 2021, pp. 9598–9608."
+      }
+    },
+    {
+      "id": "p137-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Understanding and mitigating dimensional collapse in federated learning",
+      "title": "Understanding and mitigating dimensional collapse in federated learning",
+      "authors": "Y. Shi, J. Liang, and et. al.",
+      "year": 2024,
+      "venue": "IEEE Trans. Pattern Anal. Mach. Intell., vol. 46, no. 5",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[33] Y. Shi, J. Liang, and et. al., “Understanding and mitigating dimensional collapse in federated learning,” IEEE Trans. Pattern Anal. Mach. Intell., vol. 46, no. 5, pp. 2936–2949, 2024. [Online]. Available: https://doi.org/10.1109/TPAMI.2023.3338063"
+      }
+    },
+    {
+      "id": "p137-ref-33",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Fedlf",
+      "title": "Fedlf: Adaptive logit adjustment and feature optimization in federated long-tailed learning",
+      "authors": "X. Lu, P. Li, and X. Jiang",
+      "year": 2025,
+      "venue": "in Asian Conference on Machine Learning. PMLR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[34] X. Lu, P. Li, and X. Jiang, “Fedlf: Adaptive logit adjustment and feature optimization in federated long-tailed learning,” in Asian Conference on Machine Learning. PMLR, 2025, pp. 303–318."
+      }
+    },
+    {
+      "id": "p137-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Sa-svd",
+      "title": "Sa-svd: Mitigating bias in face recognition by fair representation learning",
+      "authors": "J. Li and H. Zhang",
+      "year": 2024,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[35] J. Li and H. Zhang, “Sa-svd: Mitigating bias in face recognition by fair representation learning,” in 2024 27th International Conference on Computer Supported Cooperative Work in Design (CSCWD). IEEE, 2024, pp. 471–476."
+      }
+    },
+    {
+      "id": "p137-ref-35",
+      "role": "cited",
+      "group": "data",
+      "label": "Fnbench",
+      "title": "Fnbench: Benchmarking robust federated learning against noisy labels",
+      "authors": "X. Jiang, J. Li, N. Wu, Z. Wu, X. Li, S. Sun, G. Xu, Y. Wang, Q. Li, and M. Liu",
+      "year": 2024,
+      "venue": "Authorea Preprints",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[36] X. Jiang, J. Li, N. Wu, Z. Wu, X. Li, S. Sun, G. Xu, Y. Wang, Q. Li, and M. Liu, “Fnbench: Benchmarking robust federated learning against noisy labels,” Authorea Preprints, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Investigating why contrastive learning benefits robustness against label noise",
+      "title": "Investigating why contrastive learning benefits robustness against label noise",
+      "authors": "Y. Xue, K. Whitecross, and B. Mirzasoleiman",
+      "year": 2022,
+      "venue": "in Proceedings of the 39th International Conference on Machine Learning, ser. Proceedings of Machine Learning Research, vol. 162. PMLR, 17–23 Jul",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[37] Y. Xue, K. Whitecross, and B. Mirzasoleiman, “Investigating why contrastive learning benefits robustness against label noise,” in Proceedings of the 39th International Conference on Machine Learning, ser. Proceedings of Machine Learning Research, vol. 162. PMLR, 17–23 Jul 2022, pp. 24 851–24 871. [Online]. Available: https://proceedings.mlr.press/v162/xue22a.html"
+      }
+    },
+    {
+      "id": "p137-ref-37",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Refining distributed noisy clients",
+      "title": "Refining distributed noisy clients: An end-to-end dual optimization framework",
+      "authors": "X. Jiang, P. Li, S. Sun, J. Li, L. Wu, Y. Wang, X. Lu, X. Ma, and M. Liu",
+      "year": 2025,
+      "venue": "Authorea Preprints",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[38] X. Jiang, P. Li, S. Sun, J. Li, L. Wu, Y. Wang, X. Lu, X. Ma, and M. Liu, “Refining distributed noisy clients: An end-to-end dual optimization framework,” Authorea Preprints, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "On the importance of feature decorrelation for unsupervised representation learning in reinforcement",
+      "title": "On the importance of feature decorrelation for unsupervised representation learning in reinforcement learning",
+      "authors": "H. Lee, K. Lee, D. Hwang, H. Lee, B. Lee, and J. Choo",
+      "year": 2023,
+      "venue": "in International Conference on Machine Learning. PMLR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[39] H. Lee, K. Lee, D. Hwang, H. Lee, B. Lee, and J. Choo, “On the importance of feature decorrelation for unsupervised representation learning in reinforcement learning,” in International Conference on Machine Learning. PMLR, 2023, pp. 18 988–19 009."
+      }
+    },
+    {
+      "id": "p137-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "A simple framework for contrastive learning of visual representations",
+      "title": "A simple framework for contrastive learning of visual representations",
+      "authors": "T. Chen, S. Kornblith, M. Norouzi, and G. Hinton",
+      "year": 2020,
+      "venue": "in International conference on machine learning. PmLR",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[40] T. Chen, S. Kornblith, M. Norouzi, and G. Hinton, “A simple framework for contrastive learning of visual representations,” in International conference on machine learning. PmLR, 2020, pp. 1597–1607."
+      }
+    },
+    {
+      "id": "p137-ref-40",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "How do recommendation models amplify popularity bias? an analysis from the spectral perspective",
+      "title": "How do recommendation models amplify popularity bias? an analysis from the spectral perspective",
+      "authors": "S. Lin, C. Gao, and et. al.",
+      "year": 2025,
+      "venue": "in Proceedings of the Eighteenth ACM International Conference on Web Search and Data Mining, WSDM",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[41] S. Lin, C. Gao, and et. al., “How do recommendation models amplify popularity bias? an analysis from the spectral perspective,” in Proceedings of the Eighteenth ACM International Conference on Web Search and Data Mining, WSDM 2025, Hannover, Germany, March 10-14, 2025. ACM, 2025, pp. 659–668. [Online]. Available: https://doi.org/10.1145/3701551.3703579"
+      }
+    },
+    {
+      "id": "p137-ref-41",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Attention is all you need",
+      "title": "Attention is all you need",
+      "authors": "A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems, vol. 30",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[42] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, “Attention is all you need,” Advances in neural information processing systems, vol. 30, 2017."
+      }
+    },
+    {
+      "id": "p137-ref-42",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning representations for neural network-based classification using the information bottleneck pr",
+      "title": "Learning representations for neural network-based classification using the information bottleneck principle",
+      "authors": "R. A. Amjad and B. C. Geiger",
+      "year": 2019,
+      "venue": "IEEE transactions on pattern analysis and machine intelligence, vol. 42, no. 9",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[43] R. A. Amjad and B. C. Geiger, “Learning representations for neural network-based classification using the information bottleneck principle,” IEEE transactions on pattern analysis and machine intelligence, vol. 42, no. 9, pp. 2225–2239, 2019."
+      }
+    },
+    {
+      "id": "p137-ref-44",
+      "role": "cited",
+      "group": "method",
+      "label": "Diffuse and disperse",
+      "title": "Diffuse and disperse: Image generation with representation regularization",
+      "authors": "R. Wang and K. He",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.09027",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[45] R. Wang and K. He, “Diffuse and disperse: Image generation with representation regularization,” arXiv preprint arXiv:2506.09027, 2025."
+      }
+    },
+    {
+      "id": "p137-ref-45",
+      "role": "cited",
+      "group": "data",
+      "label": "Navsim",
+      "title": "Navsim: Datadriven non-reactive autonomous vehicle simulation and benchmarking",
+      "authors": "D. Dauner, M. Hallgarten, T. Li, X. Weng, Z. Huang, Z. Yang, H. Li, I. Gilitschenski, B. Ivanovic, M. Pavone, and et. al.",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, vol. 37",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[46] D. Dauner, M. Hallgarten, T. Li, X. Weng, Z. Huang, Z. Yang, H. Li, I. Gilitschenski, B. Ivanovic, M. Pavone, and et. al., “Navsim: Datadriven non-reactive autonomous vehicle simulation and benchmarking,” Advances in Neural Information Processing Systems, vol. 37, pp. 28 706– 28 719, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-47",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Pytorch lightning",
+      "title": "Pytorch lightning",
+      "authors": "W. A. Falcon",
+      "year": 2019,
+      "venue": "GitHub, vol. 3",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[49] W. A. Falcon, “Pytorch lightning,” GitHub, vol. 3, 2019."
+      }
+    },
+    {
+      "id": "p137-ref-48",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Adam",
+      "title": "Adam: A method for stochastic optimization",
+      "authors": "D. P. Kingma and J. Ba",
+      "year": 2015,
+      "venue": "in International Conference on Learning Representations (ICLR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[50] D. P. Kingma and J. Ba, “Adam: A method for stochastic optimization,” in International Conference on Learning Representations (ICLR), 2015. [Online]. Available: https://arxiv.org/abs/1412.6980"
+      }
+    },
+    {
+      "id": "p137-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "Parting with misconceptions about learning-based vehicle motion planning",
+      "title": "Parting with misconceptions about learning-based vehicle motion planning",
+      "authors": "D. Dauner, M. Hallgarten, A. Geiger, and K. Chitta",
+      "year": 2023,
+      "venue": "Jun",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[51] D. Dauner, M. Hallgarten, A. Geiger, and K. Chitta, “Parting with misconceptions about learning-based vehicle motion planning,” Jun 2023."
+      }
+    },
+    {
+      "id": "p137-ref-50",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Deep residual learning for image recognition",
+      "title": "Deep residual learning for image recognition",
+      "authors": "K. He, X. Zhang, S. Ren, and J. Sun",
+      "year": 2016,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[52] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image recognition,” in 2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR), Jun 2016. [Online]. Available: http://dx.doi.org/10.1109/cvpr.2016.90"
+      }
+    },
+    {
+      "id": "p137-ref-51",
+      "role": "cited",
+      "group": "method",
+      "label": "An energy and gpu-computation efficient backbone network for real-time object detection",
+      "title": "An energy and gpu-computation efficient backbone network for real-time object detection",
+      "authors": "Y. Lee, J.-w. Hwang, S. Lee, Y. Bae, and J. Park",
+      "year": 2019,
+      "venue": "in",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[53] Y. Lee, J.-w. Hwang, S. Lee, Y. Bae, and J. Park, “An energy and gpu-computation efficient backbone network for real-time object detection,” in 2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), Jun 2019. [Online]. Available: http://dx.doi.org/10.1109/cvprw.2019.00103"
+      }
+    },
+    {
+      "id": "p137-ref-52",
+      "role": "cited",
+      "group": "method",
+      "label": "Openvla",
+      "title": "Openvla: An open-source vision-language-action model",
+      "authors": "M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi, and et. al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.09246",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[54] M. J. Kim, K. Pertsch, S. Karamcheti, T. Xiao, A. Balakrishna, S. Nair, R. Rafailov, E. Foster, G. Lam, P. Sanketi, and et. al., “Openvla: An open-source vision-language-action model,” arXiv preprint arXiv:2406.09246, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-53",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Emma",
+      "title": "Emma: End-to-end multimodal model for autonomous driving",
+      "authors": "J.-J. Hwang, R. Xu, H. Lin, W.-C. Hung, J. Ji, K. Choi, D. Huang, T. He, P. Covington, B. Sapp, and et. al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.23262",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[55] J.-J. Hwang, R. Xu, H. Lin, W.-C. Hung, J. Ji, K. Choi, D. Huang, T. He, P. Covington, B. Sapp, and et. al., “Emma: End-to-end multimodal model for autonomous driving,” arXiv preprint arXiv:2410.23262, 2024."
+      }
+    },
+    {
+      "id": "p137-ref-54",
+      "role": "cited",
+      "group": "method",
+      "label": "Pseudo-simulation for autonomous driving",
+      "title": "Pseudo-simulation for autonomous driving",
+      "authors": "W. Cao, M. Hallgarten, T. Li, D. Dauner, X. Gu, C. Wang, Y. Miron, M. Aiello, H. Li, I. Gilitschenski, and et. al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.04218",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[56] W. Cao, M. Hallgarten, T. Li, D. Dauner, X. Gu, C. Wang, Y. Miron, M. Aiello, H. Li, I. Gilitschenski, and et. al., “Pseudo-simulation for autonomous driving,” arXiv preprint arXiv:2506.04218, 2025."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入50条可定位引用。抽取候选54条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 50,
+    "totalReferences": 56
+  }
+}

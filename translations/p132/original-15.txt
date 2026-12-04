@@ -1,0 +1,2 @@
+Figure 18: Visual comparison of different generative models. Our DriveSora maintains consistent spatial-temporal appearance where the
+previous methods fail.

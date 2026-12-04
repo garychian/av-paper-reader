@@ -1,0 +1,63 @@
+Table 1. Comparison of popular occupancy datasets. Length is the total time this dataset covers. Scenarios are the number of scenarios,
+usually a proxy for data diversity. Voxel Range is the range of the occupancy grid. Resolution is the per-voxel size. Flow is whether this
+dataset provides occupancy flow. Obj Categories are the number of category labels provided in the dataset.
+
+Dataset               Data Source    Length Scenarios Sampling Rate    Voxel Range (m)    Resolution (m)   Flow   Obj Categories
+
+Occ3D nuScenes [52]      nuScenes       9.5 hrs   1110       2 Hz      [±40, ±40, −1 ∼5.4]     0.2 / 0.4            -          17
+Occ3D Waymo [52]      Waymo        4.0 hrs    998       10 Hz     [±40, ±40, −1 ∼5.4]     0.2 / 0.4            -          15
+SurroundOcc [67]         nuScenes       9.5 hrs   1110       2 Hz      [±40, ±40, −1 ∼5.4]        0.5               -          17
+OpenOccupancy [60]      nuScenes       9.5 hrs   1110       2 Hz     [±51.2, ±51.2, −5 ∼3]       0.1               -          17
+CoHFF [49]          OpenCOOD     0.69 hrs    44       10 Hz     [±51.2, ±51.2, −5 ∼3]       1.0               -          10
+
+                      nuScenes, Waymo
+UniOcc (Ours)                          14.2 hrs   2152   2 Hz / 10 Hz  [±40, ±40, −1 ∼5.4]     0.2 / 0.4    Voxel Level    10, 15, 17
+               CARLA, OpenCOOD
+
+
+to all voxels of an object (thus missing object rotation), our      cies {Gt,...,t+Wfut}, optionally conditioned on fine-grained
+approach computes individual voxel flows capturing both     ego trajectories T ew,t: t+Wfut or high-level driving intentions
+translation and rotation. We separately compute the flow       (e.g., Turn Right). For certain use cases, forecasting meth-
+for dynamic foreground objects (e.g., Car, Pedestrian) and     ods may also produce the future flow F t: t+Wfut or future
+static background environment (e.g., Road, Vegetation) and     ego movement T ew,t: t+Wfut . As discussed in Section 4.2,
+merge dynamic and static flows into F. As illustrated in      this joint occupancy-and-flow forecasting scheme can help
+Figure 3, this voxel-level flow captures full 3D motion, in-     capture complex motion patterns over time.
+cluding rotation. The details of our computation algorithm     Cooperative Occupancy  Prediction and  Forecasting
+can be found in the supplementary materials and code.         with Optional Flow.  Under cooperative settings, multi-
+Backward Occupancy Flow.  Analogous to the forward      ple connected vehicles (CAVs) collaborate by sharing ei-
+flow, we define a 4D tensor B ∈RL×W ×H×3 to cap-      ther image or occupancy data.  From the ego vehicle’s
+ture backward motion vectors. Instead of computing each      perspective,  it receives the shared historical observations
+voxel’s displacement from t to t+1, we evaluate the motion      {It−Wobs,...,tCAV     } or {Gt−Wobs,...,tCAV     } alongside transformations
+from t to t−1. This backward flow is particularly useful for     mapping CAV frames to the ego frame. The output remains
+models that benefit from reverse-time supervision or multi-      the same (i.e., single-ego occupancy or forecast), but the
+future training strategies [35].                                 increased viewpoint coverage can mitigate occlusions and
+Object Annotations. We also provide object-level anno-     improve overall scene understanding.
+tations as a list of dictionaries, each containing: ❶Agent-
+                                                          e         3.3. Unified Datasets
+to-Ego Transformation. A transformation matrix T a ∈
+                                        We build our unified dataset from the following sources:SE(3) that maps the agent’s local coordinate system into
+the ego frame. This captures both the agent’s position and      • nuScenes [3] and Waymo [51]. Both datasets provide
+orientation relative to the ego vehicle. ❷Size. A 3D vec-      camera images, LiDAR sweeps, and object-level annota-
+tor d ∈R3 describing the bounding box dimensions of the        tions. As neither directly includes 3D occupancy labels,
+agent (length, width, height). ❸Category. The object’s     we synthesize occupancy ground truth via three pseudo-
+semantic class label, following the definitions in Table 10.         labeling pipelines: Occ3D [52], OpenOccupancy [60],
+                                                        and SurroundOcc [67].  This multi-tool approach in-
+3.2. Task Categories                                          creases robustness and diversity in labeled outputs.
+                                                                          • CARLA [8]. We use CARLA’s simulation engine toOur unified inputs enable a broad range of occupancy-
+                                                               generate an unlimited variety of virtual driving scenes,centric tasks, spanning both static prediction and dynamic
+                                                       from which we can extract “perfect” 3D occupancy labelsforecasting. By employing a unified representation across
+                                                             (meshes, object states, etc.). These realistic yet control-multiple domains, we simplify cross-dataset training and al-
+                                                                     lable scenarios are publicly released, enabling straight-low fair comparisons of methods that tackle different sub-
+                                                            forward large-scale training. Our framework offers theproblems. Below, we outline three representative tasks:
+                                                               option to generate an arbitrary length of data.Occupancy Prediction. Here, the model consumes the past
+                                                                          • OpenCOOD [75].  Built on CARLA, OpenCOOD of-Wobs camera frames {It−Wobs,...,t}, together with their FOV
+masks {U t−Wobs,...,t} and camera parameters (intrinsics Int,        fers multi-vehicle cooperation scenarios. We extend its
+                                                                 data-generation scripts to export 3D occupancy from sim-extrinsics Ext). The output is the current 3D occupancy grid
+Gt, which captures the scene at time t.                            ulated meshes, thus expanding our dataset with collabo-
+                                                                        rative driving examples.Occupancy Forecasting with Optional Flow. In the fore-
+casting setting, the input is the historical data over Wobs      3.4. Unified Occupancy Processing Toolkit
+frames—either voxel grids {Gt−Wobs,...,t} or camera im-    Most occupancy-based approaches focus solely on generat-
+ages {It−Wobs,...,t}.  The model predicts future occupan-     ing an occupancy grid but provide limited tools for down-
+
+
+                                                 4

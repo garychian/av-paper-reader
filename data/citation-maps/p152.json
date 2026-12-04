@@ -1,0 +1,990 @@
+{
+  "paperId": "p152",
+  "title": "Predictive Planner for Autonomous Driving with Consistency Models",
+  "titleZh": "基于一致性模型的自动驾驶预测规划器",
+  "authors": "Anjian Li, Sangjae Bae, David Isele, Ryne Beeson, Faizan M. Tariq",
+  "venue": "ITSC 2025",
+  "absUrl": "https://arxiv.org/abs/2502.08033",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p152",
+      "role": "center",
+      "label": "Predictive Planner for Autonomous Driving with Consistency Models",
+      "title": "Predictive Planner for Autonomous Driving with Consistency Models",
+      "authors": "Anjian Li, Sangjae Bae, David Isele, Ryne Beeson, Faizan M. Tariq",
+      "year": 2025,
+      "venue": "ITSC 2025",
+      "libraryId": "p152",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Predictive Planner for Autonomous Driving with Consistency Models\nAnjian Li∗1,2, Sangjae Bae1, David Isele1, Ryne Beeson2, Faizan M. Tariq∗1\nAbstract— Trajectory prediction and planning are essential\nfor autonomous vehicles to navigate safely and efficiently in\ndynamic environments. Traditional approaches often treat them\nseparately, limiting the ability for interactive planning. While\nrecent diffusion-based generative models have shown promise\nin multi-agent trajectory generation, their slow sampling is less\nsuitable for high-frequency planning tasks. In this paper, we\nleverage the consistency model to build a predictive planner\nthat samples from a joint distribution of ego and surrounding\nagents, conditioned on the ego vehicle’s navigational goal.\nTrained on real-world human driving datasets, our consis-\ntency model generates higher-quality trajectories with fewer\nsampling steps than standard diffusion models, making it\nmore suitable for real-time deployment. To enforce multiple\nplanning constraints simultaneously on the ego trajectory, a\nnovel online guided sampling approach inspired by the Alter-\nnating Direction Method of Multipliers (ADMM) is introduced.\nEvaluated on the Waymo Open Motion Dataset (WOMD),\nour method enables proactive behavior such as nudging and\nyielding, and also demonstrates smoother, safer, and more\nefficient trajectories and satisfaction of multiple constraints\nunder a limited computational budget. The project website is\nat https://anjianli21.github.io/projects/predictive planner/.\nI. INTRODUCTION\nTo navigate safely and efficiently in a dynamic environ-\nment, autonomous vehicles must effectively predict and in-\nteract with diverse road participants, including other vehicles,\npedestrians, and cyclists. This typically requires a prediction\nmodule to anticipate other agents’ future trajectories and a\nplanning module to generate trajectories for the ego vehicle.\nTraditionally, these two modules usually operate in a\ndecoupled, alternating manner [9], [29], [46], [48], which in-\ntroduces fundamental limitations. Some approaches integrate\ndata-driven predictions into an optimization-based planner\nthat is inherently reactive rather than proactive [16]. In highly\ninteractive scenarios, such as lane merging where proactive\nnudging is essential, reactive planning may cause the ego\nvehicle to be stuck [4], [5]. Also, existing work attempts\nto incorporate the ego vehicle’s plan into the prediction\nmodule [19], but the initial ego plans may already be subop-\ntimal if ignoring future interaction with others. In addition,\nthe alternation between prediction and planning introduces\ncomputational inefficiency, making it challenging to meet the\ndemands of real-time operation.\nRecently, there has been growing interest in multi-agent\ntrajectory generation using purely data-driven approaches.\nTransformer-based methods have been widely adopted for\nmulti-agent prediction tasks [39], [31]. Diffusion models,\n1Honda Research Institute, San Jose, CA, 95134, USA\n2Princeton University, Princeton, NJ, 08544, USA\n∗Corresponding authors: anjianl@princeton.edu &\nfaizan tariq@honda-ri.com\nwith their strong ability to sample from high-dimensional\nmultimodal distributions, have been adopted that improve the\nprediction performance [24]. Compared to transformer-based\nmodels, diffusion models also support controllable gener-\nation through guidance methods, making them particularly\nsuitable for scenario generation [20], [55], [8].\nHowever, diffusion models typically require many sam-\npling steps to obtain high-quality samples, which becomes\nchallenging to meet the demands of real-time operations on\nautonomous vehicles. To address this limitation, consistency\nmodels [44] are designed to generate data directly from noise\nin a single step or a small number of steps. This significantly\nimproves sample efficiency and maintains high quality under\nlimited computational budgets[12], [32].\nIn this paper, we present a predictive planner for au-\ntonomous driving with a unified data-driven framework.\nOur key idea is to leverage a consistency model to sample\nthe joint distribution of the ego and surrounding agents’\nfuture trajectories, given the map, trajectory history, and\nthe ego vehicle’s goal. Consistency models enable high-\nquality trajectory generation with only a few sampling steps,\nmaking them more suitable for online planning than standard\ndiffusion models. Trained on WOMD [13], our method\ncaptures complex agent interactions and produces proactive\ntrajectories observed in real-world driving. To further enforce\nmultiple planning constraints, we introduce a novel online\nguided sampling approach inspired by ADMM [6]. Our\nplanner is also encoder-agnostic and can be integrated with\nany suitable scene encoder.\nExperiments show that our consistency model-based plan-\nner generates proactive behaviors, e.g., nudging and yielding,\nwithout alternation between prediction and planning. It out-\nperforms both diffusion models and an accelerated variant\nDDIM [41] with smoother, safer, and more efficient tra-\njectories under limited computational budgets. Compared to\ntransformer-based models, we enable controllable generation\nthat significantly improves satisfaction of multiple trajectory\nconstraints without affecting the original distribution.\nII. RELATED WORK\nTraditionally, trajectory planning is often formulated as\na numerical optimization problem, typically decomposed\ninto path planning and speed planning to facilitate real-time\noperation in dynamic environments [2], [49]. Beyond stan-\ndalone planning, preliminary effort have integrated trajectory\npredictions into planner design for collision avoidance [29],\n[47], [22], [30] and proactive motion planning [3], [15], [34],\n[37], but either struggle to scale with the number of agents\n[21] or compromise optimality due to a restrictive exploration\narXiv:2502.08033v3  [cs.RO]  21 Jul 2025\n"
+      }
+    },
+    {
+      "title": "Is conditional generative modeling all you need for decision-making?",
+      "authors": "Anurag Ajay, Yilun Du, Abhi Gupta, Joshua Tenenbaum, Tommi Jaakkola, and Pulkit Agrawal",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2211.15657",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[1] Anurag Ajay, Yilun Du, Abhi Gupta, Joshua Tenenbaum, Tommi\nJaakkola, and Pulkit Agrawal.\nIs conditional generative modeling\nall you need for decision-making? arXiv preprint arXiv:2211.15657,\n2022."
+      },
+      "id": "p152-ref-1",
+      "role": "cited",
+      "label": "Is conditional generative modeling all you need for decision-making?",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-profile quadratic programming (mpqp) for optimal gap selection and speed planning of autonomous driving",
+      "authors": "Alexandre Miranda Anon, Sangjae Bae, Manish Saroya, and David Isele",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2401.06305",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[2] Alexandre Miranda Anon, Sangjae Bae, Manish Saroya, and David\nIsele. Multi-profile quadratic programming (mpqp) for optimal gap\nselection and speed planning of autonomous driving. arXiv preprint\narXiv:2401.06305, 2024."
+      },
+      "id": "p152-ref-2",
+      "role": "cited",
+      "label": "Multi-profile quadratic programming (mpqp) for optimal gap selection and speed p",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lanechange in dense traffic with model predictive control and neural networks",
+      "authors": "Sangjae Bae, David Isele, Alireza Nakhaei, Peng Xu, Alexandre Miranda Anon, Chiho Choi, Kikuo Fujimura, and Scott Moura",
+      "year": 2022,
+      "venue": "IEEE Transactions on Control Systems Technology, 31(2):646– 659",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[3] Sangjae Bae, David Isele, Alireza Nakhaei, Peng Xu, Alexandre Mi-\nranda Anon, Chiho Choi, Kikuo Fujimura, and Scott Moura. Lane-\nchange in dense traffic with model predictive control and neural net-\nworks. IEEE Transactions on Control Systems Technology, 31(2):646–\n659, 2022."
+      },
+      "id": "p152-ref-3",
+      "role": "cited",
+      "label": "Lanechange in dense traffic with model predictive control and neural networks",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cooperation-aware lane change maneuver in dense traffic based on model predictive control with recurrent neural network",
+      "authors": "Sangjae Bae, Dhruv Saxena, Alireza Nakhaei, Chiho Choi, Kikuo Fujimura, and Scott Moura",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[4] Sangjae Bae, Dhruv Saxena, Alireza Nakhaei, Chiho Choi, Kikuo\nFujimura, and Scott Moura. Cooperation-aware lane change maneuver\nin dense traffic based on model predictive control with recurrent neural\nnetwork. In 2020 American Control Conference (ACC), pages 1209–\n1216. IEEE, 2020."
+      },
+      "id": "p152-ref-4",
+      "role": "cited",
+      "label": "Cooperation-aware lane change maneuver in dense traffic based on model predictiv",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Don’t get stuck: A deadlock recovery approach",
+      "authors": "Francesca Baldini, Faizan M Tariq, Sangjae Bae, and David Isele",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[5] Francesca Baldini, Faizan M Tariq, Sangjae Bae, and David Isele.\nDon’t get stuck: A deadlock recovery approach.\nIn 2024 IEEE\n27th International Conference on Intelligent Transportation Systems\n(ITSC). IEEE, 2024."
+      },
+      "id": "p152-ref-5",
+      "role": "cited",
+      "label": "Don’t get stuck",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Distributed optimization and statistical learning via the alternating direction method of multipliers",
+      "authors": "Stephen Boyd, Neal Parikh, Eric Chu, Borja Peleato, Jonathan Eckstein, et al",
+      "year": 2011,
+      "venue": "Foundations and Trends® in Machine learning, 3(1):1–122",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[6] Stephen Boyd, Neal Parikh, Eric Chu, Borja Peleato, Jonathan Eck-\nstein, et al. Distributed optimization and statistical learning via the\nalternating direction method of multipliers. Foundations and Trends®\nin Machine learning, 3(1):1–122, 2011."
+      },
+      "id": "p152-ref-6",
+      "role": "cited",
+      "label": "Distributed optimization and statistical learning via the alternating direction ",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[7] Holger\nCaesar,\nVarun\nBankiti,\nAlex\nH\nLang,\nSourabh\nVora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo\nBaldan, and Oscar Beijbom.\nnuscenes: A multimodal dataset for\nautonomous driving. In Proceedings of the IEEE/CVF conference on\ncomputer vision and pattern recognition, pages 11621–11631, 2020."
+      },
+      "id": "p152-ref-7",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Controllable safety-critical closed-loop traffic simulation via guided diffusion",
+      "authors": "Wei-Jer Chang, Francesco Pittaluga, Masayoshi Tomizuka, Wei Zhan, and Manmohan Chandraker",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2401.00391",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[8] Wei-Jer Chang, Francesco Pittaluga, Masayoshi Tomizuka, Wei\nZhan, and Manmohan Chandraker.\nControllable safety-critical\nclosed-loop traffic simulation via guided diffusion.\narXiv preprint\narXiv:2401.00391, 2023."
+      },
+      "id": "p152-ref-8",
+      "role": "cited",
+      "label": "Controllable safety-critical closed-loop traffic simulation via guided diffusion",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Interactive joint planning for autonomous vehicles",
+      "authors": "Yuxiao Chen, Sushant Veer, Peter Karkus, and Marco Pavone",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[9] Yuxiao Chen, Sushant Veer, Peter Karkus, and Marco Pavone.\nIn-\nteractive joint planning for autonomous vehicles. IEEE Robotics and\nAutomation Letters, 2023."
+      },
+      "id": "p152-ref-9",
+      "role": "cited",
+      "label": "Interactive joint planning for autonomous vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Diffusion policy: Visuomotor policy learning via action diffusion",
+      "authors": "Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin Burchfiel, and Shuran Song",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.04137",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[10] Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau,\nBenjamin Burchfiel, and Shuran Song. Diffusion policy: Visuomotor\npolicy learning via action diffusion. arXiv preprint arXiv:2303.04137,\n2023."
+      },
+      "id": "p152-ref-10",
+      "role": "cited",
+      "label": "Diffusion policy",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Diffusion models beat gans on image synthesis",
+      "authors": "Prafulla Dhariwal and Alexander Nichol",
+      "year": 2021,
+      "venue": "Advances in neural information processing systems, 34:8780–8794",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[11] Prafulla Dhariwal and Alexander Nichol.\nDiffusion models beat\ngans on image synthesis. Advances in neural information processing\nsystems, 34:8780–8794, 2021."
+      },
+      "id": "p152-ref-11",
+      "role": "cited",
+      "label": "Diffusion models beat gans on image synthesis",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Consistency models as a rich and efficient policy class for reinforcement learning",
+      "authors": "Zihan Ding and Chi Jin",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.16984",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[12] Zihan Ding and Chi Jin. Consistency models as a rich and efficient pol-\nicy class for reinforcement learning. arXiv preprint arXiv:2309.16984,\n2023."
+      },
+      "id": "p152-ref-12",
+      "role": "cited",
+      "label": "Consistency models as a rich and efficient policy class for reinforcement learni",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset",
+      "authors": "Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Ben Sapp, Charles R Qi, Yin Zhou, et al",
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[13] Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang\nZhao, Sabeek Pradhan, Yuning Chai, Ben Sapp, Charles R Qi, Yin\nZhou, et al. Large scale interactive motion forecasting for autonomous\ndriving: The waymo open motion dataset.\nIn Proceedings of the\nIEEE/CVF International Conference on Computer Vision, pages 9710–\n9719, 2021."
+      },
+      "id": "p152-ref-13",
+      "role": "cited",
+      "label": "Large scale interactive motion forecasting for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Hierarchical game-theoretic planning for autonomous vehicles",
+      "authors": "Jaime F Fisac, Eli Bronstein, Elis Stefansson, Dorsa Sadigh, S Shankar Sastry, and Anca D Dragan",
+      "year": 2019,
+      "venue": "In",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[14] Jaime F Fisac, Eli Bronstein, Elis Stefansson, Dorsa Sadigh, S Shankar\nSastry, and Anca D Dragan. Hierarchical game-theoretic planning for\nautonomous vehicles. In 2019 International conference on robotics\nand automation (ICRA), pages 9590–9596. IEEE, 2019."
+      },
+      "id": "p152-ref-14",
+      "role": "cited",
+      "label": "Hierarchical game-theoretic planning for autonomous vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Active probing with multimodal predictions for motion planning",
+      "authors": "Darshan Gadginmath, Farhad Nawaz, Minjun Sung, Faizan M Tariq, Sangjae Bae, David Isele, Fabio Pasqualetti, and Jovin D’sa",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "[15] Darshan Gadginmath, Farhad Nawaz, Minjun Sung, Faizan M Tariq,\nSangjae Bae, David Isele, Fabio Pasqualetti, and Jovin D’sa. Active\nprobing with multimodal predictions for motion planning. In 2025\nIEEE/RSJ International Conference on Intelligent Robots and Systems\n(IROS). IEEE, 2025."
+      },
+      "id": "p152-ref-15",
+      "role": "cited",
+      "label": "Active probing with multimodal predictions for motion planning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Interaction-aware trajectory planning for autonomous vehicles with analytic integration of neural networks into model predictive control",
+      "authors": "Piyush Gupta, David Isele, Donggun Lee, and Sangjae Bae",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[16] Piyush\nGupta,\nDavid\nIsele,\nDonggun\nLee,\nand\nSangjae\nBae.\nInteraction-aware trajectory planning for autonomous vehicles with\nanalytic integration of neural networks into model predictive control.\nIn 2023 IEEE International Conference on Robotics and Automation\n(ICRA), pages 7794–7800. IEEE, 2023."
+      },
+      "id": "p152-ref-16",
+      "role": "cited",
+      "label": "Interaction-aware trajectory planning for autonomous vehicles with analytic inte",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Denoising diffusion probabilistic models",
+      "authors": "Jonathan Ho, Ajay Jain, and Pieter Abbeel",
+      "year": 2020,
+      "venue": "Advances in neural information processing systems, 33:6840–6851",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[17] Jonathan Ho, Ajay Jain, and Pieter Abbeel.\nDenoising diffusion\nprobabilistic models.\nAdvances in neural information processing\nsystems, 33:6840–6851, 2020."
+      },
+      "id": "p152-ref-17",
+      "role": "cited",
+      "label": "Denoising diffusion probabilistic models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Active uncertainty reduction for safe and efficient interaction planning: A shielding-aware dual control approach",
+      "authors": "Haimin Hu, David Isele, Sangjae Bae, and Jaime F Fisac",
+      "year": 2024,
+      "venue": "The International Journal of Robotics Research, 43(9):1382–1408",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[18] Haimin Hu, David Isele, Sangjae Bae, and Jaime F Fisac.\nActive\nuncertainty reduction for safe and efficient interaction planning: A\nshielding-aware dual control approach. The International Journal of\nRobotics Research, 43(9):1382–1408, 2024."
+      },
+      "id": "p152-ref-18",
+      "role": "cited",
+      "label": "Active uncertainty reduction for safe and efficient interaction planning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Conditional predictive behavior planning with inverse reinforcement learning for human-like autonomous driving",
+      "authors": "Zhiyu Huang, Haochen Liu, Jingda Wu, and Chen Lv",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 24(7):7244–7258",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[19] Zhiyu Huang, Haochen Liu, Jingda Wu, and Chen Lv. Conditional\npredictive behavior planning with inverse reinforcement learning for\nhuman-like autonomous driving.\nIEEE Transactions on Intelligent\nTransportation Systems, 24(7):7244–7258, 2023."
+      },
+      "id": "p152-ref-19",
+      "role": "cited",
+      "label": "Conditional predictive behavior planning with inverse reinforcement learning for",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Versatile scene-consistent traffic scenario generation as optimization with diffusion",
+      "authors": "Zhiyu Huang, Zixu Zhang, Ameya Vaidya, Yuxiao Chen, Chen Lv, and Jaime Fern´andez Fisac",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.02524",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[20] Zhiyu Huang, Zixu Zhang, Ameya Vaidya, Yuxiao Chen, Chen\nLv, and Jaime Fern´andez Fisac.\nVersatile scene-consistent traffic\nscenario generation as optimization with diffusion.\narXiv preprint\narXiv:2404.02524, 2024."
+      },
+      "id": "p152-ref-20",
+      "role": "cited",
+      "label": "Versatile scene-consistent traffic scenario generation as optimization with diff",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Interactive decision making for autonomous vehicles in dense traffic",
+      "authors": "David Isele",
+      "year": 2019,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[21] David Isele.\nInteractive decision making for autonomous vehicles\nin dense traffic.\nIn 2019 IEEE Intelligent Transportation Systems\nConference (ITSC), pages 3981–3986. IEEE, 2019."
+      },
+      "id": "p152-ref-21",
+      "role": "cited",
+      "label": "Interactive decision making for autonomous vehicles in dense traffic",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Delayed-decision motion planning in the presence of multiple predictions",
+      "authors": "David Isele, Alexandre Miranda Anon, Faizan M Tariq, Goro Yeh, Avinash Singh, and Sangjae Bae",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[22] David Isele, Alexandre Miranda Anon, Faizan M Tariq, Goro Yeh,\nAvinash Singh, and Sangjae Bae. Delayed-decision motion planning\nin the presence of multiple predictions. In 2025 IEEE International\nConference on Robotics and Automation (ICRA). IEEE, 2025."
+      },
+      "id": "p152-ref-22",
+      "role": "cited",
+      "label": "Delayed-decision motion planning in the presence of multiple predictions",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning with diffusion for flexible behavior synthesis",
+      "authors": "Michael Janner, Yilun Du, Joshua B Tenenbaum, and Sergey Levine",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2205.09991",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[23] Michael Janner, Yilun Du, Joshua B Tenenbaum, and Sergey Levine.\nPlanning with diffusion for flexible behavior synthesis. arXiv preprint\narXiv:2205.09991, 2022."
+      },
+      "id": "p152-ref-23",
+      "role": "cited",
+      "label": "Planning with diffusion for flexible behavior synthesis",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Motiondiffuser: Controllable multiagent motion prediction using diffusion",
+      "authors": "Chiyu Jiang, Andre Cornman, Cheolho Park, Benjamin Sapp, Yin Zhou, Dragomir Anguelov, et al",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[24] Chiyu Jiang, Andre Cornman, Cheolho Park, Benjamin Sapp, Yin\nZhou, Dragomir Anguelov, et al. Motiondiffuser: Controllable multi-\nagent motion prediction using diffusion.\nIn Proceedings of the\nIEEE/CVF Conference on Computer Vision and Pattern Recognition,\npages 9644–9653, 2023."
+      },
+      "id": "p152-ref-24",
+      "role": "cited",
+      "label": "Motiondiffuser",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Elucidating the design space of diffusion-based generative models",
+      "authors": "Tero Karras, Miika Aittala, Timo Aila, and Samuli Laine",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:26565–26577",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[25] Tero Karras, Miika Aittala, Timo Aila, and Samuli Laine. Elucidating\nthe design space of diffusion-based generative models. Advances in\nneural information processing systems, 35:26565–26577, 2022."
+      },
+      "id": "p152-ref-25",
+      "role": "cited",
+      "label": "Elucidating the design space of diffusion-based generative models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adam: A method for stochastic optimization",
+      "authors": "Diederik P Kingma",
+      "year": 2014,
+      "venue": "arXiv preprint arXiv:1412.6980",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[26] Diederik P Kingma.\nAdam: A method for stochastic optimization.\narXiv preprint arXiv:1412.6980, 2014."
+      },
+      "id": "p152-ref-26",
+      "role": "cited",
+      "label": "Adam",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Aligning diffusion model with problem constraints for trajectory optimization",
+      "authors": "Anjian Li and Ryne Beeson",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.00342",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[27] Anjian Li and Ryne Beeson.\nAligning diffusion model with\nproblem constraints for trajectory optimization.\narXiv preprint\narXiv:2504.00342, 2025."
+      },
+      "id": "p152-ref-27",
+      "role": "cited",
+      "label": "Aligning diffusion model with problem constraints for trajectory optimization",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Diffusolve: Diffusion-based solver for non-convex trajectory optimization",
+      "authors": "Anjian Li, Zihan Ding, Adji Bousso Dieng, and Ryne Beeson",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.05571",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[28] Anjian Li, Zihan Ding, Adji Bousso Dieng, and Ryne Beeson. Diffu-\nsolve: Diffusion-based solver for non-convex trajectory optimization.\narXiv preprint arXiv:2403.05571, 2024."
+      },
+      "id": "p152-ref-28",
+      "role": "cited",
+      "label": "Diffusolve",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Prediction-based reachability for collision avoidance in autonomous driving",
+      "authors": "Anjian Li, Liting Sun, Wei Zhan, Masayoshi Tomizuka, and Mo Chen",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[29] Anjian Li, Liting Sun, Wei Zhan, Masayoshi Tomizuka, and Mo Chen.\nPrediction-based reachability for collision avoidance in autonomous\ndriving.\nIn 2021 IEEE International Conference on Robotics and\nAutomation (ICRA), pages 7908–7914. IEEE, 2021."
+      },
+      "id": "p152-ref-29",
+      "role": "cited",
+      "label": "Prediction-based reachability for collision avoidance in autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Graph-based path planning with dynamic obstacle avoidance for autonomous parking",
+      "authors": "Farhad Nawaz, Minjun Sung, Darshan Gadginmath, Jovin D’sa, Sangjae Bae, David Isele, Nadia Figueroa, Nikolai Matni, and Faizan M Tariq",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[30] Farhad Nawaz, Minjun Sung, Darshan Gadginmath, Jovin D’sa, Sang-\njae Bae, David Isele, Nadia Figueroa, Nikolai Matni, and Faizan M\nTariq. Graph-based path planning with dynamic obstacle avoidance\nfor autonomous parking.\nIn 2025 IEEE 36th Intelligent Vehicles\nSymposium (IV). IEEE, 2025."
+      },
+      "id": "p152-ref-30",
+      "role": "cited",
+      "label": "Graph-based path planning with dynamic obstacle avoidance for autonomous parking",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Scene transformer: A unified architecture for predicting multiple agent trajectories",
+      "authors": "Jiquan Ngiam, Benjamin Caine, Vijay Vasudevan, Zhengdong Zhang, Hao-Tien Lewis Chiang, Jeffrey Ling, Rebecca Roelofs, Alex Bewley, Chenxi Liu, Ashish Venugopal, et al",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.08417",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[31] Jiquan Ngiam, Benjamin Caine, Vijay Vasudevan, Zhengdong Zhang,\nHao-Tien Lewis Chiang, Jeffrey Ling, Rebecca Roelofs, Alex Bewley,\nChenxi Liu, Ashish Venugopal, et al. Scene transformer: A unified\narchitecture for predicting multiple agent trajectories. arXiv preprint\narXiv:2106.08417, 2021."
+      },
+      "id": "p152-ref-31",
+      "role": "cited",
+      "label": "Scene transformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Consistency policy: Accelerated visuomotor policies via consistency distillation",
+      "authors": "Aaditya Prasad, Kevin Lin, Jimmy Wu, Linqi Zhou, and Jeannette Bohg",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.07503",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[32] Aaditya Prasad, Kevin Lin, Jimmy Wu, Linqi Zhou, and Jeannette\nBohg. Consistency policy: Accelerated visuomotor policies via con-\nsistency distillation. arXiv preprint arXiv:2405.07503, 2024."
+      },
+      "id": "p152-ref-32",
+      "role": "cited",
+      "label": "Consistency policy",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "U-net: Convolutional networks for biomedical image segmentation",
+      "authors": "Olaf Ronneberger, Philipp Fischer, and Thomas Brox",
+      "year": 2015,
+      "venue": "Medical image computing and computer-assisted intervention–MICCAI",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[33] Olaf Ronneberger, Philipp Fischer, and Thomas Brox. U-net: Con-\nvolutional networks for biomedical image segmentation. In Medical\nimage computing and computer-assisted intervention–MICCAI 2015:\n18th international conference, Munich, Germany, October 5-9, 2015,\nproceedings, part III 18, pages 234–241. Springer, 2015."
+      },
+      "id": "p152-ref-33",
+      "role": "cited",
+      "label": "U-net",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Iann-mppi: Interaction-aware neural network-enhanced model predictive path integral approach for autonomous driving",
+      "authors": "Kanghyun Ryu, Minjun Sung, Piyush Gupta, Jovin D’sa, Faizan M. Tariq, David Isele, and Sangjae Bae",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[34] Kanghyun Ryu, Minjun Sung, Piyush Gupta, Jovin D’sa, Faizan M.\nTariq, David Isele, and Sangjae Bae.\nIann-mppi: Interaction-aware\nneural network-enhanced model predictive path integral approach for\nautonomous driving. In 2025 IEEE 28th International Conference on\nIntelligent Transportation Systems (ITSC). IEEE, 2025."
+      },
+      "id": "p152-ref-34",
+      "role": "cited",
+      "label": "Iann-mppi",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning for autonomous cars that leverage effects on human actions",
+      "authors": "Dorsa Sadigh, Shankar Sastry, Sanjit A Seshia, and Anca D Dragan",
+      "year": 2016,
+      "venue": "Robotics: Science and systems, volume 2",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[35] Dorsa Sadigh, Shankar Sastry, Sanjit A Seshia, and Anca D Dragan.\nPlanning for autonomous cars that leverage effects on human actions.\nIn Robotics: Science and systems, volume 2, pages 1–9. Ann Arbor,\nMI, USA, 2016."
+      },
+      "id": "p152-ref-35",
+      "role": "cited",
+      "label": "Planning for autonomous cars that leverage effects on human actions",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Progressive distillation for fast sampling of diffusion models",
+      "authors": "Tim Salimans and Jonathan Ho",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2202.00512",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[36] Tim Salimans and Jonathan Ho.\nProgressive distillation for fast\nsampling of diffusion models. arXiv preprint arXiv:2202.00512, 2022."
+      },
+      "id": "p152-ref-36",
+      "role": "cited",
+      "label": "Progressive distillation for fast sampling of diffusion models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Driving in dense traffic with model-free reinforcement learning",
+      "authors": "Dhruv Mauria Saxena, Sangjae Bae, Alireza Nakhaei, Kikuo Fujimura, and Maxim Likhachev",
+      "year": 2020,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[37] Dhruv Mauria Saxena, Sangjae Bae, Alireza Nakhaei, Kikuo Fujimura,\nand Maxim Likhachev.\nDriving in dense traffic with model-free\nreinforcement learning. In 2020 IEEE International Conference on\nRobotics and Automation (ICRA), pages 5385–5392. IEEE, 2020."
+      },
+      "id": "p152-ref-37",
+      "role": "cited",
+      "label": "Driving in dense traffic with model-free reinforcement learning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Motion transformer with global intention localization and local movement refinement",
+      "authors": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:6531–6543",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[38] Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele.\nMotion\ntransformer with global intention localization and local movement\nrefinement.\nAdvances in Neural Information Processing Systems,\n35:6531–6543, 2022."
+      },
+      "id": "p152-ref-38",
+      "role": "cited",
+      "label": "Motion transformer with global intention localization and local movement refinem",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Mtr++: Multi-agent motion prediction with symmetric scene modeling and guided intention querying",
+      "authors": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[39] Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele.\nMtr++:\nMulti-agent motion prediction with symmetric scene modeling and\nguided intention querying.\nIEEE Transactions on Pattern Analysis\nand Machine Intelligence, 2024."
+      },
+      "id": "p152-ref-39",
+      "role": "cited",
+      "label": "Mtr++",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deep unsupervised learning using nonequilibrium thermodynamics",
+      "authors": "Jascha Sohl-Dickstein, Eric Weiss, Niru Maheswaranathan, and Surya Ganguli",
+      "year": 2015,
+      "venue": "International conference on machine learning",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[40] Jascha Sohl-Dickstein, Eric Weiss, Niru Maheswaranathan, and Surya\nGanguli. Deep unsupervised learning using nonequilibrium thermo-\ndynamics.\nIn International conference on machine learning, pages\n2256–2265. PMLR, 2015."
+      },
+      "id": "p152-ref-40",
+      "role": "cited",
+      "label": "Deep unsupervised learning using nonequilibrium thermodynamics",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Denoising diffusion implicit models",
+      "authors": "Jiaming Song, Chenlin Meng, and Stefano Ermon",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2010.02502",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[41] Jiaming Song, Chenlin Meng, and Stefano Ermon. Denoising diffusion\nimplicit models. arXiv preprint arXiv:2010.02502, 2020."
+      },
+      "id": "p152-ref-41",
+      "role": "cited",
+      "label": "Denoising diffusion implicit models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Efficient and interaction-aware trajectory planning for autonomous vehicles with particle swarm optimization",
+      "authors": "Lin Song, David Isele, Naira Hovakimyan, and Sangjae Bae",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.01575",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[42] Lin Song, David Isele, Naira Hovakimyan, and Sangjae Bae. Efficient\nand interaction-aware trajectory planning for autonomous vehicles\nwith particle swarm optimization. arXiv preprint arXiv:2402.01575,\n2024."
+      },
+      "id": "p152-ref-42",
+      "role": "cited",
+      "label": "Efficient and interaction-aware trajectory planning for autonomous vehicles with",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Improved techniques for training consistency models",
+      "authors": "Yang Song and Prafulla Dhariwal",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.14189",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[43] Yang Song and Prafulla Dhariwal. Improved techniques for training\nconsistency models. arXiv preprint arXiv:2310.14189, 2023."
+      },
+      "id": "p152-ref-43",
+      "role": "cited",
+      "label": "Improved techniques for training consistency models",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Consistency models",
+      "authors": "Yang Song, Prafulla Dhariwal, Mark Chen, and Ilya Sutskever",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.01469",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[44] Yang Song, Prafulla Dhariwal, Mark Chen, and Ilya Sutskever. Con-\nsistency models. arXiv preprint arXiv:2303.01469, 2023."
+      },
+      "id": "p152-ref-44",
+      "role": "cited",
+      "label": "Consistency models",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Score-based generative modeling through stochastic differential equations",
+      "authors": "Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Abhishek Kumar, Stefano Ermon, and Ben Poole",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2011.13456",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[45] Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Abhishek\nKumar, Stefano Ermon, and Ben Poole.\nScore-based generative\nmodeling through stochastic differential equations.\narXiv preprint\narXiv:2011.13456, 2020."
+      },
+      "id": "p152-ref-45",
+      "role": "cited",
+      "label": "Score-based generative modeling through stochastic differential equations",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Slas: Speed and lane advisory system for highway navigation",
+      "authors": "Faizan M Tariq, David Isele, John S Baras, and Sangjae Bae",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[46] Faizan M Tariq, David Isele, John S Baras, and Sangjae Bae. Slas:\nSpeed and lane advisory system for highway navigation. In 2022 IEEE\n61st Conference on Decision and Control (CDC), pages 6979–6986.\nIEEE, 2022."
+      },
+      "id": "p152-ref-46",
+      "role": "cited",
+      "label": "Slas",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Rcms: Risk-aware crash mitigation system for autonomous vehicles",
+      "authors": "Faizan M Tariq, David Isele, John S Baras, and Sangjae Bae",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[47] Faizan M Tariq, David Isele, John S Baras, and Sangjae Bae. Rcms:\nRisk-aware crash mitigation system for autonomous vehicles. In 2023\nIEEE 26th International Conference on Intelligent Transportation\nSystems (ITSC), pages 3950–3957. IEEE, 2023."
+      },
+      "id": "p152-ref-47",
+      "role": "cited",
+      "label": "Rcms",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Autonomous vehicle overtaking in a bidirectional mixed-traffic setting",
+      "authors": "Faizan M Tariq, Nilesh Suriyarachchi, Christos Mavridis, and John S Baras",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[48] Faizan M Tariq, Nilesh Suriyarachchi, Christos Mavridis, and John S\nBaras. Autonomous vehicle overtaking in a bidirectional mixed-traffic\nsetting. In 2022 American Control Conference (ACC), pages 3132–\n3139. IEEE, 2022."
+      },
+      "id": "p152-ref-48",
+      "role": "cited",
+      "label": "Autonomous vehicle overtaking in a bidirectional mixed-traffic setting",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Frenet corridor planner: An optimal local path planning framework for autonomous driving",
+      "authors": "Faizan M Tariq, Zheng-Hang Yeh, Avinash Singh, Sangjae Bae, and David Isele",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[49] Faizan M Tariq, Zheng-Hang Yeh, Avinash Singh, Sangjae Bae, and\nDavid Isele. Frenet corridor planner: An optimal local path planning\nframework for autonomous driving.\nIn 2025 IEEE 36th Intelligent\nVehicles Symposium (IV). IEEE, 2025."
+      },
+      "id": "p152-ref-49",
+      "role": "cited",
+      "label": "Frenet corridor planner",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Safety assurances for human-robot interaction via confidence-aware game-theoretic human models",
+      "authors": "Ran Tian, Liting Sun, Andrea Bajcsy, Masayoshi Tomizuka, and Anca D Dragan",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[50] Ran Tian, Liting Sun, Andrea Bajcsy, Masayoshi Tomizuka, and\nAnca D Dragan. Safety assurances for human-robot interaction via\nconfidence-aware game-theoretic human models. In 2022 International\nConference on Robotics and Automation (ICRA), pages 11229–11235.\nIEEE, 2022."
+      },
+      "id": "p152-ref-50",
+      "role": "cited",
+      "label": "Safety assurances for human-robot interaction via confidence-aware game-theoreti",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Anytime game-theoretic planning with active reasoning about humans’ latent states for human-centered robots",
+      "authors": "Ran Tian, Liting Sun, Masayoshi Tomizuka, and David Isele",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[51] Ran Tian, Liting Sun, Masayoshi Tomizuka, and David Isele. Any-\ntime game-theoretic planning with active reasoning about humans’\nlatent states for human-centered robots. In 2021 IEEE International\nConference on Robotics and Automation (ICRA), pages 4509–4515.\nIEEE, 2021."
+      },
+      "id": "p152-ref-51",
+      "role": "cited",
+      "label": "Anytime game-theoretic planning with active reasoning about humans’ latent state",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Attention is all you need",
+      "authors": "A Vaswani",
+      "year": 2017,
+      "venue": "Advances in Neural Information Processing Systems",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[52] A Vaswani. Attention is all you need. Advances in Neural Information\nProcessing Systems, 2017."
+      },
+      "id": "p152-ref-52",
+      "role": "cited",
+      "label": "Attention is all you need",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Motion prediction – 2024 – Waymo open dataset",
+      "authors": "Waymo",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[53] Waymo.\nMotion prediction – 2024 – Waymo open dataset.\nhttps://waymo.com/open/challenges/2024/\nmotion-prediction/, 2024. Accessed: December 19, 2024."
+      },
+      "id": "p152-ref-53",
+      "role": "cited",
+      "label": "Motion prediction – 2024 – Waymo open dataset",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Predicting long-term human behaviors in discrete representations via physicsguided diffusion",
+      "authors": "Zhitian Zhang, Anjian Li, Angelica Lim, and Mo Chen",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[54] Zhitian Zhang, Anjian Li, Angelica Lim, and Mo Chen. Predicting\nlong-term human behaviors in discrete representations via physics-\nguided diffusion.\nIn 2024 IEEE/RSJ International Conference on\nIntelligent Robots and Systems (IROS), pages 11500–11507. IEEE,\n2024."
+      },
+      "id": "p152-ref-54",
+      "role": "cited",
+      "label": "Predicting long-term human behaviors in discrete representations via physicsguid",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Guided conditional diffusion for controllable traffic simulation",
+      "authors": "Ziyuan Zhong, Davis Rempe, Danfei Xu, Yuxiao Chen, Sushant Veer, Tong Che, Baishakhi Ray, and Marco Pavone",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "[55] Ziyuan Zhong, Davis Rempe, Danfei Xu, Yuxiao Chen, Sushant Veer,\nTong Che, Baishakhi Ray, and Marco Pavone. Guided conditional dif-\nfusion for controllable traffic simulation. In 2023 IEEE International\nConference on Robotics and Automation (ICRA), pages 3560–3566.\nIEEE, 2023."
+      },
+      "id": "p152-ref-55",
+      "role": "cited",
+      "label": "Guided conditional diffusion for controllable traffic simulation",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 55,
+    "includedReferences": 55,
+    "noteZh": "参考文献区检测到55条，纳入55条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

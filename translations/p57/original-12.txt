@@ -1,0 +1,54 @@
+  Unraveling the Effects of Synthetic Data on End-to-End Autonomous Driving
+
+                           Supplementary Material
+
+A. Agent Spawn Setting Setting                                          Ego Start Point      Trigger Point      Potential Spawn Point       Ego Vehicle        Agent Vehicle
+
+As mentioned in Sec. 3, we adopt two agent spawn meth-
+ods: route-based and trigger-based.  Fig. 7 illustrates these
+two spawn methods.
+Route-Based. With the map topology, we first sample lane
+points at regular intervals as candidate spawn points. From
+these points, we generate routes and filter out those whose
+shorter than a predefined distance threshold. We then assess
+whether these routes interact with ego vehicle’s trajectory,
+forming a set of candidate agent routes. Each time an agent
+is placed, we remove candidate spawn points within a cer-
+tain radius to control spawn density and ensure a reasonable
+scene distribution. Once the agent spawn is complete, all
+agent vehicles follow normal behavior control mechanisms.
+This approach can lead to complex and diverse interactions,                                                                                     (a) Route-Based                  (b) Trigger-Based
+enriching the generated simulation data.
+Trigger-Based. We randomly select points along ego ve-               Figure 7. Illustration of agent spawn settings.
+hicle’s trajectory as trigger points, with a higher preference     Turn depending on whether the vehicle executes a turning
+for those located near intersections. Using the map topol-     maneuver within the scenario. With these classifications,
+ogy, we locate the intersection closest to the route follow-    we can easily select suitable scenes to better generate tar-
+ing the trigger point and identify all lane endpoints within     geted scenarios to address corner cases.
+the intersection as candidate spawn points for agent vehi-                                                Model Training.  The training process for our back-
+cles. For route generation, we select the most interactive                                                       ground models follows Street Gaussians.  Unlike Street
+route from road options such as Follow, TurnLeft, Turn-                                                             Gaussians[45], which focus on rendering images from the
+Right, LaneChangeLeft, and LaneChangeRight, based on                                                                   front three camera views, SceneCrafter requires a wider
+road topology and its interaction potential with ego vehi-                                                                         field of view for both open-loop benchmark generation and
+cle.  Unlike the route-based approach, spawned agents in                                                             closed-loop simulation. Therefore, we use images from all
+the trigger-based method do not start moving immediately.                                                                       five cameras in Waymo Open Dataset to train background
+Instead, they are activated and assigned an initial state only                                                          models. This ensures that even when adjusting parameters
+when the ego vehicle reaches the trigger point. Compared to                                                         such as camera field of view and relative positioning dur-
+the route-based method, the trigger-based approach ensures                                                             ing simulation, we can still produce high-quality rendered
+interaction and allows further expansion of possible events                                                           images.
+based on road topology.
+                                                         B.2. Foreground Rendering Detail
+B. 3D Gaussian Model Library
+                                                  Our foreground vehicles consist of two parts: one is the
+Figures 9 and 10 illustrate the foreground models and static      virtual assets generated using BlenderNeRF, and the other
+models used in our experiments. During open-loop bench-    comes from 3DRealCar. During training, we observe that
+mark generation and closed-loop simulation, we select a      the real dataset had limitations due to the absence of im-
+specific background model from the background model li-     ages from certain perspectives, such as the top and bottom
+brary and register each agent vehicle using one of the fore-     views, as well as reflection challenges. These limitations
+ground models from the foreground model library, which     lead to trained models that do not generalize well in the
+remains consistent throughout the process.                     simulation environment. To address this issue, we explore
+                                                    two approaches.
+B.1. Background Rendering Detail                                                           Virtual Asset Library Editing and Rendering.  The
+Dataset Selection. We select scenarios from Waymo Open      pipeline of foreground gaussian model training for each vir-
+Dataset[38] and categorize them based on time and vehicle      tual asset is illustrated in Figure 12.  To ensure that the
+behavior.  Temporally, the scenarios are divided into Day     rendered results of the 3D Gaussian Model align with real-
+and Night. Behaviorally, they are divided into Straight and     world scene requirements and remove all reflection of asset,

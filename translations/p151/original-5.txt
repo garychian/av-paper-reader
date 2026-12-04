@@ -1,0 +1,60 @@
+where s ∈R2 is a global 2D point, segot=0 and θegot=0 are the   E. Online Scenario Generation by Dynamic Memorization
+ego’s initial position and heading, and R(α) is the 2D rotation  and Retrieval
+matrix by angle α.                                                              Since online scenario generation is considered in this paper,
+  Analysis Requirements includes the behavior library and   the employed LLM agents such as behavior identifier and
+the five required analysis steps. The behavior library is extensi-   trajectory generator should quickly generate scenes similar to
+ble and can be updated by LLM analyzer automatically, which   those previously encountered. However, due to the catastrophic
+is described in Section III-E. Drawing inspiration from the   forgetting of the LLM when the context is very long, additional
+chain-of-thought prompting method [25], the LLM is guided   memorization and retrieval mechanisms are needed to solve
+through the five-step reasoning process. It first interprets the   this problem. Therefore, we designed a dynamic memoriza-
+current states of both vehicles, then contextualizes these within   tion and retrieval mechanism that allows LLM to categorize
+the map topology. Based on the ego vehicle’s inferred intent,   the types of previously encountered scenarios and form a
+the model evaluate which behavior from the library would   structured memory of the generated trajectory generator code.
+most likely result in a high-risk interaction. Finally, it assigns  When encountering new scenarios, if LLM recognizes them as
+an appropriate acceleration yacc to simulate this behavior in   similar behavioral intents, then it will retrieve them based on
+downstream scenario generation.                                the intent labels, and directly adopt the previously generated
+                                                                     trajectory generators, thus speeding up the reasoning process.
+D. Feasible Trajectory Generation with Behavioral Priors
+                                                     To overcome long-context forgetting in LLMs and acceler-
+  We now explain the implementation of Eq. 8. To synthesize   ate online generation, we maintain a growing memory bank:
+realistic and threatening motion patterns of background ve-                         K
+                            M =   (ϕj, fϕj) j=1,              (14)hicles, we propose a three-step trajectory generation pipeline
+guided by behavior-level priors.                           where each entry pairs a behavioral intent label ϕj ∈Ψ with
+  1) Hazardous Endpoint Inference: Given an inferred intent    its previously generated planner fϕj, and K is the number of
+label ϕ, we aim  to  infer the background  vehicle’s  likely   processed scenarios in the history. Given such a memory bank,
+future endpoint under this behavior. The LLM-based code   the generation process can be augmented by retrieval:
+generator is employed to produce executable code block fϕ     1) Intent-based Retrieval: At time t, given a newly inferred
+that computes the endpoint coordinates ybacT   based on the   intent ϕ′t, we search M for the closest stored label:
+current vehicle state and behavior semantics:
+                                            j∗= arg min  d ϕ′t, ϕj  ,            (15)
+                                                                      1≤j≤K
+                  ybacT = fϕ(ybact   , yacc, T).              (11)                                                      where d(·, ·) is the similarity metric used to determine whether
+  2) Interpolated Trajectory Planning: To generate a target   the ϕt is semantically similar to any intent ϕj. If d ϕ′t, ϕj∗ ≤
+trajectory, we first invoke an LLM-based code generator to    ϵret, we then retrieve and reuse the existing planner:
+produce a specialized trajectory planner:
+                                                                                                                                           bft = fϕj∗.                    (16)
+           C(ψ) 7→ftraj = Plannerψ( · ),         (12)   This avoids regenerating code for intents already seen.
+                                                                  2) Expansion via Novel Intent Discovery: In addition, since
+where C : Ψ →C maps the user instruction to a block of
+                                          LLMs can encounter previously unseen scenarios, we also
+executable planner code, and ψ specifies the desired property
+                                                       prompt LLMs to proactively explore new behavioral intent
+and constraint of the planner.
+                                                                         possibilities. If LLMs believe that the behavioral intent in the
+   Finally, the planner ftraj  (e.g. a multi-display spline or                                                                 current scenario is not in the behavioral memory bank, LLMs
+polynomial interpolator) synthesizes a temporally smooth and                                                        need to understand and generate new behavioral intent labels,
+kinematically feasible trajectory, which connects the start point                                                               as well as generate the corresponding trajectory planner code
+ybact   and the inferred endpoint ybacT   :                        and add it to the memory bank as a new memory.
+    =  ybact+1, ybact+2, . . . , ybacT  = ftraj ybact   , ybacT    .  (13)  bYbac                                                          Formally, if no close match exists (i.e. d(ϕt, ϕj∗) > ϵret),                                                                 the LLM Analyzer proposes a new intent label ϕK+1, ex-
+  3) Simulation-Guided Code Refinement: The generated tra-   panding the label set. Then, the corresponding planner fϕK+1
+jectory bYbac  is further evaluated in the simulation testing    is generated via the code-generator agent.  Finally, update
+of  the ego  vehicle.  If  the synthesized  trajectory  fails  to  memory:
+induce meaningful safety-critical events,  it  is sent back to
+                       M ←M ∪   ϕK+1, fϕK+1    , K ←K + 1.   (17)
+the Code Modifier, a refinement module  that  adjusts  the
+original code block fϕ based on the feedback. This refinement     Traditional adversarial generation methods, such as [6], [7],
+continues until the synthesized trajectory meets the predefined   [21], generate safety-critical scenarios by fitting the training
+risk threshold, ensuring the resulting scenario  is genuinely   distributions. Once the model has been trained, the expected
+adversarial and behaviorally consistent. The LLM-based code   types of behavior to generate is fixed. This limits their ef-
+generator and the modifier are both implemented by prompting   fectiveness in dealing with dynamically changing scenarios,
+a general-purpose LLM with carefully engineered instructions.  which is common in real-world driving environments. Instead,

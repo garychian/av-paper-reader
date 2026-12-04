@@ -1,0 +1,157 @@
+temporal task queries
+Self-Attn
+Self-Attn
+Unified Self-Attn
+DA
+DA
+DA
+proj.
+proj.
+proj.
+Collaborative Attention Map
+Front View
+Cross-Attn
+Cross-Attn
+Cross-Attn
+task queries
+Self-Attn
+Cross-Attn
+Q
+Q
+Q
+K
+K
+K
+Q
+K
+sampling offset
+sampling point
+reference point
+Task Deformable 
+Attention Module
+Collaborative 
+Interaction Module
+Temporal 
+Interaction Module
+C
+C
+C
+concatenation
+updated task queries
+DA
+Deformable Attention Module
+agent
+map
+plan
+agent
+map
+plan
+C
+Norm
+FFN & Norm
+× L
+plan
+map
+agent
+agent
+map
+plan
+agent
+map
+plan
+Multi-Granularity Planning Query
+temporal
+spatial
+driving-style
+combine
+Figure 4. Illustration of the detailed architecture of three submod-
+ules within the uniﬁed decoder layer for comprehensive interaction.
+a parallel approach, performing perception and planning
+tasks concurrently for improved performance. DriveTrans-
+former [22] further integrates these tasks within a single
+transformer and achieves excellent performance in closed-
+loop system. Additionally, generative frameworks [31, 59]
+and large language models [38, 43, 46] provide innovative
+perspectives for decision-making and planning, and are in-
+creasingly capturing attention in the ﬁeld.
+3. Method
+3.1. Overview
+The overall network architecture of HiP-AD is illustrated
+in Fig. 3. It consists of a backbone followed by a feature
+pyramid network (FPN) module that extracts multi-scale fea-
+tures {Fi}V
+i=1 from multi-view images {Ii}V
+i=1, and a uniﬁed
+decoder with various task-speciﬁc heads. The uniﬁed de-
+coder takes hybrid task anchors and queries as inputs, which
+are concatenated from agent queries Qa ∈RNa×C, map
+queries Qm ∈RNm×C, and planning queries Qp ∈RNp×C,
+where N represents the number of queries and C denotes
+the feature channel size. The agent query corresponds to
+object detection and motion prediction, while the map and
+multi-granularity planning queries (Sec. 3.3) manage online
+mapping and trajectory prediction. The detection and motion
+prediction heads, along with the map and planning heads,
+predict their respective tasks. The planning head outputs tem-
+poral, spatial, and driving-style waypoints for ego-vehicle
+control. Additionally, the top ka, km, kp updated queries are
+stored in memory for subsequent temporal interactions.
+3.2. Uniﬁed Decoder
+As shown in Fig. 3 and in detail in Fig. 4, the uniﬁed
+decoder consists of three modules: the Temporal Interac-
+tion Module, the Collaborative Interaction Module, and the
+Task Deformable Aggregation Module. Each module is
+designed to facilitate temporal, cross-task, and task-image
+interactions, respectively. Each input task query is associ-
+ated with a corresponding anchor. The agent query uses
+box anchors, Aa ∈RNa×Da, while the map query utilizes
+polyline anchors, Am ∈RNm×Dm, initialized through a
+clustering algorithm, where D denotes the anchor dimen-
+sion. We also model the planning query as a polyline anchor
+Ap ∈RNp×Dp using its T future waypoints.
+Temporal Interaction. The Temporal Interaction Module
+establishes communication between the features of the cur-
+rent task and those of historical tasks, which are retained
+from the previous inference frame via a top k selection mech-
+anism. As shown in the bottom left of the Fig. 4, three dis-
+tinct cross-attention mechanisms for each task’s temporal
+interaction, as well as an additional cross-attention mecha-
+nism that enables enhanced interaction between the planning
+query and temporal perception queries, focusing on histori-
+cal surrounding elements.
+Collaborative Interaction. The Collaborative Interaction
+Module enables cross-task interaction. It incorporates three
+separate self-attention mechanisms, each dedicated to an
+individual task, as well as a uniﬁed self-attention module
+to apply interaction across tasks. Instead of using global
+attention, we construct a geometric attention map for each
+query pair to focus on local and relative elements. Using
+perception query as an example, following [34], we dynami-
+cally adjust BEV receptive ﬁelds through scaling distance as
+attention weight.
+Attention(Q, K, V ) = Softmax(QKT
+√
+C
+−τD)V,
+(1)
+where τ is a learnable coefﬁcient computed from Q by MLP
+functions. D represents the Euclidean distance between two
+object instances, denoted as (di,j). Similarly, we extend the
+computation of minimum distances to generate the attention
+weight by incorporating interactions between map-agent,
+map-map, and agent-map anchors. For planning queries,
+there are no distance constraints, allowing them to access
+information from all tasks.
+Task Deformable Attention. Unlike previous works [22],
+which employ global attention to interact with all multi-view
+image features, we leverage separate deformable attention
+modules to sample local sparse features tailored to each task
+query. Speciﬁcally, we project task anchors to multi-view im-
+ages through the camera parameters, as used in [33, 49]. For
+planning, we distribute reference waypoints across various
+predeﬁned height values and then project them onto multi-
+view images. To sample features of neighboring points, we
+employ several MLPs to learn spatial offsets and associated
+weights based on the projected reference points. The process
+of planning deformable attention (PDA) can be formulated
+25608

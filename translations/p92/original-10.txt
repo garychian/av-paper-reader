@@ -1,0 +1,77 @@
+[23] Yanmao Man, Raymond Muller, Ming Li, Z. Berkay Ce-      [35] Florian Tramer. Detecting adversarial examples is (Nearly)
+       lik, and Ryan Gerdes. That person moves like a car: Mis-           as hard as classifying them. In Proceedings of the 39th in-
+      classification attack detection for autonomous systems using            ternational conference on machine learning, pages 21692–
+     spatiotemporal consistency. In 32nd USENIX Security Sym-          21702. PMLR, 2022. 2
+     posium (USENIX Security 23), pages 6929–6946, Anaheim,      [36] Apostol Vassilev, Alina Oprea, Alie Fordyce, and Hyrum
+    CA, 2023. USENIX Association. 2                                Anderson. Adversarial Machine Learning: A Taxonomy and
+[24] Jan Hendrik Metzen, Tim Genewein, Volker Fischer, and          Terminology of Attacks and Mitigations. Technical Report
+     Bastian Bischoff. On detecting adversarial perturbations. In         NIST Artificial Intelligence (AI) 100-2 E2023, National In-
+     International conference on learning representations, 2017.              stitute of Standards and Technology, 2024. 1
+    2                                                               [37] Jing Wang, Siteng Ma, Yu An, and Ruihai Dong. A compar-
+[25] Khoi Nguyen Tiet Nguyen, Wenyu Zhang, Kangkang Lu,            ative study of vision transformer and convolutional neural
+    Yu-Huan Wu, Xingjian Zheng, Hui Li Tan, and Liangli Zhen.          network models in geological fault detection. IEEE Access,
+   A survey and evaluation of adversarial attacks in object de-           2024. 4
+      tection. IEEE Transactions on Neural Networks and Learn-      [38] Lu Wang, Tianyuan Zhang,  Yikai Han, Muyang Fang,
+     ing Systems, pages 1–17, 2025. 1                                 Ting Jin, and Jiaqi Kang.  Attack end-to-end autonomous
+[26] NHTSA.  Automated driving systems 2.0: A vision for            driving through module-wise noise.   In Proceedings of
+      safety, national highway traffic safety administration and            the IEEE/CVF conference on computer vision and pattern
+      others. Washington, DC: US Department of Transportation,           recognition (CVPR) workshops, pages 8349–8352, 2024. 2
+   DOT HS, 812:442, 2017. 1                                      [39] WEF. Autonomous Vehicles: Timeline and Roadmap Ahead,
+[27] Youssef  Al  Ozaibi,  Manolo  Dulva  Hina,  and Amar           white paper, world economic forum, 2025. 1
+     Ramdane-Cherif.    End-to-end  autonomous  driving  in                                                                     [40] Han Wu, Syed Yunas, Sareh Rowlands, Wenjie Ruan, and
+    CARLA: a survey.  IEEE access :  practical innovations,                                                                   Johan Wahlstr¨om.  Adversarial driving: Attacking end-to-
+     open solutions, 12:146866–146900, 2024. 2                                                                 end autonomous driving. In 2023 IEEE intelligent vehicles
+[28] Said Pertuz, Domenec Puig, and Miguel Angel Garcia. Anal-          symposium (IV), pages 1–7, 2023. 2
+      ysis of focus measure operators for shape-from-focus. Pat-                                                                     [41] Guoping Xu, Xiaxia Wang, Xinglong Wu, Xuesong Leng,
+      tern Recognition, 46(5):1415–1432, 2013. 7, 8                                                                 and Yongchao Xu. Development of residual learning in deep
+[29] Lucian M. Sasu and Sorin M. Grigorescu. Cyberdet: Real-                                                                           neural networks for computer vision: A survey. Engineering
+     time adversarial attacks detection for autonomous robots and                                                                          Applications of Artificial Intelligence, 142:109890, 2025. 4
+      self-driving cars. In 2025 IEEE Intelligent Vehicles Sympo-
+                                                                     [42] Weilin Xu, David Evans, and Yanjun Qi.  Feature squeez-
+     sium (IV), pages 1935–1941, 2025. 2, 7, 8
+                                                                                ing:  Detecting adversarial examples in deep neural net-
+[30] Takami Sato and Qi Alfred Chen.   WIP: On  robust-                                                                     works.    In 25th annual network and  distributed  sys-
+     ness of lane detection models to physical-world adversar-                                                                 tem security symposium, NDSS 2018, san diego, califor-
+       ial attacks in autonomous driving.  NDSS 2022 Automo-                                                                                 nia, USA, february 18-21,  2018. The  Internet  Society,
+      tive and Autonomous Vehicle Security (AutoSec) Workshop,                                                                     2018.  tex.bibsource: dblp computer science bibliography,
+     abs/2107.02488, 2022. 2                                                                                 https://dblp.org tex.timestamp: Thu, 15 Jun 2023 16:53:22
+[31] Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and                                                                  +0200. 2
+    Yu Liu.  Safety-enhanced autonomous driving using inter-
+                                                                     [43] Yuan Xu, Gelei Deng, Xingshuo Han, Guanlin Li, Han Qiu,
+      pretable sensor fusion transformer. In Proceedings of the 6th
+                                                                 and Tianwei Zhang. PhyScout: Detecting sensor spoofing at-
+     conference on robot learning, pages 726–737. PMLR, 2023.
+                                                                            tacks via spatio-temporal consistency. In Proceedings of the
+      2, 5
+                                                              2024 on ACM SIGSAC Conference on Computer and Com-
+[32] Hao Shao, Letian Wang, Ruobing Chen, Steven L. Waslan-                                                                      munications Security, pages 1879–1893, Salt Lake City, UT,
+      der, Hongsheng Li, and Yu Liu.  ReasonNet: End-to-end                                               USA and New York, NY, USA, 2024. Association for Com-
+     driving with temporal and global reasoning. In Proceedings                                                                         puting Machinery. 2
+      of the IEEE/CVF conference on computer vision and pattern
+                                                                     [44] Jindi Zhang, Yang Lou, Jianping Wang, Kui Wu, Kejie Lu,
+     recognition (CVPR), pages 13723–13733, 2023. 2
+                                                                 and Xiaohua Jia. Evaluating adversarial attacks on driving
+[33] Chawin Sitawarin, Arjun Nitin Bhagoji, Arsalan Mose-
+                                                                              safety in vision-based autonomous vehicles. IEEE Internet
+      nia, Mung Chiang, and Prateek Mittal.   Darts:  Deceiv-
+                                                                                of Things Journal, 9(5):3443–3456, 2022. 2
+     ing autonomous cars with toxic signs.   arXiv preprint
+                                                                     [45] Wenjun Zhu, Xiaoyu Ji, Yushi Cheng, Shibo Zhang, and
+     arXiv:1802.06430, 2018. 3
+                                                          Wenyuan Xu.  TPatch: A triggered physical adversarial
+[34] Christian  Szegedy,  Wojciech Zaremba,  Ilya  Sutskever,
+                                                                             patch. In 32nd USENIX Security Symposium (USENIX Se-
+     Joan Bruna, Dumitru Erhan, Ian J. Goodfellow, and Rob
+                                                                                curity 23), pages 661–678, Anaheim, CA, 2023. USENIX
+     Fergus.    Intriguing properties of neural networks.   In
+                                                                           Association. 3
+    2nd international conference on learning representations,
+    ICLR 2014, banff, AB, canada, april 14-16, 2014, con-
+     ference  track proceedings,  2014.    tex.bibsource:  dblp
+     computer science bibliography, https://dblp.org tex.biburl:
+     https://dblp.org/rec/journals/corr/SzegedyZSBEGF13.bib
+     tex.timestamp: Thu, 25 Jul 2019 14:35:25 +0200. 1
+
+
+
+                                                     1704

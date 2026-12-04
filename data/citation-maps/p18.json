@@ -1,0 +1,1193 @@
+{
+  "paperId": "p18",
+  "title": "Neuro-Cognitive Reward Modeling for Human-Centered Autonomous Vehicle Control",
+  "titleZh": "面向人本自动驾驶控制的神经认知奖励建模",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p18",
+      "role": "center",
+      "label": "Neuro-Cognitive Reward Modeling for Human-Centered Autonomous Vehicle Control",
+      "title": "Neuro-Cognitive Reward Modeling for Human-Centered Autonomous Vehicle Control",
+      "authors": "Zhuoli Zhuang, Yu-Cheng Chang, Yu-Kai Wang, Thomas Do, Chin-Teng Lin",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p18",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Neuro-Cognitive Reward Modeling for Human-Centered Autonomous Vehicle\nControl\nZhuoli Zhuang, Yu-Cheng Chang, Yu-Kai Wang, Thomas Do, Chin-Teng Lin\nUniversity of Technology Sydney\n{zhuoli.zhuang, fred.chang, yukai.wang, thomas.do, chin-teng.lin}@uts.edu.au\nAbstract\nRecent advancements in computer vision have accelerated\nthe development of autonomous driving. Despite these ad-\nvancements, training machines to drive in a way that aligns\nwith human expectations remains a significant challenge.\nHuman factors are still essential, as humans possess a so-\nphisticated cognitive system capable of rapidly interpreting\nscene information and making accurate decisions. Aligning\nmachine with human intent has been explored with Rein-\nforcement Learning with Human Feedback (RLHF). Con-\nventional RLHF methods rely on collecting human prefer-\nence data by manually ranking generated outputs, which\nis time-consuming and indirect. In this work, we propose\nan electroencephalography (EEG)-guided decision-making\nframework to incorporate human cognitive insights without\nbehaviour response interruption into reinforcement learn-\ning (RL) for autonomous driving. We collected EEG sig-\nnals from 20 participants in a realistic driving simulator\nand analyzed event-related potentials (ERP) in response to\nsudden environmental changes. Our proposed framework\nemploys a neural network to predict the strength of ERP\nbased on the cognitive information from visual scene infor-\nmation. Moreover, we explore the integration of such cog-\nnitive information into the reward signal of the RL algo-\nrithm. Experimental results show that our framework can\nimprove the collision avoidance ability of the RL algorithm,\nhighlighting the potential of neuro-cognitive feedback in en-\nhancing autonomous driving systems. Our project page is:\nhttps://alex95gogo.github.io/Cognitive-Reward/.\n1. Introduction\nAutonomous intelligent vehicles (AIVs) have greatly ben-\nefited from deep learning in recent years. Thanks to deep\nneural networks’ strong feature extraction capabilities, end-\nto-end autonomous driving (E2E-AD) has emerged as a\nAccepted to the IEEE/CVF Conference on Computer Vision and Pat-\ntern Recognition (CVPR) 2026 Main Track.\npromising approach. This approach directly maps raw sen-\nsor inputs, such as camera images, to control signals. In\nthe CARLA driving simulator [15], several E2E-AD models\n[16, 44, 45, 61] have achieved driving performance compa-\nrable to that of rule-based expert systems, as demonstrated\nin the CARLA leaderboard 1.0 [52].\nDespite these ad-\nvancements, recent studies have shown that E2E-AD mod-\nels primarily replicate expert trajectories rather than exhibit-\ning human-like reasoning abilities. This limitation becomes\nevident in out-of-distribution scenarios, where models may\nfail due to their inability to generalize beyond their train-\ning data. For instance, [27] highlights how E2E-AD models\noften cut turns incorrectly to reach a target point, reveal-\ning a lack of true decision-making skills. In addition, a re-\ncent study [29] found that top-performing E2E-AD models\nfrom the CARLA leaderboard struggle in interactive driv-\ning scenarios, such as emergency braking, likely due to the\nlack of explicit guidance on decision-making and interac-\ntion dynamics. A possible cause of these failures may be the\nlimitation of imitation learning (IL), a predominant training\nparadigm in E2E-AD. IL-based methods rely on direct su-\npervision of control signals or trajectory replication. How-\never, IL faces a notable limitation of the distribution shift\nproblem [7], which means IL models do not learn from suf-\nficient unforeseen failure cases as they learn a specific dis-\ntribution from an expert [19, 54, 65, 66].\nUnlike IL, reinforcement learning (RL) has a learning\nparadigm from trial and error, dynamically adapting to new\nenvironments based on a reward signal [39], and therefore\nhas the potential to mitigate the distribution shift problem.\nHowever, without explicit alignment mechanisms, neither\nRL nor IL guarantees alignment with human expectations.\nTo address this gap, reinforcement learning with human\nfeedback (RLHF) has emerged as a powerful approach to\nalign AI behavior with human preferences [8]. Traditional\nRLHF typically involves human annotators ranking AI-\ngenerated outputs or comparing trajectory segments based\non replayed demonstrations. While effective, this process\nis time-consuming and relies on explicit feedback, which\nmay not fully capture users’ cognitive responses. In this\narXiv:2603.25968v2  [cs.CV]  31 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p18-ref1",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Gpt-4 technical report",
+      "title": "Gpt-4 technical report",
+      "authors": "Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.08774",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ah-\nmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida,\nJanko Altenschmidt, Sam Altman, Shyamal Anadkat, et al.\nGpt-4 technical report.\narXiv preprint arXiv:2303.08774,\n2023. 2"
+      }
+    },
+    {
+      "id": "p18-ref2",
+      "role": "cited",
+      "group": "data",
+      "label": "Dr (eye) ve: a dataset for attention-bas",
+      "title": "Dr (eye) ve: a dataset for attention-based tasks with applications to autonomous and assisted driving",
+      "authors": "Stefano Alletto, Andrea Palazzi, Francesco Solera, Simone Calderara, and Rita Cucchiara",
+      "year": 2016,
+      "venue": "In Proceedings of the ieee conference on computer vision and pattern recognition workshops",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Stefano Alletto, Andrea Palazzi, Francesco Solera, Simone\nCalderara, and Rita Cucchiara. Dr (eye) ve: a dataset for\nattention-based tasks with applications to autonomous and\nassisted driving. In Proceedings of the ieee conference on\ncomputer vision and pattern recognition workshops, pages\n54–60, 2016. 5"
+      }
+    },
+    {
+      "id": "p18-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "A framework for behavioural cloning",
+      "title": "A framework for behavioural cloning",
+      "authors": "Michael Bain and Claude Sammut",
+      "year": 1995,
+      "venue": "In Machine Intelligence 15",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Michael Bain and Claude Sammut.\nA framework for be-\nhavioural cloning. In Machine Intelligence 15, pages 103–\n129, 1995. 7"
+      }
+    },
+    {
+      "id": "p18-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "A riemannian modification of artifact su",
+      "title": "A riemannian modification of artifact subspace reconstruction for eeg artifact handling",
+      "authors": "Sarah Blum, Nadine SJ Jacobsen, Martin G Bleichner, and Stefan Debener",
+      "year": 2019,
+      "venue": "Frontiers in human neuroscience, 13:141",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sarah Blum, Nadine SJ Jacobsen, Martin G Bleichner, and\nStefan Debener. A riemannian modification of artifact sub-\nspace reconstruction for eeg artifact handling. Frontiers in\nhuman neuroscience, 13:141, 2019. 5"
+      }
+    },
+    {
+      "id": "p18-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Computational modeling of top-down visua",
+      "title": "Computational modeling of top-down visual attention in interactive environments",
+      "authors": "Ali Borji, Dicky N Sihite, and Laurent Itti",
+      "year": 2011,
+      "venue": "In BMVC",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ali Borji, Dicky N Sihite, and Laurent Itti. Computational\nmodeling of top-down visual attention in interactive environ-\nments. In BMVC, pages 1–12, 2011. 5"
+      }
+    },
+    {
+      "id": "p18-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multi-channel eeg recordings during a su",
+      "title": "Multi-channel eeg recordings during a sustained-attention driving task",
+      "authors": "Zehong Cao, Chun-Hsiang Chuang, Jung-Kai King, and Chin-Teng Lin",
+      "year": 2019,
+      "venue": "Scientific data, 6(1):19",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zehong Cao, Chun-Hsiang Chuang, Jung-Kai King, and\nChin-Teng Lin.\nMulti-channel eeg recordings during a\nsustained-attention driving task.\nScientific data, 6(1):19,\n2019. 5"
+      }
+    },
+    {
+      "id": "p18-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mitigating covariate shift in imitation ",
+      "title": "Mitigating covariate shift in imitation learning via offline data with partial coverage",
+      "authors": "Jonathan Chang, Masatoshi Uehara, Dhruv Sreenivas, Rahul Kidambi, and Wen Sun",
+      "year": 2021,
+      "venue": "Advances in Neural Information Processing Systems, 34:965–",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jonathan Chang, Masatoshi Uehara, Dhruv Sreenivas, Rahul\nKidambi, and Wen Sun. Mitigating covariate shift in imi-\ntation learning via offline data with partial coverage. Ad-\nvances in Neural Information Processing Systems, 34:965–\n979, 2021. 1"
+      }
+    },
+    {
+      "id": "p18-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep reinforcement learning from human p",
+      "title": "Deep reinforcement learning from human preferences",
+      "authors": "Paul F Christiano, Jan Leike, Tom Brown, Miljan Martic, Shane Legg, and Dario Amodei",
+      "year": 2017,
+      "venue": "Advances in neural information processing systems",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Paul F Christiano, Jan Leike, Tom Brown, Miljan Martic,\nShane Legg, and Dario Amodei. Deep reinforcement learn-\ning from human preferences. Advances in neural information\nprocessing systems, 30, 2017. 1, 2, 7"
+      }
+    },
+    {
+      "id": "p18-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dynamics of scene representations in the",
+      "title": "Dynamics of scene representations in the human brain revealed by magnetoencephalography and deep neural networks",
+      "authors": "Radoslaw Martin Cichy, Aditya Khosla, Dimitrios Pantazis, and Aude Oliva",
+      "year": 2017,
+      "venue": "NeuroImage, 153:346–358",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Radoslaw Martin Cichy, Aditya Khosla, Dimitrios Pantazis,\nand Aude Oliva. Dynamics of scene representations in the\nhuman brain revealed by magnetoencephalography and deep\nneural networks. NeuroImage, 153:346–358, 2017. 3"
+      }
+    },
+    {
+      "id": "p18-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Stimulus novelty, task relevance and the",
+      "title": "Stimulus novelty, task relevance and the visual evoked potential in man",
+      "authors": "Eric Courchesne, Steven A Hillyard, and Robert Galambos",
+      "year": 1975,
+      "venue": "Electroencephalography and clinical neurophysiology, 39(2):131–143",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Eric Courchesne, Steven A Hillyard, and Robert Galambos.\nStimulus novelty, task relevance and the visual evoked po-\ntential in man. Electroencephalography and clinical neuro-\nphysiology, 39(2):131–143, 1975. 2"
+      }
+    },
+    {
+      "id": "p18-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Eeglab: an open source toolbox for analy",
+      "title": "Eeglab: an open source toolbox for analysis of single-trial eeg dynamics including independent component analysis",
+      "authors": "Arnaud Delorme and Scott Makeig",
+      "year": 2004,
+      "venue": "Journal of neuroscience methods, 134(1):9–21",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Arnaud Delorme and Scott Makeig. Eeglab: an open source\ntoolbox for analysis of single-trial eeg dynamics including\nindependent component analysis. Journal of neuroscience\nmethods, 134(1):9–21, 2004. 4"
+      }
+    },
+    {
+      "id": "p18-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Where does the driver look? top-down-bas",
+      "title": "Where does the driver look? top-down-based saliency detection in a traffic driving environment",
+      "authors": "Tao Deng, Kaifu Yang, Yongjie Li, and Hongmei Yan",
+      "year": 2016,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 17(7):2051–2062, 2016",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tao Deng, Kaifu Yang, Yongjie Li, and Hongmei Yan.\nWhere does the driver look? top-down-based saliency detec-\ntion in a traffic driving environment. IEEE Transactions on\nIntelligent Transportation Systems, 17(7):2051–2062, 2016."
+      }
+    },
+    {
+      "id": "p18-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "How do drivers allocate their potential ",
+      "title": "How do drivers allocate their potential attention? driving fixation prediction via convolutional neural networks",
+      "authors": "Tao Deng, Hongmei Yan, Long Qin, Thuyen Ngo, and BS Manjunath",
+      "year": 2019,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 21(5):2146–2154",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tao Deng, Hongmei Yan, Long Qin, Thuyen Ngo, and BS\nManjunath.\nHow do drivers allocate their potential atten-\ntion?\ndriving fixation prediction via convolutional neural\nnetworks. IEEE Transactions on Intelligent Transportation\nSystems, 21(5):2146–2154, 2019. 5"
+      }
+    },
+    {
+      "id": "p18-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving visual saliency prediction of dy",
+      "title": "Driving visual saliency prediction of dynamic night scenes via a spatiotemporal dual-encoder network",
+      "authors": "Tao Deng, Lianfang Jiang, Yi Shi, Jiang Wu, Zhangbi Wu, Shun Yan, Xianshi Zhang, and Hongmei Yan",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tao Deng, Lianfang Jiang, Yi Shi, Jiang Wu, Zhangbi Wu,\nShun Yan, Xianshi Zhang, and Hongmei Yan. Driving vi-\nsual saliency prediction of dynamic night scenes via a spatio-\ntemporal dual-encoder network. IEEE Transactions on Intel-\nligent Transportation Systems, 2023. 5"
+      }
+    },
+    {
+      "id": "p18-ref15",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla: An open urban driving simulator",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "In Conference on robot learning",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Anto-\nnio Lopez, and Vladlen Koltun. Carla: An open urban driv-\ning simulator. In Conference on robot learning, pages 1–16.\nPMLR, 2017. 1, 6"
+      }
+    },
+    {
+      "id": "p18-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Enhancing endto-end autonomous driving s",
+      "title": "Enhancing endto-end autonomous driving systems through synchronized human behavior data",
+      "authors": "Yiqun Duan, Zhuoli Zhuang, Jinzhao Zhou, Yu-Cheng Chang, Yu-Kai Wang, and Chin-Teng Lin",
+      "year": 2024,
+      "venue": "In Proceedings of the 1st International Workshop on Brain-Computer Interfaces (BCI) for Multimedia Understanding",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yiqun Duan, Zhuoli Zhuang, Jinzhao Zhou, Yu-Cheng\nChang, Yu-Kai Wang, and Chin-Teng Lin. Enhancing end-\nto-end autonomous driving systems through synchronized\nhuman behavior data. In Proceedings of the 1st International\nWorkshop on Brain-Computer Interfaces (BCI) for Multime-\ndia Understanding, pages 1–8, 2024. 1"
+      }
+    },
+    {
+      "id": "p18-ref17",
+      "role": "cited",
+      "group": "foundation",
+      "label": "The llama 3 herd of models",
+      "title": "The llama 3 herd of models",
+      "authors": "Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.21783",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Ab-\nhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil\nMathur, Alan Schelten, Amy Yang, Angela Fan, et al. The\nllama 3 herd of models. arXiv preprint arXiv:2407.21783,\n2024. 2"
+      }
+    },
+    {
+      "id": "p18-ref18",
+      "role": "cited",
+      "group": "data",
+      "label": "Dada-2000: Can driving accident be predi",
+      "title": "Dada-2000: Can driving accident be predicted by driver attentionƒ analyzed by a benchmark",
+      "authors": "Jianwu Fang, Dingxin Yan, Jiahuan Qiao, Jianru Xue, He Wang, and Sen Li",
+      "year": 2019,
+      "venue": "In 2019 IEEE Intelligent Transportation Systems Conference (ITSC)",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jianwu Fang, Dingxin Yan, Jiahuan Qiao, Jianru Xue, He\nWang, and Sen Li. Dada-2000: Can driving accident be pre-\ndicted by driver attentionƒ analyzed by a benchmark. In 2019\nIEEE Intelligent Transportation Systems Conference (ITSC),\npages 4303–4309. IEEE, 2019. 5"
+      }
+    },
+    {
+      "id": "p18-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Can autonomous vehicles identify, recove",
+      "title": "Can autonomous vehicles identify, recover from, and adapt to distribution shifts",
+      "authors": "Angelos Filos, Panagiotis Tigkas, Rowan McAllister, Nicholas Rhinehart, Sergey Levine, and Yarin Gal",
+      "year": 2020,
+      "venue": "In International Conference on Machine Learning",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Angelos Filos,\nPanagiotis Tigkas,\nRowan McAllister,\nNicholas Rhinehart, Sergey Levine, and Yarin Gal. Can au-\ntonomous vehicles identify, recover from, and adapt to dis-\ntribution shifts?\nIn International Conference on Machine\nLearning, pages 3145–3153. PMLR, 2020. 1"
+      }
+    },
+    {
+      "id": "p18-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Addressing function approximation error ",
+      "title": "Addressing function approximation error in actor-critic methods",
+      "authors": "Scott Fujimoto, Herke Hoof, and David Meger",
+      "year": 2018,
+      "venue": "In International conference on machine learning",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Scott Fujimoto, Herke Hoof, and David Meger. Address-\ning function approximation error in actor-critic methods. In\nInternational conference on machine learning, pages 1587–\n1596. PMLR, 2018. 7"
+      }
+    },
+    {
+      "id": "p18-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "A neural system for error detection and ",
+      "title": "A neural system for error detection and compensation",
+      "authors": "William J Gehring, Brian Goss, Michael GH Coles, David E Meyer, and Emanuel Donchin",
+      "year": 1993,
+      "venue": "Psychological science, 4(6): 385–390",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "William J Gehring, Brian Goss, Michael GH Coles, David E\nMeyer, and Emanuel Donchin. A neural system for error\ndetection and compensation.\nPsychological science, 4(6):\n385–390, 1993. 2"
+      }
+    },
+    {
+      "id": "p18-ref22",
+      "role": "cited",
+      "group": "data",
+      "label": "A large and rich eeg dataset for modelin",
+      "title": "A large and rich eeg dataset for modeling human visual object recognition",
+      "authors": "Alessandro T Gifford, Kshitij Dwivedi, Gemma Roig, and Radoslaw M Cichy",
+      "year": 2022,
+      "venue": "NeuroImage, 264:119754",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Alessandro T Gifford, Kshitij Dwivedi, Gemma Roig, and\nRadoslaw M Cichy. A large and rich eeg dataset for modeling\nhuman visual object recognition. NeuroImage, 264:119754,\n2022. 3"
+      }
+    },
+    {
+      "id": "p18-ref23",
+      "role": "cited",
+      "group": "data",
+      "label": "Maad: A model and dataset for” attended ",
+      "title": "Maad: A model and dataset for” attended awareness” in driving",
+      "authors": "Deepak Gopinath, Guy Rosman, Simon Stent, Katsuya Terahata, Luke Fletcher, Brenna Argall, and John Leonard",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Deepak Gopinath, Guy Rosman, Simon Stent, Katsuya Ter-\nahata, Luke Fletcher, Brenna Argall, and John Leonard.\nMaad: A model and dataset for” attended awareness” in driv-\ning. In Proceedings of the IEEE/CVF International Confer-\nence on Computer Vision, pages 3426–3436, 2021. 5"
+      }
+    },
+    {
+      "id": "p18-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep residual learning for image recogni",
+      "title": "Deep residual learning for image recognition",
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun",
+      "year": 2016,
+      "venue": "In Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.\nDeep residual learning for image recognition. In Proceed-\nings of the IEEE conference on computer vision and pattern\nrecognition, pages 770–778, 2016. 7"
+      }
+    },
+    {
+      "id": "p18-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Combined spatial and temporal imaging of",
+      "title": "Combined spatial and temporal imaging of brain activity during visual selective attention in humans",
+      "authors": "HJ Heinze, George R Mangun, W Burchert, H Hinrichs, M Scholz, TF M¨unte, A G¨os, M Scherg, S Johannes, H Hundeshagen, et al",
+      "year": 1994,
+      "venue": "Nature, 372(6506):543–546",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "HJ Heinze, George R Mangun, W Burchert, H Hinrichs, M\nScholz, TF M¨unte, A G¨os, M Scherg, S Johannes, H Hun-\ndeshagen, et al.\nCombined spatial and temporal imaging\nof brain activity during visual selective attention in humans.\nNature, 372(6506):543–546, 1994. 2"
+      }
+    },
+    {
+      "id": "p18-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "P300 and tracking difficulty: Evidence f",
+      "title": "P300 and tracking difficulty: Evidence for multiple resources in dual-task performance",
+      "authors": "Jack B Isreal, Gregory L Chesney, Christopher D Wickens, and Emanuel Donchin",
+      "year": 1980,
+      "venue": "Psychophysiology, 17(3):259–273",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jack B Isreal, Gregory L Chesney, Christopher D Wickens,\nand Emanuel Donchin. P300 and tracking difficulty: Evi-\ndence for multiple resources in dual-task performance. Psy-\nchophysiology, 17(3):259–273, 1980. 2, 7"
+      }
+    },
+    {
+      "id": "p18-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hidden biases of end-to-end driving mode",
+      "title": "Hidden biases of end-to-end driving models",
+      "authors": "Bernhard Jaeger, Kashyap Chitta, and Andreas Geiger",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Bernhard Jaeger, Kashyap Chitta, and Andreas Geiger. Hid-\nden biases of end-to-end driving models.\nIn Proceedings\nof the IEEE/CVF International Conference on Computer Vi-\nsion, pages 8240–8249, 2023. 1"
+      }
+    },
+    {
+      "id": "p18-ref28",
+      "role": "cited",
+      "group": "data",
+      "label": "Safety gymnasium: A unified safe reinfor",
+      "title": "Safety gymnasium: A unified safe reinforcement learning benchmark",
+      "authors": "Jiaming Ji, Borong Zhang, Jiayi Zhou, Xuehai Pan, Weidong Huang, Ruiyang Sun, Yiran Geng, Yifan Zhong, Josef Dai, and Yaodong Yang",
+      "year": 2023,
+      "venue": "In Thirty-seventh Conference on Neural Information Processing Systems Datasets and Benchmarks Track",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiaming Ji, Borong Zhang, Jiayi Zhou, Xuehai Pan, Wei-\ndong Huang, Ruiyang Sun, Yiran Geng, Yifan Zhong, Josef\nDai, and Yaodong Yang. Safety gymnasium: A unified safe\nreinforcement learning benchmark. In Thirty-seventh Con-\nference on Neural Information Processing Systems Datasets\nand Benchmarks Track, 2023. 7"
+      }
+    },
+    {
+      "id": "p18-ref29",
+      "role": "cited",
+      "group": "data",
+      "label": "Bench2drive: Towards multi-ability bench",
+      "title": "Bench2drive: Towards multi-ability benchmarking of closed-loop end-to-end autonomous driving",
+      "authors": "Xiaosong Jia, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, and Junchi Yan",
+      "year": 2025,
+      "venue": "Advances in Neural Information Processing Systems, 37:819–",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xiaosong Jia, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, and\nJunchi Yan.\nBench2drive: Towards multi-ability bench-\nmarking of closed-loop end-to-end autonomous driving. Ad-\nvances in Neural Information Processing Systems, 37:819–\n844, 2025. 1, 4"
+      }
+    },
+    {
+      "id": "p18-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Highly accurate protein structure predic",
+      "title": "Highly accurate protein structure prediction with alphafold",
+      "authors": "John Jumper, Richard Evans, Alexander Pritzel, Tim Green, Michael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvunakool, Russ Bates, Augustin ˇZ´ıdek, Anna Potapenko, et al",
+      "year": 2021,
+      "venue": "nature, 596(7873):583–589",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "John Jumper, Richard Evans, Alexander Pritzel, Tim Green,\nMichael Figurnov, Olaf Ronneberger, Kathryn Tunyasuvu-\nnakool, Russ Bates, Augustin ˇZ´ıdek, Anna Potapenko, et al.\nHighly accurate protein structure prediction with alphafold.\nnature, 596(7873):583–589, 2021. 2"
+      }
+    },
+    {
+      "id": "p18-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Look both ways: Self-supervising driver ",
+      "title": "Look both ways: Self-supervising driver gaze estimation and road scene saliency",
+      "authors": "Isaac Kasahara, Simon Stent, and Hyun Soo Park",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Isaac Kasahara, Simon Stent, and Hyun Soo Park.\nLook\nboth ways: Self-supervising driver gaze estimation and road\nscene saliency. In European Conference on Computer Vision,\npages 126–142. Springer, 2022. 5"
+      }
+    },
+    {
+      "id": "p18-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving experience, personality, and ski",
+      "title": "Driving experience, personality, and skill and safety-motive dimensions in drivers’ self-assessments",
+      "authors": "Timo Lajunen and Heikki Summala",
+      "year": 1995,
+      "venue": "Personality and individual differences, 19(3):307–318",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Timo Lajunen and Heikki Summala.\nDriving experi-\nence, personality, and skill and safety-motive dimensions in\ndrivers’ self-assessments. Personality and individual differ-\nences, 19(3):307–318, 1995. 3"
+      }
+    },
+    {
+      "id": "p18-ref33",
+      "role": "cited",
+      "group": "tools",
+      "label": "Swin transformer: Hierarchical vision tr",
+      "title": "Swin transformer: Hierarchical vision transformer using shifted windows",
+      "authors": "Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng Zhang, Stephen Lin, and Baining Guo",
+      "year": 2021,
+      "venue": "In Proceedings of the IEEE/CVF international conference on computer vision",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng\nZhang, Stephen Lin, and Baining Guo. Swin transformer:\nHierarchical vision transformer using shifted windows. In\nProceedings of the IEEE/CVF international conference on\ncomputer vision, pages 10012–10022, 2021. 7"
+      }
+    },
+    {
+      "id": "p18-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "A convnet for the 2020s",
+      "title": "A convnet for the 2020s",
+      "authors": "Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feichtenhofer, Trevor Darrell, and Saining Xie",
+      "year": 2022,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feicht-\nenhofer, Trevor Darrell, and Saining Xie. A convnet for the\n2020s. Proceedings of the IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition (CVPR), 2022. 7"
+      }
+    },
+    {
+      "id": "p18-ref35",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Seeing eye to ai: Human alignment via ga",
+      "title": "Seeing eye to ai: Human alignment via gaze-based response rewards for large language models",
+      "authors": "Angela Lopez-Cardona, Carlos Segura, Alexandros Karatzoglou, Sergi Abadal, and Ioannis Arapakis",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.01532",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Angela Lopez-Cardona, Carlos Segura, Alexandros Karat-\nzoglou, Sergi Abadal, and Ioannis Arapakis. Seeing eye to\nai: Human alignment via gaze-based response rewards for\nlarge language models.\narXiv preprint arXiv:2410.01532,\n2024. 2"
+      }
+    },
+    {
+      "id": "p18-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "An introduction to the event-related pot",
+      "title": "An introduction to the event-related potential technique",
+      "authors": "Steven J Luck",
+      "year": 2014,
+      "venue": "MIT press",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Steven J Luck. An introduction to the event-related potential\ntechnique. MIT press, 2014. 2"
+      }
+    },
+    {
+      "id": "p18-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Electrophysiological correlates of featu",
+      "title": "Electrophysiological correlates of feature analysis during visual search",
+      "authors": "Steven J Luck and Steven A Hillyard",
+      "year": 1994,
+      "venue": "Psychophysiology, 31(3):291–308",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Steven J Luck and Steven A Hillyard.\nElectrophysiologi-\ncal correlates of feature analysis during visual search. Psy-\nchophysiology, 31(3):291–308, 1994. 2"
+      }
+    },
+    {
+      "id": "p18-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Accumulation of continuously time-varyin",
+      "title": "Accumulation of continuously time-varying sensory evidence constrains neural and behavioral responses in human collision threat detection",
+      "authors": "Gustav Markkula, Zeynep Uluda˘g, Richard McGilchrist Wilkie, and Jac Billington",
+      "year": 2021,
+      "venue": "PLoS Computational Biology, 17(7):e1009096",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Gustav Markkula, Zeynep Uluda˘g, Richard McGilchrist\nWilkie, and Jac Billington. Accumulation of continuously\ntime-varying sensory evidence constrains neural and behav-\nioral responses in human collision threat detection. PLoS\nComputational Biology, 17(7):e1009096, 2021. 5"
+      }
+    },
+    {
+      "id": "p18-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "Playing atari with deep reinforcement le",
+      "title": "Playing atari with deep reinforcement learning",
+      "authors": "Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Alex Graves, Ioannis Antonoglou, Daan Wierstra, and Martin Riedmiller",
+      "year": 2013,
+      "venue": "arXiv preprint arXiv:1312.5602",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Alex\nGraves, Ioannis Antonoglou, Daan Wierstra, and Martin\nRiedmiller. Playing atari with deep reinforcement learning.\narXiv preprint arXiv:1312.5602, 2013. 1, 2"
+      }
+    },
+    {
+      "id": "p18-ref40",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Training language models to follow instr",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems, 35:27730–",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Car-\nroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini\nAgarwal, Katarina Slama, Alex Ray, et al. Training language\nmodels to follow instructions with human feedback.\nAd-\nvances in neural information processing systems, 35:27730–\n27744, 2022. 2"
+      }
+    },
+    {
+      "id": "p18-ref41",
+      "role": "cited",
+      "group": "data",
+      "label": "Iclabel: An automated electroencephalogr",
+      "title": "Iclabel: An automated electroencephalographic independent component classifier, dataset, and website",
+      "authors": "Luca Pion-Tonachini, Ken Kreutz-Delgado, and Scott Makeig",
+      "year": 2019,
+      "venue": "NeuroImage, 198:181–197",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Luca Pion-Tonachini,\nKen Kreutz-Delgado,\nand Scott\nMakeig. Iclabel: An automated electroencephalographic in-\ndependent component classifier, dataset, and website. Neu-\nroImage, 198:181–197, 2019. 5"
+      }
+    },
+    {
+      "id": "p18-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "P3a from visual stimuli: typicality, tas",
+      "title": "P3a from visual stimuli: typicality, task, and topography",
+      "authors": "John Polich and Marco D Comerchero",
+      "year": 2003,
+      "venue": "Brain topography, 15: 141–152",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "John Polich and Marco D Comerchero. P3a from visual stim-\nuli: typicality, task, and topography. Brain topography, 15:\n141–152, 2003. 2"
+      }
+    },
+    {
+      "id": "p18-ref43",
+      "role": "cited",
+      "group": "methods",
+      "label": "Prioritized experience replay",
+      "title": "Prioritized experience replay",
+      "authors": "Tom Schaul, John Quan, Ioannis Antonoglou, and David Silver",
+      "year": 2015,
+      "venue": "arXiv preprint arXiv:1511.05952",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Tom Schaul, John Quan, Ioannis Antonoglou, and David\nSilver.\nPrioritized experience replay.\narXiv preprint\narXiv:1511.05952, 2015. 7"
+      }
+    },
+    {
+      "id": "p18-ref44",
+      "role": "cited",
+      "group": "tools",
+      "label": "Safety-enhanced autonomous driving using",
+      "title": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "authors": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and Yu Liu",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and\nYu Liu. Safety-enhanced autonomous driving using inter-\npretable sensor fusion transformer. In Conference on Robot\nLearning, pages 726–737. PMLR, 2023. 1"
+      }
+    },
+    {
+      "id": "p18-ref45",
+      "role": "cited",
+      "group": "methods",
+      "label": "Reasonnet: End-to-end driving with tempo",
+      "title": "Reasonnet: End-to-end driving with temporal and global reasoning",
+      "authors": "Hao Shao, Letian Wang, Ruobing Chen, Steven L Waslander, Hongsheng Li, and Yu Liu",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hao Shao, Letian Wang, Ruobing Chen, Steven L Waslan-\nder, Hongsheng Li, and Yu Liu. Reasonnet: End-to-end driv-\ning with temporal and global reasoning. In Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 13723–13733, 2023. 1"
+      }
+    },
+    {
+      "id": "p18-ref46",
+      "role": "cited",
+      "group": "data",
+      "label": "Cocatt: A cognitive-conditioned driver a",
+      "title": "Cocatt: A cognitive-conditioned driver attention dataset",
+      "authors": "Yuan Shen, Niviru Wijayaratne, Pranav Sriram, Aamir Hasan, Peter Du, and Katherine Driggs-Campbell",
+      "year": 2022,
+      "venue": "In 2022 IEEE 25th International Conference on Intelligent Transportation Systems (ITSC)",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yuan Shen, Niviru Wijayaratne, Pranav Sriram, Aamir\nHasan, Peter Du, and Katherine Driggs-Campbell. Cocatt: A\ncognitive-conditioned driver attention dataset. In 2022 IEEE\n25th International Conference on Intelligent Transportation\nSystems (ITSC), pages 32–39. IEEE, 2022. 5"
+      }
+    },
+    {
+      "id": "p18-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "Effect of advancing age on event-related",
+      "title": "Effect of advancing age on event-related potentials (p300) measures",
+      "authors": "Archisman Shubhadarshan and Uneza Gaiwale",
+      "year": 2024,
+      "venue": "The Egyptian Journal of Otolaryngology, 40(1):107",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Archisman Shubhadarshan and Uneza Gaiwale.\nEffect of\nadvancing age on event-related potentials (p300) measures.\nThe Egyptian Journal of Otolaryngology, 40(1):107, 2024. 5"
+      }
+    },
+    {
+      "id": "p18-ref48",
+      "role": "cited",
+      "group": "methods",
+      "label": "Neural origins of the p300",
+      "title": "Neural origins of the p300",
+      "authors": "Maryam Soltani and Robert T Knight",
+      "year": 2000,
+      "venue": "Critical Reviews™in Neurobiology, 14(3-4)",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Maryam Soltani and Robert T Knight. Neural origins of the\np300. Critical Reviews™in Neurobiology, 14(3-4), 2000. 2"
+      }
+    },
+    {
+      "id": "p18-ref49",
+      "role": "cited",
+      "group": "methods",
+      "label": "Evoked-potential correlates of stimulus ",
+      "title": "Evoked-potential correlates of stimulus uncertainty",
+      "authors": "Samuel Sutton, Margery Braren, Joseph Zubin, and ER John",
+      "year": 1965,
+      "venue": "Science, 150(3700):1187–1188",
+      "noteZh": "原论文参考文献 [49]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Samuel Sutton, Margery Braren, Joseph Zubin, and ER John.\nEvoked-potential correlates of stimulus uncertainty. Science,\n150(3700):1187–1188, 1965. 2"
+      }
+    },
+    {
+      "id": "p18-ref50",
+      "role": "cited",
+      "group": "data",
+      "label": "A multimodal dataset for various forms o",
+      "title": "A multimodal dataset for various forms of distracted driving",
+      "authors": "Salah Taamneh, Panagiotis Tsiamyrtzis, Malcolm Dcosta, Pradeep Buddharaju, Ashik Khatri, Michael Manser, Thomas Ferris, Robert Wunderlich, and Ioannis Pavlidis",
+      "year": 2017,
+      "venue": "Scientific data, 4(1):1–21",
+      "noteZh": "原论文参考文献 [50]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Salah Taamneh, Panagiotis Tsiamyrtzis, Malcolm Dcosta,\nPradeep\nBuddharaju,\nAshik\nKhatri,\nMichael\nManser,\nThomas Ferris, Robert Wunderlich, and Ioannis Pavlidis. A\nmultimodal dataset for various forms of distracted driving.\nScientific data, 4(1):1–21, 2017. 5"
+      }
+    },
+    {
+      "id": "p18-ref51",
+      "role": "cited",
+      "group": "data",
+      "label": "A multimodal physiological dataset for d",
+      "title": "A multimodal physiological dataset for driving behaviour analysis",
+      "authors": "Xiaoming Tao, Dingcheng Gao, Wenqi Zhang, Tianqi Liu, Bing Du, Shanghang Zhang, and Yanjun Qin",
+      "year": 2024,
+      "venue": "Scientific data, 11(1):378",
+      "noteZh": "原论文参考文献 [51]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiaoming Tao, Dingcheng Gao, Wenqi Zhang, Tianqi Liu,\nBing Du, Shanghang Zhang, and Yanjun Qin. A multimodal\nphysiological dataset for driving behaviour analysis. Scien-\ntific data, 11(1):378, 2024. 5"
+      }
+    },
+    {
+      "id": "p18-ref52",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla autonomous driving leaderboard",
+      "title": "Carla autonomous driving leaderboard",
+      "authors": "CARLA Team",
+      "year": 2025,
+      "venue": "https://leaderboard.carla.org/",
+      "noteZh": "原论文参考文献 [52]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "CARLA Team.\nCarla autonomous driving leaderboard.\nhttps://leaderboard.carla.org/, 2025. 1"
+      }
+    },
+    {
+      "id": "p18-ref53",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gemini 1.5: Unlocking multimodal underst",
+      "title": "Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context",
+      "authors": "Gemini Team, Petko Georgiev, Ving Ian Lei, Ryan Burnell, Libin Bai, Anmol Gulati, Garrett Tanzer, Damien Vincent, Zhufeng Pan, Shibo Wang, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.05530",
+      "noteZh": "原论文参考文献 [53]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Gemini Team, Petko Georgiev, Ving Ian Lei, Ryan Burnell,\nLibin Bai, Anmol Gulati, Garrett Tanzer, Damien Vincent,\nZhufeng Pan, Shibo Wang, et al. Gemini 1.5: Unlocking\nmultimodal understanding across millions of tokens of con-\ntext. arXiv preprint arXiv:2403.05530, 2024. 2"
+      }
+    },
+    {
+      "id": "p18-ref54",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end model-free reinforcement lear",
+      "title": "End-to-end model-free reinforcement learning for urban driving using implicit affordances",
+      "authors": "Marin Toromanoff, Emilie Wirbel, and Fabien Moutarde",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [54]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Marin Toromanoff, Emilie Wirbel, and Fabien Moutarde.\nEnd-to-end model-free reinforcement learning for urban\ndriving using implicit affordances.\nIn Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 7153–7162, 2020. 1"
+      }
+    },
+    {
+      "id": "p18-ref55",
+      "role": "cited",
+      "group": "methods",
+      "label": "Modulation of activity in medial frontal",
+      "title": "Modulation of activity in medial frontal and motor cortices during error observation",
+      "authors": "Hein T van Schie, Rogier B Mars, Michael GH Coles, and Harold Bekkering",
+      "year": 2004,
+      "venue": "Nature neuroscience, 7(5):549–554",
+      "noteZh": "原论文参考文献 [55]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Hein T van Schie, Rogier B Mars, Michael GH Coles, and\nHarold Bekkering. Modulation of activity in medial frontal\nand motor cortices during error observation. Nature neuro-\nscience, 7(5):549–554, 2004. 2"
+      }
+    },
+    {
+      "id": "p18-ref56",
+      "role": "cited",
+      "group": "methods",
+      "label": "Errorrelated potential-based shared auto",
+      "title": "Errorrelated potential-based shared autonomy via deep recurrent reinforcement learning",
+      "authors": "Xiaofei Wang, Hsiang-Ting Chen, and Chin-Teng Lin",
+      "year": 2022,
+      "venue": "Journal of Neural Engineering, 19 (6):066023",
+      "noteZh": "原论文参考文献 [56]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiaofei Wang, Hsiang-Ting Chen, and Chin-Teng Lin. Error-\nrelated potential-based shared autonomy via deep recurrent\nreinforcement learning. Journal of Neural Engineering, 19\n(6):066023, 2022. 2"
+      }
+    },
+    {
+      "id": "p18-ref57",
+      "role": "cited",
+      "group": "methods",
+      "label": "Implicit robot control using error-relat",
+      "title": "Implicit robot control using error-related potentialbased brain–computer interface",
+      "authors": "Xiaofei Wang, Hsiang-Ting Chen, Yu-Kai Wang, and ChinTeng Lin",
+      "year": 2022,
+      "venue": "IEEE Transactions on Cognitive and Developmental Systems, 15(1):198–209",
+      "noteZh": "原论文参考文献 [57]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Xiaofei Wang, Hsiang-Ting Chen, Yu-Kai Wang, and Chin-\nTeng Lin. Implicit robot control using error-related potential-\nbased brain–computer interface. IEEE Transactions on Cog-\nnitive and Developmental Systems, 15(1):198–209, 2022. 2"
+      }
+    },
+    {
+      "id": "p18-ref58",
+      "role": "cited",
+      "group": "methods",
+      "label": "Maximizing bci human feedback using acti",
+      "title": "Maximizing bci human feedback using active learning",
+      "authors": "Zizhao Wang, Junyao Shi, Iretiayo Akinola, and Peter Allen",
+      "year": 2020,
+      "venue": "In 2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [58]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zizhao Wang, Junyao Shi, Iretiayo Akinola, and Peter\nAllen. Maximizing bci human feedback using active learn-\ning. In 2020 IEEE/RSJ International Conference on Intelli-\ngent Robots and Systems (IROS), pages 10945–10951. IEEE,\n2020. 2"
+      }
+    },
+    {
+      "id": "p18-ref59",
+      "role": "cited",
+      "group": "methods",
+      "label": "Velocity control in car-following behavi",
+      "title": "Velocity control in car-following behavior with autonomous vehicles using reinforcement learning",
+      "authors": "Zhe Wang, Helai Huang, Jinjun Tang, Xianwei Meng, and Lipeng Hu",
+      "year": 2022,
+      "venue": "Accident Analysis & Prevention, 174:106729",
+      "noteZh": "原论文参考文献 [59]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zhe Wang, Helai Huang, Jinjun Tang, Xianwei Meng, and\nLipeng Hu. Velocity control in car-following behavior with\nautonomous vehicles using reinforcement learning. Accident\nAnalysis & Prevention, 174:106729, 2022. 4"
+      }
+    },
+    {
+      "id": "p18-ref60",
+      "role": "cited",
+      "group": "methods",
+      "label": "Prioritized experience-based reinforceme",
+      "title": "Prioritized experience-based reinforcement learning with human guidance for autonomous driving",
+      "authors": "Jingda Wu, Zhiyu Huang, Wenhui Huang, and Chen Lv",
+      "year": 2022,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "noteZh": "原论文参考文献 [60]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Jingda Wu, Zhiyu Huang, Wenhui Huang, and Chen Lv. Pri-\noritized experience-based reinforcement learning with hu-\nman guidance for autonomous driving. IEEE Transactions\non Neural Networks and Learning Systems, 2022. 4"
+      }
+    },
+    {
+      "id": "p18-ref61",
+      "role": "cited",
+      "group": "methods",
+      "label": "Trajectory-guided control prediction for",
+      "title": "Trajectory-guided control prediction for end-to-end autonomous driving: A simple yet strong baseline",
+      "authors": "Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li, and Yu Qiao",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:6119–6132",
+      "noteZh": "原论文参考文献 [61]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Penghao Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang\nLi, and Yu Qiao. Trajectory-guided control prediction for\nend-to-end autonomous driving: A simple yet strong base-\nline. Advances in Neural Information Processing Systems,\n35:6119–6132, 2022. 1"
+      }
+    },
+    {
+      "id": "p18-ref62",
+      "role": "cited",
+      "group": "methods",
+      "label": "Predicting driver attention in critical ",
+      "title": "Predicting driver attention in critical situations",
+      "authors": "Ye Xia, Danqing Zhang, Jinkyu Kim, Ken Nakayama, Karl Zipser, and David Whitney",
+      "year": 2019,
+      "venue": "In Computer Vision–ACCV 2018: 14th Asian Conference on Computer Vision, Perth, Australia, December 2–6, 2018, Revised Selected Papers, Part V 14",
+      "noteZh": "原论文参考文献 [62]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Ye Xia, Danqing Zhang, Jinkyu Kim, Ken Nakayama, Karl\nZipser, and David Whitney. Predicting driver attention in\ncritical situations. In Computer Vision–ACCV 2018: 14th\nAsian Conference on Computer Vision, Perth, Australia, De-\ncember 2–6, 2018, Revised Selected Papers, Part V 14, pages\n658–674. Springer, 2019. 5"
+      }
+    },
+    {
+      "id": "p18-ref63",
+      "role": "cited",
+      "group": "methods",
+      "label": "Accelerating reinforcement learning usin",
+      "title": "Accelerating reinforcement learning using eeg-based implicit human feedback",
+      "authors": "Duo Xu, Mohit Agarwal, Ekansh Gupta, Faramarz Fekri, and Raghupathy Sivakumar",
+      "year": 2021,
+      "venue": "Neurocomputing, 460:139–153",
+      "noteZh": "原论文参考文献 [63]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Duo Xu, Mohit Agarwal, Ekansh Gupta, Faramarz Fekri, and\nRaghupathy Sivakumar. Accelerating reinforcement learning\nusing eeg-based implicit human feedback. Neurocomputing,\n460:139–153, 2021. 2, 3"
+      }
+    },
+    {
+      "id": "p18-ref64",
+      "role": "cited",
+      "group": "methods",
+      "label": "Brain decodes deep nets",
+      "title": "Brain decodes deep nets",
+      "authors": "Huzheng Yang, James Gee, and Jianbo Shi",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [64]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Huzheng Yang, James Gee, and Jianbo Shi. Brain decodes\ndeep nets.\nIn Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition, pages 23030–\n23040, 2024. 3"
+      }
+    },
+    {
+      "id": "p18-ref65",
+      "role": "cited",
+      "group": "methods",
+      "label": "Offline imitation learning with suboptim",
+      "title": "Offline imitation learning with suboptimal demonstrations via relaxed distribution matching",
+      "authors": "Lantao Yu, Tianhe Yu, Jiaming Song, Willie Neiswanger, and Stefano Ermon",
+      "year": 2023,
+      "venue": "In Proceedings of the AAAI conference on artificial intelligence",
+      "noteZh": "原论文参考文献 [65]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Lantao Yu, Tianhe Yu, Jiaming Song, Willie Neiswanger,\nand Stefano Ermon.\nOffline imitation learning with sub-\noptimal demonstrations via relaxed distribution matching.\nIn Proceedings of the AAAI conference on artificial intelli-\ngence, pages 11016–11024, 2023. 1"
+      }
+    },
+    {
+      "id": "p18-ref66",
+      "role": "cited",
+      "group": "methods",
+      "label": "Imitation learning: Progress, taxonomies",
+      "title": "Imitation learning: Progress, taxonomies and challenges",
+      "authors": "Boyuan Zheng, Sunny Verma, Jianlong Zhou, Ivor W Tsang, and Fang Chen",
+      "year": 2022,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems, (99):1–16",
+      "noteZh": "原论文参考文献 [66]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Boyuan Zheng, Sunny Verma, Jianlong Zhou, Ivor W Tsang,\nand Fang Chen. Imitation learning: Progress, taxonomies\nand challenges. IEEE Transactions on Neural Networks and\nLearning Systems, (99):1–16, 2022. 1"
+      }
+    },
+    {
+      "id": "p18-ref67",
+      "role": "cited",
+      "group": "methods",
+      "label": "Aegis: Human attention-based explainable",
+      "title": "Aegis: Human attention-based explainable guidance for intelligent vehicle systems",
+      "authors": "Zhuoli Zhuang, Cheng-You Lu, Yu-Cheng Fred Chang, YuKai Wang, Thomas Do, and Chin-Teng Lin",
+      "year": 2025,
+      "venue": "In Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+      "noteZh": "原论文参考文献 [67]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "Zhuoli Zhuang, Cheng-You Lu, Yu-Cheng Fred Chang, Yu-\nKai Wang, Thomas Do, and Chin-Teng Lin. Aegis: Human\nattention-based explainable guidance for intelligent vehicle\nsystems.\nIn Proceedings of the 2025 CHI Conference on\nHuman Factors in Computing Systems, pages 1–19, 2025. 2,"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入67/67条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 67,
+    "includedReferences": 67
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

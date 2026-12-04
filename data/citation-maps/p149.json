@@ -1,0 +1,325 @@
+{
+  "paperId": "p149",
+  "title": "Nonplanar Model Predictive Control for Autonomous Vehicles with Recursive Sparse Gaussian Process Dynamics",
+  "titleZh": "带递归稀疏高斯过程动力学的非平面地形自动驾驶模型预测控制",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p149",
+      "role": "center",
+      "label": "Nonplanar Model Predictive Control for Autonomous Vehicles with Recursive Sparse Gaussian Process Dynamics",
+      "title": "Nonplanar Model Predictive Control for Autonomous Vehicles with Recursive Sparse Gaussian Process Dynamics",
+      "authors": "Ahmad Amine, Kabir Puri, Viet-Anh Le, Rahul Mangharam",
+      "year": 2026,
+      "venue": "IV 2026",
+      "libraryId": "p149",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Nonplanar Model Predictive Control for Autonomous Vehicles\nwith Recursive Sparse Gaussian Process Dynamics\nAhmad Amine1, Kabir Puri1, Viet-Anh Le1, Rahul Mangharam1\nAbstract—This paper proposes a nonplanar model predictive\ncontrol (MPC) framework for autonomous vehicles operating on\nnonplanar terrain. To approximate complex vehicle dynamics\nin such environments, we develop a geometry-aware modeling\napproach that learns a residual Gaussian Process (GP). By\nutilizing a recursive sparse GP, the framework enables real-time\nadaptation to varying terrain geometry. The effectiveness of the\nlearned model is demonstrated in a reference-tracking task using\na Model Predictive Path Integral (MPPI) controller. Validation\nwithin a custom Isaac Sim environment confirms the framework’s\ncapability to maintain high tracking accuracy on challenging 3D\nsurfaces.\nI. INTRODUCTION\nAlthough extensive research efforts have addressed au-\ntonomous driving tasks, prior research has predominantly\nfocused on flat terrain conditions [1]. However, in many\nreal-world applications, autonomous vehicles must be able to\noperate in unstructured and off-road environments. In partic-\nular, off-road driving requires safe navigation over nonplanar\nor uneven terrain, including slopes, hills, banks, and bumps.\nNavigating autonomous vehicles in such terrain environments\nrequires a precise understanding of 3D vehicle dynamics,\nwhich can then be incorporated into model predictive control.\nRecent work has addressed dynamic modeling and naviga-\ntion by accounting for terrain topology of nonplanar surfaces.\nSome studies on nonplanar modeling considered the road\nas a ribbon, and developed the dynamics of the vehicle\nbased on the assumption that the vehicle moves on Darboux\ntangent frame at the nearby spine point. The idea was first\nintroduced by Limebeer & Perantoni [2]. Fork & Borrelli in\n[3], [4] used Tait-Bryan (TB) angles along the trajectory for\nsurface parameterization, and derived a kinematic model for\nthe vehicle on the nonplanar parametric surface. Yu et al. [5]\npresented an extended bicycle model that takes into account\nthe topology of the terrain through a rotation transformation\nusing the TB angles. Piccinini et al. [6] developed an artificial\nrace driver that integrates a kineto-dynamical vehicle model\nto learn the vehicle dynamics, plan, and execute minimum-\ntime maneuvers on a 3D track. Other studies investigated\nplanning directly on point cloud maps. For example, Kr¨usi et\nal. [7] introduced a motion planning framework on generic 2D\n1Department of Electrical & Systems Engineering, University of Penn-\nsylvania, Philadelphia, PA 19104, USA aminea@seas.upenn.edu,\nkapuri@seas.upenn.edu, vietanh@seas.upenn.edu,\nrahulm@seas.upenn.edu\nThis work was partially supported by US DoT Safety21 National University\nTransportation Center and NSF under Grant CISE-2431569.\nPaper Website: https://sites.google.com/seas.upenn.edu/npmpc/home\nmanifolds embedded in the 3D space without requiring explicit\ntopology extraction. Han et al. [8] proposed a physics-based\nframework to derive traversability constraints, and a planning\nframework that generates sampled rollouts on a 2D kinematic\nplane, then projects the rollouts on a 3D elevation map. Datar\net al. [9] proposed a learning framework to model the forward\nvehicle-terrain dynamics, in which the terrain’s elevation map\nis incorporated as part of the neural network input. Lee et\nal. [10] proposed a terrain-aware kinodynamic model, which\ncombined an elevation map encoder, a dynamics predictive\nneural network, and an explicit kinematic layer.\nDue to the difficulty in analytically modeling complex\nvehicle dynamics, and the effects of the terrain geometry\nand interaction, learning-based nonplanar vehicle modeling\nhas been considered in recent work [9], [10], which have\nused neural networks. However, neural networks require large\ntraining data, and the training process must be performed\noffline. As a result, the model lacks the ability to adapt online\nto capture the uncertainty of the varying terrain. Therefore,\nin this work, we propose a new approach to approximate\nthe dynamics of an autonomous vehicle on nonplanar terrain\nin real-time. In particular, our approach relies on a sparse\nGaussian process (GP) model with online recursive updates. In\nthe proposed geometry-aware model, we combine a nominal\nsingle-track dynamic model with a data-driven residual model\nusing a sparse GP that takes into account the geometry of\nthe terrain. The sparse GP model is updated recursively given\nreal-time collected data. The proposed model is then used in\na model predictive control (MPC) formulation, and a model\npredictive path integral (MPPI) framework [11] is used to solve\nthe complex MPC problem to generate the optimal control\ninputs in a receding horizon manner. We validate the proposed\nframework in a simulation environment where we generate\ndifferent nonplanar tracks with slopes, hills, banks, and bumps.\nThe rest of this paper is organized as follows. In Section II,\nwe present the vehicle model on a nonplanar surface. In\nSection III, we formulate the MPC problem and how to solve\nthe problem with MPPI. In Section IV, we show the simulation\nresults in the Isaac Sim environment, and we provide some\nconcluding remarks in Section V.\nII. LEARNING-BASED NONPLANAR VEHICLE MODEL\nIn this section, we first present the problem of modeling\nvehicle dynamics on a nonplanar terrain and then develop a\nlearning-based model using sparse GPs with recursive updates\n[12]. We consider the motion of a ground vehicle traveling\narXiv:2602.16206v1  [cs.RO]  18 Feb 2026\n"
+      }
+    },
+    {
+      "id": "p149-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "Autonomous vehicles on the edge: A surve",
+      "title": "Autonomous vehicles on the edge: A survey on autonomous vehicle racing",
+      "authors": "J. Betz, H. Zheng, A. Liniger, U. Rosolia, P. Karle, M. Behl, V. Krovi, and R. Mangharam",
+      "year": 2022,
+      "venue": "IEEE Open Journal of Intelligent Transportation Systems, vol. 3",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "J. Betz, H. Zheng, A. Liniger, U. Rosolia, P. Karle, M. Behl, V. Krovi,\nand R. Mangharam, “Autonomous vehicles on the edge: A survey on\nautonomous vehicle racing,” IEEE Open Journal of Intelligent Trans-\nportation Systems, vol. 3, pp. 458–488, 2022."
+      }
+    },
+    {
+      "id": "p149-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Optimal control of a formula 1 car on a ",
+      "title": "Optimal control of a formula 1 car on a 3d track — part 2: Optimal control",
+      "authors": "D. J. Limebeer and G. Perantoni",
+      "year": 2015,
+      "venue": "J. of Dynamic Systems, Measurement, and Control, vol. 137, no. 5, p",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "D. J. Limebeer and G. Perantoni, “Optimal control of a formula 1\ncar on a 3d track — part 2: Optimal control,” J. of Dynamic Systems,\nMeasurement, and Control, vol. 137, no. 5, p. 051019, 2015."
+      }
+    },
+    {
+      "id": "p149-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Models and predictive control for nonpla",
+      "title": "Models and predictive control for nonplanar vehicle navigation",
+      "authors": "T. Fork, H. E. Tseng, and F. Borrelli",
+      "year": 2021,
+      "venue": "in 2021 IEEE international intelligent transportation systems conference (ITSC). IEEE, 2021",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "T. Fork, H. E. Tseng, and F. Borrelli, “Models and predictive control\nfor nonplanar vehicle navigation,” in 2021 IEEE international intelligent\ntransportation systems conference (ITSC).\nIEEE, 2021, pp. 749–754."
+      }
+    },
+    {
+      "id": "p149-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Models for ground vehicle control on non",
+      "title": "Models for ground vehicle control on nonplanar surfaces",
+      "authors": "T. Fork, H. E. Tseng, and F. Borrelli",
+      "year": 2024,
+      "venue": "Vehicle system dynamics, vol. 62, no. 4",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。 作者在原文以重复记号表示，沿用前一条[3]作者。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "——, “Models for ground vehicle control on nonplanar surfaces,”\nVehicle system dynamics, vol. 62, no. 4, pp. 976–1000, 2024."
+      }
+    },
+    {
+      "id": "p149-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Nonlinear model predictive planning and ",
+      "title": "Nonlinear model predictive planning and control for high-speed autonomous vehicles on 3d terrains",
+      "authors": "S. Yu, C. Shen, and T. Ersal",
+      "year": 2021,
+      "venue": "IFACPapersOnLine, vol. 54, no. 20",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "S. Yu, C. Shen, and T. Ersal, “Nonlinear model predictive planning\nand control for high-speed autonomous vehicles on 3d terrains,” IFAC-\nPapersOnLine, vol. 54, no. 20, pp. 412–417, 2021."
+      }
+    },
+    {
+      "id": "p149-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Kineto-dynamical planning and accurate e",
+      "title": "Kineto-dynamical planning and accurate execution of minimum-time maneuvers on threedimensional circuits",
+      "authors": "M. Piccinini, S. Taddei, J. Betz, and F. Biral",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.03454",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "M. Piccinini, S. Taddei, J. Betz, and F. Biral, “Kineto-dynamical\nplanning and accurate execution of minimum-time maneuvers on three-\ndimensional circuits,” arXiv preprint arXiv:2502.03454, 2025."
+      }
+    },
+    {
+      "id": "p149-ref7",
+      "role": "cited",
+      "group": "tools",
+      "label": "Driving on point clouds: Motion planning",
+      "title": "Driving on point clouds: Motion planning, trajectory optimization, and terrain assessment in generic nonplanar environments",
+      "authors": "P. Kr¨usi, P. Furgale, M. Bosse, and R. Siegwart",
+      "year": 2017,
+      "venue": "Journal of Field Robotics, vol. 34, no. 5",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "P. Kr¨usi, P. Furgale, M. Bosse, and R. Siegwart, “Driving on point\nclouds: Motion planning, trajectory optimization, and terrain assessment\nin generic nonplanar environments,” Journal of Field Robotics, vol. 34,\nno. 5, pp. 940–984, 2017."
+      }
+    },
+    {
+      "id": "p149-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Model Predictive Control for Aggressive ",
+      "title": "Model Predictive Control for Aggressive Driving Over Uneven Terrain",
+      "authors": "T. Han, A. Liu, A. Li, A. Spitzer, G. Shi, and B. Boots",
+      "year": 2024,
+      "venue": "in Robotics: Science and Systems XX. Robotics: Science and Systems Foundation, Jul",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "T. Han, A. Liu, A. Li, A. Spitzer, G. Shi, and B. Boots, “Model\nPredictive Control for Aggressive Driving Over Uneven Terrain,” in\nRobotics: Science and Systems XX.\nRobotics: Science and Systems\nFoundation, Jul. 2024."
+      }
+    },
+    {
+      "id": "p149-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning to model and plan for wheeled m",
+      "title": "Learning to model and plan for wheeled mobility on vertically challenging terrain",
+      "authors": "A. Datar, C. Pan, and X. Xiao",
+      "year": 2024,
+      "venue": "IEEE Robotics and Automation Letters",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "A. Datar, C. Pan, and X. Xiao, “Learning to model and plan for\nwheeled mobility on vertically challenging terrain,” IEEE Robotics and\nAutomation Letters, 2024."
+      }
+    },
+    {
+      "id": "p149-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning terrain-aware kinodynamic model",
+      "title": "Learning terrain-aware kinodynamic model for autonomous off-road rally driving with model predictive path integral control",
+      "authors": "H. Lee, T. Kim, J. Mun, and W. Lee",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters, vol. 8, no. 11",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "H. Lee, T. Kim, J. Mun, and W. Lee, “Learning terrain-aware kin-\nodynamic model for autonomous off-road rally driving with model\npredictive path integral control,” IEEE Robotics and Automation Letters,\nvol. 8, no. 11, pp. 7663–7670, 2023."
+      }
+    },
+    {
+      "id": "p149-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Information Theoretic MPC for Model-base",
+      "title": "Information Theoretic MPC for Model-based Reinforcement Learning",
+      "authors": "G. Williams, N. Wagener, B. Goldfain, P. Drews, J. M. Rehg, B. Boots, and E. A. Theodorou",
+      "year": 2017,
+      "venue": "in 2017 IEEE international conference on robotics and automation (ICRA). IEEE, 2017",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "G. Williams, N. Wagener, B. Goldfain, P. Drews, J. M. Rehg, B. Boots,\nand E. A. Theodorou, “Information Theoretic MPC for Model-based\nReinforcement Learning,” in 2017 IEEE international conference on\nrobotics and automation (ICRA).\nIEEE, 2017, pp. 1714–1721."
+      }
+    },
+    {
+      "id": "p149-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning for predictive control: A dual ",
+      "title": "Learning for predictive control: A dual gaussian process approach",
+      "authors": "Y. Liu, P. Wang, and R. T´oth",
+      "year": 2025,
+      "venue": "Automatica, vol. 177, p",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "Y. Liu, P. Wang, and R. T´oth, “Learning for predictive control: A dual\ngaussian process approach,” Automatica, vol. 177, p. 112316, 2025."
+      }
+    },
+    {
+      "id": "p149-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Open3D: A modern library for 3D data pro",
+      "title": "Open3D: A modern library for 3D data processing",
+      "authors": "Q.-Y. Zhou, J. Park, and V. Koltun",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1801.09847",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "Q.-Y. Zhou, J. Park, and V. Koltun, “Open3D: A modern library for 3D\ndata processing,” arXiv:1801.09847, 2018."
+      }
+    },
+    {
+      "id": "p149-ref14",
+      "role": "cited",
+      "group": "data",
+      "label": "Commonroad: Composable benchmarks for mo",
+      "title": "Commonroad: Composable benchmarks for motion planning on roads",
+      "authors": "M. Althoff, M. Koschi, and S. Manzinger",
+      "year": 2017,
+      "venue": "in 2017 IEEE Intelligent Vehicles Symposium (IV). IEEE, 2017",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "M. Althoff, M. Koschi, and S. Manzinger, “Commonroad: Composable\nbenchmarks for motion planning on roads,” in 2017 IEEE Intelligent\nVehicles Symposium (IV).\nIEEE, 2017, pp. 719–726."
+      }
+    },
+    {
+      "id": "p149-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Isaac Sim",
+      "title": "Isaac Sim",
+      "authors": "NVIDIA",
+      "year": 2025,
+      "venue": "https://developer.nvidia.com/isaac/sim",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "NVIDIA, “Isaac Sim,” https://developer.nvidia.com/isaac/sim, 2025."
+      }
+    },
+    {
+      "id": "p149-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "F1TENTH: An Open-source Evaluation Envir",
+      "title": "F1TENTH: An Open-source Evaluation Environment for Continuous Control and Reinforcement Learning",
+      "authors": "M. O’Kelly, H. Zheng, D. Karthik, and R. Mangharam",
+      "year": 2020,
+      "venue": "in NeurIPS 2019 Competition and Demonstration Track. PMLR, 2020",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          6
+        ],
+        "reference": "M. O’Kelly, H. Zheng, D. Karthik, and R. Mangharam, “F1TENTH: An\nOpen-source Evaluation Environment for Continuous Control and Rein-\nforcement Learning,” in NeurIPS 2019 Competition and Demonstration\nTrack.\nPMLR, 2020, pp. 77–89."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入16/16条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 16,
+    "includedReferences": 16
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

@@ -1,0 +1,47 @@
+                                      Figure 3. Visualization of the per-voxel forward flows.
+
+                                                             a 2D minimum bounding rectangle, from which we re-
+                                                              cover heading and planar extents.
+                                                                     4. Dimension Extraction. We take the rectangle’s length
+                                                         and width as the object’s planar dimensions, then com-
+                                                               pute height from the vertical extent of the voxels. All
+                                                            dimensions are scaled by the voxel resolution  \epsilonto con-
+                                                                       vert to metric units.
+Figure 4. Illustration of imperfect ground-truth labels. Left: par-
+                                                                     3.4.2. Object Trackingtial car shape from Occ3D [52]. Right: a more complete shape pre-
+dicted by OccWorld [85]. Standard IoU may penalize the model     Leveraging the forward occupancy flow introduced in Sec-
+for producing a fuller shape, despite it being more realistic.            tion 3.1 predicted for each voxel, we also provide a simple
+                                                         occupancy-based object tracking algorithm:
+stream processing or motion analysis. To address this gap,      1. Object Voxel Extraction.   For each identified object
+our framework includes a toolkit for object segmentation         in the occupancy grid at frame t, we retrieve its voxel
+and tracking directly within the voxel space, enabling more        coordinates V n^t_ (Eq. 2) and corresponding flow vectors
+advanced tasks such as shape analysis or motion planning.     F n_ ^ t \in\times3}.
+(Some details, e.g., localization, tracking, are deferred to      2. Step Prediction. We estimate the next-frame voxel po-
+the supplementary and the code).         ]t+1
+                                                                         sitions V n   by adding the flow:
+3.4.1. Object Identification
+                                                                                 \wi e t li d e {V_n^{t+1}}=V_n^tF_n^t.               (3)Given an occupancy grid G     \in  \ { 0 ,\dots,C\}^{L\timesW\timesH}              , we                        d
+identify and segment relevant objects in the following steps,
+                                                                     3. Centroid Extraction. Let @mat\hmeasure\textstyle{c_n^{t+1}}\ifdim\wd>\tw@em\mathaccent"055D{c_n^{t+1}}\else\mathaccent"0365{c_n^{t+1}}\fi  be the centroid of thewhich are shown in Figure 5.                   \mat
+1. Object Segmentation. We extract voxels by category        predicted voxel set @ hmeasure\textstyle{V_n^{t+1}}\ifdim\wd>\tw@em\mathaccent"055D{V_n^{t+1}}\else\mathaccent"0365{V_n^{t+1}}\fi  . We also compute the true ob-
+    (e.g., Car, Pedestrian), then run 6-connected component          ject voxels at frame t + 1, V {t+1}_n^ , and its centroid c_n^{t+1}  :
+   labeling (CCL) implemented via Breadth-First Search:                                                                      l                                                                       \la                           o  d et il d e     {c_n^{t+1}}=\frac{1}{\left|\widetilde{V_n^{t+1}}\right_{(i,j,k)\in\widetilde{V_n^{t+1}}}<i,j,k>,    (4)                                                               b e
+          L = \ma   t h rm {C C L } ( G),\quadt\in\{0,1,\dots,T\},      (1)                  n itro  n\w
+                                                                                                              mputatio}i                                           {ce d_c
+                                                                      {                    }              \in                            \ { 1 ,\dots,N\}^{L\timesW\timesH   where L                                   assigns                                      each                                            connected
+                           r  | V_ n^ { t   +1}\right_{(i,j,k)\inV_n^{t+1}}<i,j,k>.   (5)                                                              c_ ^     }                                                                                          =   component             a              unique                       object                            ID, and                   N is the                                                     total                                         number              n
+                                                                                                          eft                                                                                                              t+1          \f ac {1}{\l   of objects.
+2. Voxel Extraction. For each object ID n, we gather its      4. Bipartite Association. We match predicted centroids
+   voxel coordinates Vn:                                   \ ifmmode\lbrace\else\textbraceleft\fi\widetilde{c_p^t}\ } with observed centroids \ifmmode\lbrace\else\textbraceleft\fic_q^{t+1}\  } using the Hungar-
+                                                                   ian algorithm to minimize pairwise distances:
+         \ la be l { e q:arg wh er e }                    V_n=\{<x,y,z>|L(x,y,z)=n\}      (2)
+                                                                                                                                                e                {c_p^t}c_q^{t+1}\|_2P_{pq},P\in\{0,1\}^{n_s^t\timesn_s^{t+1}}.                                     P ^* =                                                          \ r ! \min  _Ps \ um  _{p , q }  \ |\widetild                                                              a3. Horizontal Axis Bounding Box. Voxel predictions can                       g \
+   be partial (see Fig. 4), making direct bounding-box mea-                                                                (6)
+   surement (length, width, height) unreliable. We there-       where P ∗is the matching matrix and nts, nt+1s   represents
+   fore fit a bounding rectangle in the horizontal plane us-         the number of objects in the consecutive frames. We as-
+   ing a rotating-calipers method [54], which is O(n^2 ) in        sign the same ID for matched objects between frames
+   the number of object voxels, under the assumption that       and assign new IDs for newly appeared objects. We dis-
+   each object moves parallel to the ground.  This yields        card objects where the matched distance is greater than
+
+
+                                                 5

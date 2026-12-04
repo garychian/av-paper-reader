@@ -1,0 +1,63 @@
+Figure 12. Examples of Lane Recognition.
+the complexity of the lane recognition task by distinguish-
+ing between opposing lanes and classifying motor vehicle
+lanes as fast, slow, or regular. The added complexity helps
+validate the ability to navigate complex roadways, enhanc-
+ing its decision-making process in various traffic conditions.
+Accurate lane recognition is crucial for safe lane changes,
+merging, and ensuring the vehicle stays within the correct
+lane. Examples are shown in Fig. 12.
+Figure 13. Examples of Vehicle Status.
+Vehicle Status focuses on the light state and operational
+status, referring to observable exterior conditions of a tar-
+get vehicle. There are 17 possible statuses, including right
+turn light on, left turn light on, brake light on, hazard lights
+on, empty car light on, passenger light on, right door open,
+left door open, trunk open, trunk open for loading, right
+door open for boarding, left door open for boarding, rear
+compartment door open for loading, all compartment doors
+open, construction work, accident scene, and cargo hanging
+from trunk. The exterior status provides critical informa-
+tion about the current state of the target vehicle, which is
+essential for autonomous systems to make accurate deci-
+sions in real-time traffic scenarios. For instance, recogniz-
+ing whether doors are open or if hazard lights are on helps
+the system assess the vehicle’s intent or possible hazards.
+Examples are shown in Fig. 13.
+Weather & Light refer to the driving conditions in the sce-
+narios. The questions are first addressed in terms of day-
+time, nighttime, and dawn&dusk conditions, followed by
+Figure 14. Examples of Weather & Light .
+considerations of light and weather. The light conditions
+comprise diffuse, backlit, snowy, shadowed light, bright,
+low, very low, and dark. The weather conditions consist
+of overcast, clear, rainy, cloudy, and snowy. These envi-
+ronmental factors significantly impact the perception and
+decision-making processes of AD systems, as they affect
+visibility, road conditions, and overall driving safety. For
+instance, driving in low-light or snowy conditions requires
+the vehicle to adjust its speed and navigation strategy. Ex-
+amples are shown in Fig. 14.
+1. Analyze which traffic sign corresponds to No.5 traffic sign.
+2. No.0 traffic sign is No entry for trucks sign, No.1 traffic sign is 
+Straight ahead on second lane sign, No.2 traffic sign is Includes 
+special operation vehicle sign, No.3 traffic sign is Straight ahead on 
+first lane sign, No.4 traffic sign is Straight ahead on third lane sign, 
+No.5 traffic sign is Construction vehicles use second lane sign. 
+Analyze which traffic sign corresponds to No.5 traffic sign.
+1. Analyze which traffic sign corresponds to No.0 traffic sign.
+2. No.0 traffic sign is 00:00-24:00, no right turns for trucks over X 
+tons sign, No.1 traffic sign is No left or right turn sign, No.2 traffic 
+sign is Hazardous materials transport vehicle sign, No.3 traffic sign 
+is Left turn sign, No.4 traffic sign is Right turn sign, No.5 traffic sign 
+is Go straight sign, No.6 traffic sign is Go straight sign. Analyze 
+which traffic sign corresponds to No.0 traffic sign.
+Figure 15. Examples of Sign-Sign Relation.
+Sign-Sign Relation refers to the traffic graph connections
+between different signs. In the image, traffic signs are high-
+lighted with red boxes, and the closest red numbers indicate
+the corresponding traffic sign identifiers. The Sign-Sign Re-
+lation task analyzes which sign corresponds to a specified
+sub-sign, capturing the hierarchical or contextual relation-
+ships between signs. Examples are shown in Fig. 15.
+5

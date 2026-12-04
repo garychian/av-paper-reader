@@ -1,0 +1,72 @@
+References                                                             the IEEE/CVF conference on computer vision and pattern
+                                                                             recognition, pages 11621–11631, 2020. 3, 4
+ [1] Ben Agro, Quinlan Sykora, Sergio Casas, and Raquel Urta-
+                                                                     [11] Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit
+     sun. Implicit occupancy flow fields for perception and pre-
+                                                                    Fong, Eric M Wolff, Alex H Lang, Luke Fletcher, Oscar Bei-
+      diction in self-driving. In Proceedings of the IEEE/CVF con-
+                                                                   jbom, and Sammy Omari. Nuplan: A closed-loop ml-based
+     ference on computer vision and pattern recognition, pages
+                                                                       planning benchmark for autonomous vehicles.  In CVPR
+     1379–1388, 2023. 2, 3, 6, 1
+                                                   ADP3 workshop, 2021. 3, 4
+ [2] Ben Agro, Quinlan Sykora, Sergio Casas, Thomas Gilles,
+                                                                     [12] Mathilde Caron, Hugo Touvron, Ishan Misra, Herv´e Jegou,
+     and Raquel Urtasun. Uno: Unsupervised occupancy fields
+                                                                              Julien Mairal, Piotr Bojanowski, and Armand Joulin. Emerg-
+      for perception and forecasting.   In Proceedings of the
+                                                                         ing properties in self-supervised vision transformers.   In
+    IEEE/CVF Conference on Computer Vision and Pattern
+                                                              2021 IEEE/CVF International Conference on Computer Vi-
+     Recognition, pages 14487–14496, 2024. 1, 2, 3, 5, 6, 7
+                                                                           sion (ICCV), pages 9630–9640, 2021. 2
+ [3] Mina Alibeigi, William Ljungbergh, Adam Tonderski, Georg
+                                                                     [13] Sergio Casas, Abbas Sadat, and Raquel Urtasun. Mp3: A
+     Hess, Adam Lilja, Carl Lindstr¨om, Daria Motorniuk, Jun-
+                                                                              unified model to map, perceive, predict and plan.  In Pro-
+     sheng Fu, Jenny Widahl, and Christoffer Petersson. Zenseact
+                                                                       ceedings of the IEEE/CVF Conference on Computer Vision
+     open dataset: A large-scale and diverse multimodal dataset
+                                                              and Pattern Recognition, pages 14403–14412, 2021. 1, 2, 6
+      for autonomous driving.  In Proceedings of the IEEE/CVF
+                                                                     [14] Ting Chen, Simon Kornblith, Mohammad Norouzi, and Ge-     International Conference on Computer Vision, pages 20178–
+                                                                              offrey Hinton. A simple framework for contrastive learning     20188, 2023. 3, 4, 8
+                                                                           of visual representations. In International conference on ma- [4] Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bo-
+                                                                        chine learning, pages 1597–1607. PmLR, 2020. 2     janowski, Pascal Vincent, Michael G. Rabbat, Yann Le-
+     Cun, and Nicolas Ballas. Self-supervised learning from im-      [15] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina
+     ages with a joint-embedding predictive architecture. 2023           Toutanova. BERT: Pre-training of deep bidirectional trans-
+    IEEE/CVF Conference on Computer Vision and Pattern           formers for language understanding. In Proceedings of the
+     Recognition (CVPR), pages 15619–15629, 2023. 2                 2019 Conference of the North American Chapter of the As-
+                                                                            sociation for Computational Linguistics: Human Language [5] Roman Bachmann, David Mizrahi, Andrei Atanov, and Amir
+                                                                          Technologies, Volume 1 (Long and Short Papers), pages     Zamir. Multimae: Multi-modal multi-task masked autoen-
+                                                                 4171–4186, Minneapolis, Minnesota, 2019. Association for     coders. In European Conference on Computer Vision, pages
+                                                                    Computational Linguistics. 2     348–367. Springer, 2022. 2
+                                                                     [16] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, [6] Hangbo Bao, Li Dong, Songhao Piao, and Furu Wei. BEit:
+                                                                    Dirk Weissenborn,  Xiaohua  Zhai, Thomas  Unterthiner,    BERT pre-training of image transformers. In International
+                                                                   Mostafa Dehghani, Matthias Minderer, Georg Heigold, Syl-     Conference on Learning Representations, 2022. 2
+                                                                         vain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is [7] Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen,
+                                                                   worth 16x16 words: Transformers for image recognition at     Michael Rabbat, Yann LeCun, Mido Assran, and Nicolas
+                                                                                   scale. In International Conference on Learning Representa-      Ballas. Revisiting feature prediction for learning visual rep-
+                                                                                     tions, 2021. 2      resentations from video. Transactions on Machine Learning
+     Research, 2024. Featured Certification. 2                        [17] Adam W Harley, Zhaoyuan Fang, Jie Li, Rares Ambrus,
+                                                                 and Katerina Fragkiadaki.  Simple-bev: What really mat- [8] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Sub-
+                                                                                      ters for multi-sensor bev perception?  In 2023 IEEE Inter-      biah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakan-
+                                                                           national Conference on Robotics and Automation (ICRA),      tan, Pranav Shyam, Girish Sastry, Amanda Askell, Sand-
+                                                                    pages 2759–2765. IEEE, 2023. 6      hini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom
+     Henighan, Rewon Child, Aditya Ramesh, Daniel Ziegler,      [18] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+      Jeffrey Wu, Clemens Winter, Chris Hesse, Mark Chen, Eric         Deep residual learning for image recognition.  In Proceed-
+      Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack           ings of the IEEE conference on computer vision and pattern
+     Clark, Christopher Berner, Sam McCandlish, Alec Radford,            recognition, pages 770–778, 2016. 3
+      Ilya Sutskever, and Dario Amodei.  Language models are      [19] Kaiming He, Xinlei Chen, Saining Xie, Yanghao Li, Piotr
+     few-shot learners. In Advances in Neural Information Pro-              Doll´ar, and Ross Girshick. Masked autoencoders are scalable
+     cessing Systems, pages 1877–1901. Curran Associates, Inc.,            vision learners. In Proceedings of the IEEE/CVF conference
+     2020. 2                                                   on computer vision and pattern recognition, pages 16000–
+ [9] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Sub-          16009, 2022. 2
+      biah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakan-      [20] Georg Hess, Johan Jaxing, Elias Svensson, David Hager-
+      tan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. Lan-          man, Christoffer Petersson, and Lennart Svensson. Masked
+     guage models are few-shot learners. Advances in neural in-           autoencoder for self-supervised pre-training on lidar point
+     formation processing systems, 33:1877–1901, 2020. 2                  clouds. In Proceedings of the IEEE/CVF winter conference
+[10] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,         on applications of computer vision, pages 350–359, 2023. 2
+     Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-      [21] Georg Hess, Adam Tonderski, Christoffer Petersson, Kalle
+     ancarlo Baldan, and Oscar Beijbom.  nuscenes: A multi-             ˚Astr¨om, and Lennart Svensson. Lidarclip or: How i learned
+    modal dataset for autonomous driving.  In Proceedings of            to talk to point clouds. In Proceedings of the IEEE/CVF Win-

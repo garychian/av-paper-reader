@@ -1,0 +1,703 @@
+{
+  "paperId": "p127",
+  "title": "CorrectionPlanner: Self-Correction Planner with Reinforcement Learning in Autonomous Driving",
+  "titleZh": "CorrectionPlanner：自动驾驶中带强化学习的自我纠正规划器",
+  "authors": "Yihong Guo, Dongqiangzi Ye, Sijia Chen, Anqi Liu, Xianming Liu",
+  "venue": "ICML 2026",
+  "absUrl": "https://arxiv.org/abs/2603.15771",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p127",
+      "role": "center",
+      "label": "CorrectionPlanner",
+      "title": "CorrectionPlanner: Self-Correction Planner with Reinforcement Learning in Autonomous Driving",
+      "authors": "Yihong Guo, Dongqiangzi Ye, Sijia Chen, Anqi Liu, Xianming Liu",
+      "year": 2026,
+      "venue": "ICML 2026",
+      "libraryId": "p127",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "CorrectionPlanner: Self-Correction Planner\nwith Reinforcement Learning in Autonomous Driving\nYihong Guo∗1 Dongqiangzi Ye 2 Sijia Chen 2 Anqi Liu 1 Xianming Liu 2\nAbstract\nAutonomous driving requires safe planning, but\nmost learning-based planners lack explicit self-\ncorrection ability: once an unsafe action is pro-\nposed, there is no mechanism to correct it. Thus,\nwe propose CorrectionPlanner, an autoregressive\nplanner with self-correction that models planning\nas motion-token generation within a propose, eval-\nuate, and correct loop. At each planning step, the\npolicy proposes an action, namely a motion token,\nand a learned collision critic predicts whether it\nwill induce a collision within a short horizon. If\nthe critic predicts a collision, we retain the se-\nquence of historical unsafe motion tokens as a\nself-correction trace, generate the next motion to-\nken conditioned on it, and repeat this process until\nthe safe motion token is proposed or the safety\ncriterion is met. This self-correction trace, con-\nsisting of all the unsafe motion tokens, represents\nthe planner’s correction process in motion-token\nspace (analogous to reasoning trace in language\nmodels). We train the planner with imitation learn-\ning followed by model-based reinforcement learn-\ning using rollouts from a pretrained world model\nthat realistically models agents’ reactive behav-\niors. Closed-loop evaluations show that Correc-\ntionPlanner reduces the collision rate by over 20%\non Waymax and obtains state-of-the-art planning\nscores on nuPlan.\n1. Introduction\nAutonomous driving (Inamdar et al., 2024) is a long-horizon\ndecision-making problem that requires both efficiency and\nsafety. Most learning-based planners learn rich scene con-\ntext, including agents, maps, and navigation information,\nand predict the next ego action or the trajectory (Wu et al.,\n2024; Zheng et al., 2025). While effective, these models\n*Work done during an internship at XPENG Motors\n1Department of Computer Science, Johns Hopkins University, Bal-\ntimore, USA. 2XPENG Motors..\nPreprint. March 18, 2026.\nFigure 1. (a) Vanilla autoregressive models, no correction mech-\nanism. (b) autoregressive models that generate tokens sequen-\ntially, with reasoning through language. (c) autoregressive models\nthat generate subsequent tokens sequentially with self-correction\nthrough motion tokens.\noften lack an internal mechanism to evaluate and correct\nunsafe actions before execution, as shown in Figure 1 (a).\nIn contrast, recent work in LLMs (Havrilla et al., 2024)\nshows that explicit reasoning and self-reflection (Ferrag\net al., 2025) can improve the model’s reliability and avoid\nunsafe and hazardous output, and these approaches operate\nin language space as shown in Figure 1 (b).\nInspired by these, we propose an autonomous driving plan-\nner, CorrectionPlanner, with an explicit correction mech-\nanism before execution that autoregressively corrects un-\nsafe actions until the safety criterion is met. Instead of\nreasoning in natural language, our method performs self-\ncorrection at the motion token level, discretized from trajec-\ntories. Specifically, at each planning step, the policy (plan-\nner) first autoregressively generates an ego motion token\ngiven the agents’/ego’s history, map/navigation information,\nand predicted agent motions, and then a learned collision\ncritic evaluates whether it will cause a collision within a\nshort horizon (e.g., 2.5s). If it is unsafe, the token will not\nbe executed. The policy retains the sequence of all unsafe\nmotion tokens and repeatedly generates new tokens based\non this sequence, which is encoded by a self-attention block.\nSuch a sequence of historically proposed unsafe actions,\nwhich we call the correction trace, includes all tokens gen-\nerated during the correction process and serves as the plan-\nner’s internal ‘reasoning process’ in motion-token space.\nWe illustrate this mechanism in Figure 1(c). As shown\nin Figure 2, such a self-correction process can avoid the\n1\narXiv:2603.15771v1  [cs.RO]  16 Mar 2026\n"
+      }
+    },
+    {
+      "title": "Chauffeurnet: Learning to drive by imitating the best and synthesizing the worst",
+      "authors": "Bansal, M., Krizhevsky, A., and Ogale, A",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1812.03079",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bansal, M., Krizhevsky, A., and Ogale, A. Chauffeurnet:\nLearning to drive by imitating the best and synthesizing\nthe worst. arXiv preprint arXiv:1812.03079, 2018."
+      },
+      "id": "p127-ref-1",
+      "role": "cited",
+      "label": "Chauffeurnet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuplan: A closed-loop ml-based planning benchmark for autonomous vehicles",
+      "authors": "Caesar, H., Kabzan, J., Tan, K. S., Fong, W. K., Wolff, E., Lang, A., Fletcher, L., Beijbom, O., and Omari, S",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.11810",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Caesar, H., Kabzan, J., Tan, K. S., Fong, W. K., Wolff,\nE., Lang, A., Fletcher, L., Beijbom, O., and Omari, S.\nnuplan: A closed-loop ml-based planning benchmark for\nautonomous vehicles. arXiv preprint arXiv:2106.11810,\n2021."
+      },
+      "id": "p127-ref-2",
+      "role": "cited",
+      "label": "nuplan",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Forecast-mae: Selfsupervised pre-training for motion forecasting with masked autoencoders",
+      "authors": "Cheng, J., Mei, X., and Liu, M",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Cheng, J., Mei, X., and Liu, M.\nForecast-mae: Self-\nsupervised pre-training for motion forecasting with\nmasked autoencoders. In Proceedings of the IEEE/CVF\nInternational Conference on Computer Vision, pp. 8679–\n8689, 2023."
+      },
+      "id": "p127-ref-3",
+      "role": "cited",
+      "label": "Forecast-mae",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pluto: Pushing the limit of imitation learning-based planning for autonomous driving",
+      "authors": "Cheng, J., Chen, Y., and Chen, Q",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.14327",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Cheng, J., Chen, Y., and Chen, Q. Pluto: Pushing the\nlimit of imitation learning-based planning for autonomous\ndriving. arXiv preprint arXiv:2404.14327, 2024a."
+      },
+      "id": "p127-ref-4",
+      "role": "cited",
+      "label": "Pluto",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Rethinking imitation-based planners for autonomous driving",
+      "authors": "Cheng, J., Chen, Y., Mei, X., Yang, B., Li, B., and Liu, M",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Cheng, J., Chen, Y., Mei, X., Yang, B., Li, B., and Liu, M.\nRethinking imitation-based planners for autonomous driv-\ning. In 2024 IEEE International Conference on Robotics\nand Automation (ICRA), pp. 14123–14130. IEEE, 2024b."
+      },
+      "id": "p127-ref-5",
+      "role": "cited",
+      "label": "Rethinking imitation-based planners for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Robust autonomy emerges from self-play",
+      "authors": "Cusumano-Towner, M., Hafner, D., Hertzberg, A., Huval, B., Petrenko, A., Vinitsky, E., Wijmans, E., Killian, T., Bowers, S., Sener, O., et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.03349",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Cusumano-Towner, M., Hafner, D., Hertzberg, A., Huval,\nB., Petrenko, A., Vinitsky, E., Wijmans, E., Killian, T.,\nBowers, S., Sener, O., et al. Robust autonomy emerges\nfrom self-play. arXiv preprint arXiv:2502.03349, 2025."
+      },
+      "id": "p127-ref-6",
+      "role": "cited",
+      "label": "Robust autonomy emerges from self-play",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Parting with misconceptions about learning-based vehicle motion planning",
+      "authors": "Dauner, D., Hallgarten, M., Geiger, A., and Chitta, K",
+      "year": 2023,
+      "venue": "Conference on Robot Learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dauner, D., Hallgarten, M., Geiger, A., and Chitta, K. Part-\ning with misconceptions about learning-based vehicle\nmotion planning. In Conference on Robot Learning, pp.\n1268–1281. PMLR, 2023."
+      },
+      "id": "p127-ref-7",
+      "role": "cited",
+      "label": "Parting with misconceptions about learning-based vehicle motion planning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Large scale interactive motion forecasting for autonomous driving: The waymo open motion dataset",
+      "authors": "Ettinger, S., Cheng, S., Caine, B., Liu, C., Zhao, H., Pradhan, S., Chai, Y., Sapp, B., Qi, C. R., Zhou, Y., et al",
+      "year": 2021,
+      "venue": "Proceedings of the IEEE/CVF international conference on computer vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ettinger, S., Cheng, S., Caine, B., Liu, C., Zhao, H., Prad-\nhan, S., Chai, Y., Sapp, B., Qi, C. R., Zhou, Y., et al. Large\nscale interactive motion forecasting for autonomous driv-\ning: The waymo open motion dataset. In Proceedings\nof the IEEE/CVF international conference on computer\nvision, pp. 9710–9719, 2021."
+      },
+      "id": "p127-ref-8",
+      "role": "cited",
+      "label": "Large scale interactive motion forecasting for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "From llm reasoning to autonomous ai agents: A comprehensive review",
+      "authors": "Ferrag, M. A., Tihanyi, N., and Debbah, M",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2504.19678",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ferrag, M. A., Tihanyi, N., and Debbah, M. From llm\nreasoning to autonomous ai agents: A comprehensive\nreview. arXiv preprint arXiv:2504.19678, 2025."
+      },
+      "id": "p127-ref-9",
+      "role": "cited",
+      "label": "From llm reasoning to autonomous ai agents",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Waymax: An accelerated, data-driven simulator for large-scale autonomous driving research",
+      "authors": "Gulino, C., Fu, J., Luo, W., Tucker, G., Bronstein, E., Lu, Y., Harb, J., Pan, X., Wang, Y., Chen, X., et al",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems, 36:7730–7742",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Gulino, C., Fu, J., Luo, W., Tucker, G., Bronstein, E., Lu,\nY., Harb, J., Pan, X., Wang, Y., Chen, X., et al. Waymax:\nAn accelerated, data-driven simulator for large-scale au-\ntonomous driving research. Advances in Neural Informa-\ntion Processing Systems, 36:7730–7742, 2023."
+      },
+      "id": "p127-ref-10",
+      "role": "cited",
+      "label": "Waymax",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Soft actor-critic: Off-policy maximum entropy deep reinforcement learning with a stochastic actor",
+      "authors": "Haarnoja, T., Zhou, A., Abbeel, P., and Levine, S",
+      "year": 2018,
+      "venue": "International conference on machine learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Haarnoja, T., Zhou, A., Abbeel, P., and Levine, S. Soft\nactor-critic: Off-policy maximum entropy deep reinforce-\nment learning with a stochastic actor. In International\nconference on machine learning, pp. 1861–1870. Pmlr,\n2018."
+      },
+      "id": "p127-ref-11",
+      "role": "cited",
+      "label": "Soft actor-critic",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Glore: When, where, and how to improve llm reasoning via global and local refinements",
+      "authors": "Havrilla, A., Raparthy, S., Nalmpantis, C., Dwivedi-Yu, J., Zhuravinskyi, M., Hambro, E., and Raileanu, R",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.10963",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Havrilla, A., Raparthy, S., Nalmpantis, C., Dwivedi-Yu,\nJ., Zhuravinskyi, M., Hambro, E., and Raileanu, R.\nGlore: When, where, and how to improve llm reason-\ning via global and local refinements.\narXiv preprint\narXiv:2402.10963, 2024."
+      },
+      "id": "p127-ref-12",
+      "role": "cited",
+      "label": "Glore",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Solving motion planning tasks with a scalable generative model",
+      "authors": "Hu, Y., Chai, S., Yang, Z., Qian, J., Li, K., Shao, W., Zhang, H., Xu, W., and Liu, Q",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Hu, Y., Chai, S., Yang, Z., Qian, J., Li, K., Shao, W., Zhang,\nH., Xu, W., and Liu, Q. Solving motion planning tasks\nwith a scalable generative model. In European Confer-\nence on Computer Vision, pp. 386–404. Springer, 2024."
+      },
+      "id": "p127-ref-13",
+      "role": "cited",
+      "label": "Solving motion planning tasks with a scalable generative model",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gameformer: Game-theoretic modeling and learning of transformer-based interactive prediction and planning for autonomous driving",
+      "authors": "Huang, Z., Liu, H., and Lv, C",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Huang, Z., Liu, H., and Lv, C. Gameformer: Game-theoretic\nmodeling and learning of transformer-based interactive\nprediction and planning for autonomous driving. In Pro-\nceedings of the IEEE/CVF International Conference on\nComputer Vision, pp. 3903–3913, 2023."
+      },
+      "id": "p127-ref-14",
+      "role": "cited",
+      "label": "Gameformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gen-drive: Enhancing diffusion generative driving policies with reward modeling and reinforcement learning fine-tuning",
+      "authors": "Huang, Z., Weng, X., Igl, M., Chen, Y., Cao, Y., Ivanovic, B., Pavone, M., and Lv, C",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Huang, Z., Weng, X., Igl, M., Chen, Y., Cao, Y., Ivanovic,\nB., Pavone, M., and Lv, C. Gen-drive: Enhancing dif-\nfusion generative driving policies with reward modeling\nand reinforcement learning fine-tuning. In 2025 IEEE\nInternational Conference on Robotics and Automation\n(ICRA), pp. 3445–3451. IEEE, 2025."
+      },
+      "id": "p127-ref-15",
+      "role": "cited",
+      "label": "Gen-drive",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A comprehensive review on safe reinforcement learning for autonomous vehicle control in dynamic environments",
+      "authors": "Inamdar, R., Sundarr, S. K., Khandelwal, D., Sahu, V. D., and Katal, N",
+      "year": 2024,
+      "venue": "e-Prime-Advances in Electrical Engineering, Electronics and Energy, 10:100810",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Inamdar, R., Sundarr, S. K., Khandelwal, D., Sahu, V. D.,\nand Katal, N. A comprehensive review on safe reinforce-\nment learning for autonomous vehicle control in dynamic\nenvironments. e-Prime-Advances in Electrical Engineer-\ning, Electronics and Energy, 10:100810, 2024."
+      },
+      "id": "p127-ref-16",
+      "role": "cited",
+      "label": "A comprehensive review on safe reinforcement learning for autonomous vehicle con",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards mitigating llm hallucination via self reflection",
+      "authors": "Ji, Z., Yu, T., Xu, Y., Lee, N., Ishii, E., and Fung, P",
+      "year": 2023,
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ji, Z., Yu, T., Xu, Y., Lee, N., Ishii, E., and Fung, P. Towards\nmitigating llm hallucination via self reflection. In Find-\nings of the Association for Computational Linguistics:\nEMNLP 2023, pp. 1827–1843, 2023."
+      },
+      "id": "p127-ref-17",
+      "role": "cited",
+      "label": "Towards mitigating llm hallucination via self reflection",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "When can llms actually correct their own mistakes? a critical survey of self-correction of llms",
+      "authors": "Kamoi, R., Zhang, Y., Zhang, N., Han, J., and Zhang, R",
+      "year": 2024,
+      "venue": "Transactions of the Association for Computational Linguistics, 12:1417– 1440",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Kamoi, R., Zhang, Y., Zhang, N., Han, J., and Zhang, R.\nWhen can llms actually correct their own mistakes? a\ncritical survey of self-correction of llms. Transactions of\nthe Association for Computational Linguistics, 12:1417–\n1440, 2024.\nCorrectionPlanner: Self-Correction Planner with Reinforcement Learning in Autonomous Driving"
+      },
+      "id": "p127-ref-18",
+      "role": "cited",
+      "label": "When can llms actually correct their own mistakes? a critical survey of self-cor",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Think2drive: Efficient reinforcement learning by thinking with latent world model for autonomous driving (in carla-v2)",
+      "authors": "Li, Q., Jia, X., Wang, S., and Yan, J",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Li, Q., Jia, X., Wang, S., and Yan, J. Think2drive: Effi-\ncient reinforcement learning by thinking with latent world\nmodel for autonomous driving (in carla-v2). In European\nConference on Computer Vision, pp. 142–158. Springer,\n2024."
+      },
+      "id": "p127-ref-19",
+      "role": "cited",
+      "label": "Think2drive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Decoupled weight decay regularization",
+      "authors": "Loshchilov, I. and Hutter, F",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1711.05101",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Loshchilov, I. and Hutter, F. Decoupled weight decay regu-\nlarization. arXiv preprint arXiv:1711.05101, 2017."
+      },
+      "id": "p127-ref-20",
+      "role": "cited",
+      "label": "Decoupled weight decay regularization",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Imitation is not enough: Robustifying imitation with reinforcement learning for challenging driving scenarios",
+      "authors": "Lu, Y., Fu, J., Tucker, G., Pan, X., Bronstein, E., Roelofs, R., Sapp, B., White, B., Faust, A., Whiteson, S., et al",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Lu, Y., Fu, J., Tucker, G., Pan, X., Bronstein, E., Roelofs,\nR., Sapp, B., White, B., Faust, A., Whiteson, S., et al.\nImitation is not enough: Robustifying imitation with rein-\nforcement learning for challenging driving scenarios. In\n2023 IEEE/RSJ International Conference on Intelligent\nRobots and Systems (IROS), pp. 7553–7560. IEEE, 2023."
+      },
+      "id": "p127-ref-21",
+      "role": "cited",
+      "label": "Imitation is not enough",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Wayformer: Motion forecasting via simple & efficient attention networks",
+      "authors": "Nayakanti, N., Al-Rfou, R., Zhou, A., Goel, K., Refaat, K. S., and Sapp, B",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2207.05844",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Nayakanti, N., Al-Rfou, R., Zhou, A., Goel, K., Refaat,\nK. S., and Sapp, B. Wayformer: Motion forecasting via\nsimple & efficient attention networks. arXiv preprint\narXiv:2207.05844, 2022."
+      },
+      "id": "p127-ref-22",
+      "role": "cited",
+      "label": "Wayformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Plant: Explainable planning transformers via object-level representations",
+      "authors": "Renz, K., Chitta, K., Mercea, O.-B., Koepke, A., Akata, Z., and Geiger, A",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2210.14222",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Renz, K., Chitta, K., Mercea, O.-B., Koepke, A., Akata,\nZ., and Geiger, A. Plant: Explainable planning trans-\nformers via object-level representations. arXiv preprint\narXiv:2210.14222, 2022."
+      },
+      "id": "p127-ref-23",
+      "role": "cited",
+      "label": "Plant",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Urban driver: Learning to drive from realworld demonstrations using policy gradients",
+      "authors": "Scheel, O., Bergamini, L., Wolczyk, M., Osi´nski, B., and Ondruska, P",
+      "year": 2022,
+      "venue": "Conference on Robot Learning",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Scheel, O., Bergamini, L., Wolczyk, M., Osi´nski, B., and\nOndruska, P. Urban driver: Learning to drive from real-\nworld demonstrations using policy gradients. In Confer-\nence on Robot Learning, pp. 718–728. PMLR, 2022."
+      },
+      "id": "p127-ref-24",
+      "role": "cited",
+      "label": "Urban driver",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deepseekmath: Pushing the limits of mathematical reasoning in open language models",
+      "authors": "Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y., Wu, Y., et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.03300",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang,\nH., Zhang, M., Li, Y., Wu, Y., et al. Deepseekmath: Push-\ning the limits of mathematical reasoning in open language\nmodels. arXiv preprint arXiv:2402.03300, 2024."
+      },
+      "id": "p127-ref-25",
+      "role": "cited",
+      "label": "Deepseekmath",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Congested traffic states in empirical observations and microscopic simulations",
+      "authors": "Treiber, M., Hennecke, A., and Helbing, D",
+      "year": 2000,
+      "venue": "Physical review E, 62(2):1805",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Treiber, M., Hennecke, A., and Helbing, D. Congested\ntraffic states in empirical observations and microscopic\nsimulations. Physical review E, 62(2):1805, 2000."
+      },
+      "id": "p127-ref-26",
+      "role": "cited",
+      "label": "Congested traffic states in empirical observations and microscopic simulations",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivedreamer: Towards real-world-drive world models for autonomous driving",
+      "authors": "Wang, X., Zhu, Z., Huang, G., Chen, X., Zhu, J., and Lu, J",
+      "year": 2024,
+      "venue": "European conference on computer vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Wang, X., Zhu, Z., Huang, G., Chen, X., Zhu, J., and Lu,\nJ. Drivedreamer: Towards real-world-drive world mod-\nels for autonomous driving. In European conference on\ncomputer vision, pp. 55–72. Springer, 2024."
+      },
+      "id": "p127-ref-27",
+      "role": "cited",
+      "label": "Drivedreamer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Smart: Scalable multi-agent real-time motion generation via next-token prediction",
+      "authors": "Wu, W., Feng, X., Gao, Z., and Kan, Y",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:114048–114071",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Wu, W., Feng, X., Gao, Z., and Kan, Y. Smart: Scalable\nmulti-agent real-time motion generation via next-token\nprediction. Advances in Neural Information Processing\nSystems, 37:114048–114071, 2024."
+      },
+      "id": "p127-ref-28",
+      "role": "cited",
+      "label": "Smart",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Easychauffeur: A baseline advancing simplicity and efficiency on waymax",
+      "authors": "Xiao, L., Liu, J.-J., Ye, X., Yang, W., and Wang, J",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.16375",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xiao, L., Liu, J.-J., Ye, X., Yang, W., and Wang, J. Easy-\nchauffeur: A baseline advancing simplicity and efficiency\non waymax. arXiv preprint arXiv:2408.16375, 2024."
+      },
+      "id": "p127-ref-29",
+      "role": "cited",
+      "label": "Easychauffeur",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Learning multiple probabilistic decisions from latent world model in autonomous driving",
+      "authors": "Xiao, L., Liu, J.-J., Yang, S., Li, X., Ye, X., Yang, W., and Wang, J",
+      "year": 2025,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xiao, L., Liu, J.-J., Yang, S., Li, X., Ye, X., Yang, W., and\nWang, J. Learning multiple probabilistic decisions from\nlatent world model in autonomous driving. In 2025 IEEE\nInternational Conference on Robotics and Automation\n(ICRA), pp. 1279–1285. IEEE, 2025."
+      },
+      "id": "p127-ref-30",
+      "role": "cited",
+      "label": "Learning multiple probabilistic decisions from latent world model in autonomous ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Visual planning: Let’s think only with images",
+      "authors": "Xu, Y., Li, C., Zhou, H., Wan, X., Zhang, C., Korhonen, A., and Vuli´c, I",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.11409",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xu, Y., Li, C., Zhou, H., Wan, X., Zhang, C., Korhonen,\nA., and Vuli´c, I. Visual planning: Let’s think only with\nimages. arXiv preprint arXiv:2505.11409, 2025."
+      },
+      "id": "p127-ref-31",
+      "role": "cited",
+      "label": "Visual planning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Carplanner: Consistent autoregressive trajectory planning for large-scale reinforcement learning in autonomous driving",
+      "authors": "Zhang, D., Liang, J., Guo, K., Lu, S., Wang, Q., Xiong, R., Miao, Z., and Wang, Y",
+      "year": 2025,
+      "venue": "Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhang, D., Liang, J., Guo, K., Lu, S., Wang, Q., Xiong,\nR., Miao, Z., and Wang, Y. Carplanner: Consistent auto-\nregressive trajectory planning for large-scale reinforce-\nment learning in autonomous driving. In Proceedings of\nthe Computer Vision and Pattern Recognition Conference,\npp. 17239–17248, 2025a."
+      },
+      "id": "p127-ref-32",
+      "role": "cited",
+      "label": "Carplanner",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sample efficient reinforcement learning with reinforce",
+      "authors": "Zhang, J., Kim, J., O’Donoghue, B., and Boyd, S",
+      "year": 2021,
+      "venue": "Proceedings of the AAAI conference on artificial intelligence, volume 35",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhang, J., Kim, J., O’Donoghue, B., and Boyd, S. Sample\nefficient reinforcement learning with reinforce. In Pro-\nceedings of the AAAI conference on artificial intelligence,\nvolume 35, pp. 10887–10895, 2021."
+      },
+      "id": "p127-ref-33",
+      "role": "cited",
+      "label": "Sample efficient reinforcement learning with reinforce",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Chain of preference optimization: Improving chain-ofthought reasoning in llms",
+      "authors": "Zhang, X., Du, C., Pang, T., Liu, Q., Gao, W., and Lin, M",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:333–356",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhang, X., Du, C., Pang, T., Liu, Q., Gao, W., and Lin, M.\nChain of preference optimization: Improving chain-of-\nthought reasoning in llms. Advances in Neural Informa-\ntion Processing Systems, 37:333–356, 2024."
+      },
+      "id": "p127-ref-34",
+      "role": "cited",
+      "label": "Chain of preference optimization",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Safety is not only about refusal: Reasoning-enhanced fine-tuning for interpretable llm safety",
+      "authors": "Zhang, Y., Li, M., Han, W., Yao, Y., Cen, Z., and Zhao, D",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.05021",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhang, Y., Li, M., Han, W., Yao, Y., Cen, Z., and Zhao,\nD. Safety is not only about refusal: Reasoning-enhanced\nfine-tuning for interpretable llm safety. arXiv preprint\narXiv:2503.05021, 2025b."
+      },
+      "id": "p127-ref-35",
+      "role": "cited",
+      "label": "Safety is not only about refusal",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Diffusion-based planning for autonomous driving with flexible guidance",
+      "authors": "Zheng, Y., Liang, R., Zheng, K., Zheng, J., Mao, L., Li, J., Gu, W., Ai, R., Li, S. E., Zhan, X., et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2501.15564",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zheng, Y., Liang, R., Zheng, K., Zheng, J., Mao, L., Li, J.,\nGu, W., Ai, R., Li, S. E., Zhan, X., et al. Diffusion-based\nplanning for autonomous driving with flexible guidance.\narXiv preprint arXiv:2501.15564, 2025."
+      },
+      "id": "p127-ref-36",
+      "role": "cited",
+      "label": "Diffusion-based planning for autonomous driving with flexible guidance",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Behaviorgpt: Smart agent simulation for autonomous driving with nextpatch prediction",
+      "authors": "Zhou, Z., Haibo, H., Chen, X., Wang, J., Guan, N., Wu, K., Li, Y.-H., Huang, Y.-K., and Xue, C. J",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:79597–79617",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhou, Z., Haibo, H., Chen, X., Wang, J., Guan, N., Wu,\nK., Li, Y.-H., Huang, Y.-K., and Xue, C. J. Behaviorgpt:\nSmart agent simulation for autonomous driving with next-\npatch prediction. Advances in Neural Information Pro-\ncessing Systems, 37:79597–79617, 2024."
+      },
+      "id": "p127-ref-37",
+      "role": "cited",
+      "label": "Behaviorgpt",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey on latent reasoning",
+      "authors": "Zhu, R.-J., Peng, T., Cheng, T., Qu, X., Huang, J., Zhu, D., Wang, H., Xue, K., Zhang, X., Shan, Y., et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.06203",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "Zhu, R.-J., Peng, T., Cheng, T., Qu, X., Huang, J., Zhu, D.,\nWang, H., Xue, K., Zhang, X., Shan, Y., et al. A survey\non latent reasoning. arXiv preprint arXiv:2507.06203,\n2025.\nCorrectionPlanner: Self-Correction Planner with Reinforcement Learning in Autonomous Driving"
+      },
+      "id": "p127-ref-38",
+      "role": "cited",
+      "label": "A survey on latent reasoning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 38,
+    "includedReferences": 38,
+    "noteZh": "参考文献区检测到38条，纳入38条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

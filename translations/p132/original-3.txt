@@ -1,0 +1,60 @@
+                        Analyzing Failure Cause                          Generating Requirements        Customizing Multimodal Requirements
+
+
+
+
+                                                 Failure                       Failure                                                                     Scene     BEV
+                                                                                                   Requirement                                   Captions     Layouts                                         Category                   Description
+
+                                                                                                                                                           Multimodal
+                     The failure is attributed           In summary, this failure is                    I think we need more scenes                   Here are some customized    Requirements
+                        to background and weather          caused by the red light and                         are under overcast                      Scene Descriptions and BEV
+                                   factors.                      overcast weather ...                               conditions and ...                             Layouts you need .
+
+
+Figure 2: The framework of PM-Agent. Given a failure case ˆxfail, PM-Agent first classifies the failure causes to hclass, then analyzes the failure
+description hdesc in detail. Based on hdesc, PM-Agent generates specific requirements q. Then PM-Agent formulates multimodal requirements ˆr
+(including bird’s-eye-view layouts and scene captions) similar to the failure case to interact with the later generative model.
+
+
+integrate LLMs for video generation, and DriveDreamer-    CorrectAD Overview
+2 (Zhao et al. 2024) uses a text-based traffic simulation for     The goal of CorrectAD is to generate new training data
+diverse driving videos. These methods face the challenge     Dgen to specifically optimize failure cases Dfail of the E2E
+of low controllability and poor sequential consistency. It is     model F, producing an updated F′. At first, we preprocess
+worth noting that the Diffusion Transformer (DiT) paradigm,                                                                the dataset: D ←(X′, C, E) = {(x′i, ci, ei)}|D|i=1, whereexemplified by Sora, has made remarkable progress in video
+                                                                   x′i = concat(xi) represents the operation of concatenatinggeneration. We improve spatiotemporal consistency by ex-
+                                                                 the multi-view videos xi in a cyclic order into a single largetending DiT to a multi-view setting in autonomous driving,
+                                                           video x′i, ci = VLM(x′i) represents the scene caption ofwhich requires high-level geometric control, thus providing
+                                                                the video x′i, and ei ←project(yi) represents the BEV lay-high-quality training data for E2E model.
+                                                              out projected from BEV space into camera space. A similar
+                                                                      definition applies to Dtrain, Dval, and Dfail.
+               Method                          To address the aforementioned challenge of generating
+Preliminary                                      new training data specifically for failure cases, we propose
+                                                         an automated data loop: First, the product manager, i.e., PM-
+Definition of Failure Cases.   Given a dataset D =     Agent A, analyzes the failure and formulates multimodal
+{Dtrain, Dval}, D = (X, Y ) = {xi, yi}|D|i=1 consists of multi-      requirements: R ←A(Dfail). Next, the data department,
+view videos xi = {xji}Nviewj=1 and corresponding 3D bboxes         i.e., DriveSora G, generates the new training data: Dgen ←
+and map labels yi. A failure case occurs when, following the      {(Xgen, R) | Xgen = G(R)}. Then, F is updated by fine-
+planned trajectory for the next Te2e timesteps from the E2E      tuning it on both old and new training data, followed by
+model F, at least one collision occurs between the ego and       evaluation on Dtrain and iteration again.
+others Vother = {vj}|Vother|j=1  (including vehicles, pedestrian and                                            PM-Agentbarriers). Formally, the failure cases are defined as:
+                                                             Since there is no effective way to link failure cases to the 3D
+    Dfail ={(X, Y ) ∈Dtrain | ∃t ≤Te2e, ∃j ≤|Vother|,             generative model G, we propose the PM-Agent, as shown in
+                                                           (1)       Fig. 2, similar to a product manager, to bridge this gap by
+          ∥pego(t) −pjother(t)∥< ϵ},                                                              formulating 3D multimodal requirements R.
+where p(t) is the vehicle’s position at time t, ∥· ∥is the     Analyzing Failure Cause.  It is essential for precisely cus-
+euclidean distance, and ϵ is the safety threshold.                tomizing requirements. The vanilla baseline uses one-step
+                                          VLMs conversation. But this yields suboptimal accuracy duePre-identification of Failure Categories.  To precisely
+                                                                   to VLMs’ limitation in reasoning over complex tasks. Weanalyze failures, we pre-identify the categories of failure
+                                                          propose a multi-round inquiry strategy to decompose thecauses in D. We use expert-annotated (details see Appendix)
+                                        desc                                  task: first, classifying the cause, then analyzing the failuredescriptions of failure causes Y  = {ydesci   }Nannoi=1 from Nanno                                                                key            in detail. We first plot the output ofail from F onto failurefailure cases. We use LLM to extract keywords Y   and                                                                   cases, resulting ˆxfail = plot(x′fail, ofail), where ofail includesapply an adaptive clustering algorithm to obtain K classes of
+                                                                   detection, prediction and planning output for the next Te2ecauses S = {Sk}Kk=1. The process is denoted as:                                                                 timesteps. Next, we guide the VLMs to classify the failure
+                     ykeyi = LLM(ydesci   )                  (2)      cause, outputting the failure category hclass:
+                                                                                     hclass = VLM(ˆxfail, L) = {li ∈L | q(li | ˆxfail) ≥τ},  (4)
+ Sk = {ykeyi ∈Y key|d(ykeyi   , sk) ≤d(ykeyi   , sj), ∀j̸ = k}, (3)
+                                                     where q(·  |  ·) is the probability that the later belongs to
+where sk  is the center of the k-th cluster, and d(·, ·) is       the former, τ is the classification threshold. Based on the
+the two points’ distance. Then, we summarize the com-                                                                        classification result, we then perform a specificly analysis of
+mon cause features lk contained in each cluster Sk for       the failure cause description hdesc:
+later CorrectAD, resulting in all possible failure categories
+L = {lk}Kk=1, where lk = LLM(Sk).                                                 hdesc = VLM(ˆxfail, hclass).              (5)

@@ -1,0 +1,773 @@
+{
+  "paperId": "p81",
+  "title": "Comprehensive Robustness Analysis of LiDAR-based 3D Object Detection in Autonomous Driving",
+  "titleZh": "自动驾驶中基于激光雷达的三维目标检测鲁棒性综合分析",
+  "authors": "Adwait Chandorkar, Kai Krink, Yerdana Maulenbay, Hasan Tercan, Tobias Meisen",
+  "venue": "ECCV 2026",
+  "absUrl": "https://eccv.ecva.net/virtual/2026/poster/4486",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p81",
+      "role": "center",
+      "label": "Comprehensive Robustness Analysis of LiDAR-based 3D Object Detection in Autonomous Driving",
+      "title": "Comprehensive Robustness Analysis of LiDAR-based 3D Object Detection in Autonomous Driving",
+      "authors": "Adwait Chandorkar, Kai Krink, Yerdana Maulenbay, Hasan Tercan, Tobias Meisen",
+      "year": 2026,
+      "venue": "ECCV 2026",
+      "libraryId": "p81",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Comprehensive Robustness Analysis of\nLiDAR-based 3D Object Detection in\nAutonomous Driving\nAdwait Chandorkar1 , Kai Krink1* , Yerdana Maulenbay1,2*, \\dagger \\protect , Hasan\nTercan1 , and Tobias Meisen1\n1 Institute for TMDT, University of Wuppertal, Germany\n{chandorkar, kai.krink, tercan, meisen}@uni-wuppertal.de\n2 IKB Faculty of Science, University of British Columbia, Canada\nyerdana@student.ubc.ca\nAbstract. Recent advancements in LiDAR-only 3D object detection\nhave demonstrated improved detection accuracy over benchmark datasets.\nHowever, the adversarial robustness of these models remains untested.\nVery few adversarial robustness studies exist for LiDAR-only 3D ob-\nject detection and unfortunately, even they are limited to legacy models.\nMoreover, there is a systemic gap in the existing evaluation frameworks\nthat rely simply on mAP ignoring other structural and predictive factors.\nTo fill this gap, we propose a holistic framework that evaluates adversar-\nial robustness using two structural factors (point cloud density and point\ncloud localization) and three predictive factors (misclassification, local-\nization error, distance from ego). Using this framework, we perform an\nempirical study and critical analysis on recent and legacy state-of-the-\nart models using adversarial attacks specifically designed for LiDAR-\nbased models. Our key finding is that high-capacity, voxel-based detec-\ntors are more susceptible to structured coordinate perturbations than\npillar-based detectors. Additionally, non-anchor-based detectors demon-\nstrate poor adversarial robustness, which necessitates rethinking model\ntraining techniques. Overall, our results demonstrate that recent models\nare as vulnerable to adversarial attacks as their predecessors. Therefore,\nwe argue that there is a need to improve the evaluation benchmarks\nfor 3D object detection that not only reward architectural modifications\nfor improving detection accuracy, but also evaluate whether the design\nchoices improve adversarial robustness.\nKeywords: Adversarial attacks · 3D object detection · Robustness anal-\nysis\n1\nIntroduction\nPerception has long been one of the most critical tasks in autonomous driving\nsystems. Over the years, we have seen significant progress in perception systems,\n⋆Equal contribution\n† The author contributed to this work as part of the DAAD RISE program.\n"
+      }
+    },
+    {
+      "id": "p81-ref-1",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Convnet-generated adversarial perturbations for evaluating 3d object detection robustness",
+      "title": "Convnet-generated adversarial perturbations for evaluating 3d object detection robustness",
+      "authors": "Abraha, T.M., Graham-Knight, J.B., Lasserre, P., Najjaran, H., Lucet, Y.",
+      "year": 2025,
+      "venue": "Sensors 25(19) (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "1. Abraha, T.M., Graham-Knight, J.B., Lasserre, P., Najjaran, H., Lucet, Y.: Convnet-generated adversarial perturbations for evaluating 3d object detection robustness. Sensors 25(19) (2025). https://doi.org/10.3390/s25196026, https: //www.mdpi.com/1424-8220/25/19/6026"
+      }
+    },
+    {
+      "id": "p81-ref-2",
+      "role": "cited",
+      "group": "foundation",
+      "label": "PyTorch 2",
+      "title": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation",
+      "authors": "Ansel, J., Yang, E., He, H., Gimelshein, N., Jain, A., Voznesensky, M., Bao, B., Bell, P., Berard, D., Burovski, E., Chauhan, G., Chourdia, A., et al.",
+      "year": 2024,
+      "venue": "In: 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2 (ASPLOS ’24). ACM (Apr",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "2. Ansel, J., Yang, E., He, H., Gimelshein, N., Jain, A., Voznesensky, M., Bao, B., Bell, P., Berard, D., Burovski, E., Chauhan, G., Chourdia, A., et al.: PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation. In: 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2 (ASPLOS ’24). ACM (Apr 2024). https://doi.org/10.1145/3620665.3640366, https:// pytorch.org/assets/pytorch2-2.pdf"
+      }
+    },
+    {
+      "id": "p81-ref-3",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "A review of lidar-based 3d object detection via deep learning approaches towards robust connected an",
+      "title": "A review of lidar-based 3d object detection via deep learning approaches towards robust connected and autonomous vehicles",
+      "authors": "Aung, N.H.H., Sangwongngam, P., Jintamethasawat, R., Shah, S., Wuttisittikulkij, L.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Vehicles 10(1), 526–547 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "3. Aung, N.H.H., Sangwongngam, P., Jintamethasawat, R., Shah, S., Wuttisittikulkij, L.: A review of lidar-based 3d object detection via deep learning approaches towards robust connected and autonomous vehicles. IEEE Transactions on Intelligent Vehicles 10(1), 526–547 (2025). https://doi.org/10.1109/TIV.2024.3415771"
+      }
+    },
+    {
+      "id": "p81-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Rethinking backbone design for lightweight 3d object detection in lidar",
+      "title": "Rethinking backbone design for lightweight 3d object detection in lidar",
+      "authors": "Chandorkar, A., Tercan, H., Meisen, T.",
+      "year": 2025,
+      "venue": "In: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "5. Chandorkar, A., Tercan, H., Meisen, T.: Rethinking backbone design for lightweight 3d object detection in lidar. In: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops. pp. 1698–1706 (October 2025). https://doi.org/https://doi.org/10.48550/arXiv.2508.00744"
+      }
+    },
+    {
+      "id": "p81-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Efficient adversarial attack strategy against 3d object detection in autonomous driving systems",
+      "title": "Efficient adversarial attack strategy against 3d object detection in autonomous driving systems",
+      "authors": "Chen, H., Yan, H., Yang, X., Su, H., Zhao, S., Qian, F.",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems 25(11), 16118–16132 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "6. Chen, H., Yan, H., Yang, X., Su, H., Zhao, S., Qian, F.: Efficient adversarial attack strategy against 3d object detection in autonomous driving systems. IEEE Transactions on Intelligent Transportation Systems 25(11), 16118–16132 (2024). https://doi.org/10.1109/TITS.2024.3410038"
+      }
+    },
+    {
+      "id": "p81-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Lidattack",
+      "title": "Lidattack: Robust black-box attack on lidar-based object detection",
+      "authors": "Chen, J., Liao, D., Yan, Y., Xiang, S., Zheng, H.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems 26(9), 13563–13572 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "7. Chen, J., Liao, D., Yan, Y., Xiang, S., Zheng, H.: Lidattack: Robust black-box attack on lidar-based object detection. IEEE Transactions on Intelligent Transportation Systems 26(9), 13563–13572 (2025). https://doi.org/10.1109/TITS. 2025.3573055"
+      }
+    },
+    {
+      "id": "p81-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "FocalFormer3D ",
+      "title": "FocalFormer3D : Focusing on Hard Instance for 3D Object Detection",
+      "authors": "Chen, Y., Yu, Z., Chen, Y., Lan, S., Anandkumar, A., Jia, J., Alvarez, J.M.",
+      "year": 2023,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "8. Chen, Y., Yu, Z., Chen, Y., Lan, S., Anandkumar, A., Jia, J., Alvarez, J.M.: FocalFormer3D : Focusing on Hard Instance for 3D Object Detection . In: 2023 IEEE/CVF International Conference on Computer Vision (ICCV). pp. 8360–8371. IEEE Computer Society, Los Alamitos, CA, USA (Oct 2023). https://doi.org/ 10.1109/ICCV51070.2023.00771, https://doi.ieeecomputersociety.org/10. 1109/ICCV51070.2023.00771"
+      }
+    },
+    {
+      "id": "p81-ref-11",
+      "role": "cited",
+      "group": "data",
+      "label": "Benchmarking robustness of 3d object detection to common corruptions in autonomous driving",
+      "title": "Benchmarking robustness of 3d object detection to common corruptions in autonomous driving",
+      "authors": "Dong, Y., Kang, C., Zhang, J., Zhu, Z., Wang, Y., Yang, X., Su, H., Wei, X., Zhu, J.",
+      "year": 2023,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16,
+          17
+        ],
+        "reference": "11. Dong, Y., Kang, C., Zhang, J., Zhu, Z., Wang, Y., Yang, X., Su, H., Wei, X., Zhu, J.: Benchmarking robustness of 3d object detection to common corruptions in autonomous driving. In: 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 1022–1032 (2023). https://doi.org/10.1109/ CVPR52729.2023.00105 Robustness Analysis of LiDAR-based 3D-OD in Autonomous Driving"
+      }
+    },
+    {
+      "id": "p81-ref-12",
+      "role": "cited",
+      "group": "data",
+      "label": "Identifying factors related to pedestrian and cyclist crashes in act, australia with an extended cra",
+      "title": "Identifying factors related to pedestrian and cyclist crashes in act, australia with an extended crash dataset",
+      "authors": "Du, B., Zhang, C., Sarkar, A., Shen, J., Telikani, A., Hu, H.",
+      "year": 2024,
+      "venue": "Accident Analysis Prevention 207, 107742 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "12. Du, B., Zhang, C., Sarkar, A., Shen, J., Telikani, A., Hu, H.: Identifying factors related to pedestrian and cyclist crashes in act, australia with an extended crash dataset. Accident Analysis Prevention 207, 107742 (2024). https://doi.org/ https://doi.org/10.1016/j.aap.2024.107742, https://www.sciencedirect. com/science/article/pii/S0001457524002872"
+      }
+    },
+    {
+      "id": "p81-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "An empirical study of the generalization ability of lidar 3d object detectors to unseen domains",
+      "title": "An empirical study of the generalization ability of lidar 3d object detectors to unseen domains",
+      "authors": "Eskandar, G.",
+      "year": 2024,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "14. Eskandar, G.: An empirical study of the generalization ability of lidar 3d object detectors to unseen domains. In: 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 23815–23825 (2024). https://doi.org/10. 1109/CVPR52733.2024.02248"
+      }
+    },
+    {
+      "id": "p81-ref-16",
+      "role": "cited",
+      "group": "data",
+      "label": "Vision meets robotics",
+      "title": "Vision meets robotics: The KITTI dataset",
+      "authors": "Geiger, A., Lenz, P., Stiller, C., Urtasun, R.",
+      "year": 2013,
+      "venue": "International Journal of Robotics Research (IJRR) 32(11), 1231–1237 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "16. Geiger, A., Lenz, P., Stiller, C., Urtasun, R.: Vision meets robotics: The KITTI dataset. International Journal of Robotics Research (IJRR) 32(11), 1231–1237 (2013). https://doi.org/https://dl.acm.org/doi/10.1177/02783649134912"
+      }
+    },
+    {
+      "id": "p81-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Explaining and harnessing adversarial examples",
+      "title": "Explaining and harnessing adversarial examples",
+      "authors": "Goodfellow, I.J., Shlens, J., Szegedy, C.",
+      "year": 2014,
+      "venue": "arXiv preprint arXiv:1412.6572",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "17. Goodfellow, I.J., Shlens, J., Szegedy, C.: Explaining and harnessing adversarial examples. arXiv preprint arXiv:1412.6572 (2014). https://doi.org/10.48550/ arXiv.1412.6572"
+      }
+    },
+    {
+      "id": "p81-ref-18",
+      "role": "cited",
+      "group": "method",
+      "label": "Real-time 3d object detection with distance-aware hybrid point cloud representation toward long rang",
+      "title": "Real-time 3d object detection with distance-aware hybrid point cloud representation toward long range detection",
+      "authors": "Hariya, K., Inoshita, H., Fukuda, Y., Yoneda, K., Suganuma, N.",
+      "year": 2025,
+      "venue": "International Journal of Intelligent Transportation Systems Research (12",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "18. Hariya, K., Inoshita, H., Fukuda, Y., Yoneda, K., Suganuma, N.: Real-time 3d object detection with distance-aware hybrid point cloud representation toward long range detection. International Journal of Intelligent Transportation Systems Research (12 2025). https://doi.org/https://doi.org/10.1007/s13177-025- 00598-2"
+      }
+    },
+    {
+      "id": "p81-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "Robo3d",
+      "title": "Robo3d: Towards robust and reliable 3d perception against corruptions",
+      "authors": "Kong, L., Liu, Y., Li, X., Chen, R., Zhang, W., Ren, J., Pan, L., Chen, K., Liu, Z.",
+      "year": 2023,
+      "venue": "In: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "19. Kong, L., Liu, Y., Li, X., Chen, R., Zhang, W., Ren, J., Pan, L., Chen, K., Liu, Z.: Robo3d: Towards robust and reliable 3d perception against corruptions. In: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV). pp. 19994–20006 (October 2023), https://doi.ieeecomputersociety.org/10. 1109/ICCV51070.2023.01830"
+      }
+    },
+    {
+      "id": "p81-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "Pointpillars",
+      "title": "Pointpillars: Fast encoders for object detection from point clouds",
+      "authors": "Lang, A.H., Vora, S., Caesar, H., Zhou, B., Yang, J., Beijbom, O.",
+      "year": 2019,
+      "venue": "In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "20. Lang, A.H., Vora, S., Caesar, H., Zhou, B., Yang, J., Beijbom, O.: Pointpillars: Fast encoders for object detection from point clouds. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 12697–12705 (2019). https://doi.org/10.1109/CVPR.2019.01298"
+      }
+    },
+    {
+      "id": "p81-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Pillarnext",
+      "title": "Pillarnext: Rethinking network designs for 3d object detection in lidar point clouds",
+      "authors": "Li, J., Luo, C., Yang, X.",
+      "year": 2023,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "21. Li, J., Luo, C., Yang, X.: Pillarnext: Rethinking network designs for 3d object detection in lidar point clouds. In: 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 17567–17576 (2023). https: //doi.org/10.1109/CVPR52729.2023.01685"
+      }
+    },
+    {
+      "id": "p81-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "A convnet for the 2020s",
+      "title": "A convnet for the 2020s",
+      "authors": "Liu, Z., Mao, H., Wu, C.Y., Feichtenhofer, C., Darrell, T., Xie, S.",
+      "year": 2022,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "22. Liu, Z., Mao, H., Wu, C.Y., Feichtenhofer, C., Darrell, T., Xie, S.: A convnet for the 2020s. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 11976–11986 (June 2022). https://doi.org/ 10.1109/CVPR52688.2022.01186"
+      }
+    },
+    {
+      "id": "p81-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Crafting transferable adversarial examples against 3d object detection",
+      "title": "Crafting transferable adversarial examples against 3d object detection",
+      "authors": "Long, H., Chen, H., Xu, M., Zhang, C., Qian, F.",
+      "year": 2025,
+      "venue": "IET Computer Vision 19(1), e70011 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "23. Long, H., Chen, H., Xu, M., Zhang, C., Qian, F.: Crafting transferable adversarial examples against 3d object detection. IET Computer Vision 19(1), e70011 (2025). https://doi.org/https://doi.org/10.1049/cvi2.70011"
+      }
+    },
+    {
+      "id": "p81-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Range-aware attention network for lidar-based 3d object detection with auxiliary point density level",
+      "title": "Range-aware attention network for lidar-based 3d object detection with auxiliary point density level estimation",
+      "authors": "Lu, Y., Hao, X., Li, Y., Chai, W., Sun, S., Velipasalar, S.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Vehicular Technology 74(1), 292–305 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17,
+          18
+        ],
+        "reference": "24. Lu, Y., Hao, X., Li, Y., Chai, W., Sun, S., Velipasalar, S.: Range-aware attention network for lidar-based 3d object detection with auxiliary point density level estimation. IEEE Transactions on Vehicular Technology 74(1), 292–305 (2025). https://doi.org/10.1109/TVT.2024.3454607 A. Chandorkar et al."
+      }
+    },
+    {
+      "id": "p81-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards deep learning models resistant to adversarial attacks",
+      "title": "Towards deep learning models resistant to adversarial attacks",
+      "authors": "Madry, A., Makelov, A., Schmidt, L., Tsipras, D., Vladu, A.",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1706.06083",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "26. Madry, A., Makelov, A., Schmidt, L., Tsipras, D., Vladu, A.: Towards deep learning models resistant to adversarial attacks. arXiv preprint arXiv:1706.06083 (2017). https://doi.org/10.48550/arXiv.1706.06083"
+      }
+    },
+    {
+      "id": "p81-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Pillarnest",
+      "title": "Pillarnest: Embracing backbone scaling and pretraining for pillar-based 3d object detection",
+      "authors": "Mao, W., Wang, T., Zhang, D., Yan, J., Yoshie, O.",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Vehicles 10(4), 2905–2914 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "27. Mao, W., Wang, T., Zhang, D., Yan, J., Yoshie, O.: Pillarnest: Embracing backbone scaling and pretraining for pillar-based 3d object detection. IEEE Transactions on Intelligent Vehicles 10(4), 2905–2914 (2025). https://doi.org/10.1109/TIV. 2024.3386576"
+      }
+    },
+    {
+      "id": "p81-ref-28",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Systematic literature review of 10 years of cyclist safety research",
+      "title": "Systematic literature review of 10 years of cyclist safety research",
+      "authors": "Scarano, A., Aria, M., Mauriello, F., Riccardi, M.R., Montella, A.",
+      "year": 2023,
+      "venue": "Accident Analysis vention 184, 106996 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "28. Scarano, A., Aria, M., Mauriello, F., Riccardi, M.R., Montella, A.: Systematic literature review of 10 years of cyclist safety research. Accident Analysis vention 184, 106996 (2023). https://doi.org/https://doi.org/10.1016/ j.aap.2023.106996, https://www.sciencedirect.com/science/article/pii/ S000145752300043X"
+      }
+    },
+    {
+      "id": "p81-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Pillarnet",
+      "title": "Pillarnet: Real-time and high-performance pillar-based 3d object detection",
+      "authors": "Shi, G., Li, R., Ma, C.",
+      "year": 2022,
+      "venue": "In: European Conference on Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "29. Shi, G., Li, R., Ma, C.: Pillarnet: Real-time and high-performance pillar-based 3d object detection. In: European Conference on Computer Vision. pp. 35–52 (2022). https://doi.org/https://doi.org/10.1007/978-3-031-20080-9_3"
+      }
+    },
+    {
+      "id": "p81-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Pv-rcnn",
+      "title": "Pv-rcnn: Point-voxel feature set abstraction for 3d object detection",
+      "authors": "Shi, S., Guo, C., Jiang, L., Wang, Z., Shi, J., Wang, X., Li, H.",
+      "year": 2020,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "30. Shi, S., Guo, C., Jiang, L., Wang, Z., Shi, J., Wang, X., Li, H.: Pv-rcnn: Point-voxel feature set abstraction for 3d object detection. In: 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 10526–10535 (2020). https://doi.org/10.1109/CVPR42600.2020.01054"
+      }
+    },
+    {
+      "id": "p81-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Pointrcnn",
+      "title": "Pointrcnn: 3d object proposal generation and detection from point cloud",
+      "authors": "Shi, S., Wang, X., Li, H.",
+      "year": 2019,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "32. Shi, S., Wang, X., Li, H.: Pointrcnn: 3d object proposal generation and detection from point cloud. In: 2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 770–779 (2019). https://doi.org/10.1109/CVPR.2019."
+      }
+    },
+    {
+      "id": "p81-ref-34",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Robustness-aware 3d object detection in autonomous driving",
+      "title": "Robustness-aware 3d object detection in autonomous driving: A review and outlook",
+      "authors": "Song, Z., Liu, L., Jia, F., Luo, Y., Jia, C., Zhang, G., Yang, L., Wang, L.",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems 25(11), 15407– 15436 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "34. Song, Z., Liu, L., Jia, F., Luo, Y., Jia, C., Zhang, G., Yang, L., Wang, L.: Robustness-aware 3d object detection in autonomous driving: A review and outlook. IEEE Transactions on Intelligent Transportation Systems 25(11), 15407– 15436 (2024). https://doi.org/10.1109/TITS.2024.3439557"
+      }
+    },
+    {
+      "id": "p81-ref-35",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in perception for autonomous driving",
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Sun, P., Kretzschmar, H., Dotiwalla, X., Chouard, A., Patnaik, V., Tsui, P., Guo, J., Zhou, Y., Chai, Y., Caine, B., Vasudevan, V., Han, W., Ngiam, J., Zhao, H., Timofeev, A., Ettinger, S., Krivokon, M., Gao, A., Joshi, A., Zhang, Y., Shlens, J., Chen, Z., Anguelov, D.",
+      "year": 2020,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (June",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "35. Sun, P., Kretzschmar, H., Dotiwalla, X., Chouard, A., Patnaik, V., Tsui, P., Guo, J., Zhou, Y., Chai, Y., Caine, B., Vasudevan, V., Han, W., Ngiam, J., Zhao, H., Timofeev, A., Ettinger, S., Krivokon, M., Gao, A., Joshi, A., Zhang, Y., Shlens, J., Chen, Z., Anguelov, D.: Scalability in perception for autonomous driving: Waymo open dataset. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (June 2020). https://doi.org/http: //ieeexplore.ieee.org/document/9156973/"
+      }
+    },
+    {
+      "id": "p81-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Physically realizable adversarial examples for lidar object detection",
+      "title": "Physically realizable adversarial examples for lidar object detection",
+      "authors": "Tu, J., Ren, M., Manivasagam, S., Liang, M., Yang, B., Du, R., Cheng, F., Urtasun, R.",
+      "year": 2020,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "36. Tu, J., Ren, M., Manivasagam, S., Liang, M., Yang, B., Du, R., Cheng, F., Urtasun, R.: Physically realizable adversarial examples for lidar object detection. In: 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 13713–13722 (2020). https://doi.org/10.1109/CVPR42600.2020.01373"
+      }
+    },
+    {
+      "id": "p81-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "Towards stable 3d object detection",
+      "title": "Towards stable 3d object detection",
+      "authors": "Wang, J., Meng, Q., Liu, G., Yan, L., Wang, K., Cheng, M.M., Hou, Q.",
+      "year": 2024,
+      "venue": "In: European conference on computer vision. Springer (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18,
+          19
+        ],
+        "reference": "37. Wang, J., Meng, Q., Liu, G., Yan, L., Wang, K., Cheng, M.M., Hou, Q.: Towards stable 3d object detection. In: European conference on computer vision. Springer (2024). https://doi.org/https://doi.org/10.1007/978-3-031-72973-7_12 Pre- Robustness Analysis of LiDAR-based 3D-OD in Autonomous Driving"
+      }
+    },
+    {
+      "id": "p81-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "An imperceptible adversarial attack against 3-d object detectors in autonomous driving",
+      "title": "An imperceptible adversarial attack against 3-d object detectors in autonomous driving",
+      "authors": "Wang, Y., Wu, L., Jin, J., Wang, E., Zhang, Z., Zhao, Y.",
+      "year": 2025,
+      "venue": "IEEE Internet of Things Journal 12(12), 21404–21414 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "38. Wang, Y., Wu, L., Jin, J., Wang, E., Zhang, Z., Zhao, Y.: An imperceptible adversarial attack against 3-d object detectors in autonomous driving. IEEE Internet of Things Journal 12(12), 21404–21414 (2025). https://doi.org/10.1109/JIOT. 2025.3547966"
+      }
+    },
+    {
+      "id": "p81-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "Uni3detr",
+      "title": "Uni3detr: unified 3d detection transformer",
+      "authors": "Wang, Z., Li, Y., Chen, X., Zhao, H., Wang, S.",
+      "year": 2023,
+      "venue": "In: Proceedings of the 37th International Conference on Neural Information Processing Systems. NIPS ’23, Curran Associates Inc., Red Hook, NY, USA (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "39. Wang, Z., Li, Y., Chen, X., Zhao, H., Wang, S.: Uni3detr: unified 3d detection transformer. In: Proceedings of the 37th International Conference on Neural Information Processing Systems. NIPS ’23, Curran Associates Inc., Red Hook, NY, USA (2023). https://doi.org/https://dl.acm.org/doi/10.5555/3666122.3667855"
+      }
+    },
+    {
+      "id": "p81-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Generating 3d adversarial point clouds",
+      "title": "Generating 3d adversarial point clouds",
+      "authors": "Xiang, C., Qi, C.R., Li, B.",
+      "year": 2019,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "40. Xiang, C., Qi, C.R., Li, B.: Generating 3d adversarial point clouds. In: 2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 9128–9136 (2019). https://doi.org/10.1109/CVPR.2019.00935"
+      }
+    },
+    {
+      "id": "p81-ref-42",
+      "role": "cited",
+      "group": "method",
+      "label": "Pillartrack",
+      "title": "Pillartrack: Redesigning pillar-based transformer network for single object tracking on point clouds",
+      "authors": "Xu, W., Zhou, S., Yuan, Z.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.07495",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "42. Xu, W., Zhou, S., Yuan, Z.: Pillartrack: Redesigning pillar-based transformer network for single object tracking on point clouds. arXiv preprint arXiv:2404.07495 (2024), https://doi.org/10.48550/arXiv.2404.07495"
+      }
+    },
+    {
+      "id": "p81-ref-43",
+      "role": "cited",
+      "group": "method",
+      "label": "Second",
+      "title": "Second: Sparsely embedded convolutional detection",
+      "authors": "Yan, Y., Mao, Y., Li, B.",
+      "year": 2018,
+      "venue": "Sensors 18(10), 3337 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "43. Yan, Y., Mao, Y., Li, B.: Second: Sparsely embedded convolutional detection. Sensors 18(10), 3337 (2018). https://doi.org/10.3390/s18103337"
+      }
+    },
+    {
+      "id": "p81-ref-44",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Tri-perspective view decomposition for geometry-aware depth completion",
+      "title": "Tri-perspective view decomposition for geometry-aware depth completion",
+      "authors": "Yan, Z., Lin, Y., Wang, K., Zheng, Y., Wang, Y., Zhang, Z., Li, J., Yang, J.",
+      "year": 2024,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "44. Yan, Z., Lin, Y., Wang, K., Zheng, Y., Wang, Y., Zhang, Z., Li, J., Yang, J.: Tri-perspective view decomposition for geometry-aware depth completion. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 4874–4884 (June 2024). https://doi.org/https://doi.org/ 10.48550/arXiv.2403.15008"
+      }
+    },
+    {
+      "id": "p81-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "3dssd",
+      "title": "3dssd: Point-based 3d single stage object detector",
+      "authors": "Yang, Z., Sun, Y., Liu, S., Jia, J.",
+      "year": 2020,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "45. Yang, Z., Sun, Y., Liu, S., Jia, J.: 3dssd: Point-based 3d single stage object detector. In: 2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 11037–11045 (2020). https://doi.org/10.1109/CVPR42600.2020."
+      }
+    },
+    {
+      "id": "p81-ref-46",
+      "role": "cited",
+      "group": "method",
+      "label": "Center-based 3d object detection and tracking",
+      "title": "Center-based 3d object detection and tracking",
+      "authors": "Yin, T., Zhou, X., Krähenbühl, P.",
+      "year": 2021,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "46. Yin, T., Zhou, X., Krähenbühl, P.: Center-based 3d object detection and tracking. In: 2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 11779–11788 (2021). https://doi.org/10.1109/CVPR46437.2021."
+      }
+    },
+    {
+      "id": "p81-ref-47",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "A new literature review of 3d object detection on autonomous driving",
+      "title": "A new literature review of 3d object detection on autonomous driving",
+      "authors": "Zhang, P., Li, X., Lin, X., He, L.",
+      "year": 2025,
+      "venue": "J. Artif. Int. Res. 82 (Jun",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "47. Zhang, P., Li, X., Lin, X., He, L.: A new literature review of 3d object detection on autonomous driving. J. Artif. Int. Res. 82 (Jun 2025), https://doi.org/10. 1613/jair.1.15961"
+      }
+    },
+    {
+      "id": "p81-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "Octr",
+      "title": "Octr: Octree-based transformer for 3d object detection",
+      "authors": "Zhou, C., Zhang, Y., Chen, J., Huang, D.",
+      "year": 2023,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "49. Zhou, C., Zhang, Y., Chen, J., Huang, D.: Octr: Octree-based transformer for 3d object detection. In: 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 5166–5175 (2023). https://doi.org/10.1109/ CVPR52729.2023.00500"
+      }
+    },
+    {
+      "id": "p81-ref-51",
+      "role": "cited",
+      "group": "method",
+      "label": "Voxelnet",
+      "title": "Voxelnet: End-to-end learning for point cloud based 3d object detection",
+      "authors": "Zhou, Y., Tuzel, O.",
+      "year": 2018,
+      "venue": "In: Proceedings of the IEEE conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "51. Zhou, Y., Tuzel, O.: Voxelnet: End-to-end learning for point cloud based 3d object detection. In: Proceedings of the IEEE conference on computer vision and pattern recognition. pp. 4490–4499 (2018). https://doi.org/10.1109/CVPR.2018.00472"
+      }
+    },
+    {
+      "id": "p81-ref-52",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Vulnerability analysis of lidar-based 3d object detection to adversarial lidar points",
+      "title": "Vulnerability analysis of lidar-based 3d object detection to adversarial lidar points",
+      "authors": "Zhu, J., et al.",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19,
+          20
+        ],
+        "reference": "52. Zhu, J., et al.: Vulnerability analysis of lidar-based 3d object detection to adversarial lidar points. IEEE Transactions on Intelligent Transportation Systems (2023). https://doi.org/10.1109/TITS.2023.3274635 A. Chandorkar et al."
+      }
+    },
+    {
+      "id": "p81-ref-53",
+      "role": "cited",
+      "group": "method",
+      "label": "Understanding the robustness of 3d object detection with bird’view representations in autonomous dri",
+      "title": "Understanding the robustness of 3d object detection with bird’view representations in autonomous driving",
+      "authors": "Zhu, Z., Zhang, Y., Chen, H., Dong, Y., Zhao, S., Ding, W., Zhong, J., Zheng, S.",
+      "year": 2023,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "53. Zhu, Z., Zhang, Y., Chen, H., Dong, Y., Zhao, S., Ding, W., Zhong, J., Zheng, S.: Understanding the robustness of 3d object detection with bird’view representations in autonomous driving. In: 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 21600–21610 (2023). https: //doi.org/10.1109/CVPR52729.2023.02069"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入42条可定位引用。抽取候选53条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 42,
+    "totalReferences": 53
+  }
+}

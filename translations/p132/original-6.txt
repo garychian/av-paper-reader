@@ -1,0 +1,81 @@
+                                                                                       Failure Case:
+              L2 (m) ↓              Collision (%) ↓
+  (1)  (2)
+             1s    2s    3s   Avg.   1s    2s    3s   Avg.
+
+ % %  0.54  1.03  1.71  1.09  0.05  0.18  0.81  0.35
+ % !  0.53  0.99  1.66  1.06  0.10  0.20  0.62  0.31
+ ! %  0.52  0.96  1.62  1.03  0.08  0.20  0.58  0.29
+ ! !  0.50  0.92  1.53  0.98  0.02  0.14  0.42  0.19
+
+                                                                    Response by PM-Agent (GPT4o-based):
+      Table 3: Ablation on (1) PM-Agent and (2) DriveSora.
+                                                                           Cause: "In such conditions, collisions may have been caused by the
+                 Foreground Background Weather Semantic             slippery road surfaces and reduced visibility due to the rainy weather. The
+ Method                                                                                 slippery roads diminished tire traction, while the poor visibility obstructed the
+                      acc.↑        acc.↑      acc.↑      dist.↓                                                                                                     system’s ability to avoid obstacles."
+ Baseline(1 step)    N/A      N/A     N/A      4.72                               Ground Truth:      Euclidean distance: 3.51
+ PM-Agent      92.59%    87.41%   91.85%    3.49
+                                                                          Cause: "The rainy weather led to slippery road, which impaired vehicle
+                                                                                                 control, while the low visibility caused by the weather increased the difficulty
+      Table 4: Accuracy of VLM in analyzing failure causes.                                               of avoiding obstacles."
+
+                                                                   Response by Baseline (1-step GPT4o):    Euclidean distance: 4.66     Baseline's Generation         Our Generation             Failures on Val.
+
+                                                                         Cause: "The accident in this scenario may have been caused by the loss
+                                                                                                    of vehicle control on the slippery road surface, leading to a collision
+                                                                                                between the vehicles."Frequency                                                                                                     Frequency                                                                                                     Frequency
+
+                                                                      Figure 7: An cause example of GT and response by PM-Agent and
+            Tag                          Tag                        Tag                baseline (one-step GPT4o).
+
+Figure 6: Distribution gap between generated data from AIDE
+baseline, our method, and failures on the validation set.
+                                                      augmented data created by randomly duplicating samples
+                                                      from the training set. This yields no gain due to redundant
+                                                                data without meaningful distributional alignment. Introduc-
+causes and specifically generating new training data. We also
+                                                                ing DriveSora in the second row generates more diverse data,
+show how our CorrectAD achieves self-correction in Fig. 4.
+                                                      which partially mitigates this issue and leads to moderate
+Only the front view is shown here for clarity. All multi-view
+                                                           improvements. As shown in the last two rows, incorporating
+results are in the Appendix.
+                                                    PM-Agent to tailor the augmented data distribution to failure
+   Furthermore, evaluating on the large in-house E2E model                                                              cases yields further gains. Combining both DriveSora and
+(see Tab. 2), CorrectAD significantly outperforms AIDE in                                                     PM-Agent, our full method achieves the best results: 0.98
+L2 error and hit rate, demonstrating strong generalization                                                 L2 error and 0.19 collision rate, demonstrating the impact of
+capability across different E2E models. Fig. 5 shows the                                                              using DriveSora for data diversity and PM-Agent for failure-
+self-correction results on a large in-house dataset, which is                                                              focused distribution control. This validates the importance of
+visualized via our proprietary closed-loop simulator based                                                            both the distribution and diversity of the augmented data.
+on Gaussian Splatting (Yan et al. 2024), demonstrating effec-
+                                                 The accuracy of PM-Agent.  Tab. 4 compares PM-Agent’stiveness in fixing failures.
+                                                                        results with those obtained from a single direct prompt (one-
+Statistical distribution of augmented data. To better un-                                                                    step) to the VLM, where N/A means not available due to
+derstand why our method significantly outperforms the AIDE                                                                 baseline skipping analysis failure category. Specifically, we
+baseline in enhancing the performance of the E2E model, we                                                          used the expert-annotated data, as the ground truth (GT).
+visualize the statistical distribution of the augmented data
+                                                                Subsequently, we measured the degree of alignment be-
+each method provides (see Fig. 6). A detailed explanation of
+                                                       tween the different outputs and the GT by calculating the
+our visualization approach is available in the Appendix. The
+                                                                    textual semantic distance. The VLM we chose is GPT-4o,
+rightmost column in the figure highlights the distribution of
+                                                        and the results show that our PM-Agent is effective. We can
+failure cases in the validation set, arguably the most critical
+                                                                    find that, by decomposing complex tasks into a series of
+distribution for the E2E planning model to learn from. No-
+                                                              subtasks for multi-step reasoning, PM-Agent significantly
+tably, the data generated by our method exhibit a much closer
+                                                          improved accuracy, reducing the semantic distance from 4.72
+alignment with this failure distribution compared to other
+                                                                      to 3.49. As a reference, we provide visual cases scoring both
+methods. This strong alignment is a key factor that enables
+                                                            3.51 and 4.66 in Fig. 7. We emphasize that using VLM to
+our approach to deliver superior effectiveness.
+                                                              analyze causes is an exploratory area in the field. Real-world
+                                                                       failures are more complex, and we expect that the proposed
+Ablation Studies                                                         paradigm can offer insights to the industry.
+Ablation on proposed PM-Agent and DriveSora. To as-     Comparison  of  the  data  quality  generated  by
+sess the individual contributions of the two proposed modules,     DriveSora.   We assess the quality of video genera-
+we disable each in turn. In the first row of Tab. 3, we use       tion through a comprehensive evaluation including both

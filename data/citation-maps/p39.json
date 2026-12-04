@@ -1,0 +1,922 @@
+{
+  "paperId": "p39",
+  "title": "Open-Ended Instruction Realization with LLM-Enabled Multi-Planner Scheduling in Autonomous Vehicles",
+  "titleZh": "用大语言模型调度多规划器，实现自动驾驶中的开放式指令落地",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p39",
+      "role": "center",
+      "label": "Open-Ended Instruction Realization with LLM-Enabled Multi-Planner Scheduling in Autonomous Vehicles",
+      "title": "Open-Ended Instruction Realization with LLM-Enabled Multi-Planner Scheduling in Autonomous Vehicles",
+      "authors": "Jiawei Liu, Xun Gong, Fen Fang, Muli Yang, Bohao Qu, Yunfeng Hu, Hong Chen, Xulei Yang, Qing Guo",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p39",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Open-Ended Instruction Realization with LLM-Enabled Multi-Planner\nScheduling in Autonomous Vehicles\nJiawei Liu1,6\nXun Gong1,6* Fen Fang2\nMuli Yang2\nBohao Qu2\nYunfeng Hu1\nHong Chen3\nXulei Yang2\nQing Guo4,5\n1Jilin University, China\n2Agency for Science, Technology and Research (A*STAR), Singapore\n3 Tongji University, China\n4 NKIARI, China\n5 Nankai University, China\n6 Engineering Research Center of Knowledge-Driven Human-Machine Intelligence, MOE, China\nAbstract\nMost Human-Machine Interaction (HMI) research over-\nlooks the maneuvering needs of passengers in autonomous\ndriving (AD). Natural language offers an intuitive interface,\nyet translating passenger open-ended instructions into con-\ntrol signals—without sacrificing interpretability and trace-\nability—remains a challenge.\nThis study proposes an\ninstruction-realization framework that leverages a large\nlanguage model (LLM) to interpret instructions, generates\nexecutable scripts that schedule multiple model predictive\ncontrol (MPC)-based motion planners based on real-time\nfeedback, and converts planned trajectories into control sig-\nnals.\nThis scheduling-centric design decouples semantic\nreasoning from vehicle control at different timescales, es-\ntablishing a transparent, traceable decision-making chain\nfrom high-level instructions to low-level actions. Due to the\nabsence of high-fidelity evaluation tools, this study intro-\nduces a benchmark for open-ended instruction realization\nin a closed-loop setting. Comprehensive experiments reveal\nthat the framework significantly improves task-completion\nrates over instruction-realization baselines, reduces LLM\nquery costs, achieves safety and compliance on par with\nspecialized AD approaches, and exhibits considerable tol-\nerance to LLM inference latency. For more qualitative il-\nlustrations and a clearer understanding.\n1. Introduction\nExisting Human-Machine Interaction (HMI) systems, de-\nveloped primarily for Society of Automotive Engineers\n(SAE) Levels 0-3, are insufficient for L4-L5 autonomous\ndriving (AD) systems such as Robotaxi. Prevailing HMIs\n(e.g., lane-departure warning at L0 [41], lane-keeping assis-\ntance at L1-L2 [3], and takeover control at L3 [39]) presume\n*Corresponding author\na driver ready to intervene. As shown in Figure 1, AD re-\nsearch shifts attention to broader traffic participants such as\nrear-seat passengers [46]. Driver-oriented cues, like flash-\ning lights, haptic steering feedback, and takeover alerts,\ntherefore lose relevance. This transition requires redesign-\ning HMI for intuitive interaction with non-driving users.\nRecent advances in Large Language Model (LLM) offer\na compelling path forward [25]. Achieving a human-like\ninteraction has long been a goal of onboard HMI [46]. Nat-\nural language, the most universal medium of communica-\ntion, offers clear advantages. Meanwhile, LLMs excel at\ncomprehending language input and producing understand-\nable responses, making them well-suited for enabling bidi-\nrectional interaction between passengers and vehicles.\nLLM-driven HMI has gained momentum in research\nand industry in the last two years.\nRecent AD methods\nleveraging LLM agents and VLA models exemplify lan-\nguage–driving integration [19, 25]. Industrial progress mir-\nrors this trend. In May 2025, Apple introduced CarPlay\nUltra, allowing drivers to control cabin climate and audio\nthrough Siri [1]. That same month, Li Auto unveiled its\n“Driver Agent” concept, identifying it as a focus for future\nresearch [7]. The global investment bank, Goldman Sachs,\nprojects China’s Robotaxi market to increase from USD 54\nmillion in 2025 to USD 12 billion by 2030 [37].\nDespite this momentum, key challenges continue to hin-\nder making language the primary mode of human–vehicle\ninteraction and supplanting the century-old steering wheel,\naccelerator, and brake. Challenge A: Underexplored Open-\nEnded and Maneuver-Level Instruction. Real-world pas-\nsenger instructions vary culturally, and rarely follow stan-\ndard templates.\nMeanwhile, current onboard HMIs em-\nphasize infotainment, cabin control, and route guidance (or\nnavigation), but offer limited access to driving maneuvers\nsuch as lane change, overtaking, or pulling over [36, 46].\nInterpreting and executing open-ended, maneuver-level in-\nstructions (Figure 1) remains an underexplored problem in\narXiv:2604.08031v1  [cs.RO]  9 Apr 2026\n"
+      }
+    },
+    {
+      "id": "p39-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "Carplay ultra, the next generation of ca",
+      "title": "Carplay ultra, the next generation of carplay, begins rolling out today",
+      "authors": "Apple, Inc",
+      "year": 2025,
+      "venue": "Accessed: 2025-05-15",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Apple, Inc. Carplay ultra, the next generation of carplay,\nbegins rolling out today, 2025. Accessed: 2025-05-15. 1"
+      }
+    },
+    {
+      "id": "p39-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Explainable artificial intelligence for ",
+      "title": "Explainable artificial intelligence for autonomous driving: A comprehensive overview and field guide for future research directions",
+      "authors": "Shahin Atakishiyev, Mohammad Salameh, Hengshuai Yao, and Randy Goebel",
+      "year": 2024,
+      "venue": "IEEE Access",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Shahin Atakishiyev, Mohammad Salameh, Hengshuai Yao,\nand Randy Goebel.\nExplainable artificial intelligence for\nautonomous driving: A comprehensive overview and field\nguide for future research directions. IEEE Access, 2024. 3"
+      }
+    },
+    {
+      "id": "p39-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "An advanced lane-keeping assistance syst",
+      "title": "An advanced lane-keeping assistance system with switchable assistance modes",
+      "authors": "Yougang Bian, Jieyun Ding, Manjiang Hu, Qing Xu, Jianqiang Wang, and Keqiang Li",
+      "year": 2020,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 21(1): 385–396",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8,
+          9
+        ],
+        "reference": "Yougang Bian, Jieyun Ding, Manjiang Hu, Qing Xu, Jian-\nqiang Wang, and Keqiang Li.\nAn advanced lane-keeping\nassistance system with switchable assistance modes. IEEE\nTransactions on Intelligent Transportation Systems, 21(1):\n385–396, 2020. 1"
+      }
+    },
+    {
+      "id": "p39-ref4",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes: A multimodal dataset for auton",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multi-\nmodal dataset for autonomous driving. In Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 11621–11631, 2020. 2"
+      }
+    },
+    {
+      "id": "p39-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Argoverse: 3d tracking and forecasting w",
+      "title": "Argoverse: 3d tracking and forecasting with rich maps",
+      "authors": "Ming-Fang Chang, John Lambert, Patsorn Sangkloy, Jagjeet Singh, Slawomir Bak, Andrew Hartnett, De Wang, Peter Carr, Simon Lucey, Deva Ramanan, et al",
+      "year": 2019,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ming-Fang Chang, John Lambert, Patsorn Sangkloy, Jag-\njeet Singh, Slawomir Bak, Andrew Hartnett, De Wang, Peter\nCarr, Simon Lucey, Deva Ramanan, et al. Argoverse: 3d\ntracking and forecasting with rich maps. In Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition, pages 8748–8757, 2019. 2"
+      }
+    },
+    {
+      "id": "p39-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Omnire: Omni urban scene reconstruction",
+      "title": "Omnire: Omni urban scene reconstruction",
+      "authors": "Ziyu Chen, Jiawei Yang, Jiahui Huang, Riccardo de Lutio, Janick Martinez Esturo, Boris Ivanovic, Or Litany, Zan Gojcic, Sanja Fidler, Marco Pavone, et al",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ziyu Chen, Jiawei Yang, Jiahui Huang, Riccardo de Lutio,\nJanick Martinez Esturo, Boris Ivanovic, Or Litany, Zan Goj-\ncic, Sanja Fidler, Marco Pavone, et al. Omnire: Omni urban\nscene reconstruction. In The Thirteenth International Con-\nference on Learning Representations, 2025. 8"
+      }
+    },
+    {
+      "id": "p39-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Li auto unveils next-gen autonomous driv",
+      "title": "Li auto unveils next-gen autonomous driving architecture mindvla",
+      "authors": "China Automotive News",
+      "year": 2025,
+      "venue": "Accessed: 2025-05-18",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "China Automotive News.\nLi auto unveils next-gen au-\ntonomous driving architecture mindvla, 2025.\nAccessed:\n2025-05-18. 1"
+      }
+    },
+    {
+      "id": "p39-ref8",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Personalized autonomous driving with lar",
+      "title": "Personalized autonomous driving with large language models: Field experiments",
+      "authors": "Can Cui, Zichong Yang, Yupeng Zhou, Yunsheng Ma, Juanwu Lu, Lingxi Li, Yaobin Chen, Jitesh Panchal, and Ziran Wang",
+      "year": 2024,
+      "venue": "In 2024 IEEE 27th International Conference on Intelligent Transportation Systems (ITSC)",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Can Cui, Zichong Yang, Yupeng Zhou, Yunsheng Ma,\nJuanwu Lu, Lingxi Li, Yaobin Chen, Jitesh Panchal, and Zi-\nran Wang. Personalized autonomous driving with large lan-\nguage models: Field experiments. In 2024 IEEE 27th Inter-\nnational Conference on Intelligent Transportation Systems\n(ITSC), pages 20–27, 2024. 4"
+      }
+    },
+    {
+      "id": "p39-ref9",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Drivemlm: aligning multi-modal large lan",
+      "title": "Drivemlm: aligning multi-modal large language models with behavioral planning states for autonomous driving",
+      "authors": "Erfei Cui, Wenhai Wang, Zhiqi Li, Jiangwei Xie, Haoming Zou, Hanming Deng, Gen Luo, Lewei Lu, Xizhou Zhu, and Jifeng Dai",
+      "year": 2025,
+      "venue": "Visual Intelligence, 3(22)",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Erfei Cui, Wenhai Wang, Zhiqi Li, Jiangwei Xie, Haoming\nZou, Hanming Deng, Gen Luo, Lewei Lu, Xizhou Zhu, and\nJifeng Dai. Drivemlm: aligning multi-modal large language\nmodels with behavioral planning states for autonomous driv-\ning. Visual Intelligence, 3(22), 2025. 4"
+      }
+    },
+    {
+      "id": "p39-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Parting with misconceptions about learni",
+      "title": "Parting with misconceptions about learningbased vehicle motion planning",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and Kashyap Chitta",
+      "year": 2023,
+      "venue": "In Proceedings of the Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and\nKashyap Chitta. Parting with misconceptions about learning-\nbased vehicle motion planning. In Proceedings of the Con-\nference on Robot Learning, pages 1268–1281, 2023. 6"
+      }
+    },
+    {
+      "id": "p39-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deepseek-v3 technical report",
+      "title": "Deepseek-v3 technical report",
+      "authors": "DeepSeek-AI and et al",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "DeepSeek-AI and et al. Deepseek-v3 technical report, 2025."
+      }
+    },
+    {
+      "id": "p39-ref12",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla: An open urban driving simulator",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "In Proceedings of the Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio\nLopez, and Vladlen Koltun. Carla: An open urban driving\nsimulator. In Proceedings of the Conference on Robot Learn-\ning, pages 1–16. PMLR, 2017. 2"
+      }
+    },
+    {
+      "id": "p39-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cooperative driving using a hierarchy of",
+      "title": "Cooperative driving using a hierarchy of mixed-integer programming and tracking control",
+      "authors": "Jan Eilbrecht and Olaf Stursberg",
+      "year": 2017,
+      "venue": "In 2017 IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jan Eilbrecht and Olaf Stursberg. Cooperative driving us-\ning a hierarchy of mixed-integer programming and tracking\ncontrol. In 2017 IEEE Intelligent Vehicles Symposium (IV),\npages 673–678, 2017. 4"
+      }
+    },
+    {
+      "id": "p39-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Libero-plus: In-depth robustness analysi",
+      "title": "Libero-plus: In-depth robustness analysis of visionlanguage-action models",
+      "authors": "Senyu Fei, Siyin Wang, Junhao Shi, Zihao Dai, Jikun Cai, Pengfang Qian, Li Ji, Xinzhe He, Shiduo Zhang, Zhaoye Fei, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.13626",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Senyu Fei, Siyin Wang, Junhao Shi, Zihao Dai, Jikun Cai,\nPengfang Qian, Li Ji, Xinzhe He, Shiduo Zhang, Zhaoye Fei,\net al. Libero-plus: In-depth robustness analysis of vision-\nlanguage-action models. arXiv preprint arXiv:2510.13626,\n2025. 3"
+      }
+    },
+    {
+      "id": "p39-ref15",
+      "role": "cited",
+      "group": "data",
+      "label": "Benchmarking drag*for eye direction tran",
+      "title": "Benchmarking drag*for eye direction transformation and beyond",
+      "authors": "Yuxiang Fu, Jiakun Ding, Renzhi Wang, Qian Fu, Ivor W. Tsang, Ming-Ming Cheng, and Qing Guo",
+      "year": 2025,
+      "venue": "Visual Intelligence, 3(29)",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuxiang Fu, Jiakun Ding, Renzhi Wang, Qian Fu, Ivor\nW. Tsang, Ming-Ming Cheng, and Qing Guo. Benchmark-\ning drag*for eye direction transformation and beyond. Visual\nIntelligence, 3(29), 2025. 8"
+      }
+    },
+    {
+      "id": "p39-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Real-time integrated power and thermal m",
+      "title": "Real-time integrated power and thermal management of connected hevs based on hierarchical model predictive control",
+      "authors": "Xun Gong, Jieyu Wang, Baolin Ma, Liang Lu, Yunfeng Hu, and Hong Chen",
+      "year": 2021,
+      "venue": "IEEE/ASME Transactions on Mechatronics, 26(3):1271–1282",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xun Gong, Jieyu Wang, Baolin Ma, Liang Lu, Yunfeng Hu,\nand Hong Chen.\nReal-time integrated power and thermal\nmanagement of connected hevs based on hierarchical model\npredictive control. IEEE/ASME Transactions on Mechatron-\nics, 26(3):1271–1282, 2021. 3"
+      }
+    },
+    {
+      "id": "p39-ref17",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Making large language models better plan",
+      "title": "Making large language models better planners with reasoningdecision alignment",
+      "authors": "Zhijian Huang, Tao Tang, Shaoxiang Chen, Sihao Lin, Zequn Jie, Lin Ma, Guangrun Wang, and Xiaodan Liang",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhijian Huang, Tao Tang, Shaoxiang Chen, Sihao Lin, Ze-\nqun Jie, Lin Ma, Guangrun Wang, and Xiaodan Liang. Mak-\ning large language models better planners with reasoning-\ndecision alignment. In European Conference on Computer\nVision, pages 73–90, 2024. 3"
+      }
+    },
+    {
+      "id": "p39-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Alphadrive: Unleashing the power of vlms",
+      "title": "Alphadrive: Unleashing the power of vlms in autonomous driving via reinforcement learning and reasoning",
+      "authors": "Bo Jiang, Shaoyu Chen, Qian Zhang, Wenyu Liu, and Xinggang Wang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.07608",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bo Jiang, Shaoyu Chen, Qian Zhang, Wenyu Liu, and Xing-\ngang Wang. Alphadrive: Unleashing the power of vlms in\nautonomous driving via reinforcement learning and reason-\ning. arXiv preprint arXiv:2503.07608, 2025. 3"
+      }
+    },
+    {
+      "id": "p39-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "A survey on vision-languageaction models",
+      "title": "A survey on vision-languageaction models for autonomous driving",
+      "authors": "Sicong Jiang, Zilin Huang, Kangan Qian, Ziang Luo, Tianze Zhu, Yang Zhong, Yihong Tang, Menglin Kong, Yunlong Wang, Siwen Jiao, Hao Ye, Zihao Sheng, Xin Zhao, Tuopu Wen, Zheng Fu, Sikai Chen, Kun Jiang, Diange Yang, Seongjin Choi, and Lijun Sun",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sicong Jiang, Zilin Huang, Kangan Qian, Ziang Luo, Tianze\nZhu, Yang Zhong, Yihong Tang, Menglin Kong, Yunlong\nWang, Siwen Jiao, Hao Ye, Zihao Sheng, Xin Zhao, Tuopu\nWen, Zheng Fu, Sikai Chen, Kun Jiang, Diange Yang,\nSeongjin Choi, and Lijun Sun. A survey on vision-language-\naction models for autonomous driving, 2025. 1, 3"
+      }
+    },
+    {
+      "id": "p39-ref20",
+      "role": "cited",
+      "group": "data",
+      "label": "Towards learningbased planning: The nupl",
+      "title": "Towards learningbased planning: The nuplan benchmark for real-world autonomous driving",
+      "authors": "Napat Karnchanachari, Dimitris Geromichalos, Kok Seang Tan, Nanxiang Li, Christopher Eriksen, Shakiba Yaghoubi, Noushin Mehdipour, Gianmarco Bernasconi, Whye Kit Fong, Yiluan Guo, and Holger Caesar",
+      "year": 2024,
+      "venue": "In 2024 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Napat Karnchanachari, Dimitris Geromichalos, Kok Seang\nTan, Nanxiang Li, Christopher Eriksen, Shakiba Yaghoubi,\nNoushin Mehdipour, Gianmarco Bernasconi, Whye Kit\nFong, Yiluan Guo, and Holger Caesar. Towards learning-\nbased planning: The nuplan benchmark for real-world au-\ntonomous driving. In 2024 IEEE International Conference\non Robotics and Automation (ICRA), pages 629–636, 2024.\n2, 5, 6"
+      }
+    },
+    {
+      "id": "p39-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Singular perturbations and order reducti",
+      "title": "Singular perturbations and order reduction in control theory—an overview",
+      "authors": "Petar V Kokotovic, Robert E O’Malley Jr, and Peddapullaiah Sannuti",
+      "year": 1976,
+      "venue": "Automatica, 12(2):123–132, 1976",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Petar V Kokotovic, Robert E O’Malley Jr, and Peddapullaiah\nSannuti. Singular perturbations and order reduction in con-\ntrol theory—an overview. Automatica, 12(2):123–132, 1976."
+      }
+    },
+    {
+      "id": "p39-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "An environment for autonomous driving de",
+      "title": "An environment for autonomous driving decision-making",
+      "authors": "Edouard Leurent",
+      "year": 2018,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Edouard Leurent. An environment for autonomous driving\ndecision-making, 2018. 2"
+      }
+    },
+    {
+      "id": "p39-ref23",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Harnessing and evaluating the intrinsic ",
+      "title": "Harnessing and evaluating the intrinsic extrapolation ability of large language models for vehicle trajectory prediction",
+      "authors": "Jiawei Liu, Yanjiao Liu, Xun Gong, Tingting Wang, Hong Chen, and Yunfeng Hu",
+      "year": 2025,
+      "venue": "In Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jiawei Liu, Yanjiao Liu, Xun Gong, Tingting Wang, Hong\nChen, and Yunfeng Hu. Harnessing and evaluating the intrin-\nsic extrapolation ability of large language models for vehicle\ntrajectory prediction. In Proceedings of the 2025 Conference\nof the Nations of the Americas Chapter of the Association for\nComputational Linguistics: Human Language Technologies\n(Volume 1: Long Papers), pages 4379–4391, 2025. 3, 5"
+      }
+    },
+    {
+      "id": "p39-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Adathinkdrive: Adaptive thinking via rei",
+      "title": "Adathinkdrive: Adaptive thinking via reinforcement learning for autonomous driving",
+      "authors": "Yuechen Luo, Fang Li, Shaoqing Xu, Zhiyi Lai, Lei Yang, Qimao Chen, Ziang Luo, Zixun Xie, Shengyin Jiang, Jiaxin Liu, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2509.13769",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuechen Luo, Fang Li, Shaoqing Xu, Zhiyi Lai, Lei Yang,\nQimao Chen, Ziang Luo, Zixun Xie, Shengyin Jiang, Ji-\naxin Liu, et al. Adathinkdrive: Adaptive thinking via rein-\nforcement learning for autonomous driving. arXiv preprint\narXiv:2509.13769, 2025. 3"
+      }
+    },
+    {
+      "id": "p39-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Integrating llms with its: Recent advanc",
+      "title": "Integrating llms with its: Recent advances, potentials, challenges, and future directions",
+      "authors": "Doaa Mahmud, Hadeel Hajmohamed, Shamma Almentheri, Shamma Alqaydi, Lameya Aldhaheri, Ruhul Amin Khalil, and Nasir Saeed",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, 26(5):5674–",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Doaa Mahmud, Hadeel Hajmohamed, Shamma Almentheri,\nShamma Alqaydi, Lameya Aldhaheri, Ruhul Amin Khalil,\nand Nasir Saeed. Integrating llms with its: Recent advances,\npotentials, challenges, and future directions. IEEE Trans-\nactions on Intelligent Transportation Systems, 26(5):5674–\n5709, 2025. 1, 2, 5"
+      }
+    },
+    {
+      "id": "p39-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Revisiting coroutines",
+      "title": "Revisiting coroutines",
+      "authors": "Ana L´ucia De Moura and Roberto Ierusalimschy",
+      "year": 2009,
+      "venue": "ACM Transactions on Programming Languages and Systems (TOPLAS), 31(2):1–31",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ana L´ucia De Moura and Roberto Ierusalimschy. Revisiting\ncoroutines. ACM Transactions on Programming Languages\nand Systems (TOPLAS), 31(2):1–31, 2009. 2"
+      }
+    },
+    {
+      "id": "p39-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Natural language interactions in autonom",
+      "title": "Natural language interactions in autonomous vehicles: Intent detection and slot filling from passenger utterances",
+      "authors": "Eda Okur, Shachi H Kumar, Saurav Sahay, Asli Arslan Esme, and Lama Nachman",
+      "year": 2019,
+      "venue": "In International Conference on Computational Linguistics and Intelligent Text Processing",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Eda Okur, Shachi H Kumar, Saurav Sahay, Asli Ar-\nslan Esme, and Lama Nachman. Natural language interac-\ntions in autonomous vehicles: Intent detection and slot fill-\ning from passenger utterances. In International Conference\non Computational Linguistics and Intelligent Text Process-\ning, pages 334–350. Springer, 2019. 2"
+      }
+    },
+    {
+      "id": "p39-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Llm evaluators recognize and favor their",
+      "title": "Llm evaluators recognize and favor their own generations",
+      "authors": "Arjun Panickssery, Samuel Bowman, and Shi Feng",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37: 68772–68802",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Arjun Panickssery, Samuel Bowman, and Shi Feng.\nLlm\nevaluators recognize and favor their own generations. Ad-\nvances in Neural Information Processing Systems, 37:\n68772–68802, 2024. 6"
+      }
+    },
+    {
+      "id": "p39-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Conditional driving from natural languag",
+      "title": "Conditional driving from natural language instructions",
+      "authors": "Junha Roh, Chris Paxton, Andrzej Pronobis, Ali Farhadi, and Dieter Fox",
+      "year": 2020,
+      "venue": "In Proceedings of the Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Junha Roh, Chris Paxton, Andrzej Pronobis, Ali Farhadi,\nand Dieter Fox. Conditional driving from natural language\ninstructions.\nIn Proceedings of the Conference on Robot\nLearning, pages 540–551, 2020. 2"
+      }
+    },
+    {
+      "id": "p39-ref30",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Languagempc: Large language models as de",
+      "title": "Languagempc: Large language models as decision makers for autonomous driving",
+      "authors": "Hao Sha, Yao Mu, Yuxuan Jiang, Li Chen, Chenfeng Xu, Ping Luo, Shengbo Eben Li, Masayoshi Tomizuka, Wei Zhan, and Mingyu Ding",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hao Sha, Yao Mu, Yuxuan Jiang, Li Chen, Chenfeng Xu,\nPing Luo, Shengbo Eben Li, Masayoshi Tomizuka, Wei\nZhan, and Mingyu Ding.\nLanguagempc: Large language\nmodels as decision makers for autonomous driving, 2025."
+      }
+    },
+    {
+      "id": "p39-ref31",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Lmdrive: Closed-loop end-to-end driving ",
+      "title": "Lmdrive: Closed-loop end-to-end driving with large language models",
+      "authors": "Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song, Steven L Waslander, Yu Liu, and Hongsheng Li",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song,\nSteven L Waslander, Yu Liu, and Hongsheng Li. Lmdrive:\nClosed-loop end-to-end driving with large language models.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 15120–15130, 2024."
+      }
+    },
+    {
+      "id": "p39-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Event-triggered real-time scheduling of ",
+      "title": "Event-triggered real-time scheduling of stabilizing control tasks",
+      "authors": "Paulo Tabuada",
+      "year": 2007,
+      "venue": "IEEE Transactions on Automatic control, 52(9):1680–1685",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Paulo Tabuada. Event-triggered real-time scheduling of sta-\nbilizing control tasks. IEEE Transactions on Automatic con-\ntrol, 52(9):1680–1685, 2007. 3"
+      }
+    },
+    {
+      "id": "p39-ref33",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Are language models actually useful for ",
+      "title": "Are language models actually useful for time series forecasting",
+      "authors": "Mingtian Tan, Mike Merrill, Vinayak Gupta, Tim Althoff, and Tom Hartvigsen",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:60162–60191",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Mingtian Tan, Mike Merrill, Vinayak Gupta, Tim Althoff,\nand Tom Hartvigsen. Are language models actually useful\nfor time series forecasting? Advances in Neural Information\nProcessing Systems, 37:60162–60191, 2024. 5"
+      }
+    },
+    {
+      "id": "p39-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Spatial routines for a simulated speech-",
+      "title": "Spatial routines for a simulated speech-controlled vehicle",
+      "authors": "Stefanie Tellex and Deb Roy",
+      "year": 2006,
+      "venue": "In Proceedings of the 1st ACM SIGCHI/SIGART conference on Human-robot interaction",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Stefanie Tellex and Deb Roy. Spatial routines for a simu-\nlated speech-controlled vehicle. In Proceedings of the 1st\nACM SIGCHI/SIGART conference on Human-robot interac-\ntion, pages 156–163, 2006. 2"
+      }
+    },
+    {
+      "id": "p39-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Robots that use language",
+      "title": "Robots that use language",
+      "authors": "Stefanie Tellex, Nakul Gopalan, Hadas Kress-Gazit, and Cynthia Matuszek",
+      "year": 2020,
+      "venue": "Annual Review of Control, Robotics, and Autonomous Systems, 3(1): 25–55",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Stefanie Tellex, Nakul Gopalan, Hadas Kress-Gazit, and\nCynthia Matuszek. Robots that use language. Annual Re-\nview of Control, Robotics, and Autonomous Systems, 3(1):\n25–55, 2020. 2"
+      }
+    },
+    {
+      "id": "p39-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Tesla model 3 owner’s manual",
+      "title": "Tesla model 3 owner’s manual",
+      "authors": "Tesla, Inc",
+      "year": 2025,
+      "venue": "Accessed:",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Tesla, Inc. Tesla model 3 owner’s manual, 2025. Accessed:\n2025. 1"
+      }
+    },
+    {
+      "id": "p39-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Global technology: China’s robotaxi mark",
+      "title": "Global technology: China’s robotaxi market - the road to commercialization",
+      "authors": "The Goldman Sachs Group, Inc",
+      "year": 2025,
+      "venue": "Accessed: 2025-05-15",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "The Goldman Sachs Group, Inc. Global technology: China’s\nrobotaxi market - the road to commercialization, 2025. Ac-\ncessed: 2025-05-15. 1"
+      }
+    },
+    {
+      "id": "p39-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Congested traffic states in empirical ob",
+      "title": "Congested traffic states in empirical observations and microscopic simulations",
+      "authors": "Martin Treiber, Ansgar Hennecke, and Dirk Helbing",
+      "year": 2000,
+      "venue": "Physical review E, 62(2):1805, 2000",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Martin Treiber, Ansgar Hennecke, and Dirk Helbing. Con-\ngested traffic states in empirical observations and micro-\nscopic simulations.\nPhysical review E, 62(2):1805, 2000."
+      }
+    },
+    {
+      "id": "p39-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "The effects of lead time of take-over re",
+      "title": "The effects of lead time of take-over request and nondriving tasks on taking-over control of automated vehicles",
+      "authors": "Jingyan Wan and Changxu Wu",
+      "year": 2018,
+      "venue": "IEEE Transactions on HumanMachine Systems, 48(6):582–591",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jingyan Wan and Changxu Wu. The effects of lead time of\ntake-over request and nondriving tasks on taking-over con-\ntrol of automated vehicles. IEEE Transactions on Human-\nMachine Systems, 48(6):582–591, 2018. 1"
+      }
+    },
+    {
+      "id": "p39-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Chatgpt as your vehicle co-pilot: An ini",
+      "title": "Chatgpt as your vehicle co-pilot: An initial attempt",
+      "authors": "Shiyi Wang, Yuxuan Zhu, Zhiheng Li, Yutong Wang, Li Li, and Zhengbing He",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Vehicles, 8 (12):4706–4721",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shiyi Wang, Yuxuan Zhu, Zhiheng Li, Yutong Wang, Li Li,\nand Zhengbing He. Chatgpt as your vehicle co-pilot: An\ninitial attempt. IEEE Transactions on Intelligent Vehicles, 8\n(12):4706–4721, 2023. 4"
+      }
+    },
+    {
+      "id": "p39-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "A learning-based approach for lane depar",
+      "title": "A learning-based approach for lane departure warning systems with a personalized driver model",
+      "authors": "Wenshuo Wang, Ding Zhao, Wei Han, and Junqiang Xi",
+      "year": 2018,
+      "venue": "IEEE Transactions on Vehicular Technology, 67(10):9145–9157",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Wenshuo Wang, Ding Zhao, Wei Han, and Junqiang Xi. A\nlearning-based approach for lane departure warning systems\nwith a personalized driver model. IEEE Transactions on Ve-\nhicular Technology, 67(10):9145–9157, 2018. 1"
+      }
+    },
+    {
+      "id": "p39-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Alpamayo-r1: Bridging reasoning and acti",
+      "title": "Alpamayo-r1: Bridging reasoning and action prediction for generalizable autonomous driving in the long tail",
+      "authors": "Yan Wang, Wenjie Luo, Junjie Bai, Yulong Cao, Tong Che, Ke Chen, Yuxiao Chen, Jenna Diamond, Yifan Ding, Wenhao Ding, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2511.00088",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yan Wang, Wenjie Luo, Junjie Bai, Yulong Cao, Tong Che,\nKe Chen, Yuxiao Chen, Jenna Diamond, Yifan Ding, Wen-\nhao Ding, et al. Alpamayo-r1: Bridging reasoning and action\nprediction for generalizable autonomous driving in the long\ntail. arXiv preprint arXiv:2511.00088, 2025. 3"
+      }
+    },
+    {
+      "id": "p39-ref43",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Emergent analogical reasoning in large l",
+      "title": "Emergent analogical reasoning in large language models",
+      "authors": "Taylor Webb, Keith J Holyoak, and Hongjing Lu",
+      "year": 2023,
+      "venue": "Nature Human Behaviour, 7(9):1526–1541",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Taylor Webb, Keith J Holyoak, and Hongjing Lu. Emergent\nanalogical reasoning in large language models. Nature Hu-\nman Behaviour, 7(9):1526–1541, 2023. 4"
+      }
+    },
+    {
+      "id": "p39-ref44",
+      "role": "cited",
+      "group": "methods",
+      "label": "A survey of joint intent detection and s",
+      "title": "A survey of joint intent detection and slot filling models in natural language understanding",
+      "authors": "Henry Weld, Xiaoqi Huang, Siqu Long, Josiah Poon, and Soyeon Caren Han",
+      "year": 2022,
+      "venue": "ACM Computing Surveys, 55(8):1–38",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Henry Weld, Xiaoqi Huang, Siqu Long, Josiah Poon, and\nSoyeon Caren Han. A survey of joint intent detection and\nslot filling models in natural language understanding. ACM\nComputing Surveys, 55(8):1–38, 2022. 3"
+      }
+    },
+    {
+      "id": "p39-ref45",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Dilu: A knowledge-driven approach to aut",
+      "title": "Dilu: A knowledge-driven approach to autonomous driving with large language models",
+      "authors": "Licheng Wen, Daocheng Fu, Xin Li, Xinyu Cai, MA Tao, Pinlong Cai, Min Dou, Botian Shi, Liang He, and Yu Qiao",
+      "year": 2024,
+      "venue": "In The Twelfth International Conference on Learning Representations",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Licheng Wen, Daocheng Fu, Xin Li, Xinyu Cai, MA Tao,\nPinlong Cai, Min Dou, Botian Shi, Liang He, and Yu Qiao.\nDilu: A knowledge-driven approach to autonomous driving\nwith large language models. In The Twelfth International\nConference on Learning Representations, 2024. 3, 4, 6"
+      }
+    },
+    {
+      "id": "p39-ref46",
+      "role": "cited",
+      "group": "methods",
+      "label": "Toward human-vehicle collaboration: Revi",
+      "title": "Toward human-vehicle collaboration: Review and perspectives on human-centered collaborative automated driving",
+      "authors": "Yang Xing, Chen Lv, Dongpu Cao, and Peng Hang",
+      "year": 2021,
+      "venue": "Transportation research part C: emerging technologies, 128:",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yang Xing, Chen Lv, Dongpu Cao, and Peng Hang.\nTo-\nward human-vehicle collaboration:\nReview and perspec-\ntives on human-centered collaborative automated driving.\nTransportation research part C: emerging technologies, 128:\n103199, 2021. 1, 2"
+      }
+    },
+    {
+      "id": "p39-ref47",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen3 technical report",
+      "title": "Qwen3 technical report",
+      "authors": "An Yang and et al",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "An Yang and et al. Qwen3 technical report, 2025. 6"
+      }
+    },
+    {
+      "id": "p39-ref48",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusion-es: Gradient-free planning wit",
+      "title": "Diffusion-es: Gradient-free planning with diffusion for autonomous and instruction-guided driving",
+      "authors": "Brian Yang, Huangyuan Su, Nikolaos Gkanatsios, TsungWei Ke, Ayush Jain, Jeff Schneider, and Katerina Fragkiadaki",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [48]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Brian Yang, Huangyuan Su, Nikolaos Gkanatsios, Tsung-\nWei Ke, Ayush Jain, Jeff Schneider, and Katerina Fragki-\nadaki. Diffusion-es: Gradient-free planning with diffusion\nfor autonomous and instruction-guided driving. In Proceed-\nings of the IEEE/CVF conference on computer vision and\npattern recognition, pages 15342–15353, 2024. 6"
+      }
+    },
+    {
+      "id": "p39-ref49",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Exploring compositional generalization o",
+      "title": "Exploring compositional generalization of large language models",
+      "authors": "Haoran Yang, Hongyuan Lu, Wai Lam, and Deng Cai",
+      "year": 2024,
+      "venue": "In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 4: Student Research Workshop)",
+      "noteZh": "原论文参考文献 [49]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Haoran Yang, Hongyuan Lu, Wai Lam, and Deng Cai. Ex-\nploring compositional generalization of large language mod-\nels.\nIn Proceedings of the 2024 Conference of the North\nAmerican Chapter of the Association for Computational Lin-\nguistics: Human Language Technologies (Volume 4: Student\nResearch Workshop), pages 16–24, 2024. 4"
+      }
+    },
+    {
+      "id": "p39-ref50",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep open intent classification with ada",
+      "title": "Deep open intent classification with adaptive decision boundary",
+      "authors": "Hanlei Zhang, Hua Xu, and Ting-En Lin",
+      "year": 2021,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [50]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hanlei Zhang, Hua Xu, and Ting-En Lin. Deep open intent\nclassification with adaptive decision boundary. In Proceed-\nings of the AAAI Conference on Artificial Intelligence, pages\n14374–14382, 2021. 3"
+      }
+    },
+    {
+      "id": "p39-ref51",
+      "role": "cited",
+      "group": "methods",
+      "label": "Autovla: A visionlanguage-action model f",
+      "title": "Autovla: A visionlanguage-action model for end-to-end autonomous driving with adaptive reasoning and reinforcement fine-tuning",
+      "authors": "Zewei Zhou, Tianhui Cai, Seth Z. Zhao, Yun Zhang, Zhiyu Huang, Bolei Zhou, and Jiaqi Ma",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [51]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zewei Zhou, Tianhui Cai, Seth Z. Zhao, Yun Zhang, Zhiyu\nHuang, Bolei Zhou, and Jiaqi Ma.\nAutovla: A vision-\nlanguage-action model for end-to-end autonomous driving\nwith adaptive reasoning and reinforcement fine-tuning, 2025.\n3, 5"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入51/51条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 51,
+    "includedReferences": 51
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

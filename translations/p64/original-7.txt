@@ -1,0 +1,290 @@
+Table 2. Evaluations of VLMs across different driving tasks (perception, prediction, planning, and behavior). “Clean” represents clean
+image inputs. “Corr.” represents corruption image inputs, averaged across fifteen corruptions. “T.O.” represents text-only evaluation. For
+humans, we only evaluate MCQ questions in perception and behavior tasks. The evaluations are based on GPT scores, where we tailored
+detailed rubrics for each task and question type. We highlight scores higher than clean performance under corruption.
+Method
+Size
+Type
+Perception
+Prediction
+Planning
+Behavior
+Clean
+Corr.
+T.O.
+Clean
+Corr.
+T.O.
+Clean
+Corr.
+T.O.
+Clean
+Corr.
+T.O.
+Human
+-
+-
+47.67
+38.32
+-
+-
+-
+-
+-
+-
+-
+69.51
+54.09
+-
+GPT-4o [2]
+-
+Commercial
+35.37
+35.25
+36.48
+51.30
+49.94
+49.05
+75.75
+75.36
+73.21
+45.40
+44.33
+50.03
+LLaVA-1.5 [43]
+7 B
+Open
+23.22
+22.95
+22.31
+22.02
+17.54
+14.64
+29.15
+31.51
+32.45
+13.60
+13.62
+14.91
+LLaVA-1.5 [43]
+13 B
+Open
+23.35
+23.37
+22.37
+36.98
+37.78
+23.98
+34.26
+34.99
+38.85
+32.99
+32.43
+32.79
+LLaVA-NeXT [44]
+7 B
+Open
+24.15
+19.62
+13.86
+35.07
+35.89
+28.36
+45.27
+44.36
+27.58
+48.16
+39.44
+11.92
+InternVL2 [12]
+8 B
+Open
+32.36
+32.68
+33.60
+45.52
+37.93
+48.89
+53.27
+55.25
+34.56
+54.58
+40.78
+20.14
+Phi-3 [1]
+4.2 B
+Open
+22.88
+23.93
+28.26
+40.11
+37.27
+22.61
+60.03
+61.31
+46.88
+45.20
+44.57
+28.22
+Phi-3.5 [1]
+4.2 B
+Open
+27.52
+27.51
+28.26
+45.13
+38.21
+4.92
+31.91
+28.36
+46.30
+37.89
+49.13
+39.16
+Oryx [46]
+7 B
+Open
+17.02
+15.97
+18.47
+48.13
+46.63
+12.77
+53.57
+55.76
+48.26
+33.92
+33.81
+23.94
+Qwen2-VL [67]
+7 B
+Open
+28.99
+27.85
+35.16
+37.89
+39.55
+37.77
+57.04
+54.78
+41.66
+49.07
+47.68
+54.48
+Qwen2-VL [67]
+72 B
+Open
+30.13
+26.92
+17.70
+49.35
+43.49
+5.57
+61.30
+63.07
+53.35
+51.26
+49.78
+39.46
+DriveLM [59]
+7 B
+Specialist
+16.85
+16.00
+8.75
+44.33
+39.71
+4.70
+68.71
+67.60
+65.24
+42.78
+40.37
+27.83
+Dolphins [48]
+7 B
+Specialist
+9.59
+10.84
+11.01
+32.66
+29.88
+39.98
+52.91
+53.77
+60.98
+8.81
+8.25
+11.92
+Weather
+External
+Sensor
+Motion
+Transmission
+0.4
+0.3
+0.2
+0.1
+0.0
+Models
+Human
+GPT-4o
+LLaVA1.5-7B
+LLaVA1.5-13B
+LLaVA1.6-7B
+InternVL2-8B
+Phi3
+Phi-3.5
+Qwen2-7B
+Qwen2-72B
+Figure 8. Illustration of performance degradation. After ap-
+plying each corruption, we evaluate the MCQs accuracy changes
+compared with clean inputs. We observe that human performance
+largely decreases while most VLMs remain unchanged.
+sponses, thereby reducing the opaque “black-box” nature
+inherent in traditional task-specific models [26, 38].
+To encompass the full scope of existing advanced VLMs,
+the current version of DriveBench evaluates a diverse set
+of 12 popular VLMs, including both commercial and open-
+source models, as well as models fine-tuned specifically for
+autonomous driving applications [48, 59]. This selection
+reflects the latest developments in state-of-the-art VLMs
+for driving. To ensure consistency, we apply a standard-
+ized system prompt across all models (further details are
+provided in the Appendix C.2). The prompt explicitly in-
+structs the VLMs to generate auxiliary explanations, en-
+abling GPT-based evaluation of MCQs, which only have a
+selection alone by default, as detailed in the next section.
+3.5. Evaluation Metrics
+In DriveBench, we consider several metrics following [59],
+including accuracy, BLEU [54], ROUGE-L [40], and GPT
+score [10, 59]. For MCQs, we utilize both accuracy, as the
+most direct measure, and GPT scores to capture nuances
+in the explanatory quality beyond simple answer selection.
+We employ GPT-3.5-turbo for GPT Score evaluation. To
+better capture subtleties between responses, we prompt the
+model with detailed rubrics that account for answer correct-
+ness, coherence, and the alignment of explanations with the
+final answer. Rubrics are adapted for each specific task and
+question type to better reflect human-preferred responses.
+Detailed information on the evaluation prompts and rubrics
+can be found in Appendix C.3.
+4. Experiments
+We conduct extensive benchmark experiments and analyses
+in DriveBench, with detailed discussions leading to our ob-
+servations and conclusions by step.
+4.1. Experimental Setups
+We set the temperature to 0.2 and top-p to 0.2, with
+a maximum output token limit of 512.
+For DriveLM-
+Agent [59], we adhere to the configurations outlined in [14].
+Specifically, we utilize LLaMA-Adapter-V2 [21] as the
+base model, fine-tuned on the DriveLM-nuScenes dataset.
+The fine-tuning process is conducted on eight A800 GPUs
+with a batch size of 4, over 4 epochs. For other open-source
+models, we download the official model weight from Hug-
+gingFace and inference using the vLLM [33] framework.
+More details about the used model weight can be found in
+Appendix F. For GPT-4o, we query the official APIs from
+OpenAI with the same configuration mentioned above.
+7

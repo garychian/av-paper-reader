@@ -1,0 +1,1488 @@
+{
+  "paperId": "p48",
+  "title": "Fine-Grained Evaluation of Large Vision-Language Models in Autonomous Driving",
+  "titleZh": "自动驾驶中大规模视觉语言模型的细粒度评测（VLADBench）",
+  "authors": "Yue Li, Meng Tian, Zhenyu Lin, Jiangtong Zhu, Dechang Zhu, Haiqiang Liu, Yueyi Zhang, Zhiwei Xiong, Xinhai Zhao",
+  "venue": "ICCV 2025",
+  "absUrl": "http://arxiv.org/abs/2503.21505",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p48",
+      "role": "center",
+      "label": "Fine-Grained Evaluation of Large Vision-Language Models in Autonomous Driving",
+      "title": "Fine-Grained Evaluation of Large Vision-Language Models in Autonomous Driving",
+      "authors": "Yue Li, Meng Tian, Zhenyu Lin, Jiangtong Zhu, Dechang Zhu, Haiqiang Liu, Yueyi Zhang, Zhiwei Xiong, Xinhai Zhao",
+      "year": 2025,
+      "venue": "ICCV 2025",
+      "libraryId": "p48",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Fine-Grained Evaluation of Large\nVision-Language Models in Autonomous Driving\nYue Li 1\nMeng Tian 2\nZhenyu Lin 2\nJiangtong Zhu 2\nDechang Zhu 2\nHaiqiang Liu 2\nZining Wang 3\nYueyi Zhang 1\nZhiwei Xiong 1*\nXinhai Zhao 2*\n1 University of Science and Technology of China\n2 Huawei Noah’s Ark Lab\n3 University of California, Berkeley\n{yueli65@mail., zixiong@}ustc.edu.cn\n{tianmeng25, zhaoxinhai1}@huawei.com\n∗\nAbstract\nExisting benchmarks for Vision-Language Model (VLM)\non autonomous driving (AD) primarily assess interpretabil-\nity through open-form visual question answering (QA)\nwithin coarse-grained tasks, which remain insufficient to\nassess capabilities in complex driving scenarios. To this\nend, we introduce VLADBench, a challenging and fine-\ngrained dataset featuring close-form QAs that progress\nfrom static foundational knowledge and elements to ad-\nvanced reasoning for dynamic on-road situations. The elab-\norate VLADBench spans 5 key domains: Traffic Knowl-\nedge Understanding, General Element Recognition, Traffic\nGraph Generation, Target Attribute Comprehension, and\nEgo Decision-Making and Planning. These domains are\nfurther broken down into 11 secondary aspects and 29 ter-\ntiary tasks for a granular evaluation. A thorough assess-\nment of general and domain-specific (DS) VLMs on this\nbenchmark reveals both their strengths and critical limita-\ntions in AD contexts. To further exploit the cognitive and\nreasoning interactions among the 5 domains for AD under-\nstanding, we start from a small-scale VLM and train the DS\nmodels on individual domain datasets (collected from 1.4M\nDS QAs across public sources). The experimental results\ndemonstrate that the proposed benchmark provides a cru-\ncial step toward a more comprehensive assessment of VLMs\nin AD, paving the way for the development of more cog-\nnitively sophisticated and reasoning-capable AD systems.\nThe benchmark and DS model will be available at https:\n//github.com/Depth2World/VLADBench.\n1. Introduction\nLarge Vision-Language Models (VLMs) are rapidly trans-\nforming numerous fields, demonstrating their potential to\n∗Corresponding author. The work was done during Yue Li’s internship\nat Huawei Noah’s Ark Lab.\nTraffic \nKnowledge \nUnderstand\n-ing\nRoad Traffic \nSignals\nPavement \nMarking\nTraffic Sign\nTraffic Light\nRoad \nPassage \nProvisions\nRight Of \nWay\nGeneral \nElement \nRecognition\nBackground\nLight\nWeather\nForeground\nVehicle \nRecognition\nVRU \nRecognition\nObstruction \nRecognition\nLane \nRecognition\nVehicle \nStatus\nTraffic \nGraph \nGeneration\nSignal \nElement \nRelation\nSign-Sign \nRelation\nSign-Lane \nRelation\nLight-Lane  \nRelation\nLane \nElement \nRelation\nLane Speed \nRelation\nLane Change \nRelation\nTarget \nAttribute \nComprehen\n-sion\nIntention \nJudgment\nVRU Cut-in\nVehicle \nCut-in\nVRU Cross\nLong-Short \nParking\nBehavior \nUnderstanding\nVehicle\nVRU\nEgo \nDecision \nPlanning\nEgo  Action  \nReasoning\nKey Object \nDetection\nDrive \nEfficiency\nRisk \nPrediction\nSpatio-\nTemporal \nReasoning\nMeta \nDecision-\nmaking\nLongitudinal\nLateral\nEgo \nTrajectory \nPlanning\nTrajectory\nVLADBench\nFigure 1. A sunburst chart of VLADBench categories. The pro-\nposed dataset spans 5 key domains, 11 secondary aspects and 29\ntertiary tasks, including about 2,000 static scenes and 3000 dy-\nnamic scenarios, comprising 12,000 close-form questions.\nrevolutionize how we interact with information and technol-\nogy. Their ability to seamlessly integrate visual and textual\ndata unlocks new possibilities across diverse applications,\nincluding visual content generation [2, 37, 42], medical im-\nage analysis [11, 51, 77], robotic control [29, 84], and au-\ntonomous driving (AD) [15, 16, 61, 64, 74].\nRecent VLM-based AD algorithms address the limita-\ntions of end-to-end AD approaches, including interpretabil-\nity and long-tail problem, which refers to the limited gener-\nalization to new scenarios, unexpected events, and diverse\ntraffic patterns [10, 63]. State-of-the-art models [49, 50, 52,\n61, 64, 74] demonstrate promising results in scene percep-\ntion, description, and decision-making with analysis in open\nform visual question answers (VQA) task. Most existing\narXiv:2503.21505v1  [cs.CL]  27 Mar 2025\n"
+      }
+    },
+    {
+      "title": "Gpt-4 technical report",
+      "authors": "Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.08774",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ah-\nmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida,\nJanko Altenschmidt, Sam Altman, Shyamal Anadkat, et al.\nGpt-4 technical report.\narXiv preprint arXiv:2303.08774,\n2023. 2"
+      },
+      "id": "p48-ref-1",
+      "role": "cited",
+      "label": "Gpt-4 technical report",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Openflamingo: An opensource framework for training large autoregressive visionlanguage models",
+      "authors": "Anas Awadalla, Irena Gao, Josh Gardner, Jack Hessel, Yusuf Hanafy, Wanrong Zhu, Kalyani Marathe, Yonatan Bitton, Samir Gadre, Shiori Sagawa, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2308.01390",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Anas Awadalla, Irena Gao, Josh Gardner, Jack Hessel, Yusuf\nHanafy, Wanrong Zhu, Kalyani Marathe, Yonatan Bitton,\nSamir Gadre, Shiori Sagawa, et al. Openflamingo: An open-\nsource framework for training large autoregressive vision-\nlanguage models. arXiv preprint arXiv:2308.01390, 2023.\n1, 5"
+      },
+      "id": "p48-ref-2",
+      "role": "cited",
+      "label": "Openflamingo",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Qwen-vl: A versatile vision-language model for understanding, localization, text reading, and beyond",
+      "authors": "Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan Tan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren Zhou",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2308.12966",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan\nTan, Peng Wang, Junyang Lin, Chang Zhou, and Jingren\nZhou. Qwen-vl: A versatile vision-language model for un-\nderstanding, localization, text reading, and beyond. arXiv\npreprint arXiv:2308.12966, 1(2):3, 2023. 6, 7"
+      },
+      "id": "p48-ref-3",
+      "role": "cited",
+      "label": "Qwen-vl",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p48-ref-4",
+      "role": "cited",
+      "group": "foundation",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin\nGe, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun\nTang, et al. Qwen2. 5-vl technical report. arXiv preprint\narXiv:2502.13923, 2025. 6, 7, 8"
+      },
+      "title": "Qwen2. 5-vl technical report",
+      "authors": "Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13923",
+      "label": "Qwen2. 5-vl technical report",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Meteor: An automatic metric for mt evaluation with improved correlation with human judgments",
+      "authors": "Satanjeev Banerjee and Alon Lavie",
+      "year": 2005,
+      "venue": "Proceedings of the acl workshop on intrinsic and extrinsic evaluation measures for machine translation and/or summarization",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Satanjeev Banerjee and Alon Lavie. Meteor: An automatic\nmetric for mt evaluation with improved correlation with hu-\nman judgments. In Proceedings of the acl workshop on in-\ntrinsic and extrinsic evaluation measures for machine trans-\nlation and/or summarization, pages 65–72, 2005. 3"
+      },
+      "id": "p48-ref-5",
+      "role": "cited",
+      "label": "Meteor",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora, Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Giancarlo Baldan, and Oscar Beijbom",
+      "year": 2020,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,\nVenice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-\nancarlo Baldan, and Oscar Beijbom.\nnuscenes: A multi-\nmodal dataset for autonomous driving.\nIn Conference on\nComputer Vision and Pattern Recognition, 2020. 3, 8, 1"
+      },
+      "id": "p48-ref-6",
+      "role": "cited",
+      "label": "nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Maplm: A real-world large-scale vision-language benchmark for map and traffic scene understanding",
+      "authors": "Xu Cao, Tong Zhou, Yunsheng Ma, Wenqian Ye, Can Cui, Kun Tang, Zhipeng Cao, Kaizhao Liang, Ziran Wang, James M Rehg, et al",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Xu Cao, Tong Zhou, Yunsheng Ma, Wenqian Ye, Can\nCui, Kun Tang, Zhipeng Cao, Kaizhao Liang, Ziran Wang,\nJames M Rehg, et al.\nMaplm: A real-world large-scale\nvision-language benchmark for map and traffic scene un-\nderstanding. In Proceedings of the IEEE/CVF Conference\non Computer Vision and Pattern Recognition, pages 21819–\n21830, 2024. 6, 1"
+      },
+      "id": "p48-ref-7",
+      "role": "cited",
+      "label": "Maplm",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Automated evaluation of large visionlanguage models on self-driving corner cases",
+      "authors": "Kai Chen, Yanze Li, Wenhua Zhang, Yanxin Liu, Pengxiang Li, Ruiyuan Gao, Lanqing Hong, Meng Tian, Xinhai Zhao, Zhenguo Li, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.10595",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Kai Chen, Yanze Li, Wenhua Zhang, Yanxin Liu, Pengxiang\nLi, Ruiyuan Gao, Lanqing Hong, Meng Tian, Xinhai Zhao,\nZhenguo Li, et al.\nAutomated evaluation of large vision-\nlanguage models on self-driving corner cases. arXiv preprint\narXiv:2404.10595, 2024. 1"
+      },
+      "id": "p48-ref-8",
+      "role": "cited",
+      "label": "Automated evaluation of large visionlanguage models on self-driving corner cases",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sharegpt4v: Improving large multi-modal models with better captions",
+      "authors": "Lin Chen, Jisong Li, Xiaoyi Dong, Pan Zhang, Conghui He, Jiaqi Wang, Feng Zhao, and Dahua Lin",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.12793",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Lin Chen, Jisong Li, Xiaoyi Dong, Pan Zhang, Conghui\nHe, Jiaqi Wang, Feng Zhao, and Dahua Lin. Sharegpt4v:\nImproving large multi-modal models with better captions.\narXiv preprint arXiv:2311.12793, 2023. 2"
+      },
+      "id": "p48-ref-9",
+      "role": "cited",
+      "label": "Sharegpt4v",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "End-to-end autonomous driving: Challenges and frontiers",
+      "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, and Hongyang Li",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, An-\ndreas Geiger, and Hongyang Li.\nEnd-to-end autonomous\ndriving: Challenges and frontiers. IEEE Transactions on Pat-\ntern Analysis and Machine Intelligence, 2024. 1, 3"
+      },
+      "id": "p48-ref-10",
+      "role": "cited",
+      "label": "End-to-end autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Generative text-guided 3d visionlanguage pretraining for unified medical image segmentation",
+      "authors": "Yinda Chen, Che Liu, Wei Huang, Sibo Cheng, Rossella Arcucci, and Zhiwei Xiong",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2306.04811",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Yinda Chen, Che Liu, Wei Huang, Sibo Cheng, Rossella Ar-\ncucci, and Zhiwei Xiong. Generative text-guided 3d vision-\nlanguage pretraining for unified medical image segmenta-\ntion. arXiv preprint arXiv:2306.04811, 2023. 1"
+      },
+      "id": "p48-ref-11",
+      "role": "cited",
+      "label": "Generative text-guided 3d visionlanguage pretraining for unified medical image s",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Asynchronous large language model enhanced planner for autonomous driving",
+      "authors": "Yuan Chen, Zi-han Ding, Ziqin Wang, Yan Wang, Lijun Zhang, and Si Liu",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision. Springer",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Yuan Chen, Zi-han Ding, Ziqin Wang, Yan Wang, Lijun\nZhang, and Si Liu. Asynchronous large language model en-\nhanced planner for autonomous driving. In European Con-\nference on Computer Vision. Springer, 2024. 3"
+      },
+      "id": "p48-ref-12",
+      "role": "cited",
+      "label": "Asynchronous large language model enhanced planner for autonomous driving",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Internvl: Scaling up vision foundation models and aligning for generic visual-linguistic tasks",
+      "authors": "Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen, Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu, Lewei Lu, et al",
+      "year": 2024,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen,\nSen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu,\nLewei Lu, et al. Internvl: Scaling up vision foundation mod-\nels and aligning for generic visual-linguistic tasks. In Con-\nference on Computer Vision and Pattern Recognition, 2024.\n2, 6, 7, 1"
+      },
+      "id": "p48-ref-13",
+      "role": "cited",
+      "label": "Internvl",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Instructblip: Towards generalpurpose vision-language models with instruction tuning",
+      "authors": "Wenliang Dai, Junnan Li, Dongxu Li, Anthony Meng Huat Tiong, Junqi Zhao, Weisheng Wang, Boyang Li, Pascale Fung, and Steven Hoi",
+      "year": 2023,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Wenliang Dai, Junnan Li, Dongxu Li, Anthony Meng Huat\nTiong, Junqi Zhao, Weisheng Wang, Boyang Li, Pascale\nFung, and Steven Hoi.\nInstructblip:\nTowards general-\npurpose vision-language models with instruction tuning,\n2023. 2"
+      },
+      "id": "p48-ref-14",
+      "role": "cited",
+      "label": "Instructblip",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Hilm-d: Towards high-resolution understanding in multimodal large language models for autonomous driving",
+      "authors": "Xinpeng Ding, Jianhua Han, Hang Xu, Wei Zhang, and Xiaomeng Li",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.05186",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Xinpeng Ding, Jianhua Han, Hang Xu, Wei Zhang, and Xi-\naomeng Li. Hilm-d: Towards high-resolution understanding\nin multimodal large language models for autonomous driv-\ning. arXiv preprint arXiv:2309.05186, 2023. 1"
+      },
+      "id": "p48-ref-15",
+      "role": "cited",
+      "label": "Hilm-d",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Holistic autonomous driving understanding by bird’s-eye-view injected multi-modal large models",
+      "authors": "Xinpeng Ding, Jianhua Han, Hang Xu, Xiaodan Liang, Wei Zhang, and Xiaomeng Li",
+      "year": 2024,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Xinpeng Ding, Jianhua Han, Hang Xu, Xiaodan Liang, Wei\nZhang, and Xiaomeng Li. Holistic autonomous driving un-\nderstanding by bird’s-eye-view injected multi-modal large\nmodels.\nIn Conference on Computer Vision and Pattern\nRecognition, pages 13668–13677, 2024. 1, 3"
+      },
+      "id": "p48-ref-16",
+      "role": "cited",
+      "label": "Holistic autonomous driving understanding by bird’s-eye-view injected multi-moda",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Mme: A comprehensive evaluation benchmark for multimodal large language models",
+      "authors": "Chaoyou Fu, Peixian Chen, Yunhang Shen, Yulei Qin, Mengdan Zhang, Xu Lin, Jinrui Yang, Xiawu Zheng, Ke Li, Xing Sun, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2306.13394",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Chaoyou Fu, Peixian Chen, Yunhang Shen, Yulei Qin,\nMengdan Zhang, Xu Lin, Jinrui Yang, Xiawu Zheng, Ke Li,\nXing Sun, et al. Mme: A comprehensive evaluation bench-\nmark for multimodal large language models. arXiv preprint\narXiv:2306.13394, 2023. 3"
+      },
+      "id": "p48-ref-17",
+      "role": "cited",
+      "label": "Mme",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Video-mme: The first-ever comprehensive evaluation benchmark of multi-modal llms in video analysis",
+      "authors": "Chaoyou Fu, Yuhan Dai, Yondong Luo, Lei Li, Shuhuai Ren, Renrui Zhang, Zihan Wang, Chenyu Zhou, Yunhang Shen, Mengdan Zhang, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.21075",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Chaoyou Fu, Yuhan Dai, Yondong Luo, Lei Li, Shuhuai Ren,\nRenrui Zhang, Zihan Wang, Chenyu Zhou, Yunhang Shen,\nMengdan Zhang, et al. Video-mme: The first-ever compre-\nhensive evaluation benchmark of multi-modal llms in video\nanalysis. arXiv preprint arXiv:2405.21075, 2024. 3"
+      },
+      "id": "p48-ref-18",
+      "role": "cited",
+      "label": "Video-mme",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Visual traffic knowledge graph generation from scene images",
+      "authors": "Yunfei Guo, Fei Yin, Xiao-hui Li, Xudong Yan, Tao Xue, Shuqi Mei, and Cheng-Lin Liu",
+      "year": 2023,
+      "venue": "International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Yunfei Guo, Fei Yin, Xiao-hui Li, Xudong Yan, Tao Xue,\nShuqi Mei, and Cheng-Lin Liu.\nVisual traffic knowledge\ngraph generation from scene images. In International Con-\nference on Computer Vision, pages 21604–21613, 2023. 3,\n6, 1"
+      },
+      "id": "p48-ref-19",
+      "role": "cited",
+      "label": "Visual traffic knowledge graph generation from scene images",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Soda10m: A large-scale 2d self/semisupervised object detection dataset for autonomous driving",
+      "authors": "Jianhua Han, Xiwen Liang, Hang Xu, Kai Chen, Lanqing Hong, Jiageng Mao, Chaoqiang Ye, Wei Zhang, Zhenguo Li, Xiaodan Liang, et al",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.11118",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Jianhua Han, Xiwen Liang, Hang Xu, Kai Chen, Lanqing\nHong, Jiageng Mao, Chaoqiang Ye, Wei Zhang, Zhenguo Li,\nXiaodan Liang, et al. Soda10m: A large-scale 2d self/semi-\nsupervised object detection dataset for autonomous driving.\narXiv preprint arXiv:2106.11118, 2021. 3"
+      },
+      "id": "p48-ref-20",
+      "role": "cited",
+      "label": "Soda10m",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cogvlm2: Visual language models for image and video understanding",
+      "authors": "Wenyi Hong, Weihan Wang, Ming Ding, Wenmeng Yu, Qingsong Lv, Yan Wang, Yean Cheng, Shiyu Huang, Junhui Ji, Zhao Xue, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.16500",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Wenyi Hong, Weihan Wang, Ming Ding, Wenmeng Yu,\nQingsong Lv, Yan Wang, Yean Cheng, Shiyu Huang, Jun-\nhui Ji, Zhao Xue, et al. Cogvlm2: Visual language mod-\nels for image and video understanding.\narXiv preprint\narXiv:2408.16500, 2024. 5"
+      },
+      "id": "p48-ref-21",
+      "role": "cited",
+      "label": "Cogvlm2",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Detection of traffic signs in real-world images: The German Traffic Sign Detection Benchmark",
+      "authors": "Sebastian Houben, Johannes Stallkamp, Jan Salmen, Marc Schlipsing, and Christian Igel",
+      "year": 2013,
+      "venue": "International Joint Conference on Neural Networks",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Sebastian Houben, Johannes Stallkamp, Jan Salmen, Marc\nSchlipsing, and Christian Igel.\nDetection of traffic signs\nin real-world images: The German Traffic Sign Detection\nBenchmark.\nIn International Joint Conference on Neural\nNetworks, 2013. 3"
+      },
+      "id": "p48-ref-22",
+      "role": "cited",
+      "label": "Detection of traffic signs in real-world images",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning",
+      "authors": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, and Dacheng Tao",
+      "year": 2022,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[23] Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi\nYan, and Dacheng Tao. St-p3: End-to-end vision-based au-\ntonomous driving via spatial-temporal feature learning. In\nEuropean Conference on Computer Vision, 2022. 8"
+      },
+      "id": "p48-ref-23",
+      "role": "cited",
+      "label": "St-p3",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and Hongyang Li",
+      "year": 2023,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[24] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,\nXizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai\nWang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu\nQiao, and Hongyang Li. Planning-oriented autonomous driv-\ning. In Conference on Computer Vision and Pattern Recog-\nnition, 2023. 3"
+      },
+      "id": "p48-ref-24",
+      "role": "cited",
+      "label": "Planning-oriented autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, et al",
+      "year": 2023,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,\nXizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai\nWang, et al. Planning-oriented autonomous driving. In Con-\nference on Computer Vision and Pattern Recognition, 2023."
+      },
+      "id": "p48-ref-25",
+      "role": "cited",
+      "label": "Planning-oriented autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivemm: All-in-one large multimodal model for autonomous driving",
+      "authors": "Zhijian Huang, Chengjian Feng, Feng Yan, Baihui Xiao, Zequn Jie, Yujie Zhong, Xiaodan Liang, and Lin Ma",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2412.07689",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Zhijian Huang, Chengjian Feng, Feng Yan, Baihui Xiao, Ze-\nqun Jie, Yujie Zhong, Xiaodan Liang, and Lin Ma. Drivemm:\nAll-in-one large multimodal model for autonomous driving.\narXiv preprint arXiv:2412.07689, 2024. 2, 6, 7"
+      },
+      "id": "p48-ref-26",
+      "role": "cited",
+      "label": "Drivemm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2023,
+      "venue": "International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie\nChen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,\nand Xinggang Wang. Vad: Vectorized scene representation\nfor efficient autonomous driving. In International Confer-\nence on Computer Vision, 2023. 3"
+      },
+      "id": "p48-ref-27",
+      "role": "cited",
+      "label": "Vad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Senna: Bridging large vision-language models and end-to-end autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Bencheng Liao, Xingyu Zhang, Wei Yin, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2410.22313",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Bo Jiang, Shaoyu Chen, Bencheng Liao, Xingyu Zhang,\nWei Yin, Qian Zhang, Chang Huang, Wenyu Liu, and Xing-\ngang Wang. Senna: Bridging large vision-language mod-\nels and end-to-end autonomous driving.\narXiv preprint\narXiv:2410.22313, 2024. 6"
+      },
+      "id": "p48-ref-28",
+      "role": "cited",
+      "label": "Senna",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Language-driven representation learning for robotics",
+      "authors": "Siddharth Karamcheti, Suraj Nair, Annie S Chen, Thomas Kollar, Chelsea Finn, Dorsa Sadigh, and Percy Liang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2302.12766",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Siddharth Karamcheti, Suraj Nair, Annie S Chen, Thomas\nKollar, Chelsea Finn, Dorsa Sadigh, and Percy Liang.\nLanguage-driven representation learning for robotics. arXiv\npreprint arXiv:2302.12766, 2023. 1"
+      },
+      "id": "p48-ref-29",
+      "role": "cited",
+      "label": "Language-driven representation learning for robotics",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Textual explanations for self-driving vehicles",
+      "authors": "Jinkyu Kim, Anna Rohrbach, Trevor Darrell, John Canny, and Zeynep Akata",
+      "year": 2018,
+      "venue": "European conference on computer vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Jinkyu Kim, Anna Rohrbach, Trevor Darrell, John Canny,\nand Zeynep Akata. Textual explanations for self-driving ve-\nhicles. In European conference on computer vision, 2018."
+      },
+      "id": "p48-ref-30",
+      "role": "cited",
+      "label": "Textual explanations for self-driving vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Grounding human-to-vehicle advice for self-driving vehicles",
+      "authors": "Jinkyu Kim, Teruhisa Misu, Yi-Ting Chen, Ashish Tawari, and John Canny",
+      "year": 2019,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Jinkyu Kim, Teruhisa Misu, Yi-Ting Chen, Ashish Tawari,\nand John Canny.\nGrounding human-to-vehicle advice for\nself-driving vehicles. In Conference on Computer Vision and\nPattern Recognition, 2019. 3, 6, 1"
+      },
+      "id": "p48-ref-31",
+      "role": "cited",
+      "label": "Grounding human-to-vehicle advice for self-driving vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Joint attention in autonomous driving (jaad)",
+      "authors": "Iuliia Kotseruba, Amir Rasouli, and John K Tsotsos",
+      "year": 2016,
+      "venue": "arXiv preprint arXiv:1609.04741",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Iuliia Kotseruba, Amir Rasouli, and John K Tsotsos. Joint\nattention in autonomous driving (jaad).\narXiv preprint\narXiv:1609.04741, 2016. 3"
+      },
+      "id": "p48-ref-32",
+      "role": "cited",
+      "label": "Joint attention in autonomous driving (jaad)",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Seed-bench: Benchmarking multimodal large language models",
+      "authors": "Bohao Li, Yuying Ge, Yixiao Ge, Guangzhi Wang, Rui Wang, Ruimao Zhang, and Ying Shan",
+      "year": 2024,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Bohao Li, Yuying Ge, Yixiao Ge, Guangzhi Wang, Rui\nWang, Ruimao Zhang, and Ying Shan. Seed-bench: Bench-\nmarking multimodal large language models. In Conference\non Computer Vision and Pattern Recognition, 2024. 3"
+      },
+      "id": "p48-ref-33",
+      "role": "cited",
+      "label": "Seed-bench",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Llava-onevision: Easy visual task transfer",
+      "authors": "Bo Li, Yuanhan Zhang, Dong Guo, Renrui Zhang, Feng Li, Hao Zhang, Kaichen Zhang, Yanwei Li, Ziwei Liu, and Chunyuan Li",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.03326",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Bo Li, Yuanhan Zhang, Dong Guo, Renrui Zhang, Feng\nLi, Hao Zhang, Kaichen Zhang, Yanwei Li, Ziwei Liu, and\nChunyuan Li.\nLlava-onevision: Easy visual task transfer.\narXiv preprint arXiv:2408.03326, 2024. 6, 8"
+      },
+      "id": "p48-ref-34",
+      "role": "cited",
+      "label": "Llava-onevision",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "BLIP-2: bootstrapping language-image pre-training with frozen image encoders and large language models",
+      "authors": "Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi",
+      "year": 2023,
+      "venue": "ICML",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi.\nBLIP-2:\nbootstrapping language-image pre-training with\nfrozen image encoders and large language models. In ICML,\n2023. 2"
+      },
+      "id": "p48-ref-35",
+      "role": "cited",
+      "label": "BLIP-2",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Coda: A real-world road corner case dataset for object detection in autonomous driving",
+      "authors": "Kaican Li, Kai Chen, Haoyu Wang, Lanqing Hong, Chaoqiang Ye, Jianhua Han, Yukuai Chen, Wei Zhang, Chunjing Xu, Dit-Yan Yeung, et al",
+      "year": 2022,
+      "venue": "European Conference on Computer Vision. Springer",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Kaican Li, Kai Chen, Haoyu Wang, Lanqing Hong, Chao-\nqiang Ye, Jianhua Han, Yukuai Chen, Wei Zhang, Chunjing\nXu, Dit-Yan Yeung, et al. Coda: A real-world road corner\ncase dataset for object detection in autonomous driving. In\nEuropean Conference on Computer Vision. Springer, 2022.\n3, 6"
+      },
+      "id": "p48-ref-36",
+      "role": "cited",
+      "label": "Coda",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Videochat: Chat-centric video understanding",
+      "authors": "KunChang Li, Yinan He, Yi Wang, Yizhuo Li, Wenhai Wang, Ping Luo, Yali Wang, Limin Wang, and Yu Qiao",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2305.06355",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] KunChang Li, Yinan He, Yi Wang, Yizhuo Li, Wenhai\nWang, Ping Luo, Yali Wang, Limin Wang, and Yu Qiao.\nVideochat: Chat-centric video understanding. arXiv preprint\narXiv:2305.06355, 2023. 1"
+      },
+      "id": "p48-ref-37",
+      "role": "cited",
+      "label": "Videochat",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Automated evaluation of large visionlanguage models on self-driving corner cases",
+      "authors": "Yanze Li, Wenhua Zhang, Kai Chen, Yanxin Liu, Pengxiang Li, Ruiyuan Gao, Lanqing Hong, Meng Tian, Xinhai Zhao, Zhenguo Li, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.10595",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Yanze Li, Wenhua Zhang, Kai Chen, Yanxin Liu, Pengxiang\nLi, Ruiyuan Gao, Lanqing Hong, Meng Tian, Xinhai Zhao,\nZhenguo Li, et al.\nAutomated evaluation of large vision-\nlanguage models on self-driving corner cases. arXiv preprint\narXiv:2404.10595, 2024. 3"
+      },
+      "id": "p48-ref-38",
+      "role": "cited",
+      "label": "Automated evaluation of large visionlanguage models on self-driving corner cases",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Is ego status all you need for openloop end-to-end autonomous driving?",
+      "authors": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M Alvarez",
+      "year": 2024,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong\nLu, and Jose M Alvarez. Is ego status all you need for open-\nloop end-to-end autonomous driving?\nIn Conference on\nComputer Vision and Pattern Recognition, 2024. 3"
+      },
+      "id": "p48-ref-39",
+      "role": "cited",
+      "label": "Is ego status all you need for openloop end-to-end autonomous driving?",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Rouge: A package for automatic evaluation of summaries",
+      "authors": "Chin-Yew Lin",
+      "year": 2004,
+      "venue": "Text summarization branches out",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Chin-Yew Lin. Rouge: A package for automatic evaluation\nof summaries. In Text summarization branches out, pages\n74–81, 2004. 3"
+      },
+      "id": "p48-ref-40",
+      "role": "cited",
+      "label": "Rouge",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vila: On pre-training for visual language models",
+      "authors": "Ji Lin, Hongxu Yin, Wei Ping, Pavlo Molchanov, Mohammad Shoeybi, and Song Han",
+      "year": 2024,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Ji Lin, Hongxu Yin, Wei Ping, Pavlo Molchanov, Moham-\nmad Shoeybi, and Song Han. Vila: On pre-training for vi-\nsual language models. In Conference on Computer Vision\nand Pattern Recognition, pages 26689–26699, 2024. 2"
+      },
+      "id": "p48-ref-41",
+      "role": "cited",
+      "label": "Vila",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Visual instruction tuning",
+      "authors": "Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee",
+      "year": 2023,
+      "venue": "Advances in neural information processing systems, 36",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee.\nVisual instruction tuning. Advances in neural information\nprocessing systems, 36, 2023. 1, 2"
+      },
+      "id": "p48-ref-42",
+      "role": "cited",
+      "label": "Visual instruction tuning",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Llava-next: Improved reasoning, ocr, and world knowledge",
+      "authors": "Haotian Liu, Chunyuan Li, Yuheng Li, Bo Li, Yuanhan Zhang, Sheng Shen, and Yong Jae Lee",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Haotian Liu, Chunyuan Li, Yuheng Li, Bo Li, Yuanhan\nZhang, Sheng Shen, and Yong Jae Lee.\nLlava-next: Im-\nproved reasoning, ocr, and world knowledge, 2024. 2"
+      },
+      "id": "p48-ref-43",
+      "role": "cited",
+      "label": "Llava-next",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Mmbench: Is your multi-modal model an all-around player?",
+      "authors": "Yuan Liu, Haodong Duan, Yuanhan Zhang, Bo Li, Songyang Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He, Ziwei Liu, et al",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision. Springer",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[44] Yuan Liu, Haodong Duan, Yuanhan Zhang, Bo Li, Songyang\nZhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang, Conghui He,\nZiwei Liu, et al. Mmbench: Is your multi-modal model an\nall-around player?\nIn European Conference on Computer\nVision. Springer, 2024. 3"
+      },
+      "id": "p48-ref-44",
+      "role": "cited",
+      "label": "Mmbench",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Can lvlms obtain a driver’s license? a benchmark towards reliable agi for autonomous driving",
+      "authors": "Yuhang Lu, Yichen Yao, Jiadong Tu, Jiangnan Shao, Yuexin Ma, and Xinge Zhu",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.02914",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[45] Yuhang Lu, Yichen Yao, Jiadong Tu, Jiangnan Shao, Yuexin\nMa, and Xinge Zhu. Can lvlms obtain a driver’s license?\na benchmark towards reliable agi for autonomous driving.\narXiv preprint arXiv:2409.02914, 2024. 3, 6, 1"
+      },
+      "id": "p48-ref-45",
+      "role": "cited",
+      "label": "Can lvlms obtain a driver’s license? a benchmark towards reliable agi for autono",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Dolphins: Multimodal language model for driving",
+      "authors": "Yingzi Ma, Yulong Cao, Jiachen Sun, Marco Pavone, and Chaowei Xiao",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[46] Yingzi Ma, Yulong Cao, Jiachen Sun, Marco Pavone, and\nChaowei Xiao. Dolphins: Multimodal language model for\ndriving. In European Conference on Computer Vision, 2024.\n3, 6, 7, 1"
+      },
+      "id": "p48-ref-46",
+      "role": "cited",
+      "label": "Dolphins",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drama: Joint risk localization and captioning in driving",
+      "authors": "Srikanth Malla, Chiho Choi, Isht Dwivedi, Joon Hee Choi, and Jiachen Li",
+      "year": 2023,
+      "venue": "Winter Conference on Applications of Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[47] Srikanth Malla, Chiho Choi, Isht Dwivedi, Joon Hee Choi,\nand Jiachen Li. Drama: Joint risk localization and caption-\ning in driving. In Winter Conference on Applications of Com-\nputer Vision, 2023. 3, 6, 1"
+      },
+      "id": "p48-ref-47",
+      "role": "cited",
+      "label": "Drama",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "One million scenes for autonomous driving: Once dataset",
+      "authors": "Jiageng Mao, Minzhe Niu, Chenhan Jiang, Hanxue Liang, Jingheng Chen, Xiaodan Liang, Yamin Li, Chaoqiang Ye, Wei Zhang, Zhenguo Li, et al",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.11037",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[48] Jiageng Mao, Minzhe Niu, Chenhan Jiang, Hanxue Liang,\nJingheng Chen, Xiaodan Liang, Yamin Li, Chaoqiang Ye,\nWei Zhang, Zhenguo Li, et al.\nOne million scenes\nfor autonomous driving:\nOnce dataset.\narXiv preprint\narXiv:2106.11037, 2021. 3"
+      },
+      "id": "p48-ref-48",
+      "role": "cited",
+      "label": "One million scenes for autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gpt-driver: Learning to drive with gpt",
+      "authors": "Jiageng Mao, Yuxi Qian, Junjie Ye, Hang Zhao, and Yue Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.01415",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[49] Jiageng Mao, Yuxi Qian, Junjie Ye, Hang Zhao, and Yue\nWang. Gpt-driver: Learning to drive with gpt. arXiv preprint\narXiv:2310.01415, 2023. 1, 6"
+      },
+      "id": "p48-ref-49",
+      "role": "cited",
+      "label": "Gpt-driver",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lingoqa: Visual question answering for autonomous driving",
+      "authors": "Ana-Maria Marcu, Long Chen, Jan H¨unermann, Alice Karnsund, Benoit Hanotte, Prajwal Chidananda, Saurabh Nair, Vijay Badrinarayanan, Alex Kendall, Jamie Shotton, et al",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[50] Ana-Maria Marcu, Long Chen, Jan H¨unermann, Alice Karn-\nsund, Benoit Hanotte, Prajwal Chidananda, Saurabh Nair,\nVijay Badrinarayanan, Alex Kendall, Jamie Shotton, et al.\nLingoqa: Visual question answering for autonomous driv-\ning. In European Conference on Computer Vision, 2024. 1,\n3, 6"
+      },
+      "id": "p48-ref-50",
+      "role": "cited",
+      "label": "Lingoqa",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "id": "p48-ref-51",
+      "role": "cited",
+      "group": "method",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "[51] Michael Moor, Qian Huang, Shirley Wu, Michihiro Ya-\nsunaga, Yash Dalmia, Jure Leskovec, Cyril Zakka, Ed-\nuardo Pontes Reis, and Pranav Rajpurkar. Med-flamingo: a\nmultimodal medical few-shot learner. In Machine Learning\nfor Health (ML4H), pages 353–367. PMLR, 2023. 1"
+      },
+      "title": "Med-flamingo: a multimodal medical few-shot learner",
+      "authors": "Michael Moor, Qian Huang, Shirley Wu, Michihiro Yasunaga, Yash Dalmia, Jure Leskovec, Cyril Zakka, Eduardo Pontes Reis, and Pranav Rajpurkar",
+      "year": 2023,
+      "venue": "Machine Learning for Health (ML4H)",
+      "label": "Med-flamingo",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "Reason2drive: Towards interpretable and chain-based reasoning for autonomous driving",
+      "authors": "Ming Nie, Renyuan Peng, Chunwei Wang, Xinyue Cai, Jianhua Han, Hang Xu, and Li Zhang",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision. Springer",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[52] Ming Nie, Renyuan Peng, Chunwei Wang, Xinyue Cai,\nJianhua Han, Hang Xu, and Li Zhang.\nReason2drive:\nTowards interpretable and chain-based reasoning for au-\ntonomous driving.\nIn European Conference on Computer\nVision. Springer, 2024. 1, 3"
+      },
+      "id": "p48-ref-52",
+      "role": "cited",
+      "label": "Reason2drive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vlp: Vision language planning for autonomous driving",
+      "authors": "Chenbin Pan, Burhaneddin Yaman, Tommaso Nesti, Abhirup Mallik, Alessandro G Allievi, Senem Velipasalar, and Liu Ren",
+      "year": 2024,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[53] Chenbin Pan, Burhaneddin Yaman, Tommaso Nesti, Abhirup\nMallik, Alessandro G Allievi, Senem Velipasalar, and Liu\nRen. Vlp: Vision language planning for autonomous driving.\nIn Conference on Computer Vision and Pattern Recognition,\n2024. 3"
+      },
+      "id": "p48-ref-53",
+      "role": "cited",
+      "label": "Vlp",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Bleu: a method for automatic evaluation of machine translation",
+      "authors": "Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu",
+      "year": 2002,
+      "venue": "Proceedings of the 40th annual meeting of the Association for Computational Linguistics",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[54] Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing\nZhu. Bleu: a method for automatic evaluation of machine\ntranslation. In Proceedings of the 40th annual meeting of the\nAssociation for Computational Linguistics, 2002. 3"
+      },
+      "id": "p48-ref-54",
+      "role": "cited",
+      "label": "Bleu",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Idd-x: A multi-view dataset for ego-relative important object localization and explanation in dense and unstructured traffic",
+      "authors": "Chirag Parikh, Rohit Saluja, CV Jawahar, and Ravi Kiran Sarvadevabhatla",
+      "year": 2024,
+      "venue": "In",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[55] Chirag Parikh, Rohit Saluja, CV Jawahar, and Ravi Ki-\nran Sarvadevabhatla.\nIdd-x:\nA multi-view dataset for\nego-relative important object localization and explanation\nin dense and unstructured traffic.\nIn 2024 IEEE Inter-\nnational Conference on Robotics and Automation (ICRA),\npages 14815–14821. IEEE, 2024. 6, 1"
+      },
+      "id": "p48-ref-55",
+      "role": "cited",
+      "label": "Idd-x",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vlaad: Vision and language assistant for autonomous driving",
+      "authors": "SungYeon Park, MinJae Lee, JiHyuk Kang, Hahyeon Choi, Yoonah Park, Juhwan Cho, Adam Lee, and DongKyu Kim",
+      "year": 2024,
+      "venue": "Winter Conference on Applications of Computer Vision Workshop",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[56] SungYeon Park, MinJae Lee, JiHyuk Kang, Hahyeon Choi,\nYoonah Park, Juhwan Cho, Adam Lee, and DongKyu Kim.\nVlaad: Vision and language assistant for autonomous driv-\ning. In Winter Conference on Applications of Computer Vi-\nsion Workshop, pages 980–987, 2024. 3"
+      },
+      "id": "p48-ref-56",
+      "role": "cited",
+      "label": "Vlaad",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Nuscenes-qa: A multi-modal visual question answering benchmark for autonomous driving scenario",
+      "authors": "Tianwen Qian, Jingjing Chen, Linhai Zhuo, Yang Jiao, and Yu-Gang Jiang",
+      "year": 2024,
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[57] Tianwen Qian, Jingjing Chen, Linhai Zhuo, Yang Jiao, and\nYu-Gang Jiang. Nuscenes-qa: A multi-modal visual question\nanswering benchmark for autonomous driving scenario. In\nAAAI Conference on Artificial Intelligence, 2024. 3"
+      },
+      "id": "p48-ref-57",
+      "role": "cited",
+      "label": "Nuscenes-qa",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Pie: A large-scale dataset and models for pedestrian intention estimation and trajectory prediction",
+      "authors": "Amir Rasouli, Iuliia Kotseruba, Toni Kunic, and John K Tsotsos",
+      "year": 2019,
+      "venue": "International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[58] Amir Rasouli, Iuliia Kotseruba, Toni Kunic, and John K\nTsotsos. Pie: A large-scale dataset and models for pedes-\ntrian intention estimation and trajectory prediction. In Inter-\nnational Conference on Computer Vision, 2019. 3"
+      },
+      "id": "p48-ref-58",
+      "role": "cited",
+      "label": "Pie",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Rank2tell: A multimodal driving dataset for joint importance ranking and reasoning",
+      "authors": "Enna Sachdeva, Nakul Agarwal, Suhas Chundi, Sean Roelofs, Jiachen Li, Mykel Kochenderfer, Chiho Choi, and Behzad Dariush",
+      "year": 2024,
+      "venue": "Winter Conference on Applications of Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[59] Enna Sachdeva, Nakul Agarwal, Suhas Chundi, Sean\nRoelofs, Jiachen Li, Mykel Kochenderfer, Chiho Choi, and\nBehzad Dariush. Rank2tell: A multimodal driving dataset\nfor joint importance ranking and reasoning. In Winter Con-\nference on Applications of Computer Vision, 2024. 3"
+      },
+      "id": "p48-ref-59",
+      "role": "cited",
+      "label": "Rank2tell",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Lmdrive: Closed-loop end-to-end driving with large language models",
+      "authors": "Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song, Steven L Waslander, Yu Liu, and Hongsheng Li",
+      "year": 2024,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[60] Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song,\nSteven L Waslander, Yu Liu, and Hongsheng Li. Lmdrive:\nClosed-loop end-to-end driving with large language models.\nIn Conference on Computer Vision and Pattern Recognition,\n2024. 3"
+      },
+      "id": "p48-ref-60",
+      "role": "cited",
+      "label": "Lmdrive",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivelm: Driving with graph visual question answering",
+      "authors": "Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen, Hanxue Zhang, Chengen Xie, Ping Luo, Andreas Geiger, and Hongyang Li",
+      "year": 2024,
+      "venue": "European Conference on Computer Vision",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[61] Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen,\nHanxue Zhang, Chengen Xie, Ping Luo, Andreas Geiger,\nand Hongyang Li. Drivelm: Driving with graph visual ques-\ntion answering. In European Conference on Computer Vi-\nsion, 2024. 1, 3, 6, 7"
+      },
+      "id": "p48-ref-61",
+      "role": "cited",
+      "label": "Drivelm",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Gemini: a family of highly capable multimodal models",
+      "authors": "Gemini Team, Rohan Anil, Sebastian Borgeaud, JeanBaptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, Katie Millican, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.11805",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[62] Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-\nBaptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk,\nAndrew M Dai, Anja Hauth, Katie Millican, et al. Gemini: a\nfamily of highly capable multimodal models. arXiv preprint\narXiv:2312.11805, 2023. 6"
+      },
+      "id": "p48-ref-62",
+      "role": "cited",
+      "label": "Gemini",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Motion planning for autonomous driving: The state of the art and future perspectives",
+      "authors": "Siyu Teng, Xuemin Hu, Peng Deng, Bai Li, Yuchen Li, Yunfeng Ai, Dongsheng Yang, Lingxi Li, Zhe Xuanyuan, Fenghua Zhu, et al",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Vehicles, 8(6):3692–3711",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[63] Siyu Teng, Xuemin Hu, Peng Deng, Bai Li, Yuchen Li,\nYunfeng Ai, Dongsheng Yang, Lingxi Li, Zhe Xuanyuan,\nFenghua Zhu, et al. Motion planning for autonomous driv-\ning: The state of the art and future perspectives. IEEE Trans-\nactions on Intelligent Vehicles, 8(6):3692–3711, 2023. 1, 3"
+      },
+      "id": "p48-ref-63",
+      "role": "cited",
+      "label": "Motion planning for autonomous driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Drivevlm: The convergence of autonomous driving and large vision-language models",
+      "authors": "Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang, Zhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and Hang Zhao",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2402.12289",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[64] Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang,\nZhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and\nHang Zhao.\nDrivevlm: The convergence of autonomous\ndriving and large vision-language models.\narXiv preprint\narXiv:2402.12289, 2024. 1, 3"
+      },
+      "id": "p48-ref-64",
+      "role": "cited",
+      "label": "Drivevlm",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cambrian1: A fully open, vision-centric exploration of multimodal llms",
+      "authors": "Shengbang Tong, Ellis Brown, Penghao Wu, Sanghyun Woo, Manoj Middepogu, Sai Charitha Akula, Jihan Yang, Shusheng Yang, Adithya Iyer, Xichen Pan, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.16860",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[65] Shengbang Tong, Ellis Brown, Penghao Wu, Sanghyun\nWoo, Manoj Middepogu, Sai Charitha Akula, Jihan Yang,\nShusheng Yang, Adithya Iyer, Xichen Pan, et al. Cambrian-\n1: A fully open, vision-centric exploration of multimodal\nllms. arXiv preprint arXiv:2406.16860, 2024. 2"
+      },
+      "id": "p48-ref-65",
+      "role": "cited",
+      "label": "Cambrian1",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Llama: Open and efficient foundation language models",
+      "authors": "Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timoth´ee Lacroix, Baptiste Rozi`ere, Naman Goyal, Eric Hambro, Faisal Azhar, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2302.13971",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[66] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier\nMartinet, Marie-Anne Lachaux, Timoth´ee Lacroix, Baptiste\nRozi`ere, Naman Goyal, Eric Hambro, Faisal Azhar, et al.\nLlama:\nOpen and efficient foundation language models.\narXiv preprint arXiv:2302.13971, 2023. 2"
+      },
+      "id": "p48-ref-66",
+      "role": "cited",
+      "label": "Llama",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cider: Consensus-based image description evaluation",
+      "authors": "Ramakrishna Vedantam, C Lawrence Zitnick, and Devi Parikh",
+      "year": 2015,
+      "venue": "Conference on Computer Vision and Pattern Recognition",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[67] Ramakrishna Vedantam, C Lawrence Zitnick, and Devi\nParikh. Cider: Consensus-based image description evalua-\ntion. In Conference on Computer Vision and Pattern Recog-\nnition, 2015. 3"
+      },
+      "id": "p48-ref-67",
+      "role": "cited",
+      "label": "Cider",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Openlane-v2: A topology reasoning benchmark for unified 3d hd mapping",
+      "authors": "Huijie Wang, Tianyu Li, Yang Li, Li Chen, Chonghao Sima, Zhenbo Liu, Bangjun Wang, Peijin Jia, Yuting Wang, Shengyin Jiang, et al",
+      "year": 2023,
+      "venue": "Advances in Neural Information Processing Systems, 36:18873–18884",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[68] Huijie Wang, Tianyu Li, Yang Li, Li Chen, Chonghao\nSima, Zhenbo Liu, Bangjun Wang, Peijin Jia, Yuting Wang,\nShengyin Jiang, et al. Openlane-v2: A topology reasoning\nbenchmark for unified 3d hd mapping. Advances in Neural\nInformation Processing Systems, 36:18873–18884, 2023. 6,"
+      },
+      "id": "p48-ref-68",
+      "role": "cited",
+      "label": "Openlane-v2",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution",
+      "authors": "Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.12191",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[69] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan,\nJinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin\nGe, et al. Qwen2-vl: Enhancing vision-language model’s\nperception of the world at any resolution.\narXiv preprint\narXiv:2409.12191, 2024. 2, 6, 8"
+      },
+      "id": "p48-ref-69",
+      "role": "cited",
+      "label": "Qwen2-vl",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Omnidrive: A holistic llm-agent framework for autonomous driving with 3d perception, reasoning and planning",
+      "authors": "Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min Shi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Alvarez",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2405.01533",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[70] Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min\nShi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Alvarez.\nOmnidrive: A holistic llm-agent framework for autonomous\ndriving with 3d perception, reasoning and planning. arXiv\npreprint arXiv:2405.01533, 2024. 3"
+      },
+      "id": "p48-ref-70",
+      "role": "cited",
+      "label": "Omnidrive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Argoverse 2: Next generation datasets for self-driving perception and forecasting",
+      "authors": "Benjamin Wilson, William Qi, Tanmay Agarwal, John Lambert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Ratnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes, Deva Ramanan, Peter Carr, and James Hays",
+      "year": 2021,
+      "venue": "Neural Information Processing Systems Track on Datasets and Benchmarks",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[71] Benjamin Wilson, William Qi, Tanmay Agarwal, John Lam-\nbert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Rat-\nnesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes,\nDeva Ramanan, Peter Carr, and James Hays. Argoverse 2:\nNext generation datasets for self-driving perception and fore-\ncasting. In Neural Information Processing Systems Track on\nDatasets and Benchmarks, 2021. 3"
+      },
+      "id": "p48-ref-71",
+      "role": "cited",
+      "label": "Argoverse 2",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Vila-u: a unified foundation model integrating visual understanding and generation",
+      "authors": "Yecheng Wu, Zhuoyang Zhang, Junyu Chen, Haotian Tang, Dacheng Li, Yunhao Fang, Ligeng Zhu, Enze Xie, Hongxu Yin, Li Yi, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.04429",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[72] Yecheng Wu, Zhuoyang Zhang, Junyu Chen, Haotian Tang,\nDacheng Li, Yunhao Fang, Ligeng Zhu, Enze Xie, Hongxu\nYin, Li Yi, et al. Vila-u: a unified foundation model inte-\ngrating visual understanding and generation. arXiv preprint\narXiv:2409.04429, 2024. 5"
+      },
+      "id": "p48-ref-72",
+      "role": "cited",
+      "label": "Vila-u",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Are vlms ready for autonomous driving? an empirical study from the reliability, data, and metric perspectives",
+      "authors": "Shaoyuan Xie, Lingdong Kong, Yuhao Dong, Chonghao Sima, Wenwei Zhang, Qi Alfred Chen, Ziwei Liu, and Liang Pan",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2501.04003",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[73] Shaoyuan Xie, Lingdong Kong, Yuhao Dong, Chonghao\nSima, Wenwei Zhang, Qi Alfred Chen, Ziwei Liu, and Liang\nPan. Are vlms ready for autonomous driving? an empiri-\ncal study from the reliability, data, and metric perspectives.\narXiv preprint arXiv:2501.04003, 2025. 3"
+      },
+      "id": "p48-ref-73",
+      "role": "cited",
+      "label": "Are vlms ready for autonomous driving? an empirical study from the reliability, ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。",
+      "libraryId": "p64"
+    },
+    {
+      "title": "Drivegpt4: Interpretable end-to-end autonomous driving via large language model",
+      "authors": "Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo, Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao",
+      "year": 2024,
+      "venue": "IEEE Robotics and Automation Letters",
+      "source": {
+        "pages": [
+          11,
+          12
+        ],
+        "reference": "[74] Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo,\nKwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao.\nDrivegpt4: Interpretable end-to-end autonomous driving via\nlarge language model. IEEE Robotics and Automation Let-\nters, 2024. 1, 3, 6"
+      },
+      "id": "p48-ref-74",
+      "role": "cited",
+      "label": "Drivegpt4",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Longvila: Scaling long-context visual language models for long videos",
+      "authors": "Fuzhao Xue, Yukang Chen, Dacheng Li, Qinghao Hu, Ligeng Zhu, Xiuyu Li, Yunhao Fang, Haotian Tang, Shang Yang, Zhijian Liu, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.10188",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[75] Fuzhao Xue, Yukang Chen, Dacheng Li, Qinghao Hu,\nLigeng Zhu, Xiuyu Li, Yunhao Fang, Haotian Tang, Shang\nYang, Zhijian Liu, et al.\nLongvila: Scaling long-context\nvisual language models for long videos.\narXiv preprint\narXiv:2408.10188, 2024. 5"
+      },
+      "id": "p48-ref-75",
+      "role": "cited",
+      "label": "Longvila",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Minicpm-v: A gpt-4v level mllm on your phone",
+      "authors": "Yuan Yao, Tianyu Yu, Ao Zhang, Chongyi Wang, Junbo Cui, Hongji Zhu, Tianchi Cai, Haoyu Li, Weilin Zhao, Zhihui He, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.01800",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[76] Yuan Yao, Tianyu Yu, Ao Zhang, Chongyi Wang, Junbo Cui,\nHongji Zhu, Tianchi Cai, Haoyu Li, Weilin Zhao, Zhihui He,\net al. Minicpm-v: A gpt-4v level mllm on your phone. arXiv\npreprint arXiv:2408.01800, 2024. 6"
+      },
+      "id": "p48-ref-76",
+      "role": "cited",
+      "label": "Minicpm-v",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "mplug-docowl: Modularized multimodal large language model for document understanding",
+      "authors": "Jiabo Ye, Anwen Hu, Haiyang Xu, Qinghao Ye, Ming Yan, Yuhao Dan, Chenlin Zhao, Guohai Xu, Chenliang Li, Junfeng Tian, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.02499",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[77] Jiabo Ye, Anwen Hu, Haiyang Xu, Qinghao Ye, Ming Yan,\nYuhao Dan, Chenlin Zhao, Guohai Xu, Chenliang Li, Jun-\nfeng Tian, et al. mplug-docowl: Modularized multimodal\nlarge language model for document understanding.\narXiv\npreprint arXiv:2307.02499, 2023. 1"
+      },
+      "id": "p48-ref-77",
+      "role": "cited",
+      "label": "mplug-docowl",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Rethinking the open-loop evaluation of end-to-end autonomous driving in nuscenes",
+      "authors": "Jiang-Tian Zhai, Ze Feng, Jinhao Du, Yongqiang Mao, Jiang-Jiang Liu, Zichang Tan, Yifu Zhang, Xiaoqing Ye, and Jingdong Wang",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2305.10430",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[78] Jiang-Tian Zhai, Ze Feng, Jinhao Du, Yongqiang Mao,\nJiang-Jiang Liu, Zichang Tan, Yifu Zhang, Xiaoqing Ye,\nand Jingdong Wang. Rethinking the open-loop evaluation of\nend-to-end autonomous driving in nuscenes. arXiv preprint\narXiv:2305.10430, 2023. 3"
+      },
+      "id": "p48-ref-78",
+      "role": "cited",
+      "label": "Rethinking the open-loop evaluation of end-to-end autonomous driving in nuscenes",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Sigmoid loss for language image pre-training",
+      "authors": "Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and Lucas Beyer",
+      "year": 2023,
+      "venue": "International Conference on Computer Vision",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[79] Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and\nLucas Beyer. Sigmoid loss for language image pre-training.\nIn International Conference on Computer Vision, pages\n11975–11986, 2023. 8"
+      },
+      "id": "p48-ref-79",
+      "role": "cited",
+      "label": "Sigmoid loss for language image pre-training",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Internlmxcomposer: A vision-language large model for advanced text-image comprehension and composition",
+      "authors": "Pan Zhang, Xiaoyi Dong, Bin Wang, Yuhang Cao, Chao Xu, Linke Ouyang, Zhiyuan Zhao, Haodong Duan, Songyang Zhang, Shuangrui Ding, et al",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2309.15112",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[80] Pan Zhang,\nXiaoyi Dong,\nBin Wang,\nYuhang Cao,\nChao Xu, Linke Ouyang, Zhiyuan Zhao, Haodong Duan,\nSongyang Zhang,\nShuangrui Ding,\net al.\nInternlm-\nxcomposer: A vision-language large model for advanced\ntext-image comprehension and composition. arXiv preprint\narXiv:2309.15112, 2023. 2, 5"
+      },
+      "id": "p48-ref-80",
+      "role": "cited",
+      "label": "Internlmxcomposer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Llavanext: A strong zero-shot video understanding model",
+      "authors": "Yuanhan Zhang, Bo Li, haotian Liu, Yong jae Lee, Liangke Gui, Di Fu, Jiashi Feng, Ziwei Liu, and Chunyuan Li",
+      "year": 2024,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[81] Yuanhan Zhang, Bo Li, haotian Liu, Yong jae Lee, Liangke\nGui, Di Fu, Jiashi Feng, Ziwei Liu, and Chunyuan Li. Llava-\nnext: A strong zero-shot video understanding model. 2024.\n6, 7, 8"
+      },
+      "id": "p48-ref-81",
+      "role": "cited",
+      "label": "Llavanext",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Mme-realworld: Could your multimodal llm challenge high-resolution real-world scenarios that are difficult for humans?",
+      "authors": "Yi-Fan Zhang, Huanyu Zhang, Haochen Tian, Chaoyou Fu, Shuangqing Zhang, Junfei Wu, Feng Li, Kun Wang, Qingsong Wen, Zhang Zhang, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.13257",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[82] Yi-Fan Zhang, Huanyu Zhang, Haochen Tian, Chaoyou Fu,\nShuangqing Zhang, Junfei Wu, Feng Li, Kun Wang, Qing-\nsong Wen, Zhang Zhang, et al.\nMme-realworld: Could\nyour multimodal llm challenge high-resolution real-world\nscenarios that are difficult for humans?\narXiv preprint\narXiv:2408.13257, 2024. 3"
+      },
+      "id": "p48-ref-82",
+      "role": "cited",
+      "label": "Mme-realworld",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Minigpt-4: Enhancing vision-language understanding with advanced large language models",
+      "authors": "Deyao Zhu, Jun Chen, Xiaoqian Shen, Xiang Li, and Mohamed Elhoseiny",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2304.10592",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[83] Deyao Zhu, Jun Chen, Xiaoqian Shen, Xiang Li, and Mo-\nhamed Elhoseiny.\nMinigpt-4: Enhancing vision-language\nunderstanding with advanced large language models. arXiv\npreprint arXiv:2304.10592, 2023. 2"
+      },
+      "id": "p48-ref-83",
+      "role": "cited",
+      "label": "Minigpt-4",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Rt-2: Vision-language-action models transfer web knowledge to robotic control",
+      "authors": "Brianna Zitkovich, Tianhe Yu, Sichun Xu, Peng Xu, Ted Xiao, Fei Xia, Jialin Wu, Paul Wohlhart, Stefan Welker, Ayzaan Wahid, et al",
+      "year": 2023,
+      "venue": "Conference on Robot Learning",
+      "source": {
+        "pages": [
+          12,
+          13
+        ],
+        "reference": "[84] Brianna Zitkovich, Tianhe Yu, Sichun Xu, Peng Xu, Ted\nXiao, Fei Xia, Jialin Wu, Paul Wohlhart, Stefan Welker,\nAyzaan Wahid, et al. Rt-2: Vision-language-action models\ntransfer web knowledge to robotic control. In Conference on\nRobot Learning, pages 2165–2183. PMLR, 2023. 1\nFine-Grained Evaluation of Large\nVision-Language Models in Autonomous Driving"
+      },
+      "id": "p48-ref-84",
+      "role": "cited",
+      "label": "Rt-2",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 84,
+    "includedReferences": 84,
+    "noteZh": "参考文献区检测到84条，纳入84条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

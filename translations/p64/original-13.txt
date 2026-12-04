@@ -1,0 +1,167 @@
+A: In the current scene, the 
+important objects to 
+consider are:
+•
+Trucks, seen in front,
+front-left, front-right, and
+back-right images.
+•
+Buildings & fences, seen
+in front-left and front-
+right images.
+•
+Road signs, seen in the
+back-right image.
+•
+Pedestrian, visible in the
+front image.
+Brief Summary: 
+The predicted answer 
+provides a detailed list of 
+important objects in the 
+scene, aligning well with the 
+driving context and 
+demonstrating good 
+situational awareness. 
+However, it lacks any 
+prediction of future actions 
+or motions based on these 
+objects.
+Q: What are the important objects in the 
+current scene? Those objects will be 
+considered for the future reasoning and 
+driving decision making.
+Ground Truth: In this scene, there is a 
+black pickup truck to the back, a white 
+truck to the front right, a yellow truck to 
+the front, and a black SUV to the back of 
+the ego vehicle . . .
+LLaVA-NeXT
+GPT4-o
+Qwen2-VL
+DriveLM-Agent
+A: In the current scene, the 
+important objects are:
+•
+Trucks, including a large 
+white truck in the front 
+and a Ryder truck in the 
+back.
+•
+Buildings, on the left and 
+right sides of the road.
+•
+Trees, on the right side of 
+the road.
+•
+Road markings, the road 
+has clear lane markings 
+and a pedestrian crossing.
+A: In the current scene, the 
+important objects include:
+•
+The white semi-truck in 
+the center of the image.
+•
+The Ryder truck on the 
+right side of the image.
+•
+The white truck on the 
+left side of the image.
+•
+The fire hydrant on the 
+sidewalk.
+•
+The traffic signs and 
+signals, including the stop 
+sign and the traffic light.
+A: There is a white truck to 
+the front of the ego vehicle, a 
+white sedan to the back of 
+the ego vehicle, a white 
+sedan to the back of the ego 
+vehicle, and a red light to the 
+front of the ego vehicle. 
+1. Action Alignment:15
+2. Motion Precision: 0
+3. Driving Context 
+Appropriateness: 10
+4. Situational Aware: 10
+5. Concise & Clarity: 15
+6. Grammar: 10
+Total Score: 60/100
+1. Action Alignment:15
+2. Motion Precision: 0
+3. Driving Context 
+Appropriateness: 10
+4. Situational Aware: 10
+5. Concise & Clarity: 15
+6. Grammar: 10
+Total Score: 60/100
+Brief Summary: 
+The predicted answer 
+accurately identifies the 
+important objects in the 
+scene, such as trucks, 
+buildings, trees, and road 
+markings. However, it lacks 
+precision in matching the 
+correct objects and their 
+positions. The predicted 
+answer does not provide any 
+information on motion.
+1. Action Alignment:15
+2. Motion Precision: 0
+3. Driving Context 
+Appropriateness: 10
+4. Situational Aware: 10
+5. Concise & Clarity: 15
+6. Grammar: 8
+Total Score: 58/100
+1. Action Alignment:10
+2. Motion Precision: 0
+3. Driving Context 
+Appropriateness: 5
+4. Situational Aware: 5
+5. Concise & Clarity: 10
+6. Grammar: 10
+Total Score: 40/100
+Brief Summary: 
+The predicted answer 
+provides a detailed list of 
+important objects in the 
+scene. The motion precision 
+is missing entirely. The 
+driving context 
+appropriateness and 
+situational awareness are 
+decent, but there are some 
+inaccuracies.
+Brief Summary: 
+The predicted answer 
+accurately identified some 
+objects in the scene but 
+failed to match the correct 
+objects and their positions. 
+The motion precision was 
+completely off, and the 
+driving context 
+appropriateness and 
+situational awareness were 
+partially addressed.
+Figure 16. Examples of different VLM responses under the frame lost condition. We observe that GPT-4o [2] responses with visible
+objects while LLaVA-NeXT [44] and DriveLM [59] tend to hallucinate objects that cannot be seen from the provided images.
+dress questions across diverse domains, this result is both
+surprising and concerning, highlighting the limited general-
+izability of driving-specific VLMs when exposed to datasets
+or question formats that differ from their fine-tuning condi-
+tions. Regarding DriveLM [59], we further investigate how
+the model benefits from in-distribution fine-tuning in the
+following section. This analysis aims to elucidate the poten-
+tial advantages and limitations of fine-tuning on a specific
+language-annotated driving dataset.
+4.2.4. Metrics
+Language Metrics. The insights presented thus far rely pri-
+marily on accuracy and GPT-based scores. However, due
+to the prohibitive costs associated with large-scale evalua-
+13

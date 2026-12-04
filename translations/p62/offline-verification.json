@@ -1,0 +1,45 @@
+{
+  "paper_id": "p62",
+  "title": "CoLMDriver",
+  "translation_pages": 10,
+  "original_body_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "page_map": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8,
+    9
+  ],
+  "sha256": "e165b973a171200b7cecba881c234223fbc61e746e8731319fdfcf123ff24434",
+  "assets": {
+    "figures": 6,
+    "tables": 3,
+    "equations": 6,
+    "algorithms": 0
+  },
+  "offline_visual_checked": true,
+  "assets_visual_checked": true,
+  "original_pages_visual_checked": true,
+  "font_embedded": "UMing TrueType subfont 0",
+  "font_cmap_checked": true,
+  "pdfjs_checked": false,
+  "imported": false,
+  "verified": false,
+  "scope": "Original pages 1-8 complete body and page 9 conclusion continuation; references pages 9-10 and supplementary pages 11-15 excluded",
+  "note": "Clarifies DS points vs relative percent, IC SR tied maximum, 4 actual metrics despite source saying 5, Town05 extra V2V input, Actor-Critic contextual feedback not proven RL convergence."
+}

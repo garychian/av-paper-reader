@@ -1,0 +1,1007 @@
+{
+  "papers": 92,
+  "citations": 4431,
+  "errors": [],
+  "results": [
+    {
+      "paperId": "p128",
+      "citations": 48,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入48条可定位引用。抽取候选51条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 48
+      },
+      "pdfSha256": "5fb5e161bc72710bef359edabb99bad5f99b55714dddbf6d08130703dacd2b0f"
+    },
+    {
+      "paperId": "p130",
+      "citations": 83,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入83条可定位引用。抽取候选85条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 83
+      },
+      "pdfSha256": "35129e87321794e7bfdcf4ad34e6658fdda7d9bf8117988443ac8243060dcc64"
+    },
+    {
+      "paperId": "p126",
+      "citations": 55,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入55条可定位引用。抽取候选56条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 55
+      },
+      "pdfSha256": "047ebabbce3437a5722302de5ac813c3e3fb664c276099f92d444f581ab579c8"
+    },
+    {
+      "paperId": "p131",
+      "citations": 50,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入50条可定位引用。抽取候选52条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 50
+      },
+      "pdfSha256": "9562cda11cb33473f6d152cc9460983c5192652ff3f5e09fddf9452ad47ee52f"
+    },
+    {
+      "paperId": "p129",
+      "citations": 38,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入38条可定位引用。抽取候选40条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 38
+      },
+      "pdfSha256": "3345d0a95c893adb1380bbf783c114ba457234b656bb8f82dde9823891439446"
+    },
+    {
+      "paperId": "p142",
+      "citations": 31,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入31条可定位引用。抽取候选35条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 31,
+        "totalReferences": 36
+      },
+      "pdfSha256": "11c6259d25f33b9487de8aed8411dbed3db620ee9e41c4d5e5e233e99c21ad0a"
+    },
+    {
+      "paperId": "p144",
+      "citations": 35,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入35条可定位引用。抽取候选37条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 35,
+        "totalReferences": 38
+      },
+      "pdfSha256": "e4e45e77302e470acecad1dafe505f3fc6cec0383a884bfefc2e8e5c8b333df9"
+    },
+    {
+      "paperId": "p145",
+      "citations": 36,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入36条可定位引用。抽取候选41条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 36,
+        "totalReferences": 42
+      },
+      "pdfSha256": "d02690a9943072481a96d8b0f3fc710152cfcf9635370a20fab0de0a99543b9d"
+    },
+    {
+      "paperId": "p143",
+      "citations": 25,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入25条可定位引用。抽取候选30条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 25,
+        "totalReferences": 30
+      },
+      "pdfSha256": "51f10bcec58d5eb2f6cdac9f4d3b858719773d5a647b94a9baa6d844cc8d1826"
+    },
+    {
+      "paperId": "p75",
+      "citations": 49,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入49条可定位引用。抽取候选51条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 49,
+        "totalReferences": 51
+      },
+      "pdfSha256": "ed762128344e8d61dd8cbe38d45e32028cd204b76627fa0104ed6214571c464b"
+    },
+    {
+      "paperId": "p69",
+      "citations": 64,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入64条可定位引用。抽取候选68条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 64,
+        "totalReferences": 68
+      },
+      "pdfSha256": "9557a3a40bf9e405ab76b290848ca4a8996cfdae894da854b51d1ff7bacc0fce"
+    },
+    {
+      "paperId": "p77",
+      "citations": 54,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入54条可定位引用。抽取候选54条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 54,
+        "totalReferences": 54
+      },
+      "pdfSha256": "95ba69c7484e70716ec274cf5eebdd7fa37f4ead17388f88b74d8f79bac5acdc"
+    },
+    {
+      "paperId": "p73",
+      "citations": 64,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入64条可定位引用。抽取候选64条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 64,
+        "totalReferences": 64
+      },
+      "pdfSha256": "486c53f5e96448fe66497acb911d290b2bea15dd0b3239969c32ed3e59a62a3c"
+    },
+    {
+      "paperId": "p112",
+      "citations": 50,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入50条可定位引用。抽取候选75条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 50,
+        "totalReferences": 75
+      },
+      "pdfSha256": "13190b39a57cb1d6795eb43671cd1f5af76e14bf2cea4bb8c0fea98e6986d437"
+    },
+    {
+      "paperId": "p81",
+      "citations": 42,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入42条可定位引用。抽取候选53条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 42,
+        "totalReferences": 53
+      },
+      "pdfSha256": "196c447c9a362a1fd6ced00858b32d542f6748c861ca1595ca3a7e67b0799ef7"
+    },
+    {
+      "paperId": "p154",
+      "citations": 25,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入25条可定位引用。抽取候选35条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 25,
+        "totalReferences": 441
+      },
+      "pdfSha256": "407d7ee83a09fa6e6095171832d33d3c8c537887f8cc7d879255ef390141362b"
+    },
+    {
+      "paperId": "p155",
+      "citations": 53,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入53条可定位引用。抽取候选67条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 53,
+        "totalReferences": 682
+      },
+      "pdfSha256": "a4dbd310494aa56cff934a597e5f2bd9b689a426f1d6f71b8c45752de0dfdd38"
+    },
+    {
+      "paperId": "p148",
+      "citations": 35,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入35条可定位引用。抽取候选36条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 35,
+        "totalReferences": 37
+      },
+      "pdfSha256": "2c54ba95746cddb7734cfe574dd5befab281f17b286fd0630c8e55d6bf21d501"
+    },
+    {
+      "paperId": "p11",
+      "citations": 50,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入50条可定位引用。抽取候选52条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 50,
+        "totalReferences": 91
+      },
+      "pdfSha256": "19283bf666c75385b999cc099047fb3f71dbe1b7a5d931a0dd03c743c80609fe"
+    },
+    {
+      "paperId": "p105",
+      "citations": 39,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入39条可定位引用。抽取候选46条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 39
+      },
+      "pdfSha256": "ecefc35a344f06349b20e63840d619dbbd1b9e0392e1fbb9f0202f3743ade810"
+    },
+    {
+      "paperId": "p119",
+      "citations": 40,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入40条可定位引用。抽取候选44条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 40,
+        "totalReferences": 44
+      },
+      "pdfSha256": "f3257de22a9e438c3e755237bef901dd0b889b0d58b4a76a1040e3faa8a6350c"
+    },
+    {
+      "paperId": "p137",
+      "citations": 50,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入50条可定位引用。抽取候选54条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 50,
+        "totalReferences": 56
+      },
+      "pdfSha256": "56fb8720cb37f567bbb1e87569fc8a2171e6edb2f7eeed3808a04be361de1889"
+    },
+    {
+      "paperId": "p99",
+      "citations": 39,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入39条可定位引用。抽取候选40条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 39,
+        "totalReferences": 40
+      },
+      "pdfSha256": "9280abbe7c6afe017daecae987c992f1bfaa6f31653915be46b93e74cb2d73e9"
+    },
+    {
+      "paperId": "p43",
+      "citations": 57,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入57条可定位引用。抽取候选58条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 57,
+        "totalReferences": 58
+      },
+      "pdfSha256": "e8934254b31c9c490abacbd71303ddbdf878db4928513b606d70dea319701f61"
+    },
+    {
+      "paperId": "p29",
+      "citations": 57,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入57条可定位引用。抽取候选61条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 57,
+        "totalReferences": 61
+      },
+      "pdfSha256": "cb7dcbf0e4eb1c8ce896a408421bdbf894523c1b9aed0bfc0436dda35d34a410"
+    },
+    {
+      "paperId": "p8",
+      "citations": 52,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入52条可定位引用。抽取候选59条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 52,
+        "totalReferences": 59
+      },
+      "pdfSha256": "99bd589b089f1c61ce9b74591b50212f3fef3f4bc9b91a23ac679bdef329e179"
+    },
+    {
+      "paperId": "p14",
+      "citations": 47,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入47条可定位引用。抽取候选49条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 47,
+        "totalReferences": 49
+      },
+      "pdfSha256": "a12badef94f4265f6365055aa60664ce818636259d06843e2acc418c1d40ae09"
+    },
+    {
+      "paperId": "p3",
+      "citations": 61,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入61条可定位引用。抽取候选71条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 61,
+        "totalReferences": 71
+      },
+      "pdfSha256": "ecab1f1e8efd4f921e9d861c4c4fb416b83ea663e5cad75b776d86fa6ba8ea2c"
+    },
+    {
+      "paperId": "p118",
+      "citations": 16,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入16条可定位引用。抽取候选17条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 16,
+        "totalReferences": 17
+      },
+      "pdfSha256": "12206aecc3ad4037e00ba645f9448bd2fc5ad2912ebbf7d47f4731f086e3c69e"
+    },
+    {
+      "paperId": "p5",
+      "citations": 27,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入27条可定位引用。抽取候选27条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 27,
+        "totalReferences": 27
+      },
+      "pdfSha256": "f520138c9e2e2be1f4afcc45d2c430e22fa8813747d7c250f05e8ba16150d216"
+    },
+    {
+      "paperId": "p19",
+      "citations": 64,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "已从本地PDF参考文献逐栏抽取并纳入64条可定位引用。抽取候选67条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+        "includedReferences": 64,
+        "totalReferences": 67
+      },
+      "pdfSha256": "ecb71bc68bc1d359eb8dc9aacb940c0f09d6bc25d67739ccac82d9af3b53d8cc"
+    },
+    {
+      "paperId": "p24",
+      "citations": 44,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入44/44条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 44,
+        "includedReferences": 44
+      },
+      "pdfSha256": "d6cedf2572b21a6d3e2e1679ec096edd0efd852ded19b2e2e1661af16db33d05"
+    },
+    {
+      "paperId": "p140",
+      "citations": 30,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入30/30条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 30,
+        "includedReferences": 30
+      },
+      "pdfSha256": "0c6b249abe42ba9774f2e549913d0f4e864894dc1e6f2cc79e7adefcd900c8f2"
+    },
+    {
+      "paperId": "p35",
+      "citations": 44,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入44/44条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 44,
+        "includedReferences": 44
+      },
+      "pdfSha256": "925fbb7ade8a82500d956a4f728c37f2e9f6dcc54d01d3a32c768bea468b63e3"
+    },
+    {
+      "paperId": "p27",
+      "citations": 63,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入63/63条。非编号文献的条目号为本地图谱顺序标识。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 63,
+        "includedReferences": 63
+      },
+      "pdfSha256": "c17cc560653d18dfcacd1e970a29d7217eace978c4ee5160c2f3db12ddc6e6e3"
+    },
+    {
+      "paperId": "p4",
+      "citations": 63,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入63/68条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+        "totalReferences": 68,
+        "includedReferences": 63
+      },
+      "pdfSha256": "ce581afcfa4dfa3439d2f3a6cdb6b43ce33b0fd5e7f759aae42b561154eadd2d"
+    },
+    {
+      "paperId": "p39",
+      "citations": 51,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入51/51条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 51,
+        "includedReferences": 51
+      },
+      "pdfSha256": "d259b188463213c5deea69a22bcbd9f4c1a1524c6142e6ae679c3df9f0b26ea9"
+    },
+    {
+      "paperId": "p149",
+      "citations": 16,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入16/16条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 16,
+        "includedReferences": 16
+      },
+      "pdfSha256": "ecf2971f410f9afd7d5e6d4284ef04f7b3058f0348b8216c7f7971adec3fd8d0"
+    },
+    {
+      "paperId": "p18",
+      "citations": 67,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入67/67条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 67,
+        "includedReferences": 67
+      },
+      "pdfSha256": "4335fb83423486fd63d423d4344cafcc700eee1c7fa1153ed2221d50fc022503"
+    },
+    {
+      "paperId": "p26",
+      "citations": 41,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入41/42条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+        "totalReferences": 42,
+        "includedReferences": 41
+      },
+      "pdfSha256": "12f600040bd2de10b6e132d2127b87c0b116ba635f6d4f5aaa1b460c2ad3a396"
+    },
+    {
+      "paperId": "p6",
+      "citations": 77,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入77/77条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 77,
+        "includedReferences": 77
+      },
+      "pdfSha256": "7c59e01ea715b913b18a6497accfcdf83e9f03ee594c43d5d6cfaaadf693ab54"
+    },
+    {
+      "paperId": "p147",
+      "citations": 40,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入40/40条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 40,
+        "includedReferences": 40
+      },
+      "pdfSha256": "68555a18fa0cc14bf02969ec90be1de5dc2487b7ce36e37977b88eba557e1dab"
+    },
+    {
+      "paperId": "p23",
+      "citations": 36,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入36/36条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 36,
+        "includedReferences": 36
+      },
+      "pdfSha256": "fad6061d2ca0c93deff204361b9d7e556e1109592cb2550d14c93cea0eeb43d7"
+    },
+    {
+      "paperId": "p139",
+      "citations": 55,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入55/55条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 55,
+        "includedReferences": 55
+      },
+      "pdfSha256": "ef6087878f6f64b16aa3a32aee0d75098fefeb872275d89ee3149721f515cb9f"
+    },
+    {
+      "paperId": "p0",
+      "citations": 34,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入34/34条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 34,
+        "includedReferences": 34
+      },
+      "pdfSha256": "76bfc196887daf8e185f41987a1a0738b896ff653dee90154fff4de06b86f881"
+    },
+    {
+      "paperId": "p7",
+      "citations": 20,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入20/21条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+        "totalReferences": 21,
+        "includedReferences": 20
+      },
+      "pdfSha256": "bf8b84dc93f27c0d6b9d108a3235a456e1e18085240546fb60a7358271d927f8"
+    },
+    {
+      "paperId": "p12",
+      "citations": 65,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入65/65条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 65,
+        "includedReferences": 65
+      },
+      "pdfSha256": "7b6b4339b462379e00fb18e44d0f335f8bea51deab69bd2e4381a2c0365f3869"
+    },
+    {
+      "paperId": "p9",
+      "citations": 37,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入37/38条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+        "totalReferences": 38,
+        "includedReferences": 37
+      },
+      "pdfSha256": "87b5886162281ee6711bd63e6ad471f55b5c80b0d11b44c0570fee2ac58f503a"
+    },
+    {
+      "paperId": "p25",
+      "citations": 48,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入48/48条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 48,
+        "includedReferences": 48
+      },
+      "pdfSha256": "a2cdf69d4531cdd011d45b7d2789e78ef49a15d37943bbd48de0c20579455c7c"
+    },
+    {
+      "paperId": "p40",
+      "citations": 72,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入72/72条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 72,
+        "includedReferences": 72
+      },
+      "pdfSha256": "164fa456ea822ddbb21de240e8e99288283710fcceffc88b54a9388fe0b2dc4a"
+    },
+    {
+      "paperId": "p138",
+      "citations": 45,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入45/48条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+        "totalReferences": 48,
+        "includedReferences": 45
+      },
+      "pdfSha256": "fd6b575b5df80d3f1c7eeb65238bd6dfc3ad86defbe39025354f25c4f0016d30"
+    },
+    {
+      "paperId": "p107",
+      "citations": 76,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入76/76条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 76,
+        "includedReferences": 76
+      },
+      "pdfSha256": "024cba56acc6c30bfbfd433bdad777c1e1e8f0166ad22cc99e88f2b54de4aeb2"
+    },
+    {
+      "paperId": "p1",
+      "citations": 37,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入37/37条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 37,
+        "includedReferences": 37
+      },
+      "pdfSha256": "974a04cee88883c0f3664c9cd974cd7f0365a3d055cdd80260f89bff2b0e8f03"
+    },
+    {
+      "paperId": "p20",
+      "citations": 41,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入41/41条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 41,
+        "includedReferences": 41
+      },
+      "pdfSha256": "420c4e232859435d00a087a7ba6f89d963fbd193c46dd1d12fd9b36517be1f70"
+    },
+    {
+      "paperId": "p10",
+      "citations": 52,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入52/52条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 52,
+        "includedReferences": 52
+      },
+      "pdfSha256": "30adc70f050a11d1cfe666c0df3825cf9c6aaec43751f17f76d77926d28dafbb"
+    },
+    {
+      "paperId": "p102",
+      "citations": 60,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入60/60条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 60,
+        "includedReferences": 60
+      },
+      "pdfSha256": "41a31f1dbf4fa66db4e111f29dbed78567a22b1dd26d0be57993ca7cabbf8e0d"
+    },
+    {
+      "paperId": "p2",
+      "citations": 37,
+      "coverage": {
+        "status": "partial",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入37/38条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+        "totalReferences": 38,
+        "includedReferences": 37
+      },
+      "pdfSha256": "180ef446cde6a0f99cf07eec4d03bc308861e4014befb31134df0215a7fe6a9e"
+    },
+    {
+      "paperId": "p45",
+      "citations": 47,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入47/47条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 47,
+        "includedReferences": 47
+      },
+      "pdfSha256": "ef50ba4477fa1e9486129da1465909f5a41bb89d82c10030b62a6ebf2cd220a9"
+    },
+    {
+      "paperId": "p16",
+      "citations": 60,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入60/60条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 60,
+        "includedReferences": 60
+      },
+      "pdfSha256": "264fb38e5b4fe5208a1b5c52fa2591df8f65eb31068669469c63cbd0c44f652c"
+    },
+    {
+      "paperId": "p141",
+      "citations": 24,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入24/24条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 24,
+        "includedReferences": 24
+      },
+      "pdfSha256": "2d2d8443009b340bdfc76e17b582cc35c83c29facc37bebd164c1124a828e820"
+    },
+    {
+      "paperId": "p110",
+      "citations": 48,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入48/48条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 48,
+        "includedReferences": 48
+      },
+      "pdfSha256": "89d4b769d1216f518eede48b6b751c9f3bc129f84fb1ba3529ef0036a1691790"
+    },
+    {
+      "paperId": "p124",
+      "citations": 62,
+      "coverage": {
+        "status": "complete",
+        "noteZh": "依据本地PDF实际参考文献整理，纳入62/62条。非编号文献的条目号为本地图谱顺序标识。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+        "totalReferences": 62,
+        "includedReferences": 62
+      },
+      "pdfSha256": "21e1c00142cef6f290b89295523e64f7c4b60248f9d4504f4f182a1287fa3ed0"
+    },
+    {
+      "paperId": "p121",
+      "citations": 53,
+      "evidence": "existing manually curated map"
+    },
+    {
+      "paperId": "p123",
+      "citations": 27,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 27,
+        "includedReferences": 27,
+        "noteZh": "参考文献区检测到27条，纳入27条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "4265e4de7fb8d5e9eab05929d3298f173758bf142297ea39bbcb68903c35f9ae"
+    },
+    {
+      "paperId": "p122",
+      "citations": 27,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 28,
+        "includedReferences": 27,
+        "noteZh": "参考文献区检测到28条，纳入27条，另1条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "1c9e4e350567fb3c4fd0eecd4d7e847bef2a7451952c929dee348f28ddbe54fd"
+    },
+    {
+      "paperId": "p120",
+      "citations": 47,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 47,
+        "includedReferences": 47,
+        "noteZh": "参考文献区检测到47条，纳入47条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "4b9bc2e22c19a0444052607434f5bca36d7da01fe43a405ca626c3c7d224aae7"
+    },
+    {
+      "paperId": "p127",
+      "citations": 38,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 38,
+        "includedReferences": 38,
+        "noteZh": "参考文献区检测到38条，纳入38条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "678b3cbaeea4a92b438476ef11e0a6bf43e96c560e25b7caa04a060302873fbc"
+    },
+    {
+      "paperId": "p136",
+      "citations": 42,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 42,
+        "includedReferences": 42,
+        "noteZh": "参考文献区检测到42条，纳入42条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "61cfdeef76b8fdf1149214395e67af4b7d9aaa33b1e60da5121ec0a279d2f51b"
+    },
+    {
+      "paperId": "p134",
+      "citations": 33,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 33,
+        "includedReferences": 33,
+        "noteZh": "参考文献区检测到33条，纳入33条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "483b8a624581a7b428d00696fc64e36ab67b6d890860d960baa59a7024f2b8af"
+    },
+    {
+      "paperId": "p132",
+      "citations": 55,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 55,
+        "includedReferences": 55,
+        "noteZh": "参考文献区检测到55条，纳入55条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "a22eec233b0a9e88dbf2ecac4aece9abd2bc466be36cba5c56e5d15b0d853b96"
+    },
+    {
+      "paperId": "p94",
+      "citations": 32,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 34,
+        "includedReferences": 32,
+        "noteZh": "参考文献区检测到34条，纳入32条，另2条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "00783fddbc8bde699e8567e5cd511f847a47aa36f35ca2b3499bcf1abbe0ff70"
+    },
+    {
+      "paperId": "p97",
+      "citations": 39,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 40,
+        "includedReferences": 39,
+        "noteZh": "参考文献区检测到40条，纳入39条，另1条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "690092fde58192b6ffa2a8d424c9294f754c19911533eafbe5b9a9dfc17265e8"
+    },
+    {
+      "paperId": "p91",
+      "citations": 43,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 43,
+        "includedReferences": 43,
+        "noteZh": "参考文献区检测到43条，纳入43条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "82611ae5682562a51fde2fd6950b1cb27f0f3117d0949a00a8403d6079bbc297"
+    },
+    {
+      "paperId": "p93",
+      "citations": 65,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 65,
+        "includedReferences": 65,
+        "noteZh": "参考文献区检测到65条，纳入65条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "62cef215f17bb8c4aefdf45a3cce993cb84d3962783dee92762695d97bf39b9b"
+    },
+    {
+      "paperId": "p96",
+      "citations": 24,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 24,
+        "includedReferences": 24,
+        "noteZh": "参考文献区检测到24条，纳入24条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "19e238d63fe57240a3104f25e0ea8160f496d86b0eff312e830db1602698c81d"
+    },
+    {
+      "paperId": "p92",
+      "citations": 45,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 45,
+        "includedReferences": 45,
+        "noteZh": "参考文献区检测到45条，纳入45条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "59b416639130739b685f1cc68c22c8298188e6d111d311ef8280efca4a0582b7"
+    },
+    {
+      "paperId": "p151",
+      "citations": 27,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 27,
+        "includedReferences": 27,
+        "noteZh": "参考文献区检测到27条，纳入27条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "f6c5ed1527948edbca9c3e384d6917dcd7d40a646b6bf69d17016eaa1ecc7724"
+    },
+    {
+      "paperId": "p152",
+      "citations": 55,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 55,
+        "includedReferences": 55,
+        "noteZh": "参考文献区检测到55条，纳入55条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "05108641165a8d92813045b256e934671dd1014c656aba27e2ad9667238b505d"
+    },
+    {
+      "paperId": "p150",
+      "citations": 44,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 44,
+        "includedReferences": 44,
+        "noteZh": "参考文献区检测到44条，纳入44条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "89df0f94ae4be52de0e40a3c3ee9371488deaee896cdefcc609af2cdf01f843b"
+    },
+    {
+      "paperId": "p153",
+      "citations": 29,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 29,
+        "includedReferences": 29,
+        "noteZh": "参考文献区检测到29条，纳入29条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "d79e3b9c7d924b5e49d40ddd10499622896942a7be62d3a5caf765d070980edf"
+    },
+    {
+      "paperId": "p57",
+      "citations": 53,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 53,
+        "includedReferences": 53,
+        "noteZh": "参考文献区检测到53条，纳入53条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "1a900c991ab2e81c8ba527d8ef0ca50130c8c295475dcf86c6196abea2c64e69"
+    },
+    {
+      "paperId": "p53",
+      "citations": 88,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 88,
+        "includedReferences": 88,
+        "noteZh": "参考文献区检测到88条，纳入88条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "e701b2c9ea797d69ddec0addf21a28fbcb01b518de974c3b67daff4e2f6a2f7f"
+    },
+    {
+      "paperId": "p50",
+      "citations": 66,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 66,
+        "includedReferences": 66,
+        "noteZh": "参考文献区检测到66条，纳入66条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "f396308e2850bebfe7f6eb71d1b2f562c4a0ee81a2ee1dff81cac2f4cfc6e707"
+    },
+    {
+      "paperId": "p52",
+      "citations": 49,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 49,
+        "includedReferences": 49,
+        "noteZh": "参考文献区检测到49条，纳入49条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "05c9f0a44d4d35409e8cc5613d6a70a204146f9efdb8161359623a224a23fddc"
+    },
+    {
+      "paperId": "p114",
+      "citations": 48,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 48,
+        "includedReferences": 48,
+        "noteZh": "参考文献区检测到48条，纳入48条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "5f142f3e95474631ca3bf42f3eec0dcbd82f9cc0f7dff43ca030e951fb843c08"
+    },
+    {
+      "paperId": "p58",
+      "citations": 49,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 49,
+        "includedReferences": 49,
+        "noteZh": "参考文献区检测到49条，纳入49条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "c0f74ceef1a8ac69423645a5384574fca6f8662a83031bb2daa9a90d94dfa6e9"
+    },
+    {
+      "paperId": "p49",
+      "citations": 60,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 60,
+        "includedReferences": 60,
+        "noteZh": "参考文献区检测到60条，纳入60条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "ab729ab846f599ead808fb7fa2ea7c2884ce33b0664a0edb53cb0a64507b826b"
+    },
+    {
+      "paperId": "p47",
+      "citations": 76,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 76,
+        "includedReferences": 76,
+        "noteZh": "参考文献区检测到76条，纳入76条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "bf60e01c6907234ad645812dc8391b117e15a57ee1a9ee14c050053dd05c2d9c"
+    },
+    {
+      "paperId": "p48",
+      "citations": 84,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 84,
+        "includedReferences": 84,
+        "noteZh": "参考文献区检测到84条，纳入84条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "c5cd704b2e06494c385b7f01a89a681c986686ba8cd531fc662b022c2e7d507d"
+    },
+    {
+      "paperId": "p55",
+      "citations": 81,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 81,
+        "includedReferences": 81,
+        "noteZh": "参考文献区检测到81条，纳入81条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "a19d6daa42f01474f3d31fcc97936c476052ba547fad787820272c54efd0d339"
+    },
+    {
+      "paperId": "p62",
+      "citations": 46,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 47,
+        "includedReferences": 46,
+        "noteZh": "参考文献区检测到47条，纳入46条，另1条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "7ac24e02bbdceed80ecc62d4a5e457383d92913105e951bf75e2e1152519f2ac"
+    },
+    {
+      "paperId": "p64",
+      "citations": 78,
+      "coverage": {
+        "status": "partial",
+        "totalReferences": 78,
+        "includedReferences": 78,
+        "noteZh": "参考文献区检测到78条，纳入78条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+      },
+      "pdfSha256": "8dfba3ab07106895c6aa1b50560bc1cbd9c9107e441d054f09794f0a65746c73"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "source": "data/local-documents/p12/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        230,
+        554,
+        430
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        117,
+        71,
+        495,
+        219
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 3,
+      "rect": [
+        317,
+        249,
+        554,
+        370
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 4,
+      "rect": [
+        58,
+        70,
+        295,
+        179
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 4,
+      "rect": [
+        350,
+        70,
+        521,
+        227
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 7,
+      "rect": [
+        336,
+        159,
+        531,
+        490
+      ]
+    },
+    {
+      "id": "figure7",
+      "page": 8,
+      "rect": [
+        81,
+        70,
+        271,
+        208
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        66,
+        70,
+        546,
+        206
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 5,
+      "rect": [
+        58,
+        255,
+        554,
+        390
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        123,
+        70,
+        490,
+        215
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 6,
+      "rect": [
+        119,
+        253,
+        465,
+        359
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 7,
+      "rect": [
+        72,
+        70,
+        541,
+        136
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        325,
+        70,
+        546,
+        135
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        94,
+        567,
+        295,
+        586
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        82,
+        590,
+        295,
+        609
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        90,
+        651,
+        295,
+        674
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 3,
+      "rect": [
+        115,
+        685,
+        295,
+        722
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 3,
+      "rect": [
+        369,
+        631,
+        554,
+        650
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        62,
+        264,
+        295,
+        333
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 4,
+      "rect": [
+        60,
+        430,
+        295,
+        474
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 4,
+      "rect": [
+        66,
+        530,
+        295,
+        559
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 4,
+      "rect": [
+        102,
+        558,
+        295,
+        577
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 4,
+      "rect": [
+        80,
+        619,
+        295,
+        680
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 4,
+      "rect": [
+        334,
+        386,
+        554,
+        406
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 4,
+      "rect": [
+        359,
+        578,
+        554,
+        617
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 5,
+      "rect": [
+        144,
+        601,
+        295,
+        623
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 5,
+      "rect": [
+        132,
+        688,
+        295,
+        722
+      ]
+    }
+  ],
+  "notes": [
+    "Mainbodypages1-8,Acknowledgements9beforeReferences;references9-11excluded.",
+    "Table3 SAC DS82.53/77.64 average80.085=CS80.09; IS86.27/80.28 must notswapcolumns.",
+    "Table2Town03DS70.60-58.92=11.68points,relative19.82%;IS72.61-60.02=12.59points,relative20.98%.",
+    "Table50redlightTD3/SAC,DDPG.01; notallvariantszero.",
+    "HardwareclaimtwoRTX4090Dtotal96GBnotexplained,retainasauthorstatement.",
+    "Page8saysCoRincreased60.26%,but9.36to3.72is60.26%decrease.",
+    "Page8colororderprosecontradictsFigure7legend;usefigurelegend."
+  ]
+}

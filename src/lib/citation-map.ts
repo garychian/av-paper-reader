@@ -27,6 +27,7 @@ export type CitationGraphNode = {
   libraryId?: string;
   groupId?: string;
   role: "center" | "cited";
+  source?: { pages: number[]; reference: string };
 };
 
 export type CitationGraphGroup = {
@@ -46,6 +47,7 @@ export type CitationGraphData = {
   groups: CitationGraphGroup[];
   nodes: CitationGraphNode[];
   edges: CitationGraphEdge[];
+  coverage?: { status: "complete" | "partial"; noteZh: string; totalReferences?: number; includedReferences: number };
 };
 
 export type PlacedCitationNode = CitationGraphNode & {
@@ -139,6 +141,7 @@ export function buildCitationGraph(raw: unknown, expectedPaperId?: string): Cita
       libraryId: optionalString(node.libraryId),
       groupId: role === "cited" ? groupId : undefined,
       role,
+      source: readSource(node.source),
     });
     if (!Number.isFinite(nodes[nodes.length - 1].year)) throw new Error(`引用图谱节点 ${id} 缺少年份`);
   }
@@ -163,7 +166,26 @@ export function buildCitationGraph(raw: unknown, expectedPaperId?: string): Cita
     .filter((node) => node.id !== center.id)
     .map((node) => ({ source: center.id, target: node.id }));
 
-  return { paperId, groups, nodes, edges };
+  const coverage = record(map.coverage);
+  return {
+    paperId, groups, nodes, edges,
+    coverage: coverage ? {
+      status: coverage.status === "complete" ? "complete" : "partial",
+      noteZh: requiredString(coverage.noteZh, "coverage.noteZh"),
+      totalReferences: typeof coverage.totalReferences === "number" ? coverage.totalReferences : undefined,
+      includedReferences: edges.length,
+    } : undefined,
+  };
+}
+
+function readSource(raw: unknown): CitationGraphNode["source"] {
+  if (raw === undefined) return undefined; // Existing, manually curated maps remain valid.
+  const source = record(raw);
+  if (!source || !Array.isArray(source.pages) || !source.pages.length ||
+      source.pages.some((page) => !Number.isInteger(page) || page < 1)) {
+    throw new Error("引用图谱来源页码格式不正确");
+  }
+  return { pages: [...new Set(source.pages as number[])], reference: requiredString(source.reference, "source.reference") };
 }
 
 /** Initial ring, grouped by citation role. The simulation moves nodes from here. */

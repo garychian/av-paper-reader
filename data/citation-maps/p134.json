@@ -1,0 +1,616 @@
+{
+  "paperId": "p134",
+  "title": "ReflexDiffusion: Reflection-Enhanced Trajectory Planning for High-lateral-acceleration Scenarios in Autonomous Driving",
+  "titleZh": "ReflexDiffusion：面向高横向加速度场景的反思增强轨迹规划",
+  "authors": "Xuemei Yao, Xiao Yang, Jianbin Sun, Liuwei Xie, Xuebin Shao, Xiyu Fang, Hang Su, Kewei Yang",
+  "venue": "AAAI 2026",
+  "absUrl": "https://arxiv.org/abs/2601.09377",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p134",
+      "role": "center",
+      "label": "ReflexDiffusion",
+      "title": "ReflexDiffusion: Reflection-Enhanced Trajectory Planning for High-lateral-acceleration Scenarios in Autonomous Driving",
+      "authors": "Xuemei Yao, Xiao Yang, Jianbin Sun, Liuwei Xie, Xuebin Shao, Xiyu Fang, Hang Su, Kewei Yang",
+      "year": 2026,
+      "venue": "AAAI 2026",
+      "libraryId": "p134",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "ReflexDiffusion: Reflection-Enhanced Trajectory Planning for\nHigh-lateral-acceleration Scenarios in Autonomous Driving\nXuemei Yao1, Xiao Yang2,3*, Jianbin Sun1*, Liuwei Xie2,3, Xuebin Shao4,\nXiyu Fang4, Hang Su2,3, Kewei Yang1\n1College of Systems Engineering, National University of Defense Technology\n2 Department of Computer Science and Technology, Institute for AI, BNRist Center, Tsinghua University\n3 Tsinghua-Bosch Joint ML Center\n4 CATARC Intelligent Technology\n{yaoxuemei2019,sunjianbin,kayyang27}@nudt.edu.cn, yangxiao19@tsinghua.org.cn, lxiear@outlook.com,\n{shaoxuebin,fangxiyu}@catarc.ac.cn, suhangss@tsinghua.edu.cn\nAbstract\nGenerating safe and reliable trajectories for autonomous ve-\nhicles in long-tail scenarios remains a significant challenge,\nparticularly for high-lateral-acceleration maneuvers such\nas sharp turns, which represent critical safety situations. Ex-\nisting trajectory planners exhibit systematic failures in these\nscenarios due to data imbalance. This results in insufficient\nmodelling of vehicle dynamics, road geometry, and environ-\nmental constraints in high-risk situations, leading to subop-\ntimal or unsafe trajectory prediction when vehicles operate\nnear their physical limits. In this paper, we introduce Re-\nflexDiffusion, a novel inference-stage framework that en-\nhances diffusion-based trajectory planners through reflec-\ntive adjustment. Our method introduces a gradient-based\nadjustment mechanism during the iterative denoising pro-\ncess: after each standard trajectory update, we compute the\ngradient between the conditional and unconditional noise\npredictions to explicitly amplify critical conditioning sig-\nnals, including road curvature and lateral vehicle dynam-\nics. This amplification enforces strict adherence to physi-\ncal constraints, particularly improving stability during high-\nlateral-acceleration maneuvers where precise vehicle-road in-\nteraction is paramount. Evaluated on the nuPlan Test14-hard\nbenchmark, ReflexDiffusion achieves a 14.1% improvement\nin driving score for high-lateral-acceleration scenarios over\nthe state-of-the-art (SOTA) methods. This demonstrates that\ninference-time trajectory optimization can effectively com-\npensate for training data sparsity by dynamically reinforcing\nsafety-critical constraints near handling limits. The frame-\nwork’s architecture-agnostic design enables direct deploy-\nment to existing diffusion-based planners, offering a practi-\ncal solution for improving autonomous vehicle safety in chal-\nlenging driving conditions.\nCode —\nhttps://github.com/Luminous2028/ReflexDiffusion.git\n1\nIntroduction\nSafe autonomous driving fundamentally depends on gener-\nating reliable trajectories in long-tail scenarios. High-lateral-\nacceleration maneuvers presenting a critical paradox: they\n*Corresponding authors\nCopyright © 2026, Association for the Advancement of Artificial\nIntelligence (www.aaai.org). All rights reserved.\nexhibit the highest accident risk yet receive the lowest rep-\nresentation in training data(Choudhari and Maji 2021; An-\ntonios, Konstantinos, and Basil 2023; Rafiei, Abdi Kor-\ndani, and Zarei 2024; Kota et al. 2025; Sun et al. 2025).\nWhile recent advances have focused on generating synthetic\nedge cases to augment training datasets(Tang et al. 2025;\nXu et al. 2025; Peng et al. 2025), a crucial gap remains\nin fully leveraging existing data to improve planning qual-\nity during inference. Current trajectory planning approaches\nfall into two categories: rule-based methods employ manu-\nally designed constraints(Dauner et al. 2023; Treiber, Hen-\nnecke, and Helbing 2000) but fail to adapt to novel scenar-\nios; learning-based approaches that utilize imitation(Cheng,\nChen, and Chen 2024; Cheng et al. 2024) or reinforcement\nlearning(Liu, Zhang, and Zhao 2022; Liu et al. 2023) strug-\ngle to capture the multi-modal nature of real-world driving,\noften resulting in suboptimal planning policies.\nDiffusion models have emerged as a promising solution\nfor trajectory planning. For instance, the Diffusion Plan-\nner (Zheng et al. 2025) jointly models agent dynamics, lane\ntopology, and navigation information using a transformer ar-\nchitecture. However, these approaches exhibit critical limi-\ntations in high-lateral-acceleration scenarios, where they\noften generate unsafe trajectories due to curvature-speed de-\ncoupling. Furthermore, they typically rely on carefully de-\nsigned classifier guidance functions. These functions must\nbe continuously differentiable while satisfying multiple\nconstraints-such as passenger comfort and collision avoid-\nance, significantly complicating deployment.\nThe field of large language models offers a compelling\nparadigm through iterative reflection mechanisms. In this\napproach, generate-evaluate-refine cycles dramatically en-\nhance output quality for high-stakes tasks that require com-\nplex constraint satisfaction (Ji et al. 2023; Shinn et al.\n2023; Madaan et al. 2023; Gou et al. 2024). This paradigm\nholds significant promise for high-lateral-acceleration tra-\njectory planning, where vehicles must operate near their\nphysical limits while maintaining strict adherence to cen-\ntripetal force constraints. Although reflection-based ap-\nproaches have shown success across numerous domains\n(Liu, Sferrazza, and Abbeel 2023; Bai et al. 2025), their\napplication to trajectory planning remains unexplored. This\narXiv:2601.09377v1  [cs.RO]  14 Jan 2026\n"
+      }
+    },
+    {
+      "title": "Vehicles lateral acceleration and speed profiles investigation at the entry area of interchange ramps as a criterion of geometric road design",
+      "authors": "Antonios, T. E.; Konstantinos, A.; and Basil, P",
+      "year": 2023,
+      "venue": "Transportation research procedia, 69: 13–20",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Antonios, T. E.; Konstantinos, A.; and Basil, P. 2023. Ve-\nhicles lateral acceleration and speed profiles investigation at\nthe entry area of interchange ramps as a criterion of geo-\nmetric road design. Transportation research procedia, 69:\n13–20."
+      },
+      "id": "p134-ref-1",
+      "role": "cited",
+      "label": "Vehicles lateral acceleration and speed profiles investigation at the entry area",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Zigzag Diffusion Sampling: Diffusion Models Can Self-Improve via Self-Reflection",
+      "authors": "Bai, L.; Shao, S.; Zhou, Z.; Qi, Z.; Xu, Z.; Xiong, H.; and Xie, Z",
+      "year": 2025,
+      "venue": "ICLR",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Bai, L.; Shao, S.; Zhou, Z.; Qi, Z.; Xu, Z.; Xiong, H.; and\nXie, Z. 2025. Zigzag Diffusion Sampling: Diffusion Models\nCan Self-Improve via Self-Reflection. In ICLR."
+      },
+      "id": "p134-ref-2",
+      "role": "cited",
+      "label": "Zigzag Diffusion Sampling",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Modeland Acceleration-based Pursuit Controller for HighPerformance Autonomous Racing",
+      "authors": "Becker, J.; Imholz, N.; Schwarzenbach, L.; Ghignone, E.; Baumann, N.; and Magno, M",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2209.04346",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Becker, J.; Imholz, N.; Schwarzenbach, L.; Ghignone,\nE.; Baumann, N.; and Magno, M. 2023.\nModel-\nand\nAcceleration-based\nPursuit\nController\nfor\nHigh-\nPerformance Autonomous Racing. ArXiv:2209.04346."
+      },
+      "id": "p134-ref-3",
+      "role": "cited",
+      "label": "Modeland Acceleration-based Pursuit Controller for HighPerformance Autonomous Ra",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "PLUTO: Pushing the Limit of Imitation Learning-based Planning for Autonomous Driving",
+      "authors": "Cheng, J.; Chen, Y.; and Chen, Q",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.14327",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Cheng, J.; Chen, Y.; and Chen, Q. 2024. PLUTO: Push-\ning the Limit of Imitation Learning-based Planning for Au-\ntonomous Driving. ArXiv:2404.14327."
+      },
+      "id": "p134-ref-4",
+      "role": "cited",
+      "label": "PLUTO",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Rethinking Imitation-based Planners for Autonomous Driving",
+      "authors": "Cheng, J.; Chen, Y.; Mei, X.; Yang, B.; Li, B.; and Liu, M",
+      "year": 2024,
+      "venue": "ICRA",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Cheng, J.; Chen, Y.; Mei, X.; Yang, B.; Li, B.; and Liu, M.\n2024. Rethinking Imitation-based Planners for Autonomous\nDriving. In ICRA."
+      },
+      "id": "p134-ref-5",
+      "role": "cited",
+      "label": "Rethinking Imitation-based Planners for Autonomous Driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Risk Assessment of Horizontal Curves Based on Lateral Acceleration Index: A Driving Simulator-Based Study",
+      "authors": "Choudhari, T.; and Maji, A",
+      "year": 2021,
+      "venue": "Transportation in Developing Economies",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Choudhari, T.; and Maji, A. 2021. Risk Assessment of Hori-\nzontal Curves Based on Lateral Acceleration Index: A Driv-\ning Simulator-Based Study. Transportation in Developing\nEconomies."
+      },
+      "id": "p134-ref-6",
+      "role": "cited",
+      "label": "Risk Assessment of Horizontal Curves Based on Lateral Acceleration Index",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Parting with Misconceptions about Learning-based Vehicle Motion Planning",
+      "authors": "Dauner, D.; Hallgarten, M.; Geiger, A.; and Chitta, K",
+      "year": 2023,
+      "venue": "CoRL",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Dauner, D.; Hallgarten, M.; Geiger, A.; and Chitta, K. 2023.\nParting with Misconceptions about Learning-based Vehicle\nMotion Planning. In CoRL."
+      },
+      "id": "p134-ref-7",
+      "role": "cited",
+      "label": "Parting with Misconceptions about Learning-based Vehicle Motion Planning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "SAHDrive: A Scenario-Aware Hybrid Planner for Closed-Loop Vehicle Trajectory Generation",
+      "authors": "Fan, Y.; Cui, Z.; Li, Z.; Ren, Y.; and Yu, H",
+      "year": 2025,
+      "venue": "ICML",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Fan, Y.; Cui, Z.; Li, Z.; Ren, Y.; and Yu, H. 2025. SAH-\nDrive: A Scenario-Aware Hybrid Planner for Closed-Loop\nVehicle Trajectory Generation. In ICML."
+      },
+      "id": "p134-ref-8",
+      "role": "cited",
+      "label": "SAHDrive",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
+      "authors": "Gou, Z.; Shao, Z.; Gong, Y.; Shen, Y.; Yang, Y.; Duan, N.; and Chen, W",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2305.11738",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Gou, Z.; Shao, Z.; Gong, Y.; Shen, Y.; Yang, Y.; Duan,\nN.; and Chen, W. 2024.\nCRITIC: Large Language\nModels Can Self-Correct with Tool-Interactive Critiquing.\nArXiv:2305.11738."
+      },
+      "id": "p134-ref-9",
+      "role": "cited",
+      "label": "CRITIC",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Can Vehicle Motion Planning Generalize to Realistic Long-tail Scenarios?",
+      "authors": "Hallgarten, M.; Zapata, J.; Stoll, M.; Renz, K.; and Zell, A",
+      "year": 2024,
+      "venue": "IROS",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Hallgarten, M.; Zapata, J.; Stoll, M.; Renz, K.; and Zell, A.\n2024. Can Vehicle Motion Planning Generalize to Realistic\nLong-tail Scenarios? In IROS."
+      },
+      "id": "p134-ref-10",
+      "role": "cited",
+      "label": "Can Vehicle Motion Planning Generalize to Realistic Long-tail Scenarios?",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Classifier-Free Diffusion Guidance",
+      "authors": "Ho, J.; and Salimans, T",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2207.12598",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Ho, J.; and Salimans, T. 2022.\nClassifier-Free Diffusion\nGuidance. ArXiv:2207.12598."
+      },
+      "id": "p134-ref-11",
+      "role": "cited",
+      "label": "Classifier-Free Diffusion Guidance",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "GameFormer: Gametheoretic Modeling and Learning of Transformer-based Interactive Prediction and Planning for Autonomous Driving",
+      "authors": "Huang, Z.; Liu, H.; and Lv, C",
+      "year": 2023,
+      "venue": "ICCV",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Huang, Z.; Liu, H.; and Lv, C. 2023. GameFormer: Game-\ntheoretic Modeling and Learning of Transformer-based In-\nteractive Prediction and Planning for Autonomous Driving.\nIn ICCV."
+      },
+      "id": "p134-ref-12",
+      "role": "cited",
+      "label": "GameFormer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards Mitigating Hallucination in Large Language Models via Self-Reflection",
+      "authors": "Ji, Z.; Yu, T.; Xu, Y.; Lee, N.; Ishii, E.; and Fung, P",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.06271",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Ji, Z.; Yu, T.; Xu, Y.; Lee, N.; Ishii, E.; and Fung, P. 2023.\nTowards Mitigating Hallucination in Large Language Mod-\nels via Self-Reflection. ArXiv:2310.06271."
+      },
+      "id": "p134-ref-13",
+      "role": "cited",
+      "label": "Towards Mitigating Hallucination in Large Language Models via Self-Reflection",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Continuous Trajectory Generation Based on Two-Stage GAN",
+      "authors": "Jiang, W.; Zhao, W. X.; Wang, J.; and Jiang, J",
+      "year": 2023,
+      "venue": "AAAI",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Jiang, W.; Zhao, W. X.; Wang, J.; and Jiang, J. 2023. Contin-\nuous Trajectory Generation Based on Two-Stage GAN. In\nAAAI."
+      },
+      "id": "p134-ref-14",
+      "role": "cited",
+      "label": "Continuous Trajectory Generation Based on Two-Stage GAN",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards learning-based planning: The nuPlan benchmark for real-world autonomous driving",
+      "authors": "Karnchanachari, N.; Geromichalos, D.; Tan, K. S.; Li, N.; and Eriksen, C",
+      "year": 2024,
+      "venue": "ICRA",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Karnchanachari, N.; Geromichalos, D.; Tan, K. S.; Li, N.;\nand Eriksen, C. 2024. Towards learning-based planning: The\nnuPlan benchmark for real-world autonomous driving. In\nICRA."
+      },
+      "id": "p134-ref-15",
+      "role": "cited",
+      "label": "Towards learning-based planning",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Analyzing acceleration characteristics of rightturning vehicles at uncontrolled intersections: a study on longitudinal and lateral dynamics",
+      "authors": "Kota, R. B.; Mehar, A.; Shankar, K. V. R. R.; and Pallela, S. S",
+      "year": 2025,
+      "venue": "Innovative Infrastructure Solutions",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Kota, R. B.; Mehar, A.; Shankar, K. V. R. R.; and Pallela,\nS. S. 2025. Analyzing acceleration characteristics of right-\nturning vehicles at uncontrolled intersections: a study on\nlongitudinal and lateral dynamics. Innovative Infrastructure\nSolutions."
+      },
+      "id": "p134-ref-16",
+      "role": "cited",
+      "label": "Analyzing acceleration characteristics of rightturning vehicles at uncontrolled ",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Chain of Hindsight Aligns Language Models with Feedback",
+      "authors": "Liu, H.; Sferrazza, C.; and Abbeel, P",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2302.02676",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Liu, H.; Sferrazza, C.; and Abbeel, P. 2023.\nChain\nof Hindsight Aligns Language Models with Feedback.\nArXiv:2302.02676."
+      },
+      "id": "p134-ref-17",
+      "role": "cited",
+      "label": "Chain of Hindsight Aligns Language Models with Feedback",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "MTD-GPT: A Multi-Task Decision-Making GPT Model for Autonomous Driving at Unsignalized Intersections",
+      "authors": "Liu, J.; Hang, P.; qi, X.; Wang, J.; and Sun, J",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.16118",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Liu, J.; Hang, P.; qi, X.; Wang, J.; and Sun, J. 2023.\nMTD-GPT: A Multi-Task Decision-Making GPT Model\nfor Autonomous Driving at Unsignalized Intersections.\nArXiv:2307.16118."
+      },
+      "id": "p134-ref-18",
+      "role": "cited",
+      "label": "MTD-GPT",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Multi-task Safe Reinforcement Learning for Navigating Intersections in Dense Traffic",
+      "authors": "Liu, Y.; Zhang, Q.; and Zhao, D",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2202.09644",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Liu, Y.; Zhang, Q.; and Zhao, D. 2022. Multi-task Safe Re-\ninforcement Learning for Navigating Intersections in Dense\nTraffic. ArXiv:2202.09644."
+      },
+      "id": "p134-ref-19",
+      "role": "cited",
+      "label": "Multi-task Safe Reinforcement Learning for Navigating Intersections in Dense Tra",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "authors": "Madaan, A.; Tandon, N.; Gupta, P.; Hallinan, S.; Gao, L.; Wiegreffe, S.; Alon, U.; Dziri, N.; Prabhumoye, S.; Yang, Y.; Gupta, S.; Majumder, B. P.; Hermann, K.; Welleck, S.; Yazdanbakhsh, A.; and Clark, P",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.17651",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Madaan, A.; Tandon, N.; Gupta, P.; Hallinan, S.; Gao, L.;\nWiegreffe, S.; Alon, U.; Dziri, N.; Prabhumoye, S.; Yang,\nY.; Gupta, S.; Majumder, B. P.; Hermann, K.; Welleck, S.;\nYazdanbakhsh, A.; and Clark, P. 2023. Self-Refine: Iterative\nRefinement with Self-Feedback. ArXiv:2303.17651."
+      },
+      "id": "p134-ref-20",
+      "role": "cited",
+      "label": "Self-Refine",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Safety-Critical Traffic Simulation with Guided Latent Diffusion Model",
+      "authors": "Peng, M.; Yao, R.; Guo, X.; Xie, Y.; Chen, X.; and Ma, J",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.00515",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Peng, M.; Yao, R.; Guo, X.; Xie, Y.; Chen, X.; and Ma, J.\n2025. Safety-Critical Traffic Simulation with Guided Latent\nDiffusion Model. ArXiv:2505.00515."
+      },
+      "id": "p134-ref-21",
+      "role": "cited",
+      "label": "Safety-Critical Traffic Simulation with Guided Latent Diffusion Model",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "The Effect of Rutting Damage on Safety of Roadways in Horizontal Curves: With Focus on Lateral Acceleration",
+      "authors": "Rafiei, A.; Abdi Kordani, A.; and Zarei, M",
+      "year": 2024,
+      "venue": "International Journal of Pavement Research and Technology",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Rafiei, A.; Abdi Kordani, A.; and Zarei, M. 2024. The Effect\nof Rutting Damage on Safety of Roadways in Horizontal\nCurves: With Focus on Lateral Acceleration. International\nJournal of Pavement Research and Technology."
+      },
+      "id": "p134-ref-22",
+      "role": "cited",
+      "label": "The Effect of Rutting Damage on Safety of Roadways in Horizontal Curves",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "PlanT: Explainable Planning Transformers via Object-Level Representations",
+      "authors": "Renz, K.; Chitta, K.; Mercea, O.-B.; Koepke, A. S.; Akata, Z.; and Geiger, A",
+      "year": 2022,
+      "venue": "CoRL",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Renz, K.; Chitta, K.; Mercea, O.-B.; Koepke, A. S.; Akata,\nZ.; and Geiger, A. 2022. PlanT: Explainable Planning Trans-\nformers via Object-Level Representations. In CoRL."
+      },
+      "id": "p134-ref-23",
+      "role": "cited",
+      "label": "PlanT",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Urban Driver: Learning to Drive from Real-world Demonstrations Using Policy Gradients",
+      "authors": "Scheel, O.; Bergamini, L.; and Wołczyk, M",
+      "year": 2021,
+      "venue": "CoRL. Shalev-Shwartz, S.; Shammah, S.; and Shashua, A. 2016. Safe, Multi-Agent, Reinforcement Learning for Autonomous Driving. ArXiv:1610.03295. Shinn, N.; Cassano, F.; Berman, E.; Gopinath, A.;",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Scheel, O.; Bergamini, L.; and Wołczyk, M. 2021. Urban\nDriver: Learning to Drive from Real-world Demonstrations\nUsing Policy Gradients. In CoRL.\nShalev-Shwartz,\nS.;\nShammah,\nS.;\nand\nShashua,\nA.\n2016. Safe, Multi-Agent, Reinforcement Learning for Au-\ntonomous Driving. ArXiv:1610.03295.\nShinn,\nN.;\nCassano,\nF.;\nBerman,\nE.;\nGopinath,\nA.;"
+      },
+      "id": "p134-ref-24",
+      "role": "cited",
+      "label": "Urban Driver",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "authors": "Narasimhan, K.; and Yao, S",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2303.11366",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Narasimhan, K.; and Yao, S. 2023.\nReflexion: Lan-\nguage\nAgents\nwith\nVerbal\nReinforcement\nLearning.\nArXiv:2303.11366."
+      },
+      "id": "p134-ref-25",
+      "role": "cited",
+      "label": "Reflexion",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Denoising Diffusion Implicit Models",
+      "authors": "Song, J.; Meng, C.; and Ermon, S",
+      "year": 2021,
+      "venue": "ICLR",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Song, J.; Meng, C.; and Ermon, S. 2021. Denoising Diffu-\nsion Implicit Models. In ICLR."
+      },
+      "id": "p134-ref-26",
+      "role": "cited",
+      "label": "Denoising Diffusion Implicit Models",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Development of combined simulation device for vehicle lateral acceleration and yaw",
+      "authors": "Sun, F.; Li, K.; Chen, G.; Guo, D.; Kang, J.; and Ren, C",
+      "year": 2025,
+      "venue": "Proceedings of the Institution of Mechanical Engineers",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Sun, F.; Li, K.; Chen, G.; Guo, D.; Kang, J.; and Ren, C.\n2025. Development of combined simulation device for ve-\nhicle lateral acceleration and yaw.\nIn Proceedings of the\nInstitution of Mechanical Engineers."
+      },
+      "id": "p134-ref-27",
+      "role": "cited",
+      "label": "Development of combined simulation device for vehicle lateral acceleration and y",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "BEV-TSR: Text-Scene Retrieval in BEV Space for Autonomous Driving",
+      "authors": "Tang, T.; Wei, D.; Jia, Z.; Gao, T.; Cai, C.; Hou, C.; Jia, P.; Zhan, K.; Sun, H.; JingChen, F.; Zhao, Y.; Liang, X.; Lang, X.; and Wang, Y",
+      "year": 2025,
+      "venue": "AAAI",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Tang, T.; Wei, D.; Jia, Z.; Gao, T.; Cai, C.; Hou, C.; Jia, P.;\nZhan, K.; Sun, H.; JingChen, F.; Zhao, Y.; Liang, X.; Lang,\nX.; and Wang, Y. 2025. BEV-TSR: Text-Scene Retrieval in\nBEV Space for Autonomous Driving. In AAAI."
+      },
+      "id": "p134-ref-28",
+      "role": "cited",
+      "label": "BEV-TSR",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Congested traffic states in empirical observations and microscopic simulations",
+      "authors": "Treiber, M.; Hennecke, A.; and Helbing, D",
+      "year": 2000,
+      "venue": "Physical review E",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Treiber, M.; Hennecke, A.; and Helbing, D. 2000.\nCon-\ngested traffic states in empirical observations and micro-\nscopic simulations. Physical review E."
+      },
+      "id": "p134-ref-29",
+      "role": "cited",
+      "label": "Congested traffic states in empirical observations and microscopic simulations",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "DiffScene: Diffusion-Based Safety-Critical Scenario Generation for Autonomous Vehicles",
+      "authors": "Xu, C.; Petiushko, A.; Zhao, D.; and Li, B",
+      "year": 2025,
+      "venue": "AAAI",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xu, C.; Petiushko, A.; Zhao, D.; and Li, B. 2025.\nDiff-\nScene: Diffusion-Based Safety-Critical Scenario Generation\nfor Autonomous Vehicles. In AAAI."
+      },
+      "id": "p134-ref-30",
+      "role": "cited",
+      "label": "DiffScene",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Diffusion-ES: Gradient-Free Planning with Diffusion for Autonomous and Instruction-Guided Driving",
+      "authors": "Yang, B.; Su, H.; Gkanatsios, N.; Ke, T.-W.; Jain, A.; Schneider, J.; and Fragkiadaki, K",
+      "year": 2024,
+      "venue": "CVPR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yang, B.; Su, H.; Gkanatsios, N.; Ke, T.-W.; Jain, A.;\nSchneider, J.; and Fragkiadaki, K. 2024.\nDiffusion-ES:\nGradient-Free Planning with Diffusion for Autonomous and\nInstruction-Guided Driving. In CVPR."
+      },
+      "id": "p134-ref-31",
+      "role": "cited",
+      "label": "Diffusion-ES",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Path and speed planning with longitudinal and lateral motion coupling on arbitrary road profile for driving assistance and automated driving systems",
+      "authors": "Yoshioka, T.; and Suzuki, K",
+      "year": 2025,
+      "venue": "Mechanical Engineering Journal, 12(3): 24– 00393",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yoshioka, T.; and Suzuki, K. 2025. Path and speed plan-\nning with longitudinal and lateral motion coupling on arbi-\ntrary road profile for driving assistance and automated driv-\ning systems. Mechanical Engineering Journal, 12(3): 24–\n00393."
+      },
+      "id": "p134-ref-32",
+      "role": "cited",
+      "label": "Path and speed planning with longitudinal and lateral motion coupling on arbitra",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Diffusion-Based Planning for Autonomous Driving with Flexible Guidance",
+      "authors": "Zheng, Y.; Liang, R.; Zheng, K.; Zheng, J.; Mao, L.; Li, J.; Gu, W.; Ai, R.; Li, S. E.; Zhan, X.; and Liu, J",
+      "year": 2025,
+      "venue": "ICLR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zheng, Y.; Liang, R.; Zheng, K.; Zheng, J.; Mao, L.; Li,\nJ.; Gu, W.; Ai, R.; Li, S. E.; Zhan, X.; and Liu, J. 2025.\nDiffusion-Based Planning for Autonomous Driving with\nFlexible Guidance. In ICLR."
+      },
+      "id": "p134-ref-33",
+      "role": "cited",
+      "label": "Diffusion-Based Planning for Autonomous Driving with Flexible Guidance",
+      "group": "foundation",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 33,
+    "includedReferences": 33,
+    "noteZh": "参考文献区检测到33条，纳入33条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

@@ -1,0 +1,68 @@
+Table 4. Occupancy prediction performance of Cam4DOcc [41]        [3] H. Caesar, V. Bankiti, A. H. Lang, S. Vora, V. E. Liong,
+and CVTOcc [79] on the nuScenes data source.                         Q. Xu, A. Krishnan, Y. Pan, G. Baldan, and O. Beijbom.
+                                                                        nuscenes: A multimodal dataset for autonomous driving.
+      Model               mIoUgeo\delimiter"3222378   IoUgeo\delimiter"3222378   IoUbg\delimiter"3222378   IoUcar\delimiter"3222378     Pcar\delimiter"3222378
+                                                                      arXiv preprint arXiv:1903.11027, 2019. 1, 2, 4
+   CVTOcc [79]      31.57      81.20    48.93    80.60    74.91
+                                                                            [4] D. Cao, J. Li, H. Ma, and M. Tomizuka.  Spectral tempo-
+  Cam4DOcc [41]     13.59      13.33    52.46    56.13    73.28                ral graph neural network for trajectory prediction. In 2021
+                                                         IEEE International Conference on Robotics and AutomationTable 5. Cooperative occupancy prediction performance of Co-
+HFF [49] on the OpenCOOD [75] data source.                            (ICRA), pages 1839–1845. IEEE, 2021. 3
+                                                                            [5] C. Choi, J. H. Choi, J. Li, and S. Malla. Shared cross-modal
+      Model               mIoUgeo\delimiter"3222378   IoUgeo\delimiter"3222378   IoUbg\delimiter"3222378   IoUcar\delimiter"3222378     Pcar\delimiter"3222378
+                                                                                 trajectory prediction for autonomous driving.  In Proceed-
+   CoHFF [49]       34.16      50.46    51.90    87.22    66.19             ings of the IEEE/CVF Conference on Computer Vision and
+                                                                           Pattern Recognition, pages 244–253, 2021.
+                                                                            [6] V. M. Dax,  J. Li, E. Sachdeva, N. Agarwal, and M.  J.
+4.5. Cooperative Occupancy Prediction                         Kochenderfer. Disentangled neural relational inference for
+                                                                                interpretable motion prediction. IEEE Robotics and Automa-
+While most existing occupancy methods focus on single-
+                                                                                tion Letters, 9(2):1452–1459, 2023. 3
+ego perception, multi-vehicle collaboration offers a promis-
+                                                                            [7] X. Deng, Z. Kang, X. Li, Y. Zhang, and T. Guo. Covis: A
+ing avenue for enhanced scene understanding.  To high-                                                                              collaborative framework for fine-grained graphic visual un-
+light this, we integrate and evaluate CoHFF [49], a coop-                                                                            derstanding. arXiv preprint arXiv:2411.18764, 2024. 1
+erative occupancy prediction approach, within our frame-                                                                            [8] A. Dosovitskiy, G. Ros,  F.  Codevilla, A. Lopez, and
+work. By sharing sensor observations and intermediate fea-           V. Koltun. Carla: An open urban driving simulator. In Con-
+tures across multiple agents, CoHFF mitigates occlusions           ference on robot learning, pages 1–16. PMLR, 2017. 2, 4
+and extends coverage in complex driving scenarios. Table 5        [9] L. Feng, M. Bahari, K. M. B. Amor, ´E. Zablocki, M. Cord,
+reports the performance of CoHFF on the OpenCOOD [75]          and A. Alahi. Unitraj: A unified framework for scalable ve-
+data source, showing that multi-agent fusion yields reason-            hicle trajectory prediction. In European Conference on Com-
+ably high IoU for car instances (87.22) and background           puter Vision, pages 106–123. Springer, 2025. 2
+occupancy (51.90). These results demonstrate the poten-      [10] X. Gao, Y. Wu, X. Luo, K. Wu, X. Chen, Y. Wang, C. Liu,
+tial benefits of cooperative perception and underscore our           Y. Zhou, and Z. Tu. Airv2x: Unified air-ground vehicle-to-
+framework’s flexibility in accommodating multi-agent set-           everything collaboration. arXiv preprint arXiv:2506.19283,
+                                                                     2025. 1tings with standardized occupancy representations.
+                                                                     [11] X. Gao, Y. Wu, R. Wang, C. Liu, Y. Zhou, and Z. Tu. Lang-
+                                                                      coop: Collaborative driving with language. In Proceedings
+5. Conclusion                                                            of the Computer Vision and Pattern Recognition Conference,
+                                                                    pages 4226–4237, 2025. 1
+We present UniOcc, a unified benchmark for occupancy
+                                                                     [12] H. Girase, H. Gang, S. Malla, J. Li, A. Kanehara, K. Man-
+forecasting and prediction in autonomous driving. By in-
+                                                                     galam, and C. Choi. Loki: Long term and key intentions for
+tegrating diverse real-world and synthetic data sources, our                                                                                 trajectory prediction. In Proceedings of the IEEE/CVF Inter-
+approach enables cross-dataset training and evaluation on                                                                           national Conference on Computer Vision, pages 9803–9812,
+occupancy tasks ranging from single-ego to cooperative           2021. 3
+multi-vehicle settings. Beyond occupancy grid labels, we      [13] S. Gu, W. Yin, B. Jin, X. Guo, J. Wang, H. Li, Q. Zhang,
+provide comprehensive occupancy flow annotations (for-          and X. Long.  Dome: Taming diffusion model into high-
+ward and backward), voxel-based segmentation and track-             fidelity controllable occupancy world model. arXiv preprint
+ing tools, and ground-truth-free evaluation metrics. We re-           arXiv:2410.10429, 2024. 3
+lease our benchmark to foster new opportunities in the ex-      [14] C. Hetang and Y. Wang. Novel view synthesis from a single
+ploration of occupancy-based autonomous driving.                   rgbd image for indoor scenes.  In 2023 International Con-
+                                                                           ference on Image Processing, Computer Vision and Machine
+                                                                    Learning (ICICML), pages 447–450. IEEE, 2023. 1
+References
+                                                                     [15]  J. Huang, G. Huang, Z. Zhu, Y. Ye, and D. Du.  Bevdet:
+ [1] B. Agro, Q. Sykora, S. Casas, T. Gilles, and R. Urtasun. Uno:          High-performance multi-camera 3d object detection in bird-
+     Unsupervised occupancy fields for perception and forecast-           eye-view. arXiv preprint arXiv:2112.11790, 2021. 2
+      ing. In Proceedings of the IEEE/CVF Conference on Com-      [16] Y. Huang, J. Du, Z. Yang, Z. Zhou, L. Zhang, and H. Chen.
+     puter Vision and Pattern Recognition, pages 14487–14496,       A survey on trajectory-prediction methods for autonomous
+     2024. 1                                                                  driving. IEEE transactions on intelligent vehicles, 7(3):652–
+ [2] H. Bian, L. Kong, H. Xie, L. Pan, Y. Qiao, and Z. Liu. Dy-           674, 2022. 3
+     namiccity: Large-scale occupancy generation from dynamic      [17] Y. Huang, W. Zheng, Y. Zhang, J. Zhou, and J. Lu.  Tri-
+     scenes.  In Proceedings of the International Conference on            perspective view for vision-based 3d semantic occupancy
+     Learning Representations (ICLR), 2025. 1, 3, 6                         prediction. In Proceedings of the IEEE/CVF conference on
+
+
+                                                 9

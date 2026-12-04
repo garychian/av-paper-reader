@@ -1,0 +1,49 @@
+   Finally, let the ego vehicle’s 2D pose,                     For ω0 close or equal to zero, a numerically stable approx-
+                                                           imation of Eqs. (6a) and (6b) can be obtained as described
+            Ei = Exi  Eyi  Eθi T ,              (3)      in [13].
+                                                    The CTRA equations can be rewritten in vector form:
+for every annotation sample i.
+   For the sake of simplicity, we only formulate the pose      ∆Y0t = ∆x  ∆y  ∆θ  ∆s ∆ω  ∆a T .   (7)
+correction problem in a 2D, bird’s-eye view representation,
+which is where most of the annotation error is expected for    The CTRA constraint aims to minimize the difference be-
+perfectly flat driving surfaces. It would be needed to extend     tween the predicted states and the optimization variable
+the problem formulation to 3D when handling, for instance,      states. More specifically, from each state node i, a CTRA
+data from hilly terrain.                                          prediction is made to the time of the subsequent node i + 1,
+   Thus, the goal is to estimate every box’s 2D pose, speed,                        i+1             i+1
+                                                 Yi  = Xi + ∆Yi     .               (8)yaw rate, and acceleration at their corresponding anno-
+tation reference timestamp; while the bounding box’s z-     This prediction is compared to the optimization variable at
+coordinate, as well as the dimensions L, W and H are as-     node i + 1 using a weighted squared error,
+sumed to remain constant. More specifically, we seek to
+estimate for every track ID α and sample i the state vector        ϵmi+1 = Xi+1     i+1 T                i+1                                                                                                                                                             i       ,    (9)                                        −Y                                                                                                                             i   βm Xi+1 −Y
+                                           T                                                     where βm is the inverse covariance matrix for the CTRA                                                                           ,   (4)   Xα,i =  xα,i   yα,i   θα,i   sα,i   ωα,i   aα,i
+                                                       motion model, specified in Sec. 4.1.  This term adds a
+where the variables s and a refer to linear speed and accel-     penalty given by how much the movement differs from the
+eration, respectively, along the box’s x-axis; and ω refers      ideal CTRA movement. Note that this formulation requires
+to the box’s yaw rate; such that an objective function, L,      that tracks consist of at least two boxes along a sequence.
+is minimized independently for each track ID α, along all
+                                                               3.3. Sensor detectionsannotation samples i of a sequence:
+                                                    Adding constraints on the boxes being consistent with the
+        Xαˆ = arg min L (Bα, P , E) .            (5)     sensor detections is key to ensuring that the annotation er-
+                Xα                                       rors are corrected. The following describes the components
+The objective function at Eq. (5) is defined in Secs. 3.2     needed for it.
+to 3.5.
+                                                           Point-to-box association. Because, in general, datasets do
+3.2. Motion model                                         not provide labels for each sensor detection, the ones that
+As the annotated objects correspond to real objects, often       fall within certain limits of each box are considered suscep-
+vehicles, that move; a motion model shall be enforced in the      tible to belonging to the object.  Thus, each original box
+optimization formulation.  Since these objects may move       is inflated so as to include all the detections that can rea-
+rectilinearly, curvilinearly, or a combination of both, with     sonably belong to the object, but no detections from other
+varying speed profiles; the motion model must account for      objects. This depends on the typically expected distance be-
+linear speed, acceleration, and angular speed. To this end, a     tween objects, which might be larger at high vehicle speeds
+CTRA [13] motion model was selected.                       than in a slow urban traffic.
+  The CTRA equations [13] define state transition over a        Thus, we inflate each box on both ends along its x-
+time interval ∆t = t     as follows:                            axis (rear and front) proportionally to its speed, ∆Lrearα,i =              −t0
+                                                               ∆Lfrontα,i = 1 m + ∆Tsensor · sα,i, where ∆Tsensor is the scan-              1                                                          ning period of the sensor. Moreover, the width is inflated a      ∆x =   (stω0 sin (θt) + a0 cos (θt)
+            ω20                                    (6a)     constant amount on each side (left and right), ∆W left =
+                        sin (θ0)     cos (θ0) ) ,       ∆W right = 0.5 m, and the height is deflated a constant           −s0ω0     −a0              1                                     amount at the bottom to prevent interference from ground
+      ∆y =           cos (θt) + a0 sin (θt)                detections in the optimization, ∆Hbottom =     m, while            ω20 (−stω0                           (6b)                                       −0.2                                                                the height remains untouched at the top. This results in a set
+         + s0ω0 cos (θ0) −a0 sin (θ0) ) ,               of sensor detections that are associated with each box, P i,k.α
+      ∆θ =ω0 · ∆t,                               (6c)
+      ∆s =a0  ∆t,                              (6d)     Target motion compensation. Since, in general, annotated                            ·                                                targets move over the course of a sample, causing point     ∆ω =0,                                     (6e)
+                                                          cloud distortion, these point clouds need to be compensated
+      ∆a =0.                                        (6f)                                                                   for target motion.

@@ -1,0 +1,23 @@
+{
+  "assets": {
+    "figures": 6,
+    "tables": 7,
+    "equations": 13
+  },
+  "resolution_scale": 3,
+  "all_assets_visual_checked": true,
+  "original_pages_visual_checked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "scope": "body1–10includingack;references11–15/appendix16–23excluded",
+  "notes": "Corrected caption overlap, righttablecolumn andwhole equationleft/top/bottom boundaries; no translation edits/import/progress."
+}

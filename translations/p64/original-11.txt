@@ -1,0 +1,144 @@
+0
+20
+40
+60
+80
+100
+Rubirc-aware Eval
+0
+20
+40
+60
+80
+100
+Rubric-unaware Eval
+(a) Rubric-Aware GPT Evaluation
+0
+20
+40
+60
+80
+100
+Question-aware Eval
+0
+20
+40
+60
+80
+100
+Question-unaware Eval
+(b) Question-Aware GPT Evaluation
+0
+20
+40
+60
+80
+100
+Context-aware Eval
+0
+20
+40
+60
+80
+100
+Context-unaware Eval
+(c) Context-Aware GPT Evaluation
+Figure 13. Comparisons among different evaluation types (rubric, question-aware, and context-aware). The GPT scores vary de-
+pending on the rubric, question, and physical driving context. With more information added, the results become more distinguishable.
+Q: In this scenario, what are 
+safe actions to take for the 
+ego vehicle?
+Planning
+Q: What are the important 
+objects in the current 
+scene?
+Q: What object should be
+noticed first when getting to 
+the next possible location?
+Perception
+Prediction
+Q: Predict the behavior of 
+the ego vehicle in the
+current scene.
+Behavior
+A: The ego vehicle is 
+steering to the right side of
+the road. The ego vehicle is 
+driving with normal speed in
+the current condition. 
+A: The recommended safe 
+actions are (1) it is getting 
+dark, ensure headlights are 
+on, (2) there is a pedestrian 
+on the left sidewalk, maintain 
+awareness, (3) maintain lane 
+discipline and be cautious of 
+vehicles approaching from 
+the opposite direction.
+A: The ego vehicle should 
+notice (1) the pedestrian on 
+the crosswalk from front-left
+image, as it is is walking 
+across the road, (2) the
+oncoming vehicle from front-
+right image, as it is 
+approaching from the 
+opposite direction.
+A: The important objects to 
+consider for decision are:
+•
+Bus, near the center of 
+the front image, and is 
+moving slowly.
+•
+Pedestrian, near the left 
+side of the front-left 
+image, and is walking on 
+the sidewalk.
+Total Score: 74/100
+Brief Summary: 
+The answer provides a 
+reasonable analysis of the 
+objects in the scene and 
+suggests appropriate 
+actions. However, there are 
+some inaccuracies in 
+identifying the objects and 
+their states, as well as 
+minor issues with clarity.
+Total Score: 73/100
+Brief Summary: 
+The answer provides a 
+detailed analysis of objects 
+in the scene, showing good 
+awareness of potential 
+hazards. However, there are 
+some inaccuracies in the 
+motion precision and 
+situational awareness 
+aspects.
+Total Score: 87/100
+Total Score: 37/100
+Brief Summary: 
+The answer demonstrates a 
+high level of accuracy in 
+predicting safe actions 
+based on the scenario. The 
+reasoning and justification 
+are logical and align well with 
+safety considerations. It 
+could benefit from slightly 
+more conciseness.
+Brief Summary: 
+The predicted answer did 
+not match the correct 
+answer. However, the 
+explanation demonstrated a 
+good understanding of the 
+ego vehicle's behavior and 
+provided clear reasoning 
+and justification based on 
+the environmental cues.
+Figure 14. Examples of GPT-4o [2] responses to four tasks and the corresponding evaluation results under the dark condition. We observe
+that GPT-4o [2] is aware of the low-light environment and can identify the bus and pedestrian from the image, showing resilience.
+11

@@ -1,0 +1,852 @@
+{
+  "paperId": "p45",
+  "title": "Beyond Rule-Based Agents: Active Markov Games for Realistic Multi-Agent Interaction in Autonomous Driving",
+  "titleZh": "超越规则智能体：用主动马尔可夫博弈实现更真实的多智能体驾驶交互",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p45",
+      "role": "center",
+      "label": "Beyond Rule-Based Agents",
+      "title": "Beyond Rule-Based Agents: Active Markov Games for Realistic Multi-Agent Interaction in Autonomous Driving",
+      "authors": "Yuan Gui, Hongchen Luo, Jiao Wang, Liqi Qu",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p45",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Beyond Rule-Based Agents: Active Markov Games for Realistic Multi-Agent\nInteraction in Autonomous Driving\nYuan Gui1\nHongchen Luo1\nJiao Wang1* Liqi Qu 1\n1 Northeastern University, China\n2410301@stu.neu.edu.cn,luohongchen@ise.neu.edu.cn,\nwangjiao@ise.neu.edu.cn,2400886@stu.neu.edu.cn\nAbstract\nCurrent research in autonomous driving heavily relies on\nlarge-scale driving datasets for model fitting or trial-and-\nerror learning strategies in simulation environments. How-\never, these approaches suffer from limited behavioral diver-\nsity and fail to cover complex edge-case interactions. To\naddress these limitations, we model the driving environment\nas an Active Markov Game (AMG) and introduce a multi-\nagent co-evolutionary training framework for more real-\nistic interactive learning. The AMG formulation extends\ntraditional Markov games by explicitly making state tran-\nsitions and rewards dependent on the evolving strategies\nof the agents, thus capturing the interactive dynamics and\nstrategic coupling between the ego vehicle and surrounding\nagents. Building on this, our multi-agent co-evolutionary\ntraining mechanism jointly optimizes the ego vehicle’s pol-\nicy and a diverse pool of opponent strategies, allowing all\nagents to adapt to each other’s behaviors during training.\nThis game-theoretic approach produces a robust ego agent\ncapable of handling diverse, non-stationary driving strate-\ngies, overcoming the ”non-responsive opponent” limitation\nfound in prior methods. In CARLA simulations of unsignal-\nized intersections and long-tail scenarios, our method per-\nforms exceptionally well, achieving success rates (98%),\nand significantly outperforming state-of-the-art baselines\nsuch as PPO, DDPG, and IPPO in terms of generaliza-\ntion, safety margins, and control smoothness. These results\ndemonstrate that our approach substantially enhances the\nrobustness, safety, and strategic adaptability of autonomous\ndriving in complex multi-agent environments.\n1. Introduction\nThe decision-making algorithm in autonomous driving\nsystems serves as a crucial component that bridges\nperception and control, directly influencing the vehi-\ncle’s safety,\nefficiency,\nand adaptability in dynamic\n*Corresponding author.\nT1\nT2\nS1\nS2\nS3\nS4\nT1\nT2\nS1\nS2\nS3\nS4\nFigure 1. Illustration of challenging scenarios. S1 and S3 rep-\nresent examples of long-tail scenarios that are difficult to cover in\nthe dataset (a sudden pedestrian emergence and a malicious over-\ntaking event); in S2, the rule-based agent follows trajectory T1,\nwhereas the interactively trained agent follows trajectory T2; S4\nillustrates a paranoid scenario that may occur in areas lacking traf-\nfic infrastructure or where driver discipline is poor.\ntraffic environments [26].\nHowever, in complex ur-\nban scenarios—particularly unprotected situations such\nas intersections or roundabouts without traffic lights or\nsigns—navigating through these areas remains one of the\nmajor challenges for autonomous driving systems. In such\nenvironments, multiple types of traffic participants (e.g.,\npedestrians, cyclists, and motor vehicles) coexist, exhibiting\nhighly diverse driving behaviors and unpredictable motion\npatterns, which lead to complex traffic dynamics and sig-\nnificantly increase the difficulty of trajectory planning. In\nhigh-density traffic flows, the extremely short inter-vehicle\ndistances amplify interactive effects, imposing stringent re-\nquirements on the real-time performance and robustness\nof the system [33]. Current research on decision-making\nin complex driving scenarios such as intersections primar-\nily relies on large-scale driving datasets [13, 20, 31, 37]\nwhere models are trained to approximate the conditional\nThis CVPR paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n10689\n"
+      }
+    },
+    {
+      "id": "p45-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "Rule-based decisionmaking system for aut",
+      "title": "Rule-based decisionmaking system for autonomous vehicles at intersections with mixed traffic environment",
+      "authors": "Andrei Aksjonov and Ville Kyrki",
+      "year": 2021,
+      "venue": "In 2021 IEEE International Intelligent Transportation Systems Conference (ITSC)",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Andrei Aksjonov and Ville Kyrki.\nRule-based decision-\nmaking system for autonomous vehicles at intersections with\nmixed traffic environment. In 2021 IEEE International In-\ntelligent Transportation Systems Conference (ITSC), pages\n660–666. IEEE, 2021. 2"
+      }
+    },
+    {
+      "id": "p45-ref2",
+      "role": "cited",
+      "group": "tools",
+      "label": "Rangevit: Towards vision transformers fo",
+      "title": "Rangevit: Towards vision transformers for 3d semantic segmentation in autonomous driving",
+      "authors": "Angelika Ando, Spyros Gidaris, Andrei Bursuc, Gilles Puy, Alexandre Boulch, and Renaud Marlet",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Angelika Ando, Spyros Gidaris, Andrei Bursuc, Gilles Puy,\nAlexandre Boulch, and Renaud Marlet. Rangevit: Towards\nvision transformers for 3d semantic segmentation in au-\ntonomous driving.\nIn Proceedings of the IEEE/CVF con-\nference on computer vision and pattern recognition, pages\n5240–5250, 2023. 3"
+      }
+    },
+    {
+      "id": "p45-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Autonomous navigation at unsignalized in",
+      "title": "Autonomous navigation at unsignalized intersections: A coupled reinforcement learning and model predictive control approach",
+      "authors": "Rolando Bautista-Montesano, Renato Galluzzi, Kangrui Ruan, Yongjie Fu, and Xuan Di",
+      "year": 2022,
+      "venue": "Transportation research part C: emerging technologies, 139:103662, 2022",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Rolando Bautista-Montesano, Renato Galluzzi, Kangrui\nRuan, Yongjie Fu, and Xuan Di. Autonomous navigation at\nunsignalized intersections: A coupled reinforcement learn-\ning and model predictive control approach. Transportation\nresearch part C: emerging technologies, 139:103662, 2022."
+      }
+    },
+    {
+      "id": "p45-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning from all vehicles",
+      "title": "Learning from all vehicles",
+      "authors": "Dian Chen and Philipp Kr¨ahenb¨uhl",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dian Chen and Philipp Kr¨ahenb¨uhl. Learning from all vehi-\ncles. In Proceedings of the IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition, pages 17222–17231,\n2022. 2"
+      }
+    },
+    {
+      "id": "p45-ref5",
+      "role": "cited",
+      "group": "tools",
+      "label": "Transfuser: Imitation with transformer-b",
+      "title": "Transfuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, and Andreas Geiger",
+      "year": 2022,
+      "venue": "IEEE transactions on pattern analysis and machine intelligence, 45(11):12878–12895",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu,\nKatrin Renz, and Andreas Geiger.\nTransfuser: Imitation\nwith transformer-based sensor fusion for autonomous driv-\ning. IEEE transactions on pattern analysis and machine in-\ntelligence, 45(11):12878–12895, 2022. 2"
+      }
+    },
+    {
+      "id": "p45-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Talking vehicles: Cooperative driving vi",
+      "title": "Talking vehicles: Cooperative driving via natural language",
+      "authors": "Jiaxun Cui, Chen Tang, Jarrett Holtz, Janice Nguyen, Alessandro G Allievi, Hang Qiu, and Peter Stone",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jiaxun Cui, Chen Tang, Jarrett Holtz, Janice Nguyen,\nAlessandro G Allievi, Hang Qiu, and Peter Stone. Talking\nvehicles: Cooperative driving via natural language. 2025. 3"
+      }
+    },
+    {
+      "id": "p45-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Is independent learning all you need in ",
+      "title": "Is independent learning all you need in the starcraft multi-agent challenge",
+      "authors": "Christian Schroeder De Witt, Tarun Gupta, Denys Makoviichuk, Viktor Makoviychuk, Philip HS Torr, Mingfei Sun, and Shimon Whiteson",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2011.09533",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Christian Schroeder De Witt, Tarun Gupta, Denys Makovi-\nichuk, Viktor Makoviychuk, Philip HS Torr, Mingfei Sun,\nand Shimon Whiteson.\nIs independent learning all you\nneed in the starcraft multi-agent challenge? arXiv preprint\narXiv:2011.09533, 2020. 7"
+      }
+    },
+    {
+      "id": "p45-ref8",
+      "role": "cited",
+      "group": "tools",
+      "label": "An image is worth 16x16 words: Transform",
+      "title": "An image is worth 16x16 words: Transformers for image recognition at scale",
+      "authors": "Alexey Dosovitskiy",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2010.11929",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexey Dosovitskiy.\nAn image is worth 16x16 words:\nTransformers for image recognition at scale. arXiv preprint\narXiv:2010.11929, 2020. 3"
+      }
+    },
+    {
+      "id": "p45-ref9",
+      "role": "cited",
+      "group": "data",
+      "label": "Carla: An open urban driving simulator",
+      "title": "Carla: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "In Conference on robot learning",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Anto-\nnio Lopez, and Vladlen Koltun. Carla: An open urban driv-\ning simulator. In Conference on robot learning, pages 1–16.\nPMLR, 2017. 2"
+      }
+    },
+    {
+      "id": "p45-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dense reinforcement learning for safety ",
+      "title": "Dense reinforcement learning for safety validation of autonomous vehicles",
+      "authors": "Shuo Feng, Haowei Sun, Xintao Yan, Haojie Zhu, Zhengxia Zou, Shengyin Shen, and Henry X Liu",
+      "year": 2023,
+      "venue": "Nature, 615(7953):620–627",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Shuo Feng, Haowei Sun, Xintao Yan, Haojie Zhu, Zhengxia\nZou, Shengyin Shen, and Henry X Liu. Dense reinforce-\nment learning for safety validation of autonomous vehicles.\nNature, 615(7953):620–627, 2023. 2, 3"
+      }
+    },
+    {
+      "id": "p45-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "A hybrid sampling-based rrt* path planni",
+      "title": "A hybrid sampling-based rrt* path planning algorithm for autonomous mobile robot navigation",
+      "authors": "Sivasankar Ganesan, Balakrishnan Ramalingam, and Rajesh Elara Mohan",
+      "year": 2024,
+      "venue": "Expert Systems with Applications, 258:125206",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sivasankar Ganesan, Balakrishnan Ramalingam, and Ra-\njesh Elara Mohan. A hybrid sampling-based rrt* path plan-\nning algorithm for autonomous mobile robot navigation. Ex-\npert Systems with Applications, 258:125206, 2024. 2"
+      }
+    },
+    {
+      "id": "p45-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vectornet: Encoding hd maps and agent dy",
+      "title": "Vectornet: Encoding hd maps and agent dynamics from vectorized representation",
+      "authors": "Jiyang Gao, Chen Sun, Hang Zhao, Yi Shen, Dragomir Anguelov, Congcong Li, and Cordelia Schmid",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jiyang Gao, Chen Sun, Hang Zhao, Yi Shen, Dragomir\nAnguelov, Congcong Li, and Cordelia Schmid. Vectornet:\nEncoding hd maps and agent dynamics from vectorized rep-\nresentation.\nIn Proceedings of the IEEE/CVF conference\non computer vision and pattern recognition, pages 11525–\n11533, 2020. 3"
+      }
+    },
+    {
+      "id": "p45-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving behavior modeling using naturali",
+      "title": "Driving behavior modeling using naturalistic human driving data with inverse reinforcement learning",
+      "authors": "Zhiyu Huang, Jingda Wu, and Chen Lv",
+      "year": 2021,
+      "venue": "IEEE transactions on intelligent transportation systems, 23(8):10239–10251",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiyu Huang, Jingda Wu, and Chen Lv.\nDriving behav-\nior modeling using naturalistic human driving data with in-\nverse reinforcement learning. IEEE transactions on intelli-\ngent transportation systems, 23(8):10239–10251, 2021. 1"
+      }
+    },
+    {
+      "id": "p45-ref14",
+      "role": "cited",
+      "group": "tools",
+      "label": "Gameformer: Game-theoretic modeling and ",
+      "title": "Gameformer: Game-theoretic modeling and learning of transformer-based interactive prediction and planning for autonomous driving",
+      "authors": "Zhiyu Huang, Haochen Liu, and Chen Lv",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiyu Huang, Haochen Liu, and Chen Lv.\nGameformer:\nGame-theoretic modeling and learning of transformer-based\ninteractive prediction and planning for autonomous driving.\nIn Proceedings of the IEEE/CVF International Conference\non Computer Vision, pages 3903–3913, 2023. 3"
+      }
+    },
+    {
+      "id": "p45-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sampling-based algorithms for optimal mo",
+      "title": "Sampling-based algorithms for optimal motion planning",
+      "authors": "Sertac Karaman and Emilio Frazzoli",
+      "year": 2011,
+      "venue": "The international journal of robotics research, 30(7):846–894",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sertac Karaman and Emilio Frazzoli. Sampling-based algo-\nrithms for optimal motion planning. The international jour-\nnal of robotics research, 30(7):846–894, 2011. 2"
+      }
+    },
+    {
+      "id": "p45-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Influencing long-term behavior in multia",
+      "title": "Influencing long-term behavior in multiagent reinforcement learning",
+      "authors": "Dong-Ki Kim, Matthew Riemer, Miao Liu, Jakob Foerster, Michael Everett, Chuangchuang Sun, Gerald Tesauro, and Jonathan P How",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:18808–18821",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Dong-Ki Kim, Matthew Riemer, Miao Liu, Jakob Foerster,\nMichael Everett, Chuangchuang Sun, Gerald Tesauro, and\nJonathan P How. Influencing long-term behavior in multia-\ngent reinforcement learning. Advances in Neural Informa-\ntion Processing Systems, 35:18808–18821, 2022. 2"
+      }
+    },
+    {
+      "id": "p45-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Auto-encoding variational bayes",
+      "title": "Auto-encoding variational bayes",
+      "authors": "Diederik P Kingma and Max Welling",
+      "year": 2013,
+      "venue": "arXiv preprint arXiv:1312.6114",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Diederik P Kingma and Max Welling. Auto-encoding varia-\ntional bayes. arXiv preprint arXiv:1312.6114, 2013. 3"
+      }
+    },
+    {
+      "id": "p45-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Scenarionet: Open-source platform for la",
+      "title": "Scenarionet: Open-source platform for large-scale traffic scenario simulation and modeling",
+      "authors": "Quanyi Li, Zhenghao Mark Peng, Lan Feng, Zhizheng Liu, Chenda Duan, Wenjie Mo, and Bolei Zhou",
+      "year": 2023,
+      "venue": "Advances in neural information processing systems, 36:3894–3920",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Quanyi Li, Zhenghao Mark Peng, Lan Feng, Zhizheng Liu,\nChenda Duan, Wenjie Mo, and Bolei Zhou.\nScenarionet:\nOpen-source platform for large-scale traffic scenario simula-\ntion and modeling. Advances in neural information process-\ning systems, 36:3894–3920, 2023. 3"
+      }
+    },
+    {
+      "id": "p45-ref19",
+      "role": "cited",
+      "group": "data",
+      "label": "Think2drive: Efficient reinforcement lea",
+      "title": "Think2drive: Efficient reinforcement learning by thinking with latent world model for autonomous driving (in carlav2)",
+      "authors": "Qifeng Li, Xiaosong Jia, Shaobo Wang, and Junchi Yan",
+      "year": 2024,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Qifeng Li, Xiaosong Jia, Shaobo Wang, and Junchi Yan.\nThink2drive: Efficient reinforcement learning by thinking\nwith latent world model for autonomous driving (in carla-\nv2).\nIn European Conference on Computer Vision, pages\n142–158. Springer, 2024. 2"
+      }
+    },
+    {
+      "id": "p45-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusiondrive: Truncated diffusion mode",
+      "title": "Diffusiondrive: Truncated diffusion model for end-to-end autonomous driving",
+      "authors": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng Wang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang, Qian Zhang, et al",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng\nWang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang,\nQian Zhang, et al. Diffusiondrive: Truncated diffusion model\nfor end-to-end autonomous driving. In Proceedings of the\nComputer Vision and Pattern Recognition Conference, pages\n12037–12047, 2025. 1"
+      }
+    },
+    {
+      "id": "p45-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Perception enhanced deep deterministic p",
+      "title": "Perception enhanced deep deterministic policy gradient for autonomous driving in complex scenarios",
+      "authors": "Lyuchao Liao, Hankun Xiao, Pengqi Xing, Zhenhua Gan, Youpeng He, and Jiajun Wang",
+      "year": 2024,
+      "venue": "Computer Modeling in Engineering & Sciences (CMES), 140(1)",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Lyuchao Liao, Hankun Xiao, Pengqi Xing, Zhenhua Gan,\nYoupeng He, and Jiajun Wang. Perception enhanced deep\ndeterministic policy gradient for autonomous driving in com-\nplex scenarios. Computer Modeling in Engineering & Sci-\nences (CMES), 140(1), 2024. 7"
+      }
+    },
+    {
+      "id": "p45-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Continuous control with deep reinforceme",
+      "title": "Continuous control with deep reinforcement learning",
+      "authors": "Timothy P Lillicrap, Jonathan J Hunt, Alexander Pritzel, Nicolas Heess, Tom Erez, Yuval Tassa, David Silver, and Daan Wierstra",
+      "year": 2015,
+      "venue": "arXiv preprint arXiv:1509.02971",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Timothy P Lillicrap, Jonathan J Hunt, Alexander Pritzel,\nNicolas Heess, Tom Erez, Yuval Tassa, David Silver, and\nDaan Wierstra. Continuous control with deep reinforcement\nlearning. arXiv preprint arXiv:1509.02971, 2015. 7"
+      }
+    },
+    {
+      "id": "p45-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Curse of rarity for autonomous vehicles",
+      "title": "Curse of rarity for autonomous vehicles",
+      "authors": "Henry X Liu and Shuo Feng",
+      "year": 2024,
+      "venue": "nature communications, 15(1):4808",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Henry X Liu and Shuo Feng. Curse of rarity for autonomous\nvehicles. nature communications, 15(1):4808, 2024. 2"
+      }
+    },
+    {
+      "id": "p45-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Microscopic traffic simulation using sum",
+      "title": "Microscopic traffic simulation using sumo",
+      "authors": "Pablo Alvarez Lopez, Michael Behrisch, Laura Bieker-Walz, Jakob Erdmann, Yun-Pang Fl¨otter¨od, Robert Hilbrich, Leonhard L¨ucken, Johannes Rummel, Peter Wagner, and Evamarie Wießner",
+      "year": 2018,
+      "venue": "In The 21st IEEE International Conference on Intelligent Transportation Systems. IEEE",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Pablo Alvarez Lopez, Michael Behrisch, Laura Bieker-Walz,\nJakob Erdmann, Yun-Pang Fl¨otter¨od, Robert Hilbrich, Leon-\nhard L¨ucken, Johannes Rummel, Peter Wagner, and Eva-\nmarie Wießner. Microscopic traffic simulation using sumo.\nIn The 21st IEEE International Conference on Intelligent\nTransportation Systems. IEEE, 2018. 2"
+      }
+    },
+    {
+      "id": "p45-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Human-level control through deep reinfor",
+      "title": "Human-level control through deep reinforcement learning",
+      "authors": "Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Andrei A Rusu, Joel Veness, Marc G Bellemare, Alex Graves, Martin Riedmiller, Andreas K Fidjeland, Georg Ostrovski, et al",
+      "year": 2015,
+      "venue": "nature, 518(7540):529–533",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Volodymyr Mnih, Koray Kavukcuoglu, David Silver, An-\ndrei A Rusu, Joel Veness, Marc G Bellemare, Alex Graves,\nMartin Riedmiller, Andreas K Fidjeland, Georg Ostrovski,\net al. Human-level control through deep reinforcement learn-\ning. nature, 518(7540):529–533, 2015. 7"
+      }
+    },
+    {
+      "id": "p45-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Using online verification to prevent aut",
+      "title": "Using online verification to prevent autonomous vehicles from causing accidents",
+      "authors": "Christian Pek, Stefanie Manzinger, Markus Koschi, and Matthias Althoff",
+      "year": 2020,
+      "venue": "Nature Machine Intelligence, 2(9):518–528",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Christian Pek, Stefanie Manzinger, Markus Koschi, and\nMatthias Althoff. Using online verification to prevent au-\ntonomous vehicles from causing accidents. Nature Machine\nIntelligence, 2(9):518–528, 2020. 1"
+      }
+    },
+    {
+      "id": "p45-ref27",
+      "role": "cited",
+      "group": "tools",
+      "label": "Proximal policy optimization algorithms",
+      "title": "Proximal policy optimization algorithms",
+      "authors": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1707.06347",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Rad-\nford, and Oleg Klimov. Proximal policy optimization algo-\nrithms. arXiv preprint arXiv:1707.06347, 2017. 7"
+      }
+    },
+    {
+      "id": "p45-ref28",
+      "role": "cited",
+      "group": "tools",
+      "label": "Safety-enhanced autonomous driving using",
+      "title": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "authors": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and Yu Liu",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and\nYu Liu. Safety-enhanced autonomous driving using inter-\npretable sensor fusion transformer. In Conference on Robot\nLearning, pages 726–737. PMLR, 2023. 2"
+      }
+    },
+    {
+      "id": "p45-ref29",
+      "role": "cited",
+      "group": "tools",
+      "label": "Motion transformer with global intention",
+      "title": "Motion transformer with global intention localization and local movement refinement",
+      "authors": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele",
+      "year": 2022,
+      "venue": "Advances in Neural Information Processing Systems, 35:6531–6543",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele.\nMotion transformer with global intention localization and lo-\ncal movement refinement. Advances in Neural Information\nProcessing Systems, 35:6531–6543, 2022. 3"
+      }
+    },
+    {
+      "id": "p45-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mtr++: Multi-agent motion prediction wit",
+      "title": "Mtr++: Multi-agent motion prediction with symmetric scene modeling and guided intention querying",
+      "authors": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 46(5):3955–",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shaoshuai Shi, Li Jiang, Dengxin Dai, and Bernt Schiele.\nMtr++: Multi-agent motion prediction with symmetric scene\nmodeling and guided intention querying. IEEE Transactions\non Pattern Analysis and Machine Intelligence, 46(5):3955–\n3971, 2024. 3"
+      }
+    },
+    {
+      "id": "p45-ref31",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in perception for autonomous",
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou, Yuning Chai, Benjamin Caine, et al",
+      "year": 2020,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien\nChouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,\nYuning Chai, Benjamin Caine, et al. Scalability in perception\nfor autonomous driving: Waymo open dataset. In Proceed-\nings of the IEEE/CVF conference on computer vision and\npattern recognition, pages 2446–2454, 2020. 1"
+      }
+    },
+    {
+      "id": "p45-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Efficient path planning for autonomous v",
+      "title": "Efficient path planning for autonomous vehicles based on rrt* with variable probability strategy and artificial potential field approach",
+      "authors": "Fazhan Tao, Zhaowei Ding, Zhigao Fu, Mengyang Li, and Baofeng Ji",
+      "year": 2024,
+      "venue": "Scientific Reports, 14(1):24698",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Fazhan Tao, Zhaowei Ding, Zhigao Fu, Mengyang Li, and\nBaofeng Ji. Efficient path planning for autonomous vehicles\nbased on rrt* with variable probability strategy and artifi-\ncial potential field approach. Scientific Reports, 14(1):24698,\n2024. 2"
+      }
+    },
+    {
+      "id": "p45-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Motion planning for autonomous driving: ",
+      "title": "Motion planning for autonomous driving: The state of the art and future perspectives",
+      "authors": "Siyu Teng, Xuemin Hu, Peng Deng, Bai Li, Yuchen Li, Yunfeng Ai, Dongsheng Yang, Lingxi Li, Zhe Xuanyuan, Fenghua Zhu, et al",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Vehicles, 8(6):3692–3711",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Siyu Teng, Xuemin Hu, Peng Deng, Bai Li, Yuchen Li,\nYunfeng Ai, Dongsheng Yang, Lingxi Li, Zhe Xuanyuan,\nFenghua Zhu, et al. Motion planning for autonomous driv-\ning: The state of the art and future perspectives. IEEE Trans-\nactions on Intelligent Vehicles, 8(6):3692–3711, 2023. 1"
+      }
+    },
+    {
+      "id": "p45-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dqn-based ethical decision-making for se",
+      "title": "Dqn-based ethical decision-making for self-driving cars in unavoidable crashes: An applied ethical knob",
+      "authors": "Ehsan Vakili, Abdollah Amirkhani, and Behrooz Mashadi",
+      "year": 2024,
+      "venue": "Expert Systems with Applications, 255:124569",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ehsan Vakili, Abdollah Amirkhani, and Behrooz Mashadi.\nDqn-based ethical decision-making for self-driving cars in\nunavoidable crashes: An applied ethical knob. Expert Sys-\ntems with Applications, 255:124569, 2024. 7"
+      }
+    },
+    {
+      "id": "p45-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Competitive and cooperative behaviour an",
+      "title": "Competitive and cooperative behaviour analysis of connected and autonomous vehicles across unsignalised intersections: A game-theoretic approach",
+      "authors": "Hua Wang, Qiang Meng, Shukai Chen, and Xiaoning Zhang",
+      "year": 2021,
+      "venue": "Transportation research part B: methodological, 149:322–346",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hua Wang, Qiang Meng, Shukai Chen, and Xiaoning Zhang.\nCompetitive and cooperative behaviour analysis of con-\nnected and autonomous vehicles across unsignalised inter-\nsections: A game-theoretic approach.\nTransportation re-\nsearch part B: methodological, 149:322–346, 2021. 2"
+      }
+    },
+    {
+      "id": "p45-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Ego-centric learning of communicative wo",
+      "title": "Ego-centric learning of communicative world models for autonomous driving",
+      "authors": "Hang Wang, Dechen Gao, and Junshan Zhang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.08149",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Hang Wang, Dechen Gao, and Junshan Zhang. Ego-centric\nlearning of communicative world models for autonomous\ndriving. arXiv preprint arXiv:2506.08149, 2025. 3"
+      }
+    },
+    {
+      "id": "p45-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Ltp: Lane-based trajectory prediction fo",
+      "title": "Ltp: Lane-based trajectory prediction for autonomous driving",
+      "authors": "Jingke Wang, Tengju Ye, Ziqing Gu, and Junbo Chen",
+      "year": 2022,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jingke Wang, Tengju Ye, Ziqing Gu, and Junbo Chen. Ltp:\nLane-based trajectory prediction for autonomous driving. In\nProceedings of the IEEE/CVF Conference on Computer Vi-\nsion and Pattern Recognition, pages 17134–17142, 2022. 1"
+      }
+    },
+    {
+      "id": "p45-ref38",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Hybrid-driving: An autonomous driving de",
+      "title": "Hybrid-driving: An autonomous driving decision framework integrating large language models, knowledge graphs and driving rules",
+      "authors": "Jiabao Wang, Zepeng Wu, Qian Dong, Lingzhong Meng, Yunzhi Xue, and Yukuan Yang",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiabao Wang, Zepeng Wu, Qian Dong, Lingzhong Meng,\nYunzhi Xue, and Yukuan Yang.\nHybrid-driving: An au-\ntonomous driving decision framework integrating large lan-\nguage models, knowledge graphs and driving rules. In Pro-\nceedings of the AAAI Conference on Artificial Intelligence,\npages 826–833, 2025. 2"
+      }
+    },
+    {
+      "id": "p45-ref39",
+      "role": "cited",
+      "group": "methods",
+      "label": "Intelligent vehicle driving decision-mak",
+      "title": "Intelligent vehicle driving decision-making model based on variational autoencoder network and deep reinforcement learning",
+      "authors": "Shufeng Wang, Zhengli Wang, Xinkai Wang, Qingwei Liang, and Lingyi Meng",
+      "year": 2025,
+      "venue": "Expert Systems with Applications, 268:126319",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Shufeng Wang, Zhengli Wang, Xinkai Wang, Qingwei\nLiang, and Lingyi Meng.\nIntelligent vehicle driving\ndecision-making model based on variational autoencoder\nnetwork and deep reinforcement learning. Expert Systems\nwith Applications, 268:126319, 2025. 3"
+      }
+    },
+    {
+      "id": "p45-ref40",
+      "role": "cited",
+      "group": "methods",
+      "label": "Research on autonomous driving decision-",
+      "title": "Research on autonomous driving decision-making strategies based deep reinforcement learning",
+      "authors": "Zixiang Wang, Hao Yan, Changsong Wei, Junyu Wang, Shi Bo, and Minheng Xiao",
+      "year": 2024,
+      "venue": "In Proceedings of the 2024 4th International Conference on Internet of Things and Machine Learning",
+      "noteZh": "原论文参考文献 [40]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zixiang Wang, Hao Yan, Changsong Wei, Junyu Wang, Shi\nBo, and Minheng Xiao. Research on autonomous driving\ndecision-making strategies based deep reinforcement learn-\ning. In Proceedings of the 2024 4th International Conference\non Internet of Things and Machine Learning, pages 211–215,\n2024. 3"
+      }
+    },
+    {
+      "id": "p45-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "Dyna-ppo reinforcement learning with gau",
+      "title": "Dyna-ppo reinforcement learning with gaussian process for the continuous action decision-making in autonomous driving",
+      "authors": "Guanlin Wu, Wenqi Fang, Ji Wang, Pin Ge, Jiang Cao, Yang Ping, and Peng Gou",
+      "year": 2023,
+      "venue": "Applied Intelligence, 53(13):16893–",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Guanlin Wu, Wenqi Fang, Ji Wang, Pin Ge, Jiang Cao, Yang\nPing, and Peng Gou. Dyna-ppo reinforcement learning with\ngaussian process for the continuous action decision-making\nin autonomous driving. Applied Intelligence, 53(13):16893–\n16907, 2023. 7"
+      }
+    },
+    {
+      "id": "p45-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Reinforcement learning for mixed autonom",
+      "title": "Reinforcement learning for mixed autonomy intersections",
+      "authors": "Zhongxia Yan and Cathy Wu",
+      "year": 2021,
+      "venue": "In 2021 IEEE International Intelligent Transportation Systems Conference (ITSC)",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zhongxia Yan and Cathy Wu. Reinforcement learning for\nmixed autonomy intersections. In 2021 IEEE International\nIntelligent Transportation Systems Conference (ITSC), pages\n2089–2094. IEEE, 2021. 2"
+      }
+    },
+    {
+      "id": "p45-ref43",
+      "role": "cited",
+      "group": "methods",
+      "label": "Generalized predictive model for autonom",
+      "title": "Generalized predictive model for autonomous driving",
+      "authors": "Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo, et al",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [43]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li,\nBo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo,\net al. Generalized predictive model for autonomous driving.\nIn Proceedings of the IEEE/CVF Conference on Computer\nVision and Pattern Recognition, pages 14662–14672, 2024."
+      }
+    },
+    {
+      "id": "p45-ref44",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sobol sequence rrt* and numerical optima",
+      "title": "Sobol sequence rrt* and numerical optimal joint algorithm-based automatic parking trajectory planning of four-wheel steering vehicles",
+      "authors": "Jiulong Yang, Junnian Wang, Jiajun Li, Xiangzhe Meng, Xingwei Jiang, and Changgang Lu",
+      "year": 2025,
+      "venue": "Robotics and Autonomous Systems, 186:104909",
+      "noteZh": "原论文参考文献 [44]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiulong Yang, Junnian Wang, Jiajun Li, Xiangzhe Meng,\nXingwei Jiang, and Changgang Lu. Sobol sequence rrt* and\nnumerical optimal joint algorithm-based automatic parking\ntrajectory planning of four-wheel steering vehicles. Robotics\nand Autonomous Systems, 186:104909, 2025. 2"
+      }
+    },
+    {
+      "id": "p45-ref45",
+      "role": "cited",
+      "group": "methods",
+      "label": "Carplanner: Consistent auto-regressive t",
+      "title": "Carplanner: Consistent auto-regressive trajectory planning for large-scale reinforcement learning in autonomous driving",
+      "authors": "Dongkun Zhang, Jiaming Liang, Ke Guo, Sha Lu, Qi Wang, Rong Xiong, Zhenwei Miao, and Yue Wang",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [45]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Dongkun Zhang, Jiaming Liang, Ke Guo, Sha Lu, Qi Wang,\nRong Xiong, Zhenwei Miao, and Yue Wang. Carplanner:\nConsistent auto-regressive trajectory planning for large-scale\nreinforcement learning in autonomous driving. In Proceed-\nings of the Computer Vision and Pattern Recognition Con-\nference, pages 17239–17248, 2025. 3"
+      }
+    },
+    {
+      "id": "p45-ref46",
+      "role": "cited",
+      "group": "tools",
+      "label": "Scalable constrained policy optimization",
+      "title": "Scalable constrained policy optimization for safe multi-agent reinforcement learning",
+      "authors": "Lijun Zhang, Lin Li, Wei Wei, Huizhong Song, Yaodong Yang, and Jiye Liang",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:138698–",
+      "noteZh": "原论文参考文献 [46]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Lijun Zhang, Lin Li, Wei Wei, Huizhong Song, Yaodong\nYang, and Jiye Liang. Scalable constrained policy optimiza-\ntion for safe multi-agent reinforcement learning. Advances\nin Neural Information Processing Systems, 37:138698–\n138730, 2024. 3"
+      }
+    },
+    {
+      "id": "p45-ref47",
+      "role": "cited",
+      "group": "methods",
+      "label": "A novel learning framework for sampling-",
+      "title": "A novel learning framework for sampling-based motion planning in autonomous driving",
+      "authors": "Yifan Zhang, Jinghuai Zhang, Jindi Zhang, Jianping Wang, Kejie Lu, and Jeff Hong",
+      "year": 2020,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [47]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yifan Zhang, Jinghuai Zhang, Jindi Zhang, Jianping Wang,\nKejie Lu, and Jeff Hong. A novel learning framework for\nsampling-based motion planning in autonomous driving. In\nProceedings of the AAAI Conference on Artificial Intelli-\ngence, pages 1202–1209, 2020. 2"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入47/47条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 47,
+    "includedReferences": 47
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

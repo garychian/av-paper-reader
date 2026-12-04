@@ -1,0 +1,763 @@
+{
+  "paperId": "p26",
+  "title": "MeanFuser: Fast One-Step Multi-Modal Trajectory Generation and Adaptive Reconstruction via MeanFlow for End-to-End Autonomous Driving",
+  "titleZh": "MeanFuser：用 MeanFlow 实现端到端驾驶中的一步多模态轨迹生成与自适应重建",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p26",
+      "role": "center",
+      "label": "MeanFuser",
+      "title": "MeanFuser: Fast One-Step Multi-Modal Trajectory Generation and Adaptive Reconstruction via MeanFlow for End-to-End Autonomous Driving",
+      "authors": "Junli Wang, Yinan Zheng, Xueyi Liu, Zebin Xing, Pengfei Li, Kun Ma, Hangjun Ye, Guang Chen, Guang Li, Long Chen, Zhongpu Xia, Qichao Zhang",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p26",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "MeanFuser: Fast One-Step Multi-Modal Trajectory Generation and Adaptive\nReconstruction via MeanFlow for End-to-End Autonomous Driving\nJunli Wang1,2,3, Yinan Zheng3,4, Xueyi Liu1,2, Zebin Xing1,2, Pengfei Li4, Kun Ma3,\nHangjun Ye3, Guang Chen3, Guang Li3, Long Chen3, Zhongpu Xia1,2, Qichao Zhang1,2†\n1 SKL-MAIS, Institute of Automation, Chinese Academy of Sciences\n2 School of Artificial Intelligence, University of Chinese Academy of Sciences\n3 Xiaomi EV\n4 Institute for AI Industry Research (AIR), Tsinghua University\nAbstract\nGenerative models have shown great potential in tra-\njectory planning. Recent studies demonstrate that anchor-\nguided generative models are effective in modeling the un-\ncertainty of driving behaviors and improving overall per-\nformance. However, these methods rely on discrete anchor\nvocabularies that must sufficiently cover the trajectory dis-\ntribution during testing to ensure robustness, inducing an\ninherent trade-off between vocabulary size and model per-\nformance. To overcome this limitation, we propose Mean-\nFuser, an end-to-end autonomous driving method that en-\nhances both efficiency and robustness through three key de-\nsigns. (1) We introduce Gaussian Mixture Noise (GMN)\nto guide generative sampling, enabling a continuous rep-\nresentation of the trajectory space and eliminating the de-\npendency on discrete anchor vocabularies. (2) We adapt\n“MeanFlow Identity” to end-to-end planning, which mod-\nels the mean velocity field between GMN and trajectory\ndistribution instead of the instantaneous velocity field used\nin vanilla flow matching methods, effectively eliminating\nnumerical errors from ODE solvers and significantly ac-\ncelerating inference.\n(3) We design a lightweight Adap-\ntive Reconstruction Module (ARM) that enables the model\nto implicitly select from all sampled proposals or recon-\nstruct a new trajectory when none is satisfactory via at-\ntention weights.Experiments on the NAVSIM closed-loop\nbenchmark demonstrate that MeanFuser achieves outstand-\ning performance without the supervision of the PDM Score\nand exceptional inference efficiency, offering a robust and\nefficient solution for end-to-end autonomous driving.\n† Corresponding author. This work is supported by the Beijing Natural\nScience Foundation-Xiaomi Innovation Joint Fund L253007, and Beijing\nNatural Science Foundation under Grant 4242052. Our code are available\nat https://github.com/wjl2244/MeanFuser.\nMeanFlow\nAdaptive\nReconstruction\nContext features\nScore\nProposals\nProposals\nGoals/Anchors\nGaussian Noise\nGaussian Mixture Noise\nConditions\nConditions\nExisting \nmethods\nProposed \nmethod\nContext features\nOne-Step\nPerformance\nDiffusion\nOne-Step\nFlow Matching\nOne-Step \nPerformance\n(a)\n(b)\nFigure 1.\n(a) illustrates the differences between our proposed\nmethod and existing generative approaches, highlighting the intro-\nduction of Gaussian mixture noise to replace anchor vocabularies,\none-step sampling, and the adaptive reconstruction module. (b)\nshows the advantages of MeanFuser over GoalFlow[33], Hydra-\nMDP[20], and DiffusionDrive[22] in terms of closed-loop perfor-\nmance, inference speed and plan module inference speed.\n1. Introduction\nEnd-to-end autonomous driving[2, 7, 13, 25, 39] has at-\ntracted considerable attention as it directly learns the map-\narXiv:2602.20060v2  [cs.CV]  26 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p26-ref1",
+      "role": "cited",
+      "group": "data",
+      "label": "nuplan: A closed-loop ml-based planning ",
+      "title": "nuplan: A closed-loop ml-based planning benchmark for autonomous vehicles",
+      "authors": "Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit Fong, Eric Wolff, Alex Lang, Luke Fletcher, Oscar Beijbom, and Sammy Omari",
+      "year": 2021,
+      "venue": "arXiv preprint arXiv:2106.11810",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit\nFong, Eric Wolff, Alex Lang, Luke Fletcher, Oscar Beijbom,\nand Sammy Omari. nuplan: A closed-loop ml-based plan-\nning benchmark for autonomous vehicles.\narXiv preprint\narXiv:2106.11810, 2021. 7"
+      }
+    },
+    {
+      "id": "p26-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end autonomous driving: Challenge",
+      "title": "End-to-end autonomous driving: Challenges and frontiers",
+      "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, and Hongyang Li",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, An-\ndreas Geiger, and Hongyang Li.\nEnd-to-end autonomous\ndriving: Challenges and frontiers. IEEE Transactions on Pat-\ntern Analysis and Machine Intelligence, 2024. 1"
+      }
+    },
+    {
+      "id": "p26-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vadv2: End-to-end vectorized autonomous ",
+      "title": "Vadv2: End-to-end vectorized autonomous driving via probabilistic planning",
+      "authors": "Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing Xu, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang Wang",
+      "year": 2026,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing\nXu, Qian Zhang, Chang Huang, Wenyu Liu, and Xinggang\nWang. Vadv2: End-to-end vectorized autonomous driving\nvia probabilistic planning. In The Thirteenth International\nConference on Learning Representations, 2026. 2, 3, 6"
+      }
+    },
+    {
+      "id": "p26-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Boosting continuous control with consist",
+      "title": "Boosting continuous control with consistency policy",
+      "authors": "Yuhui Chen, Haoran Li, and Dongbin Zhao",
+      "year": 2024,
+      "venue": "In Proceedings of the 23rd International Conference on Autonomous Agents and Multiagent Systems",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuhui Chen, Haoran Li, and Dongbin Zhao. Boosting contin-\nuous control with consistency policy. In Proceedings of the\n23rd International Conference on Autonomous Agents and\nMultiagent Systems, pages 335–344, 2024. 3"
+      }
+    },
+    {
+      "id": "p26-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Conrft: A reinforced fine-tuning method ",
+      "title": "Conrft: A reinforced fine-tuning method for vla models via consistency policy",
+      "authors": "Yuhui Chen, Shuai Tian, Shugao Liu, Yingting Zhou, Haoran Li, and Dongbin Zhao",
+      "year": 2025,
+      "venue": "In Robotics: Science and Systems (RSS)",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuhui Chen, Shuai Tian, Shugao Liu, Yingting Zhou, Hao-\nran Li, and Dongbin Zhao. Conrft: A reinforced fine-tuning\nmethod for vla models via consistency policy. In Robotics:\nScience and Systems (RSS), 2025. 3"
+      }
+    },
+    {
+      "id": "p26-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusion policy: Visuomotor policy lear",
+      "title": "Diffusion policy: Visuomotor policy learning via action diffusion",
+      "authors": "Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun Du, Benjamin Burchfiel, Russ Tedrake, and Shuran Song",
+      "year": 2023,
+      "venue": "The International Journal of Robotics Research, page",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Cheng Chi, Zhenjia Xu, Siyuan Feng, Eric Cousineau, Yilun\nDu, Benjamin Burchfiel, Russ Tedrake, and Shuran Song.\nDiffusion policy: Visuomotor policy learning via action dif-\nfusion. The International Journal of Robotics Research, page\n02783649241273668, 2023. 2"
+      }
+    },
+    {
+      "id": "p26-ref7",
+      "role": "cited",
+      "group": "tools",
+      "label": "Transfuser: Imitation with transformer-b",
+      "title": "Transfuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, and Andreas Geiger",
+      "year": 2022,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(11):12878–12895",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu,\nKatrin Renz, and Andreas Geiger.\nTransfuser: Imitation\nwith transformer-based sensor fusion for autonomous driv-\ning. IEEE Transactions on Pattern Analysis and Machine\nIntelligence, 45(11):12878–12895, 2022. 1, 2, 3, 6, 7"
+      }
+    },
+    {
+      "id": "p26-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Cfg++: Manifold-constrained classifier f",
+      "title": "Cfg++: Manifold-constrained classifier free guidance for diffusion models",
+      "authors": "Hyungjin Chung, Jeongsol Kim, Geon Yeong Park, Hyelin Nam, and Jong Chul Ye",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.08070",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Hyungjin Chung, Jeongsol Kim, Geon Yeong Park, Hyelin\nNam, and Jong Chul Ye. Cfg++: Manifold-constrained clas-\nsifier free guidance for diffusion models.\narXiv preprint\narXiv:2406.08070, 2024. 2"
+      }
+    },
+    {
+      "id": "p26-ref9",
+      "role": "cited",
+      "group": "data",
+      "label": "Navsim: Data-driven non-reactive autonom",
+      "title": "Navsim: Data-driven non-reactive autonomous vehicle simulation and benchmarking",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Tianyu Li, Xinshuo Weng, Zhiyu Huang, Zetong Yang, Hongyang Li, Igor Gilitschenski, Boris Ivanovic, Marco Pavone, et al",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:28706–28719",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Daniel Dauner, Marcel Hallgarten, Tianyu Li, Xinshuo\nWeng, Zhiyu Huang, Zetong Yang, Hongyang Li, Igor\nGilitschenski, Boris Ivanovic, Marco Pavone, et al. Navsim:\nData-driven non-reactive autonomous vehicle simulation and\nbenchmarking. Advances in Neural Information Processing\nSystems, 37:28706–28719, 2024. 6"
+      }
+    },
+    {
+      "id": "p26-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Consistency policy with categorical crit",
+      "title": "Consistency policy with categorical critic for autonomous driving",
+      "authors": "Xing Fang, Qichao Zhang, Haoran Li, and Dongbin Zhao",
+      "year": 2025,
+      "venue": "In Proceedings of the 24th International Conference on Autonomous Agents and Multiagent Systems",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xing Fang, Qichao Zhang, Haoran Li, and Dongbin Zhao.\nConsistency policy with categorical critic for autonomous\ndriving. In Proceedings of the 24th International Confer-\nence on Autonomous Agents and Multiagent Systems, pages\n731–739, 2025. 3"
+      }
+    },
+    {
+      "id": "p26-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mean flows for one-step generative model",
+      "title": "Mean flows for one-step generative modeling",
+      "authors": "Zhengyang Geng, Mingyang Deng, Xingjian Bai, J Zico Kolter, and Kaiming He",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.13447",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhengyang Geng, Mingyang Deng, Xingjian Bai, J Zico\nKolter, and Kaiming He. Mean flows for one-step genera-\ntive modeling. arXiv preprint arXiv:2505.13447, 2025. 2,"
+      }
+    },
+    {
+      "id": "p26-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Denoising diffusion probabilistic models",
+      "title": "Denoising diffusion probabilistic models",
+      "authors": "Jonathan Ho, Ajay Jain, and Pieter Abbeel",
+      "year": 2020,
+      "venue": "Advances in neural information processing systems, 33:6840–6851",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising dif-\nfusion probabilistic models. Advances in neural information\nprocessing systems, 33:6840–6851, 2020. 2"
+      }
+    },
+    {
+      "id": "p26-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "St-p3: End-to-end vision-based autonomou",
+      "title": "St-p3: End-to-end vision-based autonomous driving via spatial-temporal feature learning",
+      "authors": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi Yan, and Dacheng Tao",
+      "year": 2022,
+      "venue": "In European Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi\nYan, and Dacheng Tao. St-p3: End-to-end vision-based au-\ntonomous driving via spatial-temporal feature learning. In\nEuropean Conference on Computer Vision, pages 533–549.\nSpringer, 2022. 1"
+      }
+    },
+    {
+      "id": "p26-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Planning-oriented autonomous driving",
+      "title": "Planning-oriented autonomous driving",
+      "authors": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai Wang, et al",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,\nXizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai\nWang, et al. Planning-oriented autonomous driving. In Pro-\nceedings of the IEEE/CVF conference on computer vision\nand pattern recognition, pages 17853–17862, 2023. 2, 3, 6"
+      }
+    },
+    {
+      "id": "p26-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vad: Vectorized scene representation for",
+      "title": "Vad: Vectorized scene representation for efficient autonomous driving",
+      "authors": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie\nChen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,\nand Xinggang Wang.\nVad: Vectorized scene representa-\ntion for efficient autonomous driving. In Proceedings of the\nIEEE/CVF International Conference on Computer Vision,\npages 8340–8350, 2023. 2, 3"
+      }
+    },
+    {
+      "id": "p26-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Motiondiffuser: Controllable multi-agent",
+      "title": "Motiondiffuser: Controllable multi-agent motion prediction using diffusion",
+      "authors": "Chiyu Max Jiang, Andre Cornman, Cheolho Park, Benjamin Sapp, Yin Zhou, and Dragomir Anguelov",
+      "year": 2023,
+      "venue": "In 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Chiyu Max Jiang, Andre Cornman, Cheolho Park, Benjamin\nSapp, Yin Zhou, and Dragomir Anguelov. Motiondiffuser:\nControllable multi-agent motion prediction using diffusion.\nIn 2023 IEEE/CVF Conference on Computer Vision and Pat-\ntern Recognition (CVPR), pages 9644–9653. IEEE Com-\nputer Society, 2023. 3"
+      }
+    },
+    {
+      "id": "p26-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Generalizing consistency policy to visua",
+      "title": "Generalizing consistency policy to visual rl with prioritized proximal experience regularization",
+      "authors": "Haoran Li, Zhennan Jiang, Yuhui Chen, and Dongbin Zhao",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems, 37:109672–109700",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Haoran Li, Zhennan Jiang, Yuhui Chen, and Dongbin Zhao.\nGeneralizing consistency policy to visual rl with prioritized\nproximal experience regularization. Advances in Neural In-\nformation Processing Systems, 37:109672–109700, 2024. 3"
+      }
+    },
+    {
+      "id": "p26-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hydra-mdp++: Advancing end-to-end drivin",
+      "title": "Hydra-mdp++: Advancing end-to-end driving via expert-guided hydra-distillation",
+      "authors": "Kailin Li, Zhenxin Li, Shiyi Lan, Yuan Xie, Zhizhong Zhang, Jiayi Liu, Zuxuan Wu, Zhiding Yu, and Jose M Alvarez",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.12820",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kailin Li, Zhenxin Li, Shiyi Lan, Yuan Xie, Zhizhong\nZhang, Jiayi Liu, Zuxuan Wu, Zhiding Yu, and Jose M\nAlvarez.\nHydra-mdp++:\nAdvancing end-to-end driv-\ning via expert-guided hydra-distillation.\narXiv preprint\narXiv:2503.12820, 2025. 6"
+      }
+    },
+    {
+      "id": "p26-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "End-to-end driving with online trajector",
+      "title": "End-to-end driving with online trajectory evaluation via bev world model",
+      "authors": "Yingyan Li, Yuqi Wang, Yang Liu, Jiawei He, Lue Fan, and Zhaoxiang Zhang",
+      "year": 2025,
+      "venue": "In International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yingyan Li, Yuqi Wang, Yang Liu, Jiawei He, Lue Fan, and\nZhaoxiang Zhang. End-to-end driving with online trajectory\nevaluation via bev world model. In International Conference\non Computer Vision, 2025. 3, 6"
+      }
+    },
+    {
+      "id": "p26-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hydra-mdp: End-to-end multimodal plannin",
+      "title": "Hydra-mdp: End-to-end multimodal planning with multitarget hydra-distillation",
+      "authors": "Zhenxin Li, Kailin Li, Shihao Wang, Shiyi Lan, Zhiding Yu, Yishen Ji, Zhiqi Li, Ziyue Zhu, Jan Kautz, Zuxuan Wu, et al",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.06978",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhenxin Li, Kailin Li, Shihao Wang, Shiyi Lan, Zhiding Yu,\nYishen Ji, Zhiqi Li, Ziyue Zhu, Jan Kautz, Zuxuan Wu, et al.\nHydra-mdp: End-to-end multimodal planning with multi-\ntarget hydra-distillation. arXiv preprint arXiv:2406.06978,\n2024. 1, 2, 3, 6"
+      }
+    },
+    {
+      "id": "p26-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Is ego status all you need for open-loop",
+      "title": "Is ego status all you need for open-loop end-to-end autonomous driving",
+      "authors": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M Alvarez",
+      "year": 2024,
+      "venue": "In 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz,\nTong Lu, and Jose M Alvarez. Is ego status all you need\nfor open-loop end-to-end autonomous driving?\nIn 2024\nIEEE/CVF Conference on Computer Vision and Pattern\nRecognition (CVPR), pages 14864–14873. IEEE Computer\nSociety, 2024. 6"
+      }
+    },
+    {
+      "id": "p26-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusiondrive: Truncated diffusion mode",
+      "title": "Diffusiondrive: Truncated diffusion model for end-to-end autonomous driving",
+      "authors": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng Wang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang, Qian Zhang, et al",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Bencheng Liao, Shaoyu Chen, Haoran Yin, Bo Jiang, Cheng\nWang, Sixu Yan, Xinbang Zhang, Xiangyu Li, Ying Zhang,\nQian Zhang, et al. Diffusiondrive: Truncated diffusion model\nfor end-to-end autonomous driving. In Proceedings of the\nComputer Vision and Pattern Recognition Conference, pages\n12037–12047, 2025. 1, 2, 3, 6"
+      }
+    },
+    {
+      "id": "p26-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Flow matching for generative modeling",
+      "title": "Flow matching for generative modeling",
+      "authors": "Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2210.02747",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximil-\nian Nickel, and Matt Le. Flow matching for generative mod-\neling. arXiv preprint arXiv:2210.02747, 2022. 2, 3, 4"
+      }
+    },
+    {
+      "id": "p26-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Flow straight and fast: Learning to gene",
+      "title": "Flow straight and fast: Learning to generate and transfer data with rectified flow",
+      "authors": "Xingchao Liu, Chengyue Gong, and Qiang Liu",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2209.03003",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xingchao Liu, Chengyue Gong, and Qiang Liu.\nFlow\nstraight and fast: Learning to generate and transfer data with\nrectified flow. arXiv preprint arXiv:2209.03003, 2022. 2, 3"
+      }
+    },
+    {
+      "id": "p26-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "Reasonplan: Unified scene prediction and",
+      "title": "Reasonplan: Unified scene prediction and decision reasoning for closed-loop autonomous driving",
+      "authors": "Xueyi Liu, Zuodong Zhong, Qichao Zhang, Yuxin Guo, Yupeng Zheng, Junli Wang, Dongbin Zhao, Yun-Fu Liu, Zhiguo Su, Yinfeng Gao, et al",
+      "year": 2025,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Xueyi Liu, Zuodong Zhong, Qichao Zhang, Yuxin Guo,\nYupeng Zheng, Junli Wang, Dongbin Zhao, Yun-Fu Liu,\nZhiguo Su, Yinfeng Gao, et al.\nReasonplan:\nUnified\nscene prediction and decision reasoning for closed-loop au-\ntonomous driving. In Conference on Robot Learning, pages\n3051–3068. PMLR, 2025. 1"
+      }
+    },
+    {
+      "id": "p26-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mp1: Meanflow tames policy learning in 1",
+      "title": "Mp1: Meanflow tames policy learning in 1-step for robotic manipulation",
+      "authors": "Juyi Sheng, Ziyi Wang, Peiming Li, and Mengyuan Liu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.10543",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Juyi Sheng, Ziyi Wang, Peiming Li, and Mengyuan Liu.\nMp1: Meanflow tames policy learning in 1-step for robotic\nmanipulation. arXiv preprint arXiv:2507.10543, 2025. 2"
+      }
+    },
+    {
+      "id": "p26-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Denoising diffusion implicit models",
+      "title": "Denoising diffusion implicit models",
+      "authors": "Jiaming Song, Chenlin Meng, and Stefano Ermon",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2010.02502",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jiaming\nSong,\nChenlin\nMeng,\nand\nStefano\nErmon.\nDenoising diffusion implicit models.\narXiv preprint\narXiv:2010.02502, 2020. 2"
+      }
+    },
+    {
+      "id": "p26-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Score-based generative modeling through ",
+      "title": "Score-based generative modeling through stochastic differential equations",
+      "authors": "Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Abhishek Kumar, Stefano Ermon, and Ben Poole",
+      "year": 2020,
+      "venue": "arXiv preprint arXiv:2011.13456",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Ab-\nhishek Kumar, Stefano Ermon, and Ben Poole. Score-based\ngenerative modeling through stochastic differential equa-\ntions. arXiv preprint arXiv:2011.13456, 2020. 2"
+      }
+    },
+    {
+      "id": "p26-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Sparsedrive: End-to-end autonomous drivi",
+      "title": "Sparsedrive: End-to-end autonomous driving via sparse scene representation",
+      "authors": "Wenchao Sun, Xuewu Lin, Yining Shi, Chuang Zhang, Haoran Wu, and Sifa Zheng",
+      "year": 2025,
+      "venue": "In 2025 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Wenchao Sun, Xuewu Lin, Yining Shi, Chuang Zhang, Hao-\nran Wu, and Sifa Zheng.\nSparsedrive:\nEnd-to-end au-\ntonomous driving via sparse scene representation. In 2025\nIEEE International Conference on Robotics and Automation\n(ICRA), pages 8795–8801. IEEE, 2025. 3"
+      }
+    },
+    {
+      "id": "p26-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Consistencydrive: Efficient end-to-end a",
+      "title": "Consistencydrive: Efficient end-to-end autonomous driving with consistency models",
+      "authors": "Junli Wang and Qichao Zhang",
+      "year": 2025,
+      "venue": "In 2025 10th International Conference on Control, Robotics and Cybernetics (CRC)",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Junli Wang and Qichao Zhang. Consistencydrive: Efficient\nend-to-end autonomous driving with consistency models. In\n2025 10th International Conference on Control, Robotics\nand Cybernetics (CRC), pages 57–62. IEEE, 2025. 3"
+      }
+    },
+    {
+      "id": "p26-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "Pseudo-simulation for autonomous driving",
+      "title": "Pseudo-simulation for autonomous driving",
+      "authors": "Cao Wei, Hallgarten Marcel, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.04218",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Cao Wei, Hallgarten Marcel, et al. Pseudo-simulation for au-\ntonomous driving. arXiv preprint arXiv:2506.04218, 2025."
+      }
+    },
+    {
+      "id": "p26-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Para-drive: Parallelized architecture fo",
+      "title": "Para-drive: Parallelized architecture for realtime autonomous driving",
+      "authors": "Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and Marco Pavone",
+      "year": 2024,
+      "venue": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and\nMarco Pavone. Para-drive: Parallelized architecture for real-\ntime autonomous driving. In Proceedings of the IEEE/CVF\nConference on Computer Vision and Pattern Recognition,\npages 15449–15458, 2024. 3"
+      }
+    },
+    {
+      "id": "p26-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Goalflow: Goal-driven flow matching for ",
+      "title": "Goalflow: Goal-driven flow matching for multimodal trajectories generation in endto-end autonomous driving",
+      "authors": "Zebin Xing, Xingyu Zhang, et al",
+      "year": 2025,
+      "venue": "In Proceedings of the Computer Vision and Pattern Recognition Conference",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zebin Xing, Xingyu Zhang, et al. Goalflow: Goal-driven\nflow matching for multimodal trajectories generation in end-\nto-end autonomous driving. In Proceedings of the Computer\nVision and Pattern Recognition Conference, pages 1602–\n1611, 2025. 1, 2, 3, 6"
+      }
+    },
+    {
+      "id": "p26-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusion-es: Gradient-free planning wit",
+      "title": "Diffusion-es: Gradient-free planning with diffusion for autonomous and instruction-guided driving",
+      "authors": "Brian Yang, Huangyuan Su, Nikolaos Gkanatsios, TsungWei Ke, Ayush Jain, Jeff Schneider, and Katerina Fragkiadaki",
+      "year": 2024,
+      "venue": "In 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Brian Yang, Huangyuan Su, Nikolaos Gkanatsios, Tsung-\nWei Ke, Ayush Jain, Jeff Schneider, and Katerina Fragki-\nadaki.\nDiffusion-es:\nGradient-free planning with diffu-\nsion for autonomous and instruction-guided driving.\nIn\n2024 IEEE/CVF Conference on Computer Vision and Pat-\ntern Recognition (CVPR), pages 15342–15353. IEEE Com-\nputer Society, 2024. 3"
+      }
+    },
+    {
+      "id": "p26-ref35",
+      "role": "cited",
+      "group": "methods",
+      "label": "Worldrft: Latent world model planning wi",
+      "title": "Worldrft: Latent world model planning with reinforcement fine-tuning for autonomous driving",
+      "authors": "Pengxuan Yang, Ben Lu, Zhongpu Xia, Chao Han, Yinfeng Gao, Teng Zhang, Kun Zhan, XianPeng Lang, Yupeng Zheng, and Qichao Zhang",
+      "year": 2026,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Pengxuan Yang, Ben Lu, Zhongpu Xia, Chao Han, Yin-\nfeng Gao, Teng Zhang, Kun Zhan, XianPeng Lang, Yupeng\nZheng, and Qichao Zhang. Worldrft: Latent world model\nplanning with reinforcement fine-tuning for autonomous\ndriving. In Proceedings of the AAAI Conference on Artifi-\ncial Intelligence, pages 11649–11657, 2026. 3"
+      }
+    },
+    {
+      "id": "p26-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drivesuprim: Towards precise trajectory ",
+      "title": "Drivesuprim: Towards precise trajectory selection for end-to-end planning",
+      "authors": "Wenhao Yao, Zhenxin Li, Shiyi Lan, Zi Wang, Xinglong Sun, Jose M Alvarez, and Zuxuan Wu",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.06659",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Wenhao Yao, Zhenxin Li, Shiyi Lan, Zi Wang, Xinglong\nSun, Jose M Alvarez, and Zuxuan Wu. Drivesuprim: To-\nwards precise trajectory selection for end-to-end planning.\narXiv preprint arXiv:2506.06659, 2025. 6"
+      }
+    },
+    {
+      "id": "p26-ref37",
+      "role": "cited",
+      "group": "methods",
+      "label": "Epona: Autoregressive diffusion world mo",
+      "title": "Epona: Autoregressive diffusion world model for autonomous driving",
+      "authors": "Kaiwen Zhang, Zhenyu Tang, Xiaotao Hu, , et al",
+      "year": 2025,
+      "venue": "In International Conference on Computer Vision, 2025",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Kaiwen Zhang, Zhenyu Tang, Xiaotao Hu, , et al. Epona:\nAutoregressive diffusion world model for autonomous driv-\ning. In International Conference on Computer Vision, 2025."
+      }
+    },
+    {
+      "id": "p26-ref38",
+      "role": "cited",
+      "group": "methods",
+      "label": "Flowpolicy: Enabling fast and robust 3d ",
+      "title": "Flowpolicy: Enabling fast and robust 3d flow-based policy via consistency flow matching for robot manipulation",
+      "authors": "Qinglun Zhang, Zhen Liu, Haoqiang Fan, Guanghui Liu, Bing Zeng, and Shuaicheng Liu",
+      "year": 2025,
+      "venue": "In Proceedings of the AAAI Conference on Artificial Intelligence",
+      "noteZh": "原论文参考文献 [38]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Qinglun Zhang, Zhen Liu, Haoqiang Fan, Guanghui Liu,\nBing Zeng, and Shuaicheng Liu. Flowpolicy: Enabling fast\nand robust 3d flow-based policy via consistency flow match-\ning for robot manipulation. In Proceedings of the AAAI Con-\nference on Artificial Intelligence, pages 14754–14762, 2025."
+      }
+    },
+    {
+      "id": "p26-ref39",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Dual-aeb: Synergizing rule-based and mul",
+      "title": "Dual-aeb: Synergizing rule-based and multimodal large language models for effective emergency braking",
+      "authors": "Wei Zhang, Pengfei Li, Junli Wang, Bingchuan Sun, Qihao Jin, Guangjun Bao, Shibo Rui, Yang Yu, Wenchao Ding, Peng Li, et al",
+      "year": 2025,
+      "venue": "In 2025 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [39]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Wei Zhang, Pengfei Li, Junli Wang, Bingchuan Sun, Qihao\nJin, Guangjun Bao, Shibo Rui, Yang Yu, Wenchao Ding,\nPeng Li, et al. Dual-aeb: Synergizing rule-based and multi-\nmodal large language models for effective emergency brak-\ning. In 2025 IEEE International Conference on Robotics and\nAutomation (ICRA), pages 14888–14895. IEEE, 2025. 1"
+      }
+    },
+    {
+      "id": "p26-ref41",
+      "role": "cited",
+      "group": "methods",
+      "label": "World4drive: End-to-end autonomous drivi",
+      "title": "World4drive: End-to-end autonomous driving via intention-aware physical latent world model",
+      "authors": "Yupeng Zheng, Pengxuan Yang, Zebin Xing, Qichao Zhang, Yuhang Zheng, Yinfeng Gao, Pengfei Li, Teng Zhang, Zhongpu Xia, Peng Jia, et al",
+      "year": 2025,
+      "venue": "In Proceedings of the IEEE/CVF International Conference on Computer Vision",
+      "noteZh": "原论文参考文献 [41]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yupeng Zheng, Pengxuan Yang, Zebin Xing, Qichao Zhang,\nYuhang Zheng, Yinfeng Gao, Pengfei Li, Teng Zhang,\nZhongpu Xia, Peng Jia, et al. World4drive: End-to-end au-\ntonomous driving via intention-aware physical latent world\nmodel. In Proceedings of the IEEE/CVF International Con-\nference on Computer Vision, pages 28632–28642, 2025. 3,"
+      }
+    },
+    {
+      "id": "p26-ref42",
+      "role": "cited",
+      "group": "methods",
+      "label": "Planagent: A multi-modal large language ",
+      "title": "Planagent: A multi-modal large language agent for closed-loop vehicle motion planning",
+      "authors": "Yupeng Zheng, Zebin Xing, Qichao Zhang, Bu Jin, Pengfei Li, Yuhang Zheng, Zhongpu Xia, Yaran Chen, and Dongbin Zhao",
+      "year": 2026,
+      "venue": "IEEE Transactions on Cognitive and Developmental Systems",
+      "noteZh": "原论文参考文献 [42]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10,
+          11
+        ],
+        "reference": "Yupeng Zheng, Zebin Xing, Qichao Zhang, Bu Jin, Pengfei\nLi, Yuhang Zheng, Zhongpu Xia, Yaran Chen, and Dongbin\nZhao. Planagent: A multi-modal large language agent for\nclosed-loop vehicle motion planning. IEEE Transactions on\nCognitive and Developmental Systems, pages 1–14, 2026. 2\nMeanFuser: Fast One-Step Multi-Modal Trajectory Generation and Adaptive\nReconstruction via MeanFlow for End-to-End Autonomous Driving"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入41/42条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+    "totalReferences": 42,
+    "includedReferences": 41
+  },
+  "omissions": [
+    {
+      "reference": 40,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yinan Zheng, Ruiming Liang, Kexin ZHENG, Jinliang\nZheng, Liyuan Mao, Jianxiong Li, Weihao Gu, Rui Ai,\nShengbo Eben Li, Xianyuan Zhan, et al. Diffusion-based\nplanning for autonomous driving with flexible guidance. In\nThe Thirteenth International Conference on Learning Rep-\nresentations. 3"
+      }
+    }
+  ],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

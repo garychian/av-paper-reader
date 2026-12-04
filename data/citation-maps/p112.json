@@ -1,0 +1,908 @@
+{
+  "paperId": "p112",
+  "title": "CooperScene: Multi-Modal Cooperative Autonomy Benchmark with C-V2X Communication Characterization",
+  "titleZh": "CooperScene：带蜂窝车联网通信刻画的多模态协同自主基准",
+  "authors": "Bo Wu, Ruoshen Mo, Justin Yue, Yanyu Zhang, Janice Nguyen, Guoyuan Wu, Amit Roy-Chowdhury, Matthew Barth, Hang Qiu",
+  "venue": "ECCV 2026",
+  "absUrl": "https://eccv.ecva.net/virtual/2026/poster/4574",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p112",
+      "role": "center",
+      "label": "CooperScene",
+      "title": "CooperScene: Multi-Modal Cooperative Autonomy Benchmark with C-V2X Communication Characterization",
+      "authors": "Bo Wu, Ruoshen Mo, Justin Yue, Yanyu Zhang, Janice Nguyen, Guoyuan Wu, Amit Roy-Chowdhury, Matthew Barth, Hang Qiu",
+      "year": 2026,
+      "venue": "ECCV 2026",
+      "libraryId": "p112",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "CooperScene: Multi-Modal Cooperative\nAutonomy Benchmark with C-V2X\nCommunication Characterization\nBo Wu∗, Ruoshen Mo∗, Justin Yue, Yanyu Zhang, Janice Nguyen, Guoyuan Wu,\nAmit Roy-Chowdhury, Matthew J. Barth, and Hang Qiu†\nUniversity of California, Riverside, USA\n{bwu109, rmo008, jyue009, yzhan831, jnguy172, guoyuanw, amitrc, barth, hangq}@ucr.edu\nCAV A\nInfrastructure\nData Overview\nInfrastructure\nThroughput\nCAV A\nCAV B\nCAV B\nCAV C\nCAV C\nFig. 1: CooperScene sample data visualization. Left: Overlay of point\nclouds from all agents (three connected autonomous vehicles (CAVs) in\nred, green, blue, and infrastructure in purple) with global 3D object\nlabels (yellow). Middle: Individual agent sensor views in local frames.\nRight: Real time C-V2X throughput measured between all agent pairs.\nAbstract. Cellular vehicle-to-everything (C-V2X) enables cooperative\nperception, prediction, and planning beyond the field of view of individual\nagents. However, existing datasets often overlook the complexities of real-\nworld deployment, such as limited communication bandwidth and its dy-\nnamics, heterogeneous sensing modalities, and scalability beyond a single\ncooperative partner. In this paper, we introduce CooperScene, a high-\nfidelity cooperative autonomy dataset with real-world C-V2X communica-\ntion characterization. The dataset is organized into diverse scenes, includ-\ning intersections, highway ramps, and parking lots. These scenes involve\nthree connected and autonomous vehicles (CAVs) and one infrastructure\nroadside unit (RSU), all equipped with multi-modal sensors and commer-\ncial off-the-shelf C-V2X communication radios. All scenes are annotated\nwith globally consistent 3D labels at 10 Hz, totaling 344K objects across\n59K frames, underpinned by tight sensor- and agent-synchronization,\ncentimeter-level localization and spatial alignment, precise cross-modality\ncalibration, and 3GPP-standard-compliant C-V2X communication. Coop-\nerScene establishes a rigorous benchmark for evaluating multi-agent\nscaling and actual performance in real-world deployable settings. Project\nwebsite for data and benchmark: https://cisl.ucr.edu/CooperScene.\nKeywords: Cooperative perception · C-V2X · Autonomous driving\n∗Equal contribution. † Corresponding author.\narXiv:2606.31219v1  [cs.CV]  30 Jun 2026\n"
+      }
+    },
+    {
+      "id": "p112-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "Digital cellular telecommunications system (phase 2+) (gsm); universal mobile telecommunications sys",
+      "title": "Digital cellular telecommunications system (phase 2+) (gsm); universal mobile telecommunications system (umts); lte; 5g; release description; release 14 (3gpp tr 21.914 version 14.0.0) — etsi tr 121 914 v14.0.0",
+      "authors": "3GPP, E..",
+      "year": 2018,
+      "venue": "Tech. Rep. TR 121 914 V14.0.0, ETSI (Jun",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "16. 3GPP, E..: Digital cellular telecommunications system (phase 2+) (gsm); universal mobile telecommunications system (umts); lte; 5g; release description; release 14 (3gpp tr 21.914 version 14.0.0) — etsi tr 121 914 v14.0.0. Tech. Rep. TR 121 914 V14.0.0, ETSI (Jun 2018), https://www.etsi.org/deliver/etsi_tr/ 121900_121999/121914/14.00.00_60/tr_121914v140000p.pdf, published June 2018. Accessed: 2025-11-13"
+      }
+    },
+    {
+      "id": "p112-ref-17",
+      "role": "cited",
+      "group": "method",
+      "label": "Department of transportation (dot),\" federal motor vehicle safety standards; v2v communications\", no",
+      "title": "Department of transportation (dot),\" federal motor vehicle safety standards; v2v communications\", notice of proposed rulemaking (nprm)",
+      "authors": "Administration, N.H.T.S., et al.",
+      "year": 2016,
+      "venue": "Tech. rep. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "17. Administration, N.H.T.S., et al.: Department of transportation (dot),\" federal motor vehicle safety standards; v2v communications\", notice of proposed rulemaking (nprm). Tech. rep. (2016)"
+      }
+    },
+    {
+      "id": "p112-ref-18",
+      "role": "cited",
+      "group": "method",
+      "label": "SAE J3216",
+      "title": "SAE J3216: Taxonomy and definitions for terms related to cooperative driving automation for on-road motor vehicles",
+      "authors": "Automation, C.D.",
+      "year": 2020,
+      "venue": "SAE International (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "18. Automation, C.D.: SAE J3216: Taxonomy and definitions for terms related to cooperative driving automation for on-road motor vehicles. SAE International (2020)"
+      }
+    },
+    {
+      "id": "p112-ref-19",
+      "role": "cited",
+      "group": "method",
+      "label": "A method for registration of 3-d shapes",
+      "title": "A method for registration of 3-d shapes",
+      "authors": "Besl, P., McKay, N.D.",
+      "year": 1992,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 14(2), 239–256 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "19. Besl, P., McKay, N.D.: A method for registration of 3-d shapes. IEEE Transactions on Pattern Analysis and Machine Intelligence 14(2), 239–256 (1992). https://doi. org/10.1109/34.121791"
+      }
+    },
+    {
+      "id": "p112-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "F-cooper",
+      "title": "F-cooper: Feature based cooperative perception for autonomous vehicle edge computing system using 3d point clouds",
+      "authors": "Chen, Q., Ma, X., Tang, S., Guo, J., Yang, Q., Fu, S.",
+      "year": 2019,
+      "venue": "In: Proceedings of the 4th ACM/IEEE Symposium on Edge Computing. p. 88–100. SEC ’19, Association for Computing Machinery, New York, NY, USA (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "23. Chen, Q., Ma, X., Tang, S., Guo, J., Yang, Q., Fu, S.: F-cooper: Feature based cooperative perception for autonomous vehicle edge computing system using 3d point clouds. In: Proceedings of the 4th ACM/IEEE Symposium on Edge Computing. p. 88–100. SEC ’19, Association for Computing Machinery, New York, NY, USA (2019)"
+      }
+    },
+    {
+      "id": "p112-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Cooper",
+      "title": "Cooper: Cooperative perception for connected autonomous vehicles based on 3d point clouds",
+      "authors": "Chen, Q., Tang, S., Yang, Q., Fu, S.",
+      "year": 2019,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "24. Chen, Q., Tang, S., Yang, Q., Fu, S.: Cooper: Cooperative perception for connected autonomous vehicles based on 3d point clouds. In: 2019 IEEE 39th International Conference on Distributed Computing Systems (ICDCS). pp. 514–524 (2019). https://doi.org/10.1109/ICDCS.2019.00058"
+      }
+    },
+    {
+      "id": "p112-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Coopernaut",
+      "title": "Coopernaut: End-to-end driving with cooperative perception for networked vehicles",
+      "authors": "Cui, J., Qiu, H., Chen, D., Stone, P., Zhu, Y.",
+      "year": 2022,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "26. Cui, J., Qiu, H., Chen, D., Stone, P., Zhu, Y.: Coopernaut: End-to-end driving with cooperative perception for networked vehicles. In: 2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). p. 17231–17241. IEEE (Jun 2022). https://doi.org/10.1109/cvpr52688.2022.01674, http://dx.doi.org/ 10.1109/CVPR52688.2022.01674"
+      }
+    },
+    {
+      "id": "p112-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Coopreflect",
+      "title": "Coopreflect: Towards natural language communication for cooperative autonomous driving via multi-agent learning",
+      "authors": "Cui, J., Tang, C., Holtz, J., Nguyen, J., Allievi, A.G., Qiu, H., Stone, P.",
+      "year": 2026,
+      "venue": "In: Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems. AAMAS ’26 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "27. Cui, J., Tang, C., Holtz, J., Nguyen, J., Allievi, A.G., Qiu, H., Stone, P.: Coopreflect: Towards natural language communication for cooperative autonomous driving via multi-agent learning. In: Proceedings of the 25th International Conference on Autonomous Agents and Multiagent Systems. AAMAS ’26 (2026), https: //arxiv.org/abs/2505.18334, oral Presentation"
+      }
+    },
+    {
+      "id": "p112-ref-28",
+      "role": "cited",
+      "group": "method",
+      "label": "Fine-Grained network time synchronization using reference broadcasts",
+      "title": "Fine-Grained network time synchronization using reference broadcasts",
+      "authors": "Elson, J., Girod, L., Estrin, D.",
+      "year": 2002,
+      "venue": "In: 5th Symposium on Operating Systems Design and Implementation (OSDI 02). USENIX Association, Boston, MA (Dec",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "28. Elson, J., Girod, L., Estrin, D.: Fine-Grained network time synchronization using reference broadcasts. In: 5th Symposium on Operating Systems Design and Implementation (OSDI 02). USENIX Association, Boston, MA (Dec 2002)"
+      }
+    },
+    {
+      "id": "p112-ref-29",
+      "role": "cited",
+      "group": "data",
+      "label": "Vision meets robotics",
+      "title": "Vision meets robotics: The kitti dataset",
+      "authors": "Geiger, A., Lenz, P., Stiller, C., Urtasun, R.",
+      "year": 2013,
+      "venue": "International Journal of Robotics Research (IJRR) (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "29. Geiger, A., Lenz, P., Stiller, C., Urtasun, R.: Vision meets robotics: The kitti dataset. International Journal of Robotics Research (IJRR) (2013)"
+      }
+    },
+    {
+      "id": "p112-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Wizsync",
+      "title": "Wizsync: Exploiting wi-fi infrastructure for clock synchronization in wireless sensor networks",
+      "authors": "Hao, T., Zhou, R., Xing, G., Mutka, M.",
+      "year": 2011,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "30. Hao, T., Zhou, R., Xing, G., Mutka, M.: Wizsync: Exploiting wi-fi infrastructure for clock synchronization in wireless sensor networks. In: 2011 IEEE 32nd Real-Time Systems Symposium. pp. 149–158 (2011)"
+      }
+    },
+    {
+      "id": "p112-ref-31",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Where2comm",
+      "title": "Where2comm: Communicationefficient collaborative perception via spatial confidence maps",
+      "authors": "Hu, Y., Fang, S., Lei, Z., Zhong, Y., Chen, S.",
+      "year": 2022,
+      "venue": "Advances in neural information processing systems (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17,
+          18
+        ],
+        "reference": "31. Hu, Y., Fang, S., Lei, Z., Zhong, Y., Chen, S.: Where2comm: Communicationefficient collaborative perception via spatial confidence maps. Advances in neural information processing systems (2022) CooperScene B. Wu et al."
+      }
+    },
+    {
+      "id": "p112-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Communication-efficient collaborative perception via information filling with codebook",
+      "title": "Communication-efficient collaborative perception via information filling with codebook",
+      "authors": "Hu, Y., Peng, J., Liu, S., Ge, J., Liu, S., Chen, S.",
+      "year": 2024,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "32. Hu, Y., Peng, J., Liu, S., Ge, J., Liu, S., Chen, S.: Communication-efficient collaborative perception via information filling with codebook. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 15481–15490 (2024)"
+      }
+    },
+    {
+      "id": "p112-ref-33",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Calibnet",
+      "title": "Calibnet: Geometrically supervised extrinsic calibration using 3d spatial transformer networks",
+      "authors": "Iyer, G., Ram, R.K., Murthy, J.K., Krishna, K.M.",
+      "year": 2018,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "33. Iyer, G., Ram, R.K., Murthy, J.K., Krishna, K.M.: Calibnet: Geometrically supervised extrinsic calibration using 3d spatial transformer networks. In: 2018 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). IEEE (Oct 2018). https://doi.org/10.1109/iros.2018.8593693, http://dx.doi.org/10. 1109/IROS.2018.8593693"
+      }
+    },
+    {
+      "id": "p112-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Pointpillars",
+      "title": "Pointpillars: Fast encoders for object detection from point clouds",
+      "authors": "Lang, A.H., Vora, S., Caesar, H., Zhou, L., Yang, J., Beijbom, O.",
+      "year": 2019,
+      "venue": "In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "34. Lang, A.H., Vora, S., Caesar, H., Zhou, L., Yang, J., Beijbom, O.: Pointpillars: Fast encoders for object detection from point clouds. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 12697–12705 (2019)"
+      }
+    },
+    {
+      "id": "p112-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Sustech points",
+      "title": "Sustech points: A portable 3d point cloud interactive annotation platform system",
+      "authors": "Li, E., Wang, S., Li, C., Li, D., Wu, X., Hao, Q.",
+      "year": 2020,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "35. Li, E., Wang, S., Li, C., Li, D., Wu, X., Hao, Q.: Sustech points: A portable 3d point cloud interactive annotation platform system. In: 2020 IEEE Intelligent Vehicles Symposium (IV). pp. 1108–1115 (2020). https://doi.org/10.1109/IV47402.2020."
+      }
+    },
+    {
+      "id": "p112-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning for vehicle-tovehicle cooperative perception under lossy communication",
+      "title": "Learning for vehicle-tovehicle cooperative perception under lossy communication",
+      "authors": "Li, J., Xu, R., Liu, X., Ma, J., Chi, Z., Ma, J., Yu, H.",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Vehicles 8(4), 2650–2660 (Apr",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "36. Li, J., Xu, R., Liu, X., Ma, J., Chi, Z., Ma, J., Yu, H.: Learning for vehicle-tovehicle cooperative perception under lossy communication. IEEE Transactions on Intelligent Vehicles 8(4), 2650–2660 (Apr 2023). https://doi.org/10.1109/tiv. 2023.3260040, http://dx.doi.org/10.1109/TIV.2023.3260040"
+      }
+    },
+    {
+      "id": "p112-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning distilled collaboration graph for multi-agent perception",
+      "title": "Learning distilled collaboration graph for multi-agent perception",
+      "authors": "Li, Y., Ren, S., Wu, P., Chen, S., Feng, C., Zhang, W.",
+      "year": 2021,
+      "venue": "Advances in Neural Information Processing Systems 34, 29541–29552 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "37. Li, Y., Ren, S., Wu, P., Chen, S., Feng, C., Zhang, W.: Learning distilled collaboration graph for multi-agent perception. Advances in Neural Information Processing Systems 34, 29541–29552 (2021)"
+      }
+    },
+    {
+      "id": "p112-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Bevfusion",
+      "title": "Bevfusion: Multi-task multi-sensor fusion with unified bird’s-eye view representation",
+      "authors": "Liu, Z., Tang, H., Amini, A., Yang, X., Mao, H., Rus, D.L., Han, S.",
+      "year": 2023,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "38. Liu, Z., Tang, H., Amini, A., Yang, X., Mao, H., Rus, D.L., Han, S.: Bevfusion: Multi-task multi-sensor fusion with unified bird’s-eye view representation. In: 2023 IEEE International Conference on Robotics and Automation (ICRA). pp. 2774–2781 (2023). https://doi.org/10.1109/ICRA48891.2023.10160968"
+      }
+    },
+    {
+      "id": "p112-ref-39",
+      "role": "cited",
+      "group": "method",
+      "label": "The flooding time synchronization protocol",
+      "title": "The flooding time synchronization protocol",
+      "authors": "Maróti, M., Kusy, B., Simon, G., Lédeczi, A.",
+      "year": 2004,
+      "venue": "p. 39–49. SenSys ’04, Association for Computing Machinery, New York, NY, USA (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "39. Maróti, M., Kusy, B., Simon, G., Lédeczi, A.: The flooding time synchronization protocol. p. 39–49. SenSys ’04, Association for Computing Machinery, New York, NY, USA (2004)"
+      }
+    },
+    {
+      "id": "p112-ref-40",
+      "role": "cited",
+      "group": "data",
+      "label": "See-v2x",
+      "title": "See-v2x: C-v2x direct communication dataset: An application-centric approach",
+      "authors": "Mo, R., Wu, B., Tan, Z., Qiu, H.",
+      "year": 2025,
+      "venue": "In: Proceedings of the 23rd ACM Conference on Embedded Networked Sensor Systems. p. 305–311. Association for Computing Machinery, New York, NY, USA (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "40. Mo, R., Wu, B., Tan, Z., Qiu, H.: See-v2x: C-v2x direct communication dataset: An application-centric approach. In: Proceedings of the 23rd ACM Conference on Embedded Networked Sensor Systems. p. 305–311. Association for Computing Machinery, New York, NY, USA (2025), https://doi.org/10.1145/3715014."
+      }
+    },
+    {
+      "id": "p112-ref-41",
+      "role": "cited",
+      "group": "method",
+      "label": "Coopertrim",
+      "title": "Coopertrim: Adaptive data selection for uncertainty-aware cooperative perception",
+      "authors": "Mukhopadhyay, S., Roy-Chowdhury, A., Qiu, H.",
+      "year": 2026,
+      "venue": "In: The Fourteenth International Conference on Learning Representations. ICLR ’26 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "41. Mukhopadhyay, S., Roy-Chowdhury, A., Qiu, H.: Coopertrim: Adaptive data selection for uncertainty-aware cooperative perception. In: The Fourteenth International Conference on Learning Representations. ICLR ’26 (2026), https: //openreview.net/forum?id=8NgKNuHRiH"
+      },
+      "libraryId": "p122"
+    },
+    {
+      "id": "p112-ref-43",
+      "role": "cited",
+      "group": "method",
+      "label": "Avr",
+      "title": "Avr: Augmented vehicular reality",
+      "authors": "Qiu, H., Ahmad, F., Bai, F., Gruteser, M., Govindan, R.",
+      "year": 2018,
+      "venue": "In: Proceedings of the 16th Annual International Conference on Mobile Systems, Applications, and Services. p. 81–95. MobiSys ’18, New York, NY, USA (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "43. Qiu, H., Ahmad, F., Bai, F., Gruteser, M., Govindan, R.: Avr: Augmented vehicular reality. In: Proceedings of the 16th Annual International Conference on Mobile Systems, Applications, and Services. p. 81–95. MobiSys ’18, New York, NY, USA (2018)"
+      }
+    },
+    {
+      "id": "p112-ref-44",
+      "role": "cited",
+      "group": "method",
+      "label": "Autocast",
+      "title": "Autocast: Scalable infrastructure-less cooperative perception for distributed collaborative driving",
+      "authors": "Qiu, H., Huang, P., Asavisanu, N., Liu, X., Psounis, K., Govindan, R.",
+      "year": 2022,
+      "venue": "In: Proceedings of the 20th Annual International Conference on Mobile Systems, Applications, and Services. MobiSys ’22 (December",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "44. Qiu, H., Huang, P., Asavisanu, N., Liu, X., Psounis, K., Govindan, R.: Autocast: Scalable infrastructure-less cooperative perception for distributed collaborative driving. In: Proceedings of the 20th Annual International Conference on Mobile Systems, Applications, and Services. MobiSys ’22 (December 2022)"
+      }
+    },
+    {
+      "id": "p112-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "Collaborative automated driving",
+      "title": "Collaborative automated driving: A machine learningbased method to enhance the accuracy of shared information",
+      "authors": "Rawashdeh, Z.Y., Wang, Z.",
+      "year": 2018,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "45. Rawashdeh, Z.Y., Wang, Z.: Collaborative automated driving: A machine learningbased method to enhance the accuracy of shared information. In: 2018 21st International Conference on Intelligent Transportation Systems (ITSC). pp. 3961–3966 (2018). https://doi.org/10.1109/ITSC.2018.8569832"
+      }
+    },
+    {
+      "id": "p112-ref-46",
+      "role": "cited",
+      "group": "method",
+      "label": "Unisense",
+      "title": "Unisense: Spatialuncertainty-aware collaborative sensing for autonomous driving",
+      "authors": "Ren, H., Zhang, W., Shi, S., Zhang, X., Zhang, L., Zhang, Y.",
+      "year": 2025,
+      "venue": "In: Proceedings of the 23rd Annual International Conference on Mobile Systems, Applications, and Services. MobiSys ’25 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "46. Ren, H., Zhang, W., Shi, S., Zhang, X., Zhang, L., Zhang, Y.: Unisense: Spatialuncertainty-aware collaborative sensing for autonomous driving. In: Proceedings of the 23rd Annual International Conference on Mobile Systems, Applications, and Services. MobiSys ’25 (2025)"
+      }
+    },
+    {
+      "id": "p112-ref-48",
+      "role": "cited",
+      "group": "method",
+      "label": "Optimal hand-eye calibration",
+      "title": "Optimal hand-eye calibration",
+      "authors": "Strobl, K.H., Hirzinger, G.",
+      "year": 2006,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "48. Strobl, K.H., Hirzinger, G.: Optimal hand-eye calibration. In: 2006 IEEE/RSJ International Conference on Intelligent Robots and Systems. pp. 4647–4653 (2006). https://doi.org/10.1109/IROS.2006.282250"
+      }
+    },
+    {
+      "id": "p112-ref-49",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in perception for autonomous driving",
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Sun, P., Kretzschmar, H., Dotiwalla, X., Chouard, A., Patnaik, V., Tsui, P., Guo, J., Zhou, Y., Chai, Y., Caine, B., Vasudevan, V., Han, W., Ngiam, J., Zhao, H., Timofeev, A., Ettinger, S., Krivokon, M., Gao, A., Joshi, A., Zhang, Y., Shlens, J., Chen, Z., Anguelov, D.",
+      "year": 2020,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (June",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "49. Sun, P., Kretzschmar, H., Dotiwalla, X., Chouard, A., Patnaik, V., Tsui, P., Guo, J., Zhou, Y., Chai, Y., Caine, B., Vasudevan, V., Han, W., Ngiam, J., Zhao, H., Timofeev, A., Ettinger, S., Krivokon, M., Gao, A., Joshi, A., Zhang, Y., Shlens, J., Chen, Z., Anguelov, D.: Scalability in perception for autonomous driving: Waymo open dataset. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (June 2020)"
+      }
+    },
+    {
+      "id": "p112-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "A versatile camera calibration technique for high-accuracy 3d machine vision metrology using off-the",
+      "title": "A versatile camera calibration technique for high-accuracy 3d machine vision metrology using off-the-shelf tv cameras and lenses",
+      "authors": "Tsai, R.",
+      "year": 1987,
+      "venue": "IEEE Journal on Robotics and Automation 3(4), 323–344 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "50. Tsai, R.: A versatile camera calibration technique for high-accuracy 3d machine vision metrology using off-the-shelf tv cameras and lenses. IEEE Journal on Robotics and Automation 3(4), 323–344 (1987). https://doi.org/10.1109/JRA.1987."
+      }
+    },
+    {
+      "id": "p112-ref-52",
+      "role": "cited",
+      "group": "method",
+      "label": "V2VNet",
+      "title": "V2VNet: Vehicle-to-vehicle communication for joint perception and prediction",
+      "authors": "Wang, T.H., Manivasagam, S., Liang, M., Bin, Y., Zeng, W., Tu, J., Urtasun, R.",
+      "year": 2020,
+      "venue": "In: ECCV (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "52. Wang, T.H., Manivasagam, S., Liang, M., Bin, Y., Zeng, W., Tu, J., Urtasun, R.: V2VNet: Vehicle-to-vehicle communication for joint perception and prediction. In: ECCV (2020)"
+      }
+    },
+    {
+      "id": "p112-ref-53",
+      "role": "cited",
+      "group": "method",
+      "label": "Cmp",
+      "title": "Cmp: Cooperative motion prediction with multi-agent communication",
+      "authors": "Wang, Z., Wang, Y., Wu, Z., Ma, H., Li, Z., Qiu, H., Li, J.",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "53. Wang, Z., Wang, Y., Wu, Z., Ma, H., Li, Z., Qiu, H., Li, J.: Cmp: Cooperative motion prediction with multi-agent communication. IEEE Robotics and Automation Letters (2025)"
+      }
+    },
+    {
+      "id": "p112-ref-55",
+      "role": "cited",
+      "group": "method",
+      "label": "Telecom requirements for time and frequency synchronization",
+      "title": "Telecom requirements for time and frequency synchronization",
+      "authors": "Weiss, M.",
+      "year": 2012,
+      "venue": "In: National Institute of Standards and Technology (NIST), USA,[Online]: www. gps. gov/cgsic/meetings/",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "55. Weiss, M.: Telecom requirements for time and frequency synchronization. In: National Institute of Standards and Technology (NIST), USA,[Online]: www. gps. gov/cgsic/meetings/2012/weiss1. pdf (2012)"
+      }
+    },
+    {
+      "id": "p112-ref-56",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "3d multi-object tracking",
+      "title": "3d multi-object tracking: A baseline and new evaluation metrics",
+      "authors": "Weng, X., Wang, J., Held, D., Kitani, K.",
+      "year": 2020,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "56. Weng, X., Wang, J., Held, D., Kitani, K.: 3d multi-object tracking: A baseline and new evaluation metrics. In: 2020 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). pp. 10359–10366 (2020). https://doi.org/10.1109/ IROS45743.2020.9341164"
+      }
+    },
+    {
+      "id": "p112-ref-57",
+      "role": "cited",
+      "group": "method",
+      "label": "Demo Abstract",
+      "title": "Demo Abstract: Cooperative Multi-modal Sensing",
+      "authors": "Wu, B., Li, J., Mo, R., Yue, J., Bharadia, D., Qiu, H.",
+      "year": 2025,
+      "venue": "Association for Computing Machinery, New York, NY, USA (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19
+        ],
+        "reference": "57. Wu, B., Li, J., Mo, R., Yue, J., Bharadia, D., Qiu, H.: Demo Abstract: Cooperative Multi-modal Sensing, p. 712–713. Association for Computing Machinery, New York, NY, USA (2025), https://doi.org/10.1145/3715014.3724372"
+      }
+    },
+    {
+      "id": "p112-ref-59",
+      "role": "cited",
+      "group": "method",
+      "label": "Cobevt",
+      "title": "Cobevt: Cooperative bird’s eye view semantic segmentation with sparse transformers",
+      "authors": "Xu, R., Tu, Z., Xiang, H., Shao, W., Zhou, B., Ma, J.",
+      "year": 2022,
+      "venue": "In: Conference on Robot Learning (CoRL) (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          19,
+          20
+        ],
+        "reference": "59. Xu, R., Tu, Z., Xiang, H., Shao, W., Zhou, B., Ma, J.: Cobevt: Cooperative bird’s eye view semantic segmentation with sparse transformers. In: Conference on Robot Learning (CoRL) (2022) CooperScene B. Wu et al."
+      }
+    },
+    {
+      "id": "p112-ref-60",
+      "role": "cited",
+      "group": "data",
+      "label": "V2v4real",
+      "title": "V2v4real: A real-world large-scale dataset for vehicle-to-vehicle cooperative perception",
+      "authors": "Xu, R., Xia, X., Li, J., Li, H., Zhang, S., Tu, Z., Meng, Z., Xiang, H., Dong, X., Song, R., Yu, H., Zhou, B., Ma, J.",
+      "year": 2023,
+      "venue": "In: The IEEE/CVF Computer Vision and Pattern Recognition Conference (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "60. Xu, R., Xia, X., Li, J., Li, H., Zhang, S., Tu, Z., Meng, Z., Xiang, H., Dong, X., Song, R., Yu, H., Zhou, B., Ma, J.: V2v4real: A real-world large-scale dataset for vehicle-to-vehicle cooperative perception. In: The IEEE/CVF Computer Vision and Pattern Recognition Conference (2023)"
+      }
+    },
+    {
+      "id": "p112-ref-61",
+      "role": "cited",
+      "group": "method",
+      "label": "V2x-vit",
+      "title": "V2x-vit: Vehicle-to-everything cooperative perception with vision transformer",
+      "authors": "Xu, R., Xiang, H., Tu, Z., Xia, X., Yang, M.H., Ma, J.",
+      "year": 2022,
+      "venue": "In: Proceedings of the European Conference on Computer Vision (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "61. Xu, R., Xiang, H., Tu, Z., Xia, X., Yang, M.H., Ma, J.: V2x-vit: Vehicle-to-everything cooperative perception with vision transformer. In: Proceedings of the European Conference on Computer Vision (2022)"
+      }
+    },
+    {
+      "id": "p112-ref-62",
+      "role": "cited",
+      "group": "data",
+      "label": "Opv2v",
+      "title": "Opv2v: An open benchmark dataset and fusion pipeline for perception with vehicle-to-vehicle communication",
+      "authors": "Xu, R., Xiang, H., Xia, X., Han, X., Li, J., Ma, J.",
+      "year": 2022,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "62. Xu, R., Xiang, H., Xia, X., Han, X., Li, J., Ma, J.: Opv2v: An open benchmark dataset and fusion pipeline for perception with vehicle-to-vehicle communication. In: 2022 International Conference on Robotics and Automation (ICRA). pp. 2583–2589. IEEE (2022)"
+      }
+    },
+    {
+      "id": "p112-ref-63",
+      "role": "cited",
+      "group": "method",
+      "label": "Second",
+      "title": "Second: Sparsely embedded convolutional detection",
+      "authors": "Yan, Y., Mao, Y., Li, B.",
+      "year": 2018,
+      "venue": "Sensors 18(10), 3337 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "63. Yan, Y., Mao, Y., Li, B.: Second: Sparsely embedded convolutional detection. Sensors 18(10), 3337 (2018)"
+      }
+    },
+    {
+      "id": "p112-ref-64",
+      "role": "cited",
+      "group": "data",
+      "label": "Dair-v2x",
+      "title": "Dair-v2x: A large-scale dataset for vehicle-infrastructure cooperative 3d object detection",
+      "authors": "Yu, H., Luo, Y., Shu, M., Huo, Y., Yang, Z., Shi, Y., Guo, Z., Li, H., Hu, X., Yuan, J., Nie, Z.",
+      "year": 2022,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "64. Yu, H., Luo, Y., Shu, M., Huo, Y., Yang, Z., Shi, Y., Guo, Z., Li, H., Hu, X., Yuan, J., Nie, Z.: Dair-v2x: A large-scale dataset for vehicle-infrastructure cooperative 3d object detection. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 21361–21370 (2022)"
+      }
+    },
+    {
+      "id": "p112-ref-65",
+      "role": "cited",
+      "group": "data",
+      "label": "V2x-seq",
+      "title": "V2x-seq: A large-scale sequential dataset for vehicle-infrastructure cooperative perception and forecasting",
+      "authors": "Yu, H., Yang, W., Ruan, H., Yang, Z., Tang, Y., Gao, X., Hao, X., Shi, Y., Pan, Y., Sun, N., Song, J., Yuan, J., Luo, P., Nie, Z.",
+      "year": 2023,
+      "venue": "In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "65. Yu, H., Yang, W., Ruan, H., Yang, Z., Tang, Y., Gao, X., Hao, X., Shi, Y., Pan, Y., Sun, N., Song, J., Yuan, J., Luo, P., Nie, Z.: V2x-seq: A large-scale sequential dataset for vehicle-infrastructure cooperative perception and forecasting. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (2023)"
+      }
+    },
+    {
+      "id": "p112-ref-66",
+      "role": "cited",
+      "group": "method",
+      "label": "End-to-end autonomous driving through v2x cooperation",
+      "title": "End-to-end autonomous driving through v2x cooperation",
+      "authors": "Yu, H., Yang, W., Zhong, J., Yang, Z., Fan, S., Luo, P., Nie, Z.",
+      "year": 2025,
+      "venue": "In: The 39th Annual AAAI Conference on Artificial Intelligence (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "66. Yu, H., Yang, W., Zhong, J., Yang, Z., Fan, S., Luo, P., Nie, Z.: End-to-end autonomous driving through v2x cooperation. In: The 39th Annual AAAI Conference on Artificial Intelligence (2025)"
+      }
+    },
+    {
+      "id": "p112-ref-67",
+      "role": "cited",
+      "group": "method",
+      "label": "Bevcalib",
+      "title": "Bevcalib: Lidar-camera calibration via geometry-guided bird’s-eye view representations",
+      "authors": "Yuan, W., Li, J., Yue, J., Shah, D., Karydis, K., Qiu, H.",
+      "year": 2025,
+      "venue": "In: 9th Annual Conference on Robot Learning. CoRL ’25 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "67. Yuan, W., Li, J., Yue, J., Shah, D., Karydis, K., Qiu, H.: Bevcalib: Lidar-camera calibration via geometry-guided bird’s-eye view representations. In: 9th Annual Conference on Robot Learning. CoRL ’25 (2025), https://arxiv.org/abs/2506."
+      }
+    },
+    {
+      "id": "p112-ref-68",
+      "role": "cited",
+      "group": "method",
+      "label": "Ermvp",
+      "title": "Ermvp: Communicationefficient and collaboration-robust multi-vehicle perception in challenging environments",
+      "authors": "Zhang, J., Yang, K., Wang, Y., Wang, H., Sun, P., Song, L.",
+      "year": 2024,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "68. Zhang, J., Yang, K., Wang, Y., Wang, H., Sun, P., Song, L.: Ermvp: Communicationefficient and collaboration-robust multi-vehicle perception in challenging environments. In: 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). pp. 12575–12584 (2024). https://doi.org/10.1109/CVPR52733. 2024.01195"
+      }
+    },
+    {
+      "id": "p112-ref-69",
+      "role": "cited",
+      "group": "method",
+      "label": "Extrinsic calibration of a camera and laser range finder (improves camera calibration)",
+      "title": "Extrinsic calibration of a camera and laser range finder (improves camera calibration)",
+      "authors": "Zhang, Q., Pless, R.",
+      "year": 2004,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "69. Zhang, Q., Pless, R.: Extrinsic calibration of a camera and laser range finder (improves camera calibration). In: 2004 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS) (IEEE Cat. No.04CH37566). vol. 3, pp. 2301–2306 vol.3 (2004). https://doi.org/10.1109/IROS.2004.1389752"
+      }
+    },
+    {
+      "id": "p112-ref-70",
+      "role": "cited",
+      "group": "method",
+      "label": "Robust real-time multi-vehicle collaboration on asynchronous sensors",
+      "title": "Robust real-time multi-vehicle collaboration on asynchronous sensors",
+      "authors": "Zhang, Q., Zhang, X., Zhu, R., Bai, F., Naserian, M., Mao, Z.M.",
+      "year": 2023,
+      "venue": "In: Proceedings of the 29th Annual International Conference on Mobile Computing and Networking",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "70. Zhang, Q., Zhang, X., Zhu, R., Bai, F., Naserian, M., Mao, Z.M.: Robust real-time multi-vehicle collaboration on asynchronous sensors. In: Proceedings of the 29th Annual International Conference on Mobile Computing and Networking. pp. 1–15 (2023)"
+      }
+    },
+    {
+      "id": "p112-ref-71",
+      "role": "cited",
+      "group": "method",
+      "label": "Emp",
+      "title": "Emp: edgeassisted multi-vehicle perception",
+      "authors": "Zhang, X., Zhang, A., Sun, J., Zhu, X., Guo, Y.E., Qian, F., Mao, Z.M.",
+      "year": 2021,
+      "venue": "In: Proceedings of the 27th Annual International Conference on Mobile Computing and Networking. p. 545–558. MobiCom ’21, Association for Computing Machinery, New York, NY, USA (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "71. Zhang, X., Zhang, A., Sun, J., Zhu, X., Guo, Y.E., Qian, F., Mao, Z.M.: Emp: edgeassisted multi-vehicle perception. In: Proceedings of the 27th Annual International Conference on Mobile Computing and Networking. p. 545–558. MobiCom ’21, Association for Computing Machinery, New York, NY, USA (2021). https://doi. org/10.1145/3447993.3483242, https://doi.org/10.1145/3447993.3483242"
+      }
+    },
+    {
+      "id": "p112-ref-72",
+      "role": "cited",
+      "group": "method",
+      "label": "A flexible new technique for camera calibration",
+      "title": "A flexible new technique for camera calibration",
+      "authors": "Zhang, Z.",
+      "year": 2000,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence 22(11), 1330–1334 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          20
+        ],
+        "reference": "72. Zhang, Z.: A flexible new technique for camera calibration. IEEE Transactions on Pattern Analysis and Machine Intelligence 22(11), 1330–1334 (2000). https: //doi.org/10.1109/34.888718"
+      }
+    },
+    {
+      "id": "p112-ref-73",
+      "role": "cited",
+      "group": "method",
+      "label": "Boosting collaborative vehicular perception on the edge with vehicle-tovehicle communication",
+      "title": "Boosting collaborative vehicular perception on the edge with vehicle-tovehicle communication",
+      "authors": "Zhu, R., Zhu, X., Zhang, A., Zhang, X., Sun, J., Qian, F., Qiu, H., Mao, Z.M., Lee, M.",
+      "year": 2024,
+      "venue": "In: Proceedings of the 22nd ACM Conference on Embedded Networked Sensor Systems. p. 141–154. SenSys ’24 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          21
+        ],
+        "reference": "73. Zhu, R., Zhu, X., Zhang, A., Zhang, X., Sun, J., Qian, F., Qiu, H., Mao, Z.M., Lee, M.: Boosting collaborative vehicular perception on the edge with vehicle-tovehicle communication. In: Proceedings of the 22nd ACM Conference on Embedded Networked Sensor Systems. p. 141–154. SenSys ’24 (2024). https://doi.org/10. 1145/3666025.3699328, https://doi.org/10.1145/3666025.3699328"
+      }
+    },
+    {
+      "id": "p112-ref-74",
+      "role": "cited",
+      "group": "data",
+      "label": "Tumtraf v2x cooperative perception dataset",
+      "title": "Tumtraf v2x cooperative perception dataset",
+      "authors": "Zimmer, W., Wardana, G.A., Sritharan, S., Zhou, X., Song, R., Knoll, A.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2403.01316",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          21
+        ],
+        "reference": "74. Zimmer, W., Wardana, G.A., Sritharan, S., Zhou, X., Song, R., Knoll, A.: Tumtraf v2x cooperative perception dataset. arXiv preprint arXiv:2403.01316 (2024)"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入50条可定位引用。抽取候选75条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 50,
+    "totalReferences": 75
+  }
+}

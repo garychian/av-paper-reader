@@ -1,0 +1,68 @@
+interactive scenarios. Meanwhile, we construct the Inter-      [11] Sizhe Wei, Yuxi Wei, Yue Hu, Yifan Lu, Yiqi Zhong, Si-
+Drive Benchmark to evaluate autonomous driving systems          heng Chen, and Ya Zhang. Asynchrony-robust collaborative
+in such interactive environments. Extensive closed-loop ex-           perception via bird’s eye view flow. Advances in Neural In-
+periments demonstrate the effectiveness of CoLMDriver,           formation Processing Systems, 36, 2024. 1
+highlighting the significant potential of language-based ne-      [12] Haichao Liu, Zhenmin Huang, Zicheng Zhu, Yulin Li, Shao-
+                                                                                             jie Shen, and Jun Ma. Improved consensus admm for cooper-gotiation for advancing cooperative driving. One current
+                                                                                  ative motion planning of large-scale connected autonomous
+limit is the diversity of language interaction demonstrations,
+                                                                            vehicles with limited communication. IEEE Transactions on
+which we aim to expand in future work by constructing                                                                                   Intelligent Vehicles, 2024. 1, 2
+more complex and interactive scenarios, further enhancing                                                                     [13] Chaoyi Chen, Qing Xu, Mengchi Cai, Jiawei Wang, Jian-
+the system’s capability and adaptability.                              qiang Wang, and Keqiang Li.   Conflict-free cooperation
+                                                              method for connected and automated vehicles at unsignal-
+References                                                            ized intersections:  Graph-based modeling and optimality
+                                                                                 analysis. IEEE Transactions on Intelligent Transportation
+ [1] Hao-Chiang Shao, Letian Wang, Ruobing Chen, Hongsheng
+                                                                         Systems, 23(11):21897–21914, 2022. 1
+      Li, and Yu Tang Liu. Safety-enhanced autonomous driving
+                                                                     [14] Zhenmin Huang, Shaojie Shen, and Jun Ma.  Decentral-
+     using interpretable sensor fusion transformer. In Conference
+                                                                           ized ilqr for cooperative trajectory planning of connected au-
+    on Robot Learning, 2022. 1, 2, 5, 8
+                                                               tonomous vehicles via dual consensus admm. IEEE Transac-
+ [2] Aditya Prakash, Kashyap Chitta, and Andreas Geiger. Multi-                                                                                tions on Intelligent Transportation Systems, 24(11):12754–
+    modal fusion transformer for end-to-end autonomous driv-                                                                    12766, 2023. 1
+      ing. 2021 IEEE/CVF Conference on Computer Vision and
+                                                                     [15] Zhenmin Huang, Haichao Liu, Shaojie Shen, and Jun Ma.
+     Pattern Recognition (CVPR), pages 7073–7083, 2021. 2, 8
+                                                                                  Parallel optimization for cooperative autonomous driving at
+ [3] Yi Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,                                                                          unsignalized roundabouts with hard safety guarantees. arXiv
+     Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wen Wang,                                                                                   e-prints, pages arXiv–2303, 2023. 1
+    Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and                                                                     [16] Rui Zhao, Yun Li, Fei Gao, Zhenhai Gao, and Tianyao
+    Hongyang Li. Planning-oriented autonomous driving. 2022.                                                                  Zhang.   Multi-agent constrained policy optimization for
+      2, 7, 8                                                                                   conflict-free management of connected autonomous vehicles
+ [4] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie                                                                                      at unsignalized intersections. IEEE Transactions on Intelli-
+     Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,                                                                         gent Transportation Systems, 25(6):5374–5388, 2023. 1
+     and Xinggang Wang.  Vad:  Vectorized scene representa-                                                                     [17] Zhi Zheng and Shangding Gu. Safe multi-agent reinforce-
+      tion for efficient autonomous driving. In Proceedings of the                                                              ment learning with bilevel optimization in autonomous driv-
+    IEEE/CVF International Conference on Computer Vision,                                                                                 ing. IEEE Transactions on Artificial Intelligence, 2024.
+     pages 8340–8350, 2023. 7, 8                                                                     [18] Wei Zhan,  Liting Sun, Di Wang,  Haojie  Shi, Aubrey
+ [5] Hao Shao, Letian Wang, Ruobing Chen, Steven L. Waslan-                                                                          Clausse, Maximilian Naumann, Julius Kummerle, Hendrik
+      der, Hongsheng Li, and Yu Liu. Reasonnet: End-to-end driv-                                                                      Konigshof, Christoph Stiller, Arnaud de La Fortelle, et al.
+     ing with temporal and global reasoning, 2023. 1, 2, 8                                                                               Interaction dataset: An international, adversarial and coop-
+ [6] Ruiqi Zhang, Jing Hou, Florian Walter, Shangding Gu, Ji-            erative motion dataset in interactive driving scenarios with
+     ayi Guan, Florian R¨ohrbein, Yali Du, Panpan Cai, Guang           semantic maps. arXiv preprint arXiv:1910.03088, 2019. 2
+     Chen, and Alois Knoll.  Multi-agent reinforcement learn-      [19] Shanxing Zhou, Weichao Zhuang, Guodong Yin, Haoji Liu,
+     ing for autonomous driving: A survey.   arXiv preprint          and Chunlong Qiu. Cooperative on-ramp merging control of
+     arXiv:2408.09675, 2024. 1                                        connected and automated vehicles: Distributed multi-agent
+ [7] Yushan Han, Hui Zhang, Huifang Li, Yi Jin, Congyan Lang,          deep reinforcement learning approach.  In 2022 IEEE 25th
+     and Yidong Li. Collaborative perception in autonomous driv-            International Conference on Intelligent Transportation Sys-
+      ing: Methods, datasets, and challenges.  IEEE Intelligent          tems (ITSC), pages 402–408. IEEE, 2022. 2
+     Transportation Systems Magazine, 15(6):131–151, 2023. 1       [20] Jiaqi Liu, Peng Hang, Xiaoxiang Na, Chao Huang, and Jian
+ [8] Genjia Liu, Yue Hu, Chenxin Xu, Weibo Mao, Junhao Ge,          Sun. Cooperative decision-making for cavs at unsignalized
+     Zhengxiang Huang, Yifan Lu, Yinda Xu, Junkai Xia, Yafei            intersections: A marl approach with attention and hierarchi-
+    Wang, et al.  Towards collaborative autonomous driving:            cal game priors.  IEEE Transactions on Intelligent Trans-
+     Simulation platform and end-to-end system. arXiv preprint           portation Systems, 2024.
+     arXiv:2404.09496, 2024. 1, 5, 7, 8                               [21] Dong Chen, Kaixiang Zhang, Yongqiang Wang, Xunyuan
+ [9] Yue Hu, Shaoheng Fang, Zixing Lei, Yiqi Zhong, and Si-           Yin, Zhaojian Li, and Dimitar Filev.   Communication-
+     heng Chen. Where2comm: Communication-efficient collab-             efficient decentralized multi-agent reinforcement learning
+      orative perception via spatial confidence maps. Advances in            for cooperative adaptive cruise control. IEEE Transactions
+     Neural Information Processing Systems, 2022.                     on Intelligent Vehicles, 2024. 2
+[10] Yifan Lu, Yue Hu, Yiqi Zhong, Dequan Wang, Siheng      [22] Robert Kirk, Amy Zhang, Edward Grefenstette, and Tim
+     Chen, and Yanfeng Wang.  An extensible framework for            Rockt¨aschel. A survey of zero-shot generalisation in deep
+     open heterogeneous collaborative perception. arXiv preprint           reinforcement learning. Journal of Artificial Intelligence Re-
+     arXiv:2401.13964, 2024.                                              search, 76:201–264, 2023. 2
+
+
+                                                 9

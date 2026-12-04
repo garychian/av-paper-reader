@@ -1,0 +1,820 @@
+{
+  "paperId": "p92",
+  "title": "AD2: Analysis and Detection of Adversarial Threats in Visual Perception for End-to-End Autonomous Driving Systems",
+  "titleZh": "AD2：端到端自动驾驶视觉感知中对抗威胁的分析与检测",
+  "authors": "Ishan Sahu, Somnath Hazra, Somak Aditya, Soumyajit Dey",
+  "venue": "WACV 2026",
+  "absUrl": "https://openaccess.thecvf.com/content/WACV2026/html/Sahu_AD2_Analysis_and_Detection_of_Adversarial_Threats_in_Visual_Perception_WACV_2026_paper.html",
+  "note": "仅中心论文到其参考文献的直接引用；source保留原PDF条目和页码。",
+  "groups": [
+    {
+      "id": "dataset",
+      "label": "数据集与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与生成方法",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "tool",
+      "label": "通用工具与训练方法",
+      "colorHint": "gray"
+    },
+    {
+      "id": "method",
+      "label": "相关方法与研究",
+      "colorHint": "teal"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p92",
+      "role": "center",
+      "label": "AD2",
+      "title": "AD2: Analysis and Detection of Adversarial Threats in Visual Perception for End-to-End Autonomous Driving Systems",
+      "authors": "Ishan Sahu, Somnath Hazra, Somak Aditya, Soumyajit Dey",
+      "year": 2026,
+      "venue": "WACV 2026",
+      "libraryId": "p92",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "AD2: Analysis and Detection of Adversarial Threats in Visual Perception for\nEnd-to-End Autonomous Driving Systems\nIshan Sahu1, 2,\nSomnath Hazra1,\nSomak Aditya1,\nSoumyajit Dey1\n1 Indian Institute of Technology Kharagpur\n2 TCS Research, India\n{ishan.sahu@kgpian, somnathhazra@kgpian, saditya@cse, soumya@cse}.iitkgp.ac.in\nAbstract\nEnd-to-end autonomous driving systems have achieved\nsignificant progress, yet their adversarial robustness re-\nmains largely underexplored. In this work, we conduct a\nclosed-loop evaluation of state-of-the-art autonomous driv-\ning agents under black-box adversarial threat models in\nCARLA. Specifically, we consider three representative at-\ntack vectors on the visual perception pipeline: (i) a physics-\nbased blur attack induced by acoustic waves, (ii) an electro-\nmagnetic interference attack that distorts captured images,\nand (iii) a digital attack that adds ghost objects as carefully\ncrafted bounded perturbations on images. Our experiments\non two advanced agents, Transfuser and Interfuser, reveal\nsevere vulnerabilities to such attacks, with driving scores\ndropping by up to 99% in the worst case, raising valid safety\nconcerns. To help mitigate such threats, we further propose\na lightweight Attack Detection model for Autonomous Driv-\ning systems (AD2) based on attention mechanisms that cap-\nture spatial–temporal consistency. Comprehensive experi-\nments across multi-camera inputs on CARLA show that our\ndetector achieves superior detection capability and compu-\ntational efficiency compared to existing approaches.\n1. Introduction\nAutonomous driving (AD) systems are rapidly progressing\nfrom research prototypes to real-world deployment. Despite\ncontinuous progress, road safety still faces severe risks, and\nwell-designed AD systems could reduce over 1.2 million\nfatalities reported annually [39]. These systems promise\nto improve transportation efficiency and reduce accidents,\nyet their safety and reliability remain a fundamental con-\ncern [7, 26]. Current deployments are typically restricted\nto specific locations or operating conditions, reflecting both\nsafety issues and the unresolved technical limitations of AD\ntechnology. A critical requirement for improving AD adop-\ntion is robustness: systems must perform reliably not only\nunder nominal conditions but also under out-of-distribution\nFigure 1. Illustration of an adversarial attack on the perception\nsystem and a low-latency detector to protect against the attack in\nan end-to-end closed system model for autonomous driving.\nscenarios introduced by environmental perturbations or ad-\nversarial attacks [12].\nRecent studies in machine learning have revealed the\nfragility of neural networks to adversarial perturbations\n[34, 36]. Addition of hardly perceptible perturbations to\ninputs can lead to significant mispredictions. Similar vul-\nnerabilities have been observed in perception modules of\nautonomous vehicles, such as localization of the vehicle or\ndetection of static objects [1, 5, 14, 18, 25]. However, most\nof the prior work emphasises on adversarial robustness of\none of the subtasks and modules in isolation rather than con-\nsidering the overall end-to-end driving performance. As a\nresult, existing analyses fail to capture how perturbations\npropagate through the entire control pipeline and ultimately\naffect driving safety.\nThe design of AD systems have evolved from a modu-\nlar approach towards end-to-end approaches. Unlike modu-\nlar systems, which rely on different independently trained\nmodules or subsystems, end-to-end agents directly map\nraw sensory inputs to control signals or trajectories [4].\nThis design enables joint optimization of perception and\nplanning to create motion plans and then control actions\nthrough a controller. However, the coupling of perception\nand decision-making also introduces new challenges: inter-\nnally the submodels communicate using latent features and\nadversarial perturbations on sensor inputs may cause non-\nThis WACV paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n1695\n"
+      }
+    },
+    {
+      "title": "Adversarial attacks and countermeasures on image classificationbased deep learning models in autonomous driving systems: a systematic review",
+      "authors": "Bakary Badjie, Jos´e Cecilio, and Antonio Casimiro",
+      "year": 2025,
+      "venue": "Acm Computing Surveys, 57(1), 2024. Number of pages: 52 Place: New York, NY, USA Publisher: Association for Computing Machinery tex.articleno: 20 tex.issue date: January",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Bakary Badjie, Jos´e Cecilio, and Antonio Casimiro. Adver-\nsarial attacks and countermeasures on image classification-\nbased deep learning models in autonomous driving systems:\na systematic review. Acm Computing Surveys, 57(1), 2024.\nNumber of pages: 52 Place: New York, NY, USA Pub-\nlisher: Association for Computing Machinery tex.articleno:\n20 tex.issue date: January 2025. 1"
+      },
+      "id": "p92-ref-1",
+      "role": "cited",
+      "label": "Adversarial attacks and countermeasures on image classificationbased deep learni",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adversarial examples are not easily detected: Bypassing ten detection methods",
+      "authors": "Nicholas Carlini and David Wagner",
+      "year": 2017,
+      "venue": "Proceedings of the 10th ACM workshop on artificial intelligence and security",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[2] Nicholas Carlini and David Wagner. Adversarial examples\nare not easily detected: Bypassing ten detection methods. In\nProceedings of the 10th ACM workshop on artificial intelli-\ngence and security, pages 3–14, New York, NY, USA, 2017.\nAssociation for Computing Machinery. Number of pages:\n12 Place: Dallas, Texas, USA. 2, 7"
+      },
+      "id": "p92-ref-2",
+      "role": "cited",
+      "label": "Adversarial examples are not easily detected",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Steal now and attack later: Evaluating robustness of object detection against black-box adversarial attacks",
+      "authors": "Erh-Chung Chen, Pin-Yu Chen, I Chung, Che-Rung Lee, and others",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2404.15881",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[3] Erh-Chung Chen, Pin-Yu Chen, I Chung, Che-Rung Lee, and\nothers. Steal now and attack later: Evaluating robustness of\nobject detection against black-box adversarial attacks. arXiv\npreprint arXiv:2404.15881, 2024. 3, 5, 7"
+      },
+      "id": "p92-ref-3",
+      "role": "cited",
+      "label": "Steal now and attack later",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "End-to-end autonomous driving: Challenges and frontiers",
+      "authors": "Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, Andreas Geiger, and Hongyang Li",
+      "year": 2024,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[4] Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, An-\ndreas Geiger, and Hongyang Li.\nEnd-to-end autonomous\ndriving: Challenges and frontiers. IEEE Transactions on Pat-\ntern Analysis and Machine Intelligence, pages 1–20, 2024. 1,"
+      },
+      "id": "p92-ref-4",
+      "role": "cited",
+      "label": "End-to-end autonomous driving",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adversarial attacks on autonomous driving systems in the physical world: a survey",
+      "authors": "Lijun Chi, Mounira Msahli, Qingjie Zhang, Han Qiu, Tianwei Zhang, Gerard Memmi, and Meikang Qiu",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[5] Lijun Chi, Mounira Msahli, Qingjie Zhang, Han Qiu, Tian-\nwei Zhang, Gerard Memmi, and Meikang Qiu. Adversar-\nial attacks on autonomous driving systems in the physical\nworld: a survey. IEEE Transactions on Intelligent Vehicles,\npages 1–22, 2024. 1, 2"
+      },
+      "id": "p92-ref-5",
+      "role": "cited",
+      "label": "Adversarial attacks on autonomous driving systems in the physical world",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "TransFuser: Imitation with transformer-based sensor fusion for autonomous driving",
+      "authors": "Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, and Andreas Geiger",
+      "year": 2023,
+      "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence, 45(11):12878–12895",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[6] Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu,\nKatrin Renz, and Andreas Geiger.\nTransFuser: Imitation\nwith transformer-based sensor fusion for autonomous driv-\ning. IEEE Transactions on Pattern Analysis and Machine\nIntelligence, 45(11):12878–12895, 2023. 2, 5"
+      },
+      "id": "p92-ref-6",
+      "role": "cited",
+      "label": "TransFuser",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A comprehensive review on limitations of autonomous driving and its impact on accidents and collisions",
+      "authors": "Amit Chougule, Vinay Chamola, Aishwarya Sam, Fei Richard Yu, and Biplab Sikdar",
+      "year": 2024,
+      "venue": "IEEE Open Journal of Vehicular Technology, 5:142–161",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[7] Amit\nChougule,\nVinay\nChamola,\nAishwarya\nSam,\nFei Richard Yu, and Biplab Sikdar.\nA comprehensive\nreview on limitations of autonomous driving and its impact\non accidents and collisions. IEEE Open Journal of Vehicular\nTechnology, 5:142–161, 2024. 1"
+      },
+      "id": "p92-ref-7",
+      "role": "cited",
+      "label": "A comprehensive review on limitations of autonomous driving and its impact on ac",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "CARLA: An open urban driving simulator",
+      "authors": "Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio Lopez, and Vladlen Koltun",
+      "year": 2017,
+      "venue": "Proceedings of the 1st annual conference on robot learning",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[8] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio\nLopez, and Vladlen Koltun. CARLA: An open urban driving\nsimulator. In Proceedings of the 1st annual conference on\nrobot learning, pages 1–16, 2017. 2, 5"
+      },
+      "id": "p92-ref-8",
+      "role": "cited",
+      "label": "CARLA",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "An image is worth 16x16 words: Transformers for image recognition at scale",
+      "authors": "Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, Matthias Minderer, Georg Heigold, Sylvain Gelly, Jakob Uszkoreit, and Neil Houlsby",
+      "year": 2021,
+      "venue": "International Conference on Learning Representations",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[9] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov,\nDirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner,\nMostafa Dehghani, Matthias Minderer, Georg Heigold, Syl-\nvain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is\nworth 16x16 words: Transformers for image recognition at\nscale. In International Conference on Learning Representa-\ntions, 2021. 4"
+      },
+      "id": "p92-ref-9",
+      "role": "cited",
+      "label": "An image is worth 16x16 words",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Kernel PCA for out-of-distribution detection",
+      "authors": "Kun Fang, Qinghua Tao, Kexin Lv, Mingzhen He, Xiaolin Huang, and JIE YANG",
+      "year": 2024,
+      "venue": "The thirty-eighth annual conference on neural information processing systems",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[10] Kun Fang, Qinghua Tao, Kexin Lv, Mingzhen He, Xiaolin\nHuang, and JIE YANG. Kernel PCA for out-of-distribution\ndetection. In The thirty-eighth annual conference on neural\ninformation processing systems, 2024. 2, 7, 8"
+      },
+      "id": "p92-ref-10",
+      "role": "cited",
+      "label": "Kernel PCA for out-of-distribution detection",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Detecting adversarial samples from artifacts",
+      "authors": "Reuben Feinman, Ryan R. Curtin, Saurabh Shintre, and Andrew B. Gardner",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1703.00410",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[11] Reuben Feinman, Ryan R. Curtin, Saurabh Shintre, and An-\ndrew B. Gardner. Detecting adversarial samples from arti-\nfacts, 2017. arXiv: 1703.00410 [stat.ML]. 2"
+      },
+      "id": "p92-ref-11",
+      "role": "cited",
+      "label": "Detecting adversarial samples from artifacts",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deep Neural Networks and Data for Automated Driving: Robustness, Uncertainty Quantification, and Insights Towards Safety",
+      "authors": "Tim Fingscheidt, Hanno Gottschalk, and Sebastian Houben, editors",
+      "year": 2022,
+      "venue": "Springer International Publishing, Cham",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[12] Tim Fingscheidt, Hanno Gottschalk, and Sebastian Houben,\neditors.\nDeep Neural Networks and Data for Automated\nDriving: Robustness, Uncertainty Quantification, and In-\nsights Towards Safety.\nSpringer International Publishing,\nCham, 2022. 1"
+      },
+      "id": "p92-ref-12",
+      "role": "cited",
+      "label": "Deep Neural Networks and Data for Automated Driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Explaining and Harnessing Adversarial Examples",
+      "authors": "Ian J. Goodfellow, Jonathon Shlens, and Christian Szegedy",
+      "year": 2015,
+      "venue": "3rd International Conference on Learning Representations, ICLR",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[13] Ian J. Goodfellow, Jonathon Shlens, and Christian Szegedy.\nExplaining and Harnessing Adversarial Examples. In 3rd In-\nternational Conference on Learning Representations, ICLR\n2015, San Diego, CA, USA, May 7-9, 2015, Conference\nTrack Proceedings, 2015. 3"
+      },
+      "id": "p92-ref-13",
+      "role": "cited",
+      "label": "Explaining and Harnessing Adversarial Examples",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Navigating threats: a survey of physical adversarial attacks on LiDAR perception systems in autonomous vehicles",
+      "authors": "Amira Guesmi and Muhammad Shafique",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.20426",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[14] Amira Guesmi and Muhammad Shafique.\nNavigating\nthreats: a survey of physical adversarial attacks on LiDAR\nperception systems in autonomous vehicles. arXiv preprint\narXiv:2409.20426, 2024. 1"
+      },
+      "id": "p92-ref-14",
+      "role": "cited",
+      "label": "Navigating threats",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Deep residual learning for image recognition",
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun",
+      "year": 2016,
+      "venue": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[15] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.\nDeep residual learning for image recognition. In Proceed-\nings of the IEEE Conference on Computer Vision and Pattern\nRecognition (CVPR), 2016. 4"
+      },
+      "id": "p92-ref-15",
+      "role": "cited",
+      "label": "Deep residual learning for image recognition",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Poltergeist: Acoustic adversarial machine learning against cameras and computer vision",
+      "authors": "Xiaoyu Ji, Yushi Cheng, Yuepeng Zhang, Kai Wang, Chen Yan, Wenyuan Xu, and Kevin Fu",
+      "year": 2021,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[16] Xiaoyu Ji, Yushi Cheng, Yuepeng Zhang, Kai Wang, Chen\nYan, Wenyuan Xu, and Kevin Fu. Poltergeist: Acoustic ad-\nversarial machine learning against cameras and computer vi-\nsion. In 2021 IEEE symposium on security and privacy (SP),\npages 160–175, 2021. 3, 5, 7"
+      },
+      "id": "p92-ref-16",
+      "role": "cited",
+      "label": "Poltergeist",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "GlitchHiker: Uncovering vulnerabilities of image signal transmission with IEMI",
+      "authors": "Qinhong Jiang, Xiaoyu Ji, Chen Yan, Zhixin Xie, Haina Lou, and Wenyuan Xu",
+      "year": 2023,
+      "venue": "32nd USENIX Security Symposium (USENIX Security 23)",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[17] Qinhong Jiang, Xiaoyu Ji, Chen Yan, Zhixin Xie, Haina\nLou, and Wenyuan Xu.\nGlitchHiker: Uncovering vulner-\nabilities of image signal transmission with IEMI. In 32nd\nUSENIX Security Symposium (USENIX Security 23), pages\n7249–7266, Anaheim, CA, 2023. USENIX Association. 3"
+      },
+      "id": "p92-ref-17",
+      "role": "cited",
+      "label": "GlitchHiker",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey on adversarial robustness of lidar-based machine learning perception in autonomous vehicles",
+      "authors": "Junae Kim and Amardeep Kaur",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.13778",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[18] Junae Kim and Amardeep Kaur.\nA survey on adversarial\nrobustness of lidar-based machine learning perception in au-\ntonomous vehicles. arXiv preprint arXiv:2411.13778, 2024."
+      },
+      "id": "p92-ref-18",
+      "role": "cited",
+      "label": "A survey on adversarial robustness of lidar-based machine learning perception in",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Hydra-next: Robust closed-loop driving with open-loop training",
+      "authors": "Zhenxin Li, Shihao Wang, Shiyi Lan, Zhiding Yu, Zuxuan Wu, and Jose M Alvarez",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2503.12030",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[19] Zhenxin Li, Shihao Wang, Shiyi Lan, Zhiding Yu, Zux-\nuan Wu, and Jose M Alvarez.\nHydra-next:\nRobust\nclosed-loop driving with open-loop training. arXiv preprint\narXiv:2503.12030, 2025. 2"
+      },
+      "id": "p92-ref-19",
+      "role": "cited",
+      "label": "Hydra-next",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Is your autonomous vehicle safe? understanding the threat of electromagnetic signal injection attacks on traffic scene perception",
+      "authors": "Wenhao Liao, Sineng Yan, Youqian Zhang, Xinwei Zhai, Yuanyuan Wang, and Eugene Fu",
+      "year": 2025,
+      "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[20] Wenhao Liao, Sineng Yan, Youqian Zhang, Xinwei Zhai,\nYuanyuan Wang, and Eugene Fu. Is your autonomous ve-\nhicle safe? understanding the threat of electromagnetic sig-\nnal injection attacks on traffic scene perception. In Proceed-\nings of the AAAI Conference on Artificial Intelligence, pages\n27464–27472, 2025. 3, 5, 7"
+      },
+      "id": "p92-ref-20",
+      "role": "cited",
+      "label": "Is your autonomous vehicle safe? understanding the threat of electromagnetic sig",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Segment and complete: Defending object detectors against adversarial patch attacks with robust patch detection",
+      "authors": "Jiang Liu, Alexander Levine, Chun Pong Lau, Rama Chellappa, and Soheil Feizi",
+      "year": 2022,
+      "venue": "In",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[21] Jiang Liu, Alexander Levine, Chun Pong Lau, Rama Chel-\nlappa, and Soheil Feizi. Segment and complete: Defending\nobject detectors against adversarial patch attacks with robust\npatch detection. In 2022 IEEE/CVF Conference on Com-\nputer Vision and Pattern Recognition (CVPR), pages 14953–\n14962, Los Alamitos, CA, USA, 2022. IEEE Computer So-\nciety. 2"
+      },
+      "id": "p92-ref-21",
+      "role": "cited",
+      "label": "Segment and complete",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Towards deep learning models resistant to adversarial attacks",
+      "authors": "Aleksander Madry, Aleksandar Makelov, Ludwig Schmidt, Dimitris Tsipras, and Adrian Vladu",
+      "year": 2019,
+      "venue": "6th international conference on learning representations, ICLR 2018, vancouver, BC, canada, april 30 - may 3, 2018, conference track proceedings. OpenReview.net, 2018. tex.bibsource: dblp computer science bibliography, https://dblp.org tex.biburl: https://dblp.org/rec/conf/iclr/MadryMSTV18.bib tex.timestamp: Thu, 25 Jul",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[22] Aleksander Madry, Aleksandar Makelov, Ludwig Schmidt,\nDimitris Tsipras, and Adrian Vladu. Towards deep learning\nmodels resistant to adversarial attacks. In 6th international\nconference on learning representations, ICLR 2018, van-\ncouver, BC, canada, april 30 - may 3, 2018, conference\ntrack proceedings. OpenReview.net, 2018.\ntex.bibsource:\ndblp\ncomputer\nscience\nbibliography,\nhttps://dblp.org\ntex.biburl: https://dblp.org/rec/conf/iclr/MadryMSTV18.bib\ntex.timestamp: Thu, 25 Jul 2019 14:25:44 +0200. 3"
+      },
+      "id": "p92-ref-22",
+      "role": "cited",
+      "label": "Towards deep learning models resistant to adversarial attacks",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Berkay Celik, and Ryan Gerdes",
+      "authors": "Yanmao Man, Raymond Muller, Ming Li, Z",
+      "year": 2023,
+      "venue": "That person moves like a car: Misclassification attack detection for autonomous systems using spatiotemporal consistency. In 32nd USENIX Security Symposium (USENIX Security 23)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[23] Yanmao Man, Raymond Muller, Ming Li, Z. Berkay Ce-\nlik, and Ryan Gerdes. That person moves like a car: Mis-\nclassification attack detection for autonomous systems using\nspatiotemporal consistency. In 32nd USENIX Security Sym-\nposium (USENIX Security 23), pages 6929–6946, Anaheim,\nCA, 2023. USENIX Association. 2"
+      },
+      "id": "p92-ref-23",
+      "role": "cited",
+      "label": "Berkay Celik, and Ryan Gerdes",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "On detecting adversarial perturbations",
+      "authors": "Jan Hendrik Metzen, Tim Genewein, Volker Fischer, and Bastian Bischoff",
+      "year": 2017,
+      "venue": "International conference on learning representations",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[24] Jan Hendrik Metzen, Tim Genewein, Volker Fischer, and\nBastian Bischoff. On detecting adversarial perturbations. In\nInternational conference on learning representations, 2017."
+      },
+      "id": "p92-ref-24",
+      "role": "cited",
+      "label": "On detecting adversarial perturbations",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A survey and evaluation of adversarial attacks in object detection",
+      "authors": "Khoi Nguyen Tiet Nguyen, Wenyu Zhang, Kangkang Lu, Yu-Huan Wu, Xingjian Zheng, Hui Li Tan, and Liangli Zhen",
+      "year": 2025,
+      "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Khoi Nguyen Tiet Nguyen, Wenyu Zhang, Kangkang Lu,\nYu-Huan Wu, Xingjian Zheng, Hui Li Tan, and Liangli Zhen.\nA survey and evaluation of adversarial attacks in object de-\ntection. IEEE Transactions on Neural Networks and Learn-\ning Systems, pages 1–17, 2025. 1"
+      },
+      "id": "p92-ref-25",
+      "role": "cited",
+      "label": "A survey and evaluation of adversarial attacks in object detection",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Automated driving systems 2.0: A vision for safety, national highway traffic safety administration and others",
+      "authors": "NHTSA",
+      "year": 2017,
+      "venue": "Washington, DC: US Department of Transportation, DOT HS, 812:442",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] NHTSA.\nAutomated driving systems 2.0: A vision for\nsafety, national highway traffic safety administration and\nothers. Washington, DC: US Department of Transportation,\nDOT HS, 812:442, 2017. 1"
+      },
+      "id": "p92-ref-26",
+      "role": "cited",
+      "label": "Automated driving systems 2.0",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "End-to-end autonomous driving in CARLA: a survey",
+      "authors": "Youssef Al Ozaibi, Manolo Dulva Hina, and Amar Ramdane-Cherif",
+      "year": 2024,
+      "venue": "IEEE access : practical innovations, open solutions, 12:146866–146900",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Youssef Al Ozaibi,\nManolo Dulva Hina,\nand Amar\nRamdane-Cherif.\nEnd-to-end autonomous driving in\nCARLA: a survey.\nIEEE access : practical innovations,\nopen solutions, 12:146866–146900, 2024. 2"
+      },
+      "id": "p92-ref-27",
+      "role": "cited",
+      "label": "End-to-end autonomous driving in CARLA",
+      "group": "dataset",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Analysis of focus measure operators for shape-from-focus",
+      "authors": "Said Pertuz, Domenec Puig, and Miguel Angel Garcia",
+      "year": 2013,
+      "venue": "Pattern Recognition, 46(5):1415–1432",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[28] Said Pertuz, Domenec Puig, and Miguel Angel Garcia. Anal-\nysis of focus measure operators for shape-from-focus. Pat-\ntern Recognition, 46(5):1415–1432, 2013. 7, 8"
+      },
+      "id": "p92-ref-28",
+      "role": "cited",
+      "label": "Analysis of focus measure operators for shape-from-focus",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Cyberdet: Real-time adversarial attacks detection for autonomous robots and self-driving cars",
+      "authors": "Lucian M. Sasu and Sorin M. Grigorescu",
+      "year": 2025,
+      "venue": "IEEE Intelligent Vehicles Symposium (IV)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Lucian M. Sasu and Sorin M. Grigorescu. Cyberdet: Real-\ntime adversarial attacks detection for autonomous robots and\nself-driving cars. In 2025 IEEE Intelligent Vehicles Sympo-\nsium (IV), pages 1935–1941, 2025. 2, 7, 8"
+      },
+      "id": "p92-ref-29",
+      "role": "cited",
+      "label": "Cyberdet",
+      "group": "method",
+      "noteZh": "原论文参考文献直接列出的条目；作者、题名与年份按原条目核对，不推断引用用途。"
+    },
+    {
+      "title": "WIP: On robustness of lane detection models to physical-world adversarial attacks in autonomous driving",
+      "authors": "Takami Sato and Qi Alfred Chen",
+      "year": 2022,
+      "venue": "NDSS",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Takami Sato and Qi Alfred Chen.\nWIP: On robust-\nness of lane detection models to physical-world adversar-\nial attacks in autonomous driving.\nNDSS 2022 Automo-\ntive and Autonomous Vehicle Security (AutoSec) Workshop,\nabs/2107.02488, 2022. 2"
+      },
+      "id": "p92-ref-30",
+      "role": "cited",
+      "label": "WIP",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "authors": "Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and Yu Liu",
+      "year": 2023,
+      "venue": "Proceedings of the 6th conference on robot learning",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and\nYu Liu. Safety-enhanced autonomous driving using inter-\npretable sensor fusion transformer. In Proceedings of the 6th\nconference on robot learning, pages 726–737. PMLR, 2023.\n2, 5"
+      },
+      "id": "p92-ref-31",
+      "role": "cited",
+      "label": "Safety-enhanced autonomous driving using interpretable sensor fusion transformer",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "ReasonNet: End-to-end driving with temporal and global reasoning",
+      "authors": "Hao Shao, Letian Wang, Ruobing Chen, Steven L. Waslander, Hongsheng Li, and Yu Liu",
+      "year": 2023,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition (CVPR)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[32] Hao Shao, Letian Wang, Ruobing Chen, Steven L. Waslan-\nder, Hongsheng Li, and Yu Liu.\nReasonNet: End-to-end\ndriving with temporal and global reasoning. In Proceedings\nof the IEEE/CVF conference on computer vision and pattern\nrecognition (CVPR), pages 13723–13733, 2023. 2"
+      },
+      "id": "p92-ref-32",
+      "role": "cited",
+      "label": "ReasonNet",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Darts: Deceiving autonomous cars with toxic signs",
+      "authors": "Chawin Sitawarin, Arjun Nitin Bhagoji, Arsalan Mosenia, Mung Chiang, and Prateek Mittal",
+      "year": 2018,
+      "venue": "arXiv preprint arXiv:1802.06430",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[33] Chawin Sitawarin, Arjun Nitin Bhagoji, Arsalan Mose-\nnia, Mung Chiang, and Prateek Mittal.\nDarts: Deceiv-\ning autonomous cars with toxic signs.\narXiv preprint\narXiv:1802.06430, 2018. 3"
+      },
+      "id": "p92-ref-33",
+      "role": "cited",
+      "label": "Darts",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Intriguing properties of neural networks",
+      "authors": "Christian Szegedy, Wojciech Zaremba, Ilya Sutskever, Joan Bruna, Dumitru Erhan, Ian J. Goodfellow, and Rob Fergus",
+      "year": 2019,
+      "venue": "2nd international conference on learning representations, ICLR 2014, banff, AB, canada, april 14-16, 2014, conference track proceedings, 2014. tex.bibsource: dblp computer science bibliography, https://dblp.org tex.biburl: https://dblp.org/rec/journals/corr/SzegedyZSBEGF13.bib tex.timestamp: Thu, 25 Jul",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[34] Christian Szegedy,\nWojciech Zaremba,\nIlya Sutskever,\nJoan Bruna, Dumitru Erhan, Ian J. Goodfellow, and Rob\nFergus.\nIntriguing properties of neural networks.\nIn\n2nd international conference on learning representations,\nICLR 2014, banff, AB, canada, april 14-16, 2014, con-\nference track proceedings, 2014.\ntex.bibsource:\ndblp\ncomputer science bibliography, https://dblp.org tex.biburl:\nhttps://dblp.org/rec/journals/corr/SzegedyZSBEGF13.bib\ntex.timestamp: Thu, 25 Jul 2019 14:35:25 +0200. 1"
+      },
+      "id": "p92-ref-34",
+      "role": "cited",
+      "label": "Intriguing properties of neural networks",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Detecting adversarial examples is (Nearly) as hard as classifying them",
+      "authors": "Florian Tramer",
+      "year": 2022,
+      "venue": "Proceedings of the 39th international conference on machine learning",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[35] Florian Tramer. Detecting adversarial examples is (Nearly)\nas hard as classifying them. In Proceedings of the 39th in-\nternational conference on machine learning, pages 21692–\n21702. PMLR, 2022. 2"
+      },
+      "id": "p92-ref-35",
+      "role": "cited",
+      "label": "Detecting adversarial examples is (Nearly) as hard as classifying them",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+      "authors": "Apostol Vassilev, Alina Oprea, Alie Fordyce, and Hyrum Anderson",
+      "year": 2024,
+      "venue": "Technical Report NIST Artificial Intelligence (AI) 100-2 E2023, National Institute of Standards and Technology",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[36] Apostol Vassilev, Alina Oprea, Alie Fordyce, and Hyrum\nAnderson. Adversarial Machine Learning: A Taxonomy and\nTerminology of Attacks and Mitigations. Technical Report\nNIST Artificial Intelligence (AI) 100-2 E2023, National In-\nstitute of Standards and Technology, 2024. 1"
+      },
+      "id": "p92-ref-36",
+      "role": "cited",
+      "label": "Adversarial Machine Learning",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "A comparative study of vision transformer and convolutional neural network models in geological fault detection",
+      "authors": "Jing Wang, Siteng Ma, Yu An, and Ruihai Dong",
+      "year": 2024,
+      "venue": "IEEE Access",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[37] Jing Wang, Siteng Ma, Yu An, and Ruihai Dong. A compar-\native study of vision transformer and convolutional neural\nnetwork models in geological fault detection. IEEE Access,\n2024. 4"
+      },
+      "id": "p92-ref-37",
+      "role": "cited",
+      "label": "A comparative study of vision transformer and convolutional neural network model",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Attack end-to-end autonomous driving through module-wise noise",
+      "authors": "Lu Wang, Tianyuan Zhang, Yikai Han, Muyang Fang, Ting Jin, and Jiaqi Kang",
+      "year": 2024,
+      "venue": "Proceedings of the IEEE/CVF conference on computer vision and pattern recognition (CVPR) workshops",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[38] Lu Wang, Tianyuan Zhang, Yikai Han, Muyang Fang,\nTing Jin, and Jiaqi Kang.\nAttack end-to-end autonomous\ndriving through module-wise noise.\nIn Proceedings of\nthe IEEE/CVF conference on computer vision and pattern\nrecognition (CVPR) workshops, pages 8349–8352, 2024. 2"
+      },
+      "id": "p92-ref-38",
+      "role": "cited",
+      "label": "Attack end-to-end autonomous driving through module-wise noise",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Autonomous Vehicles: Timeline and Roadmap Ahead, white paper, world economic forum",
+      "authors": "WEF",
+      "year": 2025,
+      "venue": "原参考文献未注明",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[39] WEF. Autonomous Vehicles: Timeline and Roadmap Ahead,\nwhite paper, world economic forum, 2025. 1"
+      },
+      "id": "p92-ref-39",
+      "role": "cited",
+      "label": "Autonomous Vehicles",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Adversarial driving: Attacking end-toend autonomous driving",
+      "authors": "Han Wu, Syed Yunas, Sareh Rowlands, Wenjie Ruan, and Johan Wahlstr¨om",
+      "year": 2023,
+      "venue": "In",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[40] Han Wu, Syed Yunas, Sareh Rowlands, Wenjie Ruan, and\nJohan Wahlstr¨om.\nAdversarial driving: Attacking end-to-\nend autonomous driving. In 2023 IEEE intelligent vehicles\nsymposium (IV), pages 1–7, 2023. 2"
+      },
+      "id": "p92-ref-40",
+      "role": "cited",
+      "label": "Adversarial driving",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Development of residual learning in deep neural networks for computer vision: A survey",
+      "authors": "Guoping Xu, Xiaxia Wang, Xinglong Wu, Xuesong Leng, and Yongchao Xu",
+      "year": 2025,
+      "venue": "Engineering Applications of Artificial Intelligence, 142:109890",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[41] Guoping Xu, Xiaxia Wang, Xinglong Wu, Xuesong Leng,\nand Yongchao Xu. Development of residual learning in deep\nneural networks for computer vision: A survey. Engineering\nApplications of Artificial Intelligence, 142:109890, 2025. 4"
+      },
+      "id": "p92-ref-41",
+      "role": "cited",
+      "label": "Development of residual learning in deep neural networks for computer vision",
+      "group": "tool",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Feature squeezing: Detecting adversarial examples in deep neural networks",
+      "authors": "Weilin Xu, David Evans, and Yanjun Qi",
+      "year": 2023,
+      "venue": "25th annual network and distributed system security symposium, NDSS 2018, san diego, california, USA, february 18-21, 2018. The Internet Society, 2018. tex.bibsource: dblp computer science bibliography, https://dblp.org tex.timestamp: Thu, 15 Jun",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[42] Weilin Xu, David Evans, and Yanjun Qi. Feature squeez-\ning:\nDetecting adversarial examples in deep neural net-\nworks.\nIn 25th annual network and distributed sys-\ntem security symposium, NDSS 2018, san diego, califor-\nnia, USA, february 18-21, 2018. The Internet Society,\n2018. tex.bibsource: dblp computer science bibliography,\nhttps://dblp.org tex.timestamp: Thu, 15 Jun 2023 16:53:22\n+0200. 2"
+      },
+      "id": "p92-ref-42",
+      "role": "cited",
+      "label": "Feature squeezing",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "PhyScout: Detecting sensor spoofing attacks via spatio-temporal consistency",
+      "authors": "Yuan Xu, Gelei Deng, Xingshuo Han, Guanlin Li, Han Qiu, and Tianwei Zhang",
+      "year": 2024,
+      "venue": "Proceedings of the",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[43] Yuan Xu, Gelei Deng, Xingshuo Han, Guanlin Li, Han Qiu,\nand Tianwei Zhang. PhyScout: Detecting sensor spoofing at-\ntacks via spatio-temporal consistency. In Proceedings of the\n2024 on ACM SIGSAC Conference on Computer and Com-\nmunications Security, pages 1879–1893, Salt Lake City, UT,\nUSA and New York, NY, USA, 2024. Association for Com-\nputing Machinery. 2"
+      },
+      "id": "p92-ref-43",
+      "role": "cited",
+      "label": "PhyScout",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "Evaluating adversarial attacks on driving safety in vision-based autonomous vehicles",
+      "authors": "Jindi Zhang, Yang Lou, Jianping Wang, Kui Wu, Kejie Lu, and Xiaohua Jia",
+      "year": 2022,
+      "venue": "IEEE Internet of Things Journal, 9(5):3443–3456",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[44] Jindi Zhang, Yang Lou, Jianping Wang, Kui Wu, Kejie Lu,\nand Xiaohua Jia. Evaluating adversarial attacks on driving\nsafety in vision-based autonomous vehicles. IEEE Internet\nof Things Journal, 9(5):3443–3456, 2022. 2"
+      },
+      "id": "p92-ref-44",
+      "role": "cited",
+      "label": "Evaluating adversarial attacks on driving safety in vision-based autonomous vehi",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    },
+    {
+      "title": "TPatch: A triggered physical adversarial patch",
+      "authors": "Wenjun Zhu, Xiaoyu Ji, Yushi Cheng, Shibo Zhang, and Wenyuan Xu",
+      "year": 2023,
+      "venue": "32nd USENIX Security Symposium (USENIX Security 23)",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[45] Wenjun Zhu, Xiaoyu Ji, Yushi Cheng, Shibo Zhang, and\nWenyuan Xu.\nTPatch: A triggered physical adversarial\npatch. In 32nd USENIX Security Symposium (USENIX Se-\ncurity 23), pages 661–678, Anaheim, CA, 2023. USENIX\nAssociation. 3"
+      },
+      "id": "p92-ref-45",
+      "role": "cited",
+      "label": "TPatch",
+      "group": "method",
+      "noteZh": "原论文参考文献中直接列出的条目；分组依题名主题归类，不推断具体影响或被引论文之间的关系。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "totalReferences": 45,
+    "includedReferences": 45,
+    "noteZh": "参考文献区检测到45条，纳入45条，另0条暂未纳入（若有漏项，详见批次审计）。提供原条目和PDF页码；已校正缩写作者、引号题名与附录边界。保守标为部分覆盖，不将自动解析等同完整人工书目校勘。"
+  }
+}

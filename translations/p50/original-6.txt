@@ -1,0 +1,44 @@
+                      (a) Sunny → Rainy                                         (b) Clear night → Snowy night
+
+Figure 4. Text-based weather editing at different times of day: (a) shows text-based control changing sunny to rainy. (b) demonstrates
+text editing to generate a snowy night scenario. In each subfigure, the left side shows the ground truth, while the right side presents the
+generated results, with the top and bottom representing the front and rear viewpoints.
+
+
+stage training strategies and explicit perspective modeling      Controllability. Our model supports 3D condition control
+make significant contributions. In terms of temporal con-     as well as text-based control capabilities. In Figure 1(c), we
+sistency, we achieve a 61.8% improvement over DiVE [23],     generate realistic scenes using 3D conditions obtained from
+which also uses the DiT [18] architecture.  Compare to      the simulation engine CALAR [9]. Notably, different from
+DriveDreamer-2 [63], UniMLVG achieve a 35.2% improve-      style transfer methods, our generation is not strictly con-
+ment in FVD. Moreover, DriveDreamer-2 can only produce      strained to transforming the content of simulated scenes.
+7s video while UniMLVG can generate longer video up to      Instead, our model takes the general 3D information such
+20s, almost three times as longer as DriveDreamer-2. Addi-     as 3D bounding boxes and HDMaps as inputs and lever-
+tionally, unlike DriveDreamer-2 [63], UniMLVG does not     ages real-world knowledge to generate plausible scenes that
+stitch multiple views into a single image for generation,      align with the distribution of the training data.  Specifi-
+which reduces memory usage and training time. On con-      cally, elements such as roads, mountains, and trees are gen-
+trast, our cross-view module can easily handle the differ-      erated with appearances that more accurately reflect how
+ent numbers of viewpoints presented in different datasets     they would look in the real world. For textual control, the
+using view mask. In terms of condition adherence, UniM-     model illustrates strong cross-distribution transfer and im-
+LVG achieve the SOTA results, improving mIoUroad and      pressive editing capabilities under extreme transformations.
+mIoUvehicle by 8.8% and 7.8%,  respectively, over the    As shown in Figures 1(d) and 4, even though the nuScenes
+second-best method.  For mAP, we outperform all other      dataset does not contain any snowy, our model can still edit
+methods except DiVE [23].  In contrast to DiVE, UniM-      the weather of nuScene multi-view videos to snowy in both
+LVG does not assign distinct classifier-free guidance scales     daytime and nightime. Additionally, the generated videos
+for each condition, significantly reducing inference time.     accurately present real-world details such as snow accumu-
+Furthermore, rather than using the parameter-heavy Con-      lating on the roadside, bare trees during winter, and reflec-
+trolNet [62], UniMLVG employs a lightweight adapter, en-      tive road surfaces due to rain.
+abling more flexible and efficient condition integration.
+                                                            Diversity & Consistency. One primary consideration of
+                                                               driving video generation mdoels is the diversity of the re-
+                 Cam.  Cam.  3Dbox  HDmap             FVD↓  FID↓         sults, as this task is fundamentally intended to address the
+                            id.     ray.                                                                   scarcity of annotated data.  In Figure 5, we provide ex-
+                                    242.46   34.55       amples to showcase the diversity of our model’s output.  √
+                                     49.30    8.80       The surroundings such as weather, buildings and cars varies       √
+                                     49.18    8.86       from cases to cases, while the generated results strictly fol-  √    √
+                                     50.13    8.91       low the real conditions in terms of road layout and vehi-  √    √    √
+                                     50.76    8.74         cle positions. Providing multi-view consistent videos helps  √    √        √
+                                     44.43    6.78       enhance the perception capabilities of autonomous driving
+                                                               algorithms.  In Figure 6, we present examples of multi-
+Table 2. Ablation studies on 3D conditions and camera pose     view consistency under both daytime and nighttime condi-
+modeling. Cam. id. and Cam. ray. represent implicit and explicit      tions. We can observe that lane markings and vegetation
+modeling, respectively.

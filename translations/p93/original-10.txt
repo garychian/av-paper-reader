@@ -1,0 +1,76 @@
+      ter Conference on Applications of Computer Vision, pages          Maptrv2: An end-to-end framework for online vectorized hd
+     7438–7447, 2024. 3                                    map construction. International Journal of Computer Vision,
+[22] Anthony Hu, Zak Murez, Nikhil Mohan, Sof´ıa Dudas, Jef-          pages 1–23, 2024. 1
+      frey Hawke, Vijay Badrinarayanan, Roberto Cipolla, and      [34] Adam Lilja, Junsheng Fu, Erik Stenborg, and Lars Ham-
+     Alex Kendall.  Fiery: Future instance prediction in bird’s-           marstrand.  Localization is all you evaluate: Data leakage
+     eye view from surround monocular cameras. In Proceedings            in online mapping datasets and how to fix it.  In Proceed-
+      of the IEEE/CVF International Conference on Computer Vi-           ings of the IEEE/CVF Conference on Computer Vision and
+      sion, pages 15273–15282, 2021. 2                                    Pattern Recognition, pages 22150–22159, 2024. 5, 7
+[23] Peiyun Hu, Jason Ziglar, David Held, and Deva Ramanan.      [35] Tsung-Yi Lin, Piotr Doll´ar, Ross Girshick, Kaiming He,
+    What you see is what you get: Exploiting visibility for 3d ob-          Bharath Hariharan, and Serge Belongie.   Feature pyra-
+      ject detection. In Proceedings of the IEEE/CVF Conference         mid networks for object detection.  In Proceedings of the
+    on Computer Vision and Pattern Recognition, pages 11001–         IEEE conference on computer vision and pattern recogni-
+     11009, 2020. 6                                                               tion, pages 2117–2125, 2017. 3
+[24] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,                                                                     [36] Carl Lindstr¨om, Georg Hess, Adam Lilja, Maryam Fatemi,
+     Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai                                                                      Lars Hammarstrand,  Christoffer Petersson, and Lennart
+    Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu                                                                      Svensson.  Are nerfs ready for autonomous driving?  to-
+     Qiao, and Hongyang Li. Planning-oriented autonomous driv-                                                                 wards closing the real-to-simulation gap. In Proceedings of
+      ing. In Proceedings of the IEEE/CVF Conference on Com-            the IEEE/CVF Conference on Computer Vision and Pattern
+     puter Vision and Pattern Recognition, 2023. 1, 2, 3, 7                                                                          Recognition, pages 4461–4471, 2024. 4
+[25] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie                                                                     [37] Haotian Liu, Mu Cai, and Yong Jae Lee.  Masked dis-
+     Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,                                                                          crimination for self-supervised learning on point clouds. In
+     and Xinggang Wang.  Vad:  Vectorized scene representa-                                                                European Conference on Computer Vision, pages 657–675.
+      tion for efficient autonomous driving. In Proceedings of the                                                                             Springer, 2022. 2
+    IEEE/CVF International Conference on Computer Vision,
+                                                                     [38] Junyi Ma, Xieyuanli Chen, Jiawei Huang, Jingyi Xu, Zhen
+     pages 8340–8350, 2023. 1, 2
+                                                                   Luo, Jintao Xu, Weihao Gu, Rui Ai, and Hesheng Wang.
+[26] Chiyu Jiang, Andre Cornman, Cheolho Park, Benjamin
+                                                             Cam4docc: Benchmark for camera-only 4d occupancy fore-
+     Sapp, Yin Zhou, Dragomir Anguelov, et al. Motiondiffuser:
+                                                                             casting in autonomous driving applications. In Proceedings
+     Controllable multi-agent motion prediction using diffusion.
+                                                                                of the IEEE/CVF Conference on Computer Vision and Pat-
+     In Proceedings of the IEEE/CVF conference on computer vi-
+                                                                             tern Recognition (CVPR), pages 21486–21495, 2024. 2
+     sion and pattern recognition, pages 9644–9653, 2023. 1
+                                                                     [39] Maxime Oquab, Timoth´ee Darcet, Th´eo Moutakanni, Huy V.
+[27] Tarasha Khurana, Peiyun Hu, David Held, and Deva Ra-
+                                                                     Vo, Marc Szafraniec,  Vasil Khalidov,  Pierre Fernandez,
+     manan. Point cloud forecasting as a proxy for 4d occupancy
+                                                                      Daniel HAZIZA, Francisco Massa, Alaaeldin El-Nouby,
+      forecasting.  In Proceedings of the IEEE/CVF Conference
+                                                         Mido Assran, Nicolas Ballas, Wojciech Galuba, Russell
+    on Computer Vision and Pattern Recognition (CVPR), pages
+                                                              Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael
+     1116–1124, 2023. 2
+                                                                       Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu Xu, Herve Je-
+[28] Diederik P. Kingma and Jimmy Ba. Adam: A method for
+                                                                       gou, Julien Mairal, Patrick Labatut, Armand Joulin, and Pi-
+      stochastic optimization. CoRR, abs/1412.6980, 2014. 5
+                                                                                    otr Bojanowski. DINOv2: Learning robust visual features
+[29] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao,
+                                                                       without supervision. Transactions on Machine Learning Re-
+     Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer White-
+                                                                            search, 2024. Featured Certification. 2
+     head, Alexander C. Berg, Wan-Yen Lo, Piotr Doll´ar, and
+                                                                     [40] Aljoˇsa Oˇsep, Tim Meinhardt, Francesco Ferroni, Neehar     Ross Girshick. Segment anything. arXiv:2304.02643, 2023.
+                                                                                    Peri, Deva Ramanan, and Laura Leal-Taix´e. Better call sal:    8
+                                                                Towards learning to segment anything in lidar. In European[30] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao,
+                                                                    Conference on Computer Vision, pages 71–90. Springer,
+     Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer White-
+                                                                     2024. 3, 8
+     head, Alexander C Berg, Wan-Yen Lo, et al. Segment any-
+      thing. In Proceedings of the IEEE/CVF international confer-      [41] Yatian Pang, Wenxiao Wang, Francis EH Tay, Wei Liu,
+     ence on computer vision, pages 4015–4026, 2023. 3                Yonghong Tian, and Li Yuan. Masked autoencoders for point
+                                                                      cloud self-supervised learning. In European conference on[31] Wolfgang Koch. On exploiting ‘negative’ sensor evidence
+                                                                  computer vision, pages 604–621. Springer, 2022. 2      for target tracking and sensor data fusion. Information Fu-
+      sion, 8(1):28–39, 2007. Special Issue on the Seventh Inter-      [42] Deepak Pathak, Philipp Krahenbuhl, Jeff Donahue, Trevor
+      national Conference on Information Fusion-Part II. 2                    Darrell, and Alexei A Efros.  Context encoders:  Feature
+[32] Ming Liang, Bin Yang, Wenyuan Zeng, Yun Chen, Rui Hu,            learning by inpainting.  In Proceedings of the IEEE con-
+     Sergio Casas, and Raquel Urtasun. Pnpnet: End-to-end per-           ference on computer vision and pattern recognition, pages
+     ception and prediction with tracking in the loop. In Proceed-          2536–2544, 2016. 2
+     ings of the IEEE/CVF Conference on Computer Vision and      [43] Alec Radford, Karthik Narasimhan, Tim Salimans,  Ilya
+     Pattern Recognition, pages 11553–11562, 2020. 2                     Sutskever, et al. Improving language understanding by gen-
+[33] Bencheng Liao, Shaoyu Chen, Yunchi Zhang, Bo Jiang, Qian            erative pre-training. Technical report, OpenAI, 2018. 2
+     Zhang, Wenyu Liu, Chang Huang, and Xinggang Wang.      [44] Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario

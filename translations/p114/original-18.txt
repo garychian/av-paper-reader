@@ -1,0 +1,97 @@
+instances?
+Are there any specific rules to adverse
+weather conditions / nighttime / etc.?
+Same as day time
+Same as day time
+Specific rules for cuboid labeling of instance classes
+Type
+Rule
+Answer
+Default assumption going
+forward without explicit answer
+from customer
+Comments
+Position
+Can there be some overlap between
+cuboid & ground plane, or should cuboids
+be leveled with the ground plane where
+applicable?
+Slight overlap is OK
+Slight overlap is OK
+Rotation & Headi…
+Label only yaw, or yaw & pitch & roll?
+Yaw, roll & pitch
+Yaw, roll & pitch
+Please note that labeling also pitch & roll can
+reduce throughput with up to a factor 2
+Rotation & Headi…
+What should the yaw direction/heading
+be of an object?
+Main face of object
+Main face of object
+Rotation & Headi…
+What should the yaw direction/heading
+be of a faceless object, e.g. a cone?
+TBD
+Do Not Label Faceless
+Categories
+TBD
+Do not label "cones" or other faceless object
+categories
+Dimensions
+Is there a minimum size of cuboid?
+No
+No
+Dimensions
+Should cuboids be labeled with default
+dimensions depending on their category?
+No
+No
+Dimensions
+Can the dimensions of a cuboid change
+throughout a sequence?
+Yes
+No for: vehicles and rigid objects
+Yes
+when needed
+Dimensions
+What should the dimension of a cuboid be
+based on?
+Realistic size, namely ...
+[copied over] In order of
+importance: default dimensions /
+on the available 3D points
+elsewhere / on the reference
+images
+Realistic size, namely ...
+In order of importance: default
+dimensions / on the available 3D
+points elsewhere / on the
+reference images
+Visible 3D points: only using the visible 3D
+points in the current frame, disregarding the
+realistic size
+Realistic size: e.g. based on the available 3D
+points elsewhere in the sequence, on the
+available reference images or on the provided
+default dimensions
+Dimensions
+How tight should a cuboid be?
+Loose
+As tight as possible, but can be a
+bit larger than the object itself.
+Ensure all parts are within the
+cuboid, see "Extremities"
+sections
+Loose
+Very tight: in each frame, there should not be
+any space between the outer points and the
+cuboid
+Loose: the cuboid can be a bit larger than the
+object itself
+Occlusion
+Should an object be labeled if it is only
+visible on 3D sensors and not on 2D
+sensors?
+Yes
+Yes

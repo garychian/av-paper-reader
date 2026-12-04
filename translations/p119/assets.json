@@ -1,0 +1,139 @@
+{
+  "source": "data/local-documents/p119/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        59,
+        240,
+        553,
+        473
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 2,
+      "rect": [
+        317,
+        72,
+        554,
+        175
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        317,
+        72,
+        554,
+        159
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 4,
+      "rect": [
+        317,
+        325,
+        554,
+        411
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 5,
+      "rect": [
+        58,
+        261,
+        555,
+        508
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 6,
+      "rect": [
+        64,
+        72,
+        296,
+        173
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 3,
+      "rect": [
+        58,
+        103,
+        555,
+        296
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 5,
+      "rect": [
+        58,
+        92,
+        555,
+        251
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        58,
+        103,
+        555,
+        255
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        317,
+        305,
+        558,
+        423
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        58,
+        92,
+        555,
+        230
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 6,
+      "rect": [
+        392,
+        448,
+        555,
+        465
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-8 including acknowledgement; references9-10 and supplementary11-15 excluded.",
+    "Main captions excluded from all crops; original figure subcaptions retained.",
+    "Related work page3 states AirV2X relies only on camera sensors, but table1 AirV2X row shows camera+LiDAR supported for both vehicle/UAV; preserve both and add translator note.",
+    "Table4 SECOND AP vehicle0.5 is60.64(vehicle) vs66.67(UAV), PV-RCNN68.18vs72.26; text claim UAV higher by5%/20% likely loose rounded point differences and not universal to all thresholds.",
+    "Table5 AMOTP/MOTP printed higher better; preserve source arrows rather than imposing usual distance-based MOTP direction.",
+    "Reported AMOTA22.08 -vehicle11.73=10.35 points, AMOTP43.11-25.84=17.27 points; translate as points, not relative percentages."
+  ]
+}

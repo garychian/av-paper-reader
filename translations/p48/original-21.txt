@@ -1,0 +1,79 @@
+Based on the given sequence of autonomous driving vehicle, the 
+current environment is exiting a tunnel ahead, backlight causes 
+inability to observe ahead, ego vehicle is going straight. Based on the 
+assessment of driving risk and traffic efficiency, what longitudinal 
+decision should the vehicle make at this moment?
+Based on the given sequence of autonomous driving vehicle, the 
+current environment is the road ahead is narrow, an oncoming 
+vehicle is a bus, and about to meet, ego vehicle is going straight. 
+Based on the assessment of driving risk and traffic efficiency, what 
+longitudinal decision should the vehicle make at this moment?
+Figure 29. Examples of Longitudinal.
+1. Ego vehicle proceeds straight through. Based on the assessment of 
+driving risk and traffic efficiency, what lateral decision should the 
+vehicle make at this moment?
+2. Ego vehicle turns left. Based on the assessment of driving risk and 
+traffic efficiency, what lateral decision should the vehicle make at 
+this moment?
+3. Ego vehicle turns right. Based on the assessment of driving risk 
+and traffic efficiency, what lateral decision should the vehicle make 
+at this moment?
+Based on the given sequence of autonomous driving vehicle, the 
+current environment is narrow road, ahead right stopped construction 
+vehicle, ego vehicle proceeds straight. Based on the assessment of 
+driving risk and traffic efficiency, what lateral decision should the 
+vehicle make at this moment?
+Figure 30. Examples of Lateral.
+task, incorporating critical perception and prediction results
+along with high-level decisions.
+Besides, the ego status
+and the historical waypoints (last 2 seconds, given by four
+points) are included in the instruction. The VLMs then gen-
+erate a feasible 3-second driving trajectory, consisting of 6
+waypoints. An example is shown in Fig. 31.
+**Autonomous Driving Planner**
+Role: You are the brain of an autonomous vehicle. Plan a safe 3-second driving trajectory. Avoid 
+collisions with other objects.
+Context
+- Coordinates: X-axis is perpendicular, and Y-axis is parallel to the direction you're facing. You're at 
+point (0,0).
+- Objective: Create a 3-second route using 6 waypoints, one every 0.5 seconds.
+Inputs
+1.
+The front view, front left view, front right view, back view, back left view, and back right view of 
+ 
+ego vehicle..
+2. Historical Trajectory: Your past 2-second route, given by 4 waypoints.
+3. Ego-States: Your current state including velocity, heading angular velocity, can bus data, heading 
+speed, and steering signal.
+4. Mission Goal: Goal location for the next 3 seconds.
+Task
+- Thought Process: Following autonomous driving COT thinking mechanism with a total of  5 key     
+domains: 1. Traffic Knowledge Understanding, 2. General Element Recognition, 3. Traffic Graph 
+Generation, 4. Target Attribute Comprehension, and 5. Ego Decision-making and Planning.
+- Trajectory Planning: Develop a safe and feasible 3-second route using 6 new waypoints.
+(Note that the output thinking process and trajectory results are separated by <thinking_process>,       
+ 
+</thinking_process>, < trajectory >, </trajectory>.
+Output- Trajectory (MOST IMPORTANT):
+-Thinking Process (Five key domains):
+-Trajectory (Most Important)
+ 
+-[(x1,y1), (x2,y2), ... , (x6,y6)]
+The inputs are:
+ 
+< front view > < front left view > < front right view > 
+ 
+< back view > < back left view> < back right view>
+Ego-States:
+- Velocity (vx,vy): (-0.00,0.01)
+- Heading Angular Velocity (v_yaw): (-0.00)
+- Acceleration (ax,ay): (0.00,0.00)
+- Can Bus: (0.56,0.05)
+- Heading Speed: (0.07)
+- Steering: (-0.23)
+Historical Trajectory (last 2 seconds): 
+[(0.00,0.00), (0.00,-0.00), (0.00,0.00), (-0.00,-0.00)]
+Mission Goal: FORWARD
+Figure 31. Examples of Trajectory.
+9

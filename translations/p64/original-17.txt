@@ -1,0 +1,96 @@
+ulate rain.
+• 6Water Splash: Simulates water splashes by overlay-
+ing transparent circular droplet patterns on the image, fol-
+lowed by a Gaussian blur to mimic water distortion ef-
+fects.
+• 7Lens Obstacle: Creates lens obstruction effects by
+blending blurred and unblurred regions of the image using
+a randomly placed and shaped elliptical mask to emulate
+obstructions on the lens surface.
+• 8Camera Crash: Simulates a camera crash by replac-
+ing the affected image frames with black frames, repre-
+senting a complete loss of data for specific viewpoints or
+cameras.
+• 9Frame Lost: Emulates frame loss by randomly set-
+ting some frames to black, indicating partial data corrup-
+tion or a temporary transmission failure.
+• 10Saturate: Modifies the image’s color saturation by
+manipulating the saturation channel in the HSV color
+space, either enhancing or reducing the vibrancy of col-
+ors.
+• 11Motion Blur: Applies a linear motion blur to the
+image, simulating movement during exposure, with the
+blur radius and direction determined by severity.
+• 12Zoom Blur: Applies a radial zoom effect to the im-
+age, creating a focused blur that simulates rapid move-
+ment toward or away from the lens, controlled by sever-
+ity.
+• 13Bit Error: Introduces random bit-level noise in the
+image data, mimicking digital corruption, with severity
+influencing the extent of errors.
+• 14Color Quantization: Reduces the image’s color
+palette to a limited set of levels, simulating low-quality
+color quantization, where severity controls the number of
+colors.
+• 15H.265 Compression: Applies heavy H.265 video
+compression artifacts to the image, with severity increas-
+ing the compression level and artifact visibility.
+A.3. Overall Statistics
+The results in the main paper are based on the curated
+datasets, which contain 1, 461 questions, the detailed dis-
+tribution of the questions is shown in Tab. 6. Specifically,
+each keyframe has two perception questions: one for MCQ
+and the other for VQA, four VQA questions for the plan-
+ning task, and one behavior MCQ for the behavior task. In
+terms of the prediction task, not all keyframes have corre-
+sponding prediction questions.
+A.4. License
+The proposed benchmark is released under the Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 In-
+ternational License1.
+B. Benchmark Study
+In this section, we include detailed information on the
+dataset distribution of the representative driving-with-
+language dataset. These datasets advance the development
+of driving with language models.
+B.1. DriveLM-nuScenes
+We visualize the dataset distribution in perception and be-
+havior tasks in the DriveLM-nuScenes dataset [59], as
+shown in Fig. 3. The majority of choices for vehicle be-
+haviors are going straight, which is also shown in [39].
+Along with the DriveLM-Agent results in the main paper,
+we find that highly imbalanced data can cause several prob-
+lems. When fine-tuning VLMs on this dataset, the model
+tends to memorize the majority of choices, and thus answer
+with it during inference even if the visual cues are absent,
+which prevents effective evaluation of the model reliabil-
+ity. The dataset mainly adopts language metrics [40, 54]
+and naive GPT score: prompt with only the answer and
+ground truth, for evaluation. Our results in the main pa-
+per also show the limitations of these metrics in evaluating
+language-based driving decisions.
+B.2. BDD-X
+To show the general existence of the limitations of exist-
+ing benchmarks, we also study the BDD-X [29] dataset.
+We observe similar limitations as those in DriveLM [59]
+dataset, where the data is highly imbalanced. Most actions
+of the car are “Stop” or “Going Ahead”, where the random
+guessing of VLMs can achieve high accuracy since we’ve
+shown they potentially guessed the answer based on com-
+mon knowledge and general case in Sec. 4.2.1. The obser-
+vation shows that the limitations observed in our work are
+not individual but general drawbacks of existing driving-
+with-language benchmarks.
+C. Additional Implementation Details
+In this section, we provide more details in terms of imple-
+mentations and evaluation to facilitate the reproduction of
+this work.
+C.1. VLM Configurations
+• GPT-4o [2], developed by OpenAI’s, offers GPT-4-level
+intelligence with enhanced speed and multimodal capa-
+bilities, including voice, text, and image processing. It
+is designed to provide faster and more efficient responses
+across various applications.
+1https://creativecommons.org/licenses/by-nc-sa/
+4.0.
+17

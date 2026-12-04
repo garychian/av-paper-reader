@@ -1,0 +1,70 @@
+                                Radius depends on the
+     240°                max speed of the scene                                   and adapting it to the Waymo dataset would require sig-
+                                                                     nificant effort and computational resources, making a fair
+                                                        comparison impractical. HugSim, on the other hand, does
+                                                30°
+                                                                                                  Within Range       not incorporate an expert planner and is unable to generate
+                                                        comprehensive driving logs that include both sensor inputs
+                      (a)                                         (b)
+                                                      and ego dynamics. Given these limitations, a direct experi-
+                                                         mental comparison with these simulators would not provide
+                                                         meaningful insights.
+
+
+                                        Within Range                                             Within Range
+                                         Path Interaction                                            Path Interaction      F. Spatial-temporal Consistency
+                      (c)                                          (d)
+                                               As mentioned in Section 3.2, the parameters of the com-
+Figure 8. Example of interaction.  (a) Illustrates the interaction      posite Gaussian model are fully defined for each frame,
+range, which consists of two parts: a 240° surrounding zone and     with only the vehicle positions changing over time. Conse-
+a 30° forward zone. The radius is determined by the maximum      quently, SceneCrafter is inherently capable of maintaining
+speed of ego vehicle in the original scene data. The vehicles in (b)                                                                spatial-temporal consistency during the rendering process.
+condition are not considered to be interacting with the ego vehicle
+                                               As shown in Figure 13, both the background and the incor-
+as they fall outside the interaction range. Although the vehicles
+                                                             porated foreground objects consistently retain their coher-in (c) condition are within the interaction range, their routes do
+                                                         ence across consecutive renderings.not intersect with ego vehicle’s route, which will not be classified
+as interacting. The vehicles in (d) condition are both within the
+interaction range and their routes interact with ego vehicle, thus    G. Closed-loop Evaluation Metrics
+they are considered to be interacting.
+                                                  Our closed-loop evaluation follows CARLA, calculating
+                                                       key metrics such as route completion (RC), vehicle colli-
+to deceleration, or vice versa, we increment the count for
+                                                              sion rate (VCR), and layout collision rate (LCR). Vehicle
+Ego Speed Alteration for the frame t by 1.
+                                                                    collision rate (VCR) is calculated as:
+D.2. Interaction Judgment
+                                                        N      Ti
+                                                                     1     1
+The determination of interaction consists of two key crite-           V CR = X X Colvehicle(j)        (7)
+                                          N     Tiria. First, whether the vehicle is within the defined interac-                           i=1   j=1
+tion range. Second, whether its route intersects with that of
+ego vehicle. A vehicle is only considered to be interacting       where N  is the number of scenarios, Ti is the num-
+if both conditions are met, as illustrated in Eq. (6). Also     ber of the i-th scenario frames, and Colvehicle(j) indicates
+example are given in Fig. 8.                                whether ego vehicle collides with other vehicles in j-th
+                                                            frame.
+           (                         1,   if v is within range                    Similarly, layout Collision Rate (LCR) is calculated as:
+             Idetect(v) =                                   (4)
+                         0,  otherwise
+                                                        N      Ti
+                                                                     1     1
+                                         LCR = X X Collayout(j)         (8)
+                                           N                                                                                      Ti           (                                                                                  i=1                         1,   if path of v intersects            Iinteract(v) =                                    (5)                                j=1
+                         0,  otherwise
+                                                    The Route Completion (RC) is determined based on the
+                                                         absence of vehicle collisions and timeouts, as follows:
+               Iinteraction(v) = Idetect(v) · Iinteract(v)         (6)
+
+                                                      N
+                                                                 1
+E.  Justification  for comparison with other        RC = X δ(V CRi = 0 ∧¬timeouti)      (9)
+                                        N
+   mainstream simulator                                               i=1
+
+We do not compare our experimental results with other driv-     where timeouti indicates whether ego vehicle’s behavior
+ing simulators such as CARLA [12], DriveArena [47], and     timed out in the i-th scenario, and the function δ(·) returns 1
+HugSim [53] due to fundamental differences in their de-    when the condition is met, and 0 otherwise. The calculation
+sign and capabilities. CARLA lacks sufficient realism in     of RC excludes LCR because we observe that the original
+sensor simulation and vehicle dynamics, making it unsuit-     model frequently collides with the layout in our created sce-
+able as input for end-to-end model trained on real world      narios, resulting in zero RC score across the board, which
+data. DriveArena is designed around the nuScenes dataset,     diminishes its comparative value.

@@ -1,0 +1,79 @@
+Mixed Signals: A Diverse Point Cloud Dataset for Heterogeneous LiDAR V2X
+Collaboration
+Appendix
+In this appendix material, we include: 1) extra details about
+the Mixed Signals dataset and the provided code devkit,
+2) annotation details and instructions given to annotators,
+and 3) additional sensor details. We include an additional
+dataset teaser video in the dataset website* that we encour-
+age readers to watch.
+A. Data and Devkit
+Please see https://mixedsignalsdataset.cs.
+cornell.edu/ for the dataset download instructions and
+the provided devkit. Below, we add a brief description of
+the devkit and visualize a dataset sample.
+A.1. Devkit Description
+We provide a separate devkit and additionally integrate our
+dataset into the framework OpenCOOD [42], which offers
+the implementation of various state-of-the-art collaborative
+perception methods. As OpenCOOD only provides single-
+class models, we adapt its implementation of Early, Inter-
+mediate, and Late Fusion models to detect three classes,
+including vehicles, bikes, and pedestrians. We added de-
+tection heads of 1-by-1 convolution layers to existing archi-
+tectures to achieve this. In addition, we add the recent Laly
+fusion [7] to this framework. Every model in our bench-
+mark uses PointPillar [20] as the backbone. Interested read-
+ers can refer to our devkit† and code release‡ and extended
+OpenCOOD integration for further details on architectures
+and training settings.
+A.2. Sample Data
+Figure A1 shows an example of the collected data, where
+the points are colour-coded to represent the different Li-
+DARs. The dataset aims to replicate realistic urban scenar-
+ios that reflect the complexities of real-world implementa-
+tions by using multiple vehicles with diverse sensor con-
+figurations and a roadside unit. Real-world deployments
+of autonomous vehicles on streets incorporate LiDARs,
+which are becoming more affordable. Roadside infrastruc-
+ture, such as roadside units, is also gaining popularity for
+traffic monitoring and data analytics, now often equipped
+with LiDAR, traffic light timing information, and commu-
+nication systems to enhance robustness and applicability.
+*https://sites.coecis.cornell.edu/mixedsignals/
+#introvid
+†https : / / github . com / quan - dao / mixed - signals -
+devkit
+‡https://github.com/acfr/Mixed-Signals-Dataset
+Figure A1. Top-down view of the data collected at the location.
+LiDAR point clouds are colored by the vehicle and RSU that col-
+lected them, consisting of the 3 vehicle agents (red, yellow, and
+purple) and the Top and Dome LiDAR sensors of the RSU (green,
+blue). Best viewed in colour.
+Our dataset consists of LiDAR point clouds, which offer
+the advantage of not capturing identifiable information like
+faces or license plates, thus preserving data privacy. This
+contrasts with camera images, which often require post-
+processing to anonymize sensitive details, potentially af-
+fecting data quality. Our dataset includes tracking IDs for
+each bounding box, and this information will be released
+alongside this paper. Benchmarks will be made available at
+a later date.
+Intensity Distributions. Figure A2 shows LiDAR inten-
+sity distributions from RSU TOP, DOME, and Laser car
+sensors. DOME and TOP sensors record higher intensities
+because there is a large number of static objects (e.g., build-
+ings, traffic lights) near them. In contrast, the Laser car
+sensor presents a smoother decline in intensity values be-
+cause of its location on the vehicle, which allows the detec-
+tion of objects at greater distances. EV-1 and EV-2 sensors
+do not capture intensity readings. Therefore, a uniform ap-
+proach to utilizing intensity values across all agent models
+would be inadequate.
+B. Annotation Instructions
+We provide the instructions given to the Segments.ai§ an-
+notators in the attached material, titled “Spec Document -
+Multi-sensor labeling” at the bottom of the appendix. We
+selected to invest in the quality of the annotations, applying
+§https://segments.ai/
+1

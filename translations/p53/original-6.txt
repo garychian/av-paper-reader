@@ -1,0 +1,55 @@
+     Figure 5. An example showing our pipeline for voxel extraction, connected-component segmentation, and bounding-box fitting.
+
+   a threshold of γ, which we empirically choose as 0.5 m     where \delim i ter    69640972G_{\text\,\cap\,G_{\text{gt}}\rvertis the number of voxels occupied in both
+   for cars and cyclists, 0.2 m for pedestrians.                   the prediction and ground truth, and \delim i ter    69640972G_{\text\,\cup\,G_{\text{gt}}\rvertis the total
+The above process yields cross-frame associations that     occupied voxels in either grid. For multi-class occupancy
+                                                  (C total classes), the mIoU is computed via:unify object identities over time, enabling motion interpre-
+tation and analysis directly in the voxel space.                                      I
+                                                                                 {
+                                                                                      \text  o {\text  {geo}}{1}{C}\sum_{c=1}^{C}(9)
+3.4.3. Object Alignment                                         m
+                                                                                           U}_
+Finally, we align the voxel sets of tracked objects for shape
+analysis or consistency checks:                            where \protect\text{IoU}_{\text{geo},c}is computed from Eq. (8) with restricting the
+1. Translation Alignment.  We translate each object’s     voxels to class c.
+   voxel coordinates to center them at the origin as V¯tn:          While these voxel-based metrics are straightforward,
+                                                             they can penalize predictions that exceed the pseudo-ground
+                          _                                 truth (Fig. 4). Additionally, tasks like multi-modal forecast-
+                               \b a r { V  = t   \frac{1}{|V_n^t|}\sum_{\mathbf\inV_n^t}\mathbf(7)
+                                                         n                      ing may produce many plausible futures not captured by a                             n^ t}  V_^
+                                                                 single reference label. For these reasons, we propose evalu-
+                                                                 ation strategies that do not require perfect ground truth.2. Rotation Alignment. We apply Principal Component
+   Analysis (PCA) to each frame’s voxel set to resolve a                                                                     3.5.2. Ground-Truth-Free Evaluation
+   canonical orientation.  For consistency, we adjust the
+                                                    Complementary to label-dependent IoU, we propose met-   sign of the new principal axes to align with the previous
+                                                                        rics that assess geometric plausibility without referencing   frame’s orientation (see supplementary materials). The
+    final rotated voxel coordinates are denoted as p\rotect\hat{V_n^t}.           a single ground-truth scene. These metrics are particularly
+                                                                useful for multi-modal generation or cases where ground-With these steps, we facilitate object-centric analyses (e.g.,
+                                                                     truth labels are incomplete.measuring shape changes or rotation consistency) entirely
+                                              Key Object Dimension Probability. Given a predicted ob-in the occupancy grid domain without the need for a refer-
+                                                                          ject’s bounding box < l, w, h > for a category c, we evalu-ence ground truth label or annotation.
+                                                                   ate its plausibility by computing a Gaussian Mixture Model
+3.5. Unified Evaluation Metrics                  (GMM) likelihood. Specifically, each category c has a pre-
+                                                                 trained GMM, denoted \protect\text{GMM}_c, learned from real or syn-
+Our benchmark includes multiple metrics for assessing the
+                                                                      thetic data in our unified dataset (Appendix 7.2). At infer-
+quality of generated or predicted occupancy grids.  Sec-
+                                                         ence time, we query \protect\text{GMM}_ c with the object’s dimensions:
+tion 3.5.1 describes the widely adopted voxel-based met-
+rics, while Section 3.5.2 proposes ground-truth-free meth-
+                                         P _n                                                                              \ m ax   _ k \ , p\big l   (<l,w,h>\,\bigm|\text{GMM}^k_c\bigr(10)ods that address two major issues: the imperfect nature of                                                                               =
+real-world labels (Fig. 4) and the inherent multi-modality
+                                                          This probability P_n gives a heuristic for whether the objectof some forecasting tasks (where only a single future is
+                                                          has realistic dimensions for its reported category. We use anrecorded but we expect model to produce multiple futures).
+                                                              empirical value ρ = 0.5 as the threshold to determine if the
+3.5.1. Voxel-Based Evaluation                             shape is likely real or not.
+Following prior occupancy prediction [79] and forecast-    Temporal Foreground Object Shape Consistency.  For
+ing [2, 59, 65, 85] studies, we employ two standard metrics:     dynamic objects forecasted across multiple frames, we mea-
+geometric IoU (or simply \protect\text{IoU}_{\text{geo}}) and mIoU (mean inter-     sure shape consistency by aligning each object’s voxels over
+section over union across semantic classes). Concretely, for     time (see Section 3.4.3) and computing a voxel-wise inter-
+a predicted occupancy grid     G_{\text{pred}}and ground-truth grid         G_{\text{gt}},      section over union:
+                                           l   {eq: i ou_d                                                                                   oU} _ \ te xt  {
+                     \lab e                                                               G_{\textG_{\textG_{\textG_{\text(8)                              \text  { I     e    =            frac{V}^{t}\,\cap{V}^{t+1}\rvert{V}^{t}\,\cup{V}^{t+1}\rvert(11)                          ef} \t e xt    {IoU}_{\text                                                                                 obj c t}     \
+
+
+                                                 6

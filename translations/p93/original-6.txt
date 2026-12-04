@@ -1,0 +1,61 @@
+  80                                     80                                          50                                     50
+
+  70                                     70
+                                                                                     40                                     40
+  60                                     60
+  50                                     50                                                            (%) 30                                                    (%) 30Precision 40                                                                                                                                                             Precision 40
+  30                                     30                                                                                mIoU 20                                                                     mIoU 20
+                                                    GASPAverage 20                                                                                                                          Average 20
+                                                 UnO                 10                                     10                   GASP
+  10                     GASP       10                         Implicit-O                                GASP                        UnO
+                      UnO                       MP3                                 UnO                                  Scratch
+    1     10    100    1k    10k   100k      1     10    100    1k    10k   100k            1     10    100    1k    10k   100k      1     10    100    1k    10k   100k
+      Number of training samples            Number of training samples                 Number of training samples            Number of training samples
+       (a) Frozen (   ) encoder.             (b) Unfrozen (   ) encoder.                    (a) Frozen (   ) encoder.             (b) Unfrozen (   ) encoder.
+
+Figure 5. Semantic BEV forecasting AP (mean and std. dev) over                                                                  Figure 6. Map segmentation mIoU (mean and std. dev) across a
+the number of labeled training samples.                                                         number of labeled samples with the sensor encoder frozen (a) and
+                                                                 unfrozen (b).
+
+4.2. Geometric 4D occupancy forecasting
+
+To evaluate the pre-trained model’s geometric understand-
+ing, we follow [2] and assess its 4D occupancy forecasting
+performance. The task is to predict the occupancy of 3D
+coordinates at future time steps, without any finetuning.
+   For fair comparison and eliminating the need for man-
+ual threshold tuning, we measure recall at a fixed precision
+of 70%.  Predictions are obtained by querying the model
+                                                                                                 Input at                Ego path prob. at        Ego path prob. at
+over a spatial region of 80 × 80 m2 around the ego vehi-
+cle, with a uniform sampling interval of 0.2 m in all spatial      Figure 7.  Ego path in a crossing, colored by distance to ego-
+directions. Temporally, we evaluate at {0.6, 1.2, ..., 3.0} s      vehicle. Lidar point cloud (grey) and true ego path (dashed line)
+into the future. Following [2], we compute precision us-      are displayed for reference. At time t0 GASP predicts multiple
+ing lidar-based ray tracing [23] classifying voxels of size      possible modes (A, B), and once it is no longer probable to con-
+0.2 m3 as free if traversed by a lidar beam before the mea-      tinue towards A (at t+), the predictions collapse to only one mode.
+sured point. Annotated bounding boxes are used to identify
+points corresponding to objects, labeling them as occupied.     Results: We compare our model to the state-of-the-art [1,
+Results: Comparing GASP with UnO in Tab. 2 shows that      2, 13]. In Fig. 5, we show the performance of GASP and
+the 4D-occupancy recall at precision 70 (R@P70) increases      the UnO baseline for different amounts of labeled samples.
+from 79.4% to 81.9%. The performance increase primarily    GASP consistently outperforms the UnO baseline across all
+stems from the addition of DINOv2 supervision. Ego path     amounts of training samples, demonstrating that the learned
+supervision seems to slightly decrease the geometric perfor-      representation is more informative for forecasting.  This
+mance. Intuitively, predicting the future ego path does not     holds especially true for low amounts of labeled data where
+require a full understanding of scene geometry.  Qualita-    GASP requires one order of magnitude less data than UnO
+tively, Fig. 3 exemplifies the geometric and semantic capa-      to reach the same performance. The gap decreases notably
+bilities of the learned representation at the current timestep,     with the amount of labeled samples when the encoder is un-
+whereas Fig. 4 highlights predictions in to the future.            frozen, which is expected given that both models share the
+                                                   same architecture. Performance measured in terms of Soft-
+4.3. Semantic BEV forecasting                                                  IoU follows the same trend, see Appendix B.1.
+In Semantic BEV forecasting [2] the model is tasked with
+                                                               4.4. Map segmentation
+forecasting semantic labels and occupancy of 2D coordi-
+nates aligned with the ground plane. We adapt the pre-    To assess the semantic content learned from the proposed
+trained occupancy decoder (see Sec. 3.1) to instead predict      pre-training scheme, we evaluate its performance on map
+the occupancy for each class separately. Following standard     segmentation. The task consists of classifying cells in a
+protocol [1, 2], we evaluate occupancy for the vehicle class      rasterized grid as lane dividers, road boundaries, or pedes-
+at discrete future times T = {0.0 s, 0.5 s, ..., 3.0 s} in a uni-      trian crossings, which we predict using a lightweight U-
+form grid 80 × 80 m2 centered around the ego-vehicle with     Net-inspired decoder [17] on top of Z. We consider an
+a spatial resolution of 0.4 m. We measure performance by    80×80 m2 region around the ego vehicle with a cell size of
+Average Precision (AP) and Soft-IoU computed across all     30 cm. We report the mean intersection over union (mIoU)
+queries in space and time.                                     as the evaluation metric.

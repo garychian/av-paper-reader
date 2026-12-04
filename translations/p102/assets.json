@@ -1,0 +1,177 @@
+{
+  "source": "data/local-documents/p102/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        250,
+        554,
+        376
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        109,
+        68,
+        504,
+        367
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        318,
+        73,
+        554,
+        184
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        72,
+        72,
+        541,
+        376
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 8,
+      "rect": [
+        58,
+        439,
+        295,
+        666
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        116,
+        94,
+        495,
+        252
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        60,
+        93,
+        291,
+        349
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        327,
+        103,
+        541,
+        188
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        113,
+        82,
+        496,
+        231
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 7,
+      "rect": [
+        110,
+        252,
+        499,
+        337
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        328,
+        602,
+        555,
+        649
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        67,
+        248,
+        296,
+        280
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        63,
+        399,
+        296,
+        432
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        319,
+        279,
+        555,
+        315
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        320,
+        459,
+        555,
+        498
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        329,
+        568,
+        555,
+        601
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages 1-8; references pages 9-11 excluded.",
+    "Figure/table main captions excluded. Figure 5 preserves subcaptions (a)/(b) within the crop; translate separately.",
+    "All formulas preserve original typesetting; accessible PDF extraction contains malformed LaTeX and is not reliable for reproducing equations.",
+    "Figure 1 original caption references scan surroundings (c), while (c) visually shows broad heatmap attention and (d) focused heatmap. Preserve original assertion."
+  ]
+}

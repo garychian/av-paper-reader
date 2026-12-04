@@ -1,0 +1,73 @@
+    Amodei, Ilya Sutskever, et al. Language models are unsu-      [55] Bin Yang, Wenjie Luo, and Raquel Urtasun.  Pixor: Real-
+     pervised multitask learners. OpenAI blog, 1(8):9, 2019. 2             time 3d object detection from point clouds. In Proceedings of
+[45] Alec Radford, Jong Wook Kim,  Chris Hallacy, Aditya            the IEEE conference on Computer Vision and Pattern Recog-
+    Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,             nition, pages 7652–7660, 2018. 3
+    Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning      [56] Honghui Yang, Sha Zhang, Di Huang, Xiaoyang Wu, Haoyi
+      transferable visual models from natural language supervi-          Zhu, Tong He, Shixiang Tang, Hengshuang Zhao, Qibo Qiu,
+      sion. In International conference on machine learning, pages          Binbin Lin, et al. Unipad: A universal pre-training paradigm
+     8748–8763. PmLR, 2021. 2, 8                                           for autonomous driving.  In Proceedings of the IEEE/CVF
+[46] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien          Conference on Computer Vision and Pattern Recognition,
+     Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,          pages 15238–15250, 2024. 2
+     Yuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han,      [57] Jiawei Yang, Boris Ivanovic, Or Litany, Xinshuo Weng, Se-
+     Jiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Et-         ung Wook Kim, Boyi Li, Tong Che, Danfei Xu, Sanja Fidler,
+      tinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang,         Marco Pavone, et al. Emernerf: Emergent spatial-temporal
+     Jonathon Shlens, Zhifeng Chen, and Dragomir Anguelov.           scene decomposition via self-supervision.  arXiv preprint
+      Scalability in perception for autonomous driving: Waymo           arXiv:2311.02077, 2023. 3, 4
+     open dataset. In Proceedings of the IEEE/CVF Conference      [58] Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu
+    on Computer Vision and Pattern Recognition (CVPR), 2020.            Li, Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping
+      3, 4                                                           Luo, Jun Zhang, Andreas Geiger, Yu Qiao, and Hongyang
+[47] Quinlan Sykora. Personal correspondance., 2025. 1                     Li. Generalized predictive model for autonomous driving. In
+                                                                     Proceedings of the IEEE/CVF Conference on Computer Vi-[48] Adam Tonderski, Carl Lindstr¨om, Georg Hess, William
+                                                                           sion and Pattern Recognition (CVPR), pages 14662–14672,     Ljungbergh, Lennart Svensson, and Christoffer Petersson.
+     Neurad: Neural rendering for autonomous driving. In Pro-           2024. 2
+     ceedings of the IEEE/CVF Conference on Computer Vision      [59] Jiawei Yang, Katie Z Luo, Jiefeng Li, Congyue Deng,
+    and Pattern Recognition, pages 14895–14904, 2024. 4               Leonidas Guibas, Dilip Krishnan, Kilian Q Weinberger, Yon-
+                                                                    glong Tian, and Yue Wang. Denoising vision transformers.[49] Wenwen Tong, Chonghao Sima, Tai Wang, Li Chen, Silei
+                                                                           In European Conference on Computer Vision, pages 453–    Wu, Hanming Deng, Yi Gu, Lewei Lu, Ping Luo, Dahua Lin,
+                                                                       469. Springer, 2024. 3, 4      et al. Scene as occupancy. In Proceedings of the IEEE/CVF
+     International Conference on Computer Vision, pages 8406–      [60] Zetong Yang, Li Chen, Yanan Sun, and Hongyang Li. Visual
+     8415, 2023. 2                                                         point cloud forecasting enables scalable autonomous driving.
+                                                                           In Proceedings of the IEEE/CVF Conference on Computer[50] Zhan Tong, Yibing Song, Jue Wang, and Limin Wang.
+                                                                           Vision and Pattern Recognition, pages 14673–14684, 2024.     Videomae: Masked autoencoders are data-efficient learn-
+                                                              2      ers  for  self-supervised  video  pre-training.      ArXiv,
+                                                                     [61] Tianwei Yin, Xingyi Zhou, and Philipp Krahenbuhl. Center-     abs/2203.12602, 2022. 2
+                                                                    based 3d object detection and tracking.  In Proceedings of
+[51] Antonin Vobecky, Oriane Sim´eoni, David Hurych, Spyri-
+                                                                            the IEEE/CVF conference on computer vision and pattern
+    don Gidaris, Andrei Bursuc, Patrick P´erez, and Josef Sivic.
+                                                                             recognition, pages 11784–11793, 2021. 1
+     Pop-3d: Open-vocabulary 3d occupancy prediction from im-
+                                                                     [62] Xumin Yu, Lulu Tang, Yongming Rao, Tiejun Huang, Jie     ages. Advances in Neural Information Processing Systems,
+                                                                  Zhou, and Jiwen Lu. Point-bert: Pre-training 3d point cloud     36:50545–50557, 2023. 3
+                                                                          transformers with masked point modeling. In Proceedings of
+[52] Xinshuo Weng, Boris Ivanovic, Yan Wang, Yue Wang, and
+                                                                            the IEEE/CVF Conference on Computer Vision and Pattern
+    Marco Pavone. Para-drive: Parallelized architecture for real-
+                                                                       Recognition (CVPR), pages 19313–19322, 2022. 2
+     time autonomous driving. In Proceedings of the IEEE/CVF
+                                                                     [63] Yumeng Zhang, Shi Gong, Kaixin Xiong, Xiaoqing Ye, Xiao     Conference on Computer Vision and Pattern Recognition,
+                                                                        Tan, Fan Wang, Jizhou Huang, Hua Wu, and Haifeng Wang.     pages 15449–15458, 2024. 2, 7
+                                                           BEVWorld: A multimodal world model for autonomous
+[53] Benjamin Wilson, William Qi, Tanmay Agarwal, John Lam-
+                                                                            driving via unified BEV latent space, 2024. 2
+      bert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Rat-
+                                                                     [64] Wenzhao Zheng, Weiliang Chen, Yuanhui Huang, Borui
+     nesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes,
+                                                                  Zhang, Yueqi Duan, and Jiwen Lu. Occworld: Learning a 3d
+    Deva Ramanan, Peter Carr, and James Hays. Argoverse 2:
+                                                                  occupancy world model for autonomous driving.  In Euro-
+     Next generation datasets for self-driving perception and fore-
+                                                                pean conference on computer vision, pages 55–72. Springer,
+      casting. In Proceedings of the Neural Information Process-
+                                                                     2024. 2
+     ing Systems Track on Datasets and Benchmarks (NeurIPS
+                                                                     [65] Xizhou Zhu,  Weijie Su, Lewei Lu, Bin  Li, Xiaogang     Datasets and Benchmarks 2021), 2021. 3, 4, 5, 8
+                                                             Wang, and Jifeng Dai. Deformable detr: Deformable trans-
+[54] Pengchuan Xiao, Zhenlei Shao, Steven Hao, Zishuo Zhang,
+                                                                      formers for end-to-end object detection.   arXiv preprint
+     Xiaolin Chai, Judy Jiao, Zesong Li, Jian Wu, Kai Sun, Kun
+                                                                      arXiv:2010.04159, 2020. 3, 7
+      Jiang, et al.  Pandaset: Advanced sensor suite dataset for
+     autonomous driving. In 2021 IEEE international intelligent
+     transportation systems conference (ITSC), pages 3095–3101.
+     IEEE, 2021. 3, 4

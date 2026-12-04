@@ -1,0 +1,70 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+REFERENCES
+
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Ale-
+  man, Diogo Almeida, Janko Altenschmidt, and et al.  Gpt-4 technical report, 2024. URL
+  https://arxiv.org/abs/2303.08774.
+
+Stefano V Albrecht, Cillian Brewitt, John Wilhelm, Balint Gyevnar, Francisco Eiras, Mihai Do-
+   bre, and Subramanian Ramamoorthy.  Interpretable goal-based prediction and planning for au-
+  tonomous driving. In 2021 IEEE International Conference on Robotics and Automation (ICRA),
+  pp. 1043–1049. IEEE, 2021.
+
+Morris Antonello, Mihai Dobre, Stefano V Albrecht, John Redford, and Subramanian Ramamoor-
+   thy. Flash: Fast and light motion prediction for autonomous driving with bayesian inverse plan-
+  ning and learned motion profiles.  In 2022 IEEE/RSJ International Conference on Intelligent
+  Robots and Systems (IROS), pp. 9829–9836. IEEE, 2022.
+
+Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang,
+   Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun Yang, Zhaohai Li, Jianqiang Wan,
+  Pengfei Wang, Wei Ding, Zheren Fu, Yiheng Xu, Jiabo Ye, Xi Zhang, Tianbao Xie, Zesen Cheng,
+  Hang Zhang, Zhibo Yang, Haiyang Xu, and Junyang Lin. Qwen2.5-vl technical report. arXiv
+  preprint arXiv:2502.13923, 2025.
+
+Kevin Black, Noah Brown, Danny Driess, Adnan Esmail, Michael Equi, Chelsea Finn, Niccolo
+  Fusai, Lachy Groom, Karol Hausman, Brian Ichter, Szymon Jakubczak, Tim Jones, Liyiming Ke,
+  Sergey Levine, Adrian Li-Bell, Mohith Mothukuri, Suraj Nair, Karl Pertsch, Lucy Xiaoyang Shi,
+  James Tanner, Quan Vuong, Anna Walling, Haohuan Wang, and Ury Zhilinsky. π0: A vision-
+  language-action flow model for general robot control, 2024. URL https://arxiv.org/
+  abs/2410.24164.
+
+Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhari-
+  wal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal,
+  Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M.
+   Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz
+  Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec
+  Radford, Ilya Sutskever, and Dario Amodei. Language models are few-shot learners, 2020. URL
+  https://arxiv.org/abs/2005.14165.
+
+Long Chen, Lukas Platinsky, Stefanie Speichert, Bła˙zej Osi´nski, Oliver Scheel, Yawei Ye, Hugo
+  Grimmett, Luca Del Pero, and Peter Ondruska. What data do we need for training an av motion
+  planner? In 2021 IEEE International Conference on Robotics and Automation (ICRA), pp. 1066–
+  1072. IEEE, 2021.
+
+Rui Chen, Lei Sun, Jing Tang, Geng Li, and Xiangxiang Chu. Finger: Content aware fine-grained
+  evaluation with reasoning for ai-generated videos. arXiv preprint arXiv:2504.10358, 2025.
+
+Shaoyu Chen, Bo Jiang, Hao Gao, Bencheng Liao, Qing Xu, Qian Zhang, Chang Huang, Wenyu
+  Liu, and Xinggang Wang. Vadv2: End-to-end vectorized autonomous driving via probabilistic
+  planning, 2024. URL https://arxiv.org/abs/2402.13243.
+
+Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu, Katrin Renz, and Andreas Geiger.
+  Transfuser: Imitation with transformer-based sensor fusion for autonomous driving. IEEE trans-
+  actions on pattern analysis and machine intelligence, 45(11):12878–12895, 2022.
+
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu,
+  Shirong Ma, Peiyi Wang, and et al. Deepseek-r1: Incentivizing reasoning capability in llms via
+  reinforcement learning, 2025. URL https://arxiv.org/abs/2501.12948.
+
+Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima, Xizhou Zhu, Siqi Chai, Senyao Du, Tian-
+  wei Lin, Wenhai Wang, Lewei Lu, Xiaosong Jia, Qiang Liu, Jifeng Dai, Yu Qiao, and Hongyang
+   Li.  Planning-oriented autonomous driving.  In 2023 IEEE/CVF Conference on Computer Vi-
+  sion and Pattern Recognition (CVPR), pp. 17853–17862, 2023. doi: 10.1109/CVPR52729.2023.
+  01712.
+
+
+                                       12

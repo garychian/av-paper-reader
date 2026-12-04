@@ -1,0 +1,7 @@
+Figure 12. Occupancy and Dino features projected into a camera view, a holistic view, and a bird’s-eye view.
+
+
+
+
+
+                    Figure 13. Dino features and ego path in a three-way intersection.

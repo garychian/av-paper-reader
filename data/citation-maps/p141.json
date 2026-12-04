@@ -1,0 +1,461 @@
+{
+  "paperId": "p141",
+  "title": "An HMDP-MPC Decision-making Framework with Adaptive Safety Margins and Hysteresis for Autonomous Driving",
+  "titleZh": "带自适应安全裕度与滞回的 HMDP-MPC 自动驾驶决策框架",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p141",
+      "role": "center",
+      "label": "An HMDP-MPC Decision-making Framework with Adaptive Safety Margins and Hysteresis for Autonomous Driving",
+      "title": "An HMDP-MPC Decision-making Framework with Adaptive Safety Margins and Hysteresis for Autonomous Driving",
+      "authors": "Siyuan Li, Chengyuan Liu, Wen‐Hua Chen",
+      "year": 2026,
+      "venue": "ICRA 2026",
+      "libraryId": "p141",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "An HMDP-MPC Decision-making Framework with Adaptive Safety\nMargins and Hysteresis for Autonomous Driving\nSiyuan Li1, Chengyuan Liu1*, and Wen-hua Chen2\nAbstract— This paper presents a unified decision-making\nframework that integrates Hybrid Markov Decision Processes\n(HMDPs) with Model Predictive Control (MPC), augmented by\nvelocity-dependent safety margins and a prediction-aware hys-\nteresis mechanism. Both the ego and surrounding vehicles are\nmodeled as HMDPs, allowing discrete maneuver transition and\nkinematic evolution to be jointly considered within the MPC\noptimization. Safety margins derived from the Intelligent Driver\nModel (IDM) adapt to traffic context but vary with speed, which\ncan cause oscillatory decisions and velocity fluctuations. To miti-\ngate this, we propose a frozen-release hysteresis mechanism with\ndistinct trigger and release thresholds, effectively enlarging the\nreaction buffer and suppressing oscillations. Decision continuity\nis further safeguarded by a two-layer recovery scheme: a global\nbounded relaxation tied to IDM margins and a deterministic\nfallback policy. The framework is evaluated through a case\nstudy, an ablation against a no-hysteresis baseline, and large-\nscale randomized experiments across 18 traffic settings. Across\n8,050 trials, it achieves a collision rate of only 0.05%, with\n98.77% of decisions resolved by nominal MPC and minimal\nreliance on relaxation or fallback. These results demonstrate the\nrobustness and adaptability of the proposed decision-making\nframework in heterogeneous traffic conditions.\nI. INTRODUCTION\nDecision-making in autonomous driving takes place in\ndynamic and uncertain environments, where the ego vehicle\n(EV) must generate safe and anticipatory maneuvers while\ncontinuously interacting with surrounding vehicles (SVs) [1],\n[2]. A wide spectrum of approaches has been explored,\nranging from rule-based heuristics [3] to learning-driven poli-\ncies [4] and optimization-based planning [5], each balancing\nadaptability, interpretability, and safety in different ways.\nAmong these, Model Predictive Control (MPC) is particu-\nlarly appealing due to its ability to encode vehicle dynam-\nics and safety constraints within a transparent optimization\nframework. Existing MPC-based decision-making methods,\nwhether focusing primarily on the EV with limited treatment\nof surrounding-agent uncertainty [6]–[8] or incorporating\nmulti-agent predictions into the planning loop [9]–[11], still\ntend to rely on scenario-dependent heuristics or fixed safety\nthresholds. Such designs often become brittle when deployed\nacross heterogeneous roads layouts, varying traffic densities,\nand different speed regimes. This motivates the development\nof a unified MPC framework that adapts safety modeling\n1 Siyuan Li and Chengyuan Liu are with the Department of Aeronautical\nand Automotive Engineering, Loughborough University, Loughborough,\nUK. (e-mail: s.li8@lboro.ac.uk, c.liu10@lboro.ac.uk).\n2Wen-hua Chen is with the Department of Aeronautical and Aviation\nEngineering, The Hong Kong Polytechnic University, Hong Kong. ( e-mail:\nwenhua.chen@polyu.edu.hk).\nonline and ensures reliable decision-making under diverse\ntraffic conditions.\nA key challenge in extending decision-making to com-\nplex traffic is determining safe inter-vehicle distances. Fixed\nheadway rules [12] are widely adopted for simplicity, yet\ntheir static nature makes them overly conservative, limit-\ning efficiency and adaptability. Control Barrier Functions\n(CBFs) [13]–[15] provide formal safety guarantees at the\nlow-level control scale, while their effectiveness at high-level\nplanning scale is limited by slow information updates, and\nthe additional variables introduced by the barrier constraints\nsignificantly increase solver complexity. Unlike the methods\ndiscussed above, the Intelligent Driver Model (IDM) [16]\nprovides a simple yet effective approach to specify safety\nmargins at the planning layer. IDM generates velocity-\ndependent distances that adapt to traffic context, making it\napplicable from free-flowing highways to congested urban\nroads. However, this approach introduces two challenges.\nFirst, the dynamic margins can fluctuate rapidly, leading to\nfrequent threshold crossings that manifest as oscillatory de-\ncision switching and velocity variations. Second, the tighter,\ncontext-sensitive distances may create infeasible cases in\ndense or highly uncertain scenarios, where fixed margins\nwould remain feasible but overly conservative. These ob-\nservations highlight the need for mechanisms beyond IDM\nto stabilize decisions and ensure feasibility across diverse\ntraffic conditions.\nSeveral lines of research have sought to address the two\npractical issues described above. To curb decision shifts\nunder time-varying safety thresholds, prior studies smooth\nspeed references or safety margins [17], impose dwell-time\nor hysteresis [18], and shape costs to penalize frequent\nmode switches and unnecessary lane changes [19]. These\ntactics can attenuate high-frequency oscillations, but they\noften rely on high-rate state updates unavailable at planning\nlayer, introduce extra decision variables and with additional\nsolver burden, or remain decoupled from multi-step pre-\ndiction and multi-agent interactions. For the infeasibility\nproblem, common remedies include soft-constraint penalties\n[20], constraint tightening or tube-based robust design [21],\nhorizon reduction with warm starts, and predefined fallback\nmaneuvers (e.g., braking or freezing lateral motion). In\npractice, these fixes are frequently applied in isolation and\ntuned ad hoc: slacks may be unbounded or weakly tied to the\nphysical meaning of the safety distance, tightening requires\ndisturbance sets that are difficult to calibrate across traffic\nregimes, and shortening the horizon undermines anticipatory\nmaneuvers. As a result, these patches provide little guidance\narXiv:2603.17802v1  [eess.SY]  18 Mar 2026\n"
+      }
+    },
+    {
+      "id": "p141-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "A review of decision-making and planning",
+      "title": "A review of decision-making and planning for autonomous vehicles in intersection environments",
+      "authors": "S. Chen, X. Hu, J. Zhao, R. Wang, and M. Qiao",
+      "year": 2024,
+      "venue": "World Electric Vehicle Journal, vol. 15, no. 3, p",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Chen, X. Hu, J. Zhao, R. Wang, and M. Qiao, “A review of\ndecision-making and planning for autonomous vehicles in intersection\nenvironments,” World Electric Vehicle Journal, vol. 15, no. 3, p. 99,\n2024."
+      }
+    },
+    {
+      "id": "p141-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Decisionmaking driven by driver intellig",
+      "title": "Decisionmaking driven by driver intelligence and environment reasoning for high-level autonomous vehicles: a survey",
+      "authors": "Y. Wang, J. Jiang, S. Li, R. Li, S. Xu, J. Wang, and K. Li",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 24, no. 10",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Y. Wang, J. Jiang, S. Li, R. Li, S. Xu, J. Wang, and K. Li, “Decision-\nmaking driven by driver intelligence and environment reasoning for\nhigh-level autonomous vehicles: a survey,” IEEE Transactions on\nIntelligent Transportation Systems, vol. 24, no. 10, pp. 10362–10381,\n2023."
+      }
+    },
+    {
+      "id": "p141-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Decision making in urban traffic: A game",
+      "title": "Decision making in urban traffic: A game theoretic approach for autonomous vehicles adhering to traffic rules",
+      "authors": "K. Shu, M. Ning, A. R. Alghooneh, S. Li, M. Pirani, and A. Khajepour",
+      "year": 2025,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "K. Shu, M. Ning, A. R. Alghooneh, S. Li, M. Pirani, and A. Khajepour,\n“Decision making in urban traffic: A game theoretic approach for\nautonomous vehicles adhering to traffic rules,” IEEE Transactions on\nIntelligent Transportation Systems, 2025."
+      }
+    },
+    {
+      "id": "p141-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "The investigation of reinforcement learn",
+      "title": "The investigation of reinforcement learning-based end-to-end decision-making algorithms for autonomous driving on the road with consecutive sharp turns",
+      "authors": "T. Li, J. Ruan, and K. Zhang",
+      "year": 2025,
+      "venue": "Green Energy and Intelligent Transportation, p",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "T. Li, J. Ruan, and K. Zhang, “The investigation of reinforcement\nlearning-based end-to-end decision-making algorithms for autonomous\ndriving on the road with consecutive sharp turns,” Green Energy and\nIntelligent Transportation, p. 100288, 2025."
+      }
+    },
+    {
+      "id": "p141-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Hierarchical MPC-based motion planning f",
+      "title": "Hierarchical MPC-based motion planning for automated vehicles in parallel autonomy",
+      "authors": "Z. Cheng, X. Zeng, H. Fang, G. Wang, and L. Dou",
+      "year": 2024,
+      "venue": "Unmanned Systems, vol. 12, no. 5",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Z. Cheng, X. Zeng, H. Fang, G. Wang, and L. Dou, “Hierarchical\nMPC-based motion planning for automated vehicles in parallel auton-\nomy,” Unmanned Systems, vol. 12, no. 5, pp. 927–938, 2024."
+      }
+    },
+    {
+      "id": "p141-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "High-level decision making in a hierarch",
+      "title": "High-level decision making in a hierarchical control framework: Integrating HMDP and MPC for autonomous systems",
+      "authors": "X. F. Wang, J. Jiang, and W. H. Chen",
+      "year": 2025,
+      "venue": "IEEE Transactions on Cybernetics",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "X. F. Wang, J. Jiang, and W. H. Chen, “High-level decision making\nin a hierarchical control framework: Integrating HMDP and MPC for\nautonomous systems,” IEEE Transactions on Cybernetics, 2025."
+      }
+    },
+    {
+      "id": "p141-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "An integrated MPC decision-making method",
+      "title": "An integrated MPC decision-making method based on MDP for autonomous driving in urban traffic",
+      "authors": "S. Li, C. Liu, and W. H. Chen",
+      "year": 2024,
+      "venue": "in Proceedings of the International Conference on Industrial Artificial Intelligence (IAI)",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Li, C. Liu, and W. H. Chen, “An integrated MPC decision-making\nmethod based on MDP for autonomous driving in urban traffic,” in\nProceedings of the International Conference on Industrial Artificial\nIntelligence (IAI), pp. 1–6, 2024."
+      }
+    },
+    {
+      "id": "p141-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "A MPC combined decision making and traje",
+      "title": "A MPC combined decision making and trajectory planning for autonomous vehicle collision avoidance",
+      "authors": "M. Ammour, R. Orjuela, and M. Basset",
+      "year": 2022,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 23, no. 12",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "M. Ammour, R. Orjuela, and M. Basset, “A MPC combined decision\nmaking and trajectory planning for autonomous vehicle collision\navoidance,” IEEE Transactions on Intelligent Transportation Systems,\nvol. 23, no. 12, pp. 24805–24817, 2022."
+      }
+    },
+    {
+      "id": "p141-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "MOBIL-based traffic prediction and inter",
+      "title": "MOBIL-based traffic prediction and interaction-aware model predictive control for autonomous highway driving",
+      "authors": "X. Zhang, S. Zeinali, H. Wen, and G. Schildbach",
+      "year": 2025,
+      "venue": "Control Engineering Practice, vol. 164, p",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "X. Zhang, S. Zeinali, H. Wen, and G. Schildbach, “MOBIL-based\ntraffic prediction and interaction-aware model predictive control for\nautonomous highway driving,” Control Engineering Practice, vol. 164,\np. 106434, 2025."
+      }
+    },
+    {
+      "id": "p141-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Interaction-aware traffic prediction and",
+      "title": "Interaction-aware traffic prediction and scenario-based model predictive control for autonomous vehicles on highways",
+      "authors": "X. Zhang, S. Zeinali, and G. Schildbach",
+      "year": 2024,
+      "venue": "IEEE Transactions on Control Systems Technology",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "X. Zhang, S. Zeinali, and G. Schildbach, “Interaction-aware traffic\nprediction and scenario-based model predictive control for autonomous\nvehicles on highways,” IEEE Transactions on Control Systems Tech-\nnology, 2024."
+      }
+    },
+    {
+      "id": "p141-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Robust motion planning for autonomous ve",
+      "title": "Robust motion planning for autonomous vehicles based on environment and uncertainty-aware reachability prediction",
+      "authors": "J. Zhou, Y. Gao, B. Olofsson, and E. Frisk",
+      "year": 2025,
+      "venue": "Control Engineering Practice, vol. 160, p",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "J. Zhou, Y. Gao, B. Olofsson, and E. Frisk, “Robust motion planning\nfor autonomous vehicles based on environment and uncertainty-aware\nreachability prediction,” Control Engineering Practice, vol. 160, p.\n106319, 2025."
+      }
+    },
+    {
+      "id": "p141-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Multiattribute decision making on mitiga",
+      "title": "Multiattribute decision making on mitigating a collision of an autonomous vehicle on motorways",
+      "authors": "A. Gilbert, D. Petrovic, J. E. Pickering, and K. Warwick",
+      "year": 2021,
+      "venue": "Expert Systems with Applications, vol. 171, p",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "A. Gilbert, D. Petrovic, J. E. Pickering, and K. Warwick, “Multi-\nattribute decision making on mitigating a collision of an autonomous\nvehicle on motorways,” Expert Systems with Applications, vol. 171, p.\n114581, 2021."
+      }
+    },
+    {
+      "id": "p141-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Control barrier functions: Theory and ap",
+      "title": "Control barrier functions: Theory and applications",
+      "authors": "A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath, and P. Tabuada",
+      "year": 2019,
+      "venue": "in Proceedings of the European Control Conference (ECC)",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "A. D. Ames, S. Coogan, M. Egerstedt, G. Notomista, K. Sreenath,\nand P. Tabuada, “Control barrier functions: Theory and applications,”\nin Proceedings of the European Control Conference (ECC), pp. 3420–\n3431, 2019."
+      }
+    },
+    {
+      "id": "p141-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Control barrier functions and input-to-s",
+      "title": "Control barrier functions and input-to-state safety with application to automated vehicles",
+      "authors": "A. Alan, A. J. Taylor, C. R. He, A. D. Ames, and G. Orosz",
+      "year": 2023,
+      "venue": "IEEE Transactions on Control Systems Technology, vol. 31, no. 6",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "A. Alan, A. J. Taylor, C. R. He, A. D. Ames, and G. Orosz, “Control\nbarrier functions and input-to-state safety with application to auto-\nmated vehicles,” IEEE Transactions on Control Systems Technology,\nvol. 31, no. 6, pp. 2744–2759, 2023."
+      }
+    },
+    {
+      "id": "p141-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Real-time MPC with control barrier funct",
+      "title": "Real-time MPC with control barrier functions for autonomous driving using safety enhanced collocation",
+      "authors": "J. P. Allamaa, P. Patrinos, T. Ohtsuka, and T. D. Son",
+      "year": 2024,
+      "venue": "IFAC-PapersOnLine, vol. 58, no. 18",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "J. P. Allamaa, P. Patrinos, T. Ohtsuka, and T. D. Son, “Real-time MPC\nwith control barrier functions for autonomous driving using safety\nenhanced collocation,” IFAC-PapersOnLine, vol. 58, no. 18, pp. 392–\n399, 2024."
+      }
+    },
+    {
+      "id": "p141-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Congested traffic states in empirical ob",
+      "title": "Congested traffic states in empirical observations and microscopic simulations",
+      "authors": "M. Treiber, A. Hennecke, and D. Helbing",
+      "year": 2000,
+      "venue": "Physical Review E, vol. 62, no. 2, p",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "M. Treiber, A. Hennecke, and D. Helbing, “Congested traffic states in\nempirical observations and microscopic simulations,” Physical Review\nE, vol. 62, no. 2, p. 1805, 2000."
+      }
+    },
+    {
+      "id": "p141-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Comfortaware lane change planning with e",
+      "title": "Comfortaware lane change planning with exit strategy for autonomous vehicle",
+      "authors": "S. Liu, X. Chen, Y. Zhao, H. Su, X. Zhou, and K. Zheng",
+      "year": 2024,
+      "venue": "IEEE Transactions on Knowledge and Data Engineering, vol. 36, no. 7",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Liu, X. Chen, Y. Zhao, H. Su, X. Zhou, and K. Zheng, “Comfort-\naware lane change planning with exit strategy for autonomous vehicle,”\nIEEE Transactions on Knowledge and Data Engineering, vol. 36, no.\n7, pp. 2927–2941, 2024."
+      }
+    },
+    {
+      "id": "p141-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "A prediction- and cost function-based al",
+      "title": "A prediction- and cost function-based algorithm for robust autonomous freeway driving",
+      "authors": "J. Wei, J. M. Dolan, and B. Litkouhi",
+      "year": 2010,
+      "venue": "in Proceedings of the IEEE Intelligent Vehicles Symposium (IV)",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "J. Wei, J. M. Dolan, and B. Litkouhi, “A prediction- and cost\nfunction-based algorithm for robust autonomous freeway driving,” in\nProceedings of the IEEE Intelligent Vehicles Symposium (IV), pp. 512–\n517, 2010."
+      }
+    },
+    {
+      "id": "p141-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Highway discretionary lane-change decisi",
+      "title": "Highway discretionary lane-change decision and control using model predictive control",
+      "authors": "Z. Zheng, Y. Wang, and Y. Lin",
+      "year": 2024,
+      "venue": "in Proceedings of the Asian Control Conference (ASCC)",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Z. Zheng, Y. Wang, and Y. Lin, “Highway discretionary lane-change\ndecision and control using model predictive control,” in Proceedings\nof the Asian Control Conference (ASCC), pp. 195–201, 2024."
+      }
+    },
+    {
+      "id": "p141-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Real-time model predictive control of pa",
+      "title": "Real-time model predictive control of path-following for autonomous vehicles towards model mismatch and uncertainty",
+      "authors": "W. Zhao, H. Wei, Q. Ai, N. Zheng, C. Lin, and Y. Zhang",
+      "year": 2024,
+      "venue": "Control Engineering Practice, vol. 153, p",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "W. Zhao, H. Wei, Q. Ai, N. Zheng, C. Lin, and Y. Zhang, “Real-time\nmodel predictive control of path-following for autonomous vehicles\ntowards model mismatch and uncertainty,” Control Engineering Prac-\ntice, vol. 153, p. 106126, 2024."
+      }
+    },
+    {
+      "id": "p141-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Robust MPC-RG for an autonomous racing v",
+      "title": "Robust MPC-RG for an autonomous racing vehicle considering obstacles and the battery state of charge",
+      "authors": "S. E. Samada, V. Puig, and F. Nejjari",
+      "year": 2023,
+      "venue": "Control Engineering Practice, vol. 141, p",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. E. Samada, V. Puig, and F. Nejjari, “Robust MPC-RG for an\nautonomous racing vehicle considering obstacles and the battery state\nof charge,” Control Engineering Practice, vol. 141, p. 105730, 2023."
+      }
+    },
+    {
+      "id": "p141-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Model predictive control for lane mergin",
+      "title": "Model predictive control for lane merging automation with recursive feasibility guarantees",
+      "authors": "M. E. Geurts, A. Katriniok, E. Silvas, and W. P. M. H. Heemels",
+      "year": 2023,
+      "venue": "IFAC-PapersOnLine, vol. 56, no. 2",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "M. E. Geurts, A. Katriniok, E. Silvas, and W. P. M. H. Heemels,\n“Model predictive control for lane merging automation with recursive\nfeasibility guarantees,” IFAC-PapersOnLine, vol. 56, no. 2, pp. 4858–\n4864, 2023."
+      }
+    },
+    {
+      "id": "p141-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "On distributionally robust chanceconstra",
+      "title": "On distributionally robust chanceconstrained linear programs",
+      "authors": "G. C. Calafiore and L. E. Ghaoui",
+      "year": 2006,
+      "venue": "Journal of Optimization Theory and Applications, vol. 130, no. 1",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "G. C. Calafiore and L. E. Ghaoui, “On distributionally robust chance-\nconstrained linear programs,” Journal of Optimization Theory and\nApplications, vol. 130, no. 1, pp. 1–22, 2006."
+      }
+    },
+    {
+      "id": "p141-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Obstacle avoidance via hybrid feedback",
+      "title": "Obstacle avoidance via hybrid feedback",
+      "authors": "S. Berkane, A. Bisoffi, and D. V. Dimarogonas",
+      "year": 2021,
+      "venue": "IEEE Transactions on Automatic Control, vol. 67, no. 1",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Berkane, A. Bisoffi, and D. V. Dimarogonas, “Obstacle avoidance\nvia hybrid feedback,” IEEE Transactions on Automatic Control, vol.\n67, no. 1, pp. 512–519, 2021."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入24/24条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 24,
+    "includedReferences": 24
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

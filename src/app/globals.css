@@ -77,8 +77,9 @@
   --translation: oklch(0.4 0.06 168);
   --translation-soft: oklch(0.96 0.02 168);
   --graph-center: oklch(0.33 0.07 262);
-  --graph-canvas: oklch(0.985 0.008 90);
-  --graph-edge: oklch(0.52 0.03 70 / 58%);
+  --graph-canvas: #e8eef5;
+  --graph-label: #172b45;
+  --graph-edge: #677d98;
   --reading-serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --reading-mono: ui-monospace, "SFMono-Regular", "Source Han Mono SC", "Noto Sans Mono CJK SC", monospace;
   --chart-1: oklch(0.87 0 0);
@@ -122,6 +123,7 @@
   --translation-soft: oklch(0.32 0.03 168);
   --graph-center: oklch(0.76 0.08 262);
   --graph-canvas: oklch(0.25 0.014 60);
+  --graph-label: #eef4ff;
   --graph-edge: oklch(0.78 0.02 85 / 48%);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);

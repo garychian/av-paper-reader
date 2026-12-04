@@ -1,0 +1,40 @@
+Ground Truth                     Generation
+
+
+
+
+
+       t=0s                                           t=0s
+
+
+
+
+
+       t=2s                                           t=2s
+
+
+
+
+
+       t=5s                                           t=5s
+
+
+
+
+
+      t=10s                                         t=10s
+
+
+
+
+
+      t=15s                                         t=15s
+
+
+
+
+
+      t=20s                                         t=20s
+
+
+     Figure 10. Sample of 20s multi-view video in a rainy scene with reference frames.

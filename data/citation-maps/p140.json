@@ -1,0 +1,563 @@
+{
+  "paperId": "p140",
+  "title": "Personalized Autonomous Driving via Optimal Control with Clearance Constraints from Questionnaires",
+  "titleZh": "通过问卷得到间隙约束的最优控制实现个性化自动驾驶",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p140",
+      "role": "center",
+      "label": "Personalized Autonomous Driving via Optimal Control with Clearance Constraints from Questionnaires",
+      "title": "Personalized Autonomous Driving via Optimal Control with Clearance Constraints from Questionnaires",
+      "authors": "Yongjae Lim, Dabin Kim, H Alicia Kim",
+      "year": 2026,
+      "venue": "ICRA 2026",
+      "libraryId": "p140",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Personalized Autonomous Driving via Optimal Control\nwith Clearance Constraints from Questionnaires\nYongjae Lim, Dabin Kim, and H. Jin Kim\nAbstract— Driving without considering the preferred separa-\ntion distance from surrounding vehicles may cause discomfort\nfor users. To address this limitation, we propose a planning\nframework that explicitly incorporates user preferences regard-\ning the desired level of safe clearance from surrounding vehicles.\nWe design a questionnaire purposefully tailored to capture\nuser preferences relevant to our framework, while minimizing\nunnecessary questions. Specifically, the questionnaire considers\nvarious interaction-relevant factors, including the surrounding\nvehicle’s size, speed, position, and maneuvers of surrounding\nvehicles, as well as the maneuvers of the ego vehicle. The\nresponse indicates the user-preferred clearance for the scenario\ndefined by the question and is incorporated as constraints\nin the optimal control problem. However, it is impractical\nto account for all possible scenarios that may arise in a\ndriving environment within a single optimal control problem,\nas the resulting computational complexity renders real-time\nimplementation infeasible. To overcome this limitation, we\napproximate the original problem by decomposing it into\nmultiple subproblems, each dealing with one fixed scenario. We\nthen solve these subproblems in parallel and select one using\nthe cost function from the original problem. To validate our\nwork, we conduct simulations using different user responses\nto the questionnaire. We assess how effectively our planner re-\nflects user preferences compared to preference-agnostic baseline\nplanners by measuring preference alignment.\nI. INTRODUCTION\nIncorporating user preferences into the driving process is\nessential for achieving user-friendly driving. In particular,\nuser-preferred distance from surrounding vehicles is a signif-\nicant factor for psychological comfort. However, most prior\nworks [1]–[6] have overlooked this aspect, resulting in psy-\nchological discomfort and reduced trust in the autonomous\ndriving system (ADS) from the users’ perspective [7].\nTo incorporate user preferences into autonomous driving,\nthe data-driven approach [8]–[14] is primarily employed.\nThis approach leverages user driving datasets or constructs\ncustom ones to identify implicit features that influence\ndriving style and integrates them into planning. However,\nthese datasets may not align with or fully capture the user\npreferences that the algorithm intends to model, making it\nunclear whether the preferences are reflected.\nThis work was supported by the IITP(Institute of Information & Com-\nmunications Technology Planning & Evaluation)-ITRC(Information Tech-\nnology Research Center) grant funded by the Korea government(Ministry\nof Science and ICT)(IITP-2025-RS-2024-00437268)\nYongjae Lim is with the Department of Mechanical Engineering,\nSeoul National University, Seoul 08826, South Korea. (e-mail: yong-\njae.lim@snu.ac.kr)\nDabin Kim is with the Department of Aerospace Engineering, Seoul Na-\ntional University, Seoul 08826, South Korea. (e-mail: dabin404@snu.ac.kr)\nH. Jin Kim is with the Department of Aerospace Engineering, Seoul\nNational University, Seoul 08826, South Korea. (e-mail: hjinkim@snu.ac.kr)\nFig. 1.\nOur framework consists of three stages, illustrated by the\nmagenta, cyan, and orange shaded regions, respectively. The first stage\n(questionnaire stage) collects the user-preferred clearance margin through\na questionnaire. The second stage (parallel trajectory optimization stage)\ntakes the questionnaire responses and the current driving scenario as inputs,\nthen decomposes the original problem into scenario-specific subproblems.\nFinally, in the third stage (selection stage), these subproblems are solved in\nparallel, and one is selected using the cost function of the original problem.\nIn this study, we propose a planning framework that\nexplicitly incorporates user-preferred clearance, defined as\nthe desired level of safe distance from surrounding vehi-\ncles, as shown in Fig. 1. Unlike prior works, our study\nbegins by explicitly defining how user preferences will be\nintegrated into the system and designing a questionnaire\nbased on this integration strategy. Specifically, each question\nin the questionnaire considers various factors that influence\nuser preferences in the vehicle interaction, including the\nsurrounding vehicle’s size, speed, position, and maneuver, as\nwell as the ego vehicle’s maneuver. The question asks users\nabout their preferred clearance margins (i.e., the minimum\nacceptable longitudinal distance users wish to maintain from\nsurrounding vehicles) within the scenario space (i.e., the\nentire set of possible driving scenarios). To address the\nentire scenario space with a finite number of questionnaire\nitems, we decompose and discretize all possible scenarios\ninto a manageable set of representative cases. As a result, the\ndesigned questionnaire minimizes unnecessary or ambiguous\nquestions and enables direct utilization of the responses\nwithin the planning framework.\narXiv:2602.08326v2  [cs.RO]  19 Aug 2026\n"
+      }
+    },
+    {
+      "id": "p140-ref1",
+      "role": "cited",
+      "group": "tools",
+      "label": "Modelpredictive control with stochastic ",
+      "title": "Modelpredictive control with stochastic collision avoidance using bayesian policy optimization",
+      "authors": "O. Andersson, M. Wzorek, P. Rudol, and P. Doherty",
+      "year": 2016,
+      "venue": "in 2016 IEEE International Conference on Robotics and Automation (ICRA)",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "O. Andersson, M. Wzorek, P. Rudol, and P. Doherty, “Model-\npredictive control with stochastic collision avoidance using bayesian\npolicy optimization,” in 2016 IEEE International Conference on\nRobotics and Automation (ICRA), pp. 4597–4604, IEEE, 2016."
+      }
+    },
+    {
+      "id": "p140-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Robust collision avoidance for multiple ",
+      "title": "Robust collision avoidance for multiple micro aerial vehicles using nonlinear model predictive control",
+      "authors": "M. Kamel, J. Alonso-Mora, R. Siegwart, and J. Nieto",
+      "year": 2017,
+      "venue": "in 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "M. Kamel, J. Alonso-Mora, R. Siegwart, and J. Nieto, “Robust\ncollision avoidance for multiple micro aerial vehicles using nonlinear\nmodel predictive control,” in 2017 IEEE/RSJ International Conference\non Intelligent Robots and Systems (IROS), pp. 236–243, IEEE, 2017."
+      }
+    },
+    {
+      "id": "p140-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Faster: Fast and safe trajectory planner",
+      "title": "Faster: Fast and safe trajectory planner for flights in unknown environments",
+      "authors": "J. Tordesillas, B. T. Lopez, and J. P. How",
+      "year": 2019,
+      "venue": "in 2019 IEEE/RSJ international conference on intelligent robots and systems (IROS)",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "J. Tordesillas, B. T. Lopez, and J. P. How, “Faster: Fast and safe\ntrajectory planner for flights in unknown environments,” in 2019\nIEEE/RSJ international conference on intelligent robots and systems\n(IROS), pp. 1934–1940, IEEE, 2019."
+      }
+    },
+    {
+      "id": "p140-ref4",
+      "role": "cited",
+      "group": "tools",
+      "label": "Multi-modal model predictive control thr",
+      "title": "Multi-modal model predictive control through batch non-holonomic trajectory optimization: Application to highway driving",
+      "authors": "V. K. Adajania, A. Sharma, A. Gupta, H. Masnavi, K. M. Krishna, and A. K. Singh",
+      "year": 2022,
+      "venue": "IEEE Robotics and Automation Letters, vol. 7, no. 2",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "V. K. Adajania, A. Sharma, A. Gupta, H. Masnavi, K. M. Krishna,\nand A. K. Singh, “Multi-modal model predictive control through batch\nnon-holonomic trajectory optimization: Application to highway driv-\ning,” IEEE Robotics and Automation Letters, vol. 7, no. 2, pp. 4220–\n4227, 2022."
+      }
+    },
+    {
+      "id": "p140-ref5",
+      "role": "cited",
+      "group": "tools",
+      "label": "Topology-driven parallel trajectory opti",
+      "title": "Topology-driven parallel trajectory optimization in dynamic environments",
+      "authors": "O. De Groot, L. Ferranti, D. M. Gavrila, and J. Alonso-Mora",
+      "year": 2024,
+      "venue": "IEEE Transactions on Robotics",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "O. De Groot, L. Ferranti, D. M. Gavrila, and J. Alonso-Mora,\n“Topology-driven parallel trajectory optimization in dynamic environ-\nments,” IEEE Transactions on Robotics, 2024."
+      }
+    },
+    {
+      "id": "p140-ref6",
+      "role": "cited",
+      "group": "tools",
+      "label": "Real-time parallel trajectory optimizati",
+      "title": "Real-time parallel trajectory optimization with spatiotemporal safety constraints for autonomous driving in congested traffic",
+      "authors": "L. Zheng, R. Yang, Z. Peng, H. Liu, M. Y. Wang, and J. Ma",
+      "year": 2023,
+      "venue": "in 2023 IEEE 26th International Conference on Intelligent Transportation Systems (ITSC)",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          7
+        ],
+        "reference": "L. Zheng, R. Yang, Z. Peng, H. Liu, M. Y. Wang, and J. Ma,\n“Real-time parallel trajectory optimization with spatiotemporal safety\nconstraints for autonomous driving in congested traffic,” in 2023 IEEE\n26th International Conference on Intelligent Transportation Systems\n(ITSC), pp. 1186–1193, IEEE, 2023."
+      }
+    },
+    {
+      "id": "p140-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Do you want your autonomous car to drive",
+      "title": "Do you want your autonomous car to drive like you?",
+      "authors": "C. Basu, Q. Yang, D. Hungerman, M. Singhal, and A. D. Dragan",
+      "year": 2017,
+      "venue": "in Proceedings of the 2017 ACM/IEEE International Conference on Human-Robot Interaction",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "C. Basu, Q. Yang, D. Hungerman, M. Singhal, and A. D. Dragan, “Do\nyou want your autonomous car to drive like you?,” in Proceedings\nof the 2017 ACM/IEEE International Conference on Human-Robot\nInteraction, pp. 417–425, 2017."
+      }
+    },
+    {
+      "id": "p140-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving style analysis using primitive d",
+      "title": "Driving style analysis using primitive driving patterns with bayesian nonparametric approaches",
+      "authors": "W. Wang, J. Xi, and D. Zhao",
+      "year": 2018,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 20, no. 8",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "W. Wang, J. Xi, and D. Zhao, “Driving style analysis using primi-\ntive driving patterns with bayesian nonparametric approaches,” IEEE\nTransactions on Intelligent Transportation Systems, vol. 20, no. 8,\npp. 2986–2998, 2018."
+      }
+    },
+    {
+      "id": "p140-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Personalized trajectory planning and con",
+      "title": "Personalized trajectory planning and control of lane-change maneuvers for autonomous driving",
+      "authors": "C. Huang, H. Huang, P. Hang, H. Gao, J. Wu, Z. Huang, and C. Lv",
+      "year": 2021,
+      "venue": "IEEE Transactions on Vehicular Technology, vol. 70, no. 6",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "C. Huang, H. Huang, P. Hang, H. Gao, J. Wu, Z. Huang, and\nC. Lv, “Personalized trajectory planning and control of lane-change\nmaneuvers for autonomous driving,” IEEE Transactions on Vehicular\nTechnology, vol. 70, no. 6, pp. 5511–5523, 2021."
+      }
+    },
+    {
+      "id": "p140-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gaussian process-based personalized adap",
+      "title": "Gaussian process-based personalized adaptive cruise control",
+      "authors": "Y. Wang, Z. Wang, K. Han, P. Tiwari, and D. B. Work",
+      "year": 2022,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 23, no. 11",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Y. Wang, Z. Wang, K. Han, P. Tiwari, and D. B. Work, “Gaussian\nprocess-based personalized adaptive cruise control,” IEEE Transac-\ntions on Intelligent Transportation Systems, vol. 23, no. 11, pp. 21178–\n21189, 2022."
+      }
+    },
+    {
+      "id": "p140-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Modeling the effects of autonomous vehic",
+      "title": "Modeling the effects of autonomous vehicles on human driver car-following behaviors using inverse reinforcement learning",
+      "authors": "X. Wen, S. Jian, and D. He",
+      "year": 2023,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 24, no. 12",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "X. Wen, S. Jian, and D. He, “Modeling the effects of autonomous\nvehicles on human driver car-following behaviors using inverse rein-\nforcement learning,” IEEE Transactions on Intelligent Transportation\nSystems, vol. 24, no. 12, pp. 13903–13915, 2023."
+      }
+    },
+    {
+      "id": "p140-ref12",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving style classification using a sem",
+      "title": "Driving style classification using a semisupervised support vector machine",
+      "authors": "W. Wang, J. Xi, A. Chong, and L. Li",
+      "year": 2017,
+      "venue": "IEEE Transactions on Human-Machine Systems, vol. 47, no. 5",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "W. Wang, J. Xi, A. Chong, and L. Li, “Driving style classification\nusing a semisupervised support vector machine,” IEEE Transactions\non Human-Machine Systems, vol. 47, no. 5, pp. 650–660, 2017."
+      }
+    },
+    {
+      "id": "p140-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving style-based conditional variatio",
+      "title": "Driving style-based conditional variational autoencoder for prediction of ego vehicle trajectory",
+      "authors": "D. Kim, H. Shon, N. Kweon, S. Choi, C. Yang, and K. Huh",
+      "year": 2021,
+      "venue": "IEEE Access, vol. 9",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "D. Kim, H. Shon, N. Kweon, S. Choi, C. Yang, and K. Huh, “Driving\nstyle-based conditional variational autoencoder for prediction of ego\nvehicle trajectory,” IEEE Access, vol. 9, pp. 169348–169356, 2021."
+      }
+    },
+    {
+      "id": "p140-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Maveric: A data-driven approach to perso",
+      "title": "Maveric: A data-driven approach to personalized autonomous driving",
+      "authors": "M. L. Schrum, E. Sumner, M. C. Gombolay, and A. Best",
+      "year": 2024,
+      "venue": "IEEE Transactions on Robotics, vol. 40",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "M. L. Schrum, E. Sumner, M. C. Gombolay, and A. Best, “Maveric:\nA data-driven approach to personalized autonomous driving,” IEEE\nTransactions on Robotics, vol. 40, pp. 1952–1965, 2024."
+      }
+    },
+    {
+      "id": "p140-ref15",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mixed integer programming",
+      "title": "Mixed integer programming",
+      "authors": "L. A. Wolsey",
+      "year": 2007,
+      "venue": "Wiley Encyclopedia of Computer Science and Engineering",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "L. A. Wolsey, “Mixed integer programming,” Wiley Encyclopedia of\nComputer Science and Engineering, pp. 1–10, 2007."
+      }
+    },
+    {
+      "id": "p140-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Encoding human driving styles in motion ",
+      "title": "Encoding human driving styles in motion planning for autonomous vehicles",
+      "authors": "J. Karlsson, S. van Waveren, C. Pek, I. Torre, I. Leite, and J. Tumova",
+      "year": 2021,
+      "venue": "in 2021 IEEE international conference on robotics and automation (ICRA)",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "J. Karlsson, S. van Waveren, C. Pek, I. Torre, I. Leite, and J. Tumova,\n“Encoding human driving styles in motion planning for autonomous\nvehicles,” in 2021 IEEE international conference on robotics and\nautomation (ICRA), pp. 1050–1056, IEEE, 2021."
+      }
+    },
+    {
+      "id": "p140-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "Raptor: Robust and perceptionaware traje",
+      "title": "Raptor: Robust and perceptionaware trajectory replanning for quadrotor fast flight",
+      "authors": "B. Zhou, J. Pan, F. Gao, and S. Shen",
+      "year": 2021,
+      "venue": "IEEE Transactions on Robotics, vol. 37, no. 6",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "B. Zhou, J. Pan, F. Gao, and S. Shen, “Raptor: Robust and perception-\naware trajectory replanning for quadrotor fast flight,” IEEE Transac-\ntions on Robotics, vol. 37, no. 6, pp. 1992–2009, 2021."
+      }
+    },
+    {
+      "id": "p140-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Driving style clustering using naturalis",
+      "title": "Driving style clustering using naturalistic driving data",
+      "authors": "K.-T. Chen and H.-Y. W. Chen",
+      "year": 2019,
+      "venue": "Transportation research record, vol. 2673, no. 6",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "K.-T. Chen and H.-Y. W. Chen, “Driving style clustering using\nnaturalistic driving data,” Transportation research record, vol. 2673,\nno. 6, pp. 176–188, 2019."
+      }
+    },
+    {
+      "id": "p140-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Human-like decision making for autonomou",
+      "title": "Human-like decision making for autonomous driving: A noncooperative game theoretic approach",
+      "authors": "P. Hang, C. Lv, Y. Xing, C. Huang, and Z. Hu",
+      "year": 2020,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 22, no. 4",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "P. Hang, C. Lv, Y. Xing, C. Huang, and Z. Hu, “Human-like decision\nmaking for autonomous driving: A noncooperative game theoretic\napproach,” IEEE Transactions on Intelligent Transportation Systems,\nvol. 22, no. 4, pp. 2076–2087, 2020."
+      }
+    },
+    {
+      "id": "p140-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Social behavior for autonomous vehicles",
+      "title": "Social behavior for autonomous vehicles",
+      "authors": "W. Schwarting, A. Pierson, J. Alonso-Mora, S. Karaman, and D. Rus",
+      "year": 2019,
+      "venue": "Proceedings of the National Academy of Sciences, vol. 116, no. 50",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "W. Schwarting, A. Pierson, J. Alonso-Mora, S. Karaman, and D. Rus,\n“Social behavior for autonomous vehicles,” Proceedings of the Na-\ntional Academy of Sciences, vol. 116, no. 50, pp. 24972–24978, 2019."
+      }
+    },
+    {
+      "id": "p140-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Social coordination and altruism in auto",
+      "title": "Social coordination and altruism in autonomous driving",
+      "authors": "B. Toghi, R. Valiente, D. Sadigh, R. Pedarsani, and Y. P. Fallah",
+      "year": 2022,
+      "venue": "IEEE Transactions on Intelligent Transportation Systems, vol. 23, no. 12",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "B. Toghi, R. Valiente, D. Sadigh, R. Pedarsani, and Y. P. Fallah, “Social\ncoordination and altruism in autonomous driving,” IEEE Transactions\non Intelligent Transportation Systems, vol. 23, no. 12, pp. 24791–\n24804, 2022."
+      }
+    },
+    {
+      "id": "p140-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Formulating vehicle aggressiveness towar",
+      "title": "Formulating vehicle aggressiveness towards social cognitive autonomous driving",
+      "authors": "W. Hu, Z. Deng, Y. Wu, B. Zhang, W. Li, X. Xiao, B. Li, and D. Cao",
+      "year": 2023,
+      "venue": "IEEE transactions on intelligent vehicles, vol. 8, no. 3",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "W. Hu, Z. Deng, Y. Wu, B. Zhang, W. Li, X. Xiao, B. Li, and\nD. Cao, “Formulating vehicle aggressiveness towards social cognitive\nautonomous driving,” IEEE transactions on intelligent vehicles, vol. 8,\nno. 3, pp. 2097–2109, 2023."
+      }
+    },
+    {
+      "id": "p140-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Uncertainty-aware decision making and pl",
+      "title": "Uncertainty-aware decision making and planning for icv based on asymmetric driving aggressiveness",
+      "authors": "W. Hu, C. Wang, Z. Deng, Y. Yang, Y. Wu, K. Cao, B. Zhang, and D. Cao",
+      "year": 2024,
+      "venue": "IEEE Transactions on Intelligent Vehicles, vol. 9, no. 3",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "W. Hu, C. Wang, Z. Deng, Y. Yang, Y. Wu, K. Cao, B. Zhang, and\nD. Cao, “Uncertainty-aware decision making and planning for icv\nbased on asymmetric driving aggressiveness,” IEEE Transactions on\nIntelligent Vehicles, vol. 9, no. 3, pp. 4432–4444, 2024."
+      }
+    },
+    {
+      "id": "p140-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "General lane-changing model mobil for ca",
+      "title": "General lane-changing model mobil for car-following models",
+      "authors": "A. Kesting, M. Treiber, and D. Helbing",
+      "year": 2007,
+      "venue": "Transportation Research Record, vol. 1999, no. 1",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "A. Kesting, M. Treiber, and D. Helbing, “General lane-changing model\nmobil for car-following models,” Transportation Research Record,\nvol. 1999, no. 1, pp. 86–94, 2007."
+      }
+    },
+    {
+      "id": "p140-ref25",
+      "role": "cited",
+      "group": "methods",
+      "label": "On a formal model of safe and scalable s",
+      "title": "On a formal model of safe and scalable self-driving cars",
+      "authors": "S. Shalev-Shwartz, S. Shammah, and A. Shashua",
+      "year": 2017,
+      "venue": "arXiv preprint arXiv:1708.06374",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "S. Shalev-Shwartz, S. Shammah, and A. Shashua, “On a for-\nmal model of safe and scalable self-driving cars,” arXiv preprint\narXiv:1708.06374, 2017."
+      }
+    },
+    {
+      "id": "p140-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Optimal trajectory generation for dynami",
+      "title": "Optimal trajectory generation for dynamic street scenarios in a frenet frame",
+      "authors": "M. Werling, J. Ziegler, S. Kammel, and S. Thrun",
+      "year": 2010,
+      "venue": "in 2010 IEEE international conference on robotics and automation",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "M. Werling, J. Ziegler, S. Kammel, and S. Thrun, “Optimal trajectory\ngeneration for dynamic street scenarios in a frenet frame,” in 2010\nIEEE international conference on robotics and automation, pp. 987–\n993, IEEE, 2010."
+      }
+    },
+    {
+      "id": "p140-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Neural mechanisms of visual categorizati",
+      "title": "Neural mechanisms of visual categorization: insights from neurophysiology",
+      "authors": "D. J. Freedman and E. K. Miller",
+      "year": 2008,
+      "venue": "Neuroscience & Biobehavioral Reviews, vol. 32, no. 2",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "D. J. Freedman and E. K. Miller, “Neural mechanisms of visual cat-\negorization: insights from neurophysiology,” Neuroscience & Biobe-\nhavioral Reviews, vol. 32, no. 2, pp. 311–329, 2008."
+      }
+    },
+    {
+      "id": "p140-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fundamental study of jerk: evaluation of",
+      "title": "Fundamental study of jerk: evaluation of shift quality and ride comfort",
+      "authors": "Q. Huang and H. Wang",
+      "year": 2004,
+      "venue": "tech. rep., SAE Technical Paper",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "Q. Huang and H. Wang, “Fundamental study of jerk: evaluation of\nshift quality and ride comfort,” tech. rep., SAE Technical Paper, 2004."
+      }
+    },
+    {
+      "id": "p140-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Safety barrier certificates for path int",
+      "title": "Safety barrier certificates for path integral control: Safety-critical control of quadrotors",
+      "authors": "T. Jin, J. Di, X. Wang, and H. Ji",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters, vol. 8, no. 9",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "T. Jin, J. Di, X. Wang, and H. Ji, “Safety barrier certificates for path\nintegral control: Safety-critical control of quadrotors,” IEEE Robotics\nand Automation Letters, vol. 8, no. 9, pp. 6006–6012, 2023."
+      }
+    },
+    {
+      "id": "p140-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "An environment for autonomous driving de",
+      "title": "An environment for autonomous driving decisionmaking",
+      "authors": "E. Leurent et al",
+      "year": 2018,
+      "venue": "https://github.com/eleurent/highway-env",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          8
+        ],
+        "reference": "E. Leurent et al., “An environment for autonomous driving decision-\nmaking,” https://github.com/eleurent/highway-env, 2018."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入30/30条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 30,
+    "includedReferences": 30
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

@@ -1,0 +1,61 @@
+our method provides a flexible alternative to efficiently adapt
+the model to new scenarios.
+  3) Full Online Loop: Combining retrieval and generation,
+for each scenario:
+
+     (           fϕj∗,    d(ϕt, ϕj∗) ≤ϵret,
+      bft =                                                (18)          fϕK+1,  otherwise (with memory update).
+
+The retrieved or newly generated planner bfϕ is then invoked to
+produce the adversarial trajectory for the current background
+vehicle:
+
+           bYbac = ftraj ybact   , bfϕ(ybact   , yacc, X)  .       (19)
+
+  The generation of planner code blocks for each behavior
+type  is an offline process. All verified behaviors and their
+corresponding endpoint computation code blocks are archived
+in M for online use. This dynamic memorization and retrieval
+mechanism ensures that familiar intents are handled instantly
+by cached planners, while truly novel interactions prompt the    Fig.  3.   Confusion Matrix of  Safety-Critical Behavior  Identification by
+LLM to extend its behavioral repertoire.                              the LLM Behavior Analyzer. The LLM behavior analyzer achieves 81.5%
+                                                                           accuracy in identifying the most dangerous behavior of the critical background
+                                                                                vehicle across 81 scenarios. The matrix reflects classification performance
+                    IV. EXPERIMENTS                             across seven behavior categories.
+
+  This section presents the experimental setup and evaluation                         TABLE I
+results of our proposed framework. We begin by describing   COMPARISON OF SAFETY-CRITICAL SCENARIO GENERATION METHODS
+the dataset and implementation details. Next, we evaluate the                                                    MEAN Min TTC ↓   Collision Rate ↑
+accuracy of the LLM-based behavior analyzer in identifying
+                                                       Raw               1.62                0.00
+dangerous behaviors. Finally, we compare different scenario
+                                                                       Transformer∗          1.73                0.41
+generation methods based on their ability to create high-risk
+                                                     LLM-F (V3)           2.03                0.22situations.
+                                                  LLM-A (V3)          1.09                0.65
+A. Datasets and Experimental Setups                       LLM-A (R1)          1.08                0.75
+                                                                                      ∗: Implemented by a Transformer-based candidate trajectory prediction
+  We conduct our experiments based on the Waymo Open                                                                     model in [27].
+Motion Dateset [26]. A total of 81 scenarios are imported,
+including 50 straight-road scenarios and 31 intersection sce-
+narios. Each scenario contains an ego vehicle, an  critical   C. Safety-critical Scenario Generation
+background vehicle, and multiple other surrounding vehicles.                                                                 After behavior identification, feasible future trajectories are
+Our framework employs the DeepSeek-V3 and DeepSeek-R1                                                                 calculated based on the code predefined by the llm code
+model, accessed via API.                                                                  generator. To evaluate the safety-critical characteristics of the
+                                                             generated scenarios, we use two metrics: time to collision
+B. Safety-critical behaviors Identification
+                                                    (TTC) and collision rate across the 81 scenarios. We report
+ LLM Behavior Analyzer is applied to identify the safety-   the mean minimum TTC and the proportion of scenarios that
+critical behaviors of the background vehicle. Seven types of   occur collision.
+safety-critical behaviors are identified: Emergency Braking,   We compare the following three methods: 1) Transformer-
+Close Car-following, Aggressive Cut-in, Opposite Direction   based motion prediction model. A multi-modal motion predic-
+Intrusion, Intersection Rush-through Turn Left, Intersection   tion model [27] is used to generate candidate future trajectories
+Rush-through Go-straight, and Straight Lane Shift. We also   for the background vehicle and the most dangerous one is
+manually annotated the most dangerous behavior of the critical   selected. 2) LLM with fixed behavior library (LLM-F). The
+background vehicle in each of the 81 scenarios, which serves  LLM can only  select from a fixed  set of two behaviors:
+as the ground truth for the LLM Behavior Analyzer.           Close Car-following and Emergency Braking. 3) LLM with
+  The confusion matrix of the classification results is shown in   auto-updated behavior library (LLM-A). The LLM selects and
+Fig. 3. The overall accuracy of DeepSeek-R1 reached 81.5%,   generates behaviors from the full and automatically updated
+demonstrating that the analyzer can reliably predict which   behavior library.
+background behavior would pose the highest risk to the ego    The evaluation results are shown in TABLE I. The LLM-A
+vehicle. Meanwhile, the accuracy of DeepSeek-V3 is 74.1%.   method with DeepSeek-R1 generates scenarios with a reduced

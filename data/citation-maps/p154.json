@@ -1,0 +1,481 @@
+{
+  "paperId": "p154",
+  "title": "Vec-QMDP: Vectorized POMDP Planning on CPUs for Real-Time Autonomous Driving",
+  "titleZh": "Vec-QMDP：在 CPU 上向量化 POMDP 规划以实现实时自动驾驶",
+  "authors": "Jin Xuanjin, Yanxin Dong, Bin Sun, Huan Xu, Zhihui Hao, Xianpeng Lang, Panpan Cai",
+  "venue": "RSS 2026",
+  "absUrl": "https://arxiv.org/abs/2602.08334",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p154",
+      "role": "center",
+      "label": "Vec-QMDP",
+      "title": "Vec-QMDP: Vectorized POMDP Planning on CPUs for Real-Time Autonomous Driving",
+      "authors": "Jin Xuanjin, Yanxin Dong, Bin Sun, Huan Xu, Zhihui Hao, Xianpeng Lang, Panpan Cai",
+      "year": 2026,
+      "venue": "RSS 2026",
+      "libraryId": "p154",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Vec-QMDP: Vectorized POMDP Planning on CPUs\nfor Real-Time Autonomous Driving\nXuanjin Jin∗†, Yanxin Dong∗, Bin Sun‡, Huan Xu‡, Zhihui Hao‡, XianPeng Lang‡, Panpan Cai∗†\n∗Shanghai Jiao Tong University, {xuanjin.jin, cai panpan}@sjtu.edu.cn, yanxinn.d@gmail.com\n†Shanghai Innovation Institute\n‡Li Auto Inc., {sunbin1, xuhuan5, haozhihui1, langxianpeng}@lixiang.com\nhttps://sii-boluomonster.github.io/VecQMDP-website\nAbstract—Planning under uncertainty for real-world robotics\ntasks, such as autonomous driving, requires reasoning in enor-\nmous high-dimensional belief spaces, rendering the problem\ncomputationally intensive. While parallelization offers scalability,\nexisting hybrid CPU-GPU solvers face critical bottlenecks due\nto host-device synchronization latency and branch divergence\non SIMT architectures, limiting their utility for real-time plan-\nning and hindering real-robot deployment. We present Vec-\nQMDP, a CPU-native parallel planner that aligns POMDP search\nwith modern CPUs’ SIMD architecture, achieving 227×–1073×\nspeedup over state-of-the-art serial planners. Vec-QMDP adopts\na Data-Oriented Design (DOD), refactoring scattered, pointer-\nbased data structures into contiguous, cache-efficient memory\nlayouts. We further introduce a hierarchical parallelism scheme:\ndistributing sub-trees across independent CPU cores and SIMD\nlanes, enabling fully vectorized tree expansion and collision\nchecking. Efficiency is maximized with the help of UCB load\nbalancing across trees and a vectorized STR-tree for coarse-level\ncollision checking. Evaluated on large-scale autonomous driving\nbenchmarks, Vec-QMDP achieves state-of-the-art planning per-\nformance with millisecond-level latency, establishing CPUs as a\nhigh-performance computing platform for large-scale planning\nunder uncertainty.\nI. INTRODUCTION\nPlanning under uncertainty for real-world robotics tasks,\nsuch as autonomous driving, requires reasoning in enormous\nhigh-dimensional belief spaces. In dense urban settings, an\nautonomous vehicle must navigate interactive traffic flows\nwhere surrounding agents exhibit unknown intentions and\nbehaviors. This uncertainty, compounded by perception noise,\nmakes robust planning computationally intensive. Although\nPartially Observable Markov Decision Processes (POMDPs)\nprovide a principled framework for such problems, the “curse\nof dimensionality” and “curse of history” [27] render existing\nsolvers computationally intractable for real-time deployment\non edge computing platforms, such as the onboard systems of\nautonomous vehicles.\nWhile parallelization offers a pathway to scalability, existing\nsolvers face critical bottlenecks on modern hardware. Hybrid\nCPU-GPU planners, such as HyP-DESPOT [5], suffer from\nsignificant host-device synchronization latency. Alternatively,\nGPU-native solvers like VOPP [16] are constrained by branch\ndivergence on Single Instruction, Multiple Threads (SIMT)\narchitectures. In autonomous driving, divergence occurs when\ndifferent scenarios in a belief necessitate distinct logic—\nfor instance, one branch may require yielding while another\nFig. 1: Real-time belief-tree search in complex urban environ-\nments. Vec-QMDP achieves millisecond-level planning by paralleliz-\ning belief-tree search over 10,000+ futures, enabling the ego-vehicle\nto navigate interactive traffic and respond to high-risk interactions\nwithin 14 ms.\nexecutes an overtake. This forces the hardware to serialize\nexecution paths, severely degrading throughput and hindering\nhigh-frequency, closed-loop control.\nCPU-based Single Instruction, Multiple Data (SIMD) vec-\ntorization is another powerful parallelization paradigm. Recent\nworks like VAMP [29] have proven it to be highly efficient,\nachieving up to 500× speedups over single-threaded planning\nin sampling-based motion planning. However, parallelizing\nPOMDP planning with SIMD is fundamentally more chal-\nlenging. First, the uncertain future renders many different\n“scenarios” or future worlds, each producing a “scenario tree”.\nThus, the solver needs to consider many trees, not one, whose\noutcomes together determine the optimal plan. Second, the dy-\nnamics in large-scale urban environments are complex; multi-\nagent interaction renders non-linear trajectories, and the com-\nputation logic to simulate these dynamics is intricate. Thus, it\nis difficult to vectorize the dynamics function internally. Third,\narXiv:2602.08334v2  [cs.RO]  20 Jun 2026\n"
+      }
+    },
+    {
+      "id": "p154-ref-1",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Finite-time analysis of the multiarmed bandit problem",
+      "title": "Finite-time analysis of the multiarmed bandit problem",
+      "authors": "Peter Auer, Nicolo Cesa-Bianchi, and Paul Fischer.",
+      "year": 2002,
+      "venue": "Machine learning, 47(2):235–256",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "[1] Peter Auer, Nicolo Cesa-Bianchi, and Paul Fischer. Finite-time analysis of the multiarmed bandit problem. Machine learning, 47(2):235–256, 2002."
+      }
+    },
+    {
+      "id": "p154-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Parallelizing pomcp to solve complex pomdps",
+      "title": "Parallelizing pomcp to solve complex pomdps",
+      "authors": "Semanti Basu, Sreshtaa Rajesh, Kaiyu Zheng, Stefanie Tellex, and R Iris Bahar.",
+      "year": 2021,
+      "venue": "In Rss workshop on software tools for real-time optimal control",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[2] Semanti Basu, Sreshtaa Rajesh, Kaiyu Zheng, Stefanie Tellex, and R Iris Bahar. Parallelizing pomcp to solve complex pomdps. In Rss workshop on software tools for real-time optimal control, 2021. Fong, Eric Wolff, Alex Lang, Luke Fletcher, Oscar Beijbom, and Sammy Omari. nuplan: A closed-loop ml-based planning benchmark for autonomous vehicles. arXiv preprint arXiv:2106.11810, 2021."
+      }
+    },
+    {
+      "id": "p154-ref-3",
+      "role": "cited",
+      "group": "method",
+      "label": "Collision detection using axis aligned bounding boxes",
+      "title": "Collision detection using axis aligned bounding boxes",
+      "authors": "Panpan Cai, Chandrasekaran Indhumathi, Yiyu Cai, Jianmin Zheng, Yi Gong, Teng Sam Lim, and Peng Wong.",
+      "year": 2013,
+      "venue": "In Simulations, Serious Games and Their Applications",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[4] Panpan Cai, Chandrasekaran Indhumathi, Yiyu Cai, Jianmin Zheng, Yi Gong, Teng Sam Lim, and Peng Wong. Collision detection using axis aligned bounding boxes. In Simulations, Serious Games and Their Applications, pages 1–14. Springer, 2013."
+      }
+    },
+    {
+      "id": "p154-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "Hyp-despot",
+      "title": "Hyp-despot: A hybrid parallel algorithm for online planning under uncertainty",
+      "authors": "Panpan Cai, Yuanfu Luo, David Hsu, and Wee Sun Lee.",
+      "year": 2021,
+      "venue": "The International Journal of Robotics Research, 40(2-3):558–573",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[5] Panpan Cai, Yuanfu Luo, David Hsu, and Wee Sun Lee. Hyp-despot: A hybrid parallel algorithm for online planning under uncertainty. The International Journal of Robotics Research, 40(2-3):558–573, 2021."
+      }
+    },
+    {
+      "id": "p154-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "On the parallelization of uct",
+      "title": "On the parallelization of uct",
+      "authors": "Tristan Cazenave and Nicolas Jouandeau.",
+      "year": 2007,
+      "venue": "In Computer games workshop",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[6] Tristan Cazenave and Nicolas Jouandeau. On the parallelization of uct. In Computer games workshop, 2007."
+      }
+    },
+    {
+      "id": "p154-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Parallel monte-carlo tree search",
+      "title": "Parallel monte-carlo tree search",
+      "authors": "Guillaume MJ-B Chaslot, Mark HM Winands, and H Jaap van Den Herik.",
+      "year": 2008,
+      "venue": "In International Conference on Computers and Games",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[7] Guillaume MJ-B Chaslot, Mark HM Winands, and H Jaap van Den Herik. Parallel monte-carlo tree search. In International Conference on Computers and Games, pages 60–71. Springer, 2008."
+      }
+    },
+    {
+      "id": "p154-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Pomdp-lite for robust robot planning under uncertainty",
+      "title": "Pomdp-lite for robust robot planning under uncertainty",
+      "authors": "Min Chen, Emilio Frazzoli, David Hsu, and Wee Sun Lee.",
+      "year": 2016,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[8] Min Chen, Emilio Frazzoli, David Hsu, and Wee Sun Lee. Pomdp-lite for robust robot planning under uncertainty. In 2016 IEEE International Conference on Robotics and Automation (ICRA), pages 5427–5433. IEEE, 2016."
+      }
+    },
+    {
+      "id": "p154-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Rethinking imitation-based planners for autonomous driving",
+      "title": "Rethinking imitation-based planners for autonomous driving",
+      "authors": "Jie Cheng, Yingbing Chen, Xiaodong Mei, Bowen Yang, Bo Li, and Ming Liu.",
+      "year": 2024,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[10] Jie Cheng, Yingbing Chen, Xiaodong Mei, Bowen Yang, Bo Li, and Ming Liu. Rethinking imitation-based planners for autonomous driving. In 2024 IEEE International Conference on Robotics and Automation, pages 14123– 14130. IEEE, 2024."
+      }
+    },
+    {
+      "id": "p154-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "Object oriented programming",
+      "title": "Object oriented programming",
+      "authors": "Brad J Cox.",
+      "year": 1984,
+      "venue": "原参考文献未注明",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[11] Brad J Cox. Object oriented programming. 1984."
+      }
+    },
+    {
+      "id": "p154-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "Parting with misconceptions about learning-based vehicle motion planning",
+      "title": "Parting with misconceptions about learning-based vehicle motion planning",
+      "authors": "Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and Kashyap Chitta.",
+      "year": 2023,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[12] Daniel Dauner, Marcel Hallgarten, Andreas Geiger, and Kashyap Chitta. Parting with misconceptions about learning-based vehicle motion planning. In Conference on Robot Learning, pages 1268–1281. PMLR, 2023."
+      }
+    },
+    {
+      "id": "p154-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Data-oriented design",
+      "title": "Data-oriented design",
+      "authors": "Richard Fabian.",
+      "year": 2013,
+      "venue": "Richard Fabian",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[13] Richard Fabian. Data-oriented design. Richard Fabian, 2013."
+      }
+    },
+    {
+      "id": "p154-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Reducing branch divergence in gpu programs",
+      "title": "Reducing branch divergence in gpu programs",
+      "authors": "Tianyi David Han and Tarek S Abdelrahman.",
+      "year": 2011,
+      "venue": "In Proceedings of the fourth workshop on general purpose processing on graphics processing units",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[14] Tianyi David Han and Tarek S Abdelrahman. Reducing branch divergence in gpu programs. In Proceedings of the fourth workshop on general purpose processing on graphics processing units, pages 1–8, 2011."
+      }
+    },
+    {
+      "id": "p154-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "Vectorized online pomdp planning",
+      "title": "Vectorized online pomdp planning",
+      "authors": "Marcus Hoerger, Muhammad Sudrajat, and Hanna Kurniawati.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2510.27191",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[16] Marcus Hoerger, Muhammad Sudrajat, and Hanna Kurniawati. Vectorized online pomdp planning. arXiv preprint arXiv:2510.27191, 2025."
+      }
+    },
+    {
+      "id": "p154-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "MAGIC",
+      "title": "MAGIC: Learning Macro-Actions for Online POMDP Planning",
+      "authors": "Yiyuan Lee, Panpan Cai, and David Hsu.",
+      "year": 2021,
+      "venue": "In Proceedings of Robotics: Science and Systems, Virtual, July",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[21] Yiyuan Lee, Panpan Cai, and David Hsu. MAGIC: Learning Macro-Actions for Online POMDP Planning . In Proceedings of Robotics: Science and Systems, Virtual, July 2021. doi: 10.15607/RSS.2021.XVII.041."
+      }
+    },
+    {
+      "id": "p154-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "Str",
+      "title": "Str: A simple and efficient algorithm for r-tree packing",
+      "authors": "Scott T Leutenegger, Mario A Lopez, and Jeffrey Edgington.",
+      "year": 1997,
+      "venue": "In Proceedings 13th international conference on data engineering",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[22] Scott T Leutenegger, Mario A Lopez, and Jeffrey Edgington. Str: A simple and efficient algorithm for r-tree packing. In Proceedings 13th international conference on data engineering, pages 497–506. IEEE, 1997."
+      }
+    },
+    {
+      "id": "p154-ref-22",
+      "role": "cited",
+      "group": "method",
+      "label": "Scaling long-horizon online pomdp planning via rapid state space sampling",
+      "title": "Scaling long-horizon online pomdp planning via rapid state space sampling",
+      "authors": "Yuanchu Liang, Edward Kim, Wil Thomason, Zachary Kingston, Hanna Kurniawati, and Lydia E Kavraki.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2411.07032",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[23] Yuanchu Liang, Edward Kim, Wil Thomason, Zachary Kingston, Hanna Kurniawati, and Lydia E Kavraki. Scaling long-horizon online pomdp planning via rapid state space sampling. arXiv preprint arXiv:2411.07032, 2024."
+      }
+    },
+    {
+      "id": "p154-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning policies for partially observable environments",
+      "title": "Learning policies for partially observable environments: Scaling up",
+      "authors": "Michael L Littman, Anthony R Cassandra, and Leslie Pack Kaelbling.",
+      "year": 1995,
+      "venue": "In Machine Learning Proceedings",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[24] Michael L Littman, Anthony R Cassandra, and Leslie Pack Kaelbling. Learning policies for partially observable environments: Scaling up. In Machine Learning Proceedings 1995, pages 362–370. Elsevier, 1995."
+      }
+    },
+    {
+      "id": "p154-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Importance sampling for online planning under uncertainty",
+      "title": "Importance sampling for online planning under uncertainty",
+      "authors": "Yuanfu Luo, Haoyu Bai, David Hsu, and Wee Sun Lee.",
+      "year": 2019,
+      "venue": "The International Journal of Robotics Research, 38(2-3):162–181",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[25] Yuanfu Luo, Haoyu Bai, David Hsu, and Wee Sun Lee. Importance sampling for online planning under uncertainty. The International Journal of Robotics Research, 38(2-3):162–181, 2019."
+      }
+    },
+    {
+      "id": "p154-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Heuristic search value iteration for pomdps",
+      "title": "Heuristic search value iteration for pomdps",
+      "authors": "Trey Smith and Reid Simmons.",
+      "year": 2012,
+      "venue": "arXiv preprint arXiv:1207.4166",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[26] Trey Smith and Reid Simmons. Heuristic search value iteration for pomdps. arXiv preprint arXiv:1207.4166, 2012."
+      }
+    },
+    {
+      "id": "p154-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Despot",
+      "title": "Despot: Online pomdp planning with regularization",
+      "authors": "Adhiraj Somani, Nan Ye, David Hsu, and Wee Sun Lee.",
+      "year": 2013,
+      "venue": "Advances in neural information processing systems, 26",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[27] Adhiraj Somani, Nan Ye, David Hsu, and Wee Sun Lee. Despot: Online pomdp planning with regularization. Advances in neural information processing systems, 26, 2013."
+      }
+    },
+    {
+      "id": "p154-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "Motions in microseconds via vectorized sampling-based planning",
+      "title": "Motions in microseconds via vectorized sampling-based planning",
+      "authors": "Wil Thomason, Zachary Kingston, and Lydia E Kavraki.",
+      "year": 2024,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[29] Wil Thomason, Zachary Kingston, and Lydia E Kavraki. Motions in microseconds via vectorized sampling-based planning. In 2024 IEEE International Conference on Robotics and Automation (ICRA), pages 8749–8756. IEEE, 2024."
+      }
+    },
+    {
+      "id": "p154-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Stanley",
+      "title": "Stanley: The robot that won the darpa grand challenge",
+      "authors": "Sebastian Thrun, Mike Montemerlo, Hendrik Dahlkamp, David Stavens, Andrei Aron, James Diebel, Philip Fong, John Gale, Morgan Halpenny, Gabriel Hoffmann, et al.",
+      "year": 2006,
+      "venue": "Journal of field Robotics, 23(9):661–692",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[30] Sebastian Thrun, Mike Montemerlo, Hendrik Dahlkamp, David Stavens, Andrei Aron, James Diebel, Philip Fong, John Gale, Morgan Halpenny, Gabriel Hoffmann, et al. Stanley: The robot that won the darpa grand challenge. Journal of field Robotics, 23(9):661–692, 2006."
+      }
+    },
+    {
+      "id": "p154-ref-31",
+      "role": "cited",
+      "group": "method",
+      "label": "Congested traffic states in empirical observations and microscopic simulations",
+      "title": "Congested traffic states in empirical observations and microscopic simulations",
+      "authors": "Martin Treiber, Ansgar Hennecke, and Dirk Helbing.",
+      "year": 2000,
+      "venue": "Physical review E, 62(2):1805",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[31] Martin Treiber, Ansgar Hennecke, and Dirk Helbing. Congested traffic states in empirical observations and microscopic simulations. Physical review E, 62(2):1805, 2000."
+      }
+    },
+    {
+      "id": "p154-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Diffusion-based planning for autonomous driving with flexible guidance",
+      "title": "Diffusion-based planning for autonomous driving with flexible guidance",
+      "authors": "Yinan Zheng, Ruiming Liang, Kexin ZHENG, Jinliang Zheng, Liyuan Mao, Jianxiong Li, Weihao Gu, Rui Ai, Shengbo Eben Li, Xianyuan Zhan, and Jingjing Liu.",
+      "year": 2025,
+      "venue": "In The Thirteenth International Conference on Learning Representations",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[34] Yinan Zheng, Ruiming Liang, Kexin ZHENG, Jinliang Zheng, Liyuan Mao, Jianxiong Li, Weihao Gu, Rui Ai, Shengbo Eben Li, Xianyuan Zhan, and Jingjing Liu. Diffusion-based planning for autonomous driving with flexible guidance. In The Thirteenth International Conference on Learning Representations, 2025."
+      }
+    },
+    {
+      "id": "p154-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Query-centric trajectory prediction",
+      "title": "Query-centric trajectory prediction",
+      "authors": "Zikang Zhou, Jianping Wang, Yung-Hui Li, and Yu-Kai Huang.",
+      "year": 2023,
+      "venue": "In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[35] Zikang Zhou, Jianping Wang, Yung-Hui Li, and Yu-Kai Huang. Query-centric trajectory prediction. In Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pages 17863–17873, 2023."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入25条可定位引用。抽取候选35条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 25,
+    "totalReferences": 441
+  }
+}

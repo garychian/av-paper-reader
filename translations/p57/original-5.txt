@@ -1,0 +1,55 @@
+Directional Shadow Rendering. To enhance the realism     Closed-Loop Simulation. To evaluate end-to-end models
+of foreground vehicles appearance in the scene, we generate      in realistic interactive environments, the closed-loop mode
+vehicle shadow 3DGS models in multiple directions based      replaces the expert planner with a learned policy πAD.
+on the Gaussian models from the foreground library. For    Compared with data generation mode, the policy takes sen-
+each scene, we pre-estimate the global illumination based      sor inputs, control command and ego status as input to pro-
+on the images from the original dataset as following:           vide future action. The control command c is generated
+                           ⊤                 from the original ego trajectory plan from real world data.
+                 Gx(p∗), Gy(p∗), −1
+                   l =                                       (3)
+        q                    G2x(p∗) + G2y(p∗) + 1                  Algorithm 1: SceneCrafter Workflow
+                                                         Input    : World Setup W, Number of Agents N,
+where p∗= arg maxp ∥∇I(p)∥2 is the point with maxi-                  Simulation Mode M ∈{SYN, CL},
+mum gradient magnitude, ∇I(p) = [Gx, Gy]⊤denotes the                  Driving Planner π, Kinematic Model KM
+Sobel gradient after Gaussian blur. During simulation, the         Initialize: Map Topology M, Ego Initial State s0ego,
+global illumination and the current heading angle decide                                                                   Agents Initial States (sj)0j=1:N, Agentsshadow model selection, which is combined with the origi-
+                                                                                     Initial Behaviors (bj)0j=1:N, Sensornal model for rendering. A visual comparison of foreground
+objects with shadow rendering and ground model placement                Images (Ik)0j=1:C
+is provided in Fig. 11 in the supplementary.                  Output  : Driving Simulation Log ˜D
+Composition Rendering. Scene Renderer determines ego                  {(sj)1:Tmaxj=1:N  , (Ik)1:Tmaxj=1:C , s1:Tmaxego     , M}
+vehicle’s viewpoint by camera configuration. Based on the       1 while t < Tmax do
+agent vehicle poses provided by Scene Controller, fore-        2     for j ←1 to N do
+ground models are integrated into the background model.        3        st+1j    , bt+1j ←
+Ego vehicle’s pose is then used to compute the camera’s ex-
+                                                     SceneController(stego, (sj)tj=1:N , btj, M)trinsic parameters for rendering driving images.  Utilizing
+composite Gaussian model with definite, precise control on        4       if M = SYN then
+spatial positions of foreground objects and overall appear-        5       at+1ego ←πexp  stego, (sj+1)tj=1:N , M  ;
+ance, our rendered images maintain spatial-temporal con-
+                                                   // Synthetic data generation
+sistency, This ensures both the reliability of the generated
+                                                                           6     else
+data and the full controllability required for closed-loop
+evaluation.   Detailed demonstration for spatial-temporal        7        at+1ego ←πAD  stego, (Ik)tk=1:C , c  ;
+consistency can be found in Appendix F.                        // Closed-loop evaluation
+                                                                st+1ego ←KM at+1ego , stego  ;3.3. Simulation Modes                                             8
+                                                                           9     (Ik)t+1k=1:C ←SceneCrafter offers two simulation modes: synthetic data
+                                                    SceneRenderer(st+1ego , (sj)t+1j=1:N)generation for realistic training and closed-loop simulation
+                                                                                 t ←t + 1for interactive model evaluation. Algorithm 1 outlines the
+simulation process for each mode.
+Synthetic Data Generation. To generate training datasets
+for end-to-end models, this mode employs an expert planner
+                                                          4. Experiment
+πexp to control the ego vehicle while dynamically updating
+surrounding agents.                                           In Section 4.1, we explain our simulation setups for Scene
+  Ego vehicle follows its original trajectory from the real     Controller and Scene Renderer.  In Section 4.2, we share
+dataset while adjusting its pace based on different driving      quantitative results that assess how well simulated data can
+scenarios to maintain consistent rendering quality. At each     replace real data, focusing on realism from the perspective
+simulation step, our Scene Controller dynamically updates     of end-to-end autonomous driving models. Note that we do
+the status stj and behavior btj of surrounding agents.             not compare our simulator with existing photorealistic sim-
+  The policy πexp generates control signals using privi-      ulators because they are unable to generate synthetic driving
+leged information (stego, (sj)tj=1:N , M) to ensure safe and     logs that include both sensor inputs and ego dynamics. De-
+natural driving behavior. The kinematic model KM then      tailed justification are provided in Appendix E. Section 4.3
+applies these control signals to refine ego vehicle’s position      evaluates interactivity, while Section 4.4 assesses closed-
+and status for the Scene Renderer to generate new sensor     loop performance, highlighting improvements in general-
+observations. This cycle continues until either ego vehicle      ization and robustness. Additional runtime efficiency com-
+times out or reaches the target point.                           parisons are provided in Appendix C.

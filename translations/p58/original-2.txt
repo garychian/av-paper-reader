@@ -1,0 +1,66 @@
+Previous:                                              Type   Method                   Total Res.  Frame
+                              ×T
+                                                             GAIA-1∗[16]        288×512×1      26
+                                                             Front      +                                                    DriveDreamer [36]    128×192×1      32
+                 Spatial Latent                              View   Vista∗[13]         576×1024×1      25                                          1 frame
+Ours:                                                          MagicDrive [12]      224×400×6      60
+      ×T            ×T/f                             Drive-WM [39]      192×384×6       8
+                                                                 Panacea [40]        256×512×6       8      +
+                                                               DriveDreamer2 [46]   256×448×6       8
+            Spatial-Temporal Latent               T frame       Multi-                                                                  Delphi [27]         512×512×6      10
+                                                        view
+Figure 2. Different from spatial latent [12, 19, 27, 39, 40], spatial-           DiVE [19]              480p×6      16
+temporal latent requires spatial-temporal condition injection (ours)
+                                                               MagicDrive-V2      848×1600×6     241for frame-wise geometry controls.
+                                                                  Table 1. Comparison of Resolution and Frame Count. We only
+Figure 2. The spatial-temporal latent of 3D VAE requires      consider a single inference, since rollout notably degrades quality
+that the control conditions also encapsulate corresponding      (see Appendix K). ∗Only support text & image(s) conditions.
+spatial-temporal information. Therefore, it is necessary to
+                                                         posed while maintaining multi-frame, multi-view consis-
+redesign the geometry control module to accommodate the
+                                                                     tency. For text control, we enrich the contextual descrip-
+DiT with 3D VAE framework for driving video generation.
+                                                                     tion on driving datasets to support diverse generation.
+   In this paper, we present MagicDrive-V2, a novel ap-
+                                                                          • Our model generalizes well from image to video genera-
+proach designed to tackle the challenges of high-resolution
+                                                                     tion through mixed-resolution and duration training, with
+and long street-view video synthesis with precise control.
+                                                                  extrapolation capabilities, significantly exceeding the res-
+Building upon DiT [29, 47] integrated with 3D VAE [43],
+                                                                  olution and frame number in previous works.
+we propose an MVDiT block for multi-view video genera-
+tion.  Additionally, we introduce a novel spatial-temporal                                                          2. Related Work
+conditional encoding for frame-wise control of spatial-
+temporal latents, enabling precise geometric management.     Video Generation in Autonomous Driving. Video gen-
+Additionally, we enhance contextual description supports      eration is crucial for autonomous driving, with applica-
+by efficiently generating captions for each video. To train      tions in training perception models [12], testing [42], and
+the model efficiently, we employ a progressive training     scene reconstruction [11, 45].  It demands extensive fields
+strategy, transitioning from short to long videos, which     of view and dynamic object motion handling, requiring pre-
+helps the model capture intricate details and generalize      cise controllability [12] and high-resolution video produc-
+to complex scenarios.  Furthermore, we utilize videos of      tion [22] with more frames [11] and multiple camera per-
+diverse resolutions and durations to enhance the model’s      spectives [45].  Diffusion models have improved control-
+generalization capability, enabling it to synthesize longer      lable multi-view video generation, yet existing models [19,
+videos than those used in training.                              27, 39, 40, 46] lack adequate resolution and frame count for
+  Our MagicDrive-V2 excels in generating highly realistic     policy testing [17] and data engine applications [11, 12, 45].
+videos that align with text, road maps, 3D bounding boxes,    By achieving unprecedented resolution and frame count,
+and different camera perspectives, achieving significantly     as compared in Figure 1 and Table 1, MagicDrive-V2 ad-
+higher resolution and more frames than previous works (de-     dresses the limitations of previous driving video generation
+tailed in Table 1). Experiments and comparisons demon-     methods, enabling more potential applications.
+strate the effectiveness of our training and control methods,     Diffusion Models and DiT Architectures. Diffusion mod-
+significantly improving controllable street-view video syn-      els [14, 32, 48] generate data by learning the denoising
+thesis. MagicDrive-V2’s flexibility in handling various res-      steps from Gaussian noises to samples, widely used in im-
+olutions, frames, and control signals enables the creation     age [9, 31, 38] and video [15] generation. From the mod-
+of novel street views suitable for simulations, expanding its      eling’s perspective, Flow Matching [10, 23] simplifies dif-
+potential applications across diverse domains.                  fusion models, enhancing the efficiency of training and in-
+   In summary, the main contributions of this paper include:      ference. From the implementation’s perspective, the archi-
+• We design an efficient framework, MagicDrive-V2, lever-      tecture shifts from UNet [14] to DiT, due to better scala-
+  aging progressive training to achieve high-quality, high-      bility [6, 29], especially for high-resolution tasks [5]. Our
+  resolution, and long video generation (up to 848×1600×     MagicDrive-V2 also leverages Flow Matching and DiT for
+  6, 241 frames), significantly superior to prior works.          scaling to high-resolution and long video generation.
+• For geometric controls, novel spatial-temporal control for     Conditional Generation. Conditional generation is crucial
+  objects, road semantics, and camera trajectories is pro-      for various applications utilizing generative models. Cross-
+
+
+
+                                                    28136

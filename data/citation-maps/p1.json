@@ -1,0 +1,683 @@
+{
+  "paperId": "p1",
+  "title": "Dr.Occ: Depth- and Region-Guided 3D Occupancy from Surround-View Cameras for Autonomous Driving",
+  "titleZh": "Dr.Occ：深度与区域引导的环视相机三维占用预测",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p1",
+      "role": "center",
+      "label": "Dr.Occ",
+      "title": "Dr.Occ: Depth- and Region-Guided 3D Occupancy from Surround-View Cameras for Autonomous Driving",
+      "authors": "Xubo Zhu, Haoyang Zhang, Fei He, Rui Wu, Yanhu Shan, Wen Yang, Huai Yu",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p1",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Dr.Occ: Depth- and Region-Guided 3D Occupancy from Surround-View\nCameras for Autonomous Driving\nXubo Zhu1,2,∗, Haoyang Zhang2,#, Fei He2, Rui Wu2, Yanhu Shan2, Wen Yang1, Huai Yu1,3,†\n1School of Electronic Information, Wuhan University\n2Horizon Robotics\n3Wuhan University Shenzhen Research Institute\n{zhuxubo, yangwen, yuhuai}@whu.edu.cn\n{haoyang.zhang, fei.he, rui.wu, yanhu.shan}@horizon.ai\n(a) Mainstream Projection Paradigms\n(b) Depth-guided Dual-Projection View Transformer\nBEV Plane\nFeature Plane\nBEV Plane\nFeature Plane\nRouter\n(c) Regional Partitioning Strategy\n(d) Region-guided Expert Transformer and its recursive variant\nRouter\nBEV Plane\nFeature Plane\nFigure 1. In (a), we illustrate mainstream projection paradigms in vision-based 3D perception. In (b), we propose a dual-projection scheme\nthat leverages high-quality fine-grained depth cues to enhance geometric feature representation. In (c-d), we further design an MoE/MoR-\nstyle Transformer, adaptively assigning region-specific experts to capture different spatial regions based on distance and height.\nAbstract\n3D semantic occupancy prediction is crucial for au-\ntonomous driving perception, offering comprehensive ge-\nometric scene understanding and semantic recognition.\nHowever, existing methods struggle with geometric mis-\nalignment in view transformation due to the lack of pixel-\nlevel accurate depth estimation, and severe spatial class\nimbalance where semantic categories exhibit strong spa-\ntial anisotropy. To address these challenges, we propose\nDr.Occ, a depth- and region-guided occupancy predic-\ntion framework. Specifically, we introduce a depth-guided\n2D-to-3D View Transformer (D2-VFormer) that effectively\nleverages high-quality dense depth cues from MoGe-2 to\nconstruct reliable geometric priors, thereby enabling pre-\ncise geometric alignment of voxel features. Moreover, in-\nspired by the Mixture-of-Experts (MoE) framework, we pro-\npose a region-guided Expert Transformer (R/R2-EFormer)\nthat adaptively allocates region-specific experts to focus on\ndifferent spatial regions, effectively addressing spatial se-\nmantic variations. Thus, the two components make comple-\nmentary contributions: depth guidance ensures geometric\nalignment, while region experts enhance semantic learning.\nExperiments on the Occ3D–nuScenes benchmark demon-\nstrate that Dr.Occ improves the strong baseline BEVDet4D\nby 7.43% mIoU and 3.09% IoU under the full vision-only\nsetting.\n∗Work done during internship at Horizon Robotics. #Project Lead.\n† Corresponding author.\n1. Introduction\n3D semantic OCCupancy (OCC) prediction has emerged\nas a cornerstone task in autonomous driving and robotics,\naiming to produce dense and metrically accurate volumet-\nric maps of surrounding environments\n[9, 20, 21, 25].\nThis fine-grained voxel-wise occupancy representation of-\nfers rich geometric and semantic cues for safe navigation,\nmotion planning, and collision avoidance in complex sce-\nnarios [1]. However, achieving geometrically and semanti-\ncally accurate occupancy estimation demands holistic rea-\nsoning over visible, occluded, and dominant free-space re-\ngions, posing significant challenges to current methods, es-\npecially for vision-based approaches [17, 31].\nIn particular, vision-based OCC methods face two main\nchallenges: reconstructing accurate 3D geometry from 2D\nobservations, and learning reliable semantics from heavily\nimbalanced volumetric labels. As illustrated in Fig. 1(a-\nc), existing 2D-to-3D view transformer methods typi-\ncally address the geometric challenge through BEV-based\nintermediate representations, employing various projec-\ntion strategies: forward-projection approaches (LSS [23],\nBEVDepth [14], BEVStereo [13]) that predict depth at low\nresolution to lift 2D features into 3D space, backward-\nprojection frameworks (BEVFormer [16]) that leverage\ntransformer-based warping to map BEV plane back to im-\nage views, and dual-projection schemes (FBOCC [17],\nCOTR [21]) that integrate both directions by densifying\nforward-projection features through backward-projection.\nHowever, these methods primarily rely on low-resolution,\nThis CVPR paper is the Open Access version, provided by the Computer Vision Foundation.\nExcept for this watermark, it is identical to the accepted version;\nthe final published version of the proceedings is available on IEEE Xplore.\n28610\n"
+      }
+    },
+    {
+      "id": "p1-ref1",
+      "role": "cited",
+      "group": "methods",
+      "label": "https://www.youtube.com/watch? v=j0z4Fwe",
+      "title": "https://www.youtube.com/watch? v=j0z4FweCy4M",
+      "authors": "Tesla AI Day",
+      "year": 2021,
+      "venue": "原参考文献未注明",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tesla AI Day. https://www.youtube.com/watch?\nv=j0z4FweCy4M, 2021. 1"
+      }
+    },
+    {
+      "id": "p1-ref2",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mixture-of-recursions: Learning dynamic ",
+      "title": "Mixture-of-recursions: Learning dynamic recursive depths for adaptive token-level computation",
+      "authors": "Sangmin Bae, Yujin Kim, Reza Bayat, Sungnyun Kim, Jiyoun Ha, Tal Schuster, Adam Fisch, Hrayr Harutyunyan, Ziwei Ji, Aaron Courville, et al",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.10524",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Sangmin Bae, Yujin Kim, Reza Bayat, Sungnyun Kim, Jiy-\noun Ha, Tal Schuster, Adam Fisch, Hrayr Harutyunyan, Zi-\nwei Ji, Aaron Courville, et al. Mixture-of-recursions: Learn-\ning dynamic recursive depths for adaptive token-level com-\nputation. arXiv:2507.10524, 2025. 3, 6"
+      }
+    },
+    {
+      "id": "p1-ref3",
+      "role": "cited",
+      "group": "data",
+      "label": "nuScenes: A multimodal dataset for auton",
+      "title": "nuScenes: A multimodal dataset for autonomous driving",
+      "authors": "Holger Caesar, Varun Bankiti, Alex H Lang, et al",
+      "year": 2020,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Holger Caesar, Varun Bankiti, Alex H Lang, et al. nuScenes:\nA multimodal dataset for autonomous driving.\nIn Proc.\nIEEE/CVF Conf. Comput. Vis. Pattern Recognit., pages\n11621–11631, 2020. 6"
+      }
+    },
+    {
+      "id": "p1-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "Monoscene: Monocular 3d semantic scene c",
+      "title": "Monoscene: Monocular 3d semantic scene completion",
+      "authors": "Anh-Quan Cao and Raoul De Charette",
+      "year": 2022,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Anh-Quan Cao and Raoul De Charette. Monoscene: Monoc-\nular 3d semantic scene completion.\nIn Proc. IEEE/CVF\nConf. Comput. Vis. Pattern Recognit., pages 3991–4001,\n2022. 2"
+      }
+    },
+    {
+      "id": "p1-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Group detr: Fast detr training with grou",
+      "title": "Group detr: Fast detr training with group-wise one-to-many assignment",
+      "authors": "Qiang Chen, Xiaokang Chen, Jian Wang, Shan Zhang, Kun Yao, Haocheng Feng, Junyu Han, Errui Ding, Gang Zeng, and Jingdong Wang",
+      "year": 2023,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Qiang Chen, Xiaokang Chen, Jian Wang, Shan Zhang, Kun\nYao, Haocheng Feng, Junyu Han, Errui Ding, Gang Zeng,\nand Jingdong Wang.\nGroup detr: Fast detr training with\ngroup-wise one-to-many assignment. In Int. Conf. Comput.\nVis., pages 6633–6642, 2023. 2"
+      }
+    },
+    {
+      "id": "p1-ref6",
+      "role": "cited",
+      "group": "methods",
+      "label": "Gaussianocc: Fully self-supervised and e",
+      "title": "Gaussianocc: Fully self-supervised and efficient 3d occupancy estimation with gaussian splatting",
+      "authors": "Wanshui Gan, Fang Liu, Hongbin Xu, Ningkai Mo, and Naoto Yokoya",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2408.11447",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wanshui Gan, Fang Liu, Hongbin Xu, Ningkai Mo, and\nNaoto Yokoya.\nGaussianocc:\nFully self-supervised and\nefficient 3d occupancy estimation with gaussian splatting.\narXiv:2408.11447, 2024. 2"
+      }
+    },
+    {
+      "id": "p1-ref7",
+      "role": "cited",
+      "group": "methods",
+      "label": "Deep residual learning for image recogni",
+      "title": "Deep residual learning for image recognition",
+      "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun",
+      "year": 2016,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit., 2016",
+      "noteZh": "原论文参考文献 [7]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.\nDeep residual learning for image recognition.\nIn Proc.\nIEEE/CVF Conf. Comput. Vis. Pattern Recognit., 2016. 4,"
+      }
+    },
+    {
+      "id": "p1-ref8",
+      "role": "cited",
+      "group": "methods",
+      "label": "Bevdet4d: Exploit temporal cues in multi",
+      "title": "Bevdet4d: Exploit temporal cues in multi-camera 3d object detection",
+      "authors": "Junjie Huang and Guan Huang",
+      "year": 2022,
+      "venue": "arXiv preprint arXiv:2203.17054",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Junjie Huang and Guan Huang. Bevdet4d: Exploit temporal\ncues in multi-camera 3d object detection. arXiv:2203.17054,\n2022. 2, 3, 7"
+      }
+    },
+    {
+      "id": "p1-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Tri-perspective view for vision-based 3d",
+      "title": "Tri-perspective view for vision-based 3d semantic occupancy prediction",
+      "authors": "Yuanhui Huang, Wenzhao Zheng, Yunpeng Zhang, Jie Zhou, and Jiwen Lu",
+      "year": 2023,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuanhui Huang, Wenzhao Zheng, Yunpeng Zhang, Jie Zhou,\nand Jiwen Lu.\nTri-perspective view for vision-based 3d\nsemantic occupancy prediction. In Proc. IEEE/CVF Conf.\nComput. Vis. Pattern Recognit., pages 9223–9232, 2023. 1,\n2, 7"
+      }
+    },
+    {
+      "id": "p1-ref10",
+      "role": "cited",
+      "group": "methods",
+      "label": "Selfocc: Self-supervised vision-based 3d",
+      "title": "Selfocc: Self-supervised vision-based 3d occupancy prediction",
+      "authors": "Yuanhui Huang, Wenzhao Zheng, Borui Zhang, Jie Zhou, and Jiwen Lu",
+      "year": 2024,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yuanhui Huang, Wenzhao Zheng, Borui Zhang, Jie Zhou,\nand Jiwen Lu. Selfocc: Self-supervised vision-based 3d oc-\ncupancy prediction. In Proc. IEEE/CVF Conf. Comput. Vis.\nPattern Recognit., pages 19946–19956, 2024. 2"
+      }
+    },
+    {
+      "id": "p1-ref11",
+      "role": "cited",
+      "group": "tools",
+      "label": "Gausstr: Foundation model-aligned gaussi",
+      "title": "Gausstr: Foundation model-aligned gaussian transformer for self-supervised 3d spatial understanding",
+      "authors": "Haoyi Jiang, Liu Liu, Tianheng Cheng, Xinjie Wang, Tianwei Lin, Zhizhong Su, Wenyu Liu, and Xinggang Wang",
+      "year": 2025,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Haoyi Jiang, Liu Liu, Tianheng Cheng, Xinjie Wang, Tian-\nwei Lin, Zhizhong Su, Wenyu Liu, and Xinggang Wang.\nGausstr: Foundation model-aligned gaussian transformer for\nself-supervised 3d spatial understanding. In Proc. IEEE/CVF\nConf. Comput. Vis. Pattern Recognit., 2025. 2"
+      }
+    },
+    {
+      "id": "p1-ref12",
+      "role": "cited",
+      "group": "tools",
+      "label": "Viewformer: Exploring spatiotemporal mod",
+      "title": "Viewformer: Exploring spatiotemporal modeling for multi-view 3d occupancy perception via view-guided transformers",
+      "authors": "Jinke Li, Xiao He, Chonghua Zhou, Xiaoqiang Cheng, Yang Wen, and Dan Zhang",
+      "year": 2024,
+      "venue": "In Eur. Conf. Comput. Vis., 2024",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jinke Li, Xiao He, Chonghua Zhou, Xiaoqiang Cheng, Yang\nWen, and Dan Zhang. Viewformer: Exploring spatiotem-\nporal modeling for multi-view 3d occupancy perception via\nview-guided transformers. In Eur. Conf. Comput. Vis., 2024."
+      }
+    },
+    {
+      "id": "p1-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Bevstereo: Enhancing depth estimation in",
+      "title": "Bevstereo: Enhancing depth estimation in multi-view 3d object detection with temporal stereo",
+      "authors": "Yinhao Li, Han Bao, Zheng Ge, Jinrong Yang, Jianjian Sun, and Zeming Li",
+      "year": 2023,
+      "venue": "In AAAI",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yinhao Li, Han Bao, Zheng Ge, Jinrong Yang, Jianjian Sun,\nand Zeming Li.\nBevstereo: Enhancing depth estimation\nin multi-view 3d object detection with temporal stereo. In\nAAAI, pages 1486–1494, 2023. 1, 2, 4"
+      }
+    },
+    {
+      "id": "p1-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Bevdepth: Acquisition of reliable depth ",
+      "title": "Bevdepth: Acquisition of reliable depth for multi-view 3d object detection",
+      "authors": "Yinhao Li, Zheng Ge, Guanyi Yu, Jinrong Yang, Zengran Wang, Yukang Shi, Jianjian Sun, and Zeming Li",
+      "year": 2023,
+      "venue": "In AAAI",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yinhao Li, Zheng Ge, Guanyi Yu, Jinrong Yang, Zengran\nWang, Yukang Shi, Jianjian Sun, and Zeming Li. Bevdepth:\nAcquisition of reliable depth for multi-view 3d object detec-\ntion. In AAAI, pages 1477–1485, 2023. 1, 2"
+      }
+    },
+    {
+      "id": "p1-ref15",
+      "role": "cited",
+      "group": "tools",
+      "label": "Voxformer: Sparse voxel transformer for ",
+      "title": "Voxformer: Sparse voxel transformer for camerabased 3d semantic scene completion",
+      "authors": "Yiming Li, Zhiding Yu, Christopher Choy, Chaowei Xiao, Jose M Alvarez, Sanja Fidler, Chen Feng, and Anima Anandkumar",
+      "year": 2023,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yiming Li, Zhiding Yu, Christopher Choy, Chaowei Xiao,\nJose M Alvarez, Sanja Fidler, Chen Feng, and Anima Anand-\nkumar. Voxformer: Sparse voxel transformer for camera-\nbased 3d semantic scene completion. In Proc. IEEE/CVF\nConf. Comput. Vis. Pattern Recognit., pages 9087–9098,\n2023. 2"
+      }
+    },
+    {
+      "id": "p1-ref16",
+      "role": "cited",
+      "group": "tools",
+      "label": "Bevformer: Learning bird’s-eye-view repr",
+      "title": "Bevformer: Learning bird’s-eye-view representation from multi-camera images via spatiotemporal transformers",
+      "authors": "Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chonghao Sima, Tong Lu, Yu Qiao, and Jifeng Dai",
+      "year": 2022,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chong-\nhao Sima, Tong Lu, Yu Qiao, and Jifeng Dai. Bevformer:\nLearning bird’s-eye-view representation from multi-camera\nimages via spatiotemporal transformers. In Eur. Conf. Com-\nput. Vis., pages 1–18, 2022. 1, 2, 7"
+      }
+    },
+    {
+      "id": "p1-ref17",
+      "role": "cited",
+      "group": "methods",
+      "label": "FB-OCC: 3D occupancy prediction based on",
+      "title": "FB-OCC: 3D occupancy prediction based on forward-backward view transformation",
+      "authors": "Zhiqi Li, Zhiding Yu, David Austin, Mingsheng Fang, Shiyi Lan, Jan Kautz, and Jose M Alvarez",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2307.01492",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiqi Li, Zhiding Yu, David Austin, Mingsheng Fang, Shiyi\nLan, Jan Kautz, and Jose M Alvarez. FB-OCC: 3D occu-\npancy prediction based on forward-backward view transfor-\nmation. arXiv:2307.01492, 2023. 1, 7"
+      }
+    },
+    {
+      "id": "p1-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fb-bev: Bev representation from forward-",
+      "title": "Fb-bev: Bev representation from forward-backward view transformations",
+      "authors": "Zhiqi Li, Zhiding Yu, Wenhai Wang, Anima Anandkumar, Tong Lu, and Jose M Alvarez",
+      "year": 2023,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhiqi Li, Zhiding Yu, Wenhai Wang, Anima Anandkumar,\nTong Lu, and Jose M Alvarez. Fb-bev: Bev representation\nfrom forward-backward view transformations. In Int. Conf.\nComput. Vis., pages 6919–6928, 2023. 2"
+      }
+    },
+    {
+      "id": "p1-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Focal loss for dense object detection",
+      "title": "Focal loss for dense object detection",
+      "authors": "Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and Piotr Doll´ar",
+      "year": 2017,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and\nPiotr Doll´ar. Focal loss for dense object detection. In Int.\nConf. Comput. Vis., pages 2980–2988, 2017. 2"
+      }
+    },
+    {
+      "id": "p1-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Fully sparse 3d panoptic occupancy predi",
+      "title": "Fully sparse 3d panoptic occupancy prediction",
+      "authors": "Haisong Liu, Haiguang Wang, Yang Chen, Zetong Yang, Jia Zeng, Li Chen, and Limin Wang",
+      "year": 2024,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Haisong Liu, Haiguang Wang, Yang Chen, Zetong Yang, Jia\nZeng, Li Chen, and Limin Wang. Fully sparse 3d panoptic\noccupancy prediction. In Eur. Conf. Comput. Vis., 2024. 1,\n2, 7"
+      }
+    },
+    {
+      "id": "p1-ref21",
+      "role": "cited",
+      "group": "tools",
+      "label": "Cotr: Compact occupancy transformer for ",
+      "title": "Cotr: Compact occupancy transformer for vision-based 3d occupancy prediction",
+      "authors": "Qihang Ma, Xin Tan, Yanyun Qu, Lizhuang Ma, Zhizhong Zhang, and Yuan Xie",
+      "year": 2024,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Qihang Ma, Xin Tan, Yanyun Qu, Lizhuang Ma, Zhizhong\nZhang, and Yuan Xie.\nCotr: Compact occupancy trans-\nformer for vision-based 3d occupancy prediction. In Proc.\nIEEE/CVF Conf. Comput. Vis. Pattern Recognit., pages\n19936–19945, 2024. 1, 2, 3, 7"
+      }
+    },
+    {
+      "id": "p1-ref22",
+      "role": "cited",
+      "group": "methods",
+      "label": "Inverse perspective mapping simplifies o",
+      "title": "Inverse perspective mapping simplifies optical flow computation and obstacle detection",
+      "authors": "Hanspeter A Mallot, Heinrich H B¨ulthoff, James J Little, and Stefan Bohrer",
+      "year": 1991,
+      "venue": "Biol. Cybern., 64(3):177–185",
+      "noteZh": "原论文参考文献 [22]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Hanspeter A Mallot, Heinrich H B¨ulthoff, James J Little, and\nStefan Bohrer. Inverse perspective mapping simplifies opti-\ncal flow computation and obstacle detection. Biol. Cybern.,\n64(3):177–185, 1991. 2"
+      }
+    },
+    {
+      "id": "p1-ref23",
+      "role": "cited",
+      "group": "methods",
+      "label": "Lift, splat, shoot: Encoding images from",
+      "title": "Lift, splat, shoot: Encoding images from arbitrary camera rigs by implicitly unprojecting to 3d",
+      "authors": "Jonah Philion and Sanja Fidler",
+      "year": 2020,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [23]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jonah Philion and Sanja Fidler. Lift, splat, shoot: Encoding\nimages from arbitrary camera rigs by implicitly unprojecting\nto 3d. In Eur. Conf. Comput. Vis., pages 194–210, 2020. 1, 2"
+      }
+    },
+    {
+      "id": "p1-ref24",
+      "role": "cited",
+      "group": "methods",
+      "label": "Occupancy as set of points",
+      "title": "Occupancy as set of points",
+      "authors": "Yiang Shi, Tianheng Cheng, Qian Zhang, Wenyu Liu, and Xinggang Wang",
+      "year": 2024,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [24]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Yiang Shi, Tianheng Cheng, Qian Zhang, Wenyu Liu, and\nXinggang Wang. Occupancy as set of points. In Eur. Conf.\nComput. Vis., 2024. 7"
+      }
+    },
+    {
+      "id": "p1-ref25",
+      "role": "cited",
+      "group": "data",
+      "label": "Occ3d: A large-scale 3d occupancy predic",
+      "title": "Occ3d: A large-scale 3d occupancy prediction benchmark for autonomous driving",
+      "authors": "Xiaoyu Tian, Tao Jiang, Longfei Yun, Yucheng Mao, Huitong Yang, Yue Wang, Yilun Wang, and Hang Zhao",
+      "year": 2023,
+      "venue": "Adv. Neural Inform. Process. Syst., 36:64318–64330",
+      "noteZh": "原论文参考文献 [25]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Xiaoyu Tian, Tao Jiang, Longfei Yun, Yucheng Mao,\nHuitong Yang, Yue Wang, Yilun Wang, and Hang Zhao.\nOcc3d: A large-scale 3d occupancy prediction benchmark\nfor autonomous driving. Adv. Neural Inform. Process. Syst.,\n36:64318–64330, 2023. 1, 2, 6, 7"
+      }
+    },
+    {
+      "id": "p1-ref26",
+      "role": "cited",
+      "group": "methods",
+      "label": "Occgen: Generative multi-modal 3d occupa",
+      "title": "Occgen: Generative multi-modal 3d occupancy prediction for autonomous driving",
+      "authors": "Guoqing Wang, Zhongdao Wang, Pin Tang, Jilai Zheng, Xiangxuan Ren, Bailan Feng, and Chao Ma",
+      "year": 2024,
+      "venue": "In Eur. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [26]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Guoqing Wang, Zhongdao Wang, Pin Tang, Jilai Zheng, Xi-\nangxuan Ren, Bailan Feng, and Chao Ma. Occgen: Gener-\native multi-modal 3d occupancy prediction for autonomous\ndriving. In Eur. Conf. Comput. Vis., pages 95–112, 2024. 3"
+      }
+    },
+    {
+      "id": "p1-ref27",
+      "role": "cited",
+      "group": "methods",
+      "label": "Moge: Unlocking accurate monocular geome",
+      "title": "Moge: Unlocking accurate monocular geometry estimation for opendomain images with optimal training supervision",
+      "authors": "Ruicheng Wang, Sicheng Xu, Cassie Dai, Jianfeng Xiang, Yu Deng, Xin Tong, and Jiaolong Yang",
+      "year": 2025,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [27]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "Ruicheng Wang, Sicheng Xu, Cassie Dai, Jianfeng Xiang,\nYu Deng, Xin Tong, and Jiaolong Yang.\nMoge:\nUn-\nlocking accurate monocular geometry estimation for open-\ndomain images with optimal training supervision. In Proc.\nIEEE/CVF Conf. Comput. Vis. Pattern Recognit., pages\n5261–5271, 2025. 2, 4"
+      }
+    },
+    {
+      "id": "p1-ref28",
+      "role": "cited",
+      "group": "methods",
+      "label": "Moge-2: Accurate monocular geometry with",
+      "title": "Moge-2: Accurate monocular geometry with metric scale and sharp details",
+      "authors": "Ruicheng Wang, Sicheng Xu, Yue Dong, Yu Deng, Jianfeng Xiang, Zelong Lv, Guangzhong Sun, Xin Tong, and Jiaolong Yang",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2507.02546",
+      "noteZh": "原论文参考文献 [28]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Ruicheng Wang, Sicheng Xu, Yue Dong, Yu Deng, Jianfeng\nXiang, Zelong Lv, Guangzhong Sun, Xin Tong, and Jiaolong\nYang. Moge-2: Accurate monocular geometry with metric\nscale and sharp details. arXiv:2507.02546, 2025. 2, 3, 4, 7"
+      }
+    },
+    {
+      "id": "p1-ref29",
+      "role": "cited",
+      "group": "methods",
+      "label": "Panoocc: Unified occupancy representatio",
+      "title": "Panoocc: Unified occupancy representation for camera-based 3d panoptic segmentation",
+      "authors": "Yuqi Wang, Yuntao Chen, Xingyu Liao, Lue Fan, and Zhaoxiang Zhang",
+      "year": 2024,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [29]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yuqi Wang, Yuntao Chen, Xingyu Liao, Lue Fan, and Zhaox-\niang Zhang. Panoocc: Unified occupancy representation for\ncamera-based 3d panoptic segmentation. In Proc. IEEE/CVF\nConf. Comput. Vis. Pattern Recognit., pages 17158–17168,\n2024. 3"
+      }
+    },
+    {
+      "id": "p1-ref30",
+      "role": "cited",
+      "group": "methods",
+      "label": "Diffusion-based generative models for 3d",
+      "title": "Diffusion-based generative models for 3d occupancy prediction in autonomous driving",
+      "authors": "Yunshen Wang, Yicheng Liu, Tianyuan Yuan, Yucheng Mao, Yingshi Liang, Xiuyu Yang, Honggang Zhang, and Hang Zhao",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.23115",
+      "noteZh": "原论文参考文献 [30]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yunshen Wang, Yicheng Liu, Tianyuan Yuan, Yucheng Mao,\nYingshi Liang, Xiuyu Yang, Honggang Zhang, and Hang\nZhao. Diffusion-based generative models for 3d occupancy\nprediction in autonomous driving. arXiv:2505.23115, 2025."
+      }
+    },
+    {
+      "id": "p1-ref31",
+      "role": "cited",
+      "group": "methods",
+      "label": "A survey on occupancy perception for aut",
+      "title": "A survey on occupancy perception for autonomous driving: The information fusion perspective",
+      "authors": "Huaiyuan Xu, Junliang Chen, Shiyu Meng, Yi Wang, and Lap-Pui Chau",
+      "year": 2025,
+      "venue": "Inf. Fusion, 114:102671",
+      "noteZh": "原论文参考文献 [31]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Huaiyuan Xu, Junliang Chen, Shiyu Meng, Yi Wang, and\nLap-Pui Chau. A survey on occupancy perception for au-\ntonomous driving: The information fusion perspective. Inf.\nFusion, 114:102671, 2025. 1"
+      }
+    },
+    {
+      "id": "p1-ref32",
+      "role": "cited",
+      "group": "methods",
+      "label": "Spatiotemporal decoupling for efficient ",
+      "title": "Spatiotemporal decoupling for efficient vision-based occupancy forecasting",
+      "authors": "Jingyi Xu, Xieyuanli Chen, Junyi Ma, Jiawei Huang, Jintao Xu, Yue Wang, and Ling Pei",
+      "year": 2025,
+      "venue": "In Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit",
+      "noteZh": "原论文参考文献 [32]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Jingyi Xu, Xieyuanli Chen, Junyi Ma, Jiawei Huang, Jin-\ntao Xu, Yue Wang, and Ling Pei.\nSpatiotemporal decou-\npling for efficient vision-based occupancy forecasting.\nIn\nProc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit., pages\n22338–22347, 2025. 3"
+      }
+    },
+    {
+      "id": "p1-ref33",
+      "role": "cited",
+      "group": "methods",
+      "label": "Flashocc: Fast and memory-efficient occu",
+      "title": "Flashocc: Fast and memory-efficient occupancy prediction via channel-to-height plugin",
+      "authors": "Zichen Yu, Changyong Shu, Jiajun Deng, Kangjie Lu, Zongdai Liu, Jiangyong Yu, Dawei Yang, Hui Li, and Yan Chen",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2311.12058",
+      "noteZh": "原论文参考文献 [33]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Zichen Yu, Changyong Shu, Jiajun Deng, Kangjie Lu, Zong-\ndai Liu, Jiangyong Yu, Dawei Yang, Hui Li, and Yan Chen.\nFlashocc: Fast and memory-efficient occupancy prediction\nvia channel-to-height plugin. arXiv:2311.12058, 2023. 2, 3,"
+      }
+    },
+    {
+      "id": "p1-ref34",
+      "role": "cited",
+      "group": "methods",
+      "label": "Occnerf: Selfsupervised multi-camera occ",
+      "title": "Occnerf: Selfsupervised multi-camera occupancy prediction with neural radiance fields",
+      "authors": "Chubin Zhang, Juncheng Yan, Yi Wei, Jiaxin Li, Li Liu, Yansong Tang, Yueqi Duan, and Jiwen Lu",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2312.09243",
+      "noteZh": "原论文参考文献 [34]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Chubin Zhang, Juncheng Yan, Yi Wei, Jiaxin Li, Li Liu,\nYansong Tang, Yueqi Duan, and Jiwen Lu. Occnerf: Self-\nsupervised multi-camera occupancy prediction with neural\nradiance fields. arXiv:2312.09243, 2023. 2"
+      }
+    },
+    {
+      "id": "p1-ref35",
+      "role": "cited",
+      "group": "tools",
+      "label": "Occformer: Dual-path transformer for vis",
+      "title": "Occformer: Dual-path transformer for vision-based 3d semantic occupancy prediction",
+      "authors": "Yunpeng Zhang, Zheng Zhu, and Dalong Du",
+      "year": 2023,
+      "venue": "In Int. Conf. Comput. Vis",
+      "noteZh": "原论文参考文献 [35]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yunpeng Zhang, Zheng Zhu, and Dalong Du. Occformer:\nDual-path transformer for vision-based 3d semantic occu-\npancy prediction. In Int. Conf. Comput. Vis., pages 9433–\n9443, 2023. 2"
+      }
+    },
+    {
+      "id": "p1-ref36",
+      "role": "cited",
+      "group": "methods",
+      "label": "Mixture-of-experts with expert choice ro",
+      "title": "Mixture-of-experts with expert choice routing",
+      "authors": "Yanqi Zhou, Tao Lei, Hanxiao Liu, Nan Du, Yanping Huang, Vincent Zhao, Andrew M Dai, Quoc V Le, James Laudon, et al",
+      "year": 2022,
+      "venue": "Adv. Neural Inform. Process. Syst., 35:7103–7114",
+      "noteZh": "原论文参考文献 [36]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Yanqi Zhou, Tao Lei, Hanxiao Liu, Nan Du, Yanping Huang,\nVincent Zhao, Andrew M Dai, Quoc V Le, James Laudon,\net al. Mixture-of-experts with expert choice routing. Adv.\nNeural Inform. Process. Syst., 35:7103–7114, 2022. 2, 3, 5"
+      }
+    },
+    {
+      "id": "p1-ref37",
+      "role": "cited",
+      "group": "tools",
+      "label": "Deformable detr: Deformable transformers",
+      "title": "Deformable detr: Deformable transformers for end-to-end object detection",
+      "authors": "Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang Wang, and Jifeng Dai",
+      "year": 2021,
+      "venue": "In Int. Conf. Learn. Represent",
+      "noteZh": "原论文参考文献 [37]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang Wang,\nand Jifeng Dai. Deformable detr: Deformable transformers\nfor end-to-end object detection. In Int. Conf. Learn. Repre-\nsent., 2021. 5"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入37/37条。已覆盖全部识别条目；仅表示直接引用，不推断被引论文之间关系。",
+    "totalReferences": 37,
+    "includedReferences": 37
+  },
+  "omissions": [],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

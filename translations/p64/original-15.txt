@@ -1,0 +1,121 @@
+the same responses are scored under ROUGE-L and GPT
+scores at scale in Fig. 12a. The results further reveal how
+the language score fails to reflect underlying key informa-
+tion: when ROUGE-L remains around 0.2, GPT scores
+vary across a large range. DriveLM [59], while surpassing
+other VLMs with large margins under ROUGE-L evalua-
+tion, still lags behind Qwen2-VL72B [67] and GPT-4o [2] in
+GPT evaluation. The observation indicates that the main
+improvement of in-distribution fine-tuning on the current
+small-scale driving dataset largely comes from the answer-
+ing template.
+Accuracy. In terms of accuracy, we also study how accu-
+racy and GPT scores are related. The results are presented
+in Fig 12b. The GPT evaluation highly aligns with accu-
+racy since we prompt the GPT to assign certain scores if the
+answer is correct. The divination is because GPT assigns
+another portion of scores to the coherence of explanation di-
+mensions, capturing nuanced differences between answers.
+GPT Evaluation. A critical question remains: is GPT eval-
+uation currently the optimal approach? The answer is nu-
+anced. GPT-based scoring can effectively capture human
+preferences and emphasize critical elements in driving sce-
+narios, yet this capability is highly contingent on the provi-
+sion of comprehensive driving contextual information. We
+empirically compare how the same response is scored given
+different information, shown in Fig. 13a. When GPT eval-
+uation is prompted solely with GT and model response, the
+resulting scores are highly homogeneous while the inclu-
+sion of specific rubrics, questions, and specific-driving con-
+text yields greater score diversity.
+5. Conclusion
+This work identifies and addresses key challenges in the
+deployment of Vision-Language Models (VLMs) for au-
+tonomous driving, with an emphasis on their visual-
+grounding reliability in complex real-world scenarios. Our
+findings reveal that VLMs frequently generate plausible
+yet unsupported responses when subjected to severe visual
+degradation, casting doubt on their reliability in critical
+decision-making tasks. Furthermore, imbalanced datasets
+and suboptimal evaluation protocols amplify these con-
+cerns, contributing to an overestimation of VLM reliabil-
+ities.
+To mitigate these challenges, we advocate for fu-
+ture efforts to prioritize the development of well-balanced,
+context-aware datasets and advanced evaluation metrics that
+rigorously assess the quality, contextual reasoning, and
+safety of driving decisions.
+Appendix
+A. Benchmark Setup
+15
+A.1. Benchmark Construction . . . . . . . . . . .
+15
+A.2. Corruption Definitions . . . . . . . . . . . .
+15
+A.3. Overall Statistics . . . . . . . . . . . . . . .
+17
+A.4. License . . . . . . . . . . . . . . . . . . . .
+17
+B. Benchmark Study
+17
+B.1. DriveLM-nuScenes . . . . . . . . . . . . . .
+17
+B.2. BDD-X . . . . . . . . . . . . . . . . . . . .
+17
+C. Additional Implementation Details
+17
+C.1. VLM Configurations . . . . . . . . . . . . .
+17
+C.2. VLM Prompts
+. . . . . . . . . . . . . . . .
+18
+C.3. GPT Evaluations . . . . . . . . . . . . . . .
+18
+C.4. Human Evaluations . . . . . . . . . . . . . .
+19
+D. Detailed Experiment Results
+19
+D.1. GPT Scores . . . . . . . . . . . . . . . . . .
+19
+D.2. Accuracy Scores . . . . . . . . . . . . . . .
+19
+D.3. ROUGE-L Scores
+. . . . . . . . . . . . . .
+19
+E. Broader Impact & Limitations
+37
+E.1. Broader Impact . . . . . . . . . . . . . . . .
+37
+E.2. Potential Limitations . . . . . . . . . . . . .
+37
+F. Public Resource Used
+37
+A. Benchmark Setup
+In this section, we elaborate in detail on the procedures and
+protocols used to establish the DriveBench in this work.
+A.1. Benchmark Construction
+We detailed the benchmark construction process in this sec-
+tion. Our DriveBench is primarily inspired by DriveLM
+[59] given its impact and representativeness.
+Given its
+public availability, we subsample 200 keyframes from the
+DriveLM [59] training dataset. These keyframes are se-
+lected to balance the ground truth distribution, which can
+more accurately reflect the model’s performance and pre-
+vent bias in most common cases (e.g., “Going Ahead”).
+Each keyframe has multiple questions related to different
+tasks, spanning perception, prediction, planning, and be-
+havior.
+For each task, we follow the question type de-
+sign in DriveLM [59], including multiple-choice questions
+(MCQs) and visual question answering (VQAs), as shown
+in Tab. 6. When evaluating corruption awareness, we add
+information about corruption context to the question and
+modify the answer accordingly if necessary. We generate
+the corruption-related question-answering pairs by prompt-
+ing GPT4 based on original QA pairs, which we refer to the
+robustness dataset as shown in Tab. 7.
+A.2. Corruption Definitions
+In this section, we detailed our settings for generating im-
+age corruption. DriveBench encompasses five distinctive
+15

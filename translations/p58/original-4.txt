@@ -1,0 +1,91 @@
+tion through image captioning (Section 4.4). Furthermore,                                           (a)  (b)
+MagicDrive-V2 employs progressive training from images
+                                                             Pool1D + Conv2D                Pool1D
+to high-resolution short videos, then to long videos, enhanc-
+                                                          1×1×4 downsampling          4× downsampling
+ing diffusion model convergence.  Using variable-length,
+multi-resolution videos in training also enables image and                                                                                            Temporal Transformer
+video generation at diverse resolutions and frame extrapo-            Conv2D
+lation beyond training settings (Section 4.5).                     8×8×1 downsampling        MLP for single box
+4.2. Architecture for High-Resolution Long Video
+
+Training high-resolution, long-video diffusion models is
+computationally intensive, requiring significant GPU mem-                         Input: T = 8n or T = 8n+1
+ory. DiT and 3D VAE are key to scaling these models. As      Figure 4. Spatial-Temporal Encoder for Maps (a) and Boxes
+noted by Peebles and Xie [29], DiT’s lower Gflops correlate       (b).  Our spatial encoding module follows [12], and temporal
+                                                               encoding integrates the downsampling strategy used in our 3Dwith better FID, making it more efficient than UNet [12].
+                                             VAE [43], resulting in temporally aligned embedding between the
+For memory, 3D VAE [43] compresses temporal informa-
+                                                                       control signals and video latents.
+tion by 4×, achieving a 256× compression ratio2, reduc-
+ing sequence length and memory use, especially for trans-
+                                                                   for control. However, our experiments reveal that this op-
+formers [8].  Architectural unification [35] enables DiT
+                                                                 eration results in trailing issues (as ”Box Reduce” in Fig-
+to leverage advanced parallelization,  e.g., sequence par-
+                                                             ure 10), which we hypothesize are caused by the repeat op-
+allelism [47], overcoming single GPU memory limits for
+                                                                     eration. Therefore, we design a downsampling method that
+higher resolution and longer videos.
+                                                                 aligns the dimensions while preserving the distinctiveness
+  As depicted in Figure 3, MagicDrive-V2 utilizes STDiT-
+                                                              of temporal information, thereby enabling precise control
+3 blocks as per Zheng et al. [47].  The architecture de-
+                                                              of geometric information for each frame.
+sign incorporates two significant modifications.  First, we
+                                                    Our spatial-temporal encoding modules are illustrated in
+propose a Multi-View DiT (MVDiT) block, integrating a
+                                                            Figure 4. This involves re-aligning the maps (Mt), boxes
+cross-view attention layer [12] to facilitate multi-view gen-
+                                                              (Bt), and trajectory (Tr0t) within the scene descriptor (St).eration, as shown on the left of Figure 3. Second, to handle
+                                                     Maps, represented as grid data, are straightforward to man-
+multiple geometric controls, MagicDrive-V2 utilizes cross-
+                                                               age. By extending ControlNet’s [44] design, we utilize tem-
+attention [31] for processing text, boxes, camera views, and
+                                                               poral downsampling modules with new trainable parame-
+trajectories, while incorporating an additive branch [44] for
+                                                                        ters in 3D VAE to align features between control and base
+maps to inject road structure controls.
+                                                                blocks, as depicted in Figure 4(a).
+4.3. Spatial-Temporal Control on 3D VAE                 For 3D boxes, padding is applied to invisible boxes to
+                                                           maintain consistent box sequence length across views and
+A major challenge with 3D VAE adoption is geometric con-
+                                                             frames, illustrated in Figure 3 right. We employ a downsam-
+trol. As in Figure 2, geometric control manages per-frame
+                                                               pling module with a temporal transformer and RoPE [33] to
+content spatially.  Previously with 2D VAE, the temporal
+                                                              capture temporal correlation, creating spatial-temporal em-
+axis persists in geometric descriptors {St}, t ∈{1, ..., T},                                                          beddings aligned with video latents, as in Figure 4(b). The
+video latent and the decoded video. This temporally align-
+                                                                spatial-temporal encoder for boxes can also be adapted for
+ing feature enables video geometric control with spatial
+                                                       ego trajectory (Tr0t), by replacing the MLP for boxes with
+control methods similar to that on images [28]. However,
+                                                       an MLP for camera poses [12].
+3D VAE yields T/f latents (where f is the temporal com-
+                                                                All the downsampling ratios are aligned with the adopted
+pression ratio), misaligning control signals with latents and
+                                           3D VAE [43], i.e., with 8n or 8n + 1 as inputs, and 2n or
+rendering previous control techniques [12, 40] ineffective.
+                                               2n + 1 as outputs, respectively.  Section 5.3 holds more
+   Besides, the issue of temporal misalignment does not ex-
+                                                                ablation studies on different downsampling methods.
+ist in ambiguous control conditions (e.g., text), as these con-
+ditions are typically employed to describe the entire video.     4.4. Enrich Text Control by Image Caption
+Specifically, the temporal dimension of such conditions is
+                                                       Although geometric descriptors offer precise control over
+1, and they are repeated for T/f times to control the en-
+                                                                objects and maps, textual descriptions in autonomous driv-
+tire video. Consequently, a naive approach to handle such
+                                                             ing datasets (e.g., nuScenes) are often restricted to basic
+dimension misalignment would be to follow the method of
+                                                         weather (sunny/rain) and time (day/night), lacking richer
+text control, where the temporal dimension is first reduced
+                                                          scene context such as road types (e.g., highway/urban) or
+to 1 through a temporal encoder and then repeated to T/f
+                                                       background elements (e.g., buildings, trees). To enhance
+  2We ignore latent dimension discrepancies.                            textual control, we regenerated video captions using a Mul-
+
+
+
+                                                     28138

@@ -1,0 +1,73 @@
+Sensor information
+3D sensors
+Type of 3D sensors
+E.g. Velodyne, …
+(Add lines where
+needed)
+How
+many
+sensors?
+File format?
+More info
+Point clouds in local or
+world reference system?
+In case of local
+reference
+system, ego
+poses available?
+Number of frames
+per sequence +
+Sampling rate?
+Typical file size /
+point quantity per
+frame?
+Comments
+One single point cloud
+composed of multiple
+Ouster Lidar point
+clouds
+3-6
+PCD
+Word reference
+TBD
+40 - 41 frames per
+sequence (20
+s/seq): sampling
+rate 2 hz
+TBD
+TBD
+Type of task
+3D labeling
+Type of labeling
+Comments
+3D cuboids
+3D bounding box on point cloud data
+3D segmentation
+3D polylines
+3D polygons
+3D keypoints
+Labeling rules
+General labeling rules
+Rule
+Answer
+Default assumption going
+forward without explicit
+answer from customer
+Comments
+Maximum distance to label objects?
+Everything
+Everything
+See ability to set a visual radius for taskers here
+Other zones that do not require labeling?
+Label everything
+Label everything
+including e.g. car parks
+What to do with unclear objects/areas?
+Do not label
+Do not label
+What to do with reflections?
+Do not label
+Do not label
+How to cope with groups of individual
+Label each individual
+Label each individual

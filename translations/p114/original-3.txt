@@ -1,0 +1,73 @@
+(a) Electric vehicle (EV).
+(b) Urban vehicle with a OS1-128 beams LiDAR.
+(c) Roadside Unit (RSU).
+Figure 2. Vehicles used for data collection. (a) is a small electric vehicle outfitted with an OS1-128 beams LiDAR system. The LiDAR
+is mounted at a 15° angle relative to the vehicle’s body and stands at a height of 1.63 meters. (b) is an urban vehicle equipped with an
+OS1-128 beam LiDAR system located at a height of 1.9 meters. (c) is the RSU which consists of two LiDARs: an OS1-64 beam (TOP)
+and an OSDome-128 (DOME) LiDAR mounted on a pole at the intersection at a height of 2.5 meters.
+works.
+The three synthetic datasets made with CARLA
+[10] and the real-world dataset V2V4Real [43] do not have
+VRUs.
+DAIR-V2X-C [45] and its extension V2X-Seq
+(SPD) [46] provide annotations for 4 VRU classes (pedes-
+trian, bicyclist, tricyclist, and motorcyclist). However, the
+absence of details on class distribution in their publications
+make it hard to judge their VRU coverage. Additionally,
+restricted access to these datasets outside China limits their
+usability. TUMTrafV2X [48] annotates 3 VRU classes in-
+cluding pedestrian, bicycle, and motorcycle, which together
+account for only 24.6% of the total annotations. Such un-
+derrepresentation causes VRU detection to be overlooked in
+several collaborative perception studies [22, 36, 41, 42].
+Real World Vehicle-to-Everything Datasets. The recent
+V2X-Real [38] has a large number pedestrian annotations,
+which is higher than annotations of the class car, and 3 other
+VRU classes (scooter, motorcycle, and bicycle). A draw-
+back of this dataset for VRU detection evaluation is that its
+benchmark only accounts for pedestrians. Our dataset con-
+tains the highest number of VRU classes, including pedes-
+trian, bicycle, portable personal mobility, and motorcycle.
+More importantly, these classes account for 50.3% of our
+dataset’s total bounding boxes. Instead of selecting certain
+VRU classes for benchmarking, we group 4 VRU classes
+into 2 detection classes as in Section 3.4 to provide a better
+understanding of how different collaboration methods per-
+form in detecting VRUs. We provide a detailed comparison
+of our dataset, Mixed Signals, with prior works in Table 1.
+3. Mixed Signals Dataset
+In this section, we describe the data collection process
+of the Mixed Signals dataset.
+We provide a devkit and
+our full dataset for download on our website: https:
+//mixedsignalsdataset.cs.cornell.edu/.
+3.1. Hardware
+The data collection was carried out using three vehicles and
+a roadside unit.
+Figure 3. Geographical location of the roadside unit.
+Vehicles. The three vehicles included two small electric
+vehicles (EVs) and one urban vehicle, each equipped with
+OS1 128-beam LiDARs, as shown in Figure 2. The LiDAR
+on the urban vehicle is located horizontally with respect to
+the ground, while for the EV, the LiDAR is tilted down-
+wards 15 degrees. We transformed both EVs’ point clouds
+to have a horizontal reference frame as shown in Figure 2a.
+Although all the vehicles are equipped with the same type
+of LiDAR sensor, their configurations differ in terms of sen-
+sor position and orientation. This variation introduces addi-
+tional complexity, creating a domain gap between the data
+collected from different vehicles.
+Roadside Unit. The roadside unit is equipped with two
+different LiDAR sensors: an OS-Dome 128-beam for long-
+range detection and an OS1 64-beam LiDAR for detecting
+nearby objects. It was located at a fixed geographical posi-
+tion, 2.5 meters above the ground. The intersection where
+the roadside unit was installed experiences moderate vehic-
+ular traffic and features pedestrian crosswalks along with a
+bike lane that crosses the intersection. This setup allows us
+to capture diverse agents during data collection. The place-
+ment of the roadside unit is illustrated in Figure 3.
+3.2. Data Acquisition
+The data collection took place at the intersection between
+Abercrombie Street and Myrtle Street in Sydney, Austria,
+3

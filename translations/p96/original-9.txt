@@ -1,0 +1,58 @@
+Acknowledgments                                                 [9] Qingwen Zhang,  Ajinkya Khoche,  Yi Yang,  Li  Ling,
+                                                                            Sharif Mansouri Sina, Olov Andersson, and Patric Jensfelt.
+We acknowledge the support of the Swedish Knowledge                                                          HiMo: High-Speed Objects Motion Compensation in Point
+Foundation via the industrial doctoral school RELIANT,                                                                     Cloud. arXiv preprint arXiv:2503.00803, 2025. 3
+grant nr: 20220130.                                                                     [10] Wenhan Luo, Junliang Xing, Anton Milan, Xiaoqin Zhang,
+                                                           Wei Liu, and Tae-Kyun Kim.  Multiple object tracking: A
+References                                                                                      literature review.  Artificial intelligence, 293:103448, 2021.
+                                                              3 [1] Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we
+     ready for Autonomous Driving? The KITTI Vision Bench-      [11] X. Rong Li and V.P. Jilkov. Survey of maneuvering target
+    mark Suite. In Conference on Computer Vision and Pattern            tracking. Part I. Dynamic models.  IEEE Transactions on
+     Recognition (CVPR), 2012. 1                                     Aerospace and Electronic Systems, 39(4):1333–1364, 2003.
+                                                              3 [2] Holger Caesar, Varun Bankiti, Alex H. Lang, Sourabh Vora,
+     Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-      [12] Robin Schubert, Eric Richter, and Gerd Wanielik. Compar-
+     ancarlo Baldan, and Oscar Beijbom.  nuScenes: A Multi-           ison and evaluation of advanced motion models for vehicle
+    modal Dataset for Autonomous Driving. In 2020 IEEE/CVF            tracking. In 2008 11th International Conference on Informa-
+     Conference on Computer Vision and Pattern Recognition            tion Fusion, pages 1–6, 2008. 3
+     (CVPR), pages 11618–11628,  Seattle, WA, USA, 2020.      [13] Daniel Svensson.  Derivation of the discrete-time constant
+     IEEE.                                                                  turn rate and acceleration motion model.  In 2019 Sensor
+ [3] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aur´elien         Data Fusion: Trends, Solutions, Applications (SDF), pages
+     Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,           1–5, 2019. 3, 4
+     Yuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han,      [14] Chieh Chen and Masayoshi Tomizuka. Modeling and control
+     Jiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Et-           of articulated vehicles. UC Berkeley: California Partners for
+      tinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang,          Advanced Transportation Technology, 1997. 3
+     Jonathon Shlens, Zhifeng Chen, and Dragomir Anguelov.      [15] El-Ghazali Talbi. Metaheuristics: from design to implemen-
+      Scalability in Perception for Autonomous Driving: Waymo             tation. John Wiley & Sons, 2009. 3
+    Open Dataset. In 2020 IEEE/CVF Conference on Computer      [16] Robert Hooke and Terry A Jeeves. “Direct Search” Solution
+     Vision and Pattern Recognition (CVPR), pages 2443–2451,           of Numerical and Statistical Problems. Journal of the ACM
+     2020. ISSN: 2575-7075.                                       (JACM), 8(2):212–229, 1961. 3, 6
+ [4] Benjamin Wilson, William Qi, Tanmay Agarwal, John Lam-      [17] Lawrence Davis. Handbook of Genetic Algorithms. Thom-
+      bert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Rat-          son Publishing Group, 1991. 3
+     nesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes,      [18] Russell Eberhart and James Kennedy. A new optimizer us-
+    Deva Ramanan, Peter Carr, and James Hays.  Argoverse           ing particle swarm theory.  In MHS’95. Proceedings of the
+      2:  Next Generation Datasets for Self-Driving Perception             sixth international symposium on micro machine and human
+     and Forecasting.  In Proceedings of the Neural Informa-            science, pages 39–43. IEEE, 1995. 3
+      tion Processing Systems Track on Datasets and Benchmarks      [19] Sina  Sharif Mansouri,  Christoforos  Kanellakis, George
+     (NeurIPS Datasets and Benchmarks 2021), 2021. 1                   Georgoulas, Dariusz Kominiak, Thomas Gustafsson, and
+ [5] Mina Alibeigi, William Ljungbergh, Adam Tonderski, Georg          George Nikolakopoulos. 2D visual area coverage and path
+     Hess, Adam Lilja, Carl Lindstr¨om, Daria Motorniuk, Jun-           planning coupled with camera footprints. Control Engineer-
+     sheng Fu, Jenny Widahl, and Christoffer Petersson. Zenseact           ing Practice, 75:1–16, 2018. 3
+    Open Dataset: A large-scale and diverse multimodal dataset      [20] Clinical and Laboratory Standards Institute. Protocols for de-
+      for autonomous driving.  In 2023 IEEE/CVF International           termination of limits of detection and limits of quantitation;
+     Conference on Computer Vision (ICCV), pages 20121–          approved guideline. EP17-A, 2004. 6
+     20131, Paris, France, 2023. IEEE.                               [21]  J. Blank and K. Deb. pymoo: Multi-Objective Optimization
+ [6] Felix Fent, Fabian Kuttenreich, Florian Ruch, Farija Rizwin,            in Python. IEEE Access, 8:89497–89509, 2020. Available
+     Stefan Juergens, Lorenz Lechermann, Christian Nissler, An-          from https://pymoo.org/. 6
+     drea Perl, Ulrich Voll, Min Yan, and Markus Lienkamp.      [22] Yukang Chen, Jianhui Liu, Xiangyu Zhang, Xiaojuan Qi, and
+   MAN TruckScenes: A multimodal dataset for autonomous            Jiaya Jia. VoxelNeXt: Fully Sparse VoxelNet for 3D Object
+     trucking in diverse conditions. Advances in Neural Informa-           Detection and Tracking.  In Proceedings of the IEEE/CVF
+      tion Processing Systems, 37:62062–62082, 2024. 1                   conference on Computer Vision and Pattern Recognition,
+ [7] Robotics,     Perception    and    Learning   @KTH.          pages 21674–21683, 2023. 7
+    HiMo:      High-Speed   Objects   Motion   Compen-      [23] Argoverse    2.         Argoverse   2   User   Guide:
+      sation   in  Point  Cloud,   2024.       Available  from        3D   Object   Detection   Task    -   Metrics,    2021.
+     https://www.youtube.com/watch?v=6eXc6zoQk-4. 1                  Available      from       https://argoverse.github.io/user-
+ [8] Ajinkya Khoche, Aron Asefaw, Alejandro Gonz´alez, Bog-           guide/tasks/3d object detection#metrics.html. 7
+     dan Timus, Sina Sharif Mansouri, and Patric Jensfelt. Ad-      [24] Lue Fan, Yuxue Yang, Feng Wang, Naiyan Wang, and
+     dressing Data Annotation Challenges in Multiple Sensors: A          Zhaoxiang Zhang. Super Sparse 3D Object Detection. IEEE
+     Solution for Scania Collected Datasets.  In 2024 European           Transactions on Pattern Analysis and Machine Intelligence,
+     Control Conference (ECC), pages 1032–1038, 2024. 3               45(10):12490–12505, 2023. 7

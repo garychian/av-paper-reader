@@ -1,0 +1,55 @@
+                      Published as a conference paper at ICLR 2026
+
+
+          AUTODRIVE-R²:  INCENTIVIZING REASONING AND
+           SELF-REFLECTION CAPACITY FOR VLA MODEL IN
+         AUTONOMOUS DRIVING
+
+
+                     Zhenlong Yuan1∗†, Chengxuan Qian1∗, Jing Tang1, Rui Chen1, Zijian Song2,
+                      Lei Sun1‡, Xiangxiang Chu1, Yujun Cai3, Dapeng Zhang4§, Shuo Li5
+
+                              1 AMAP, Alibaba Group, 2 Sun Yat-sen University, 3 University of Queensland,
+                              4 Lanzhou University, 5 Case Western Reserve University
+
+                                     contribution ‡ Project Lead  § Corresponding Author
+2026                 ∗Equal
+Apr                                   ABSTRACT                             Vision–Language–Action (VLA) models in autonomous driving systems have re-
+17                          centlytion withdemonstrateddecision-makingtransformativecapabilities.potentialHowever,by integratingthe interpretabilitymultimodalandpercep-coher-
+                             ence of the decision process and the plausibility of action sequences remain largely
+                               underexplored. To address these issues, we propose AutoDrive-R², a novel VLA
+                            framework that enhances both reasoning and self-reflection capabilities of au-
+                           tonomous driving systems through chain-of-thought (CoT) processing and rein-
+                              forcement learning (RL). Specifically, we first propose an innovative CoT dataset
+                         named nuScenesR²-6K for supervised fine-tuning, which effectively builds cogni-[cs.RO]                                     tive bridges between input information and output trajectories through a four-step
+                                  logical chain with self-reflection for validation. Moreover, to maximize both rea-
+                              soning and self-reflection during the RL stage, we further employ the Group Rela-
+                                     tive Policy Optimization algorithm within a physics-grounded reward framework
+                                    that incorporates spatial alignment, vehicle dynamic, and temporal smoothness
+                                      criteria to ensure reliable and realistic trajectory planning. Extensive evaluation
+                                    results across both nuScenes and Waymo datasets demonstrates the state-of-the-
+                                      art performance and robust generalization capacity of our method.
+arXiv:2509.01944v3
+
+
+
+                                                                                                                                              Predicted future movement for the next 3 seconds.
+                                                                                                            QWEN2.5-VL           AutoDrive-R²
+
+                                     Question:                         Qwen2.5-VL                        [3.03, 0.01], [6.45, 0.05]                    Performance on Nuscenes
+                                  You are an                                                                                               [2.34, 0.01], [4.78, 0.02], [7.22, 0.03],           Qwen2.5-VL                   1.45
+                                   autonomous                    EMMA+                     [9.66, 0.04], [12.1, 0.05], [14.54, 0.06]
+                                          driving agent.                                                             <think> 1. Observation: There are several cars on       EMMA+          0.29                                   Your task is to                       AutoDrive-R²      the road and a pedestrian crossing ahead. Given that
+                                  do your best to                                        the traffic light is red, the vehicle in front is moving forward, and the pedestrian    AutoDrive-R1      0.19
+                                       predict future                                                   is currently walking across the crosswalk, the vehicle must stop to ensure safety.
+                                     waypoints for     Information:                     2. Calculation: Apply the kinematic equations to predict the future positions of      Zero-shot Performance on Waymo
+                                   the vehicle over    (t-0.5s):[-2.2, 0.02],          the vehicle. Since the vehicle is must stop, no need for calculation.              Qwen2.5-VL                       2.13                                   the next 6         Acceleration:                    3. Logical Deductions: Although there is a pedestrian crossing, the vehicle must
+                                                                                                 due to the                                                                                                                       red light,                                                                                                                                       regardless                                                                                                                                             of the                                                                                                                                                              pedestrian's                                                                                                                                      movement.                                       timesteps,                                                   given  X                                                                  -0.19, Y                                                                     -0.3                                                                 m/s^2,        halt
+                                                                                                                       4. Reflection:                                                                                                             Ensure                                                                                                                                               that                                                                                                                                        the predicted                                                                                                                                                              trajectory                                                                                                                                                                                                  is collision-free                                                                                                                                                    and adheres to    Drive-VLM              0.42                                   the vehicle's                                                              Velocity:                                                              4.35                                                                    m/s,
+                                        intent                                            inferred                                                                                                                                                                             AutoDrive-R1      0.20
+                                 from the                                                images.                                                       Steering.......    angle: 0.33          the<answer>lane marking[0.0, 0.0],[0.0,and the road0.0],[0.0,rules. 0.0],[0.0,</think> 0.0],[0.0, 0.0],[0.0, 0.0]</answer>
+
+                       †Work done during the internship at AMAP, Alibaba Group.
+
+
+                                                           1

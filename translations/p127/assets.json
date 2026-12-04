@@ -1,0 +1,210 @@
+{
+  "source": "data/local-documents/p127/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        305,
+        193,
+        542,
+        316
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 2,
+      "rect": [
+        75,
+        68,
+        270,
+        164
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        73,
+        67,
+        525,
+        282
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        60,
+        127,
+        516,
+        223
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 8,
+      "rect": [
+        327,
+        67,
+        520,
+        298
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        58,
+        92,
+        537,
+        182
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        113,
+        212,
+        483,
+        341
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        100,
+        77,
+        495,
+        122
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        58,
+        268,
+        285,
+        416
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 7,
+      "rect": [
+        305,
+        279,
+        543,
+        368
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        54,
+        107,
+        292,
+        189
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        54,
+        194,
+        292,
+        248
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        329,
+        217,
+        520,
+        235
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        54,
+        406,
+        294,
+        426
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        306,
+        394,
+        552,
+        413
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        340,
+        492,
+        511,
+        508
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        54,
+        169,
+        294,
+        182
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 5,
+      "rect": [
+        64,
+        470,
+        283,
+        501
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 5,
+      "rect": [
+        306,
+        119,
+        550,
+        156
+      ]
+    }
+  ],
+  "notes": [
+    "Body1–8plusImpactStatement9;References9–10andAppendix11–15excluded.",
+    "All8equationsunumberedoriginals;localnumberingforassets.",
+    "IntroILnocorrectioncontradicts4.1currentstepcorrection;retainexplicitdetail.",
+    "NRcollision3.02to2.43 relative19.54%,notstrictlyover20%;reactive2.36to1.68=28.81%.",
+    "Criticlosslinebrackets/minusscopeambiguous;reproduceoriginal,noformulaalteration.",
+    "Maximumcorrectionlengthfallbacknotfullyspecified;notguaranteedzerorisk.",
+    "Equation1isinlineJobjective;cropretainscompleteEnglishdefinitionparagraph toavoidclippingoverlappinglineglyphs."
+  ]
+}

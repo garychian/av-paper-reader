@@ -12,6 +12,7 @@ for (const item of ['server.js', 'package.json', 'node_modules', '.next']) {
 }
 await cp(join(root, '.next', 'static'), join(output, '.next', 'static'), { recursive: true });
 await cp(join(root, 'public'), join(output, 'public'), { recursive: true });
+await cp(join(root, 'data', 'citation-maps'), join(output, 'data', 'citation-maps'), { recursive: true });
 for (const asset of ['sql.js/dist/sql-wasm.wasm', 'pdfjs-dist/build/pdf.worker.min.mjs']) {
   const target = join(output, 'node_modules', asset);
   await mkdir(join(target, '..'), { recursive: true });

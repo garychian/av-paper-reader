@@ -1,0 +1,294 @@
+{
+  "method": "逐栏保留PDF原生文本顺序；定位参考文献/附录边界；编号/作者年制分段；全部题名证据核对，缩写作者及引号题名专项检查。覆盖状态保守标为partial，未虚称全量人工核验。",
+  "papers": [
+    {
+      "paperId": "p123",
+      "referenceStartPage": 11,
+      "detectedEntries": 27,
+      "included": 27,
+      "omissions": []
+    },
+    {
+      "paperId": "p122",
+      "referenceStartPage": 11,
+      "detectedEntries": 28,
+      "included": 27,
+      "omissions": [
+        {
+          "entry": 5,
+          "reason": "year not stated unambiguously",
+          "reference": "Xiangbo Gao, Runsheng Xu, Jiachen Li, Ziran Wang, Zhiwen Fan, and Zhengzhong Tu. Stamp: Scal-\nable task-and model-agnostic collaborative perception. In The Thirteenth International Conference on\nLearning Representations.",
+          "pages": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "paperId": "p120",
+      "referenceStartPage": 12,
+      "detectedEntries": 47,
+      "included": 47,
+      "omissions": []
+    },
+    {
+      "paperId": "p127",
+      "referenceStartPage": 9,
+      "detectedEntries": 38,
+      "included": 38,
+      "omissions": []
+    },
+    {
+      "paperId": "p136",
+      "referenceStartPage": 8,
+      "detectedEntries": 42,
+      "included": 42,
+      "omissions": []
+    },
+    {
+      "paperId": "p134",
+      "referenceStartPage": 8,
+      "detectedEntries": 33,
+      "included": 33,
+      "omissions": []
+    },
+    {
+      "paperId": "p132",
+      "referenceStartPage": 8,
+      "detectedEntries": 55,
+      "included": 55,
+      "omissions": []
+    },
+    {
+      "paperId": "p94",
+      "referenceStartPage": 9,
+      "detectedEntries": 34,
+      "included": 32,
+      "omissions": [
+        {
+          "entry": 17,
+          "reason": "原条目只有访问日期及URL路径，不能核定出版年份",
+          "reference": "[17] USDoT NHTSA.\nODI Resume).\nhttps://\nstatic.nhtsa.gov/odi/inv/2024/INOA-\nPE24016-12382.pdf. [Online; accessed 18-July-\n2025]. 2",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "entry": 18,
+          "reason": "原条目只有访问日期及URL路径，不能核定出版年份",
+          "reference": "[18] NSC.\nMotor Vehicle Safety Issues - Work Zones.\nhttps://static.nhtsa.gov/odi/inv/\n2024/INOA-PE24016-12382.pdf. [Online; ac-\ncessed 18-July-2025]. 2",
+          "pages": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "paperId": "p97",
+      "referenceStartPage": 9,
+      "detectedEntries": 40,
+      "included": 39,
+      "omissions": [
+        {
+          "entry": 1,
+          "reason": "year not stated unambiguously",
+          "reference": "[1] The wrong annotations of bdd-oia dataset.\nhttps:\n/ / github . com / Twizwei / bddoia _ project /\nissues/10. 3",
+          "pages": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "paperId": "p91",
+      "referenceStartPage": 9,
+      "detectedEntries": 43,
+      "included": 43,
+      "omissions": []
+    },
+    {
+      "paperId": "p93",
+      "referenceStartPage": 9,
+      "detectedEntries": 65,
+      "included": 65,
+      "omissions": []
+    },
+    {
+      "paperId": "p96",
+      "referenceStartPage": 9,
+      "detectedEntries": 24,
+      "included": 24,
+      "omissions": []
+    },
+    {
+      "paperId": "p92",
+      "referenceStartPage": 9,
+      "detectedEntries": 45,
+      "included": 45,
+      "omissions": []
+    },
+    {
+      "paperId": "p151",
+      "referenceStartPage": 8,
+      "detectedEntries": 27,
+      "included": 27,
+      "omissions": []
+    },
+    {
+      "paperId": "p152",
+      "referenceStartPage": 7,
+      "detectedEntries": 55,
+      "included": 55,
+      "omissions": []
+    },
+    {
+      "paperId": "p150",
+      "referenceStartPage": 7,
+      "detectedEntries": 44,
+      "included": 44,
+      "omissions": []
+    },
+    {
+      "paperId": "p153",
+      "referenceStartPage": 8,
+      "detectedEntries": 29,
+      "included": 29,
+      "omissions": []
+    },
+    {
+      "paperId": "p57",
+      "referenceStartPage": 9,
+      "detectedEntries": 53,
+      "included": 53,
+      "omissions": []
+    },
+    {
+      "paperId": "p53",
+      "referenceStartPage": 9,
+      "detectedEntries": 88,
+      "included": 88,
+      "omissions": []
+    },
+    {
+      "paperId": "p50",
+      "referenceStartPage": 9,
+      "detectedEntries": 66,
+      "included": 66,
+      "omissions": []
+    },
+    {
+      "paperId": "p52",
+      "referenceStartPage": 9,
+      "detectedEntries": 49,
+      "included": 49,
+      "omissions": []
+    },
+    {
+      "paperId": "p114",
+      "referenceStartPage": 9,
+      "detectedEntries": 48,
+      "included": 48,
+      "omissions": []
+    },
+    {
+      "paperId": "p58",
+      "referenceStartPage": 9,
+      "detectedEntries": 49,
+      "included": 49,
+      "omissions": []
+    },
+    {
+      "paperId": "p49",
+      "referenceStartPage": 9,
+      "detectedEntries": 60,
+      "included": 60,
+      "omissions": []
+    },
+    {
+      "paperId": "p47",
+      "referenceStartPage": 15,
+      "detectedEntries": 76,
+      "included": 76,
+      "omissions": []
+    },
+    {
+      "paperId": "p48",
+      "referenceStartPage": 9,
+      "detectedEntries": 84,
+      "included": 84,
+      "omissions": []
+    },
+    {
+      "paperId": "p55",
+      "referenceStartPage": 15,
+      "detectedEntries": 81,
+      "included": 81,
+      "omissions": []
+    },
+    {
+      "paperId": "p62",
+      "referenceStartPage": 9,
+      "detectedEntries": 47,
+      "included": 46,
+      "omissions": [
+        {
+          "entry": 43,
+          "reason": "no publication boundary",
+          "reference": "[43] CARLA leaderboard. https://leaderboard.carla.org/leaderboard/.",
+          "pages": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "paperId": "p64",
+      "referenceStartPage": 38,
+      "detectedEntries": 78,
+      "included": 78,
+      "omissions": []
+    }
+  ],
+  "manualCorrections": [
+    "p120-ref-5",
+    "p94-ref-25",
+    "p91-ref-25",
+    "p96-ref-11",
+    "p96-ref-20",
+    "p96-ref-21",
+    "p96-ref-23",
+    "p53-ref-14",
+    "p53-ref-43",
+    "p53-ref-61",
+    "p53-ref-62",
+    "p53-ref-68",
+    "p50-ref-1",
+    "p114-ref-3",
+    "p114-ref-21",
+    "p48-ref-4",
+    "p48-ref-51",
+    "p92-ref-29",
+    "p53-ref-78",
+    "p57-ref-14",
+    "p96-ref-16"
+  ],
+  "finalCounts": {
+    "papers": 29,
+    "includedReferences": 1450,
+    "omittedReferences": 5
+  },
+  "reviewNotes": [
+    "PDF原文参考文献/附录分界已修正，未纳入正文。",
+    "IEEE引号题名与姓名缩写专项复核；p53-ref-57已修为Attention is all you need。",
+    "p132 Issue Finder属于附录而非参考，已去除。",
+    "p96 Direct Search补全引号外题名，Argoverse 2 User Guide数字已按原PDF补全。",
+    "无明确出版年条目保留在omissions，不用访问年份代替出版年份。",
+    "venue只有数字/访问说明的条目统一标记原参考文献未注明。",
+    "分组依据原题名主题，不声称具体引文作用；仅中心到被引作品直接边。"
+  ],
+  "evidenceAudit": {
+    "citations": 1450,
+    "titleAndYearErrors": [],
+    "method": "PDF native/column text at bottom margins38/45/65 as alternatives, retaining true lower reference lines while excluding centered footer numbers for cross-page titles; source entry title and year checked."
+  }
+}

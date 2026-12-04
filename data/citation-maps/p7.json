@@ -1,0 +1,416 @@
+{
+  "paperId": "p7",
+  "title": "Efficient Equivariant Transformer for Self-Driving Agent Modeling",
+  "titleZh": "面向自动驾驶智能体建模的高效等变 Transformer（DriveGATr）",
+  "groups": [
+    {
+      "id": "methods",
+      "label": "相关研究与方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "foundation",
+      "label": "语言与视觉基础模型",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "data",
+      "label": "数据与评测基准",
+      "colorHint": "rose"
+    },
+    {
+      "id": "tools",
+      "label": "通用模型与训练工具",
+      "colorHint": "gray"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p7",
+      "role": "center",
+      "label": "Efficient Equivariant Transformer for Self-Driving Agent Modeling",
+      "title": "Efficient Equivariant Transformer for Self-Driving Agent Modeling",
+      "authors": "Scott Xu, Dian Chen, Kelvin Wong, Chris Zhang, Kion Fallah, Raquel Urtasun",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "libraryId": "p7",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Efficient Equivariant Transformer for Self-Driving Agent Modeling\nScott Xu1,2, Dian Chen†, Kelvin Wong1,2, Chris Zhang1,2, Kion Fallah†, Raquel Urtasun1,2\nWaabi1, University of Toronto2\n{sxu, kwong, czhang, urtasun}@waabi.ai\nAbstract\nAccurately modeling agent behaviors is an important task\nin self-driving. It is also a task with many symmetries, such\nas equivariance to the order of agents and objects in the\nscene or equivariance to arbitrary roto-translations of the\nentire scene as a whole; i.e., SE(2)-equivariance. The trans-\nformer architecture is a ubiquitous tool for modeling these\nsymmetries. While standard self-attention is inherently per-\nmutation equivariant, explicit pairwise relative positional\nencodings have been the standard for introducing SE(2)-\nequivariance. However, this approach introduces an addi-\ntional cost that is quadratic in the number of agents, limiting\nits scalability to larger scenes and batch sizes. In this work,\nwe propose DriveGATr, a novel transformer-based architec-\nture for agent modeling that achieves SE(2)-equivariance\nwithout the computational cost of existing methods. Inspired\nby recent advances in geometric deep learning, DriveGATr\nencodes scene elements as multivectors in the 2D projective\ngeometric algebra R∗\n2,0,1 and processes them with a stack\nof equivariant transformer blocks. Crucially, DriveGATr\nmodels geometric relationships using standard attention be-\ntween multivectors, eliminating the need for costly explicit\npairwise relative positional encodings. Experiments on the\nWaymo Open Motion Dataset demonstrate that DriveGATr\nis comparable to the state-of-the-art in traffic simulation\nand establishes a superior Pareto front for performance vs.\ncomputational cost.\n1. Introduction\nUnderstanding how traffic agents behave has many important\napplications in self-driving, from online motion forecasting\nfor autonomy to offline traffic modeling for simulation. In\nthese applications, a traffic scene typically consists of a set\nof geometric objects representing traffic agents, like vehicles\nand pedestrians, and contextual elements, like the map lane\ngraph and traffic signals [9, 11, 13]. Our goal is to learn\nan agent model that accurately predicts the actions of each\nagent in the scene from this context. This task has many\n† Work done while at Waabi.\nsymmetries, chief among which is equivariance to arbitrary\n2D roto-translations of the scene; i.e., SE(2)-equivariance.\nThat is, if we apply a rigid transformation T ∈SE(2) to the\ninput scene, the outputs of the model should also transform\nby that same rigid transformation, preserving their relative\ngeometric relationships.\nA natural question arises: how can we imbue our agent\nmodels with this equivariance? A common approach is to\nrely on data diversity. The hope is that with enough training\nexamples, the model naturally learns a roughly equivariant\nfunction. While conceptually simple, this approach can be\nsample and compute inefficient and yet still struggle to gen-\neralize to new scenes as it is not truly equivariant. Alterna-\ntively, one can directly encode this property as an inductive\nbias into the model, designing the network architecture such\nthat it is equivariant by construction. Approaches in this\ncategory typically explicitly model pairwise relationships\nbetween agents. For instance, one can transform the context\naround each agent into its own respective coordinate frame\nand process each agent’s context independently [5, 15] or use\npairwise relative positional encoding to process all agents si-\nmultaneously [4, 21]. Unfortunately, all of these approaches\nintroduce an additional cost that scales quadratically with\nthe number of agents, limiting its suitability to scale to ever\nlarger scenes, models, datasets, etc.\nIn this paper, we propose DriveGATr, a novel architec-\nture for modeling agents that achieves SE(2)-equivariance\nwithout the computational cost of existing methods. Our ap-\nproach builds on recent advances in geometric deep learning.\nIn particular, we develop a novel extension of the Geomet-\nric Algebra Transformer (GATr) [2] to SE(2)-equivariance\nand new architectural primitives that improve its efficacy\nfor agent modeling. First, we propose an efficient encoding\nof scene elements into the 2D projective geometric alge-\nbra R∗\n2,0,1, which allows for a native representation of 2D\nobjects (e.g., points, lines) and operators (e.g., translations,\nrotations) as 8-dimensional multivectors. Next, we develop\nSE(2)-equivariant neural network primitives, such as linear\n/ bilinear layers, nonlinearities, normalization and scaled\ndot product attention. In addition, we design a new primi-\ntive to transform equivariant geometric representations into\ninvariant features, since an agent’s actions are ultimately\narXiv:2604.01466v1  [cs.RO]  1 Apr 2026\n"
+      }
+    },
+    {
+      "id": "p7-ref1",
+      "role": "cited",
+      "group": "tools",
+      "label": "Vn-transformer: Rotationequivariant atte",
+      "title": "Vn-transformer: Rotationequivariant attention for vector neurons",
+      "authors": "Serge Assaad, Carlton Downey, Rami Al-Rfou, Nigamaa Nayakanti, and Benjamin Sapp",
+      "year": 2023,
+      "venue": "TMLR",
+      "noteZh": "原论文参考文献 [1]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Serge Assaad, Carlton Downey, Rami Al-Rfou, Nigamaa\nNayakanti, and Benjamin Sapp. Vn-transformer: Rotation-\nequivariant attention for vector neurons. TMLR, 2023. 2"
+      }
+    },
+    {
+      "id": "p7-ref2",
+      "role": "cited",
+      "group": "tools",
+      "label": "Geometric algebra transformer",
+      "title": "Geometric algebra transformer",
+      "authors": "Johann Brehmer, Pim De Haan, S¨onke Behrends, and Taco S Cohen",
+      "year": 2023,
+      "venue": "In NeurIPS",
+      "noteZh": "原论文参考文献 [2]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Johann Brehmer, Pim De Haan, S¨onke Behrends, and Taco S\nCohen. Geometric algebra transformer. In NeurIPS, 2023. 1,\n2, 3, 4, 5, 13, 15"
+      }
+    },
+    {
+      "id": "p7-ref3",
+      "role": "cited",
+      "group": "methods",
+      "label": "Does equivariance matter at scale",
+      "title": "Does equivariance matter at scale",
+      "authors": "Johann Brehmer, S¨onke Behrends, Pim De Haan, and Taco Cohen",
+      "year": 2024,
+      "venue": "arXiv preprint",
+      "noteZh": "原论文参考文献 [3]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Johann Brehmer, S¨onke Behrends, Pim De Haan, and Taco\nCohen. Does equivariance matter at scale? arXiv, 2024. 2"
+      }
+    },
+    {
+      "id": "p7-ref4",
+      "role": "cited",
+      "group": "methods",
+      "label": "GoRela: Go relative for viewpoint-invari",
+      "title": "GoRela: Go relative for viewpoint-invariant motion forecasting",
+      "authors": "Alexander Cui, Sergio Casas, Kelvin Wong, Simon Suo, and Raquel Urtasun",
+      "year": 2023,
+      "venue": "In ICRA",
+      "noteZh": "原论文参考文献 [4]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Alexander Cui, Sergio Casas, Kelvin Wong, Simon Suo, and\nRaquel Urtasun. GoRela: Go relative for viewpoint-invariant\nmotion forecasting. In ICRA, 2023. 1, 2, 6, 20"
+      }
+    },
+    {
+      "id": "p7-ref5",
+      "role": "cited",
+      "group": "methods",
+      "label": "Robust autonomy emerges from self-play",
+      "title": "Robust autonomy emerges from self-play",
+      "authors": "Marco Cusumano-Towner, David Hafner, Alex Hertzberg, Brody Huval, Aleksei Petrenko, Eugene Vinitsky, Erik Wijmans, Taylor Killian, Stuart Bowers, Ozan Sener, et al",
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "noteZh": "原论文参考文献 [5]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Marco Cusumano-Towner, David Hafner, Alex Hertzberg,\nBrody Huval, Aleksei Petrenko, Eugene Vinitsky, Erik Wij-\nmans, Taylor Killian, Stuart Bowers, Ozan Sener, et al. Robust\nautonomy emerges from self-play. arXiv, 2025. 1, 8"
+      }
+    },
+    {
+      "id": "p7-ref6",
+      "role": "cited",
+      "group": "tools",
+      "label": "Flashattention: Fast and memory-efficien",
+      "title": "Flashattention: Fast and memory-efficient exact attention with io-awareness",
+      "authors": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and Christopher R´e",
+      "year": 2022,
+      "venue": "In NeurIPS",
+      "noteZh": "原论文参考文献 [6]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, and\nChristopher R´e. Flashattention: Fast and memory-efficient\nexact attention with io-awareness. In NeurIPS, 2022. 2"
+      }
+    },
+    {
+      "id": "p7-ref8",
+      "role": "cited",
+      "group": "data",
+      "label": "Large scale interactive motion forecasti",
+      "title": "Large scale interactive motion forecasting for autonomous driving : The waymo open motion dataset",
+      "authors": "Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi Liu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Ben Sapp, Charles R. Qi, Yin Zhou, Zoey Yang, Aurelien Chouard, Pei Sun, Jiquan Ngiam, Vijay Vasudevan, Alexander McCauley, Jonathon Shlens, and Dragomir Anguelov",
+      "year": 2021,
+      "venue": "In ICCV",
+      "noteZh": "原论文参考文献 [8]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Scott Ettinger, Shuyang Cheng, Benjamin Caine, Chenxi\nLiu, Hang Zhao, Sabeek Pradhan, Yuning Chai, Ben Sapp,\nCharles R. Qi, Yin Zhou, Zoey Yang, Aurelien Chouard, Pei\nSun, Jiquan Ngiam, Vijay Vasudevan, Alexander McCauley,\nJonathon Shlens, and Dragomir Anguelov. Large scale in-\nteractive motion forecasting for autonomous driving : The\nwaymo open motion dataset. In ICCV, 2021. 2, 6"
+      }
+    },
+    {
+      "id": "p7-ref9",
+      "role": "cited",
+      "group": "methods",
+      "label": "Vectornet: Encoding hd maps and agent dy",
+      "title": "Vectornet: Encoding hd maps and agent dynamics from vectorized representation",
+      "authors": "Jiyang Gao, Chen Sun, Hang Zhao, Yi Shen, Dragomir Anguelov, Congcong Li, and Cordelia Schmid",
+      "year": 2020,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [9]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jiyang Gao, Chen Sun, Hang Zhao, Yi Shen, Dragomir\nAnguelov, Congcong Li, and Cordelia Schmid. Vectornet:\nEncoding hd maps and agent dynamics from vectorized rep-\nresentation. In CVPR, 2020. 1"
+      }
+    },
+    {
+      "id": "p7-ref10",
+      "role": "cited",
+      "group": "tools",
+      "label": "Rotary position embedding for vision tra",
+      "title": "Rotary position embedding for vision transformer",
+      "authors": "Byeongho Heo, Song Park, Dongyoon Han, and Sangdoo Yun",
+      "year": 2024,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [10]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Byeongho Heo, Song Park, Dongyoon Han, and Sangdoo\nYun. Rotary position embedding for vision transformer. In\nECCV, 2024. 20"
+      }
+    },
+    {
+      "id": "p7-ref11",
+      "role": "cited",
+      "group": "methods",
+      "label": "Learning lane graph representations for ",
+      "title": "Learning lane graph representations for motion forecasting",
+      "authors": "Ming Liang, Bin Yang, Rui Hu, Yun Chen, Renjie Liao, Song Feng, and Raquel Urtasun",
+      "year": 2020,
+      "venue": "In ECCV",
+      "noteZh": "原论文参考文献 [11]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ming Liang, Bin Yang, Rui Hu, Yun Chen, Renjie Liao, Song\nFeng, and Raquel Urtasun. Learning lane graph representa-\ntions for motion forecasting. In ECCV, 2020. 1"
+      }
+    },
+    {
+      "id": "p7-ref12",
+      "role": "cited",
+      "group": "data",
+      "label": "The waymo open sim agents challenge",
+      "title": "The waymo open sim agents challenge",
+      "authors": "Nico Montali, John Lambert, Paul Mougin, Alex Kuefler, Nick Rhinehart, Michelle Li, Cole Gulino, Tristan Emrich, Zoey Yang, Shimon Whiteson, Brandyn White, and Dragomir Anguelov",
+      "year": 2023,
+      "venue": "arXiv preprint",
+      "noteZh": "原论文参考文献 [12]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Nico Montali, John Lambert, Paul Mougin, Alex Kuefler,\nNick Rhinehart, Michelle Li, Cole Gulino, Tristan Emrich,\nZoey Yang, Shimon Whiteson, Brandyn White, and Dragomir\nAnguelov. The waymo open sim agents challenge. arXiv,\n2023. 6"
+      }
+    },
+    {
+      "id": "p7-ref13",
+      "role": "cited",
+      "group": "methods",
+      "label": "Wayformer: Motion forecasting via simple",
+      "title": "Wayformer: Motion forecasting via simple & efficient attention networks",
+      "authors": "Nigamaa Nayakanti, Rami Al-Rfou, Aurick Zhou, Kratarth Goel, Khaled S Refaat, and Benjamin Sapp",
+      "year": 2023,
+      "venue": "In ICRA",
+      "noteZh": "原论文参考文献 [13]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Nigamaa Nayakanti, Rami Al-Rfou, Aurick Zhou, Kratarth\nGoel, Khaled S Refaat, and Benjamin Sapp. Wayformer:\nMotion forecasting via simple & efficient attention networks.\nIn ICRA, 2023. 1"
+      }
+    },
+    {
+      "id": "p7-ref14",
+      "role": "cited",
+      "group": "methods",
+      "label": "Trajeglish: Traffic modeling as next-tok",
+      "title": "Trajeglish: Traffic modeling as next-token prediction",
+      "authors": "Jonah Philion, Xue Bin Peng, and Sanja Fidler",
+      "year": 2024,
+      "venue": "In ICLR",
+      "noteZh": "原论文参考文献 [14]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jonah Philion, Xue Bin Peng, and Sanja Fidler. Trajeglish:\nTraffic modeling as next-token prediction. In ICLR, 2024. 6"
+      }
+    },
+    {
+      "id": "p7-ref15",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Motionlm: Multi-agent motion forecasting",
+      "title": "Motionlm: Multi-agent motion forecasting as language modeling",
+      "authors": "Ari Seff, Brian Cera, Dian Chen, Mason Ng, Aurick Zhou, Nigamaa Nayakanti, Khaled S Refaat, Rami Al-Rfou, and Benjamin Sapp",
+      "year": 2023,
+      "venue": "In ICCV",
+      "noteZh": "原论文参考文献 [15]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Ari Seff, Brian Cera, Dian Chen, Mason Ng, Aurick Zhou,\nNigamaa Nayakanti, Khaled S Refaat, Rami Al-Rfou, and\nBenjamin Sapp. Motionlm: Multi-agent motion forecasting\nas language modeling. In ICCV, 2023. 1"
+      }
+    },
+    {
+      "id": "p7-ref16",
+      "role": "cited",
+      "group": "methods",
+      "label": "Narrowing the coordinate-frame gap in be",
+      "title": "Narrowing the coordinate-frame gap in behavior prediction models: Distillation for efficient and accurate scene-centric motion forecasting",
+      "authors": "DiJia Andy Su, Bertrand Douillard, Rami Al-Rfou, Cheol Park, and Benjamin Sapp",
+      "year": 2022,
+      "venue": "In 2022 International Conference on Robotics and Automation, ICRA 2022, Philadelphia, PA, USA, May 23-27, 2022",
+      "noteZh": "原论文参考文献 [16]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "DiJia Andy Su, Bertrand Douillard, Rami Al-Rfou, Cheol\nPark, and Benjamin Sapp. Narrowing the coordinate-frame\ngap in behavior prediction models: Distillation for efficient\nand accurate scene-centric motion forecasting. In 2022 In-\nternational Conference on Robotics and Automation, ICRA\n2022, Philadelphia, PA, USA, May 23-27, 2022, pages 653–\n659. IEEE, 2022. 2"
+      }
+    },
+    {
+      "id": "p7-ref17",
+      "role": "cited",
+      "group": "tools",
+      "label": "Roformer: Enhanced transformer with rota",
+      "title": "Roformer: Enhanced transformer with rotary position embedding",
+      "authors": "Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu",
+      "year": 2024,
+      "venue": "Neurocomputing",
+      "noteZh": "原论文参考文献 [17]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen\nBo, and Yunfeng Liu. Roformer: Enhanced transformer with\nrotary position embedding. Neurocomputing, 2024. 2"
+      }
+    },
+    {
+      "id": "p7-ref18",
+      "role": "cited",
+      "group": "methods",
+      "label": "Smart: Scalable multi-agent real-time mo",
+      "title": "Smart: Scalable multi-agent real-time motion generation via nexttoken prediction",
+      "authors": "Wei Wu, Xiaoxin Feng, Ziyan Gao, and Yuheng Kan",
+      "year": 2024,
+      "venue": "In NeurIPS",
+      "noteZh": "原论文参考文献 [18]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Wei Wu, Xiaoxin Feng, Ziyan Gao, and Yuheng Kan. Smart:\nScalable multi-agent real-time motion generation via next-\ntoken prediction. In NeurIPS, 2024. 2, 6"
+      }
+    },
+    {
+      "id": "p7-ref19",
+      "role": "cited",
+      "group": "methods",
+      "label": "Closedloop supervised fine-tuning of tok",
+      "title": "Closedloop supervised fine-tuning of tokenized traffic models",
+      "authors": "Zhejun Zhang, Peter Karkus, Maximilian Igl, Wenhao Ding, Yuxiao Chen, Boris Ivanovic, and Marco Pavone",
+      "year": 2025,
+      "venue": "In CVPR",
+      "noteZh": "原论文参考文献 [19]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Zhejun Zhang, Peter Karkus, Maximilian Igl, Wenhao Ding,\nYuxiao Chen, Boris Ivanovic, and Marco Pavone. Closed-\nloop supervised fine-tuning of tokenized traffic models. In\nCVPR, 2025. 2, 6, 7"
+      }
+    },
+    {
+      "id": "p7-ref20",
+      "role": "cited",
+      "group": "methods",
+      "label": "Drope: Directional rotary position embed",
+      "title": "Drope: Directional rotary position embedding for efficient agent interaction modeling",
+      "authors": "Jianbo Zhao, Taiyu Ban, Zhihao Liu, Hangning Zhou, Xiyang Wang, Qibin Zhou, Hailong Qin, Mu Yang, Lei Liu, and Bin Li",
+      "year": 2025,
+      "venue": "arXiv preprint",
+      "noteZh": "原论文参考文献 [20]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Jianbo Zhao, Taiyu Ban, Zhihao Liu, Hangning Zhou, Xiyang\nWang, Qibin Zhou, Hailong Qin, Mu Yang, Lei Liu, and Bin\nLi. Drope: Directional rotary position embedding for efficient\nagent interaction modeling. arXiv, 2025. 2, 6, 20"
+      }
+    },
+    {
+      "id": "p7-ref21",
+      "role": "cited",
+      "group": "methods",
+      "label": "Behaviorgpt: Smart agent simulation for ",
+      "title": "Behaviorgpt: Smart agent simulation for autonomous driving with next-patch prediction",
+      "authors": "Zikang Zhou, HU Haibo, Xinhong Chen, Jianping Wang, Nan Guan, Kui Wu, Yung-Hui Li, Yu-Kai Huang, and Chun Jason Xue",
+      "year": 2024,
+      "venue": "In NeurIPS, 2024",
+      "noteZh": "原论文参考文献 [21]；分组仅按题名内容整理，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "reference": "Zikang Zhou, HU Haibo, Xinhong Chen, Jianping Wang, Nan\nGuan, Kui Wu, Yung-Hui Li, Yu-Kai Huang, and Chun Jason\nXue. Behaviorgpt: Smart agent simulation for autonomous\ndriving with next-patch prediction. In NeurIPS, 2024. 1, 2, 6\nSupplemental Materials for Efficient Equivariant Transformer for Self-Driving\nAgent Modeling\n6. Theoretical analysis\nWe provide additional theoretical analysis in the following sections. Section 6.1 provides additional preliminaries for 2D\nprojective geometric algebra R∗\n2,0,1. Section 6.2 provides proofs of the satisfied properties of our derived R∗\n2,0,1 encodings.\nSection 6.3 provides proofs for SE(2) equivariance for each DriveGATr layer.\n6.1. Additional geometric algebra preliminaries\nIn the Euclidean space Rn, one may define a bilinear product of two vectors x and y, called the geometric product xy,\ncharacterized by the fundamental equation v2 = ⟨v, v⟩where ⟨·, ·⟩is the standard inner product. From the fundamental\nequation one can deduce that the geometric product is anticommutative on orthogonal basis vectors: for i̸ = j, (ei + ej)2 =\n⟨ei + ej, ei + ej⟩=⇒e2\ni + eiej + ejei + e2\nj = e2\ni + 2⟨ei, ej⟩+ e2\nj =⇒eiej = −ejei. Multiplying vectors together give us\nmultivectors; for n = 2, the Euclidean geometric algebra consists of multivectors of the form x = x′ + x1e1 + x2e2 + x12e12,\nwhere x′, x1, x2, x12 are real coefficients and e12 := e1e2.\nTo get a projective geometric algebra, we adjoin to Rn an orthogonal basis vector e0 with norm zero, that is, e2\n0 = 0. For\nn = 2, the resulting algebra, denoted by R∗\n2,0,1, is 8-dimensional, spanned by the scalar 1, three vectors e0, e1, e2, three\nbivectors e01, e20, e12, and one pseudoscalar e012. Using the properties that e2\n0 = 0, e2\n1 = e2\n2 = 1, eij = −eji for i̸ = j, one\ncan compute a table of geometric products xy:\nx\\y\ne0\ne1\ne2\ne01\ne20\ne12\ne012\ne0\ne1\ne2\ne01\ne20\ne12\ne012\ne0\ne0\ne01\n−e20\ne012\ne1\ne1\n−e01\ne12\n−e0\ne012\ne2\ne20\ne2\ne2\ne20\n−e12\ne012\ne0\n−e1\ne01\ne01\ne01\ne0\ne012\n−e20\ne20\ne20\ne012\n−e0\ne01\ne12\ne12\ne012\n−e2\ne1\ne20\n−e01\n−1\n−e0\ne012\ne012\ne20\ne01\n−e0\nA sandwich product is an expression of the form uxu−1, where u, x are multivectors and u has a multiplicative inverse\nwith respect to the geometric product.\nWe also define the wedge product x ∧y, which is another bilinear product, but is defined by the fundamental equation\nv ∧v = 0. One can derive that ei ∧ej = −ej ∧ei for orthogonal basis vectors and compute a table of wedge products x ∧y:\nx\\y\ne0\ne1\ne2\ne01\ne20\ne12\ne012\ne0\ne1\ne2\ne01\ne20\ne12\ne012\ne0\ne0\ne01\n−e20\ne012\ne1\ne1\n−e01\ne12\ne012\ne2\ne2\ne20\n−e12\ne012\ne01\ne01\ne012\ne20\ne20\ne012\ne12\ne12\ne012\ne012\ne012\nThe multivector dual x 7→x∗is a linear operator, defined for a basis multivector x as the basis multivector such that\nx ∧x∗= e012. For a general R∗\n2,0,1 multivector\nx = x′ + x0e0 + x1e1 + x2e2 + x01e01 + x20e20 + x12e12 + x012e012\nwe have\nx∗:= x012 + x12e0 + x20e1 + x01e2 + x2e01 + x1e20 + x0e12 + x′e012\nwhich has the same coefficients as x, in reverse order.\nThe join operator of two multivectors is defined as Join(x, y) = (x∗∧y∗)∗.\nFinally, we define k-grade projection ⟨·⟩k for k = 0, 1, 2, 3, which selects specific components of x:\n⟨x⟩0 := x′\n⟨x⟩1 := x0e0 + x1e1 + x2e2\n⟨x⟩2 := x01e01 + x20e20 + x12e12\n⟨x⟩3 := x012e012\nand we define the invariant inner product ⟨·, ·⟩between two multivectors:\n⟨x, y⟩:= x′y′ + x1y1 + x2y2 + x12y12 ∈R\nwhich ignores components containing e0.\n6.2. Encodings\nWe encode 2D objects and transformations into R∗\n2,0,1 using Table 1. These encodings satisfy many nice properties described\nin subsequent propositions.\nProposition 1. The result of applying an operator u to an object x is given by a sandwich product u[x] := uxu−1.\nRemark. Note that for SE(2)-equivariance, we have only considered when u is a non-mirroring transformation. If u is a\nmirroring transformation (e.g. a reflection), one must instead use u[x] := uˆxu−1 where ˆx denotes grade involution, which\nflips the sign of the odd-grade components of x.\nProof. Since geometric product is bilinear, then u[·] is linear for any fixed u. As such, it is helpful to first compute sandwich\nproducts u[x] for basis multivectors x. When u = t is a translation by (a, b),\nt[1] = 1\nt[e0] = (1 −a\n2e01 + b\n2e20)e0(1 + a\n2e01 −b\n2e20)\n= e0\nt[e1] = (1 −a\n2e01 + b\n2e20)e1(1 + a\n2e01 −b\n2e20)\n= e1 + a\n2e1e01 −b\n2e1e20 −a\n2e01e1 + b\n2e20e1\n= e1 −ae0\nt[e2] = (1 −a\n2e01 + b\n2e20)e2(1 + a\n2e01 −b\n2e20)\n= e2 + a\n2e2e01 −b\n2e2e20 −a\n2e01e2 + b\n2e20e2\n= e2 −be0\nt[e01] = (1 −a\n2e01 + b\n2e20)e01(1 + a\n2e01 −b\n2e20)\n= e01\nt[e20] = (1 −a\n2e01 + b\n2e20)e20(1 + a\n2e01 −b\n2e20)\n= e20\nt[e12] = (1 −a\n2e01 + b\n2e20)e12(1 + a\n2e01 −b\n2e20)\n= e12 + a\n2e12e01 −b\n2e12e20 −a\n2e01e12 + b\n2e20e12\n= e12 + be01 + ae20\nt[e012] = (1 −a\n2e01 + b\n2e20)e012(1 + a\n2e01 −b\n2e20)\n= e012\nWhen u = r is a rotation by θ,\nr[1] = 1\nr[e0] = (cos θ\n2 −sin θ\n2e12)e0(cos θ\n2 + sin θ\n2e12)\n= cos2 θ\n2e0 + cos θ\n2 sin θ\n2e0e12 −sin θ\n2 cos θ\n2e12e0 −sin2 θ\n2e12e0e12\n= e0\nr[e1] = (cos θ\n2 −sin θ\n2e12)e1(cos θ\n2 + sin θ\n2e12)\n= cos2 θ\n2e1 + cos θ\n2 sin θ\n2e1e12 −sin θ\n2 cos θ\n2e12e1 −sin2 θ\n2e12e1e12\n= cos θe1 + sin θe2\nr[e2] = (cos θ\n2 −sin θ\n2e12)e2(cos θ\n2 + sin θ\n2e12)\n= cos2 θ\n2e2 + cos θ\n2 sin θ\n2e2e12 −sin θ\n2 cos θ\n2e12e2 −sin2 θ\n2e12e2e12\n= cos θe2 −sin θe1\nr[e01] = (cos θ\n2 −sin θ\n2e12)e01(cos θ\n2 + sin θ\n2e12)\n= cos2 θ\n2e01 + cos θ\n2 sin θ\n2e01e12 −sin θ\n2 cos θ\n2e12e01 −sin2 θ\n2e12e01e12\n= cos θe01 −sin θe20\nr[e20] = (cos θ\n2 −sin θ\n2e12)e20(cos θ\n2 + sin θ\n2e12)\n= cos2 θ\n2e20 + cos θ\n2 sin θ\n2e20e12 −sin θ\n2 cos θ\n2e12e20 −sin2 θ\n2e12e20e12\n= sin θe01 + cos θe20\nr[e12] = (cos θ\n2 −sin θ\n2e12)e12(cos θ\n2 + sin θ\n2e12)\n= cos2 θ\n2e12 + cos θ\n2 sin θ\n2e12e12 −sin θ\n2 cos θ\n2e12e12 −sin2 θ\n2e12e12e12\n= e12\nr[e012] = (cos θ\n2 −sin θ\n2e12)e012(cos θ\n2 + sin θ\n2e12)\n= cos2 θ\n2e012 + cos θ\n2 sin θ\n2e012e12 −sin θ\n2 cos θ\n2e12e012 −sin2 θ\n2e12e012e12\n= e012\nUsing the above, we can now verify that\n1. A translation by (a, b) ∈R2 of the point p = (x, y) yields the point (x′, y′) = (x + a, y + b):\nt[p] = t[xe20 + ye01 + e12]\n= x · t[e20] + y · t[e01] + t[e12]\n= xe20 + ye01 + (e12 + be01 + ae20)\n= x′e20 + y′e01 + e12\n2. A translation by (a, b) ∈R2 of the line ℓ: Ax+By +C = 0 yields the line Ax+By +C′ = 0, where C′ = C −Aa−Bb:\nt[ℓ] = t[Ae1 + Be2 + Ce0]\n= A · t[e1] + B · t[e2] + C · t[e0]\n= A(e1 −ae0) + B(e2 −be0) + Ce0\n= Ae1 + Be2 + C′e0\n3. A rotation by angle θ ∈R of the point p = (x, y) yields the point (x′, y′) = (x cos θ −y sin θ, x sin θ + y cos θ):\nr[p] = r[xe20 + ye01 + e12]\n= x · r[e20] + y · r[e01] + r[e12]\n= x(sin θe01 + cos θe20) + y(cos θe01 −sin θe20) + e12\n= x′e20 + y′e01 + e12\n4. A rotation by angle θ ∈R of the line ℓ: Ax + By + C = 0 yields the line A′x + B′y + C = 0, where (A′, B′) =\n(A cos θ −B sin θ, A sin θ + B cos θ):\nr[ℓ] = r[Ae1 + Be2 + Ce0]\n= A · r[e1] + B · r[e2] + C · r[e0]\n= A(cos θe1 + sin θe2) + B(cos θe2 −sin θe1) + Ce0\n= A′e1 + B′e2 + Ce0\nThis concludes the proof.\nProposition 2. The intersection of two lines is given by a wedge product.\nProof. For lines a1x + b1y + c1 = 0 and a2x + b2y + c2 = 0, their intersection point x0 = b1c2 −b2c1\na1b2 −a2b1\n, y0 = a2c1 −a1c2\na1b2 −a2b1\ncan be computed via\nℓ1 ∧ℓ2 = (a1e1 + b1e2 + c1e0) ∧(a2e1 + b2e2 + c2e0)\n= (a2c1 −a1c2)e01 + (b1c2 −b2c1)e20 + (a1b2 −a2b1)e12\n= (a1b2 −a2b1)(x0e20 + y0e01 + e12)\nProposition 3. The line joining two points is given by a join operator.\nProof. If we join the points (a, b) and (c, d), we obtain\n((ae20 + be01 + e12)∗∧(ce20 + de01 + e12)∗)∗\n= ((ae1 + be2 + e0) ∧(ce1 + de2 + e0))∗\n= ((c −a)e01 + (b −d)e20 + (ad −bc)e12)∗\n= (c −a)e2 + (b −d)e1 + (ad −bc)e0\nwhich is the encoding of the line (b −d)x + (c −a)y + (ad −bc) = 0 passing through both points.\nProposition 4. The distance from a point to a line is given by a join operator.\nProof. If we join the point (x0, y0) and the line ax + by + c = 0 where\n√\na2 + b2 = 1, we obtain\n((x0e20 + y0e01 + e12)∗∧(ae1 + be2 + ce0)∗)∗\n= ((x0e1 + y0e2 + e0) ∧(ae20 + be01 + ce12))∗\n= ((ax0 + by0 + c)e012)∗\n= ax0 + by0 + c\nwhich is the signed distance between them.\n6.3. Equivariant layers\nTo show that a function f : R∗\n2,0,1 →R∗\n2,0,1 is SE(2)-equivariant, one can verify that for any rotation or translation operator u\nand input multivector x, we have f(u[x]) = u[f(x)].\nWe define linear maps ϕ : R∗\n2,0,1 →R∗\n2,0,1 in the form\nϕ(x) =\nX\nk=0\nwk⟨x⟩k +\nX\nk=0\nvke0⟨x⟩k +\nX\nk=0\nuke012⟨x⟩k\n(20)\nNote that this differs from the linear layer defined in [2] as we have introduced additional parameters uk. With these extra\nterms, ϕ is not equivariant to reflections.\nThis is how ϕ acts on the basis multivectors:\nϕ(1) = w0 + v0e0 + u0e012\nϕ(e0) = w1e0\nϕ(e1) = w1e1 + v1e01 + u1e20\nϕ(e2) = w1e2 −v1e20 + u1e01\nϕ(e01) = w2e01\nϕ(e20) = w2e20\nϕ(e12) = w2e12 + v2e012 −u2e0\nϕ(e012) = w3e012\nProposition 5. The linear map defined in equation (20) is SE(2)-equivariant.\nProof. Let t = 1 −a\n2e01 + b\n2e20 be a translation operator and r = cos θ\n2 −sin θ\n2e12 be a rotation operator. Since\nϕ and u[·] are linear, it suffices to show that t[ϕ(x)] = ϕ(t[x]) and r[ϕ(x)] = ϕ(r[x]) for the basis multivectors\nx ∈{1, e0, e1, e2, e01, e20, e12, e012}.\nReferring to the proof of Proposition 1 for values of t[x] and r[x], we can verify these equations hold for translations:\nϕ(t[1]) = ϕ(1) = w0 + v0e0 + u0e012\nt[ϕ(1)] = t[w0 + v0e0 + u0e012] = w0 + v0e0 + u0e012\nϕ(t[e0]) = ϕ(e0) = w1e0\nt[ϕ(e0)] = t[w1e0] = w1e0\nϕ(t[e1]) = ϕ(e1 −ae0) = (w1e1 + v1e01 + u1e20) −aw1e0\nt[ϕ(e1)] = t[w1e1 + v1e01 + u1e20] = w1(e1 −ae0) + v1e01 + u1e20\nϕ(t[e2]) = ϕ(e2 −be0) = (w1e2 −v1e20 + u1e01) −bw1e0\nt[ϕ(e2)] = t[w1e2 −v1e20 + u1e01] = w1(e2 −be0) −v1e20 + u1e01\nϕ(t[e01]) = ϕ(e01) = w2e01\nt[ϕ(e01)] = t[w2e01] = w2e01\nϕ(t[e20]) = ϕ(e20) = w2e20\nt[ϕ(e20)] = t[w2e20] = w2e20\nϕ(t[e12]) = ϕ(e12 + be01 + ae20) = (w2e12 + v2e012 −u2e0) + bw2e01 + aw2e20\nt[ϕ(e12)] = t[w2e12 + v2e012 −u2e0] = w2(e12 + be01 + ae20) + v2e012 −u2e0\nϕ(t[e012]) = ϕ(e012) = w3e012\nt[ϕ(e012)] = t[w3e012] = w3e012\nand rotations:\nϕ(r[1]) = ϕ(1) = w0 + v0e0 + u0e012\nr[ϕ(1)] = r[w0 + v0e0 + u0e012] = w0 + v0e0 + u0e012\nϕ(r[e0]) = ϕ(e0) = w1e0\nr[ϕ(e0)] = r[w1e0] = w1e0\nϕ(r[e1]) = ϕ(cos θe1 + sin θe2) = cos θ(w1e1 + v1e01 + u1e20) + sin θ(w1e2 −v1e20 + u1e01)\nr[ϕ(e1)] = r[w1e1 + v1e01 + u1e20]\n= w1(cos θe1 + sin θe2) + v1(cos θe01 −sin θe20) + u1(sin θe01 + cos θe20)\nϕ(r[e2]) = ϕ(cos θe2 −sin θe1) = cos θ(w1e2 −v1e20 + u1e01) −sin θ(w1e1 + v1e01 + u1e20)\nr[ϕ(e2)] = r[w1e2 −v1e20 + u1e01]\n= w1(cos θe2 −sin θe1) −v1(sin θe01 + cos θe20) + u1(cos θe01 −sin θe20)\nϕ(r[e01]) = ϕ(cos θe01 −sin θe20) = w2 cos θe01 −w2 sin θe20\nr[ϕ(e01)] = r[w2e01] = w2(cos θe01 −sin θe20)\nϕ(r[e20]) = ϕ(sin θe01 + cos θe20) = w2 sin θe01 + w2 cos θe20\nr[ϕ(e20)] = r[w2e20] = w2(sin θe01 + cos θe20)\nϕ(r[e12]) = ϕ(e12) = w2e12 + v2e012 −u2e0\nr[ϕ(e12)] = r[w2e12 + v2e012 −u2e0] = w2e12 + v2e012 −u2e0\nϕ(r[e012]) = ϕ(e012) = w3e012\nr[ϕ(e012)] = r[w3e012] = w3e012\nProposition 6. The geometric bilinear layer Geometric(w, x, y, z) = Concatenate(wx, Join(y, z)) is SE(2)-equivariant.\nProof. Geometric product is equivariant as (uwu−1)(uxu−1) = u(wx)u−1 for any w, x and operator u. That join is\nequivariant is proven in [2]. Alternatively, one can use linearity and check that Join(uyu−1, uzu−1) = u · Join(y, z) · u−1 for\nany operator u and basis multivectors y, z.\nLemma 1. If f : R∗\n2,0,1 →R∗\n2,0,1 is equivariant and ρ : R∗\n2,0,1 →R is invariant, then g(x) := ρ(x)f(x) is equivariant.\nProof. For any operator u and multivector x,\ng(uxu−1) = ρ(uxu−1)f(uxu−1)\n= ρ(x) · uf(x)u−1\n= ug(x)u−1\nProposition 7. The scalar-gated activation GatedRELU(x) = RELU(⟨x⟩0)x is SE(2)-equivariant.\nProof. By Lemma 1 it suffices to show that ⟨x⟩0 is SE(2)-invariant. Write\nx = x′ + x0e0 + x1e1 + x2e2 + x01e01 + x20e20 + x12e12 + x012e012\nIf u = 1 −a\n2e01 + b\n2e20 is a translation, we can compute\nu[x] = x′ + (x0 −ax1 −bx2)e0 + x1e1 + x2e2\n+ (x01 + bx12)e01 + (x20 + ax12)e20 + x12e12 + x012e012\n(21)\nhence ⟨u[x]⟩0 = x′ = ⟨x⟩0 so ⟨x⟩0 is translation-invariant. Similarly, if u = cos θ\n2 −sin θ\n2e12 is a rotation,\nu[x] = x′ + x0e0 + (x1 cos θ −x2 sin θ)e1 + (x1 sin θ + x2 cos θ)e2\n+ (x01 cos θ + x20 sin θ)e01 + (x20 cos θ −x01 sin θ)e20 + x12e12 + x012e012\n(22)\nhence ⟨x⟩0 is rotation-invariant.\nLemma 2. The inner product ⟨x, y⟩:= x′y′ + x1y1 + x2y2 + x12y12 is SE(2)-invariant.\nProof. If u is a translation, by equation (21)\n⟨u[x], u[y]⟩= x′y′ + x1y1 + x2y2 + x12y12 = ⟨x, y⟩\nIf u is a rotation, by equation (22)\n⟨u[x], u[y]⟩= x′y′ + (x1 cos θ −x2 sin θ)(y1 cos θ −y2 sin θ)\n+ (x1 sin θ + x2 cos θ)(y1 sin θ + y2 cos θ) + x12y12\n= x′y′ + x1y1 + x2y2 + x12y12\n= ⟨x, y⟩\nProposition 8. The normalization layer LayerNorm(x) = x/\np\nE⟨x, x⟩+ ε is SE(2)-equivariant.\nProof. This follows from Lemma 1 and Lemma 2.\nProposition 9. Multivector attention is SE(2)-equivariant.\nProof. By Lemma 2, attention logits\nPC\nc=1⟨qc, kc⟩\n√\n4C\n(and hence attention scores) are invariant. The result follows from applying Lemma 1 and observing that a sum of equivariant\nmultivector features is equivariant.\n7. Additional qualitative results\nFigure 4 provides additional comparisons on models’ robustness to roto-translations. Figure 5 shows the overlayed multi-modal\ntrajectories of DriveGATr’s rollouts.\nFigure 4. Robustness to roto-translations. Additional visualizations showing Transformer (left), Transformer + DRoPE (middle), and\nDriveGATr (right)’s robustness to roto-translations. In each figure, we overlay rollouts from the original coordinate frame vs one rotated by\n90°and translated by 100m forward. Blue trajectories visualize model predictions in the original input, and red visualize predictions in the\ntransformed scene.\nFigure 5. Visualizations of multi-modal DriveGATr rollouts. In each figure, we overlay trajectories from multiple (k = 8) rollouts. Different\nactors of the same color corresponds to the same rollout.\n8. Additional details\n8.1. Architecture details\nIn this section, we provide algorithmic details of the DriveGATr architecture. Multivector features are assumed to have shape\n[batch × num tokens × mv channels × 8] where the last axis corresponds to the 8 components of each multivector. Scalar\nfeatures have shape [batch × num tokens × channels].\nEquivariant MLP.\nThroughout the model, when multivector features pass through an equivariant layer, scalar features pass\nthrough the standard version of that layer. Our equivariant MLP is analagous to a standard MLP, with the addition of the\ngeometric bilinears.\n1: function GEOMETRICBILINEAR(w, x, y, z)\n2:\ngp ←batch geometric product(w, x)\n3:\njoin ←dual(batch wedge product(dual(y), dual(z)))\n4:\n5:\n// [batch × num tokens × (2 ∗mv channels) × 8]\n6:\nreturn concatenate channels(gp, join)\n7: end function\n8:\n9: function EQUIVARIANTMLP(multivector features, scalar features)\n10:\n// normalization\n11:\nmv features ←EquivariantLayerNorm(multivector features)\n12:\nfeatures ←LayerNorm(scalar features)\n13:\n14:\n// geometric bilinears\n15:\nmv features ←EquivariantLinear(mv features)\n16:\nw, x, y, z ←mv features.split(num chunks = 4, dim = -2)\n17:\nmv features ←GeometricBilinear(w, x, y, z)\n18:\n19:\n// standard MLP\n20:\nmv features ←EquivariantLinear(mv features)\n21:\nfeatures ←Linear(features)\n22:\nmv features ←GatedRELU(mv features)\n23:\nfeatures ←RELU(features)\n24:\nmv features ←EquivariantLinear(mv features)\n25:\nfeatures ←Linear(features)\n26:\n27:\n// residual connection\n28:\nreturn mv features + multivector features, features + scalar features\n29: end function\nAttention.\nWe show how to compute multivector attention, where the logits are\nPC\nc=1⟨qc, kc⟩+ PC′\nc=1 qs\ncks\nc\n√\n4C + C′\n.\nObserve that a sum of dot products can be equivalently expressed as a longer dot product, e.g. for u1, v1, u2, v2 ∈Rn,\nu1 · v1 + u2 · v2 = u · v where u = u1|u2, v = v1|v2 ∈R2n are concatenations. Therefore, we can use standard dot-product\nattention after concatenating the appropriate multivector components with the invariant scalars along the embedding dimension.\nTo incorporate distance awareness, one just needs to further concatenate the components of the distance awareness maps ϕ(·)\nand ψ(·) to the queries and keys, respectively.\n1: function EQUIVARIANTATTENTION(mv query, mv key, mv value, query, key, value, mask)\n2:\n// extract components for invariant inner product ⟨x, y⟩= xsys + x1y1 + x2y2 + x12y12\n3:\nqs, , q1, q2, , , q12,\n←mv query.split(dim = -1)\n4:\nks, , k1, k2, , , k12,\n←mv key.split(dim = -1)\n5:\n6:\n// [batch × num queries × (4 ∗mv channels + channels)]\n7:\nflattened q ←concatenate channels(qs, q1, q2, q12, query)\n8:\n9:\n// [batch × num keys × (4 ∗mv channels + channels)]\n10:\nflattened k ←concatenate channels(ks, k1, k2, k12, key)\n11:\n12:\n// [batch × num keys × (8 ∗mv channels + channels)]\n13:\nflattened v ←concatenate mv components and scalars(mv value, value)\n14:\n15:\n// [batch × num queries × (8 ∗mv channels + channels)]\n16:\nflattened output ←scaled dot product attention(flattened q, flattened k, flattened v, mask)\n17:\n18:\n// [batch × num queries × mv channels × 8], [batch × num queries × channels]\n19:\nreturn unconcatenate mv components and scalars(flattened output)\n20: end function\n21:\n22: function ATTENTION(mv q features, q features, mv kv features, kv features, mask)\n23:\n// normalization\n24:\nmv q features ←EquivariantLayerNorm(mv q features)\n25:\nmv kv features ←EquivariantLayerNorm(mv kv features)\n26:\nq features ←LayerNorm(q features)\n27:\nkv features ←LayerNorm(kv features)\n28:\n29:\n// compute query, key, value tensors\n30:\nmv query ←EquivariantLinear(mv q features)\n31:\nmv key ←EquivariantLinear(mv kv features)\n32:\nmv value ←EquivariantLinear(mv kv features)\n33:\nquery ←Linear(q features)\n34:\nkey ←Linear(kv features)\n35:\nvalue ←Linear(kv features)\n36:\n37:\nmv features, features ←EquivariantAttention(mv query, mv key, mv value, query, key, value, mask)\n38:\n39:\n// residual connection\n40:\nreturn mv features + mv q features, features + q features\n41: end function\nDriveGATr.\nEach DriveGATr block consists of three factorized attention layers followed by an equivariant MLP and an\ninvariant adapter. In the invariant adapter, we compute an operator for each actor which converts global poses into that agent’s\ncoordinate frame. Specifically, if an actor has position (x, y) and heading θ, then the operator for that actor consists of a\ntranslation by (−x, −y) followed by a rotation of angle −θ.\n1: function DRIVEGATR(mv features, features, mv map features, map features)\n2:\nfor i ←1 . . . N do\n3:\n// actor-to-map cross-attention\n4:\nmv features, features ←Attention(mv features, features, mv map features, map features)\n5:\n6:\n// actor-to-actor self-attention (batched across timesteps)\n7:\nmv features, features ←Attention(mv features, features, mv features, features)\n8:\n9:\n// actor-to-time causal self-attention (batched across actors)\n10:\nmv features, features ←Attention(mv features, features, mv features, features, CAUSAL MASK)\n11:\n12:\n// MLP\n13:\nmv features, features ←EquivariantMLP(mv features, features)\n14:\n15:\n// invariant adapter\n16:\nu ←operator for each actor // [batch × num actors × 8], duplicated across channels\n17:\nfeatures ←MLP(flatten components(u ∗mv features ∗u−1)) + features\n18:\nend for\n19:\n20:\n// output invariant features only\n21:\nreturn features\n22: end function\n8.2. Baselines\nWe provide implementation details for the Transformer, Transformer + DRoPE, and Transformer + RPE baselines. All three\nbaselines are edited from the original DriveGATr architecture to minimalize differences other than the ablated module. In\nparticular, we first set the multi-vector dimension to 0, effectively make DriveGATr a standard transformer without positional\nencodings. We next add in changes specific to each baseline, detailed below.\n8.3. Transformer\nIn addition the invariant features of each agent, we additonally include agent poses (x, y, θ) in the global coordinate frame to\nthe inputs of the initial MLP that encodes the auxiliary scalars.\n8.4. Transformer + DRoPE\nAt the time of submission, there is no publicly released codes nor implementation details of DRoPE Zhao et al. [20]. We hence\nfaithfully reproduce it in our setup. In particular, we use the “intra-head” formulation, splitting the positional encodings of x, y\nand rotational θ separately by attention heads. For the 2D translational part of the rotary encodings, we use a learnable, mixed\nfrequency setup Heo et al. [10]. Notably, we found it neccessary to uplift the dimention of query and key by a factor of 4\nbefore attention – otherwise, each head only has 4 dimensions to be rotary-encoded which is too small.\n8.5. Transformer + RPE\nAt each attention block, we additionally use an MLP to model the pairwise differences. We use the GoRELA Cui et al. [4]\nencoder to encode the pairwise pose features, and broad-cast add them to the keys and values before applying attention:\nkij\nrpe, vij\nrpe = GoRELA(xi, yi, θi, xj, yj, θj)\n(23)\nk ←k + krpe\n(24)\nv ←v + vrpe\n(25)\n9. Latency\nMethod\nTraining latency\nTraining peak memory\nInference latency\nSE(2) equivariant?\nTransformer\n196.86 ms\n3.28 GB\n42.64 ms\n×\nTransformer + RPE\n328.70 ms\n15.19 GB\n82.48 ms\n✓\nTransformer + DRoPE\n195.51 ms\n5.08 GB\n46.03 ms\n×\nDriveGATr-3M\n264.34 ms\n6.35 GB\n58.01 ms\n✓\nTable 4. Peak memory and latency comparisons of the baselines and DriveGATr. All methods in the same group use the same context length.\nThe training latency times the combined forward and backward passes. The inference latency are averaged over the entire 8s rollout. Both\ntraining and inference use batch size = 8. All entries are evaluated a single A5000 with fixed random seed.\nWe use FLOPs as the main compute measurement since FLOPs are hardware agnostic, but provide additional memory\nfootprint and latency comparisons in Table 4. Compared to a fully invariant baseline (Transformer + RPE), DriveGATr is\nfaster and more memory efficient. For a fixed batch size, DriveGATr has lower throughput than the non-SE(2) equivariant\nbaselines. However, we demonstrate that DriveGATr achieves the superior Pareto front in Figure 2 of the main manuscript by\nfixing the resources, training each model on the same device and maxing out the batch size for each model, which we believe\nmakes a fair and sufficient comparison of Pareto fronts."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "依据本地PDF实际参考文献整理，纳入20/21条。未纳入条目的原因及原文见 omissions；未写年份或作者的信息不猜补。",
+    "totalReferences": 21,
+    "includedReferences": 20
+  },
+  "omissions": [
+    {
+      "reference": 7,
+      "reason": "原参考条目未明确注明年份；不猜测年份，因此暂不纳入图谱。",
+      "source": {
+        "pages": [
+          9
+        ],
+        "reference": "Congyue Deng, Or Litany, Yueqi Duan, Adrien Poulenard,\nAndrea Tagliasacchi, and Leonidas J. Guibas. Vector neurons:\nA general framework for so(3)-equivariant networks. arXiv."
+      }
+    }
+  ],
+  "note": "仅建立中心论文直接引用关系，不创建被引论文之间的推测互引。"
+}

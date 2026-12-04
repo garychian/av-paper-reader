@@ -1,0 +1,56 @@
+                                         Scene Controller                              Two simulation modes                  Scene
+                    Initialization      Init                                                               Closed-Loop Simulation
+                                         Agent    Interactive  Adaptive
+                                    Spawn     Agent    Kinematics       Plan Trajectory
+                                                                                                 End2End       Evaluation
+                 World Config                                                                     Model          Metric
+                                                                              End-to-End                                                                                                             Finetune
+                                                                                   Driving Model                         Real Data
+                                         Update Traffic Flow
+             Map Topology                                                                          Synthetic Data Generation
+                                         Scene Renderer
+                                                  Init
+                                                                                                                   Expert         Synthetic
+                                                                                                                Planner         Data               Camera Config                                     Model    Ground     Global                                                                        Render Images                                                 Library    Model   Illumination
+
+Figure 2. Overview of SceneCrafter framework. Simulation is initialized with world configs, map topology and camera configs. Scene
+Controller updates interactive traffic flow, based on which Scene Renderer generates realistic driving scenes. End-to-End Driving Model
+plans future ego trajectory depending on simulation modes including synthetic data generation and closed-loop evaluation.
+
+ficient and scalable.  GenAD [51] enhances the multi-     ego status [27, 49], leading models to learn shortcuts that
+modality of ego vehicle trajectories using a generative ap-        fit training data but fail to generalize. In unseen scenarios,
+proach, enabling more flexible motion planning. [52] iden-     these models may struggle with adaptable planning or accu-
+tifies scaling laws in imitation learning-based end-to-end      rate trajectory prediction [1]. To overcome open-loop lim-
+autonomous driving models, demonstrating a power-law      itations, many simulators [12, 17, 24, 29, 32, 43] provide
+relationship between model performance and real training     robust closed-loop evaluation environments, though the
+data volume.  However, collecting large-scale real-world      sim-to-real gap hinders real-world transferability [25, 35].
+datasets  is costly and time-consuming, highlighting the     Recent NeRF-based [30, 48] and diffusion-based [4, 31,
+need for efficient methods to generate high-quality, diverse     39, 41, 46, 47] methods generate realistic sensor data for
+simulated data. Our work contributes to this direction by     closed-loop evaluation but suffer from high computational
+providing an approach to generating diverse, high-fidelity     and time costs for large-scale testing. HugSim [53] recon-
+simulated data.                                                     structs scenes using 3DGS but lacks reasonable and ego-to-
+Synthetic Data for Autonomous Driving.  Data augmen-     agent interaction.  In contrast, our work ensures realistic,
+tation is a widely used technique for enhancing model per-      interactive and efficient simulation.
+formance across various autonomous driving tasks.  Prior
+works [8, 28, 40, 50] have primarily focused on generat-     3. SceneCrafter Framework
+ing synthetic data to improve 3D perception. [40] enhances                                                            SceneCrafter offers a unified simulation framework sup-
+3D object detection by inserting 3D assets into a NeRF-                                                               porting both synthetic data generation and closed-loop eval-
+reconstructed background using simple car replacement                                                              uation for end-to-end autonomous driving models.  It con-
+heuristics, while [28] investigates the real-to-simulated do-                                                                           sists of two components: Scene Controller and Scene Ren-
+main gap by evaluating object detection and online mapping                                                                     derer.  Scene Controller manages agents in the environ-
+performance across different settings.                                                    ment by dynamically updating their states and behaviors at
+   However, limited research has explored the role of syn-     each simulation step. Scene Renderer generates new driving
+thetic data in vision-based planning.  [15] improves se-     scenes based on updates from Scene Controller and Driving
+mantic segmentation and driving performance of end-to-end     Planner π, ensuring realistic and interactive environments.
+models in the CARLA simulator by generating data condi-
+tioned on semantic maps. To the best of our knowledge,     3.1. Scene Controller
+this is the first study to investigate the impact of synthetic     Scene Controller dynamically updates the states and cur-
+data on imitation learning-based end-to-end models trained      rent behavior of ego based on their past states, ego vehicle’s
+on real-world driving data and evaluated in a photorealistic      states, planned routes and map topology.  It leverages con-
+closed-loop environment.                                             trol factors for different behavior modes, ensuring smooth
+End-to-End Model Evaluation.  Most open-loop eval-     and natural interactions in complex driving environments.
+uations of end-to-end models compare the model’s plan     Heuristic Agent Spawn.  The entire scene is initialized
+against GT records, such as L2 distance to GT trajecto-     based on a configurable world setup W, including vehicle
+ries or collision rates [2, 3, 38]. However, this approach    max spawn number, behavior modes and types. Scene Con-
+increasingly proves inadequate for assessing planning qual-      troller leverages HD maps derived directly from real-world
+ity.  Studies have identified distribution biases related to      datasets. By utilizing labeled information within HD maps

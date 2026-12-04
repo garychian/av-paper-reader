@@ -1,0 +1,60 @@
+     computer vision and pattern recognition, pages 9223–9232,      [31]  F. Lin, Z. Dai, R. Sanku, S. Hou, K. D. Yamada, H. K.
+     2023. 2                                                       Zhang, and Z. Zhang. A strong view-free baseline approach
+[18] Z. Kang, Y. Zhang, X. Deng, X. Li, and Y. Zhang. Lp-detr:            for single-view image guided point cloud completion. arXiv
+     Layer-wise progressive relation for object detection. In Inter-            preprint arXiv:2506.15747, 2025. 1
+     national Conference on Intelligent Computing, pages 144–      [32]  F. Lin, Y. Yue, S. Hou, X. Yu, Y. Xu, K. D. Yamada, and
+     156. Springer, 2025. 1                                              Z. Zhang. Hyperbolic chamfer distance for point cloud com-
+[19]  J. Kaplan,  S. McCandlish,  T. Henighan,  T. B. Brown,            pletion. In Proceedings of the IEEE/CVF international con-
+     B. Chess, R. Child,  S. Gray, A. Radford,  J. Wu, and           ference on computer vision, pages 14595–14606, 2023.
+     D. Amodei. Scaling laws for neural language models. arXiv      [33]  F. Lin, Y. Yue, Z. Zhang, S. Hou, K. Yamada, V. Kolacha-
+     preprint arXiv:2001.08361, 2020. 1                                 lama, and V. Saligrama. Infocd: A contrastive chamfer dis-
+[20] B. Lange, M.  Itkina,  J.  Li,  and M.  J. Kochenderfer.           tance loss for point cloud completion. Advances in Neural
+     Self-supervised multi-future occupancy forecasting for au-           Information Processing Systems, 36:76960–76973, 2023. 1
+     tonomous driving. In Robotics: Science and Systems (RSS),      [34] H. Liu, Z. Huang, and C. Lv. Strajnet: Occupancy flow pre-
+     2025. 3                                                                 diction via multi-modal swin transformer.  arXiv preprint,
+[21] B. Lange, J. Li, and M. J. Kochenderfer. Scene informer:           2022. 3
+     Anchor-based occlusion inference and trajectory prediction      [35] H. Liu, Z. Huang, and C. Lv. Multi-modal hierarchical trans-
+      in partially observable environments.  In 2024 IEEE Inter-          former for occupancy flow field prediction in autonomous
+     national Conference on Robotics and Automation (ICRA),            driving. In 2023 IEEE International Conference on Robotics
+     pages 14138–14145. IEEE, 2024. 3                             and Automation (ICRA), pages 1449–1455. IEEE, 2023. 3, 4
+[22]  J. Li, C. Hua, H. Ma, J. Park, V. Dax, and M. J. Kochen-      [36] X. Liu, T. Zhou, C. Wang, Y. Wang, Y. Wang, Q. Cao, W. Du,
+      derfer. Multi-agent dynamic relational reasoning for social           Y. Yang, J. He, Y. Qiao, et al. Toward the unification of gen-
+     robot navigation. arXiv preprint arXiv:2401.12275, 2024. 3             erative and discriminative visual foundation model: A sur-
+[23]  J. Li, J. Li, S. Bae, and D. Isele. Adaptive prediction ensem-            vey. The Visual Computer, pages 1–42, 2024. 1
+      ble: Improving out-of-distribution generalization of motion      [37] Y. Liu, L. Mou, X. Yu, C. Han, S. Mao, R. Xiong, and
+      forecasting. IEEE Robotics and Automation Letters, 2024. 3           Y. Wang. Let occ flow: Self-supervised 3d occupancy flow
+[24]  J. Li, X. Liu, B. Li, R. Xu, J. Li, H. Yu, and Z. Tu. Comamba:            prediction. In P. Agrawal, O. Kroemer, and W. Burgard, edi-
+     Real-time cooperative perception unlocked with state space              tors, Proceedings of The 8th Conference on Robot Learning,
+     models. arXiv preprint arXiv:2409.10699, 2024. 2                 volume 270 of Proceedings of Machine Learning Research,
+[25]  J. Li, X. Shi, F. Chen, J. Stroud, Z. Zhang, T. Lan, J. Mao,          pages 2895–2912. PMLR, 06–09 Nov 2025. 3
+       J. Kang, K. S. Refaat, W. Yang, et al.  Pedestrian cross-      [38] H. Ma, J. Li, R. Hosseini, M. Tomizuka, and C. Choi. Multi-
+     ing action recognition and trajectory prediction with 3d hu-            objective diverse human motion prediction with knowledge
+    man keypoints. In 2023 IEEE International Conference on              distillation.  In Proceedings of the IEEE/CVF Conference
+     Robotics and Automation (ICRA), pages 1463–1470. IEEE,         on Computer Vision and Pattern Recognition, pages 8161–
+     2023. 3                                                         8171, 2022. 3
+[26]  J. Li, F. Yang, M. Tomizuka, and C. Choi.  Evolvegraph:      [39] H. Ma, Y. Sun, J. Li, and M. Tomizuka. Multi-agent driv-
+     Multi-agent trajectory prediction with dynamic relational           ing behavior prediction across different scenarios with self-
+     reasoning. Advances in neural information processing sys-           supervised domain knowledge. In 2021 IEEE International
+     tems, 33:19783–19794, 2020. 3                                           Intelligent Transportation Systems Conference (ITSC), pages
+[27] K. Li, Y. Chen, M. Shan, J. Li, S. Worrall, and E. Nebot.          3122–3129. IEEE, 2021. 3
+    Game theory-based simultaneous prediction and planning      [40] H. Ma, Y. Sun, J. Li, M. Tomizuka, and C. Choi. Continual
+      for autonomous vehicle navigation in crowded environments.           multi-agent interaction behavior prediction with conditional
+     In 2023 IEEE 26th International Conference on Intelligent           generative memory. IEEE Robotics and Automation Letters,
+     Transportation Systems (ITSC), pages 2977–2984. IEEE,           6(4):8410–8417, 2021. 3
+     2023. 3                                                        [41]  J. Ma, X. Chen, J. Huang, J. Xu, Z. Luo, J. Xu, W. Gu, R. Ai,
+[28]  P. Li, X. Zou, Z. Wu, R. Li, S. Xing, H. Zheng, Z. Hu,          and H. Wang. Cam4docc: Benchmark for camera-only 4d
+     Y. Wang, H. Li, Q. Yuan, et al. Safeflow: A principled proto-          occupancy forecasting in autonomous driving applications.
+     col for trustworthy and transactional autonomous agent sys-           In Proceedings of the IEEE/CVF Conference on Computer
+     tems. arXiv preprint arXiv:2506.07564, 2025. 1                       Vision and Pattern Recognition, pages 21486–21495, 2024.
+[29] Y. Li, Z. Ge, G. Yu, J. Yang, Z. Wang, Y. Shi, J. Sun, and             1, 3, 8, 9
+     Z. Li.  Bevdepth: Acquisition of reliable depth for multi-      [42] Q. Ma, X. Tan, Y. Qu, L. Ma, Z. Zhang, and Y. Xie. Cotr:
+     view 3d object detection. In Proceedings of the AAAI confer-         Compact occupancy transformer for vision-based 3d occu-
+     ence on artificial intelligence, volume 37, pages 1477–1485,          pancy prediction.  In Proceedings of the IEEE/CVF Con-
+     2023. 2                                                              ference on Computer Vision and Pattern Recognition, pages
+[30] Z. Li, W. Wang, H. Li, E. Xie, C. Sima, T. Lu, Y. Qiao, and          19936–19945, 2024. 2
+       J. Dai. Bevformer: Learning bird’s-eye-view representation      [43] Y. Ma, W. Ye, C. Cui, H. Zhang, S. Xing, F. Ke, J. Wang,
+     from multi-camera images via spatiotemporal transformers.          C. Miao, J. Chen, H. Rezatofighi, et al. Position: Prospec-
+     arXiv preprint arXiv:2203.17270, 2022. 2                                 tive of autonomous driving-multimodal llms world models
+
+
+                                                 10

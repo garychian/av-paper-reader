@@ -1,0 +1,38 @@
+      Figure 11: The prompt of Generating Requirements.
+
+
+
+road layout conditions into our STDiT network, we fol-
+low the ControlNet (Zhang and Agrawala 2023) by creat-
+ing a trainable copy of the encoder portion of STDiT. Since
+Transformer-based models do not have a distinct encoder-
+decoder structure, following (Chen et al. 2024a), we treat
+the first 13 blocks (N = 13) of the model as the encoder.
+In ControlNet-Transformer, the output of each block passes
+through a learnable Zero linear layer and is then added to the
+corresponding block in STDiT. This summed output subse-
+quently serves as the input for the next block. The integration
+of ControlNet principles with the Transformer architecture
+allows for effective conditioning of the model on road layout
+information. This approach maintains the core functionality
+of STDiT while enhancing its ability to generate outputs that
+are consistent with the provided road layout conditions.
+
+
+               Experiments
+
+Dataset
+
+Considering that the majority of the nuScenes (Caesar et al.
+                                                                   Figure 12: The prompt of Formulating Multimodal Require-
+2020) dataset consists of relatively simple scenarios (as noted                                                               ments.
+by Ego-MLP (Li et al. 2024): 73.9% of the nuScenes data
+involve scenarios of driving straightforwardly), we further
+evaluate the effectiveness of CorrectAD on a more challeng-                                                    Metrics
+ing in-house dataset. This dataset contains 3.6M samples,
+which is 3,600 times larger than nuScenes. As illustrated in      Metrics of the in-house E2E model.  Our in-house E2E
+Fig. 15, our in-house dataset exhibits a much richer distri-     model employs two key metrics: L2 error and Hit Rate. The
+bution of driving actions than nuScenes, with lane change     L2 error metric measures the distance error between the
+being the most common behavior (accounting for 36%). The      planned trajectory and the recorded trajectory over a time
+scale and complexity of this challenging dataset make our      period ranging from 0 seconds to a specified moment. The
+experimental results more convincing and reliable.               Hit Rate metric represents the recall rate at a specific time

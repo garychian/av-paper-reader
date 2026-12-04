@@ -1,0 +1,957 @@
+{
+  "paperId": "p155",
+  "title": "QuickLAP: Quick Language–Action Preference Learning for Autonomous Driving Agents",
+  "titleZh": "QuickLAP：面向自动驾驶智能体的快速语言—动作偏好学习",
+  "authors": "Jordan Nader, David Lee, Nathaniel Dennler, Andreea Bobu",
+  "venue": "RSS 2026",
+  "absUrl": "https://arxiv.org/abs/2511.17855",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p155",
+      "role": "center",
+      "label": "QuickLAP",
+      "title": "QuickLAP: Quick Language–Action Preference Learning for Autonomous Driving Agents",
+      "authors": "Jordan Nader, David Lee, Nathaniel Dennler, Andreea Bobu",
+      "year": 2026,
+      "venue": "RSS 2026",
+      "libraryId": "p155",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "QuickLAP: Quick Language-Action Preference\nLearning for Semi-Autonomous Agents\nJordan Abi Nader, David Lee, Nathaniel Dennler, Andreea Bobu\n{jordancn, dlee888, dennler, abobu}@mit.edu\nMIT\nUnited States of America\nAbstract—Robots must learn from both what people do and\nwhat they say, but either modality alone is often incomplete:\nphysical corrections are grounded but ambiguous in intent, while\nlanguage expresses high-level goals but lacks physical grounding.\nWe introduce QuickLAP: Quick Language–Action Preference\nlearning, a Bayesian framework that fuses physical and language\nfeedback to infer reward functions in real time. Our key insight\nis to treat language as a probabilistic observation over the user’s\nlatent preferences, clarifying which reward features matter and\nhow physical corrections should be interpreted. QuickLAP uses\nLanguage Models (LMs) to extract reward feature attention\nmasks and preference shifts from free-form utterances that are\ncombined with physical feedback in a closed-form update rule.\nThis enables fast, real-time, and robust reward learning that\nhandles ambiguous feedback. In a robotic manipulation and a\nsemi-autonomous driving simulator, QuickLAP reduces reward\nlearning error by over 70% compared to physical-only and\nheuristic multimodal baselines. User studies further validate\nour approach: participants found QuickLAP significantly more\nunderstandable and collaborative, and preferred its learned\nbehavior over baselines.\nI. INTRODUCTION\nHumans reveal their preferences through both what they\ndo and what they say. Consider the semi-autonomous vehicle\napproaching a construction zone in Fig. 1: the user could\nphysically nudge the steering wheel away, or say “Stay away\nfrom the cones!”. Each of these signals is only part of the\nstory: physical corrections offer precise, reactive adjustments\nbut are opaque in intent, while language clarifies what matters\nto the user but lacks the physical grounding needed to guide\nbehavior on its own. To adapt effectively, robots must learn to\ninterpret both together, in context and in real time.\nInverse Reinforcement Learning (IRL) methods that learn\nfrom physical corrections can adapt quickly and infer a reward\nfunction over task-relevant features (e.g. distance to obstacles,\netc.) that reflects the user’s underlying preferences [4]. But\nwhile these corrections are grounded and precise, they are\ninherently ambiguous: the same steering adjustment in Fig. 1\ncould reflect a desire to avoid construction zones, to change\nlanes, or to stay close to puddles. Natural language can help\nresolve this ambiguity. An utterance like “Stay far from the\ncones!” makes the user’s intent explicit, revealing preferences\nthat are hard to infer from motion alone. But language has its\nown limitations: it can be vague (“Stay away!”), underspecified,\nor context-dependent. On its own, it may fail to convey exactly\nhow the robot should act. Crucially, we observe that these\n𝑡= 𝑡\n𝜉𝐻\n𝜉𝑅\n𝜉𝐻\n𝜉𝐻\n𝜉𝑅\n𝜉𝐻+ \nStay \naway!\nPhysical Correction\nQuickLAP\n𝑡= 𝑡+ 𝑛\n𝑡= 𝑡+ 𝑛\nFig. 1.\n(Top) User Study Setup. Participants controlled the virtual car using\na gaming steering wheel. (Bottom) QuickLAP fuses physical corrections and\nnatural language for improved reward learning. (Bottom-Left) A human’s\nphysical correction (blue) leads to an update that incorrectly changes the\nreward on multiple correlated features. (Bottom-Middle) QuickLAP combines\nthis physical signal with concurrent language input, using an LLM to clarify\nintent and produce a more accurate reward update prioritizing cone avoidance.\n(Bottom-Right) In future scenarios, QuickLAP generates safer trajectories\n(orange) than the baseline (blue).\ntwo feedback channels are complementary: language clarifies\nthe intent behind a correction, and the correction grounds\nand disambiguates the language. Together, they offer a more\ncomplete signal than either can provide alone.\nYet few existing methods take full advantage of this\ncomplementarity. Some multimodal robot learning methods rely\non large datasets of paired trajectories and language [37, 38,\n55, 57, 11], limiting online adaptation. Others assume language\ninputs are precise, unambiguous, and self-contained [15, 31],\nrather than interpreting them in conjunction with behavior. As\na result, these methods fall short in exactly the settings where\njoint feedback should be most useful: ambiguous, fast-changing,\nand underspecified environments.\nOur key insight is that language can serve as a probabilistic\narXiv:2511.17855v5  [cs.AI]  6 Jun 2026\n"
+      }
+    },
+    {
+      "id": "p155-ref-2",
+      "role": "cited",
+      "group": "method",
+      "label": "Apprenticeship learning via inverse reinforcement learning",
+      "title": "Apprenticeship learning via inverse reinforcement learning",
+      "authors": "Pieter Abbeel and Andrew Y. Ng.",
+      "year": 2004,
+      "venue": "In Carla E. Brodley, editor, Machine Learning, Proceedings of the Twenty-first International Conference (ICML",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          9,
+          10
+        ],
+        "reference": "[2] Pieter Abbeel and Andrew Y. Ng. Apprenticeship learning via inverse reinforcement learning. In Carla E. Brodley, editor, Machine Learning, Proceedings of the Twenty-first International Conference (ICML 2004), Banff, Alberta, Canada, July 4-8, 2004, volume 69 of ACM International Conference Proceeding Series. ACM, 2004. doi: 10.1145/ 1015430."
+      }
+    },
+    {
+      "id": "p155-ref-3",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Social eye gaze in human-robot interaction",
+      "title": "Social eye gaze in human-robot interaction: a review",
+      "authors": "Henny Admoni and Brian Scassellati.",
+      "year": 2017,
+      "venue": "Journal of Human- Robot Interaction, 6(1):25–63",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[3] Henny Admoni and Brian Scassellati. Social eye gaze in human-robot interaction: a review. Journal of Human- Robot Interaction, 6(1):25–63, 2017."
+      }
+    },
+    {
+      "id": "p155-ref-4",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning robot objectives from physical human interaction",
+      "title": "Learning robot objectives from physical human interaction",
+      "authors": "Andrea Bajcsy, Dylan P. Losey, Marcia K. O’Malley, and Anca D. Dragan.",
+      "year": 2017,
+      "venue": "In Sergey Levine, Vincent Vanhoucke, and Ken Goldberg, editors, Proceedings of the 1st Annual Conference on Robot Learning, volume 78 of Proceedings of Machine Learning Research",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[4] Andrea Bajcsy, Dylan P. Losey, Marcia K. O’Malley, and Anca D. Dragan. Learning robot objectives from physical human interaction. In Sergey Levine, Vincent Vanhoucke, and Ken Goldberg, editors, Proceedings of the 1st Annual Conference on Robot Learning, volume 78 of Proceedings of Machine Learning Research, pages 217–226. PMLR, 2017. URL http://proceedings.mlr.press/v78/bajcsy17a. html."
+      }
+    },
+    {
+      "id": "p155-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning from physical human corrections, one feature at a time",
+      "title": "Learning from physical human corrections, one feature at a time",
+      "authors": "Andrea Bajcsy, Dylan P. Losey, Marcia K. O’Malley, and Anca D. Dragan.",
+      "year": 2018,
+      "venue": "In Proceedings of the",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[5] Andrea Bajcsy, Dylan P. Losey, Marcia K. O’Malley, and Anca D. Dragan. Learning from physical human corrections, one feature at a time. In Proceedings of the 2018 ACM/IEEE International Conference on Human- Robot Interaction, HRI ’18, pages 141–149, New York, NY, USA, 2018. ACM. ISBN 978-1-4503-4953-6. doi: 10.1145/3171221.3171267. URL http://doi.acm.org/10. 1145/3171221.3171267."
+      }
+    },
+    {
+      "id": "p155-ref-6",
+      "role": "cited",
+      "group": "method",
+      "label": "Goal inference as inverse planning",
+      "title": "Goal inference as inverse planning",
+      "authors": "Chris L Baker, Joshua B Tenenbaum, and Rebecca R Saxe.",
+      "year": 2007,
+      "venue": "In Proceedings of the Annual Meeting of the Cognitive Science Society, volume 29",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[6] Chris L Baker, Joshua B Tenenbaum, and Rebecca R Saxe. Goal inference as inverse planning. In Proceedings of the Annual Meeting of the Cognitive Science Society, volume 29, 2007."
+      }
+    },
+    {
+      "id": "p155-ref-8",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning under misspecified objective spaces",
+      "title": "Learning under misspecified objective spaces",
+      "authors": "A. Bobu, A. Bajcsy, J. F. Fisac, and A. D. Dragan.",
+      "year": 2018,
+      "venue": "In Conference on Robot Learning (CoRL)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[8] A. Bobu, A. Bajcsy, J. F. Fisac, and A. D. Dragan. Learning under misspecified objective spaces. In Conference on Robot Learning (CoRL), 2018."
+      }
+    },
+    {
+      "id": "p155-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Quantifying hypothesis space misspecification in learning from human–robot demonstrations and physic",
+      "title": "Quantifying hypothesis space misspecification in learning from human–robot demonstrations and physical corrections",
+      "authors": "A. Bobu, A. Bajcsy, J. F. Fisac, S. Deglurkar, and A. D. Dragan.",
+      "year": 2020,
+      "venue": "Transactions on Robotics (T-RO)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[9] A. Bobu, A. Bajcsy, J. F. Fisac, S. Deglurkar, and A. D. Dragan. Quantifying hypothesis space misspecification in learning from human–robot demonstrations and physical corrections. Transactions on Robotics (T-RO), 2020."
+      }
+    },
+    {
+      "id": "p155-ref-10",
+      "role": "cited",
+      "group": "method",
+      "label": "Best of both worlds? combining different forms of mixed reality deictic gestures",
+      "title": "Best of both worlds? combining different forms of mixed reality deictic gestures",
+      "authors": "Landon Brown, Jared Hamilton, Zhao Han, Albert Phan, Thao Phung, Eric Hansen, Nhan Tran, and Tom Williams.",
+      "year": 2023,
+      "venue": "J. Hum.-Robot Interact., 12(1), February",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[10] Landon Brown, Jared Hamilton, Zhao Han, Albert Phan, Thao Phung, Eric Hansen, Nhan Tran, and Tom Williams. Best of both worlds? combining different forms of mixed reality deictic gestures. J. Hum.-Robot Interact., 12(1), February 2023. doi: 10.1145/3563387. URL https://doi. org/10.1145/3563387."
+      }
+    },
+    {
+      "id": "p155-ref-11",
+      "role": "cited",
+      "group": "method",
+      "label": "LATTE",
+      "title": "LATTE: language trajectory transformer",
+      "authors": "Arthur Bucker, Luis F. C. Figueredo, Sami Haddadin, Ashish Kapoor, Shuang Ma, Sai Vemprala, and Rogerio Bonatti.",
+      "year": 2023,
+      "venue": "In IEEE International Conference on Robotics and Automation, ICRA",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[11] Arthur Bucker, Luis F. C. Figueredo, Sami Haddadin, Ashish Kapoor, Shuang Ma, Sai Vemprala, and Rogerio Bonatti. LATTE: language trajectory transformer. In IEEE International Conference on Robotics and Automation, ICRA 2023, London, UK, May 29 - June 2, 2023, pages 7287–7294. IEEE, 2023. doi: 10.1109/ICRA48891.2023. 10161068. URL https://doi.org/10.1109/ICRA48891.2023. 10161068."
+      }
+    },
+    {
+      "id": "p155-ref-12",
+      "role": "cited",
+      "group": "data",
+      "label": "React",
+      "title": "React: Two datasets for analyzing both human reactions and evaluative feedback to robots over time",
+      "authors": "Kate Candon, Nicholas C Georgiou, Helen Zhou, Sidney Richardson, Qiping Zhang, Brian Scassellati, and Marynel Vázquez.",
+      "year": 2024,
+      "venue": "In Proceedings of the",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[12] Kate Candon, Nicholas C Georgiou, Helen Zhou, Sidney Richardson, Qiping Zhang, Brian Scassellati, and Marynel Vázquez. React: Two datasets for analyzing both human reactions and evaluative feedback to robots over time. In Proceedings of the 2024 ACM/IEEE International Conference on Human-Robot Interaction, pages 885–889,"
+      }
+    },
+    {
+      "id": "p155-ref-13",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning to follow language instructions with compositional policies",
+      "title": "Learning to follow language instructions with compositional policies",
+      "authors": "Vanya Cohen, Geraud Nangue Tasse, Nakul Gopalan, Steven James, Matthew C. Gombolay, and Benjamin Rosman.",
+      "year": 2021,
+      "venue": "CoRR, abs/2110.04647",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[13] Vanya Cohen, Geraud Nangue Tasse, Nakul Gopalan, Steven James, Matthew C. Gombolay, and Benjamin Rosman. Learning to follow language instructions with compositional policies. CoRR, abs/2110.04647, 2021. URL https://arxiv.org/abs/2110.04647."
+      }
+    },
+    {
+      "id": "p155-ref-14",
+      "role": "cited",
+      "group": "method",
+      "label": "The sense of agency in assistive robotics using shared autonomy",
+      "title": "The sense of agency in assistive robotics using shared autonomy",
+      "authors": "Maggie A Collier, Rithika Narayan, and Henny Admoni.",
+      "year": 2025,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[14] Maggie A Collier, Rithika Narayan, and Henny Admoni. The sense of agency in assistive robotics using shared autonomy. In 2025 20th ACM/IEEE International Conference on Human-Robot Interaction (HRI), pages 880–888. IEEE, 2025."
+      }
+    },
+    {
+      "id": "p155-ref-15",
+      "role": "cited",
+      "group": "method",
+      "label": "No, to the right",
+      "title": "No, to the right: Online language corrections for robotic manipulation via shared autonomy",
+      "authors": "Y. Cui, S. Karamcheti, R. Palleti, N. Shivakumar, P. Liang, and D. Sadigh.",
+      "year": 2023,
+      "venue": "In Proceedings of the",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[15] Y. Cui, S. Karamcheti, R. Palleti, N. Shivakumar, P. Liang, and D. Sadigh. No, to the right: Online language corrections for robotic manipulation via shared autonomy. In Proceedings of the 2023 ACM/IEEE International Conference on Human-Robot Interaction, HRI ’23, page 93–101, New York, NY, USA, 2023. Association for Computing Machinery. ISBN 9781450399647. doi: 10.1145/3568162.3578623. URL https://doi.org/10.1145/ 3568162.3578623."
+      }
+    },
+    {
+      "id": "p155-ref-16",
+      "role": "cited",
+      "group": "method",
+      "label": "The empathic framework for task learning from implicit human feedback",
+      "title": "The empathic framework for task learning from implicit human feedback",
+      "authors": "Yuchen Cui, Qiping Zhang, Brad Knox, Alessandro Allievi, Peter Stone, and Scott Niekum.",
+      "year": 2021,
+      "venue": "In Conference on Robot Learning",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[16] Yuchen Cui, Qiping Zhang, Brad Knox, Alessandro Allievi, Peter Stone, and Scott Niekum. The empathic framework for task learning from implicit human feedback. In Conference on Robot Learning, pages 604–626. PMLR, 2021."
+      }
+    },
+    {
+      "id": "p155-ref-20",
+      "role": "cited",
+      "group": "method",
+      "label": "Using 3d mice to control robot manipulators",
+      "title": "Using 3d mice to control robot manipulators",
+      "authors": "Varad Dhat, Nick Walker, and Maya Cakmak.",
+      "year": 2024,
+      "venue": "In Proceedings of the",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[20] Varad Dhat, Nick Walker, and Maya Cakmak. Using 3d mice to control robot manipulators. In Proceedings of the 2024 ACM/IEEE International Conference on Human- Robot Interaction, pages 896–900, 2024."
+      }
+    },
+    {
+      "id": "p155-ref-21",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Movement primitives via optimization",
+      "title": "Movement primitives via optimization",
+      "authors": "A. D. Dragan, K. Muelling, J. Andrew Bagnell, and S. S. Srinivasa.",
+      "year": 2015,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          10
+        ],
+        "reference": "[21] A. D. Dragan, K. Muelling, J. Andrew Bagnell, and S. S. Srinivasa. Movement primitives via optimization. In 2015 IEEE International Conference on Robotics and Automation (ICRA), pages 2339–2346, May 2015. doi: 10.1109/ICRA.2015.7139510."
+      }
+    },
+    {
+      "id": "p155-ref-23",
+      "role": "cited",
+      "group": "method",
+      "label": "Realm",
+      "title": "Realm: Real-time estimates of assistance for learned models in human-robot interaction",
+      "authors": "Michael Hagenow and Julie A. Shah.",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters, 10 (6):5473–5480",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[24] Michael Hagenow and Julie A. Shah. Realm: Real-time estimates of assistance for learned models in human-robot interaction. IEEE Robotics and Automation Letters, 10 (6):5473–5480, 2025. doi: 10.1109/LRA.2025.3560862."
+      }
+    },
+    {
+      "id": "p155-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning interpretable features from interventions",
+      "title": "Learning interpretable features from interventions",
+      "authors": "Erin Hedlund-Botti, Julianna Schalkwyk, Nina Moorman, Sanne van Waveren, Lakshmi Seelam, Chuxuan Yang, Russell Perkins, Paul Robinette, and Matthew Gombolay.",
+      "year": 2025,
+      "venue": "In Robotics: Science and Systems (RSS)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[25] Erin Hedlund-Botti, Julianna Schalkwyk, Nina Moorman, Sanne van Waveren, Lakshmi Seelam, Chuxuan Yang, Russell Perkins, Paul Robinette, and Matthew Gombolay. Learning interpretable features from interventions. In Robotics: Science and Systems (RSS), 2025."
+      }
+    },
+    {
+      "id": "p155-ref-25",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Language models as zero-shot planners",
+      "title": "Language models as zero-shot planners: Extracting actionable knowledge for embodied agents",
+      "authors": "Wenlong Huang, Pieter Abbeel, Deepak Pathak, and Igor Mordatch.",
+      "year": 2022,
+      "venue": "In Kamalika Chaudhuri, Stefanie Jegelka, Le Song, Csaba Szepesvári, Gang Niu, and Sivan Sabato, editors, International Conference on Machine Learning, ICML",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[26] Wenlong Huang, Pieter Abbeel, Deepak Pathak, and Igor Mordatch. Language models as zero-shot planners: Extracting actionable knowledge for embodied agents. In Kamalika Chaudhuri, Stefanie Jegelka, Le Song, Csaba Szepesvári, Gang Niu, and Sivan Sabato, editors, International Conference on Machine Learning, ICML 2022, 17-23 July 2022, Baltimore, Maryland, USA, volume 162 of Proceedings of Machine Learning Research, pages 9118–9147. PMLR, 2022. URL https://proceedings.mlr. press/v162/huang22a.html."
+      }
+    },
+    {
+      "id": "p155-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Do as I can, not as I say",
+      "title": "Do as I can, not as I say: Grounding language in robotic affordances",
+      "authors": "Brian Ichter, Anthony Brohan, Yevgen Chebotar, Chelsea Finn, Karol Hausman, Alexander Herzog, Daniel Ho, Julian Ibarz, Alex Irpan, Eric Jang, Ryan Julian, Dmitry Kalashnikov, Sergey Levine, Yao Lu, Carolina Parada, Kanishka Rao, Pierre Sermanet, Alexander Toshev, Vincent Vanhoucke, Fei Xia, Ted Xiao, Peng Xu, Mengyuan Yan, Noah Brown, Michael Ahn, Omar Cortes, Nicolas Sievers, Clayton Tan, Sichun Xu, Diego Reyes, Jarek Rettinghouse, Jornell Quiambao, Peter Pastor, Linda Luu, Kuang-Huei Lee, Yuheng Kuang, Sally Jesmonth, Nikhil J. Joshi, Kyle Jeffrey, Rosario Jauregui Ruano, Jasmine Hsu, Keerthana Gopalakrishnan, Byron David, Andy Zeng, and Chuyuan Kelly Fu.",
+      "year": 2022,
+      "venue": "In Karen Liu, Dana Kulic, and Jeffrey Ichnowski, editors, Conference on Robot Learning, CoRL",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[27] Brian Ichter, Anthony Brohan, Yevgen Chebotar, Chelsea Finn, Karol Hausman, Alexander Herzog, Daniel Ho, Julian Ibarz, Alex Irpan, Eric Jang, Ryan Julian, Dmitry Kalashnikov, Sergey Levine, Yao Lu, Carolina Parada, Kanishka Rao, Pierre Sermanet, Alexander Toshev, Vincent Vanhoucke, Fei Xia, Ted Xiao, Peng Xu, Mengyuan Yan, Noah Brown, Michael Ahn, Omar Cortes, Nicolas Sievers, Clayton Tan, Sichun Xu, Diego Reyes, Jarek Rettinghouse, Jornell Quiambao, Peter Pastor, Linda Luu, Kuang-Huei Lee, Yuheng Kuang, Sally Jesmonth, Nikhil J. Joshi, Kyle Jeffrey, Rosario Jauregui Ruano, Jasmine Hsu, Keerthana Gopalakrishnan, Byron David, Andy Zeng, and Chuyuan Kelly Fu. Do as I can, not as I say: Grounding language in robotic affordances. In Karen Liu, Dana Kulic, and Jeffrey Ichnowski, editors, Conference on Robot Learning, CoRL 2022, 14-18 December 2022, Auckland, New Zealand, volume 205 of Proceedings of Machine Learning Research, pages 287–318. PMLR, 2022. URL https://proceedings.mlr.press/v205/ichter23a.html."
+      }
+    },
+    {
+      "id": "p155-ref-27",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning preferences for manipulation tasks from online coactive feedback",
+      "title": "Learning preferences for manipulation tasks from online coactive feedback",
+      "authors": "Ashesh Jain, Shikhar Sharma, Thorsten Joachims, and Ashutosh Saxena.",
+      "year": 2015,
+      "venue": "Int. J. Robotics Res., 34(10):1296–1313",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[28] Ashesh Jain, Shikhar Sharma, Thorsten Joachims, and Ashutosh Saxena. Learning preferences for manipulation tasks from online coactive feedback. Int. J. Robotics Res., 34(10):1296–1313, 2015. doi: 10. 1177/0278364915581193. URL https://doi.org/10.1177/ 0278364915581193."
+      }
+    },
+    {
+      "id": "p155-ref-29",
+      "role": "cited",
+      "group": "method",
+      "label": "LILA",
+      "title": "LILA: language-informed latent actions",
+      "authors": "Siddharth Karamcheti, Megha Srivastava, Percy Liang, and Dorsa Sadigh.",
+      "year": 2021,
+      "venue": "In Aleksandra Faust, David Hsu, and Gerhard Neumann, editors, Conference on Robot Learning, 8-11 November",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[31] Siddharth Karamcheti, Megha Srivastava, Percy Liang, and Dorsa Sadigh. LILA: language-informed latent actions. In Aleksandra Faust, David Hsu, and Gerhard Neumann, editors, Conference on Robot Learning, 8-11 November 2021, London, UK, volume 164 of Proceedings of Machine Learning Research, pages 1379–1390. PMLR, 2021. URL https://proceedings.mlr.press/v164/ karamcheti22a.html."
+      }
+    },
+    {
+      "id": "p155-ref-30",
+      "role": "cited",
+      "group": "method",
+      "label": "Interactively shaping agents via human reinforcement",
+      "title": "Interactively shaping agents via human reinforcement: the TAMER framework",
+      "authors": "W. Bradley Knox and Peter Stone.",
+      "year": 2009,
+      "venue": "In Yolanda Gil and Natasha Fridman Noy, editors, Proceedings of the 5th International Conference on Knowledge Capture (K-CAP",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[32] W. Bradley Knox and Peter Stone. Interactively shaping agents via human reinforcement: the TAMER framework. In Yolanda Gil and Natasha Fridman Noy, editors, Proceedings of the 5th International Conference on Knowledge Capture (K-CAP 2009), September 1- 4, 2009, Redondo Beach, California, USA, pages 9–"
+      }
+    },
+    {
+      "id": "p155-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "PEBBLE",
+      "title": "PEBBLE: feedback-efficient interactive reinforcement learning via relabeling experience and unsupervised pre-training",
+      "authors": "Kimin Lee, Laura M. Smith, and Pieter Abbeel.",
+      "year": 2021,
+      "venue": "In Marina Meila and Tong Zhang, editors, Proceedings of the 38th International Conference on Machine Learning, ICML",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[33] Kimin Lee, Laura M. Smith, and Pieter Abbeel. PEBBLE: feedback-efficient interactive reinforcement learning via relabeling experience and unsupervised pre-training. In Marina Meila and Tong Zhang, editors, Proceedings of the 38th International Conference on Machine Learning, ICML 2021, 18-24 July 2021, Virtual Event, volume 139 of Proceedings of Machine Learning Research, pages 6152–6163. PMLR, 2021. URL http://proceedings.mlr. press/v139/lee21i.html."
+      }
+    },
+    {
+      "id": "p155-ref-33",
+      "role": "cited",
+      "group": "method",
+      "label": "Visarl",
+      "title": "Visarl: Visual reinforcement learning guided by human saliency",
+      "authors": "Anthony Liang, Jesse Thomason, and Erdem Bıyık.",
+      "year": 2024,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[34] Anthony Liang, Jesse Thomason, and Erdem Bıyık. Visarl: Visual reinforcement learning guided by human saliency. In 2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 2907–2912. IEEE, 2024."
+      }
+    },
+    {
+      "id": "p155-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Safe planning in dynamic environments using conformal prediction",
+      "title": "Safe planning in dynamic environments using conformal prediction",
+      "authors": "Lars Lindemann, Matthew Cleaveland, Gihyun Shim, and George J Pappas.",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[35] Lars Lindemann, Matthew Cleaveland, Gihyun Shim, and George J Pappas. Safe planning in dynamic environments using conformal prediction. IEEE Robotics and Automation Letters, 2023."
+      }
+    },
+    {
+      "id": "p155-ref-35",
+      "role": "cited",
+      "group": "method",
+      "label": "Physical interaction as communication",
+      "title": "Physical interaction as communication: Learning robot objectives online from human corrections",
+      "authors": "Dylan P Losey, Andrea Bajcsy, Marcia K O’Malley, and Anca D Dragan.",
+      "year": 2022,
+      "venue": "The International Journal of Robotics Research, 41(1): 20–44",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[36] Dylan P Losey, Andrea Bajcsy, Marcia K O’Malley, and Anca D Dragan. Physical interaction as communication: Learning robot objectives online from human corrections. The International Journal of Robotics Research, 41(1): 20–44, 2022."
+      }
+    },
+    {
+      "id": "p155-ref-36",
+      "role": "cited",
+      "group": "method",
+      "label": "Language conditioned imitation learning over unstructured data",
+      "title": "Language conditioned imitation learning over unstructured data",
+      "authors": "Corey Lynch and Pierre Sermanet.",
+      "year": 2021,
+      "venue": "In Dylan A. Shell, Marc Toussaint, and M. Ani Hsieh, editors, Robotics: Science and Systems XVII, Virtual Event, July 12-16",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[37] Corey Lynch and Pierre Sermanet. Language conditioned imitation learning over unstructured data. In Dylan A. Shell, Marc Toussaint, and M. Ani Hsieh, editors, Robotics: Science and Systems XVII, Virtual Event, July 12-16, 2021, 2021. doi: 10.15607/RSS.2021.XVII.047. URL https://doi.org/10.15607/RSS.2021.XVII.047."
+      }
+    },
+    {
+      "id": "p155-ref-37",
+      "role": "cited",
+      "group": "method",
+      "label": "Interactive language",
+      "title": "Interactive language: Talking to robots in real time",
+      "authors": "Corey Lynch, Ayzaan Wahid, Jonathan Tompson, Tianli Ding, James Betker, Robert Baruch, Travis Armstrong, and Pete Florence.",
+      "year": 2022,
+      "venue": "CoRR, abs/2210.06407",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          11
+        ],
+        "reference": "[38] Corey Lynch, Ayzaan Wahid, Jonathan Tompson, Tianli Ding, James Betker, Robert Baruch, Travis Armstrong, and Pete Florence. Interactive language: Talking to robots in real time. CoRR, abs/2210.06407, 2022. doi: 10.48550/ ARXIV.2210.06407. URL https://doi.org/10.48550/arXiv."
+      }
+    },
+    {
+      "id": "p155-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Interactive learning from policy-dependent human feedback",
+      "title": "Interactive learning from policy-dependent human feedback",
+      "authors": "James MacGlashan, Mark K. Ho, Robert Tyler Loftin, Bei Peng, Guan Wang, David L. Roberts, Matthew E. Taylor, and Michael L. Littman.",
+      "year": 2017,
+      "venue": "In Doina Precup and Yee Whye Teh, editors, Proceedings of the 34th International Conference on Machine Learning, ICML",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[39] James MacGlashan, Mark K. Ho, Robert Tyler Loftin, Bei Peng, Guan Wang, David L. Roberts, Matthew E. Taylor, and Michael L. Littman. Interactive learning from policy-dependent human feedback. In Doina Precup and Yee Whye Teh, editors, Proceedings of the 34th International Conference on Machine Learning, ICML 2017, Sydney, NSW, Australia, 6-11 August 2017, volume 70 of Proceedings of Machine Learning Research, pages 2285–2294. PMLR, 2017. URL http://proceedings.mlr. press/v70/macglashan17a.html."
+      }
+    },
+    {
+      "id": "p155-ref-39",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Core challenges of social robot navigation",
+      "title": "Core challenges of social robot navigation: A survey",
+      "authors": "Christoforos Mavrogiannis, Francesca Baldini, Allan Wang, Dapeng Zhao, Pete Trautman, Aaron Steinfeld, and Jean Oh.",
+      "year": 2023,
+      "venue": "ACM Transactions on Human-Robot Interaction, 12(3):1–39",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[40] Christoforos Mavrogiannis, Francesca Baldini, Allan Wang, Dapeng Zhao, Pete Trautman, Aaron Steinfeld, and Jean Oh. Core challenges of social robot navigation: A survey. ACM Transactions on Human-Robot Interaction, 12(3):1–39, 2023."
+      }
+    },
+    {
+      "id": "p155-ref-40",
+      "role": "cited",
+      "group": "method",
+      "label": "Unified learning from demonstrations, corrections, and preferences during physical human-robot inter",
+      "title": "Unified learning from demonstrations, corrections, and preferences during physical human-robot interaction",
+      "authors": "Shaunak A. Mehta and Dylan P. Losey.",
+      "year": 2024,
+      "venue": "ACM Trans. Hum. Robot Interact., 13(3):39:1–39:25",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[41] Shaunak A. Mehta and Dylan P. Losey. Unified learning from demonstrations, corrections, and preferences during physical human-robot interaction. ACM Trans. Hum. Robot Interact., 13(3):39:1–39:25, 2024. doi: 10.1145/3623384. URL https://doi.org/10.1145/3623384."
+      }
+    },
+    {
+      "id": "p155-ref-41",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Lessons learned from designing and evaluating a robot-assisted feeding system for out-of-lab use",
+      "title": "Lessons learned from designing and evaluating a robot-assisted feeding system for out-of-lab use",
+      "authors": "Amal Nanavati, Ethan K Gordon, Taylor A Kessler Faulkner, Yuxin Ray Song, Jonathan Ko, Tyler Schrenk, Vy Nguyen, Bernie Hao Zhu, Haya Bolotski, Atharva Kashyap, et al.",
+      "year": 2025,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[42] Amal Nanavati, Ethan K Gordon, Taylor A Kessler Faulkner, Yuxin Ray Song, Jonathan Ko, Tyler Schrenk, Vy Nguyen, Bernie Hao Zhu, Haya Bolotski, Atharva Kashyap, et al. Lessons learned from designing and evaluating a robot-assisted feeding system for out-of-lab use. In 2025 20th ACM/IEEE International Conference on Human-Robot Interaction (HRI), pages 696–707. IEEE, 2025."
+      }
+    },
+    {
+      "id": "p155-ref-42",
+      "role": "cited",
+      "group": "method",
+      "label": "Transfer learning of human preferences for proactive robot assistance in assembly tasks",
+      "title": "Transfer learning of human preferences for proactive robot assistance in assembly tasks",
+      "authors": "Heramb Nemlekar, Neel Dhanaraj, Angelos Guan, Satyandra K Gupta, and Stefanos Nikolaidis.",
+      "year": 2023,
+      "venue": "In Proceedings of the",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[43] Heramb Nemlekar, Neel Dhanaraj, Angelos Guan, Satyandra K Gupta, and Stefanos Nikolaidis. Transfer learning of human preferences for proactive robot assistance in assembly tasks. In Proceedings of the 2023 ACM/IEEE International Conference on Human-Robot Interaction, pages 575–583, 2023."
+      }
+    },
+    {
+      "id": "p155-ref-43",
+      "role": "cited",
+      "group": "method",
+      "label": "Algorithms for inverse reinforcement learning",
+      "title": "Algorithms for inverse reinforcement learning",
+      "authors": "Andrew Y. Ng and Stuart Russell.",
+      "year": 2000,
+      "venue": "In Pat Langley, editor, Proceedings of the Seventeenth International Conference on Machine Learning (ICML",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[44] Andrew Y. Ng and Stuart Russell. Algorithms for inverse reinforcement learning. In Pat Langley, editor, Proceedings of the Seventeenth International Conference on Machine Learning (ICML 2000), Stanford University, Stanford, CA, USA, June 29 - July 2, 2000, pages 663–670. Morgan Kaufmann, 2000."
+      }
+    },
+    {
+      "id": "p155-ref-44",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Training language models to follow instructions with human feedback",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul F Christiano, Jan Leike, and Ryan Lowe.",
+      "year": 2022,
+      "venue": "In S. Koyejo, S. Mohamed, A. Agarwal, D. Belgrave, K. Cho, and A. Oh, editors, Advances in Neural Information Processing Systems, volume 35",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[45] Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, John Schulman, Jacob Hilton, Fraser Kelton, Luke Miller, Maddie Simens, Amanda Askell, Peter Welinder, Paul F Christiano, Jan Leike, and Ryan Lowe. Training language models to follow instructions with human feedback. In S. Koyejo, S. Mohamed, A. Agarwal, D. Belgrave, K. Cho, and A. Oh, editors, Advances in Neural Information Processing Systems, volume 35, pages 27730–27744. Curran Associates, Inc., 2022. URL https: //proceedings.neurips.cc/paper_files/paper/2022/file/ b1efde53be364a73914f58805a001731-Paper-Conference. pdf."
+      }
+    },
+    {
+      "id": "p155-ref-46",
+      "role": "cited",
+      "group": "method",
+      "label": "Preference-conditioned language-guided abstraction",
+      "title": "Preference-conditioned language-guided abstraction",
+      "authors": "Andi Peng, Andreea Bobu, Belinda Z Li, Theodore R Sumers, Ilia Sucholutsky, Nishanth Kumar, Thomas L Griffiths, and Julie A Shah.",
+      "year": 2024,
+      "venue": "In Proceedings of the",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[47] Andi Peng, Andreea Bobu, Belinda Z Li, Theodore R Sumers, Ilia Sucholutsky, Nishanth Kumar, Thomas L Griffiths, and Julie A Shah. Preference-conditioned language-guided abstraction. In Proceedings of the 2024 ACM/IEEE International Conference on Human-Robot Interaction, pages 572–581, 2024."
+      }
+    },
+    {
+      "id": "p155-ref-47",
+      "role": "cited",
+      "group": "method",
+      "label": "Adaptive language-guided abstraction from contrastive explanations",
+      "title": "Adaptive language-guided abstraction from contrastive explanations",
+      "authors": "Andi Peng, Belinda Z. Li, Ilia Sucholutsky, Nishanth Kumar, Julie Shah, Jacob Andreas, and Andreea Bobu.",
+      "year": 2024,
+      "venue": "In Pulkit Agrawal, Oliver Kroemer, and Wolfram Burgard, editors, Conference on Robot Learning, 6-9 November",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[48] Andi Peng, Belinda Z. Li, Ilia Sucholutsky, Nishanth Kumar, Julie Shah, Jacob Andreas, and Andreea Bobu. Adaptive language-guided abstraction from contrastive explanations. In Pulkit Agrawal, Oliver Kroemer, and Wolfram Burgard, editors, Conference on Robot Learning, 6-9 November 2024, Munich, Germany, volume 270 of Proceedings of Machine Learning Research, pages 3425– 3438. PMLR, 2024. URL https://proceedings.mlr.press/ v270/peng25c.html."
+      }
+    },
+    {
+      "id": "p155-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "Bayesian inverse reinforcement learning",
+      "title": "Bayesian inverse reinforcement learning",
+      "authors": "Deepak Ramachandran and Eyal Amir.",
+      "year": 2007,
+      "venue": "In Proceedings of the 20th International Joint Conference on Artifical Intelligence, IJCAI’07",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[50] Deepak Ramachandran and Eyal Amir. Bayesian inverse reinforcement learning. In Proceedings of the 20th International Joint Conference on Artifical Intelligence, IJCAI’07, pages 2586–2591, San Francisco, CA, USA, 2007. Morgan Kaufmann Publishers Inc. URL http: //dl.acm.org/citation.cfm?id=1625275.1625692."
+      }
+    },
+    {
+      "id": "p155-ref-50",
+      "role": "cited",
+      "group": "method",
+      "label": "Sam 2",
+      "title": "Sam 2: Segment anything in images and videos",
+      "authors": "Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al.",
+      "year": 2025,
+      "venue": "In International Conference on Learning Representations, volume",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[51] Nikhila Ravi, Valentin Gabeur, Yuan-Ting Hu, Ronghang Hu, Chaitanya Ryali, Tengyu Ma, Haitham Khedr, Roman Rädle, Chloe Rolland, Laura Gustafson, et al. Sam 2: Segment anything in images and videos. In International Conference on Learning Representations, volume 2025, pages 28085–28128, 2025."
+      }
+    },
+    {
+      "id": "p155-ref-51",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Robots that ask for help",
+      "title": "Robots that ask for help: Uncertainty alignment for large language model planners",
+      "authors": "Allen Z. Ren, Anushri Dixit, Alexandra Bodrova, Sumeet Singh, Stephen Tu, Noah Brown, Peng Xu, Leila Takayama, Fei Xia, Jake Varley, Zhenjia Xu, Dorsa Sadigh, Andy Zeng, and Anirudha Majumdar.",
+      "year": 2023,
+      "venue": "In Jie Tan, Marc Toussaint, and Kourosh Darvish, editors, Conference on Robot Learning, CoRL",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[52] Allen Z. Ren, Anushri Dixit, Alexandra Bodrova, Sumeet Singh, Stephen Tu, Noah Brown, Peng Xu, Leila Takayama, Fei Xia, Jake Varley, Zhenjia Xu, Dorsa Sadigh, Andy Zeng, and Anirudha Majumdar. Robots that ask for help: Uncertainty alignment for large language model planners. In Jie Tan, Marc Toussaint, and Kourosh Darvish, editors, Conference on Robot Learning, CoRL 2023, 6-9 November 2023, Atlanta, GA, USA, volume 229 of Proceedings of Machine Learning Research, pages 661–"
+      }
+    },
+    {
+      "id": "p155-ref-53",
+      "role": "cited",
+      "group": "method",
+      "label": "Planning for autonomous cars that leverage effects on human actions",
+      "title": "Planning for autonomous cars that leverage effects on human actions",
+      "authors": "D. Sadigh, S. Sastry, S. Seshia, and Anca D. Dragan.",
+      "year": 2016,
+      "venue": "In Robotics: Science and Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[53] D. Sadigh, S. Sastry, S. Seshia, and Anca D. Dragan. Planning for autonomous cars that leverage effects on human actions. In Robotics: Science and Systems, 2016."
+      }
+    },
+    {
+      "id": "p155-ref-54",
+      "role": "cited",
+      "group": "method",
+      "label": "Active preference-based learning of reward functions",
+      "title": "Active preference-based learning of reward functions",
+      "authors": "Dorsa Sadigh, Anca D Dragan, Shankar Sastry, and Sanjit A Seshia.",
+      "year": 2017,
+      "venue": "In Robotics: Science and systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          12
+        ],
+        "reference": "[54] Dorsa Sadigh, Anca D Dragan, Shankar Sastry, and Sanjit A Seshia. Active preference-based learning of reward functions. In Robotics: Science and systems, 2017."
+      }
+    },
+    {
+      "id": "p155-ref-56",
+      "role": "cited",
+      "group": "method",
+      "label": "Teaching robots to span the space of functional expressive motion",
+      "title": "Teaching robots to span the space of functional expressive motion",
+      "authors": "A. Sripathy, A. Bobu, Z. Li, K. Sreenath, D. S. Brown, and A. D. Dragan.",
+      "year": 2022,
+      "venue": "In International Conference on Intelligent Robots and Systems (IROS)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[56] A. Sripathy, A. Bobu, Z. Li, K. Sreenath, D. S. Brown, and A. D. Dragan. Teaching robots to span the space of functional expressive motion. In International Conference on Intelligent Robots and Systems (IROS), 2022."
+      }
+    },
+    {
+      "id": "p155-ref-57",
+      "role": "cited",
+      "group": "method",
+      "label": "Language-conditioned imitation learning for robot manipulation tasks",
+      "title": "Language-conditioned imitation learning for robot manipulation tasks",
+      "authors": "Simon Stepputtis, Joseph Campbell, Mariano J. Phielipp, Stefan Lee, Chitta Baral, and Heni Ben Amor.",
+      "year": 2020,
+      "venue": "In Hugo Larochelle, Marc’Aurelio Ranzato, Raia Hadsell, Maria-Florina Balcan, and Hsuan-Tien Lin, editors, Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[57] Simon Stepputtis, Joseph Campbell, Mariano J. Phielipp, Stefan Lee, Chitta Baral, and Heni Ben Amor. Language-conditioned imitation learning for robot manipulation tasks. In Hugo Larochelle, Marc’Aurelio Ranzato, Raia Hadsell, Maria-Florina Balcan, and Hsuan-Tien Lin, editors, Advances in Neural Information Processing Systems 33: Annual Conference on Neural Information Processing Systems 2020, NeurIPS 2020, December 6-12, 2020, virtual, 2020. URL https://proceedings.neurips.cc/paper/2020/hash/ 9909794d52985cbc5d95c26e31125d1a-Abstract.html."
+      }
+    },
+    {
+      "id": "p155-ref-58",
+      "role": "cited",
+      "group": "method",
+      "label": "Modeling human response to robot errors for timely error detection",
+      "title": "Modeling human response to robot errors for timely error detection",
+      "authors": "Maia Stiber, Russell Taylor, and Chien-Ming Huang.",
+      "year": 2022,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[58] Maia Stiber, Russell Taylor, and Chien-Ming Huang. Modeling human response to robot errors for timely error detection. In 2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 676–683. IEEE, 2022."
+      }
+    },
+    {
+      "id": "p155-ref-60",
+      "role": "cited",
+      "group": "method",
+      "label": "Help or hindrance",
+      "title": "Help or hindrance: Understanding the impact of robot communication in action teams",
+      "authors": "Tauhid Tanjim, Jonathan St George, Kevin Ching, and Angelique Taylor.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2506.08892",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[60] Tauhid Tanjim, Jonathan St George, Kevin Ching, and Angelique Taylor. Help or hindrance: Understanding the impact of robot communication in action teams. arXiv preprint arXiv:2506.08892, 2025."
+      }
+    },
+    {
+      "id": "p155-ref-61",
+      "role": "cited",
+      "group": "method",
+      "label": "Lams",
+      "title": "Lams: Llm-driven automatic mode switching for assistive teleoperation",
+      "authors": "Yiran Tao, Jehan Yang, Dan Ding, and Zackory Erickson.",
+      "year": 2025,
+      "venue": "In",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[61] Yiran Tao, Jehan Yang, Dan Ding, and Zackory Erickson. Lams: Llm-driven automatic mode switching for assistive teleoperation. In 2025 20th ACM/IEEE International Conference on Human-Robot Interaction (HRI), pages 242–251. IEEE, 2025."
+      }
+    },
+    {
+      "id": "p155-ref-62",
+      "role": "cited",
+      "group": "method",
+      "label": "Understanding natural language commands for robotic navigation and mobile manipulation",
+      "title": "Understanding natural language commands for robotic navigation and mobile manipulation",
+      "authors": "Stefanie Tellex, Thomas Kollar, Steven Dickerson, Matthew R. Walter, Ashis Gopal Banerjee, Seth J. Teller, and Nicholas Roy.",
+      "year": 2011,
+      "venue": "In Wolfram Burgard and Dan Roth, editors, Proceedings of the Twenty-Fifth AAAI Conference on Artificial Intelligence, AAAI",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[62] Stefanie Tellex, Thomas Kollar, Steven Dickerson, Matthew R. Walter, Ashis Gopal Banerjee, Seth J. Teller, and Nicholas Roy. Understanding natural language commands for robotic navigation and mobile manipulation. In Wolfram Burgard and Dan Roth, editors, Proceedings of the Twenty-Fifth AAAI Conference on Artificial Intelligence, AAAI 2011, San Francisco, California, USA, August 7-11, 2011, pages 1507–1514. AAAI Press, 2011. doi: 10.1609/AAAI.V25I1.7979. URL https://doi.org/10.1609/aaai.v25i1.7979."
+      }
+    },
+    {
+      "id": "p155-ref-63",
+      "role": "cited",
+      "group": "method",
+      "label": "Learning a prior over intent via metainverse reinforcement learning",
+      "title": "Learning a prior over intent via metainverse reinforcement learning",
+      "authors": "Kelvin Xu, Ellis Ratner, Anca Dragan, Sergey Levine, and Chelsea Finn.",
+      "year": 2019,
+      "venue": "CoRR, abs/1805.12573",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[63] Kelvin Xu, Ellis Ratner, Anca Dragan, Sergey Levine, and Chelsea Finn. Learning a prior over intent via metainverse reinforcement learning. CoRR, abs/1805.12573, 2019. URL http://arxiv.org/abs/1805.12573."
+      }
+    },
+    {
+      "id": "p155-ref-64",
+      "role": "cited",
+      "group": "method",
+      "label": "Trajectory improvement and reward learning from comparative language feedback",
+      "title": "Trajectory improvement and reward learning from comparative language feedback",
+      "authors": "Zhaojing Yang, Miru Jun, Jeremy Tien, Stuart Russell, Anca Dragan, and Erdem Biyik.",
+      "year": 2025,
+      "venue": "In Pulkit Agrawal, Oliver Kroemer, and Wolfram Burgard, Learning, volume 270 of Proceedings of Machine Learning Research",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[64] Zhaojing Yang, Miru Jun, Jeremy Tien, Stuart Russell, Anca Dragan, and Erdem Biyik. Trajectory improvement and reward learning from comparative language feedback. In Pulkit Agrawal, Oliver Kroemer, and Wolfram Burgard, Learning, volume 270 of Proceedings of Machine Learning Research, pages 5389–5404. PMLR, 06–09 Nov 2025. URL https://proceedings.mlr.press/v270/yang25e.html."
+      }
+    },
+    {
+      "id": "p155-ref-65",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Conformalized teleoperation",
+      "title": "Conformalized teleoperation: Confidently mapping human inputs to high-dimensional robot actions",
+      "authors": "Michelle Zhao, Reid Simmons, Henny Admoni, and Andrea Bajcsy.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2406.07767",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[65] Michelle Zhao, Reid Simmons, Henny Admoni, and Andrea Bajcsy. Conformalized teleoperation: Confidently mapping human inputs to high-dimensional robot actions. arXiv preprint arXiv:2406.07767, 2024."
+      }
+    },
+    {
+      "id": "p155-ref-67",
+      "role": "cited",
+      "group": "method",
+      "label": "Maximum entropy inverse reinforcement learning",
+      "title": "Maximum entropy inverse reinforcement learning",
+      "authors": "Brian D. Ziebart, Andrew Maas, J. Andrew Bagnell, and Anind K. Dey.",
+      "year": 2008,
+      "venue": "In Proceedings of the 23rd National Conference on Artificial Intelligence - Volume 3, AAAI’08",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          13
+        ],
+        "reference": "[67] Brian D. Ziebart, Andrew Maas, J. Andrew Bagnell, and Anind K. Dey. Maximum entropy inverse reinforcement learning. In Proceedings of the 23rd National Conference on Artificial Intelligence - Volume 3, AAAI’08, pages 1433–1438. AAAI Press, 2008. ISBN 978-1-57735-368-3. URL http://dl.acm.org/citation.cfm?id=1620270.1620297."
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入53条可定位引用。抽取候选67条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 53,
+    "totalReferences": 682
+  }
+}

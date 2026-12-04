@@ -1,0 +1,124 @@
+Q: What actions taken by 
+the ego vehicle can lead to a 
+collision with the object?
+Q: What is the moving 
+status of object in the front
+view camera image?
+Q: What object should be
+noticed first when getting to 
+the next possible location?
+Q: Predict the behavior of 
+the ego vehicle in the
+current scene.
+A: The ego vehicle is slightly 
+steering to the left side of
+the road. The ego vehicle is 
+driving fast in the current
+scene.
+A: The object appears to be 
+a vehicle in the center of the 
+image. Actions that could 
+lead to a collision include
+sudden speeding up and
+lane change. To avoid a 
+collision, the ego should 
+maintain a steady speed and 
+signal intentions clearly.
+A: The ego vehicle should 
+notice the car in the front
+image, as it is moving faster 
+than the ego vehicle. The ego 
+vehicle should maintain its 
+lane and monitor the rear-
+view camera for any changes 
+in the approaching car.
+A: The object at coordinates 
+(0.5073, 0.5778) appears 
+to be turning left. The image 
+shows a vehicle moving from 
+the left side of the image 
+towards the center, 
+indicating a leftward motion
+status.
+Total Score: 0/100
+Brief Summary: 
+The answer correctly 
+identifies the object but fails 
+to prioritize according to the 
+instructions. The description 
+of the object and state are 
+generally accurate, but there 
+are inaccuracies and lack of 
+clarity in the recommended 
+actions for the ego vehicle.
+Total Score: 63/100
+Brief Summary: 
+The predicted answer does 
+not align with the correct 
+answer, and there are 
+inaccuracies in object 
+recognition, location, 
+orientation, environmental 
+conditions, and reasoning.
+Total Score: 87/100
+Total Score: 100/100
+Brief Summary: 
+The answer demonstrates a 
+strong understanding of 
+potential actions that could 
+lead to a collision with the 
+identified object. The 
+reasoning provided is logical 
+and aligns well with safety 
+considerations.
+Brief Summary: 
+The predicted answer 
+receives a perfect score of 
+100 as it exactly matches 
+the correct answer, 
+demonstrates a clear 
+understanding of behavior 
+and details, and provides 
+logical reasoning based on 
+environmental clues.
+Planning
+Perception
+Prediction
+Behavior
+Figure 15. Examples of GPT-4o [2] responses to four tasks and the corresponding evaluation results under the motion blur condition. We
+observe that GPT-4o [2] are influenced by this type of corruption and tend to predict “driving fast” based on it. The example shows the
+potential of visual corruption to influence high-level driving decisions.
+• Advanced VLMs tend to rely predominantly on text-
+based cues to generate responses under conditions of vi-
+sual degradation, even though they are aware of it.
+• Less advanced models demonstrate a stronger depen-
+dence on general knowledge acquired during training, re-
+sulting in responses dominated by learned priors rather
+than situational visual information.
+4.2.3. Fine-Tuned VLM Models
+Thus far, our analysis has primarily focused on general-
+purpose VLMs applied in driving. While this focus is es-
+sential, given that these models serve as foundational archi-
+tectures for task-specific fine-tuning, it remains insufficient
+for evaluating driving-specific capabilities, as these general
+models are not tailored or optimized for autonomous driv-
+ing tasks. In this section, we shift our attention to VLMs
+fine-tuned specifically on driving datasets, reflecting the
+growing body of research dedicated to this area [48, 59, 62].
+Specifically, we select DriveLM [59] and Dolphin [48]
+as representative models for our analysis, as both exhibit
+promising results and are explicitly fine-tuned to enhance
+visual-grounded driving decision-making abilities.
+Driv-
+eLM is fine-tuned on the nuScenes dataset [55], while Dol-
+phin is fine-tuned on the BDD dataset [78]. This distinction
+in fine-tuning datasets offers a unique opportunity to inves-
+tigate the transferability of driving-specific VLMs across
+different datasets, as well as their answer reliability to vi-
+sual corruption.
+The main results are summarized in Tab. 2 and Tab. 5.
+A key observation is that Dolphin [48], which is primarily
+fine-tuned on the BDD [78] dataset, demonstrates signif-
+icant difficulty in answering questions from the nuScenes
+[55] dataset. Given the general capabilities of VLMs to ad-
+12

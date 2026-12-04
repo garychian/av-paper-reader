@@ -1,0 +1,341 @@
+{
+  "source": "data/local-documents/p27/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 2,
+      "rect": [
+        305,
+        204,
+        543,
+        452
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        70,
+        64,
+        543,
+        302
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 9,
+      "rect": [
+        70,
+        447,
+        543,
+        669
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 10,
+      "rect": [
+        305,
+        187,
+        543,
+        301
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 11,
+      "rect": [
+        185,
+        225,
+        426,
+        297
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 9,
+      "rect": [
+        163,
+        95,
+        449,
+        219
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 10,
+      "rect": [
+        70,
+        94,
+        302,
+        147
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 10,
+      "rect": [
+        306,
+        93,
+        543,
+        147
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 10,
+      "rect": [
+        169,
+        465,
+        444,
+        607
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        246,
+        695,
+        543,
+        716
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 5,
+      "rect": [
+        252,
+        139,
+        543,
+        176
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 5,
+      "rect": [
+        216,
+        275,
+        543,
+        312
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        219,
+        335,
+        543,
+        392
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        224,
+        570,
+        543,
+        621
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        252,
+        683,
+        543,
+        728
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 6,
+      "rect": [
+        265,
+        219,
+        543,
+        240
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 6,
+      "rect": [
+        200,
+        346,
+        543,
+        381
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 6,
+      "rect": [
+        246,
+        472,
+        543,
+        508
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 6,
+      "rect": [
+        211,
+        590,
+        543,
+        612
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 7,
+      "rect": [
+        229,
+        140,
+        543,
+        159
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 7,
+      "rect": [
+        211,
+        180,
+        543,
+        209
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 7,
+      "rect": [
+        195,
+        234,
+        543,
+        260
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 7,
+      "rect": [
+        244,
+        274,
+        543,
+        296
+      ]
+    },
+    {
+      "id": "equation15",
+      "page": 7,
+      "rect": [
+        216,
+        407,
+        543,
+        428
+      ]
+    },
+    {
+      "id": "equation16",
+      "page": 7,
+      "rect": [
+        260,
+        539,
+        543,
+        566
+      ]
+    },
+    {
+      "id": "equation17",
+      "page": 7,
+      "rect": [
+        235,
+        605,
+        543,
+        645
+      ]
+    },
+    {
+      "id": "equation18",
+      "page": 7,
+      "rect": [
+        235,
+        659,
+        543,
+        699
+      ]
+    },
+    {
+      "id": "equation19",
+      "page": 8,
+      "rect": [
+        198,
+        84,
+        543,
+        103
+      ]
+    },
+    {
+      "id": "equation20",
+      "page": 8,
+      "rect": [
+        211,
+        407,
+        543,
+        440
+      ]
+    },
+    {
+      "id": "equation21",
+      "page": 8,
+      "rect": [
+        217,
+        449,
+        543,
+        482
+      ]
+    },
+    {
+      "id": "equation22",
+      "page": 8,
+      "rect": [
+        227,
+        514,
+        543,
+        534
+      ]
+    },
+    {
+      "id": "equation23",
+      "page": 7,
+      "rect": [
+        200,
+        501,
+        412,
+        526
+      ]
+    }
+  ],
+  "notes": [
+    "Main text1-10 and11 beforeReferences;refs11-14 excluded.",
+    "equation23 is unnumbered teacher/student softmax distributions p7.",
+    "Eq22 contains pr2-pr2 rather than pr2-pi2, preserve source typo; FP/FN prose ambiguous.",
+    "Conclusion calls frameworkParkRecon3D though main distinguishes benchmarkParkRecon3D andmethodParkGaussian.",
+    "Table2 Scene3precision declines.48to.47 withperception whileclaimbothnetworksimprove;Table3 Scene3recall.48tie.",
+    "Table4Scene3SSIMteacher.93tiesfull.93, notuniquelybest.",
+    "Equation9 gamma1 makespowerlinear butsigmoid stillnonlinear.",
+    "Dataset40Kframesvsfourcameras counting notexplicit; retain numbers without multiplying."
+  ]
+}

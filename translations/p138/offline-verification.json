@@ -1,0 +1,53 @@
+{
+  "translation_pages": 14,
+  "original_body_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "page_map": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+  ],
+  "sha256": "73cabcaaa71161e77cca4a693d7cc8c2d6efe6ada74bdadc6a0377aa771deae8",
+  "assets": {
+    "figures": 3,
+    "tables": 6,
+    "equations": 3
+  },
+  "font": "embedded TrueType UMing CN; cmap checked by builder",
+  "offline_visual_checked": true,
+  "original_pages_visual_checked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "assets_visual_checked": true,
+  "pdfjs_checked": false,
+  "imported": true,
+  "notes": [
+    "References excluded; no appendix.",
+    "Original RR inline definition preserves adjacent English lines; symbol relabeling not specified in original and flagged in Chinese.",
+    "Table-based gains checked separately as percentage points and relative changes."
+  ]
+}

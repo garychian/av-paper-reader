@@ -1,0 +1,57 @@
+Mixed Signals: A Diverse Point Cloud Dataset for Heterogeneous LiDAR V2X
+Collaboration
+Katie Z Luo*,1 Minh-Quan Dao*,2,†
+Zhenzhen Liu*,1 Mark Campbell1
+Wei-Lun Chao4 Kilian Q Weinberger1
+Ezio Malis2 Vincent Fr´emont5 Bharath Hariharan1 Mao Shan3 Stewart Worrall3 Julie Stephany Berrio Perez3
+1Cornell University
+2Inria
+3University of Sydney
+4The Ohio State University
+5 ´Ecole Centrale de Nantes
+Figure 1. Six samples of the scenes in the dataset. The different agent’s LiDAR point clouds are colored as follows: electric vehicle-001
+(EV-1) in purple, electric vehicle-002 (EV-2) in red, urban vehicle (Laser) in yellow, and the RSU DOME and TOP LiDARs in green
+and blue, respectively. We also draw the annotated bounding boxes within the scene. Best viewed in color.
+Abstract
+Vehicle-to-everything (V2X) collaborative perception
+has emerged as a promising solution to address the limita-
+tions of single-vehicle perception systems. However, exist-
+ing V2X datasets are limited in scope, diversity, and quality.
+To address these gaps, we present Mixed Signals, a com-
+prehensive V2X dataset featuring 45.1k point clouds and
+240.6k bounding boxes collected from three connected au-
+tonomous vehicles (CAVs) equipped with two different con-
+figurations of LiDAR sensors, plus a roadside unit with dual
+LiDARs. Our dataset provides point clouds and bounding
+box annotations across 10 classes, ensuring reliable data
+for perception training. We provide detailed statistical anal-
+ysis on the quality of our dataset and extensively benchmark
+existing V2X methods on it. Mixed Signals is ready-to-use,
+with precise alignment and consistent annotations across
+time and viewpoints. We hope our work advances research
+*Denotes equal contribution.
+†Correspondences can be directed to minh-quan.dao@inria.fr.
+‡This research is funded by the University of Sydney – Cornell Univer-
+sity Ignition Grants/ Global Strategic Collaboration Awards.
+in the emerging, impactful field of V2X perception. Dataset
+details at https://mixedsignalsdataset.cs.
+cornell.edu/.
+1. Introduction
+In recent years, driver assistance [19, 29] and autonomous
+driving [1, 47] technologies have advanced significantly,
+equipping vehicles with promising capabilities in percep-
+tion [20, 44], planning [13, 15], and control [2, 8]. Most
+of these developments focus on single autonomous vehicle
+scenarios. Despite the advancements, such settings still face
+challenges in complex or unpredictable situations [42]. For
+instance, important traffic participants can be occluded from
+view, or sensors can fail unexpectedly. As autonomous ve-
+hicle deployment increases, new possibilities emerge to ad-
+dress these issues: multiple vehicles can communicate with
+each other and nearby infrastructure, enabling each vehi-
+cle to reliably detect road users even when its own sensors
+miss them by leveraging shared information. This approach
+is commonly referred as vehicle-to-everything (V2X) col-
+laborative perception.
+1
+arXiv:2502.14156v3  [cs.CV]  28 Aug 2025

@@ -1,0 +1,79 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+            Table 1: Trajectory L2 errors and collision rates on the nuScenes dataset.
+
+                                       L2 Error (m) ↓     Collision Rate (%) ↓
+   Method
+                                                 1s   2s   3s  Avg.  1s   2s   3s  Avg.
+
+                       Open-source Generalist Vision Language Models
+
+    Llama-3.2-11B-Vision (Touvron et al., 2023)   1.54 3.31 3.91  2.92    -      -      -      -
+    DeepSeek-VL2-16B (Liu et al., 2025)         0.66 1.68 2.92  1.75    -      -      -      -
+    LLaMA-3.2-11B-Vision (Touvron et al., 2023) 0.52 1.42 2.68  1.54    -      -      -      -
+    Qwen-2.5-VL-3B (Bai et al., 2025)            2.69 4.16 5.78  4.21  0.32 0.54 0.78  0.55
+    Qwen-2.5-VL-7B (Bai et al., 2025)            0.46 1.33 2.55  1.45  0.10 0.18 0.24  0.17
+
+                       Training-based Driving Specialists (Existing Methods)
+
+   UniAD (Hu et al., 2023)                      0.42 0.64 0.91  0.66  0.62 0.58 0.63  0.61
+   VAD (Jiang et al., 2023)                      0.17 0.34 0.60  0.37  0.07 0.17 0.41  0.22
+    BEV-Planner (Li et al., 2024)                 0.16 0.32 0.57  0.35  0.00 0.29 0.73  0.34
+   Ego-MLP (Zhai et al., 2023)                  0.15 0.32 0.59  0.35    -      -      -      -
+
+                   Ours and Key Competitors (Specialized Driving Models)
+
+   DriveVLM (Tian et al., 2024)                 0.18 0.34 0.68  0.40  0.10 0.22 0.45  0.27
+    OmniDrive (Wang et al., 2024)                0.14 0.29 0.55  0.33  0.00 0.13 0.78  0.30
+    DriveVLM-Dual (Tian et al., 2024)            0.15 0.29 0.48  0.31  0.05 0.08 0.17  0.10
+  EMMA (Hwang et al., 2024)                  0.14 0.29 0.54  0.32    -      -      -      -
+  EMMA+ (Hwang et al., 2024)                0.13 0.27 0.48  0.29    -      -      -      -
+   Imprompt-VLA                              0.13 0.27 0.53  0.30    -      -      -      -
+
+    AutoDrive-R² 3B                            0.35 0.49 0.62  0.49  0.13 0.44 0.87  0.48
+    AutoDrive-R² 7B                            0.13 0.19 0.25  0.19  0.00 0.07 0.12  0.07
+
+
+
+
+mixed traffic scenarios. These constraints explicitly bridge the gap between perception-driven plan-
+ning and actuator-level control, ensuring that predicted trajectories align with the physical bound-
+aries while maintaining ride quality.
+
+Temporal Smoothness: Ensuring Navigation Reliability Temporal discontinuities in trajectory
+predictions fundamentally undermine the reliability of autonomous driving systems. When steering
+or acceleration commands exhibit sudden jumps between time steps, the predicted trajectories may
+lose coherence, which further compromises the system’s ability to maintain stable, predictable mo-
+tion patterns required for safe navigation. To address this, we introduce a temporal smoothness term
+rtem that penalizes rapid variations in consecutive control signals:
+
+
+
+                      N              N
+                         1                  2   1                  2
+                        rtem = X  θj −θj−1  + X vk −vk−1    .                    (7)
+               N           N
+                             j=1                 k=1
+
+
+Such design ensures temporal coherence of predicted trajectories. By explicitly constraining the rate
+of change in both steering and velocity, the reward function filters out unstable oscillations that could
+destabilize the vehicle’s state estimation. This regularization effect strengthens the model’s ability
+to generalize across diverse driving scenarios while maintaining safety margins during execution.
+
+Integrated Reward Function. The final reward synthesizes all dimensions with learnable weights:
+
+
+                          racc = λpos · rpos + λste · rste + λvel · rvel + λtem · rtem.                     (8)
+
+
+Here, λpos, λste, λvel, λtem are learnable coefficients that balance trade-offs between competing ob-
+jectives. We set them all equal one in experiments. This holistic formulation ensures the model
+generates trajectories that are geometrically accurate, dynamically feasible, and temporally smooth,
+addressing the multifaceted challenges of autonomous driving.
+
+
+                                       6

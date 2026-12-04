@@ -1,0 +1,70 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+1  INTRODUCTION
+
+
+Autonomous driving technologies have witnessed rapid advancements in recent years.  These
+systems typically take sensor data as input and then output planning trajectories.  Traditional
+pipelines (Kendall et al., 2019; Chen et al., 2021) usually adopt architectures with separate percep-
+tion, mapping, prediction, and planning modules. Such design may suffer from two key limitations:
+error accumulation and lack joint optimization across components, leading to performance degra-
+dation. In contrast, modern methods (Hu et al., 2023; Jiang et al., 2023; Chen et al., 2024) unify
+these complex systems into a single end-to-end paradigm, which naturally offers three main benefits:
+system simplification, enhanced robustness, and alleviated error accumulation.
+
+However, these end-to-end methods primarily focus on trajectory planning while lacking the con-
+textual reasoning necessary for complex driving scenarios. To address this limitation, recent works
+integrate Vision-Language Models (VLMs) into autonomous driving systems, leveraging their pre-
+trained reasoning capabilities to enhance decision-making in challenging situations (Shao et al.,
+2024a; Wang et al., 2023; Tian et al., 2024). Unlike traditional approaches that train perception-
+policy modules from scratch, VLM-based methods instead fine-tune pre-trained models by lever-
+aging pre-training on millions of image-text pairs, enhancing vehicles to interpret dynamic traffic
+situations and develop sophisticated navigation strategies. Despite promising results, current VLM-
+based systems still struggle with consistently producing accurate planning outputs.
+
+Building upon VLMs, Vision-Language-Action models (VLA) further extend reasoning capabilities
+to final action prediction, enabling robots and autonomous vehicles to generate precise actions from
+visual inputs and textual instructions (Yang et al., 2025). This advancement has led to the adoption of
+similar action generation mechanisms in autonomous driving, with approaches like π0 (Black et al.,
+2024) inspiring the development of action tokenizer that produce precise planning trajectories (Zhou
+et al., 2025b).
+
+However, current VLA approaches in autonomous driving typically face two critical limitations
+that hinder their practical deployment: First, existing trajectory generation framework often pro-
+duce physically infeasible outputs. Existing approaches that directly generate textual commands or
+waypoints via VLMs frequently produce physically-infeasible outputs and exhibit model collapse.
+While intermediate representations like meta-actions or latent action tokens have been proposed to
+mitigate these issues, these designs violate the end-to-end optimization principle and significantly
+increase model complexity overhead. Second, current systems demonstrate inadequate reasoning
+capabilities for complex driving scenarios. Since most methods employ simplistic reasoning strate-
+gies, they fail to account for both complicated road condition and vehicle kinematic constraints,
+resulting predicted trajectories significantly deviate from real-world requirements. These limita-
+tions underscore the critical need for a novel VLA framework that balances architectural simplicity,
+robust contextual understanding, and strict physical constraints.
+
+To overcome these challenges, we propose AutoDrive-R², a novel VLA framework that enhances
+both reasoning quality and physical feasibility through a two-stage training approach. Our key
+insight is that effective autonomous driving requires structured reasoning processes that can be sys-
+tematically validated and refined. Specifically, to address the inadequacy of contextual reasoning
+for complex driving scenarios, we first construct nuScenesR²-6K, a chain-of-thought (CoT) dataset
+for supervised fine-tuning (SFT). nuScenesR²-6K is the first dataset in autonomous driving that
+stimulates both reasoning and self-reflection capabilities for VLA models. Unlike prior datasets,
+nuScenesR²-6K provides not only ground-truth trajectories but also the underlying reasoning and
+self-reflection steps, ensuring both the correctness and causal plausibility of driving behavior.
+
+Furthermore, to resolve the challenge of physically infeasible trajectory generation, we further de-
+velop a physics-grounded reward framework tailored to group relative policy optimization (GRPO)
+of autonomous driving tasks. By explicitly incorporating spatial alignment, vehicle dynamic and
+temporal smoothness constraints into consideration, our physics-grounded reward enables reinforce-
+ment learning to adapt to diverse driving scenarios and vehicle dynamics while maintaining physical
+feasibility and motion comfort. Comprehensive experiments on nuScenes and Waymo benchmarks
+demonstrate that AutoDrive-R² achieves state-of-the-art performance. Our key contributions are:
+
+• We introduce AutoDrive-R², a novel VLA framework that enables semantic reasoning with self-
+  reflection step and trajectory planning from visual information and language instructions.
+
+
+                                       2

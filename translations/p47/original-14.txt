@@ -1,0 +1,66 @@
+               CAM_FRONT_LEFT                     CAM_FRONT                           CAM_FRONT_RIGHT
+
+
+
+
+
+              CAM_BACK_LEFT                     CAM_BACK                           CAM_BACK_RIGHT
+
+
+
+
+
+             GT point cloud at 0s       GT point cloud at 1s      GT point cloud at 2s      GT point cloud at 3s
+
+
+
+
+
+                       Generated 0s                Generated 1s                Generated 2s               Generated 3s
+
+
+
+
+
+                     Chamfer Distance: 0.66          Chamfer Distance: 1.76           Chamfer Distance: 1.51          Chamfer Distance: 1.37
+
+      Q: Can you provide a summary of the current driving scenario based on the input images?
+       A: The environment is enveloped in the darkness of night, with only streetlights and the headlights of vehicles providing illumination. Directly ahead, the road
+          is glistening with moisture, suggesting recent rain, and it appears to be slick, requiring careful navigation. To the right, the glow of tail lights indicates the
+        presence of other vehicles, possibly moving or parked along the side of the road. On the left, the road curves, hinting at a right turn ahead. The rear views
+      show no immediate signs of traffic, but the low visibility necessitates heightened awareness of any potential vehicles or obstacles that may be obscured by the
+        darkness.
+      Q: Are there any traffic lights or stop signs visible?
+       A: No traffic lights or stop signs are visible in the immediate vicinity, indicating the absence of immediate traffic control devices in this section of the road.
+      Q: Can you describe any road signs and their possible meanings?
+       A: There are a few road signs visible, such as a 'No Entry' sign for a side road which suggests that it is not a through street and other regulatory signs that may not
+       be fully visible due to the darkness.
+      Q: What is the condition of the road surface, and how should it affect driving behavior?
+       A: The road surface is wet, likely from recent rain, which should lead to a more cautious driving approach with reduced speed to prevent skidding.
+      Q: Is there any other vehicle around you?
+       A: Yes, there are headlights visible in the distance from another vehicle, suggesting there are cars on the road, but there are no vehicles in close proximity to us.
+      Q: Considering the wet road conditions and the solitary oncoming vehicle, what precautions should the driver take?
+       A: The driver should maintain a lower speed to account for longer stopping distances on wet roads, use headlights to increase visibility, and be vigilant for the
+       oncoming vehicle, ready to react if it enters our lane.
+      Q: What can be inferred about the area surrounding the road?
+       A: The presence of trees and sparse buildings, along with the lack of immediate traffic in the rear views, suggests that this is a suburban or semi-rural area with
+       lower traffic density.
+      Q: Is there any immediate traffic behind the vehicle?
+       A: There is no immediate traffic visible directly behind the vehicle, as the rear views show a clear path with no other vehicles in close proximity.
+      Q: How should the driver execute a right turn in these conditions?
+       A: The driver should signal well in advance, reduce speed due to the wet road, and check mirrors and blind spots for unseen traffic or cyclists before making the
+         right turn.
+      Q: What action should be taken in the current driving scenario?
+       A: Given the low-light conditions and wet road, the vehicle should proceed with caution, preparing for a right turn.\n- Ensure the headlights and taillights are on
+         for visibility.\n- Slow down to account for the longer stopping distance on the wet road surface.\n- Check the right side mirror and blind spot for any cyclists or
+        vehicles that may be approaching from behind.\n- Signal well in advance to inform any possible vehicles behind of the intention to turn right.
+
+                                                                                  (c)
+
+Figure S2. Qualitative results for future generation and scene understanding. From top to bottom, each sub-figure displays the multi-view
+input of the current scene, the ground truth scene evolution, the generated scene evolution, and the scene understanding result.
+
+
+
+
+                                                 14

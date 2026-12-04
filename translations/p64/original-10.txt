@@ -1,0 +1,309 @@
+Table 5. Evaluations on corruption awareness. “MCQ” represents questions that directly ask about the current corruption types. “VQA”
+represents questions in perception, prediction, and planning but augmented with explicit corruption context information, averaged across
+three driving tasks. “CAP” represents captioning questions that ask detailed descriptions at both object-level and corruption-level.
+Method
+Weather
+External
+Sensor
+Motion
+Transmission
+MCQ
+VQA
+CAP
+MCQ
+VQA
+CAP
+MCQ
+VQA
+CAP
+MCQ
+VQA
+CAP
+MCQ
+VQA
+CAP
+GPT-4o [2]
+57.20
+57.28
+54.90
+29.25
+56.60
+61.98
+44.25
+54.95
+56.53
+34.25
+59.20
+56.25
+36.83
+53.95
+57.57
+LLaVA-1.57B [43]
+69.70
+35.49
+35.91
+26.50
+29.17
+34.95
+18.83
+30.64
+33.15
+71.25
+33.43
+35.18
+10.17
+27.28
+34.38
+LLaVA-1.513B [43]
+61.60
+39.76
+37.76
+15.50
+34.55
+37.83
+24.08
+35.48
+36.08
+79.75
+36.46
+36.42
+15.50
+32.53
+34.33
+LLaVA-NeXT [44]
+69.70
+36.96
+48.52
+48.50
+30.32
+57.18
+21.83
+30.40
+44.37
+66.00
+34.20
+50.44
+11.83
+29.43
+53.50
+InternVL2 [12]
+59.90
+48.72
+48.60
+50.75
+47.74
+57.82
+29.92
+45.06
+51.14
+68.25
+49.51
+49.67
+30.00
+43.42
+54.24
+Phi-3 [1]
+40.00
+40.59
+45.61
+25.00
+31.44
+45.99
+16.83
+35.58
+43.71
+31.25
+42.92
+48.43
+27.67
+33.04
+41.35
+Phi-3.5 [1]
+60.60
+41.82
+45.97
+21.25
+36.89
+30.95
+25.58
+34.66
+39.30
+33.00
+46.03
+49.33
+39.67
+33.47
+39.67
+Oryx [46]
+53.20
+40.43
+48.95
+45.00
+40.68
+56.06
+50.50
+36.71
+48.55
+72.50
+40.01
+48.33
+39.67
+36.98
+49.87
+Qwen2-VL7B [67]
+76.70
+49.33
+45.12
+37.50
+47.62
+51.24
+22.83
+39.45
+47.23
+57.00
+47.40
+47.74
+35.83
+42.31
+48.60
+Qwen2-VL72B [67]
+59.80
+51.05
+48.55
+45.50
+50.57
+57.25
+52.25
+45.89
+48.59
+58.25
+50.85
+47.88
+44.83
+46.23
+50.50
+DriveLM [59]
+21.20
+42.86
+20.04
+21.25
+37.49
+21.92
+9.00
+36.68
+15.56
+22.25
+42.05
+17.07
+17.50
+39.56
+10.37
+Dolphins [48]
+54.30
+30.21
+31.08
+3.00
+30.42
+29.38
+9.42
+26.83
+26.30
+9.25
+29.82
+28.05
+21.50
+28.86
+27.65
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+GPT Score
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+ROUGE-L
+(a) Open-Ended Questions
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+GPT score
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+Accuracy
+(b) Multiple Choice Questions
+Figure 12. Correlations when using different metrics. We study
+how well accuracy or ROUGE-L [40] matches the GPT scores for
+open-ended questions and multiple-choice questions (MCQs), re-
+spectively. We find that ROUGE-L [40] fails to reflect semantic
+information (e.g., key object) that is critical in driving. Contrarily,
+accuracy aligns well with the GPT score for MCQ while the GPT
+score can further capture nuanced differences in explanation when
+the answer is correct.
+termine the moving status of the object (480, 520) given
+the camera crash corruption”. These findings suggest that
+some models exhibit a degree of corruption awareness when
+explicitly prompted, recognizing potential unreliability in
+their responses under conditions of severe visual degrada-
+tion. The differences in responses between prompts with
+and without explicit corruption references lead to two sig-
+nificant insights:
+• VLMs demonstrate a limited capacity to identify visual
+corruption when not explicitly prompted.
+• In the absence of corruption-specific prompts, VLMs fre-
+quently rely on general knowledge rather than on the de-
+graded visual information in the current driving scene, of-
+ten generating responses that feign an understanding of
+the visual context.
+These insights raise critical concerns, as reliable au-
+tonomous driving depends on accurate situational aware-
+ness and precise interpretation of environmental cues. The
+observed behavior suggests that current VLMs may lack the
+capacity for actively corruption-aware reasoning, defaulting
+instead to generalized responses and common sense knowl-
+edge (e.g., “going ahead”, “maintain a safe distance”, “be
+cautious”, etc.). This tendency can be considered a form
+of hallucination [27], which undermines the visual ground-
+ing reliability of VLMs within the safety-critical context of
+autonomous driving.
+Conversely, models such as LLaVA-1.5 [43] with 7B and
+13B parameters exhibit minimal performance changes even
+when corruption-specific prompts are provided. This obser-
+vation, when combined with the previous findings, suggests
+two possible explanations: 1) these models may lack the
+capability to detect image corruption, or 2) while aware of
+the corruption, their responses remain dominated by general
+knowledge rather than visual cues, even in clean situations,
+thus lead to unchanged performance.
+To investigate the first hypothesis, we conduct E-2, in
+which we explicitly prompt the VLMs to identify the type
+of visual corruption or determine the number of corrupted
+cameras in scenarios involving camera crash and frame lost
+corruptions [71]. The results, summarized under the MCQ
+columns in Tab. 5, indicate that LLaVA-1.5 [43] achieves
+high accuracy in identifying corruption types, particularly
+in weather and motion corruption scenarios, suggesting that
+it indeed possesses corruption awareness.
+To evaluate the second hypothesis, we analyze the con-
+fusion matrix of responses from LLaVA-1.5 [43]. Remark-
+ably, the model consistently outputs Going ahead across all
+corruption scenarios, regardless of the actual visual context
+(shown in Fig. 21f in Appendix). This uniformity in an-
+swering indicates the model response is based on general
+knowledge rather than counting on visual inputs. Combin-
+ing with the findings in Sec. 4.2.1, we conclude below:
+10

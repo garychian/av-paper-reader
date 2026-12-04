@@ -1,0 +1,278 @@
+{
+  "source": "data/local-documents/p121/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 2,
+      "rect": [
+        110,
+        80,
+        507,
+        166
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        107,
+        72,
+        507,
+        249
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 6,
+      "rect": [
+        107,
+        62,
+        507,
+        170
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        107,
+        79,
+        502,
+        232
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 8,
+      "rect": [
+        107,
+        289,
+        507,
+        366
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 10,
+      "rect": [
+        107,
+        176,
+        507,
+        256
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 7,
+      "rect": [
+        107,
+        106,
+        510,
+        263
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        111,
+        315,
+        501,
+        405
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 9,
+      "rect": [
+        107,
+        114,
+        507,
+        234
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 9,
+      "rect": [
+        107,
+        283,
+        300,
+        356
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 9,
+      "rect": [
+        310,
+        283,
+        507,
+        356
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 10,
+      "rect": [
+        107,
+        108,
+        300,
+        162
+      ]
+    },
+    {
+      "id": "table7",
+      "page": 10,
+      "rect": [
+        311,
+        108,
+        507,
+        162
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        250,
+        703,
+        507,
+        719
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        237,
+        491,
+        507,
+        510
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        260,
+        514,
+        507,
+        534
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        208,
+        167,
+        507,
+        186
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        208,
+        185,
+        507,
+        203
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        208,
+        202,
+        507,
+        221
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 5,
+      "rect": [
+        230,
+        506,
+        507,
+        558
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 6,
+      "rect": [
+        156,
+        295,
+        507,
+        327
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 6,
+      "rect": [
+        228,
+        467,
+        507,
+        501.5
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 6,
+      "rect": [
+        222,
+        549,
+        507,
+        584
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 6,
+      "rect": [
+        218,
+        694,
+        507,
+        738
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 7,
+      "rect": [
+        238,
+        443,
+        507,
+        463
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 7,
+      "rect": [
+        239,
+        503,
+        507,
+        523
+      ]
+    }
+  ],
+  "notes": [
+    "Main body1–10 includingacknowledgments;references11–15 andappendix16–23 excluded.",
+    "All main figures1–6,tables1–7,numbered equations1–13 rendered3x.",
+    "Eq7 includes pruning expression and marginalencoder three-line system.",
+    "Eq8 includes Locc intersection/union definitions andLoi sum.",
+    "Eq11 piecewise includes joint-agent occupancy max expression andfulltime branches."
+  ]
+}

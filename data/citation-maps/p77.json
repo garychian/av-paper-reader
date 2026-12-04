@@ -1,0 +1,977 @@
+{
+  "paperId": "p77",
+  "title": "Less is More: A Simple yet Effective Object-Centric Prompting Strategy for Vision-Language Reasoning in Autonomous Driving",
+  "titleZh": "少即是多：面向自动驾驶视觉语言推理的简单而有效的目标中心提示策略",
+  "authors": "Saiqian Peng, Duanfeng Chu, Liping Lu, Bing Shi",
+  "venue": "ECCV 2026",
+  "absUrl": "https://eccv.ecva.net/virtual/2026/poster/5576",
+  "note": "仅包含原PDF参考文献可定位的直接引用；分组依据题名，不代表正文中的具体采用关系。不创建被引论文互引边。",
+  "groups": [
+    {
+      "id": "method",
+      "label": "相关方法",
+      "colorHint": "teal"
+    },
+    {
+      "id": "data",
+      "label": "数据集、基准与仿真平台",
+      "colorHint": "rose"
+    },
+    {
+      "id": "foundation",
+      "label": "基础模型与通用组件",
+      "colorHint": "indigo"
+    },
+    {
+      "id": "evaluation",
+      "label": "评价、分析与研究背景",
+      "colorHint": "slate"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p77",
+      "role": "center",
+      "label": "Less is More",
+      "title": "Less is More: A Simple yet Effective Object-Centric Prompting Strategy for Vision-Language Reasoning in Autonomous Driving",
+      "authors": "Saiqian Peng, Duanfeng Chu, Liping Lu, Bing Shi",
+      "year": 2026,
+      "venue": "ECCV 2026",
+      "libraryId": "p77",
+      "source": {
+        "pages": [
+          1
+        ],
+        "reference": "Less is More: A Simple yet Effective\nObject-Centric Prompting Strategy for\nVision-Language Reasoning in Autonomous\nDriving\nSaiqian Peng , Liping Lu , Bing Shi , and Duanfeng Chu(B)\nWuhan University of Technology, Wuhan, China\n{psq,luliping,bingshi,chudf}@whut.edu.cn\nAbstract. Large Vision-Language Models (VLMs) show immense po-\ntential in autonomous driving but struggle with precise spatial ground-\ning, often hallucinating when forced to regress continuous image coordi-\nnates. To overcome this, we introduce a \"Less is More\" object-centric\nprompting strategy that fundamentally decouples spatial localization\nfrom logical reasoning. By overlaying detected bounding boxes and dis-\ncrete IDs directly onto multi-view images, the VLM only predicts dis-\ncrete IDs, which are deterministically mapped back to precise coordi-\nnates via an offline lookup table. This model-agnostic approach trans-\nforms error-prone regression into reliable discrete matching without re-\nquiring structural modifications. Extensive evaluations on the DriveLM-\nnuScenes dataset demonstrate striking improvements in comprehensive\ndriving reasoning and spatial grounding. Notably, our method boosts\nthe Accuracy and Match scores of the DriveLM-agent by absolute mar-\ngins of 8.26% and 10.39%, respectively. Furthermore, when applied to\nstronger models, it achieves impressive increases of 11.85% and 20.02%\nin Accuracy and Match for Qwen2.5-VL, as well as 8.75% and 19.88% for\nInternVL-3.5. These consistent gains definitively prove the strong plug-\nand-play generalizability of our paradigm across varying architectures.\nKeywords: Autonomous Driving · Large Vision-Language Models · Vi-\nsual Question Answering · Visual Prompting\n1\nIntroduction\nIn recent years, the integration of Large Vision-Language Models has sparked\na paradigm shift in the field of autonomous driving. While substantial progress\nhas been achieved in core autonomous driving tasks [12, 45], recent advances\nin large models have enabled a more unified framework for complex scene un-\nderstanding, holistic logical reasoning, and human-computer interaction [10,44].\nBy taking single or multi-view driving scene images and a textual prompt as\ninputs, VLMs can perform an array of sophisticated vision-language reasoning\nB Corresponding author.\n"
+      }
+    },
+    {
+      "id": "p77-ref-1",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen2.5-vl technical report",
+      "title": "Qwen2.5-vl technical report",
+      "authors": "Bai, S., Chen, K., Liu, X., Wang, J., Ge, W., Song, S., Dang, K., Wang, P., Wang, S., Tang, J., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2502.13923",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "1. Bai, S., Chen, K., Liu, X., Wang, J., Ge, W., Song, S., Dang, K., Wang, P., Wang, S., Tang, J., et al.: Qwen2.5-vl technical report. arXiv preprint arXiv:2502.13923 (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-2",
+      "role": "cited",
+      "group": "data",
+      "label": "nuscenes",
+      "title": "nuscenes: A multimodal dataset for autonomous driving",
+      "authors": "Caesar, H., Bankiti, V., Lang, A.H., Vora, S., Liong, V.E., Xu, Q., Krishnan, A., Pan, Y., Baldan, G., Beijbom, O.",
+      "year": 2020,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "2. Caesar, H., Bankiti, V., Lang, A.H., Vora, S., Liong, V.E., Xu, Q., Krishnan, A., Pan, Y., Baldan, G., Beijbom, O.: nuscenes: A multimodal dataset for autonomous driving. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 11618–11628 (2020). https://doi.org/10.1109/CVPR42600.2020.01164"
+      }
+    },
+    {
+      "id": "p77-ref-3",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Vip-llava",
+      "title": "Vip-llava: Making large multimodal models understand arbitrary visual prompts",
+      "authors": "Cai, M., Liu, H., Mustikovela, S.K., Meyer, G.P., Chai, Y., Park, D., Lee, Y.J.",
+      "year": 2024,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "3. Cai, M., Liu, H., Mustikovela, S.K., Meyer, G.P., Chai, Y., Park, D., Lee, Y.J.: Vip-llava: Making large multimodal models understand arbitrary visual prompts. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 12914–12923 (2024). https: //doi.org/10.1109/CVPR52733.2024.01227"
+      }
+    },
+    {
+      "id": "p77-ref-4",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Spatialvlm",
+      "title": "Spatialvlm: Endowing vision-language models with spatial reasoning capabilities",
+      "authors": "Chen, B., Xu, Z., Kirmani, S., Ichter, B., Sadigh, D., Guibas, L., Xia, F.",
+      "year": 2024,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "4. Chen, B., Xu, Z., Kirmani, S., Ichter, B., Sadigh, D., Guibas, L., Xia, F.: Spatialvlm: Endowing vision-language models with spatial reasoning capabilities. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 14455–14465 (2024). https: //doi.org/10.1109/CVPR52733.2024.01370"
+      }
+    },
+    {
+      "id": "p77-ref-5",
+      "role": "cited",
+      "group": "method",
+      "label": "Shikra",
+      "title": "Shikra: Unleashing multimodal llm’s referential dialogue magic",
+      "authors": "Chen, K., Zhang, Z., Zeng, W., Zhang, R., Zhu, F., Zhao, R.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2306.15195",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "5. Chen, K., Zhang, Z., Zeng, W., Zhang, R., Zhu, F., Zhao, R.: Shikra: Unleashing multimodal llm’s referential dialogue magic. arXiv preprint arXiv:2306.15195 (2023)"
+      }
+    },
+    {
+      "id": "p77-ref-6",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Ts-vlm",
+      "title": "Ts-vlm: Text-guided softsort pooling for visionlanguage models in multi-view driving reasoning",
+      "authors": "Chen, L., Hassani, H., Nikan, S.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2505.12670",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "6. Chen, L., Hassani, H., Nikan, S.: Ts-vlm: Text-guided softsort pooling for visionlanguage models in multi-view driving reasoning. arXiv preprint arXiv:2505.12670 (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-7",
+      "role": "cited",
+      "group": "method",
+      "label": "Intern vl",
+      "title": "Intern vl: Scaling up vision foundation models and aligning for generic visual-linguistic tasks",
+      "authors": "Chen, Z., Wu, J., Wang, W., Su, W., Chen, G., Xing, S., Zhong, M., Zhang, Q., Zhu, X., Lu, L., Li, B., Luo, P., Lu, T., Qiao, Y., Dai, J.",
+      "year": 2024,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "7. Chen, Z., Wu, J., Wang, W., Su, W., Chen, G., Xing, S., Zhong, M., Zhang, Q., Zhu, X., Lu, L., Li, B., Luo, P., Lu, T., Qiao, Y., Dai, J.: Intern vl: Scaling up vision foundation models and aligning for generic visual-linguistic tasks. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 24185–24198 (2024). https://doi.org/ 10.1109/CVPR52733.2024.02283"
+      }
+    },
+    {
+      "id": "p77-ref-8",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Spatialrgpt",
+      "title": "Spatialrgpt: Grounded spatial reasoning in vision-language models",
+      "authors": "Cheng, A.C., Yin, H., Fu, Y., Guo, Q., Yang, R., Kautz, J., Wang, X., Liu, S.",
+      "year": 2024,
+      "venue": "Advances in Neural Information Processing Systems 37, 135062–135093 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "8. Cheng, A.C., Yin, H., Fu, Y., Guo, Q., Yang, R., Kautz, J., Wang, X., Liu, S.: Spatialrgpt: Grounded spatial reasoning in vision-language models. Advances in Neural Information Processing Systems 37, 135062–135093 (2024)"
+      }
+    },
+    {
+      "id": "p77-ref-9",
+      "role": "cited",
+      "group": "method",
+      "label": "Talk2bev",
+      "title": "Talk2bev: Languageenhanced bird’s-eye view maps for autonomous driving",
+      "authors": "Choudhary, T., Dewangan, V., Chandhok, S., Priyadarshan, S., Jain, A., Singh, A.K., Srivastava, S., Jatavallabhula, K.M., Krishna, K.M.",
+      "year": 2024,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "9. Choudhary, T., Dewangan, V., Chandhok, S., Priyadarshan, S., Jain, A., Singh, A.K., Srivastava, S., Jatavallabhula, K.M., Krishna, K.M.: Talk2bev: Languageenhanced bird’s-eye view maps for autonomous driving. In: 2024 IEEE International Conference on Robotics and Automation (ICRA). pp. 16345–16352 (2024). https://doi.org/10.1109/ICRA57147.2024.10611485"
+      }
+    },
+    {
+      "id": "p77-ref-10",
+      "role": "cited",
+      "group": "foundation",
+      "label": "A survey on multimodal large language models for autonomous driving",
+      "title": "A survey on multimodal large language models for autonomous driving",
+      "authors": "Cui, C., Ma, Y., Cao, X., Ye, W., Zhou, Y., Liang, K., Chen, J., Lu, J., Yang, Z., Liao, K.D., et al.",
+      "year": 2024,
+      "venue": "In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "10. Cui, C., Ma, Y., Cao, X., Ye, W., Zhou, Y., Liang, K., Chen, J., Lu, J., Yang, Z., Liao, K.D., et al.: A survey on multimodal large language models for autonomous driving. In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision. pp. 958–979 (2024)"
+      }
+    },
+    {
+      "id": "p77-ref-11",
+      "role": "cited",
+      "group": "foundation",
+      "label": "An image is worth 16x16 words",
+      "title": "An image is worth 16x16 words: Transformers for image recognition at scale",
+      "authors": "Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., Houlsby, N.",
+      "year": 2021,
+      "venue": "In: Int. Conf. Learn. Represent. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "11. Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., Houlsby, N.: An image is worth 16x16 words: Transformers for image recognition at scale. In: Int. Conf. Learn. Represent. (2021)"
+      }
+    },
+    {
+      "id": "p77-ref-12",
+      "role": "cited",
+      "group": "method",
+      "label": "Artemis",
+      "title": "Artemis: Autoregressive end-to-end trajectory planning with mixture of experts for autonomous driving",
+      "authors": "Feng, R., Xi, N., Chu, D., Wang, R., Deng, Z., Wang, A., Lu, L., Wang, J., Huang, Y.",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters 11(1), 226–233 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15
+        ],
+        "reference": "12. Feng, R., Xi, N., Chu, D., Wang, R., Deng, Z., Wang, A., Lu, L., Wang, J., Huang, Y.: Artemis: Autoregressive end-to-end trajectory planning with mixture of experts for autonomous driving. IEEE Robotics and Automation Letters 11(1), 226–233 (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-13",
+      "role": "cited",
+      "group": "foundation",
+      "label": "G-LLaVA",
+      "title": "G-LLaVA: Solving geometric problem with multi-modal large language model",
+      "authors": "Gao, J., Pi, R., Zhang, J., Ye, J., Zhong, W., Wang, Y., HONG, L., Han, J., Xu, H., Li, Z., Kong, L.",
+      "year": 2025,
+      "venue": "In: Int. Conf. Learn. Represent. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          15,
+          16
+        ],
+        "reference": "13. Gao, J., Pi, R., Zhang, J., Ye, J., Zhong, W., Wang, Y., HONG, L., Han, J., Xu, H., Li, Z., Kong, L.: G-LLaVA: Solving geometric problem with multi-modal large language model. In: Int. Conf. Learn. Represent. (2025) Less is More S. Peng et al."
+      }
+    },
+    {
+      "id": "p77-ref-14",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llama-adapter v2",
+      "title": "Llama-adapter v2: Parameter-efficient visual instruction model",
+      "authors": "Gao, P., Han, J., Zhang, R., Lin, Z., Geng, S., Zhou, A., Zhang, W., Lu, P., He, C., Yue, X., Li, H., Qiao, Y.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2304.15010",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "14. Gao, P., Han, J., Zhang, R., Lin, Z., Geng, S., Zhou, A., Zhang, W., Lu, P., He, C., Yue, X., Li, H., Qiao, Y.: Llama-adapter v2: Parameter-efficient visual instruction model. arXiv preprint arXiv:2304.15010 (2023)"
+      }
+    },
+    {
+      "id": "p77-ref-15",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Multi-frame, lightweight & efficient vision-language models for question answering in autonomous dri",
+      "title": "Multi-frame, lightweight & efficient vision-language models for question answering in autonomous driving",
+      "authors": "Gopalkrishnan, A., Greer, R., Trivedi, M.",
+      "year": 2024,
+      "venue": "In: First Vision and Language for Autonomous Driving and Robotics Workshop (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "15. Gopalkrishnan, A., Greer, R., Trivedi, M.: Multi-frame, lightweight & efficient vision-language models for question answering in autonomous driving. In: First Vision and Language for Autonomous Driving and Robotics Workshop (2024)"
+      }
+    },
+    {
+      "id": "p77-ref-16",
+      "role": "cited",
+      "group": "foundation",
+      "label": "The llama 3 herd of models",
+      "title": "The llama 3 herd of models",
+      "authors": "Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle, A., Letman, A., Mathur, A., Schelten, A., Vaughan, A., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2407.21783",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "16. Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., Kadian, A., Al-Dahle, A., Letman, A., Mathur, A., Schelten, A., Vaughan, A., et al.: The llama 3 herd of models. arXiv preprint arXiv:2407.21783 (2024)"
+      }
+    },
+    {
+      "id": "p77-ref-17",
+      "role": "cited",
+      "group": "data",
+      "label": "SURDS",
+      "title": "SURDS: Benchmarking spatial understanding and reasoning in driving scenarios with vision language models",
+      "authors": "Guo, X., Zhang, R., Duan, Y., He, Y., Nie, D., Huang, W., Zhang, C., Liu, S., Zhao, H., Chen, L.",
+      "year": 2025,
+      "venue": "In: Adv. Neural Inform. Process. Syst. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "17. Guo, X., Zhang, R., Duan, Y., He, Y., Nie, D., Huang, W., Zhang, C., Liu, S., Zhao, H., Chen, L.: SURDS: Benchmarking spatial understanding and reasoning in driving scenarios with vision language models. In: Adv. Neural Inform. Process. Syst. (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-18",
+      "role": "cited",
+      "group": "foundation",
+      "label": "LoRA",
+      "title": "LoRA: Low-rank adaptation of large language models",
+      "authors": "Hu, E.J., yelong shen, Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., Chen, W.",
+      "year": 2022,
+      "venue": "In: Int. Conf. Learn. Represent. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "18. Hu, E.J., yelong shen, Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., Chen, W.: LoRA: Low-rank adaptation of large language models. In: Int. Conf. Learn. Represent. (2022)"
+      }
+    },
+    {
+      "id": "p77-ref-19",
+      "role": "cited",
+      "group": "data",
+      "label": "Nuscenes-mqa",
+      "title": "Nuscenes-mqa: Integrated evaluation of captions and qa for autonomous driving datasets using markup annotations",
+      "authors": "Inoue, Y., Yada, Y., Tanahashi, K., Yamaguchi, Y.",
+      "year": 2024,
+      "venue": "In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "19. Inoue, Y., Yada, Y., Tanahashi, K., Yamaguchi, Y.: Nuscenes-mqa: Integrated evaluation of captions and qa for autonomous driving datasets using markup annotations. In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) Workshops. pp. 930–938 (January 2024). https://doi.org/10.1109/WACVW60836.2024.00104"
+      }
+    },
+    {
+      "id": "p77-ref-20",
+      "role": "cited",
+      "group": "data",
+      "label": "Drivelmm-o1",
+      "title": "Drivelmm-o1: A step-by-step reasoning dataset and large multimodal model for driving scenario understanding",
+      "authors": "Ishaq, A., Lahoud, J., More, K., Thawakar, O., Thawkar, R., Dissanayake, D., Ahsan, N., Li, Y., Khan, F.S., Cholakkal, H., et al.",
+      "year": 2025,
+      "venue": "In:",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "20. Ishaq, A., Lahoud, J., More, K., Thawakar, O., Thawkar, R., Dissanayake, D., Ahsan, N., Li, Y., Khan, F.S., Cholakkal, H., et al.: Drivelmm-o1: A step-by-step reasoning dataset and large multimodal model for driving scenario understanding. In: 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS). pp. 20501–20508. IEEE (2025). https://doi.org/10.1109/IROS60139. 2025.11247360"
+      }
+    },
+    {
+      "id": "p77-ref-21",
+      "role": "cited",
+      "group": "method",
+      "label": "LLaVA-onevision",
+      "title": "LLaVA-onevision: Easy visual task transfer",
+      "authors": "Li, B., Zhang, Y., Guo, D., Zhang, R., Li, F., Zhang, H., Zhang, K., Zhang, P., Li, Y., Liu, Z., Li, C.",
+      "year": 2025,
+      "venue": "Trans. Mach. Learn Res. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "21. Li, B., Zhang, Y., Guo, D., Zhang, R., Li, F., Zhang, H., Zhang, K., Zhang, P., Li, Y., Liu, Z., Li, C.: LLaVA-onevision: Easy visual task transfer. Trans. Mach. Learn Res. (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-22",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llava-st",
+      "title": "Llava-st: A multimodal large language model for fine-grained spatial-temporal understanding",
+      "authors": "Li, H., Chen, J., Wei, Z., Huang, S., Hui, T., Gao, J., Wei, X., Liu, S.",
+      "year": 2025,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "22. Li, H., Chen, J., Wei, Z., Huang, S., Hui, T., Gao, J., Wei, X., Liu, S.: Llava-st: A multimodal large language model for fine-grained spatial-temporal understanding. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 8592–8603 (2025). https://doi. org/10.1109/CVPR52734.2025.00803"
+      }
+    },
+    {
+      "id": "p77-ref-23",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Rouge",
+      "title": "Rouge: A package for automatic evaluation of summaries",
+      "authors": "Lin, C.Y.",
+      "year": 2004,
+      "venue": "In: Text summarization branches out",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "23. Lin, C.Y.: Rouge: A package for automatic evaluation of summaries. In: Text summarization branches out. pp. 74–81 (2004)"
+      }
+    },
+    {
+      "id": "p77-ref-24",
+      "role": "cited",
+      "group": "method",
+      "label": "Draw-and-understand",
+      "title": "Draw-and-understand: Leveraging visual prompts to enable MLLMs to comprehend what you want",
+      "authors": "Lin, W., Wei, X., An, R., Gao, P., Zou, B., Luo, Y., Huang, S., Zhang, S., Li, H.",
+      "year": 2025,
+      "venue": "In: Int. Conf. Learn. Represent. (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "24. Lin, W., Wei, X., An, R., Gao, P., Zou, B., Luo, Y., Huang, S., Zhang, S., Li, H.: Draw-and-understand: Leveraging visual prompts to enable MLLMs to comprehend what you want. In: Int. Conf. Learn. Represent. (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-25",
+      "role": "cited",
+      "group": "method",
+      "label": "Rsvp",
+      "title": "Rsvp: Reasoning segmentation via visual prompting and multi-modal chain-of-thought",
+      "authors": "Lu, Y., Cao, J., Wu, Y., Li, B., Tang, L., Ji, Y., Wu, C., Wu, J., Zhu, W.",
+      "year": 2025,
+      "venue": "In: Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "25. Lu, Y., Cao, J., Wu, Y., Li, B., Tang, L., Ji, Y., Wu, C., Wu, J., Zhu, W.: Rsvp: Reasoning segmentation via visual prompting and multi-modal chain-of-thought. In: Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). pp. 14699–14716 (2025). https://doi.org/ 10.18653/v1/2025.acl-long.715"
+      }
+    },
+    {
+      "id": "p77-ref-26",
+      "role": "cited",
+      "group": "method",
+      "label": "Reason2drive",
+      "title": "Reason2drive: Towards interpretable and chain-based reasoning for autonomous driving",
+      "authors": "Nie, M., Peng, R., Wang, C., Cai, X., Han, J., Xu, H., Zhang, L.",
+      "year": 2024,
+      "venue": "In: Eur. Conf. Comput. Vis",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16
+        ],
+        "reference": "26. Nie, M., Peng, R., Wang, C., Cai, X., Han, J., Xu, H., Zhang, L.: Reason2drive: Towards interpretable and chain-based reasoning for autonomous driving. In: Eur. Conf. Comput. Vis. pp. 292–308. Springer (2024). https://doi.org/10.1007/978- 3-031-73347-5_17"
+      }
+    },
+    {
+      "id": "p77-ref-27",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Bleu",
+      "title": "Bleu: a method for automatic evaluation of machine translation",
+      "authors": "Papineni, K., Roukos, S., Ward, T., Zhu, W.J.",
+      "year": 2002,
+      "venue": "In: Proceedings of the 40th annual meeting of the AssociatioBleun for Computational Linguistics",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          16,
+          17
+        ],
+        "reference": "27. Papineni, K., Roukos, S., Ward, T., Zhu, W.J.: Bleu: a method for automatic evaluation of machine translation. In: Proceedings of the 40th annual meeting of the AssociatioBleun for Computational Linguistics. pp. 311–318 (2002). https: //doi.org/10.3115/1073083.1073135"
+      }
+    },
+    {
+      "id": "p77-ref-28",
+      "role": "cited",
+      "group": "data",
+      "label": "Nuscenes-qa",
+      "title": "Nuscenes-qa: A multi-modal visual question answering benchmark for autonomous driving scenario",
+      "authors": "Qian, T., Chen, J., Zhuo, L., Jiao, Y., Jiang, Y.G.",
+      "year": 2024,
+      "venue": "In: AAAI. vol. 38",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "28. Qian, T., Chen, J., Zhuo, L., Jiao, Y., Jiang, Y.G.: Nuscenes-qa: A multi-modal visual question answering benchmark for autonomous driving scenario. In: AAAI. vol. 38, pp. 4542–4550 (2024). https://doi.org/10.1609/aaai.v38i5.28253"
+      }
+    },
+    {
+      "id": "p77-ref-29",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Learning transferable visual models from natural language supervision",
+      "title": "Learning transferable visual models from natural language supervision",
+      "authors": "Radford, A., Kim, J.W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., et al.",
+      "year": 2021,
+      "venue": "In: Int. Conf. Mach. Learn",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "29. Radford, A., Kim, J.W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., et al.: Learning transferable visual models from natural language supervision. In: Int. Conf. Mach. Learn. pp. 8748–8763. PmLR (2021)"
+      }
+    },
+    {
+      "id": "p77-ref-30",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Glamm",
+      "title": "Glamm: Pixel grounding large multimodal model",
+      "authors": "Rasheed, H., Maaz, M., Shaji, S., Shaker, A., Khan, S., Cholakkal, H., Anwer, R.M., Xing, E., Yang, M.H., Khan, F.S.",
+      "year": 2024,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "30. Rasheed, H., Maaz, M., Shaji, S., Shaker, A., Khan, S., Cholakkal, H., Anwer, R.M., Xing, E., Yang, M.H., Khan, F.S.: Glamm: Pixel grounding large multimodal model. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 13009–13018 (2024). https://doi.org/10.1109/CVPR52733.2024.01236"
+      }
+    },
+    {
+      "id": "p77-ref-31",
+      "role": "cited",
+      "group": "data",
+      "label": "Rank2tell",
+      "title": "Rank2tell: A multimodal driving dataset for joint importance ranking and reasoning",
+      "authors": "Sachdeva, E., Agarwal, N., Chundi, S., Roelofs, S., Li, J., Kochenderfer, M., Choi, C., Dariush, B.",
+      "year": 2024,
+      "venue": "In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "31. Sachdeva, E., Agarwal, N., Chundi, S., Roelofs, S., Li, J., Kochenderfer, M., Choi, C., Dariush, B.: Rank2tell: A multimodal driving dataset for joint importance ranking and reasoning. In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision. pp. 7513–7522 (2024). https://doi.org/10. 1109/WACV57701.2024.00734"
+      }
+    },
+    {
+      "id": "p77-ref-32",
+      "role": "cited",
+      "group": "method",
+      "label": "Drivelm",
+      "title": "Drivelm: Driving with graph visual question answering",
+      "authors": "Sima, C., Renz, K., Chitta, K., Chen, L., Zhang, H., Xie, C., Beißwenger, J., Luo, P., Geiger, A., Li, H.",
+      "year": 2024,
+      "venue": "In: Eur. Conf. Comput. Vis",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "32. Sima, C., Renz, K., Chitta, K., Chen, L., Zhang, H., Xie, C., Beißwenger, J., Luo, P., Geiger, A., Li, H.: Drivelm: Driving with graph visual question answering. In: Eur. Conf. Comput. Vis. pp. 256–274. Springer (2024). https://doi.org/10. 1007/978-3-031-72943-0_15"
+      }
+    },
+    {
+      "id": "p77-ref-33",
+      "role": "cited",
+      "group": "data",
+      "label": "Scalability in perception for autonomous driving",
+      "title": "Scalability in perception for autonomous driving: Waymo open dataset",
+      "authors": "Sun, P., Kretzschmar, H., Dotiwalla, X., Chouard, A., Patnaik, V., Tsui, P., Guo, J., Zhou, Y., Chai, Y., Caine, B., Vasudevan, V., Han, W., Ngiam, J., Zhao, H., Timofeev, A., Ettinger, S., Krivokon, M., Gao, A., Joshi, A., Zhang, Y., Shlens, J., Chen, Z., Anguelov, D.",
+      "year": 2020,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "33. Sun, P., Kretzschmar, H., Dotiwalla, X., Chouard, A., Patnaik, V., Tsui, P., Guo, J., Zhou, Y., Chai, Y., Caine, B., Vasudevan, V., Han, W., Ngiam, J., Zhao, H., Timofeev, A., Ettinger, S., Krivokon, M., Gao, A., Joshi, A., Zhang, Y., Shlens, J., Chen, Z., Anguelov, D.: Scalability in perception for autonomous driving: Waymo open dataset. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 2443–2451 (2020). https://doi.org/10.1109/CVPR42600.2020.00252"
+      }
+    },
+    {
+      "id": "p77-ref-34",
+      "role": "cited",
+      "group": "method",
+      "label": "Visual position prompt for mllm based visual grounding",
+      "title": "Visual position prompt for mllm based visual grounding",
+      "authors": "Tang, W., Sun, Y., Gu, Q., Li, Z.",
+      "year": 2026,
+      "venue": "IEEE Trans. Multimedia",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "34. Tang, W., Sun, Y., Gu, Q., Li, Z.: Visual position prompt for mllm based visual grounding. IEEE Trans. Multimedia pp. 1–16 (2026). https://doi.org/10.48550/ arXiv.2503.15426"
+      }
+    },
+    {
+      "id": "p77-ref-35",
+      "role": "cited",
+      "group": "data",
+      "label": "Nuscenes-spatialqa",
+      "title": "Nuscenes-spatialqa: A spatial understanding and reasoning benchmark for vision-language models in autonomous driving",
+      "authors": "Tian, K., Mao, J., Zhang, Y., Jiang, J., Zhou, Y., Tu, Z.",
+      "year": 2025,
+      "venue": "In: Int. Conf. Comput. Vis",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“数据集、基准与仿真平台”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "35. Tian, K., Mao, J., Zhang, Y., Jiang, J., Zhou, Y., Tu, Z.: Nuscenes-spatialqa: A spatial understanding and reasoning benchmark for vision-language models in autonomous driving. In: Int. Conf. Comput. Vis. pp. 4567–4576 (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-36",
+      "role": "cited",
+      "group": "foundation",
+      "label": "DriveVLM",
+      "title": "DriveVLM: The convergence of autonomous driving and large visionlanguage models",
+      "authors": "Tian, X., Gu, J., Li, B., Liu, Y., Wang, Y., Zhao, Z., Zhan, K., Jia, P., Lang, X., Zhao, H.",
+      "year": 2024,
+      "venue": "In: 8th Annual Conference on Robot Learning (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "36. Tian, X., Gu, J., Li, B., Liu, Y., Wang, Y., Zhao, Z., Zhan, K., Jia, P., Lang, X., Zhao, H.: DriveVLM: The convergence of autonomous driving and large visionlanguage models. In: 8th Annual Conference on Robot Learning (2024)"
+      }
+    },
+    {
+      "id": "p77-ref-37",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llama",
+      "title": "Llama: Open and efficient foundation language models",
+      "authors": "Touvron, H., Lavril, T., Izacard, G., Martinet, X., Lachaux, M.A., Lacroix, T., Rozière, B., Goyal, N., Hambro, E., Azhar, F., Rodriguez, A., Joulin, A., Grave, E., Lample, G.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2302.13971",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "37. Touvron, H., Lavril, T., Izacard, G., Martinet, X., Lachaux, M.A., Lacroix, T., Rozière, B., Goyal, N., Hambro, E., Azhar, F., Rodriguez, A., Joulin, A., Grave, E., Lample, G.: Llama: Open and efficient foundation language models. arXiv preprint arXiv:2302.13971 (2023)"
+      }
+    },
+    {
+      "id": "p77-ref-38",
+      "role": "cited",
+      "group": "method",
+      "label": "Cider",
+      "title": "Cider: Consensus-based image description evaluation",
+      "authors": "Vedantam, R., Lawrence Zitnick, C., Parikh, D.",
+      "year": 2015,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "38. Vedantam, R., Lawrence Zitnick, C., Parikh, D.: Cider: Consensus-based image description evaluation. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 4566– 4575 (2015). https://doi.org/10.1109/CVPR.2015.7299087"
+      }
+    },
+    {
+      "id": "p77-ref-39",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Qwen2-vl",
+      "title": "Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution",
+      "authors": "Wang, P., Bai, S., Tan, S., Wang, S., Fan, Z., Bai, J., Chen, K., Liu, X., Wang, J., Ge, W., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.12191",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17
+        ],
+        "reference": "39. Wang, P., Bai, S., Tan, S., Wang, S., Fan, Z., Bai, J., Chen, K., Liu, X., Wang, J., Ge, W., et al.: Qwen2-vl: Enhancing vision-language model’s perception of the world at any resolution. arXiv preprint arXiv:2409.12191 (2024)"
+      }
+    },
+    {
+      "id": "p77-ref-40",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Internvl3. 5",
+      "title": "Internvl3. 5: Advancing open-source multimodal models in versatility, reasoning, and efficiency",
+      "authors": "Wang, W., Gao, Z., Gu, L., Pu, H., Cui, L., Wei, X., Liu, Z., Jing, L., Ye, S., Shao, J., et al.",
+      "year": 2025,
+      "venue": "arXiv preprint arXiv:2508.18265",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          17,
+          18
+        ],
+        "reference": "40. Wang, W., Gao, Z., Gu, L., Pu, H., Cui, L., Wei, X., Liu, Z., Jing, L., Ye, S., Shao, J., et al.: Internvl3. 5: Advancing open-source multimodal models in versatility, reasoning, and efficiency. arXiv preprint arXiv:2508.18265 (2025) Less is More S. Peng et al."
+      }
+    },
+    {
+      "id": "p77-ref-41",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Embodied scene understanding for vision language models via metavqa",
+      "title": "Embodied scene understanding for vision language models via metavqa",
+      "authors": "Wang, W., Duan, C., Peng, Z., Liu, Y., Zhou, B.",
+      "year": 2025,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "41. Wang, W., Duan, C., Peng, Z., Liu, Y., Zhou, B.: Embodied scene understanding for vision language models via metavqa. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 22453–22464 (2025). https://doi.org/10.1109/CVPR52734.2025."
+      }
+    },
+    {
+      "id": "p77-ref-42",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Blackbox visual prompt engineering for mitigating object hallucination in large vision language mode",
+      "title": "Blackbox visual prompt engineering for mitigating object hallucination in large vision language models",
+      "authors": "Woo, S., Zhou, K., Zhou, Y., Wang, S., Guan, S., Ding, H., Cheong, L.L.",
+      "year": 2025,
+      "venue": "In: Proceedings of the",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "42. Woo, S., Zhou, K., Zhou, Y., Wang, S., Guan, S., Ding, H., Cheong, L.L.: Blackbox visual prompt engineering for mitigating object hallucination in large vision language models. In: Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 2: Short Papers). pp. 529–538 (2025). https: //doi.org/10.18653/v1/2025.naacl-short.45"
+      }
+    },
+    {
+      "id": "p77-ref-43",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Visual prompting in multimodal large language models",
+      "title": "Visual prompting in multimodal large language models: A survey",
+      "authors": "Wu, J., Zhang, Z., Xia, Y., Li, X., Xia, Z., Chang, A., Yu, T., Kim, S., Rossi, R.A., Zhang, R., et al.",
+      "year": 2024,
+      "venue": "arXiv preprint arXiv:2409.15310",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "43. Wu, J., Zhang, Z., Xia, Y., Li, X., Xia, Z., Chang, A., Yu, T., Kim, S., Rossi, R.A., Zhang, R., et al.: Visual prompting in multimodal large language models: A survey. arXiv preprint arXiv:2409.15310 (2024)"
+      }
+    },
+    {
+      "id": "p77-ref-44",
+      "role": "cited",
+      "group": "evaluation",
+      "label": "Are vlms ready for autonomous driving? an empirical study from the reliability, data and metric pers",
+      "title": "Are vlms ready for autonomous driving? an empirical study from the reliability, data and metric perspectives",
+      "authors": "Xie, S., Kong, L., Dong, Y., Sima, C., Zhang, W., Chen, Q.A., Liu, Z., Pan, L.",
+      "year": 2025,
+      "venue": "In: Int. Conf. Comput. Vis",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“评价、分析与研究背景”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "44. Xie, S., Kong, L., Dong, Y., Sima, C., Zhang, W., Chen, Q.A., Liu, Z., Pan, L.: Are vlms ready for autonomous driving? an empirical study from the reliability, data and metric perspectives. In: Int. Conf. Comput. Vis. pp. 6585–6597 (2025)"
+      },
+      "libraryId": "p64"
+    },
+    {
+      "id": "p77-ref-45",
+      "role": "cited",
+      "group": "method",
+      "label": "Multi-agent trajectory prediction with difficulty-guided feature enhancement network",
+      "title": "Multi-agent trajectory prediction with difficulty-guided feature enhancement network",
+      "authors": "Xin, G., Chu, D., Lu, L., Deng, Z., Lu, Y., Wu, X.",
+      "year": 2025,
+      "venue": "IEEE Robotics and Automation Letters 10(3), 2582–2589 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "45. Xin, G., Chu, D., Lu, L., Deng, Z., Lu, Y., Wu, X.: Multi-agent trajectory prediction with difficulty-guided feature enhancement network. IEEE Robotics and Automation Letters 10(3), 2582–2589 (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-46",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Set-of-mark prompting unleashes extraordinary visual grounding in gpt-4v",
+      "title": "Set-of-mark prompting unleashes extraordinary visual grounding in gpt-4v",
+      "authors": "Yang, J., Zhang, H., Li, F., Zou, X., Li, C., Gao, J.",
+      "year": 2023,
+      "venue": "arXiv preprint arXiv:2310.11441",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "46. Yang, J., Zhang, H., Li, F., Zou, X., Li, C., Gao, J.: Set-of-mark prompting unleashes extraordinary visual grounding in gpt-4v. arXiv preprint arXiv:2310.11441 (2023)"
+      }
+    },
+    {
+      "id": "p77-ref-47",
+      "role": "cited",
+      "group": "method",
+      "label": "Fine-grained visual text prompting",
+      "title": "Fine-grained visual text prompting",
+      "authors": "Yang, L., Li, X., Wang, Y., Wang, X., Yang, J.",
+      "year": 2025,
+      "venue": "IEEE Trans. Pattern Anal. Mach. Intell. 47(3), 1594–1609 (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "47. Yang, L., Li, X., Wang, Y., Wang, X., Yang, J.: Fine-grained visual text prompting. IEEE Trans. Pattern Anal. Mach. Intell. 47(3), 1594–1609 (2025). https://doi. org/10.1109/TPAMI.2024.3504568"
+      }
+    },
+    {
+      "id": "p77-ref-48",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Attention prompting on image for large vision-language models",
+      "title": "Attention prompting on image for large vision-language models",
+      "authors": "Yu, R., Yu, W., Wang, X.",
+      "year": 2024,
+      "venue": "In: Eur. Conf. Comput. Vis",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "48. Yu, R., Yu, W., Wang, X.: Attention prompting on image for large vision-language models. In: Eur. Conf. Comput. Vis. pp. 251–268. Springer (2024). https://doi. org/10.1007/978-3-031-73404-5_15"
+      }
+    },
+    {
+      "id": "p77-ref-49",
+      "role": "cited",
+      "group": "method",
+      "label": "Osprey",
+      "title": "Osprey: Pixel understanding with visual instruction tuning",
+      "authors": "Yuan, Y., Li, W., Liu, J., Tang, D., Luo, X., Qin, C., Zhang, L., Zhu, J.",
+      "year": 2024,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "49. Yuan, Y., Li, W., Liu, J., Tang, D., Luo, X., Qin, C., Zhang, L., Zhu, J.: Osprey: Pixel understanding with visual instruction tuning. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 28202–28211 (2024). https://doi.org/10.1109/CVPR52733. 2024.02664"
+      }
+    },
+    {
+      "id": "p77-ref-50",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Minidrive",
+      "title": "Minidrive: More efficient visionlanguage models with multi-level 2d features as text tokens for autonomous driving",
+      "authors": "Zhang, E., Dai, X., Huang, M., Lv, Y., Miao, Q.",
+      "year": 2025,
+      "venue": "In: Chinese Conference on Pattern Recognition and Computer Vision (PRCV)",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "50. Zhang, E., Dai, X., Huang, M., Lv, Y., Miao, Q.: Minidrive: More efficient visionlanguage models with multi-level 2d features as text tokens for autonomous driving. In: Chinese Conference on Pattern Recognition and Computer Vision (PRCV). pp. 255–269. Springer (2025). https://doi.org/10.1007/978-981-95-5740-0_18"
+      }
+    },
+    {
+      "id": "p77-ref-51",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Llava-grounding",
+      "title": "Llava-grounding: Grounded visual chat with large multimodal models",
+      "authors": "Zhang, H., Li, H., Li, F., Ren, T., Zou, X., Liu, S., Huang, S., Gao, J., Leizhang, Li, C., et al.",
+      "year": 2024,
+      "venue": "In: Eur. Conf. Comput. Vis",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "51. Zhang, H., Li, H., Li, F., Ren, T., Zou, X., Liu, S., Huang, S., Gao, J., Leizhang, Li, C., et al.: Llava-grounding: Grounded visual chat with large multimodal models. In: Eur. Conf. Comput. Vis. pp. 19–35. Springer (2024). https://doi.org/10. 1007/978-3-031-72775-7_2"
+      }
+    },
+    {
+      "id": "p77-ref-52",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Ferret-v2",
+      "title": "Ferret-v2: An improved baseline for referring and grounding with large language models",
+      "authors": "Zhang, H., You, H., Dufter, P., Zhang, B., Chen, C., Chen, H.Y., Fu, T.J., Wang, W.Y., Chang, S.F., Gan, Z., Yang, Y.",
+      "year": 2024,
+      "venue": "In: First Conference on Language Modeling (",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "52. Zhang, H., You, H., Dufter, P., Zhang, B., Chen, C., Chen, H.Y., Fu, T.J., Wang, W.Y., Chang, S.F., Gan, Z., Yang, Y.: Ferret-v2: An improved baseline for referring and grounding with large language models. In: First Conference on Language Modeling (2024)"
+      }
+    },
+    {
+      "id": "p77-ref-53",
+      "role": "cited",
+      "group": "foundation",
+      "label": "Gpt4roi",
+      "title": "Gpt4roi: Instruction tuning large language model on region-of-interest",
+      "authors": "Zhang, S., Sun, P., Chen, S., Xiao, M., Shao, W., Zhang, W., Liu, Y., Chen, K., Luo, P.",
+      "year": 2025,
+      "venue": "In: Eur. Conf. Comput. Vis",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“基础模型与通用组件”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "53. Zhang, S., Sun, P., Chen, S., Xiao, M., Shao, W., Zhang, W., Liu, Y., Chen, K., Luo, P.: Gpt4roi: Instruction tuning large language model on region-of-interest. In: Eur. Conf. Comput. Vis. pp. 52–70. Springer (2025)"
+      }
+    },
+    {
+      "id": "p77-ref-54",
+      "role": "cited",
+      "group": "method",
+      "label": "Mpdrive",
+      "title": "Mpdrive: Improving spatial understanding with marker-based prompt learning for autonomous driving",
+      "authors": "Zhang, Z., Li, X., Xu, Z., Peng, W., Zhou, Z., Shi, M., Huang, S.",
+      "year": 2025,
+      "venue": "In: IEEE Conf. Comput. Vis. Pattern Recog",
+      "noteZh": "本论文参考文献中的直接引用；按题名归入“相关方法”，不推断具体采用关系。",
+      "source": {
+        "pages": [
+          18
+        ],
+        "reference": "54. Zhang, Z., Li, X., Xu, Z., Peng, W., Zhou, Z., Shi, M., Huang, S.: Mpdrive: Improving spatial understanding with marker-based prompt learning for autonomous driving. In: IEEE Conf. Comput. Vis. Pattern Recog. pp. 12089–12099 (2025). https://doi.org/10.1109/CVPR52734.2025.01129"
+      }
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "noteZh": "已从本地PDF参考文献逐栏抽取并纳入54条可定位引用。抽取候选54条；未解析、断行或跨页边界存在疑义的条目未冒充完整引用，详见批次审计中的漏项。候选数不保证等于原参考文献总数。",
+    "includedReferences": 54,
+    "totalReferences": 54
+  }
+}
