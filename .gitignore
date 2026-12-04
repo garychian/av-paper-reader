@@ -54,3 +54,7 @@ next-env.d.ts
 # Translation render intermediates and generated PDFs
 /tmp/
 /output/
+
+# Python cache
+__pycache__/
+*.pyc

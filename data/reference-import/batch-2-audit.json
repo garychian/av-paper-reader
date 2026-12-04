@@ -1,0 +1,33 @@
+{
+  "records": 109,
+  "downloaded": 106,
+  "pdfPages": 2043,
+  "pdfBytes": 1075840701,
+  "pdfErrors": [],
+  "notDownloaded": [
+    {
+      "candidateId": "r447650533450",
+      "status": "metadata_verified",
+      "title": "BEVFormer: Learning Bird’s-Eye-View Representation From LiDAR-Camera via Spatiotemporal Transformers",
+      "errors": [
+        "Official HKU repository explicitly states no files associated with this item; IEEE PDF request returned HTTP 418 HTML, not a PDF. Do not substitute the differently titled multi-camera arXiv version."
+      ]
+    },
+    {
+      "candidateId": "r09d71ac03298",
+      "status": "metadata_verified",
+      "title": "FVD: A New Metric for Video Generation",
+      "errors": [
+        "403 Client Error: Forbidden for url: https://openreview.net/pdf?id=rylgEULtdN"
+      ]
+    },
+    {
+      "candidateId": "rb23c555c9220",
+      "status": "not_paper",
+      "title": "CARLA Autonomous Driving Leaderboard",
+      "errors": [
+        "This reference is the CARLA leaderboard website, not a standalone paper with a PDF."
+      ]
+    }
+  ]
+}

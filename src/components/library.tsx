@@ -52,6 +52,7 @@ export function Library() {
     if (settled.adopt !== null) setQueryText(new URLSearchParams(settled.adopt).get("q") ?? "");
   }
   const topic = searchParams.get("topic") ?? "";
+  const collection = searchParams.get("collection") ?? "";
   const year = searchParams.get("year") ?? "";
   const venue = searchParams.get("venue") ?? "";
   const sort = searchParams.get("sort") ?? "new";
@@ -129,6 +130,8 @@ export function Library() {
 
   const filtered = useMemo(() => {
     const rows = papers.filter((paper) => {
+      if (collection === "references" && !paper.referenceImport) return false;
+      if (collection === "seed" && paper.referenceImport) return false;
       if (topic && paper.topic !== topic) return false;
       if (year && String(paper.year) !== year) return false;
       if (venue && paper.venue !== venue) return false;
@@ -137,9 +140,9 @@ export function Library() {
     });
     rows.sort((a, b) => comparePapers(a, b, sort));
     return rows;
-  }, [queryText, sort, topic, venue, year]);
+  }, [collection, queryText, sort, topic, venue, year]);
 
-  const hasFilters = Boolean(queryText || topic || year || venue || sort !== "new");
+  const hasFilters = Boolean(collection || queryText || topic || year || venue || sort !== "new");
 
   const filters = (
     <div className="grid gap-5">
@@ -208,12 +211,23 @@ export function Library() {
           <div>
             <h1 className="font-serif text-3xl font-semibold tracking-tight">文库</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              {papers.length} 篇 · 2025-10 至 2026-09
+              {papers.length} 篇 · 含高频引用文献扩展
             </p>
           </div>
           <Button variant="outline" className="lg:hidden" onClick={() => setFiltersOpen(true)}>
             筛选
           </Button>
+        </div>
+
+        <Link
+          href={topic ? `/topics/${encodeURIComponent(topic)}` : "/topics"}
+          className="mt-4 inline-flex rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-muted"
+        >
+          {topic ? `查看「${topic}」主题图谱` : "按主题探索引用图谱"} →
+        </Link>
+
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="收录范围">
+          {[["", "全部论文"], ["seed", "原始精选"], ["references", "新增引用论文"]].map(([value, label]) => <Button key={value} size="sm" variant={collection === value ? "default" : "outline"} aria-pressed={collection === value} onClick={() => update("collection", value)}>{label}</Button>)}
         </div>
 
         <label className="mt-5 grid gap-2" htmlFor="library-search">
@@ -265,10 +279,11 @@ export function Library() {
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="secondary">{paper.topic}</Badge>
+                      {paper.referenceImport ? <Badge variant="outline">库内被引 {paper.referenceImport.citationCount} 次</Badge> : null}
                       {paper.topic_secondary ? <Badge variant="outline">{paper.topic_secondary}</Badge> : null}
                     </div>
                     <h2 className="mt-2 font-serif text-xl leading-snug font-semibold">{paper.title_zh}</h2>
-                    <p className="mt-1 text-sm leading-6 text-foreground/75">{paper.title}</p>
+                    {paper.title !== paper.title_zh ? <p className="mt-1 text-sm leading-6 text-foreground/75">{paper.title}</p> : null}
                     <p className="mt-2 line-clamp-1 text-xs text-muted-foreground">{paper.authors}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {paper.venue} · {paper.date}

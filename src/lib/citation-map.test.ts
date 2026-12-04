@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { describe, it } from "node:test";
 import { buildCitationGraph, placeCitationNodes } from "./citation-map";
 import { getCitationMap } from "./load-citation-map";
+import { papers as allPapers } from "./papers";
 
 describe("citation map", () => {
   const map = getCitationMap("p121");
@@ -41,9 +42,9 @@ describe("citation map", () => {
     }
   });
 
-  it("marks only OccDriver and CorrectAD as library papers", () => {
+  it("preserves the original library links when adding newly collected references", () => {
     const linked = map.nodes.filter((node) => node.libraryId).map((node) => [node.id, node.libraryId, node.label]);
-    assert.deepEqual(linked, [
+    assert.deepEqual(linked.filter(([, libraryId]) => libraryId === "p121" || libraryId === "p132"), [
       ["p121", "p121", "OccDriver"],
       ["p132", "p132", "CorrectAD"],
     ]);
@@ -103,7 +104,7 @@ describe("citation map", () => {
 describe("library citation coverage", () => {
   const papers = JSON.parse(readFileSync(new URL("../../data/papers.json", import.meta.url), "utf8")) as { id: string; title: string }[];
   const normalize = (text: string) => text.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const byId = new Map(papers.map((paper) => [paper.id, paper]));
+  const byId = new Map(allPapers.map((paper) => [paper.id, paper]));
 
   it("has a valid map for every paper, with no stale extra files", () => {
     const files = readdirSync(new URL("../../data/citation-maps/", import.meta.url)).filter((name) => name.endsWith(".json"));
@@ -126,7 +127,8 @@ describe("library citation coverage", () => {
           const linked = byId.get(node.libraryId);
           assert.ok(linked, `${context}: broken library link`);
           const a = normalize(node.title), b = normalize(linked.title);
-          assert.ok(a.length >= 20 && (a.includes(b) || b.includes(a)), `${context}: library title mismatch`);
+          const alias = linked.citationAliases?.some(item => normalize(item.title) === a && item.year === node.year);
+          assert.ok(alias || (a.length >= 20 && (a.includes(b) || b.includes(a))), `${context}: library title mismatch`);
         }
       }
     }

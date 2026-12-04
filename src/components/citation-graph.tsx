@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   forceCollide,
@@ -16,14 +16,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { getPaper } from "@/lib/papers";
 import type { CitationGraphData, CitationGraphNode, PlacedCitationNode } from "@/lib/citation-map";
-import { placeCitationNodes } from "@/lib/citation-map";
+import { citationNodeRadius, placeCitationNodes } from "@/lib/citation-map";
 import { cn } from "cn";
 
 type View = { x: number; y: number; k: number };
 type Hover = { id: string; left: number; top: number };
 type Drag = { id: string; pointerId: number; x: number; y: number; moved: boolean };
 
-const MIN_ZOOM = 0.28;
+const MIN_ZOOM = 0.08;
 const MAX_ZOOM = 3.4;
 
 function canOpen(node: CitationGraphNode, paperId: string) {
@@ -45,8 +45,12 @@ function drawGraph(layer: SVGGElement | null, nodes: PlacedCitationNode[] | null
     if (!source || !target) return;
     el.setAttribute("x1", String(source.x));
     el.setAttribute("y1", String(source.y));
-    el.setAttribute("x2", String(target.x));
-    el.setAttribute("y2", String(target.y));
+    const dx = target.x - source.x;
+    const dy = target.y - source.y;
+    const length = Math.hypot(dx, dy) || 1;
+    const offset = layer.dataset.topic === "true" ? citationNodeRadius(target) + 6 : 0;
+    el.setAttribute("x2", String(target.x - dx / length * offset));
+    el.setAttribute("y2", String(target.y - dy / length * offset));
   });
 }
 
@@ -62,15 +66,17 @@ function rehomeNodes(nodes: PlacedCitationNode[]) {
 }
 
 function fitView(nodes: PlacedCitationNode[], width: number, height: number): View {
+  if (!nodes.length) return { x: 0, y: 0, k: 1 };
   let minX = Infinity;
   let minY = Infinity;
   let maxX = -Infinity;
   let maxY = -Infinity;
   for (const node of nodes) {
-    minX = Math.min(minX, node.x - 56);
-    maxX = Math.max(maxX, node.x + 56);
-    minY = Math.min(minY, node.y - 28);
-    maxY = Math.max(maxY, node.y + 40);
+    const margin = Math.max(56, citationNodeRadius(node) + 20);
+    minX = Math.min(minX, node.x - margin);
+    maxX = Math.max(maxX, node.x + margin);
+    minY = Math.min(minY, node.y - margin);
+    maxY = Math.max(maxY, node.y + margin);
   }
   const spanX = Math.max(maxX - minX, 1);
   const spanY = Math.max(maxY - minY, 1);
@@ -80,8 +86,11 @@ function fitView(nodes: PlacedCitationNode[], width: number, height: number): Vi
   return { k, x: width / 2 - cx * k, y: height / 2 - cy * k };
 }
 
-function CitationGraph({ map }: { map: CitationGraphData }) {
+export function CitationGraph({ map }: { map: CitationGraphData }) {
   const router = useRouter();
+  const topic = map.mode === "topic";
+  const markerId = `arrow-${useId().replace(/:/g, "")}`;
+  const [query, setQuery] = useState("");
   const svgRef = useRef<SVGSVGElement>(null);
   const layerRef = useRef<SVGGElement>(null);
   const nodesRef = useRef<PlacedCitationNode[] | null>(null);
@@ -220,19 +229,19 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
         "link",
         forceLink<PlacedCitationNode, SimulationLinkDatum<PlacedCitationNode>>(links)
           .id((node) => node.id)
-          .distance(radius * 0.92)
-          .strength(0.2),
+          .distance(topic ? 100 : radius * 0.92)
+          .strength(topic ? 0.12 : 0.2),
       )
       .force(
         "charge",
         forceManyBody<PlacedCitationNode>()
-          .strength((node) => (node.role === "center" ? -280 : -64))
-          .distanceMax(300),
+          .strength((node) => topic ? -100 - citationNodeRadius(node) * 3 : (node.role === "center" ? -280 : -64))
+          .distanceMax(topic ? 500 : 300),
       )
       .force(
         "collide",
         forceCollide<PlacedCitationNode>()
-          .radius((node) => (node.role === "center" ? 42 : 28))
+          .radius((node) => topic ? citationNodeRadius(node) + 16 : (node.role === "center" ? 42 : 28))
           .iterations(2),
       )
       .force(
@@ -241,18 +250,18 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
           (node) => (node.role === "center" ? 0 : radius),
           cx,
           cy,
-        ).strength((node) => (node.role === "center" ? 0.22 : 0.13)),
+        ).strength((node) => topic ? 0 : (node.role === "center" ? 0.22 : 0.13)),
       )
       .force(
         "x",
         forceX<PlacedCitationNode>((node) => (node.role === "center" ? cx : node.homeX)).strength((node) =>
-          node.role === "center" ? 0.4 : 0.045,
+          topic ? 0.012 : node.role === "center" ? 0.4 : 0.045,
         ),
       )
       .force(
         "y",
         forceY<PlacedCitationNode>((node) => (node.role === "center" ? cy : node.homeY)).strength((node) =>
-          node.role === "center" ? 0.4 : 0.045,
+          topic ? 0.012 : node.role === "center" ? 0.4 : 0.045,
         ),
       )
       .on("tick", () => drawGraph(layerRef.current, nodesRef.current));
@@ -277,7 +286,7 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
       sim.stop();
       if (simRef.current === sim) simRef.current = null;
     };
-  }, [hiddenKey, map, ready]);
+  }, [hiddenKey, map, ready, topic]);
 
   const center = map.nodes.find((node) => node.role === "center");
   const hiddenSet = new Set(hidden);
@@ -287,8 +296,26 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
   const colors = new Map(map.groups.map((group) => [group.id, group.color]));
   const groupLabels = new Map(map.groups.map((group) => [group.id, group.label]));
   const hoverNode = hover ? map.nodes.find((node) => node.id === hover.id) : undefined;
-  const citedCount = map.nodes.length - 1;
+  const citedCount = map.nodes.length - (topic ? 0 : 1);
   const shownCount = visibleNodes.filter((node) => node.role !== "center").length;
+  const visibleById = new Map(visibleNodes.map((node) => [node.id, node]));
+  const neighbors = new Set(hover ? [hover.id] : []);
+  if (hover) for (const edge of visibleEdges) {
+    if (edge.source === hover.id) neighbors.add(edge.target);
+    if (edge.target === hover.id) neighbors.add(edge.source);
+  }
+  const search = query.trim().toLocaleLowerCase();
+  const matches = search ? visibleNodes.filter((node) => `${node.title} ${node.label}`.toLocaleLowerCase().includes(search)) : [];
+  const matchedIds = new Set(matches.map((node) => node.id));
+
+  function locateNode(id: string) {
+    const node = nodesRef.current?.find((item) => item.id === id);
+    const box = sizeRef.current;
+    if (!node || !box) return;
+    viewRef.current = { k: 1.35, x: box.width / 2 - node.x * 1.35, y: box.height / 2 - node.y * 1.35 };
+    applyView();
+    setHover({ id, left: box.width / 2, top: box.height / 2 });
+  }
 
   function resetView() {
     const box = sizeRef.current;
@@ -394,7 +421,7 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
     <div className="mt-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <p className="max-w-3xl text-sm leading-6 text-muted-foreground">
-          以当前论文为中心，只画出它直接引用的文献。拖动节点，拖动空白处平移，滚轮缩放。
+          {topic ? "箭头由引用论文指向被引论文，节点越大表示被本主题内越多篇论文引用。悬停突出相连论文。" : "以当前论文为中心，只画出它直接引用的文献。"} 拖动节点，拖动空白处平移，滚轮缩放。
         </p>
         <div className="flex gap-2">
           <Button type="button" variant="outline" size="sm" onClick={() => zoomBy(1.2)}>
@@ -409,14 +436,24 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
         </div>
       </div>
 
+      {topic ? <div className="mt-3 space-y-2">
+        <label className="flex flex-wrap items-center gap-2 text-sm">
+          <span>查找图中论文</span>
+          <input value={query} onChange={(event) => { setQuery(event.target.value); setHover(null); }} placeholder="输入论文名称，点击结果定位" className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-background px-3 sm:max-w-md" />
+          {search ? <span className="text-xs text-muted-foreground">{matches.length} 个匹配</span> : null}
+        </label>
+        {search ? <div className="flex flex-wrap gap-2">{matches.slice(0, 8).map((node) => <button key={node.id} type="button" onClick={() => locateNode(node.id)} className="max-w-full truncate rounded-lg border border-border bg-card px-2 py-1 text-xs text-foreground">{node.label} · 被引 {node.citationCount ?? 0} 次</button>)}{matches.length > 8 ? <span className="text-xs text-muted-foreground">显示前 8 项，请输入更完整的名称</span> : null}</div> : null}
+      </div> : null}
+
       <div className="relative mt-3 overflow-hidden rounded-2xl border border-border bg-[var(--graph-canvas)]">
         <svg
           ref={svgRef}
           viewBox={size ? `0 0 ${size.width} ${size.height}` : undefined}
           role="group"
-          aria-label={`${center?.label ?? "当前论文"}的引用图谱，共 ${citedCount} 篇直接引用`}
+          aria-label={topic ? `${map.title}引用地图，共 ${citedCount} 篇文献、${map.edges.length} 条引用` : `${center?.label ?? "当前论文"}的引用图谱，共 ${citedCount} 篇直接引用`}
           className="h-[min(70vh,640px)] min-h-[420px] w-full cursor-grab touch-none select-none active:cursor-grabbing"
         >
+          {topic ? <defs><marker id={markerId} viewBox="0 -3 6 6" refX="6" refY="0" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,-3L6,0L0,3" fill="var(--graph-edge)" /></marker></defs> : null}
           <rect
             className="fill-[var(--graph-canvas)]"
             width={size?.width ?? "100%"}
@@ -426,10 +463,10 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
             onPointerUp={onBackgroundPointerUp}
             onPointerCancel={onBackgroundPointerUp}
           />
-          <g ref={layerRef}>
+          <g ref={layerRef} data-topic={topic ? "true" : "false"}>
             {visibleEdges.map((edge) => {
-              const source = visibleNodes.find((node) => node.id === edge.source);
-              const target = visibleNodes.find((node) => node.id === edge.target);
+              const source = visibleById.get(edge.source);
+              const target = visibleById.get(edge.target);
               if (!source || !target) return null;
               const focused = !hover || hover.id === source.id || hover.id === target.id;
               return (
@@ -441,8 +478,9 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
                   x2={target.x}
                   y2={target.y}
                   stroke="var(--graph-edge)"
+                  markerEnd={topic ? `url(#${markerId})` : undefined}
                   strokeWidth={focused ? 1.4 : 1}
-                  opacity={focused ? 0.9 : 0.14}
+                  opacity={topic ? (focused ? (hover ? 0.85 : 0.25) : 0.04) : focused ? 0.9 : 0.14}
                 />
               );
             })}
@@ -450,19 +488,21 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
               const open = canOpen(node, map.paperId);
               const centerNode = node.role === "center";
               const color = centerNode ? "var(--graph-center)" : (colors.get(node.groupId ?? "") ?? "var(--muted-foreground)");
-              const dimmed = hover && hover.id !== node.id && !centerNode && hover.id !== center?.id;
-              const radius = centerNode ? 20 : 8;
+              const dimmed = topic ? (hover ? !neighbors.has(node.id) : search && !matchedIds.has(node.id)) : hover && hover.id !== node.id && !centerNode && hover.id !== center?.id;
+              const radius = citationNodeRadius(node);
+              const showLabel = !topic || node.role === "paper" || (node.citationCount ?? 0) >= 3 || hover?.id === node.id || matchedIds.has(node.id);
               const prefix = node.label.split(/[:：]/)[0];
               const shortLabel = prefix.length > 2 && prefix.length <= 24 ? prefix : node.label;
               return (
                 <g
                   key={node.id}
                   data-node-id={node.id}
+                  data-citation-count={node.citationCount}
                   data-navigable={open ? "true" : "false"}
                   transform={`translate(${node.x},${node.y})`}
-                  tabIndex={open ? 0 : undefined}
+                  tabIndex={topic || open ? 0 : undefined}
                   role={open ? "link" : "img"}
-                  aria-label={open ? `${node.label}，在文库中打开` : `${node.label}，${node.title}`}
+                  aria-label={`${open ? `${node.label}，在文库中打开` : `${node.label}，${node.title}`}${topic ? `，本主题被引 ${node.citationCount ?? 0} 次` : ""}`}
                   className={cn("group outline-none", open ? "cursor-pointer" : "cursor-grab")}
                   opacity={dimmed ? 0.38 : 1}
                   onPointerDown={(event) => onNodePointerDown(node, event)}
@@ -501,7 +541,7 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
                     }
                   }}
                 >
-                  <circle r={centerNode ? 30 : 16} fill="transparent" />
+                  <circle r={radius + 8} fill="transparent" />
                   {open ? <circle r={radius + 4} fill="none" stroke={color} strokeWidth={1.6} /> : null}
                   <circle
                     r={radius}
@@ -512,8 +552,8 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
                     className="group-focus-visible:stroke-[var(--ring)]"
                   />
                   <circle r={radius + 6} fill="none" stroke="var(--ring)" strokeWidth={2} className="opacity-0 group-focus-visible:opacity-100" />
-                  <text
-                    y={centerNode ? 36 : 20}
+                  {showLabel ? <text
+                    y={radius + 14}
                     textAnchor="middle"
                     fontSize={centerNode ? 13 : 11}
                     fontWeight={centerNode ? 700 : 600}
@@ -525,7 +565,7 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
                     style={{ strokeLinejoin: "round" }}
                   >
                     {shortLabel.length > 26 ? `${shortLabel.slice(0, 23)}…` : shortLabel}
-                  </text>
+                  </text> : null}
                 </g>
               );
             })}
@@ -548,6 +588,7 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
             <p className="text-xs leading-5 text-muted-foreground">
               {hoverNode.year} · {hoverNode.venue}
             </p>
+            {topic ? <p className="mt-1 text-sm font-semibold">被本主题 {hoverNode.citationCount ?? 0} 篇论文引用</p> : null}
             {hoverNode.noteZh ? <p className="mt-1.5 text-xs leading-5">{hoverNode.noteZh}</p> : null}
             {hoverNode.source ? <p className="mt-1 text-xs text-muted-foreground">出处：原 PDF 第 {hoverNode.source.pages.join("、")} 页参考文献</p> : null}
             {canOpen(hoverNode, map.paperId) ? <p className="mt-1.5 text-xs text-translation">在文库中打开</p> : null}
@@ -555,11 +596,11 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
         ) : null}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="按引用角色筛选">
-        <span className="mr-1 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+      <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={topic ? "按文献类型筛选" : "按引用角色筛选"}>
+        {!topic ? <span className="mr-1 inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           <span className="size-2.5 rounded-full bg-[var(--graph-center)]" />
           当前论文
-        </span>
+        </span> : null}
         {map.groups.map((group) => {
           const off = hiddenSet.has(group.id);
           return (
@@ -586,9 +627,25 @@ function CitationGraph({ map }: { map: CitationGraphData }) {
         ) : null}
       </div>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">
-        直接引用 {citedCount} 篇，当前显示 {shownCount} 篇。带圈的节点可以打开文库中的论文；其他节点可查看文献信息。
+        {topic ? `共 ${citedCount} 篇文献、${map.edges.length} 条引用，当前显示 ${shownCount} 篇。计数仅来自本主题已收录论文的引用记录，不是全网被引数；筛选不改变节点计数。` : `直接引用 ${citedCount} 篇，当前显示 ${shownCount} 篇。`} 带圈的节点可以打开文库中的论文；其他节点可查看文献信息。
       </p>
+      {topic ? <div className="mt-2 flex items-end gap-4 text-xs text-muted-foreground" aria-label="节点大小图例">{[0, 1, 5].map((count) => <span key={count} className="inline-flex items-center gap-1.5"><svg width={2 * Math.sqrt(36 + 64 * count) + 4} height={2 * Math.sqrt(36 + 64 * count) + 4} aria-hidden="true"><circle cx="50%" cy="50%" r={Math.sqrt(36 + 64 * count)} fill="var(--graph-center)" /></svg>{count} 次</span>)}</div> : null}
       {map.coverage ? <p className="mt-1 text-xs leading-5 text-muted-foreground">{map.coverage.noteZh}</p> : null}
+      {topic ? <details className="mt-3 rounded-xl border border-border p-3 text-sm">
+        <summary className="cursor-pointer font-medium">查看引用关系与原文出处</summary>
+        <p className="mt-2 text-xs text-muted-foreground">每一条关系均来自已有的单篇论文图谱。点击来源论文可查看其 PDF 与引用详情。</p>
+        <ul className="mt-3 max-h-96 space-y-3 overflow-auto">
+          {map.edges.map((edge) => {
+            const source = map.nodes.find((node) => node.id === edge.source);
+            const target = map.nodes.find((node) => node.id === edge.target);
+            if (!source || !target) return null;
+            return <li key={`${edge.source}|${edge.target}`} className="border-t border-border pt-3 first:border-0 first:pt-0">
+              <p><a className="underline underline-offset-4" href={`/papers/${source.libraryId}#citation-graph-heading`}>{source.label}</a> → {target.title}</p>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">{edge.sourcePages ? `来源 PDF 第 ${edge.sourcePages.join("、")} 页：${edge.sourceReference}` : "已有人工整理图谱；详见来源论文。"}</p>
+            </li>;
+          })}
+        </ul>
+      </details> : null}
       {map.nodes.some((node) => node.source) ? (
         <details className="mt-3 rounded-xl border border-border p-3 text-sm">
           <summary className="cursor-pointer font-medium">查看引用条目与原文出处</summary>

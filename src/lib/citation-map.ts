@@ -26,7 +26,9 @@ export type CitationGraphNode = {
   noteZh?: string;
   libraryId?: string;
   groupId?: string;
-  role: "center" | "cited";
+  role: "center" | "cited" | "paper";
+  /** Distinct source papers citing this work within a topic graph. */
+  citationCount?: number;
   source?: { pages: number[]; reference: string };
 };
 
@@ -40,10 +42,16 @@ export type CitationGraphGroup = {
 export type CitationGraphEdge = {
   source: string;
   target: string;
+  sourcePages?: number[];
+  sourceReference?: string;
 };
 
 export type CitationGraphData = {
   paperId: string;
+  mode?: "topic";
+  title?: string;
+  sourcePaperCount?: number;
+  mappedPaperCount?: number;
   groups: CitationGraphGroup[];
   nodes: CitationGraphNode[];
   edges: CitationGraphEdge[];
@@ -192,6 +200,17 @@ function readSource(raw: unknown): CitationGraphNode["source"] {
 export function placeCitationNodes(map: CitationGraphData, width: number, height: number): PlacedCitationNode[] {
   const cx = width / 2;
   const cy = height / 2;
+  if (map.mode === "topic") {
+    // A sunflower keeps large networks evenly spaced before force relaxation.
+    const sorted = [...map.nodes].sort((a, b) => (b.citationCount ?? 0) - (a.citationCount ?? 0) || a.id.localeCompare(b.id));
+    return sorted.map((node, index) => {
+      const angle = index * Math.PI * (3 - Math.sqrt(5));
+      const radius = 34 * Math.sqrt(index);
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius;
+      return { ...node, x, y, homeX: x, homeY: y };
+    });
+  }
   const cited = map.nodes.filter((node) => node.role !== "center");
   const members = new Map<string, CitationGraphNode[]>();
   for (const node of cited) {
@@ -223,4 +242,10 @@ export function placeCitationNodes(map: CitationGraphData, width: number, height
     const home = node.role === "center" ? { x: cx, y: cy } : (homes.get(node.id) ?? { x: cx, y: cy });
     return { ...node, x: home.x, y: home.y, homeX: home.x, homeY: home.y };
   });
+}
+
+/** Area grows with incoming citations; zero-citation works remain visible. */
+export function citationNodeRadius(node: CitationGraphNode): number {
+  if (node.citationCount !== undefined) return Math.sqrt(36 + 64 * Math.max(0, node.citationCount));
+  return node.role === "center" ? 20 : 8;
 }

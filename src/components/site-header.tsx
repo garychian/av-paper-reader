@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { THEME_STORAGE_KEY } from "@/lib/prefs";
+import { papers } from "@/lib/papers";
 
 const THEME_EVENT = "driving-paper-theme-change";
 
@@ -37,11 +38,14 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link href="/" className="min-w-0">
           <span className="font-serif text-lg leading-none font-semibold tracking-tight">自动驾驶论文阅读</span>
-          <span className="mt-1 block text-xs text-muted-foreground">中英对照阅读 92 篇论文</span>
+          <span className="mt-1 block text-xs text-muted-foreground">本地阅读 {papers.length} 篇论文</span>
         </Link>
-        <Button variant="ghost" size="sm" onClick={toggleTheme} aria-pressed={dark}>
-          {dark ? "浅色" : "深色"}
-        </Button>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link href="/topics" className="rounded-lg px-2 py-2 text-sm font-medium hover:bg-muted">主题图谱</Link>
+          <Button variant="ghost" size="sm" onClick={toggleTheme} aria-pressed={dark}>
+            {dark ? "浅色" : "深色"}
+          </Button>
+        </div>
       </div>
     </header>
   );

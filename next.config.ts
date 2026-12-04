@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     "/api/papers/**/*": ["./node_modules/sql.js/dist/sql-wasm.wasm"],
     "/api/pdf-worker": ["./node_modules/pdfjs-dist/build/pdf.worker.min.mjs"],
     "/papers/**/*": ["./data/citation-maps/**/*.json"],
+    "/topics/**/*": ["./data/citation-maps/**/*.json"],
   },
   cacheComponents: true,
   partialPrefetching: true,

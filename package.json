@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 43123",
     "lint": "eslint",
-    "test": "tsx --test src/lib/search.test.ts src/lib/page-sync.test.ts src/lib/citation-map.test.ts && node scripts/check-papers.mjs",
+    "test": "tsx --test src/lib/search.test.ts src/lib/page-sync.test.ts src/lib/citation-map.test.ts src/lib/topic-map.test.ts src/lib/reference-library.test.ts && node scripts/check-papers.mjs",
     "desktop:prepare": "npm run build && node scripts/prepare-desktop.mjs",
     "desktop:start": "npm run desktop:prepare && electron .",
     "desktop:linux": "npm run desktop:prepare && electron-builder --linux AppImage",

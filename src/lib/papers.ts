@@ -1,8 +1,29 @@
 import raw from "../../data/papers.json";
+import references from "../../data/reference-papers.json";
+import aliases from "../../data/reference-aliases.json";
 import { sortDateKey } from "@/lib/search";
 import type { Paper, PaperBrief } from "@/lib/types";
 
-export const papers = raw as Paper[];
+const seedAliases = aliases as Record<string, { title: string; year: number }[]>;
+export const seedPapers = (raw as Paper[]).map(paper => ({ ...paper, citationAliases: seedAliases[paper.id] ?? [] }));
+export const referencePapers = references as Paper[];
+export const papers = [...seedPapers, ...referencePapers];
+
+function citationKey(title: string, year: number) {
+  return `${title.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—−]/g, '-').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim()}\u0000${year}`;
+}
+const citationMatches = new Map<string, Set<Paper>>();
+for (const paper of papers) {
+  for (const alias of [{ title: paper.title, year: paper.year }, ...(paper.citationAliases ?? [])]) {
+    const key = citationKey(alias.title, alias.year);
+    const matches = citationMatches.get(key) ?? new Set<Paper>();
+    matches.add(paper); citationMatches.set(key, matches);
+  }
+}
+export function findPaperForCitation(title: string, year: number): Paper | undefined {
+  const matches = citationMatches.get(citationKey(title, year));
+  return matches?.size === 1 ? [...matches][0] : undefined;
+}
 
 const byId = new Map(papers.map((paper) => [paper.id, paper]));
 

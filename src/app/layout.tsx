@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: "自动驾驶论文阅读",
     template: "%s · 自动驾驶论文阅读",
   },
-  description: "阅读 92 篇自动驾驶论文，对照数据集提供的中文译文。",
+  description: "在本地阅读自动驾驶论文、中文译文与高频引用文献，探索主题引用图谱。",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

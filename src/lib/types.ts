@@ -20,6 +20,13 @@ export type Paper = {
   key_idea_zh: string;
   doi: string;
   source: string;
+  citationAliases?: { title: string; year: number }[];
+  referenceImport?: {
+    citationCount: number;
+    citedBy: { paperId: string; pages: number[]; reference: string }[];
+    pdfStatus: string;
+    pdfNote?: string;
+  };
 };
 
 export type PaperBrief = {

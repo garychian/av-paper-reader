@@ -1,0 +1,4511 @@
+{
+  "threshold": ">2 distinct seed citing papers",
+  "candidates": 327,
+  "excludedResources": [
+    {
+      "candidateId": "r4e61583f417f",
+      "title": "Openscene: The largest up-to-date 3d occupancy prediction benchmark in autonomous driving",
+      "source": "https://github.com/OpenDriveLab/OpenScene",
+      "reason": [
+        "Official citation is a dataset/code repository; no standalone paper PDF is provided."
+      ]
+    },
+    {
+      "candidateId": "r6ecbc195bbdd",
+      "title": "An environment for autonomous driving decision-making",
+      "source": "https://github.com/Farama-Foundation/HighwayEnv",
+      "reason": [
+        "Official citation is a GitHub software repository, not a paper; no original paper PDF exists."
+      ]
+    },
+    {
+      "candidateId": "rb23c555c9220",
+      "title": "Carla autonomous driving leaderboard",
+      "source": "https://leaderboard.carla.org/",
+      "reason": [
+        "This reference is the CARLA leaderboard website, not a standalone paper with a PDF."
+      ]
+    },
+    {
+      "candidateId": "r73ad3e2cdbc8",
+      "title": "Llavanext: Improved reasoning, ocr, and world knowledge",
+      "source": "https://llava-vl.github.io/blog/2024-01-30-llava-next/",
+      "reason": [
+        "Official publication is a blog post; no standalone paper PDF is provided."
+      ]
+    }
+  ],
+  "added": 300,
+  "matchedExisting": [
+    {
+      "candidateId": "rf993a82d3dcb",
+      "paperId": "p55"
+    }
+  ],
+  "downloaded": 298,
+  "records": [
+    {
+      "paperId": "r7231c0cd9d03",
+      "candidateIds": [
+        "r7231c0cd9d03"
+      ],
+      "identity": "arxiv:1903.11027",
+      "metadataVerified": true,
+      "citationCount": 47,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "cdf855535bea58498c92e2bdf2e6a2274bf9840655b7af12b44c2b1982587367",
+      "errors": []
+    },
+    {
+      "paperId": "r8f0467cd5836",
+      "candidateIds": [
+        "r8f0467cd5836"
+      ],
+      "identity": "doi:10.1109/cvpr52729.2023.01712",
+      "metadataVerified": true,
+      "citationCount": 34,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f236214e135cc63ae7128b7b0a615312f807650510ecf35e00962c4c0e0a61b6",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Planning-oriented+autonomous+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rbaa83ace114f",
+      "candidateIds": [
+        "rbaa83ace114f"
+      ],
+      "identity": "arxiv:2303.12077",
+      "metadataVerified": true,
+      "citationCount": 31,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "9c6d6327439dd784763f6b96ca63301cff04f649bd7108a89cc57b6c0a6cf7b6",
+      "errors": []
+    },
+    {
+      "paperId": "r6ff9b8b70461",
+      "candidateIds": [
+        "r6ff9b8b70461"
+      ],
+      "identity": "arxiv:1711.03938",
+      "metadataVerified": true,
+      "citationCount": 26,
+      "citationYear": 2017,
+      "libraryYear": 2017,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b03673e878fe3cd4eecdb262346997bcc71c7201ebe676497f9b00a56f4b65fc",
+      "errors": []
+    },
+    {
+      "paperId": "rfb43fc1a5daa",
+      "candidateIds": [
+        "rfb43fc1a5daa"
+      ],
+      "identity": "arxiv:2402.12289",
+      "metadataVerified": true,
+      "citationCount": 23,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "cac938d314337c84aa732aa0bc8aa59633987e4d132069886389b693c9f185ba",
+      "errors": []
+    },
+    {
+      "paperId": "r9186b35d536a",
+      "candidateIds": [
+        "r9186b35d536a"
+      ],
+      "identity": "arxiv:1912.04838",
+      "metadataVerified": true,
+      "citationCount": 20,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "3e6c712e0bb4bfedc8c67f106f69af60fd1eb40dc5d992ab724a84d04721a527",
+      "errors": []
+    },
+    {
+      "paperId": "r47022e3e171b",
+      "candidateIds": [
+        "r47022e3e171b"
+      ],
+      "identity": "arxiv:2312.07488",
+      "metadataVerified": true,
+      "citationCount": 19,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "07ae8edf2156fd9501601d27d01f13f04e5e26025bd3b620471569a602279a8b",
+      "errors": []
+    },
+    {
+      "paperId": "rb02953064e85",
+      "candidateIds": [
+        "rb02953064e85",
+        "r785f08799887"
+      ],
+      "identity": "arxiv:2312.14150",
+      "metadataVerified": true,
+      "citationCount": 22,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a22a6374bc381ba0de3b0ca6ee9c65bb8e2a342c1aff610412489ae47af49ee3",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Drivelm%3A+Driving+with+graph+visual+question+answering%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "rad6b011e488d",
+      "candidateIds": [
+        "rad6b011e488d"
+      ],
+      "identity": "arxiv:2406.15349",
+      "metadataVerified": true,
+      "citationCount": 18,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d3bc66d321cfceccc4f431113dea3f0f481d74d29dd283a33e204a4326f0403c",
+      "errors": []
+    },
+    {
+      "paperId": "r3b20fd860dc6",
+      "candidateIds": [
+        "r3b20fd860dc6",
+        "r1aea8f54ab34"
+      ],
+      "identity": "arxiv:2411.15139",
+      "metadataVerified": true,
+      "citationCount": 19,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6ad4f8a379494eeb099cf7d489b75bec1c0ec3321428bcd0b0ca0f05662b8600",
+      "errors": []
+    },
+    {
+      "paperId": "raf6fc1423178",
+      "candidateIds": [
+        "raf6fc1423178"
+      ],
+      "identity": "arxiv:2103.00020",
+      "metadataVerified": true,
+      "citationCount": 16,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+      "errors": []
+    },
+    {
+      "paperId": "r4d3c8a7d3d5a",
+      "candidateIds": [
+        "r4d3c8a7d3d5a"
+      ],
+      "identity": "arxiv:2402.13243",
+      "metadataVerified": true,
+      "citationCount": 18,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0ed2f486728ac94f4e4dc9eabfe5bb76dbb80e69adbe1285867ac47bca4136a1",
+      "errors": []
+    },
+    {
+      "paperId": "r351536d4a65a",
+      "candidateIds": [
+        "r351536d4a65a"
+      ],
+      "identity": "arxiv:2203.17270",
+      "metadataVerified": true,
+      "citationCount": 15,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "641561d0e4c1d46d6883a3d38c68b475030de5bbbcdf747af268366f47f97a6b",
+      "errors": []
+    },
+    {
+      "paperId": "r81c2c7223b9c",
+      "candidateIds": [
+        "r81c2c7223b9c"
+      ],
+      "identity": "doi:10.1109/cvpr52734.2025.02090",
+      "metadataVerified": true,
+      "citationCount": 14,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6e6c55f384fda86334006869bd8721fb57037ff7daf933e34e40d9b643134fd6",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Omnidrive%3A+A+holistic+vision-language+dataset+for+autonomous+driving+with+counterfactual+reasoning%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rfebdb57202b2",
+      "candidateIds": [
+        "rfebdb57202b2"
+      ],
+      "identity": "arxiv:2310.01412",
+      "metadataVerified": true,
+      "citationCount": 17,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "187c70baeb02c8008fc766a95f90b79799f87718a7b94ade43d495330d25f965",
+      "errors": []
+    },
+    {
+      "paperId": "rfabde3f0c4b1",
+      "candidateIds": [
+        "rfabde3f0c4b1",
+        "r3e4f2390c923"
+      ],
+      "identity": "arxiv:2406.03877",
+      "metadataVerified": true,
+      "citationCount": 20,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c4b3514da643b7e564c3bb1efbcdaa17eaf6a61231da22125aeb5af708540c93",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Bench2drive%3A+Towards+multi-ability+benchmarking+of+closed-loop+endto-end+autonomous+driving%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r22c26bb94068",
+      "candidateIds": [
+        "r22c26bb94068"
+      ],
+      "identity": "doi:10.1007/978-3-031-19839-7_31",
+      "metadataVerified": true,
+      "citationCount": 17,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "3298294378b954cffd9ce79bf7ee6dde70d41885e81e468bbe6ec6ecca83fcc3",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22St-p3%3A+End-to-end+vision-based+autonomous+driving+via+spatial-temporal+feature+learning%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "rf9e8f85fb73d",
+      "candidateIds": [
+        "rf9e8f85fb73d",
+        "rd226dee9705f"
+      ],
+      "identity": "arxiv:2205.15997",
+      "metadataVerified": true,
+      "citationCount": 16,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "132d462b20e35a48b626d93fe06170fb479abb4e4ca6f67a80ab5f69fc313be0",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Transfuser%3A+Imitation+with+transformer-based+sensor+fusion+for+autonomous+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rec8bfd20c6fc",
+      "candidateIds": [
+        "rec8bfd20c6fc"
+      ],
+      "identity": "arxiv:1706.03762",
+      "metadataVerified": true,
+      "citationCount": 13,
+      "citationYear": 2017,
+      "libraryYear": 2017,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "errors": []
+    },
+    {
+      "paperId": "r1a42d02a3180",
+      "candidateIds": [
+        "r1a42d02a3180"
+      ],
+      "identity": "arxiv:1512.03385",
+      "metadataVerified": true,
+      "citationCount": 13,
+      "citationYear": 2016,
+      "libraryYear": 2016,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+      "errors": []
+    },
+    {
+      "paperId": "r7c8724ded8bd",
+      "candidateIds": [
+        "r7c8724ded8bd"
+      ],
+      "identity": "arxiv:2410.23262",
+      "metadataVerified": true,
+      "citationCount": 12,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c207fd303d7fd230c622bc84309c2dcf835fbaaa12d834935d1fb4b728dc8972",
+      "errors": []
+    },
+    {
+      "paperId": "ra212a981d86f",
+      "candidateIds": [
+        "ra212a981d86f"
+      ],
+      "identity": "arxiv:2303.08774",
+      "metadataVerified": true,
+      "citationCount": 13,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c33a66dadca2388d7b172d6293b00dc32b71110c6f38fafe0d41112e61be7774",
+      "errors": []
+    },
+    {
+      "paperId": "rea049e75516e",
+      "candidateIds": [
+        "rea049e75516e"
+      ],
+      "identity": "arxiv:2309.17080",
+      "metadataVerified": true,
+      "citationCount": 12,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ecde6dba2886066af5d1c6ec26d46de0375d5f1d9495373e6a4f3cba4a9025ae",
+      "errors": []
+    },
+    {
+      "paperId": "r4ac6296649bc",
+      "candidateIds": [
+        "r4ac6296649bc",
+        "r766715f137d4"
+      ],
+      "identity": "doi:10.1109/cvpr52733.2024.01463",
+      "metadataVerified": true,
+      "citationCount": 18,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a484b25a148de08da9ae111b0ed66a119ce1acfd3d7a0f69d7cbc6a072c50658",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3APara+AND+ti%3Adrive+AND+ti%3AParallelized+AND+ti%3Aarchitecture+AND+ti%3Afor+AND+ti%3A",
+        "Matched OpenAlex work has no public PDF URL"
+      ]
+    },
+    {
+      "paperId": "red307da6bb2e",
+      "candidateIds": [
+        "red307da6bb2e"
+      ],
+      "identity": "arxiv:2503.09594",
+      "metadataVerified": true,
+      "citationCount": 11,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a04e10b7291f20ace0491933111bb02367b4f7e19697fcef05408217babb01e3",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ASimlingo+AND+ti%3AVision+AND+ti%3Aonly+AND+ti%3Aclosed+AND+ti%3Aloop+AND+ti%3Aautonomo"
+      ]
+    },
+    {
+      "paperId": "r9f18ffc10334",
+      "candidateIds": [
+        "r9f18ffc10334"
+      ],
+      "identity": "doi:10.52202/068431-0443",
+      "metadataVerified": true,
+      "citationCount": 12,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0d3addd8521ff0a832ef961406250318c819acd83b25c10e110f5546108a8f4d",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Trajectory-guided+control+prediction+for+end-to-end+autonomous+driving%3A+A+simple+yet+strong+baseline%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r93bd83138a67",
+      "candidateIds": [
+        "r93bd83138a67"
+      ],
+      "identity": "arxiv:2310.01415",
+      "metadataVerified": true,
+      "citationCount": 11,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "088e884360a01c18f1424277935afc6a3246d4d1466912693966887703656c81",
+      "errors": []
+    },
+    {
+      "paperId": "r32a5d38f2f3f",
+      "candidateIds": [
+        "r32a5d38f2f3f"
+      ],
+      "identity": "arxiv:2305.10430",
+      "metadataVerified": true,
+      "citationCount": 12,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ceab525d5769b984d475b634a17d1a30d5258c9ebe3e83b4932aebc01a416f9b",
+      "errors": []
+    },
+    {
+      "paperId": "r9a9ebc428edd",
+      "candidateIds": [
+        "r9a9ebc428edd"
+      ],
+      "identity": "arxiv:2405.17398",
+      "metadataVerified": true,
+      "citationCount": 9,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "80bddfd98c754170d7ea8688e1be4dc76b2af87d7290254f6662570ff839e9f5",
+      "errors": []
+    },
+    {
+      "paperId": "rabf20eb7a39c",
+      "candidateIds": [
+        "rabf20eb7a39c"
+      ],
+      "identity": "arxiv:2006.11239",
+      "metadataVerified": true,
+      "citationCount": 9,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "aee5e07a802e8dfd2a386374c94fd61d1d056cb7e1e0fec4f28e8120ff5d8505",
+      "errors": []
+    },
+    {
+      "paperId": "r4b24dadf6618",
+      "candidateIds": [
+        "r4b24dadf6618"
+      ],
+      "identity": "arxiv:2106.11810",
+      "metadataVerified": true,
+      "citationCount": 11,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "86de4fad72fa27d179f86c43f4bbf3c2922859f0f5ce5aa8d0ffa57e3d755bdf",
+      "errors": []
+    },
+    {
+      "paperId": "r098309508090",
+      "candidateIds": [
+        "r098309508090"
+      ],
+      "identity": "arxiv:2312.09245",
+      "metadataVerified": true,
+      "citationCount": 12,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "64a2e275cc9e7acfa3c7f477e547f8cee41a400dd16a00458fa6bd561d1530af",
+      "errors": []
+    },
+    {
+      "paperId": "r77befac8b88c",
+      "candidateIds": [
+        "r77befac8b88c"
+      ],
+      "identity": "arxiv:2309.10443",
+      "metadataVerified": true,
+      "citationCount": 9,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6dd6c2fb57bb35caa44b9115b87f2dae38654d8726a7a03d66c3946d8b529ab0",
+      "errors": []
+    },
+    {
+      "paperId": "r592d4b4f6b0b",
+      "candidateIds": [
+        "r592d4b4f6b0b",
+        "rb7cc436b0d22"
+      ],
+      "identity": "arxiv:2406.06978",
+      "metadataVerified": true,
+      "citationCount": 13,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8927b0ffbfb0d9d5e86e168420a504dc14365131d5d31a7ede1da96e4768a8d3",
+      "errors": []
+    },
+    {
+      "paperId": "r38fbeb94690e",
+      "candidateIds": [
+        "r38fbeb94690e"
+      ],
+      "identity": "doi:10.1109/icra55743.2025.11128800",
+      "metadataVerified": true,
+      "citationCount": 11,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c0ff4c759fe9311b3bf88220dcaf0b98261944fd968258185870db45ad6ea69d",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Sparsedrive%3A+End-to-end+autonomous+driving+via+sparse+scene+representation%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r2dfb0c8b8330",
+      "candidateIds": [
+        "r2dfb0c8b8330",
+        "r249572dcb146"
+      ],
+      "identity": "arxiv:2502.13923",
+      "metadataVerified": true,
+      "citationCount": 12,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "399a28f6ed79f4ece29cca93993fceb56fc304b1d779e49392aec05aff45aba5",
+      "errors": []
+    },
+    {
+      "paperId": "rd82954c59c47",
+      "candidateIds": [
+        "rd82954c59c47"
+      ],
+      "identity": "arxiv:2308.00398",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c47750d5b435265f72458651a3bda8bcf493e269f309db58f36886b18f9f5e1b",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ADriveadapter+AND+ti%3ABreaking+AND+ti%3Athe+AND+ti%3Acoupling+AND+ti%3Abarrier+AND+ti%"
+      ]
+    },
+    {
+      "paperId": "ra9519a19e6b5",
+      "candidateIds": [
+        "ra9519a19e6b5"
+      ],
+      "identity": "doi:10.1109/cvpr52729.2023.02105",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "706f770fab2f225931d924925796a5545556ae74135aa8218f4590037a0f51ad",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Think+twice+before+driving%3A+Towards+scalable+decoders+for+end-to-end+autonomous+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "re4b2fc4e8555",
+      "candidateIds": [
+        "re4b2fc4e8555"
+      ],
+      "identity": "arxiv:2201.11903",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+      "errors": []
+    },
+    {
+      "paperId": "rb7268d52ec4d",
+      "candidateIds": [
+        "rb7268d52ec4d"
+      ],
+      "identity": "arxiv:2410.22313",
+      "metadataVerified": true,
+      "citationCount": 11,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ddc4c057e30fef38b5c1941e472f7d5c7a897938ebc0efa049ef9d401da7e2ae",
+      "errors": []
+    },
+    {
+      "paperId": "r9690bc4ada02",
+      "candidateIds": [
+        "r9690bc4ada02"
+      ],
+      "identity": "doi:10.1109/cvpr.2019.01298",
+      "metadataVerified": true,
+      "citationCount": 9,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "fc3211f5d3754c8c6fb4a36e69a86cc8a21c915796a0b19ab612e610d42b2e69",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Pointpillars%3A+Fast+encoders+for+object+detection+from+point+clouds%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r67a4bdbeaa63",
+      "candidateIds": [
+        "r67a4bdbeaa63",
+        "ra02b2563f214"
+      ],
+      "identity": "arxiv:2304.08485",
+      "metadataVerified": true,
+      "citationCount": 11,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AVisual+AND+ti%3Ainstruction+AND+ti%3Atuning&max_results=3"
+      ]
+    },
+    {
+      "paperId": "rde898bb9d22f",
+      "candidateIds": [
+        "rde898bb9d22f"
+      ],
+      "identity": "arxiv:2109.07644",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1a48578856aacf8fb94a64e11c0a0bda838d098f05bbb9eaf839a07f12b6ba7a",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AOpv2v+AND+ti%3AAn+AND+ti%3Aopen+AND+ti%3Abenchmark+AND+ti%3Adataset+AND+ti%3Aand+AND+t"
+      ]
+    },
+    {
+      "paperId": "rb0435102e8b4",
+      "candidateIds": [
+        "rb0435102e8b4"
+      ],
+      "identity": "arxiv:2409.12191",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "30bb0f6c9babf910295d6b7cd34b6f54824236f68782664c3c93fbf4803275d0",
+      "errors": []
+    },
+    {
+      "paperId": "r7fe43cb66b15",
+      "candidateIds": [
+        "r7fe43cb66b15"
+      ],
+      "identity": "arxiv:cond-mat/0002177",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2000,
+      "libraryYear": 2000,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c866d7e02cc0381d8b8d669e5b7a14a416c6ac57853ec4e32101e2bf33b71e8b",
+      "errors": []
+    },
+    {
+      "paperId": "rd9325b254743",
+      "candidateIds": [
+        "rd9325b254743"
+      ],
+      "identity": "arxiv:2312.03661",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "94d742e48a25e6d26b0fee4fd515a81599fed204a2a566ae116bef13f2a96e9b",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AReason2drive+AND+ti%3ATowards+AND+ti%3Ainterpretable+AND+ti%3Aand+AND+ti%3Achain+AND+t"
+      ]
+    },
+    {
+      "paperId": "r6f599543c4c7",
+      "candidateIds": [
+        "r6f599543c4c7"
+      ],
+      "identity": "doi:10.1609/aaai.v38i5.28253",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b96fe59864028001ba4f45f5ac489ef339b18ea7a612dcde3a0d4dcbe38ce74e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Nuscenes-qa%3A+A+multi-modal+visual+question+answering+benchmark+for+autonomous+driving+scenario%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "ra80173f09d9b",
+      "candidateIds": [
+        "ra80173f09d9b",
+        "rbeb87149cc27"
+      ],
+      "identity": "arxiv:2104.10133",
+      "metadataVerified": true,
+      "citationCount": 11,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7b659ec22facf54d1f9f0e98adf8bec4b4b53aaacac461bf24d93bae0d3a6be9",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ALarge+AND+ti%3Ascale+AND+ti%3Ainteractive+AND+ti%3Amotion+AND+ti%3Aforecasting+AND+ti%"
+      ]
+    },
+    {
+      "paperId": "rfdb261856ffb",
+      "candidateIds": [
+        "rfdb261856ffb"
+      ],
+      "identity": "arxiv:2306.16927",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "96d18eeacd88ab4f10e8ef054d7ee22f880238f6cda31a5c86b554c6d2396892",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AEnd+AND+ti%3Ato+AND+ti%3Aend+AND+ti%3Aautonomous+AND+ti%3Adriving+AND+ti%3AChallenges+"
+      ]
+    },
+    {
+      "paperId": "r1334e816de78",
+      "candidateIds": [
+        "r1334e816de78"
+      ],
+      "identity": "doi:10.1109/cvpr52733.2024.01397",
+      "metadataVerified": true,
+      "citationCount": 10,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "36429b27469fe1d90c67841efd262bf2cee6d7a988dc1edcbda893c342c8a96e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Driving+into+the+future%3A+Multiview+visual+forecasting+and+planning+with+world+model+for+autonomous+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r4a351afe1214",
+      "candidateIds": [
+        "r4a351afe1214"
+      ],
+      "identity": "arxiv:2207.14024",
+      "metadataVerified": true,
+      "citationCount": 10,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "01f409895fdb769b6e76e96ff3ae7a6d88636a09ec3483ee0537717358cf9624",
+      "errors": []
+    },
+    {
+      "paperId": "r054950ce6176",
+      "candidateIds": [
+        "r054950ce6176"
+      ],
+      "identity": "arxiv:2412.07689",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "840ed50d9ec8730ce42557324a891ff94a7ccae69f32d095652215f58674deb0",
+      "errors": []
+    },
+    {
+      "paperId": "r4d9297386485",
+      "candidateIds": [
+        "r4d9297386485"
+      ],
+      "identity": "doi:10.1109/wacvw65960.2025.00113",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "63eef2b2a8e2f2c02a1289778a8bc96b6ea38d8b8676d437bf9f93142335f025",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Openemma%3A+Open-source+multimodal+model+for+end-to-end+autonomous+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r82c588db9f6b",
+      "candidateIds": [
+        "r82c588db9f6b"
+      ],
+      "identity": "arxiv:2506.24113",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2f4348183ec8e8c5c445cd61587ac217589b0bbdbcf9a930b6e088797e0804bb",
+      "errors": []
+    },
+    {
+      "paperId": "r397f632341a0",
+      "candidateIds": [
+        "r397f632341a0"
+      ],
+      "identity": "arxiv:2503.23463",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "88a4f95ede0a95d4441c7cda59b54b680ece9e2eff40097cb46ae245b7611a55",
+      "errors": []
+    },
+    {
+      "paperId": "r3a57a94e0010",
+      "candidateIds": [
+        "r3a57a94e0010"
+      ],
+      "identity": "doi:10.1109/wacvw60836.2024.00106",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6fb5bf969845173bb1d1c6d2caef9bf914c25aca66f33085c4eba27cf368ee72",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22A+survey+on+multimodal+large+language+models+for+autonomous+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rc8f71b04fc14",
+      "candidateIds": [
+        "rc8f71b04fc14"
+      ],
+      "identity": "arxiv:2402.11502",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a12f2865bd6a6a817372b56cd7049880b5a6b5d9d3a7ae9edfe2a67e9c490b61",
+      "errors": []
+    },
+    {
+      "paperId": "rdc1057657b6e",
+      "candidateIds": [
+        "rdc1057657b6e",
+        "rfe420e6c44d8"
+      ],
+      "identity": "arxiv:2306.07962",
+      "metadataVerified": true,
+      "citationCount": 12,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6d8e5cc68a0297439ab18a6e1d160873296da95f17e26bc329def96e2b85ccb5",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AParting+AND+ti%3Awith+AND+ti%3Amisconceptions+AND+ti%3Aabout+AND+ti%3Alearning+AND+ti%"
+      ]
+    },
+    {
+      "paperId": "r12b06c5c6bf5",
+      "candidateIds": [
+        "r12b06c5c6bf5"
+      ],
+      "identity": "arxiv:2501.15564",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e723259989e123cee3803af4b95f00e59ce271bf3c47082ad804b2d08921aa95",
+      "errors": []
+    },
+    {
+      "paperId": "r622a588ab40b",
+      "candidateIds": [
+        "r622a588ab40b"
+      ],
+      "identity": "arxiv:2401.05577",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "773d70f7c6a0a7e9a9cb069b27146fe57bdd1b7c09b6f77f05a9721a9d05efea",
+      "errors": []
+    },
+    {
+      "paperId": "r9eac22b1b270",
+      "candidateIds": [
+        "r9eac22b1b270"
+      ],
+      "identity": "arxiv:2311.16038",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d6201710786323f341479decceddff379df6aebbfd0c9b76c16be468ef51b61c",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AOccworld+AND+ti%3ALearning+AND+ti%3Aa+AND+ti%3A3d+AND+ti%3Aoccupancy+AND+ti%3Aworld+AN"
+      ]
+    },
+    {
+      "paperId": "r62721f713034",
+      "candidateIds": [
+        "r62721f713034"
+      ],
+      "identity": "arxiv:2312.14238",
+      "metadataVerified": true,
+      "citationCount": 10,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a948f7499c06b8a6cb0073149f1b8f41d3acd10c4bb29fe79f250806f32e5fab",
+      "errors": []
+    },
+    {
+      "paperId": "re65075125e8b",
+      "candidateIds": [
+        "re65075125e8b"
+      ],
+      "identity": "arxiv:2112.10752",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "46ede043a8dc07ca1f0f445620523fe1ad8b2436bd83856a3835612a47e9f79e",
+      "errors": []
+    },
+    {
+      "paperId": "r841e148cbf5b",
+      "candidateIds": [
+        "r841e148cbf5b"
+      ],
+      "identity": "arxiv:2403.09630",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "70baf8494ea823cdcf0a3a68069b13bedd7fb3bacd92102f8e247184c4cd527d",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AGeneralized+AND+ti%3Apredictive+AND+ti%3Amodel+AND+ti%3Afor+AND+ti%3Aautonomous+AND+ti"
+      ]
+    },
+    {
+      "paperId": "ra9ff24e299f7",
+      "candidateIds": [
+        "ra9ff24e299f7"
+      ],
+      "identity": "arxiv:2506.08052",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c3166925daae7ff447f7bb95fcc155e1bd00c8e9cdac0fbb558f24ca5842934f",
+      "errors": []
+    },
+    {
+      "paperId": "r9ce0dd0696da",
+      "candidateIds": [
+        "r9ce0dd0696da"
+      ],
+      "identity": "arxiv:2402.03300",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6cc20b3c5b8d25b8b53868fc4ec1792c144f07d67bdf7395138efd4422197e7b",
+      "errors": []
+    },
+    {
+      "paperId": "r59a041083ad0",
+      "candidateIds": [
+        "r59a041083ad0"
+      ],
+      "identity": "arxiv:2503.07608",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b89a2264d01170967b6e3f6b6b1a0f5c50b32770a981dacceaca4489d8a1024a",
+      "errors": []
+    },
+    {
+      "paperId": "r1c739e3e9b7a",
+      "candidateIds": [
+        "r1c739e3e9b7a"
+      ],
+      "identity": "doi:10.1007/978-3-031-72980-5_15",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7fe3a00be0b821218723667c7b16628bc9729a717a09a238c9d7ca9b2b6fefe2",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Lingoqa%3A+Visual+question+answering+for+autonomous+driving%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r120200b15c45",
+      "candidateIds": [
+        "r120200b15c45"
+      ],
+      "identity": "arxiv:2209.12836",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "cc39cbe0d09cd2031dd46d5f17a4a0c6adc2f7373d6e3c90d4b2d12cc3168834",
+      "errors": []
+    },
+    {
+      "paperId": "r657b85da3f3c",
+      "candidateIds": [
+        "r657b85da3f3c"
+      ],
+      "identity": "arxiv:2008.07519",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a01ab24206cc856e06a9f97381ae9765d1caf526e64843949d3fdc126e9dc085",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AV2vnet+AND+ti%3AVehicle+AND+ti%3Ato+AND+ti%3Avehicle+AND+ti%3Acommunication+AND+ti%3Af"
+      ]
+    },
+    {
+      "paperId": "rc856024a76c4",
+      "candidateIds": [
+        "rc856024a76c4"
+      ],
+      "identity": "doi:10.1109/cvpr52729.2023.01318",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8acd9cdd2e8759179ddf9d69b7e0ff424ea7be4ed2876290bf5054dc1788e3df",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22V2v4real%3A+A+real-world+large-scale+dataset+for+vehicle-to-vehicle+cooperative+perception%22&max_results=3",
+        "Crossref PDF: 502 Server Error: Bad Gateway for url: https://xplorestaging.ieee.org/ielx7/10203037/10203050/10203124.pdf?arnumber=10203124"
+      ]
+    },
+    {
+      "paperId": "r7ae635084795",
+      "candidateIds": [
+        "r7ae635084795"
+      ],
+      "identity": "doi:10.1109/cvpr.2012.6248074",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2012,
+      "libraryYear": 2012,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e52e29804edbca87f3cb2577c56466898f4d90f71bbda56ce9e11def02129692",
+      "errors": []
+    },
+    {
+      "paperId": "rccad67adfaea",
+      "candidateIds": [
+        "rccad67adfaea"
+      ],
+      "identity": "arxiv:2301.00493",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "be941cf637ba7fb6c9c443a5c68f58c935b5ada39bc9467415488526701c2658",
+      "errors": []
+    },
+    {
+      "paperId": "r896fdfa95ba7",
+      "candidateIds": [
+        "r896fdfa95ba7"
+      ],
+      "identity": "title:visionmeetsroboticsthekittidataset",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2013,
+      "libraryYear": 2013,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "af54d6fd1042661cd7dc01aeece435d20fc418078f6343246779f9f1b6a523f5",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Vision+meets+robotics%3A+The+kitti+dataset%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "rcc49f11d1313",
+      "candidateIds": [
+        "rcc49f11d1313",
+        "rf9089739afef"
+      ],
+      "identity": "arxiv:2503.19755",
+      "metadataVerified": true,
+      "citationCount": 11,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "598f7b4c54266e9ef77c56e6f4c1e65008b6771f759775a3cd8299f6e7ca5d1c",
+      "errors": []
+    },
+    {
+      "paperId": "r98f88d8bc027",
+      "candidateIds": [
+        "r98f88d8bc027",
+        "r3d2649bfc023"
+      ],
+      "identity": "arxiv:2309.16292",
+      "metadataVerified": true,
+      "citationCount": 10,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e02224c5c0c94e40b0bed9a0c8a00acd053b867151110e89bbed25b529592f8b",
+      "errors": []
+    },
+    {
+      "paperId": "r02d360508948",
+      "candidateIds": [
+        "r02d360508948"
+      ],
+      "identity": "doi:10.1145/3592433",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%223d+gaussian+splatting+for+real-time+radiance+field+rendering%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "ra211559b7098",
+      "candidateIds": [
+        "ra211559b7098"
+      ],
+      "identity": "arxiv:1710.02410",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2018,
+      "libraryYear": 2018,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "dc236d9391285805bb8c66e4839eb4d72f6453b235ee12a7aee71ec99eca4227",
+      "errors": []
+    },
+    {
+      "paperId": "r3334bfabc00a",
+      "candidateIds": [
+        "r3334bfabc00a",
+        "r3945bb5d8feb",
+        "r4a1bf0dd7cf7",
+        "rf32cd03d11df"
+      ],
+      "identity": "arxiv:2312.03031",
+      "metadataVerified": true,
+      "citationCount": 20,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c289b8904ce05ee3503dd67d3765d9d93da61493a4cf6c2c861a08f4466e7899",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AIs+AND+ti%3Aego+AND+ti%3Astatus+AND+ti%3Aall+AND+ti%3Ayou+AND+ti%3Aneed+AND+ti%3Afor+A",
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Is+ego+status+all+you+need+for+open-loop+end-to-end+autonomous+driving%3F%22&max_results=3",
+        "Crossref PDF: Source did not return PDF",
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Is+ego+status+all+you+need+for+openloop+end-to-end+autonomous+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r1f89664b1fd0",
+      "candidateIds": [
+        "r1f89664b1fd0"
+      ],
+      "identity": "doi:10.1007/978-3-031-72761-0_14",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d66983bb8d53f00e1ec64879e29da2845e391a362c4e8249bcd33ec8766df4f0",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Ppad%3A+Iterative+interactions+of+prediction+and+planning+for+end-to-end+autonomous+driving%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "rfe8588d78ed2",
+      "candidateIds": [
+        "rfe8588d78ed2"
+      ],
+      "identity": "arxiv:2503.07656",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7e9958a48bd51899c8936d8e1bf22ffabb8eae78101844d1b231fcd8986afd44",
+      "errors": []
+    },
+    {
+      "paperId": "r82c829378b77",
+      "candidateIds": [
+        "r82c829378b77"
+      ],
+      "identity": "arxiv:2104.09224",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "24788f9e88d4fd04718c13d672ff07a8afc83660f05ae1b3ccb87c1e859e2035",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AMultimodal+AND+ti%3Afusion+AND+ti%3Atransformer+AND+ti%3Afor+AND+ti%3Aend+AND+ti%3Ato+"
+      ]
+    },
+    {
+      "paperId": "r423f62942933",
+      "candidateIds": [
+        "r423f62942933",
+        "r88a26f0869eb"
+      ],
+      "identity": "arxiv:2310.02601",
+      "metadataVerified": true,
+      "citationCount": 10,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8c1d53e338a8bb9422a497cbfa32e16ed505809a33b7d0dacbf6f653adc66d3c",
+      "errors": []
+    },
+    {
+      "paperId": "rb495b86ea951",
+      "candidateIds": [
+        "rb495b86ea951"
+      ],
+      "identity": "arxiv:2311.16813",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f3001d168615e081a831b546db4b66d58bb12dd3044517c6cce85871b2205ac4",
+      "errors": []
+    },
+    {
+      "paperId": "r4fa9013438d5",
+      "candidateIds": [
+        "r4fa9013438d5"
+      ],
+      "identity": "arxiv:1807.11546",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2018,
+      "libraryYear": 2018,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "05c458587a3dd07708061551bc17f453f5caa66c4951d0b5f8be9215854a926d",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ATextual+AND+ti%3Aexplanations+AND+ti%3Afor+AND+ti%3Aself+AND+ti%3Adriving+AND+ti%3Aveh"
+      ]
+    },
+    {
+      "paperId": "ra05ae64cd34f",
+      "candidateIds": [
+        "ra05ae64cd34f"
+      ],
+      "identity": "arxiv:2406.08481",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "33bc426172f6f2b83bb8fd6408e768f95dd085aabeeeb0ef768fe95afa1c0586",
+      "errors": []
+    },
+    {
+      "paperId": "radaed9f42c0f",
+      "candidateIds": [
+        "radaed9f42c0f",
+        "rf76764514cbe"
+      ],
+      "identity": "arxiv:2503.03125",
+      "metadataVerified": true,
+      "citationCount": 9,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e6baa6ba8a832b07df45421d2da630116a096bb4e7ff45f5a3c49b218ff01b10",
+      "errors": []
+    },
+    {
+      "paperId": "r13b7098c0abd",
+      "candidateIds": [
+        "r13b7098c0abd"
+      ],
+      "identity": "arxiv:2503.14182",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f6a2985aea177bac4c8d65e4b207e56ca4bbdf11aa438963c6b794d0cba6b09e",
+      "errors": []
+    },
+    {
+      "paperId": "re478709912be",
+      "candidateIds": [
+        "re478709912be",
+        "rd3b7f5adc837"
+      ],
+      "identity": "arxiv:2506.13757",
+      "metadataVerified": true,
+      "citationCount": 9,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ab726d03d44020c67792cf4783a0e05a5615f5f6ee5f2b760f4d69e1502e18d3",
+      "errors": []
+    },
+    {
+      "paperId": "r54fa24b85568",
+      "candidateIds": [
+        "r54fa24b85568"
+      ],
+      "identity": "arxiv:2506.04218",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a8431697ffa276068375c937cc2f90a2c8059a17b285fba0f0c8ba41eb877e81",
+      "errors": []
+    },
+    {
+      "paperId": "r4ba61a6b9aa9",
+      "candidateIds": [
+        "r4ba61a6b9aa9"
+      ],
+      "identity": "arxiv:2405.01533",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e0f13c108ee4c301075d5a3b9e1605e49219dd5cce64ac56588cbfa272add6f8",
+      "errors": []
+    },
+    {
+      "paperId": "r6f6fde095e75",
+      "candidateIds": [
+        "r6f6fde095e75"
+      ],
+      "identity": "arxiv:2311.10813",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "241dd964749298b7688df2dff7eab93801a298e7e2980bd420412c05c6283bfb",
+      "errors": []
+    },
+    {
+      "paperId": "r0a583b8690b2",
+      "candidateIds": [
+        "r0a583b8690b2"
+      ],
+      "identity": "doi:10.1007/978-3-031-19842-7_7",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6e8a522ee1f7cbc179742a32154fb58dff3e3f5dbe5b928ad1410e87e648af6e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22V2x-vit%3A+Vehicle-to-everything+cooperative+perception+with+vision+transformer%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "re52ac929b591",
+      "candidateIds": [
+        "re52ac929b591"
+      ],
+      "identity": "arxiv:2405.20337",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ed9a1907dc357fdb01b4d185e270d499c7c93aca167d9583f46cdf5ebafebc93",
+      "errors": []
+    },
+    {
+      "paperId": "ra955571cc4d2",
+      "candidateIds": [
+        "ra955571cc4d2"
+      ],
+      "identity": "arxiv:1411.5726",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2015,
+      "libraryYear": 2015,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b7748dd0963e0d256ef3e31b0513ecb0909acf76b47d0ff05e70a4899f5ad504",
+      "errors": []
+    },
+    {
+      "paperId": "rf2ecb6abaa6f",
+      "candidateIds": [
+        "rf2ecb6abaa6f"
+      ],
+      "identity": "doi:10.1109/cvpr42600.2020.01154",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6a5c2f26a7de0e1eb396e8a3a6c5dd2f417f7a5c12a51fa4ed8df9313614f203",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22VectorNet%3A+Encoding+HD+maps+and+agent+dynamics+from+vectorized+representation%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r063714d82d73",
+      "candidateIds": [
+        "r063714d82d73"
+      ],
+      "identity": "arxiv:2305.05938",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "47d67650b547148664f777a05588c2bcb75706f5460f56e40c343f7a9b835881",
+      "errors": []
+    },
+    {
+      "paperId": "rfea194da492d",
+      "candidateIds": [
+        "rfea194da492d"
+      ],
+      "identity": "arxiv:2403.01316",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "318c41e0cbe739077a8e113dd50bdddd1a6a9eb601191ff9b23379eb0b9be50e",
+      "errors": []
+    },
+    {
+      "paperId": "r42dee9d83ad8",
+      "candidateIds": [
+        "r42dee9d83ad8"
+      ],
+      "identity": "doi:10.1109/iccv51070.2023.00387",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5fbb0ec35e3ae76826240171ca63ed4c27de6cb43180367453019e9d28a8b076",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Scalable+diffusion+models+with+transformers%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r4817194d7eec",
+      "candidateIds": [
+        "r4817194d7eec"
+      ],
+      "identity": "arxiv:1706.08500",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2017,
+      "libraryYear": 2017,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "4abcb2e018d07ae53cfc41e02b48d6158730cfe55523bd38e875e9a19a5178ff",
+      "errors": []
+    },
+    {
+      "paperId": "r259cb2f93f8f",
+      "candidateIds": [
+        "r259cb2f93f8f"
+      ],
+      "identity": "doi:10.1109/cvpr52734.2025.00499",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ddf1949826bf5b606d87a8afdd69aa52279b28e6128ee44c629470a56e3330a3",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AVggt+AND+ti%3AVisual+AND+ti%3Ageometry+AND+ti%3Agrounded+AND+ti%3Atransformer&max_resu"
+      ]
+    },
+    {
+      "paperId": "r89362745ee30",
+      "candidateIds": [
+        "r89362745ee30"
+      ],
+      "identity": "arxiv:2311.01043",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b31c9aa4d0e33176263db002703796c8c3a86f8208958eaced5cbab8a35b2b29",
+      "errors": []
+    },
+    {
+      "paperId": "rb205d5d183a1",
+      "candidateIds": [
+        "rb205d5d183a1",
+        "r0654fce19086"
+      ],
+      "identity": "arxiv:1412.6980",
+      "metadataVerified": true,
+      "citationCount": 8,
+      "citationYear": 2014,
+      "libraryYear": 2014,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+      "errors": []
+    },
+    {
+      "paperId": "rf7ed7a8d6ee1",
+      "candidateIds": [
+        "rf7ed7a8d6ee1"
+      ],
+      "identity": "arxiv:2310.01957",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f24ef38d83339780c427fe432e3c48f7ac6567cddbaeeadbac8894ac738026d1",
+      "errors": [
+        "Rejected arxiv 2402.15934: title Multivariable pseudospectrum in $C^*$-algebras"
+      ]
+    },
+    {
+      "paperId": "r65d6ef3b2f0f",
+      "candidateIds": [
+        "r65d6ef3b2f0f"
+      ],
+      "identity": "arxiv:2301.12597",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6bc5d399d6127a64ace5167a2f0c00112a49725d2475d80322dbf0083f139e80",
+      "errors": []
+    },
+    {
+      "paperId": "r966c8d98335d",
+      "candidateIds": [
+        "r966c8d98335d"
+      ],
+      "identity": "arxiv:2203.05625",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ba1c6a9403c4f0511ca19442ed2c042cc82141622caf6a9dcd15e45128b123f5",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3APetr+AND+ti%3APosition+AND+ti%3Aembedding+AND+ti%3Atransformation+AND+ti%3Afor+AND+ti%"
+      ]
+    },
+    {
+      "paperId": "r4d462e025eec",
+      "candidateIds": [
+        "r4d462e025eec"
+      ],
+      "identity": "doi:10.1007/978-3-030-58568-6_12",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b853e73904c1a61fdbfd843190dcff6c5b3a594ee947fab4939a68ff1617cd67",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Lift%2C+splat%2C+shoot%3A+Encoding+images+from+arbitrary+camera+rigs+by+implicitly+unprojecting+to+3d%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r82f52014a31a",
+      "candidateIds": [
+        "r82f52014a31a"
+      ],
+      "identity": "arxiv:2303.11926",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "9c943273ca3fc730f7b9df9e57a7dc7250c91df10733eee917b4bb6d8db335e1",
+      "errors": [
+        "Optional full abstract unavailable during final metadata refresh; verified PDF, title, authors and year retained."
+      ]
+    },
+    {
+      "paperId": "rc6ae2056ea99",
+      "candidateIds": [
+        "rc6ae2056ea99"
+      ],
+      "identity": "arxiv:2305.10507",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "36df0cb1c068bb4719009e986e79da1729ee1b37633b18c900defd72f175b83a",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AReasonnet+AND+ti%3AEnd+AND+ti%3Ato+AND+ti%3Aend+AND+ti%3Adriving+AND+ti%3Awith+AND+ti%"
+      ]
+    },
+    {
+      "paperId": "r4bacc4196890",
+      "candidateIds": [
+        "r4bacc4196890"
+      ],
+      "identity": "doi:10.1109/cvpr52688.2022.01671",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1793cedc5b68dc95640449cb98e4f44d9b680a1952dea9cc73b50b0457a82d14",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Learning+from+all+vehicles%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rf70f9c793f08",
+      "candidateIds": [
+        "rf70f9c793f08"
+      ],
+      "identity": "arxiv:2310.03744",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b7074a6dad218e0dd109f2a80311548d447e1cf4b9e31c002696985784cc05b9",
+      "errors": []
+    },
+    {
+      "paperId": "r2580225fad41",
+      "candidateIds": [
+        "r2580225fad41"
+      ],
+      "identity": "arxiv:2308.01006",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1de53247451b927b8dd64cefc780148db299879f620632532414504a68ed9f46",
+      "errors": []
+    },
+    {
+      "paperId": "rea3ea7e70641",
+      "candidateIds": [
+        "rea3ea7e70641"
+      ],
+      "identity": "arxiv:1812.03079",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2018,
+      "libraryYear": 2018,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "631b0794f2bb4b25afcb8d8a07abd27b10ca0de7812d5553caf2430921722be5",
+      "errors": []
+    },
+    {
+      "paperId": "r303dc00aac91",
+      "candidateIds": [
+        "r303dc00aac91"
+      ],
+      "identity": "arxiv:2406.01349",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "440ec0772fc1d8ed860d62240dddc080e67b54c2ac371f6d9a9644cb99d1d1c0",
+      "errors": []
+    },
+    {
+      "paperId": "r5b257f3d4f90",
+      "candidateIds": [
+        "r5b257f3d4f90"
+      ],
+      "identity": "arxiv:2403.06845",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "07b2c607b9a9493b05e287c9c517b41c69bf98d0e1d2a91a5282c9104d83890e",
+      "errors": []
+    },
+    {
+      "paperId": "r5d03f85fd92d",
+      "candidateIds": [
+        "r5d03f85fd92d"
+      ],
+      "identity": "arxiv:1707.06347",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2017,
+      "libraryYear": 2017,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+      "errors": []
+    },
+    {
+      "paperId": "rf7e5d1ca4e78",
+      "candidateIds": [
+        "rf7e5d1ca4e78"
+      ],
+      "identity": "arxiv:2510.12796",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f5c200f838546b9c62ff35d38c21f788ef2db2adab919d6db58ec180c55e4823",
+      "errors": []
+    },
+    {
+      "paperId": "re41642351da7",
+      "candidateIds": [
+        "re41642351da7"
+      ],
+      "identity": "arxiv:2505.17685",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f8afdb8f41bff28c665830bfc7d6621334fbf192330daa87a984d8c8a32d17d1",
+      "errors": []
+    },
+    {
+      "paperId": "r069dabf38d3f",
+      "candidateIds": [
+        "r069dabf38d3f"
+      ],
+      "identity": "arxiv:1801.03924",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2018,
+      "libraryYear": 2018,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c43575003d83757725739ad87acfc4026d0d3129b27bee69fd1a4c362dc0db33",
+      "errors": []
+    },
+    {
+      "paperId": "rc60445b05af8",
+      "candidateIds": [
+        "rc60445b05af8"
+      ],
+      "identity": "arxiv:2307.15818",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0a62dc36bbbfdea232ad45a0ab75c82e9cf535b55333ff22c02d5da1897ccac3",
+      "errors": []
+    },
+    {
+      "paperId": "r447650533450",
+      "candidateIds": [
+        "r447650533450"
+      ],
+      "identity": "doi:10.1109/tpami.2024.3515454",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "pending",
+      "pdfSha256": null,
+      "errors": [
+        "Official HKU repository explicitly states no files associated with this item; IEEE PDF request returned HTTP 418 HTML, not a PDF. Do not substitute the differently titled multi-camera arXiv version."
+      ]
+    },
+    {
+      "paperId": "r871d6d831bed",
+      "candidateIds": [
+        "r871d6d831bed"
+      ],
+      "identity": "arxiv:2103.14030",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "dfdc7631fe2a35bb5892080b9c0eeadc4432d55cf1856f84bc88802efa877a7c",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ASwin+AND+ti%3Atransformer+AND+ti%3AHierarchical+AND+ti%3Avision+AND+ti%3Atransformer+A"
+      ]
+    },
+    {
+      "paperId": "r7ede4fdea263",
+      "candidateIds": [
+        "r7ede4fdea263"
+      ],
+      "identity": "doi:10.1109/cvpr52733.2024.01470",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b7ba7a581b7b7a4bd8d661c82ed385e28c0bd183afa75477ad83e80a4441dfd7",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Driveworld%3A+4d+pre-trained+scene+understanding+via+world+models+for+autonomous+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rd284f8c87410",
+      "candidateIds": [
+        "rd284f8c87410"
+      ],
+      "identity": "arxiv:2504.10479",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5da94f2a229808a490e15c247b4321e1ef14a6272e992b07e236bc18f6553bc9",
+      "errors": []
+    },
+    {
+      "paperId": "r4afa8e71e64a",
+      "candidateIds": [
+        "r4afa8e71e64a"
+      ],
+      "identity": "arxiv:2111.00643",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8198f664754770f6b504fc7c4544c4aacc01f27954d7bb3b4d6e0c3d9eb71397",
+      "errors": []
+    },
+    {
+      "paperId": "r6b6403c9d2e4",
+      "candidateIds": [
+        "r6b6403c9d2e4"
+      ],
+      "identity": "doi:10.1109/icra48891.2023.10160546",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5ae40b9e8eeef844197fca499beadbec292e1a38d6fe1b670dac93978dc68c79",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Robust+collaborative+3d+object+detection+in+presence+of+pose+errors%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r73db9264ca9c",
+      "candidateIds": [
+        "r73db9264ca9c"
+      ],
+      "identity": "arxiv:2407.00959",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "882fd3bf74e04e3dd8004efebcb4db313e274b3a47daefe5e432127ce98cbd55",
+      "errors": []
+    },
+    {
+      "paperId": "rd038b3e43c62",
+      "candidateIds": [
+        "rd038b3e43c62"
+      ],
+      "identity": "arxiv:2207.02202",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "fe609a43c425d24d9ea1d6b5078cb1d7ca6e51fde8cd5fc575d3a8d4ff212d25",
+      "errors": []
+    },
+    {
+      "paperId": "rdf5c69a2afe2",
+      "candidateIds": [
+        "rdf5c69a2afe2"
+      ],
+      "identity": "arxiv:2312.11805",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8ca95b27851b09c335fa2abe9b84cec5848195a5914eec7fb0b635ba2d8fe4fe",
+      "errors": [
+        "metadata refresh: HTTPSConnectionPool(host='arxiv.org', port=443): Read timed out."
+      ]
+    },
+    {
+      "paperId": "r1b70c8fcfaf4",
+      "candidateIds": [
+        "r1b70c8fcfaf4"
+      ],
+      "identity": "arxiv:2401.01454",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2807684391d0aca217e1ececabe185ad3ae721dfe02dc8b60067540ed5bdf395",
+      "errors": []
+    },
+    {
+      "paperId": "r32d71f05f059",
+      "candidateIds": [
+        "r32d71f05f059"
+      ],
+      "identity": "title:alvinnanautonomouslandvehicleinaneuralnetwork",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 1988,
+      "libraryYear": 1988,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "fe36c65932b6e7ca78319c95d626d21a1a7836616e5fb1743cc6bac54170483e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AAlvinn+AND+ti%3AAn+AND+ti%3Aautonomous+AND+ti%3Aland+AND+ti%3Avehicle+AND+ti%3Ain+AND+"
+      ]
+    },
+    {
+      "paperId": "r04f132a27110",
+      "candidateIds": [
+        "r04f132a27110"
+      ],
+      "identity": "arxiv:2404.14327",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b37e5977a1d7086f11c467a4aa50358934fc6b10466aa6da00ef0f9472434527",
+      "errors": []
+    },
+    {
+      "paperId": "rbdbfb0e08955",
+      "candidateIds": [
+        "rbdbfb0e08955"
+      ],
+      "identity": "arxiv:2106.09685",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+      "errors": []
+    },
+    {
+      "paperId": "r4ecaacc94060",
+      "candidateIds": [
+        "r4ecaacc94060"
+      ],
+      "identity": "arxiv:2406.09246",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "353c37df34458f12f969b14dfd8b77175b727b9cddea7bb891759beddeefe1be",
+      "errors": []
+    },
+    {
+      "paperId": "r0a13c86e467b",
+      "candidateIds": [
+        "r0a13c86e467b"
+      ],
+      "identity": "doi:10.1109/iccv51701.2025.02659",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "627cc44ed008f29584d4b8cdf02c2ef6f027c8051b22f8acc1691257ecf6f9db",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22World4drive%3A+End-to-end+autonomous+driving+via+intention-aware+physical+latent+world+model%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r489c5362f20d",
+      "candidateIds": [
+        "r489c5362f20d"
+      ],
+      "identity": "arxiv:2010.11929",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+      "errors": []
+    },
+    {
+      "paperId": "r807918bc41d2",
+      "candidateIds": [
+        "r807918bc41d2"
+      ],
+      "identity": "title:rougeapackageforautomaticevaluationofsummaries",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2004,
+      "libraryYear": 2004,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d8100065f4ed5134fcde1a3e8689be0c05c4624d9580128109c576ed1d8a922e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ARouge+AND+ti%3AA+AND+ti%3Apackage+AND+ti%3Afor+AND+ti%3Aautomatic+AND+ti%3Aevaluation+",
+        "Matched OpenAlex work has no public PDF URL"
+      ]
+    },
+    {
+      "paperId": "ra97182811213",
+      "candidateIds": [
+        "ra97182811213"
+      ],
+      "identity": "title:bleuamethodforautomaticevaluationofmachinetranslation",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2002,
+      "libraryYear": 2002,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c0ee6aedcb674da26a640578ead33f66eb5bec87daa2656d4f845da37e096997",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Bleu%3A+a+method+for+automatic+evaluation+of+machine+translation%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r7d65760be9a5",
+      "candidateIds": [
+        "r7d65760be9a5"
+      ],
+      "identity": "arxiv:2309.06597",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f436d0744bf48f98bd3421864c9883ed73782aef625a02e9638eae42dc945f67",
+      "errors": []
+    },
+    {
+      "paperId": "r5c5532d9cfaa",
+      "candidateIds": [
+        "r5c5532d9cfaa"
+      ],
+      "identity": "arxiv:2302.13971",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2e663675ae36ad12adb2f5a05281bac2747ecf8d23d92bedd9f937a89fee7136",
+      "errors": []
+    },
+    {
+      "paperId": "reefde5e8b15f",
+      "candidateIds": [
+        "reefde5e8b15f"
+      ],
+      "identity": "arxiv:2203.02155",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+      "errors": []
+    },
+    {
+      "paperId": "rd717af4e7c53",
+      "candidateIds": [
+        "rd717af4e7c53"
+      ],
+      "identity": "arxiv:1905.05265",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0231c21449be4ab5ce33e92c35a569f19d26597bba31c472f6be13810ff658bf",
+      "errors": []
+    },
+    {
+      "paperId": "rc3f2ffa5de6f",
+      "candidateIds": [
+        "rc3f2ffa5de6f"
+      ],
+      "identity": "doi:10.3390/s18103337",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2018,
+      "libraryYear": 2018,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7811c5676d79e8cfce0f96ca40a566e2b18ffe902595fd937b7e7ba977206e86",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ASecond+AND+ti%3ASparsely+AND+ti%3Aembedded+AND+ti%3Aconvolutional+AND+ti%3Adetection&m"
+      ]
+    },
+    {
+      "paperId": "r3aee2a9bf1fe",
+      "candidateIds": [
+        "r3aee2a9bf1fe"
+      ],
+      "identity": "doi:10.1109/iccv51070.2023.00788",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2b16d0bda4e2b7724885ba293c2c143fef92dcd102976d6f20f0d51ef08bd135",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22MotionLM%3A+Multi-agent+motion+forecasting+as+language+modeling%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rf7b06369ca6f",
+      "candidateIds": [
+        "rf7b06369ca6f"
+      ],
+      "identity": "arxiv:2408.03326",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5322de2d2185bd6c215efe8a5e5e692dd2ed9df5de4f3e476ca45675e9ffd6d1",
+      "errors": []
+    },
+    {
+      "paperId": "r65c79bfbe0e3",
+      "candidateIds": [
+        "r65c79bfbe0e3"
+      ],
+      "identity": "arxiv:2504.01941",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "04569f633b3ca9cff25f66b59be09a2838a9297a94a180a26bb252835b9dbeae",
+      "errors": []
+    },
+    {
+      "paperId": "r506095fa461e",
+      "candidateIds": [
+        "r506095fa461e"
+      ],
+      "identity": "arxiv:2406.10165",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5a000dd48a54bdd513fa517e728c768d9e91d86ffb4ad9f2b320197a0a26e8f6",
+      "errors": []
+    },
+    {
+      "paperId": "r676a4dfbe140",
+      "candidateIds": [
+        "r676a4dfbe140",
+        "r5fc0c4a6d400"
+      ],
+      "identity": "doi:10.1109/cvpr46437.2021.01161",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "991f7c6177ce22a595bff1d12f999559b36ebfa0963157f033a21029fc95ca52",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Centerbased+3d+object+detection+and+tracking%22&max_results=3",
+        "Crossref PDF: Source did not return PDF",
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Center-based+3d+object+detection+and+tracking%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rd2ffe037ce25",
+      "candidateIds": [
+        "rd2ffe037ce25"
+      ],
+      "identity": "arxiv:2204.05575",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "02e4a3e8f9cf24782d8c77564c19e489b1c4c131029cb50543a1790f31c03a8b",
+      "errors": []
+    },
+    {
+      "paperId": "rff09db6a6ac5",
+      "candidateIds": [
+        "rff09db6a6ac5"
+      ],
+      "identity": "arxiv:2109.12674",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ae04f7e4a3976f977ccff136a218d0daca5a84224f68ded684a6a734f8a87e2e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AMetadrive+AND+ti%3AComposing+AND+ti%3Adiverse+AND+ti%3Adriving+AND+ti%3Ascenarios+AND+"
+      ]
+    },
+    {
+      "paperId": "r32b39bbd57f5",
+      "candidateIds": [
+        "r32b39bbd57f5"
+      ],
+      "identity": "doi:10.1109/cvpr52733.2024.01395",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "24a757d49a5d97f5911e2f5d80a9619e15ae65a95df54d5013ed2a680e2ea311",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22DualAD%3A+Disentangling+the+dynamic+and+static+world+for+end-to-end+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r140eaec72ce1",
+      "candidateIds": [
+        "r140eaec72ce1"
+      ],
+      "identity": "arxiv:2403.04133",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "93073a72b6851b5b71074159731c5cbca9f8e64bbd8b654848e8d4695744d4b3",
+      "errors": []
+    },
+    {
+      "paperId": "ra32959afad20",
+      "candidateIds": [
+        "ra32959afad20"
+      ],
+      "identity": "arxiv:2311.13549",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d830a893408eeb9757fe03efbfe55321c8e902ea2ef74f4de863a2673ec6a7dd",
+      "errors": []
+    },
+    {
+      "paperId": "r10cdd5a9a169",
+      "candidateIds": [
+        "r10cdd5a9a169"
+      ],
+      "identity": "arxiv:2310.07771",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d91fa579d1da1b96ea54a12f7e7aa9aca259600981199b88d30336f3a72d87ff",
+      "errors": []
+    },
+    {
+      "paperId": "rf2d344dfdb51",
+      "candidateIds": [
+        "rf2d344dfdb51"
+      ],
+      "identity": "doi:10.1609/aaai.v39i9.33010",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "075e829360df8283d6f882cbfb4fdedef8b3f48c001b645fb4d9aa40ce669685",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ADriving+AND+ti%3Ain+AND+ti%3Athe+AND+ti%3Aoccupancy+AND+ti%3Aworld+AND+ti%3AVision+AND"
+      ]
+    },
+    {
+      "paperId": "r5371aa5cf0a2",
+      "candidateIds": [
+        "r5371aa5cf0a2"
+      ],
+      "identity": "doi:10.1109/iccv51070.2023.00757",
+      "metadataVerified": true,
+      "citationCount": 7,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ab74aeb623c4adaaf7bf54dcc734402e56447339641f8aaf1fbb0c497fe7197c",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Hidden+biases+of+end-to-end+driving+models%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rd5933635bac4",
+      "candidateIds": [
+        "rd5933635bac4"
+      ],
+      "identity": "arxiv:2304.14365",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6744c39aa4f2128a015b536a15b1578563cc48e66c82a553ef835a8a73ec1ec0",
+      "errors": []
+    },
+    {
+      "paperId": "r4732e7177fec",
+      "candidateIds": [
+        "r4732e7177fec"
+      ],
+      "identity": "arxiv:2404.06892",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "643a2773dc19688e53badff2c58828e65018e953e1461643d963c8459b9c5fd0",
+      "errors": []
+    },
+    {
+      "paperId": "r698e673a8f8e",
+      "candidateIds": [
+        "r698e673a8f8e"
+      ],
+      "identity": "arxiv:2304.10592",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a78f64448a86d91bd3c821178686cbe129312d53ee2b7eaf29ab412ce44c2ac0",
+      "errors": []
+    },
+    {
+      "paperId": "ra5327b74d16b",
+      "candidateIds": [
+        "ra5327b74d16b"
+      ],
+      "identity": "arxiv:2311.15127",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "654ef597e183c0544cd753494cb442125bc42b17dd2477481b6799114482a92e",
+      "errors": []
+    },
+    {
+      "paperId": "r7554d3ac7204",
+      "candidateIds": [
+        "r7554d3ac7204"
+      ],
+      "identity": "arxiv:2003.08934",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727",
+      "errors": []
+    },
+    {
+      "paperId": "ra07f96063919",
+      "candidateIds": [
+        "ra07f96063919"
+      ],
+      "identity": "arxiv:2308.01661",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "fb72ddc15edef580b7d44d1f9596d5e4840fc3e9a234b388b1f64d26aebc61ce",
+      "errors": []
+    },
+    {
+      "paperId": "ra61663d6b4bd",
+      "candidateIds": [
+        "ra61663d6b4bd"
+      ],
+      "identity": "arxiv:2303.05760",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e7f71bda870dcf1e58ba5ffcecb013b01dcd2c6bc4cdaf726ce97ba9141a8db6",
+      "errors": []
+    },
+    {
+      "paperId": "re854d454700f",
+      "candidateIds": [
+        "re854d454700f"
+      ],
+      "identity": "arxiv:2401.01339",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a231b21e568aebe30225efb3d01be6e0d1836c3bd7f2a9abb78a4444e2408de0",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AStreet+AND+ti%3Agaussians+AND+ti%3AModeling+AND+ti%3Adynamic+AND+ti%3Aurban+AND+ti%3As"
+      ]
+    },
+    {
+      "paperId": "r692454550040",
+      "candidateIds": [
+        "r692454550040"
+      ],
+      "identity": "arxiv:2011.13456",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b244b740e60628d01bc3d4b98d721c2343be1fb9b67ad22593c8555e66f4d4a6",
+      "errors": []
+    },
+    {
+      "paperId": "r666b34771d1f",
+      "candidateIds": [
+        "r666b34771d1f"
+      ],
+      "identity": "arxiv:2306.02851",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ce93f2650630b34e3219a3ac0d225410e5b8457a80e7c6aeb1c4020dd54666d8",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AScene+AND+ti%3Aas+AND+ti%3Aoccupancy&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r00d0431c2f07",
+      "candidateIds": [
+        "r00d0431c2f07"
+      ],
+      "identity": "arxiv:2209.10767",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "44014ea27ee734b628cbe56963efe292d65d253be469b286d9e80eb84bcf1d0a",
+      "errors": []
+    },
+    {
+      "paperId": "rda8a6fa37a3b",
+      "candidateIds": [
+        "rda8a6fa37a3b"
+      ],
+      "identity": "doi:10.3390/robotics12050127",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0019d83c495998a27c9672d1546a223494702a9c2a91bb184d357e49de900c89",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AGri+AND+ti%3AGeneral+AND+ti%3Areinforced+AND+ti%3Aimitation+AND+ti%3Aand+AND+ti%3Aits+"
+      ]
+    },
+    {
+      "paperId": "r7fd3df40ef2e",
+      "candidateIds": [
+        "r7fd3df40ef2e"
+      ],
+      "identity": "arxiv:1807.00412",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7373bd7f97e93e5ea7714be4710862a6b88e2a890efc226da6b637de1e8501ad",
+      "errors": []
+    },
+    {
+      "paperId": "r8c5bd045d225",
+      "candidateIds": [
+        "r8c5bd045d225"
+      ],
+      "identity": "arxiv:2307.07162",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d5bd0a223348138e67496b2a634393acc3eb050f4476701931b6222955244a0e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ADrive+AND+ti%3Alike+AND+ti%3Aa+AND+ti%3Ahuman+AND+ti%3ARethinking+AND+ti%3Aautonomous+"
+      ]
+    },
+    {
+      "paperId": "r86c3850980c8",
+      "candidateIds": [
+        "r86c3850980c8"
+      ],
+      "identity": "arxiv:2302.05543",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1539c841018cea52b7f0d4a108e6e698d2a5ba2a26c0a665df81d5da79f88170",
+      "errors": []
+    },
+    {
+      "paperId": "r00c2288d9d9b",
+      "candidateIds": [
+        "r00c2288d9d9b"
+      ],
+      "identity": "arxiv:2003.01197",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "4abd4acc2ba6150e9b1c1bb03af9ff465cf9b31ff81e4c96061a1f2133c38c6e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ALearning+AND+ti%3Ato+AND+ti%3Acollide+AND+ti%3AAn+AND+ti%3Aadaptive+AND+ti%3Asafety+AN"
+      ]
+    },
+    {
+      "paperId": "red15b1872fd2",
+      "candidateIds": [
+        "red15b1872fd2"
+      ],
+      "identity": "arxiv:1801.01290",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2018,
+      "libraryYear": 2018,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5c33fae017d02f7025730f05198d4a6b103402822c8bbf48cbc5d8a0474c336a",
+      "errors": []
+    },
+    {
+      "paperId": "r444e96354786",
+      "candidateIds": [
+        "r444e96354786"
+      ],
+      "identity": "arxiv:2206.09682",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "fe00057978e55c001aeade90e57ed5813bac68f948f0257d6875cd06c4aeed49",
+      "errors": []
+    },
+    {
+      "paperId": "r8736266997dd",
+      "candidateIds": [
+        "r8736266997dd"
+      ],
+      "identity": "arxiv:2501.12948",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+      "errors": []
+    },
+    {
+      "paperId": "r575a612598ad",
+      "candidateIds": [
+        "r575a612598ad"
+      ],
+      "identity": "arxiv:2409.18341",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5421d1057e6c21b93c8cb56f115d89ce319e508be9e82dc96dd481c0ebe82f31",
+      "errors": []
+    },
+    {
+      "paperId": "r2a5440a8f3ea",
+      "candidateIds": [
+        "r2a5440a8f3ea"
+      ],
+      "identity": "arxiv:2509.13769",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c564d60bc63f86a0c50037a667ed8515e8131062f92d2880efe804c43d194518",
+      "errors": []
+    },
+    {
+      "paperId": "rd6a07c16598f",
+      "candidateIds": [
+        "rd6a07c16598f"
+      ],
+      "identity": "arxiv:2503.11650",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "9cc18d8ae55d2c8c0d634d97b3b9a963b8b604a290fa0354e882a8ff7b313700",
+      "errors": []
+    },
+    {
+      "paperId": "re9f7df064c57",
+      "candidateIds": [
+        "re9f7df064c57"
+      ],
+      "identity": "arxiv:2503.05689",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "4206cc1b3aa41828c00cdbba7567732b190b05c9b599be9f6a7664e198585e0d",
+      "errors": []
+    },
+    {
+      "paperId": "r67fe45dce230",
+      "candidateIds": [
+        "r67fe45dce230"
+      ],
+      "identity": "arxiv:2505.16278",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a11605f7d3b9b3e27eaf3cc02692838d5986d3b6e726c1525ea424cf9cc4607d",
+      "errors": []
+    },
+    {
+      "paperId": "r7f4570ce1fee",
+      "candidateIds": [
+        "r7f4570ce1fee"
+      ],
+      "identity": "arxiv:2505.16394",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0214f7a0626704d1c8600fcd7b267f7e2e42b8638c34ad458717f369a0f73e8d",
+      "errors": []
+    },
+    {
+      "paperId": "rf6388c202abc",
+      "candidateIds": [
+        "rf6388c202abc"
+      ],
+      "identity": "arxiv:2503.22020",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "20081e8c7efca4e4bf7f8d6e83ee69793a30961b5069975c0980dddb2cf211f0",
+      "errors": []
+    },
+    {
+      "paperId": "r4d9bc0541aa1",
+      "candidateIds": [
+        "r4d9bc0541aa1"
+      ],
+      "identity": "arxiv:2503.12820",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e70fea2dddbfb42a026f9e45c3651aa109997998c5e694bf33ac41e05dfae7f1",
+      "errors": []
+    },
+    {
+      "paperId": "rdaee7eaa3154",
+      "candidateIds": [
+        "rdaee7eaa3154"
+      ],
+      "identity": "doi:10.1109/cvpr52733.2024.01390",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ee529561e7ba721641422d8f0057bd133a9bbf9d1d5d1c6def071280ad046167",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Visual+point+cloud+forecasting+enables+scalable+autonomous+driving%22&max_results=3",
+        "Crossref PDF: 502 Server Error: Bad Gateway for url: https://xplorestaging.ieee.org/document/10658476/"
+      ]
+    },
+    {
+      "paperId": "rdfc0f42e70cc",
+      "candidateIds": [
+        "rdfc0f42e70cc"
+      ],
+      "identity": "arxiv:2506.06659",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "33cf828e4a5cb7e9ae271883ce8cd2fd0596df59623f2b4d7e8492b61996e897",
+      "errors": []
+    },
+    {
+      "paperId": "r62cbd1b63bfe",
+      "candidateIds": [
+        "r62cbd1b63bfe"
+      ],
+      "identity": "arxiv:2202.08449",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "08bd704044a124f17dac209c4f2c754245df63bd40d5b827ac0dd17718f418e5",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AV2x+AND+ti%3Asim+AND+ti%3AMulti+AND+ti%3Aagent+AND+ti%3Acollaborative+AND+ti%3Apercept"
+      ]
+    },
+    {
+      "paperId": "rd9259cfabad1",
+      "candidateIds": [
+        "rd9259cfabad1"
+      ],
+      "identity": "arxiv:2403.16034",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1227d2d69e94c15f11b659d56ea12faf38e0257e607bf3a10eb2f70be267c5e7",
+      "errors": []
+    },
+    {
+      "paperId": "r466401c5e56b",
+      "candidateIds": [
+        "r466401c5e56b"
+      ],
+      "identity": "arxiv:2309.10228",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "201e6787c04bb936d784d463b3d70a7c7310dee0654fe6aeaba652ee16c680c1",
+      "errors": []
+    },
+    {
+      "paperId": "rd1958c9472d0",
+      "candidateIds": [
+        "rd1958c9472d0"
+      ],
+      "identity": "arxiv:2405.15324",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f601a0e4b7269e6a57939838a7e0e3efee7f1f13b00052c5de020d83a13886ec",
+      "errors": []
+    },
+    {
+      "paperId": "r7057a05ed82a",
+      "candidateIds": [
+        "r7057a05ed82a"
+      ],
+      "identity": "arxiv:1904.08980",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "263508045450e05e3bd3f6a9fce6d5b240d17a728dd268c59eed1b868a716ed8",
+      "errors": []
+    },
+    {
+      "paperId": "r9592742134bb",
+      "candidateIds": [
+        "r9592742134bb"
+      ],
+      "identity": "arxiv:1905.11979",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2462ef0682f80a5d5f204113a6e838ec9322fcb4853c831f08cd6a07f4e2352b",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ACausal+AND+ti%3Aconfusion+AND+ti%3Ain+AND+ti%3Aimitation+AND+ti%3Alearning&max_results"
+      ]
+    },
+    {
+      "paperId": "r763d1983d781",
+      "candidateIds": [
+        "r763d1983d781"
+      ],
+      "identity": "doi:10.1109/cvpr52729.2023.00276",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "12d2a73bbe3eaf59176b726bd4e43c559887cb7c8fab5443f8261d3c4d1f6b85",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Reproducible+scaling+laws+for+contrastive+language-image+learning%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "ra3697365f885",
+      "candidateIds": [
+        "ra3697365f885"
+      ],
+      "identity": "arxiv:2407.07462",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d17375acf4140198bf953eabbd7327b33444e065c752baf29b00321d35ef179f",
+      "errors": []
+    },
+    {
+      "paperId": "r182609fc2886",
+      "candidateIds": [
+        "r182609fc2886"
+      ],
+      "identity": "arxiv:2507.02546",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "346b3028857dff55f50b25d625d99a2afe0fb9ad6e1de5d08889fcd1ddadd13a",
+      "errors": []
+    },
+    {
+      "paperId": "rccd90f85ce2d",
+      "candidateIds": [
+        "rccd90f85ce2d"
+      ],
+      "identity": "doi:10.2139/ssrn.4813567",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ce54951f7fad4229aa41abeb83ff822d9fb37f4ef7408b1a192f6c5ae31d40cc",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Eva-02%3A+A+visual+representation+for+neon+genesis%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r94b3a3fe489b",
+      "candidateIds": [
+        "r94b3a3fe489b",
+        "r40b7c473503a",
+        "rebad870d3252"
+      ],
+      "identity": "arxiv:2309.09777",
+      "metadataVerified": true,
+      "citationCount": 14,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e89bac8e04ab828cb19d66c694eaca98a6964dc593248efb5130a6cee6515796",
+      "errors": []
+    },
+    {
+      "paperId": "r3b9aed090c32",
+      "candidateIds": [
+        "r3b9aed090c32"
+      ],
+      "identity": "arxiv:2409.03272",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0867aeb5a73d5096c6672cd6737ce8be62ee2c3d16400eab09e2522ecdde9c00",
+      "errors": []
+    },
+    {
+      "paperId": "r685e838c6d01",
+      "candidateIds": [
+        "r685e838c6d01"
+      ],
+      "identity": "doi:10.1109/iccv51070.2023.01100",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2efade8de3baeffe9eba759aab9f510ea8f8ac3c365f02f0da75d9baf9ffa2db",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Sigmoid+loss+for+language+image+pre-training%22&max_results=3",
+        "Crossref PDF: 502 Server Error: Bad Gateway for url: https://xplorestaging.ieee.org/ielx7/10376473/10376477/10377550.pdf?arnumber=10377550"
+      ]
+    },
+    {
+      "paperId": "r6d8336adbfcc",
+      "candidateIds": [
+        "r6d8336adbfcc"
+      ],
+      "identity": "arxiv:2401.12168",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c10f059f0db1b55265873c889f1ceca0e1f82c538127a5ae86163185ebee15e2",
+      "errors": []
+    },
+    {
+      "paperId": "r39b307627747",
+      "candidateIds": [
+        "r39b307627747"
+      ],
+      "identity": "arxiv:2304.15010",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2e3e51e30b1cc43c82f4903c5e7f6f0fe061a255ee8e64bc4af3e9b954ba726a",
+      "errors": []
+    },
+    {
+      "paperId": "r8c6ab4ce8f01",
+      "candidateIds": [
+        "r8c6ab4ce8f01"
+      ],
+      "identity": "doi:10.1109/iros60139.2025.11247360",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "236ff570c56861d123d2b9f275db2d9098fd8a42d8f55a502709d1c70eecc83f",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Drivelmm-o1%3A+A+step-by-step+reasoning+dataset+and+large+multimodal+model+for+driving+scenario+understanding%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "rb1454e190a47",
+      "candidateIds": [
+        "rb1454e190a47"
+      ],
+      "identity": "arxiv:1909.06459",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "9bffd81b07d90aa6bccc16e1aee546aeff429603d6e81b8273ed0217cce9a039",
+      "errors": []
+    },
+    {
+      "paperId": "r64bf396df354",
+      "candidateIds": [
+        "r64bf396df354"
+      ],
+      "identity": "arxiv:2205.02222",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a29305eeb1f29b6e03c0af725e0d68b7cfb552ff655f746769e12525ecf09466",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ACoopernaut+AND+ti%3AEnd+AND+ti%3Ato+AND+ti%3Aend+AND+ti%3Adriving+AND+ti%3Awith+AND+ti"
+      ]
+    },
+    {
+      "paperId": "r8ddeb71b3f68",
+      "candidateIds": [
+        "r8ddeb71b3f68"
+      ],
+      "identity": "doi:10.1109/lra.2025.3546862",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "702571e89c8013ac3a6f64f4818ccd54dd3190515b5a4acd1991c450b6914228",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Cmp%3A+Cooperative+motion+prediction+with+multi-agent+communication%22&max_results=3",
+        "Crossref PDF: Source did not return PDF",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r1f1f54505b2e",
+      "candidateIds": [
+        "r1f1f54505b2e"
+      ],
+      "identity": "arxiv:1907.03961",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "feba7c8024d79b732a28e782aca3f3eb1941abbf108d1898a2cab1e5992f8bd8",
+      "errors": []
+    },
+    {
+      "paperId": "r23f8efbc8efa",
+      "candidateIds": [
+        "r23f8efbc8efa"
+      ],
+      "identity": "arxiv:2201.03545",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1fde2340370d0eb8045bda97fc94da7adb2a7abe8e6ded1a473d22475b945e1a",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AA+AND+ti%3Aconvnet+AND+ti%3Afor+AND+ti%3Athe+AND+ti%3A2020s&max_results=3"
+      ]
+    },
+    {
+      "paperId": "rdc0da0bd3bbb",
+      "candidateIds": [
+        "rdc0da0bd3bbb"
+      ],
+      "identity": "title:querycentrictrajectoryprediction",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "16c4992ee70bf7ffce4c9b290ef58f24a04a9b1ca4475681b08001ab1fde4733",
+      "errors": []
+    },
+    {
+      "paperId": "r38bafda4823e",
+      "candidateIds": [
+        "r38bafda4823e"
+      ],
+      "identity": "arxiv:2210.17366",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c01ffb2b4c412d5bfe72739b25cf78ba61ad06db1db3f580e86b7a166526a87b",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AGuided+AND+ti%3Aconditional+AND+ti%3Adiffusion+AND+ti%3Afor+AND+ti%3Acontrollable+AND+"
+      ]
+    },
+    {
+      "paperId": "r22a73a25c992",
+      "candidateIds": [
+        "r22a73a25c992"
+      ],
+      "identity": "doi:10.1109/cvpr52729.2023.00930",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "3e997164b3428b9e4ef3269d84bf62723ec4fdd09631d53421cce9cf133be4a8",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22MotionDiffuser%3A+Controllable+multi-agent+motion+prediction+using+diffusion%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r1880a07b71f7",
+      "candidateIds": [
+        "r1880a07b71f7"
+      ],
+      "identity": "arxiv:2401.00988",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "dedd0fb45c594db39d10698160626f3c3dfa9f693bcc667d61d4718b09677abb",
+      "errors": []
+    },
+    {
+      "paperId": "r05d714548171",
+      "candidateIds": [
+        "r05d714548171"
+      ],
+      "identity": "arxiv:2410.21276",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1d7dbfdec9e1f04402165657ae40012da73dbda4e7581f7489738a4df22deb68",
+      "errors": []
+    },
+    {
+      "paperId": "rd7349c46f558",
+      "candidateIds": [
+        "rd7349c46f558"
+      ],
+      "identity": "doi:10.1007/978-3-031-72995-9_23",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "74b846e1caa0471334ea67277140781939837abcfc0e8e1841ddb87b7bc805af",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Dolphins%3A+Multimodal+language+model+for+driving%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r781f794b21b7",
+      "candidateIds": [
+        "r781f794b21b7"
+      ],
+      "identity": "arxiv:2312.14132",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "400fea3f874aed6a9570a0651a701c2a3c635dcfbc2159348e04e83013a0099a",
+      "errors": []
+    },
+    {
+      "paperId": "reba7af4ad0a9",
+      "candidateIds": [
+        "reba7af4ad0a9"
+      ],
+      "identity": "arxiv:2408.03601",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2bb85df0c9b10472a883df24dcb82d0d5fca5e10a4c70cb37756b084b0c7c996",
+      "errors": []
+    },
+    {
+      "paperId": "rdc469f40d63c",
+      "candidateIds": [
+        "rdc469f40d63c"
+      ],
+      "identity": "arxiv:2504.13406",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d155757e3ccfa9df3d1631a66ef8d721f70a610e6405312b1cfed90d9d46d511",
+      "errors": []
+    },
+    {
+      "paperId": "r577e97604648",
+      "candidateIds": [
+        "r577e97604648"
+      ],
+      "identity": "arxiv:2301.06262",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5a64e9d85bfafba83eb2c6ee45dd2e6badc30d0676f48143dbf4da8f3b7a1c4d",
+      "errors": []
+    },
+    {
+      "paperId": "rdbf0c935c15d",
+      "candidateIds": [
+        "rdbf0c935c15d"
+      ],
+      "identity": "arxiv:2503.10434",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "62f47455966d00469191d52363772fcc27566ff7daf9c6fbee8faa54bd4f0744",
+      "errors": []
+    },
+    {
+      "paperId": "re0939fc2f995",
+      "candidateIds": [
+        "re0939fc2f995"
+      ],
+      "identity": "arxiv:2503.12030",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2fa21fd53e9c83715d301c7a45d10d300a026c14ae4f6fc451994f82165f8194",
+      "errors": []
+    },
+    {
+      "paperId": "r2c1ba056a76c",
+      "candidateIds": [
+        "r2c1ba056a76c"
+      ],
+      "identity": "arxiv:2405.20323",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "43d4b067c73e722116478d0b2c8e252d73824525581fe3b021e3ee2ea0bad568",
+      "errors": []
+    },
+    {
+      "paperId": "r09d71ac03298",
+      "candidateIds": [
+        "r09d71ac03298"
+      ],
+      "identity": "title:fvdanewmetricforvideogeneration",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "pending",
+      "pdfSha256": null,
+      "errors": [
+        "403 Client Error: Forbidden for url: https://openreview.net/pdf?id=rylgEULtdN"
+      ]
+    },
+    {
+      "paperId": "r1fc0cbc0e50d",
+      "candidateIds": [
+        "r1fc0cbc0e50d"
+      ],
+      "identity": "arxiv:2106.11037",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7991ecffe17f96bdca68ffb03bb3a2932b344510cb345724222a6cb64008e35d",
+      "errors": []
+    },
+    {
+      "paperId": "r619596eb7167",
+      "candidateIds": [
+        "r619596eb7167"
+      ],
+      "identity": "doi:10.1109/cvpr42600.2020.00271",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "389263607a52d122cdbba434c7dc1120a81baf9799afe639313bb466bdd498a0",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22BDD100K%3A+A+diverse+driving+dataset+for+heterogeneous+multitask+learning%22&max_results=3",
+        "Crossref PDF: 502 Server Error: Bad Gateway for url: https://xplorestaging.ieee.org/document/9156329/"
+      ]
+    },
+    {
+      "paperId": "r1e0c02d6db08",
+      "candidateIds": [
+        "r1e0c02d6db08"
+      ],
+      "identity": "arxiv:2101.06806",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "fdf65ba47e7ec410083eefe5b8b4b7901b56b6f9cc65d3ee97bbf1d16303a31d",
+      "errors": []
+    },
+    {
+      "paperId": "rce978840f4fc",
+      "candidateIds": [
+        "rce978840f4fc"
+      ],
+      "identity": "arxiv:2104.10490",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f384f42bd8ff292d3acacbe6d78fa065d2f867132f8474f4ba868200b9a0d6d2",
+      "errors": []
+    },
+    {
+      "paperId": "r2aa7ca9e9fab",
+      "candidateIds": [
+        "r2aa7ca9e9fab"
+      ],
+      "identity": "arxiv:1812.01717",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2018,
+      "libraryYear": 2018,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6802a958cb841e1de093969b2814fc3e0c79978152d279cd78af5ff0379edadd",
+      "errors": []
+    },
+    {
+      "paperId": "r7f12084679ab",
+      "candidateIds": [
+        "r7f12084679ab"
+      ],
+      "identity": "doi:10.1109/cvpr52729.2023.00140",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "30717a1058e3e0c9c5a257f5fefe2d4b3532c7c09758f6c40a985b87c90bdecf",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Unisim%3A+A+neural+closed-loop+sensor+simulator%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r6c934860af15",
+      "candidateIds": [
+        "r6c934860af15"
+      ],
+      "identity": "arxiv:2205.02833",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a600a4a50703b89a1ee4d44cc4b5b23dff46720db25b4b024b1b7bc94deff118",
+      "errors": []
+    },
+    {
+      "paperId": "r835cac9ad2b1",
+      "candidateIds": [
+        "r835cac9ad2b1"
+      ],
+      "identity": "arxiv:2205.14135",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AFlashattention+AND+ti%3AFast+AND+ti%3Aand+AND+ti%3Amemory+AND+ti%3Aefficient+AND+ti%3A"
+      ]
+    },
+    {
+      "paperId": "r522a7b7e9ef8",
+      "candidateIds": [
+        "r522a7b7e9ef8"
+      ],
+      "identity": "arxiv:2412.14446",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0ea3901eee60dcc5098d719e7b3057dfd0d6fcbef54e7f13a14f9015e4e267fd",
+      "errors": []
+    },
+    {
+      "paperId": "r06201dfba811",
+      "candidateIds": [
+        "r06201dfba811"
+      ],
+      "identity": "arxiv:2310.14414",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "9ee5457b21598ba99a91c7701fdf93144940ecd7039f032014e051847d48cbe3",
+      "errors": []
+    },
+    {
+      "paperId": "r9dc9840b8287",
+      "candidateIds": [
+        "r9dc9840b8287"
+      ],
+      "identity": "doi:10.52202/068431-0473",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "64d949d1e6e323530042f173d094ee86f1f74f976c47ecc15904e828fb70b203",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Motion+transformer+with+global+intention+localization+and+local+movement+refinement%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r9ee32dec4ee5",
+      "candidateIds": [
+        "r9ee32dec4ee5"
+      ],
+      "identity": "arxiv:2306.17770",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "fd3276189d0f48587823b7b50d540caf303cbac3339fe9a3e617875e92f7a1c9",
+      "errors": []
+    },
+    {
+      "paperId": "r1ab2430432ba",
+      "candidateIds": [
+        "r1ab2430432ba"
+      ],
+      "identity": "doi:10.1109/cvpr52688.2022.00862",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5db7b1a1e3313d3322f8f82c1f2416d03e4c5a92abae84b64b0a94d3e0c16fae",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AHivt+AND+ti%3AHierarchical+AND+ti%3Avector+AND+ti%3Atransformer+AND+ti%3Afor+AND+ti%3A",
+        "Matched OpenAlex work has no public PDF URL"
+      ]
+    },
+    {
+      "paperId": "r2c1e50dec83c",
+      "candidateIds": [
+        "r2c1e50dec83c"
+      ],
+      "identity": "arxiv:2408.16760",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a8ffd08c15f8d687eaa091d690e29df0fec0ee25ffe86990636fefff07db76f3",
+      "errors": []
+    },
+    {
+      "paperId": "ra467995e8322",
+      "candidateIds": [
+        "ra467995e8322"
+      ],
+      "identity": "arxiv:2311.02077",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "bfa5a73d93ba0c634a8a97a89a3c9b25e57bf56af6e901d76ca2cfabef25c5ad",
+      "errors": []
+    },
+    {
+      "paperId": "r1cc0095d5768",
+      "candidateIds": [
+        "r1cc0095d5768"
+      ],
+      "identity": "arxiv:2403.12722",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "20fc1e7a42d3c2912ffac752bbb428f42fc18913ea0d78cd7c7cfa56abf778e9",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AHugs+AND+ti%3AHolistic+AND+ti%3Aurban+AND+ti%3A3d+AND+ti%3Ascene+AND+ti%3Aunderstandin"
+      ]
+    },
+    {
+      "paperId": "rd2e653323042",
+      "candidateIds": [
+        "rd2e653323042"
+      ],
+      "identity": "arxiv:2304.02643",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c6ca524e47200c3e542587ca76ac1dbc89cc67340f948c819250d16fdbd90cfb",
+      "errors": []
+    },
+    {
+      "paperId": "r18a980f0419e",
+      "candidateIds": [
+        "r18a980f0419e"
+      ],
+      "identity": "arxiv:1911.02620",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ba4682c7d61f74e20bc3dba92647504c340c3424fda95daf35bea2e18ddc0326",
+      "errors": []
+    },
+    {
+      "paperId": "r5092bd6d249d",
+      "candidateIds": [
+        "r5092bd6d249d"
+      ],
+      "identity": "doi:10.1109/cvpr52733.2024.01453",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "84f89db364e800c277e4dfea1eeb137114f106a34c2374607558e8660b6036a7",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Diffusion-es%3A+Gradient-free+planning+with+diffusion+for+autonomous+and+instruction-guided+driving%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r822fc884fcca",
+      "candidateIds": [
+        "r822fc884fcca"
+      ],
+      "identity": "arxiv:1911.10868",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a48f522df6fd8628b8f8975080f1a8199d3a5f1c6494e118399b983663a1367b",
+      "errors": []
+    },
+    {
+      "paperId": "r48a88aaf8917",
+      "candidateIds": [
+        "r48a88aaf8917"
+      ],
+      "identity": "doi:10.1109/iccv48922.2021.01196",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ecd8826047fcd4e5e36ead0e1eb72e884c2e0a01cf62f01d247473d91beeb403",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Vision+transformers+for+dense+prediction%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "r884451244de9",
+      "candidateIds": [
+        "r884451244de9"
+      ],
+      "identity": "arxiv:2406.09414",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b156a023aa9a5e33bda60489962af809a67e748797d4357c790d063739fed2d7",
+      "errors": []
+    },
+    {
+      "paperId": "rf70e74a46f4f",
+      "candidateIds": [
+        "rf70e74a46f4f"
+      ],
+      "identity": "arxiv:2310.08034",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6c82aadd435943315843f6b745a04122f4c71f1d1e3bdf9064aaede8b7b2c25b",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AReceive+AND+ti%3Areason+AND+ti%3Aand+AND+ti%3Areact+AND+ti%3ADrive+AND+ti%3Aas+AND+ti%"
+      ]
+    },
+    {
+      "paperId": "r22e039433e2b",
+      "candidateIds": [
+        "r22e039433e2b"
+      ],
+      "identity": "arxiv:2310.03026",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "30f51b2307943cd7f77f459858b64c5f6fbd6f0e13df1caf0e2a57f4b6642d76",
+      "errors": []
+    },
+    {
+      "paperId": "reca114b48821",
+      "candidateIds": [
+        "reca114b48821"
+      ],
+      "identity": "arxiv:2407.10671",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "32d7276673eec39636207cfedd54f8275220b219e6b2ea74d6e33169a19df64d",
+      "errors": []
+    },
+    {
+      "paperId": "rf3159c1b8b8c",
+      "candidateIds": [
+        "rf3159c1b8b8c"
+      ],
+      "identity": "arxiv:1912.12294",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "cc1a4620f1e94e9e33a21b9da7502d051e0ae2e5b3a0a7650540f559ca0cb6b7",
+      "errors": []
+    },
+    {
+      "paperId": "re81908c3e48a",
+      "candidateIds": [
+        "re81908c3e48a"
+      ],
+      "identity": "arxiv:2105.00636",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "aa2671347f17b12457af2092f55f2b7da373af006cc5dfc1bd9461103a8b96e3",
+      "errors": []
+    },
+    {
+      "paperId": "r5560c171fb90",
+      "candidateIds": [
+        "r5560c171fb90"
+      ],
+      "identity": "doi:10.1609/aaai.v39i3.32346",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7fdbc5933236d6a86a34ddaaf6ad1565c949911a851bd64b9e3dc4a559f90794",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ADme+AND+ti%3Adriver+AND+ti%3AIntegrating+AND+ti%3Ahuman+AND+ti%3Adecision+AND+ti%3Alog"
+      ]
+    },
+    {
+      "paperId": "rd61be7c7551f",
+      "candidateIds": [
+        "rd61be7c7551f"
+      ],
+      "identity": "arxiv:1909.10838",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2019,
+      "libraryYear": 2019,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "222145b93b837aebb8886825bfa2c4f124aa9332bba02a7bb1c2c0e2b1f298cf",
+      "errors": []
+    },
+    {
+      "paperId": "ra1ffb2078355",
+      "candidateIds": [
+        "ra1ffb2078355"
+      ],
+      "identity": "arxiv:2310.08710",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "88484a55f4c2ea8793fefc258d8baad35e313ecfcad97f171b7be108381356ea",
+      "errors": []
+    },
+    {
+      "paperId": "rfbe03a252518",
+      "candidateIds": [
+        "rfbe03a252518"
+      ],
+      "identity": "doi:10.1038/s41467-024-49194-0",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "799fde249b2d156a7eb6ec12131032916f9a5932b2a0a0738fd8a7f6f22ec4d9",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ACurse+AND+ti%3Aof+AND+ti%3Ararity+AND+ti%3Afor+AND+ti%3Aautonomous+AND+ti%3Avehicles&m"
+      ]
+    },
+    {
+      "paperId": "ra489a23427dc",
+      "candidateIds": [
+        "ra489a23427dc"
+      ],
+      "identity": "arxiv:2112.11790",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a54c2013f7d991e1af80d328dc1f3484613bf1197c186b8fb474fd14d61a522b",
+      "errors": []
+    },
+    {
+      "paperId": "r8aa7767d31a5",
+      "candidateIds": [
+        "r8aa7767d31a5"
+      ],
+      "identity": "arxiv:2206.10092",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a92b446a45a05764d18f79ca6f3347624db3c3ec78101c6345c91af6b0e0ecc7",
+      "errors": []
+    },
+    {
+      "paperId": "r62f009a8cb2a",
+      "candidateIds": [
+        "r62f009a8cb2a"
+      ],
+      "identity": "arxiv:2312.01919",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "a970a5f1e8371f0077719c4db2fcd5e00e6773c3b259e75bb67459c847c10f27",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ACotr+AND+ti%3ACompact+AND+ti%3Aoccupancy+AND+ti%3Atransformer+AND+ti%3Afor+AND+ti%3Avi"
+      ]
+    },
+    {
+      "paperId": "r5ed54e70b989",
+      "candidateIds": [
+        "r5ed54e70b989"
+      ],
+      "identity": "arxiv:2409.01595",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ea92d5fce8611f446087fed1f8f73b793844c31bfe18aeb14d383fea25e83518",
+      "errors": []
+    },
+    {
+      "paperId": "r30e7b1c41ec9",
+      "candidateIds": [
+        "r30e7b1c41ec9"
+      ],
+      "identity": "arxiv:2212.08914",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "878ae7505b71b3457b7fb2c95c67f9484781b5c813393a9d8b67883d72906df0",
+      "errors": []
+    },
+    {
+      "paperId": "r01530cba1ad6",
+      "candidateIds": [
+        "r01530cba1ad6"
+      ],
+      "identity": "arxiv:2210.14222",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "27d9bb6cef589c7e714a388a825d1656b201aff21de8fc8cca3b696a26e23f00",
+      "errors": []
+    },
+    {
+      "paperId": "rf648ba4f5206",
+      "candidateIds": [
+        "rf648ba4f5206"
+      ],
+      "identity": "arxiv:2406.08691",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e4e0591c93b043de44138e68e8ff13edb7f0ae7c554104d1ba1e7fbddeeb25cf",
+      "errors": []
+    },
+    {
+      "paperId": "r36e3a7ed74cd",
+      "candidateIds": [
+        "r36e3a7ed74cd"
+      ],
+      "identity": "arxiv:2311.17663",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "6cd627cce31e856c95b65ee10a71a1fa0d1fa35d4ec93986926dbf1a4583c966",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ACam4docc+AND+ti%3ABenchmark+AND+ti%3Afor+AND+ti%3Acamera+AND+ti%3Aonly+AND+ti%3A4d+AND"
+      ]
+    },
+    {
+      "paperId": "r3e36ecef51ca",
+      "candidateIds": [
+        "r3e36ecef51ca"
+      ],
+      "identity": "arxiv:2105.05233",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f3e66af0c1b698250d3f286dbd4641f91fce661d8af4f5b26ecdc427015b7ab6",
+      "errors": []
+    },
+    {
+      "paperId": "rd79010618685",
+      "candidateIds": [
+        "rd79010618685"
+      ],
+      "identity": "arxiv:2202.02215",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5d6010ed941aa51865de822ea5ab0cd194b5242e8aee484c227662b83a0e389a",
+      "errors": []
+    },
+    {
+      "paperId": "r0f58c4cfc678",
+      "candidateIds": [
+        "r0f58c4cfc678"
+      ],
+      "identity": "arxiv:2101.06549",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e990dc9f96599c6c1469890ebc12da46bfef139d2f564f1147210f1159e95407",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AAdvsim+AND+ti%3AGenerating+AND+ti%3Asafetycritical+AND+ti%3Ascenarios+AND+ti%3Afor+AND"
+      ]
+    },
+    {
+      "paperId": "r4b644c0c69c6",
+      "candidateIds": [
+        "r4b644c0c69c6"
+      ],
+      "identity": "doi:10.1109/cvpr52733.2024.01464",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "3b6bf941f91bce1be4df8ecac496d721fd574874efa2302771a6ec7c8c6f815b",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22Chatscene%3A+Knowledgeenabled+safety-critical+scenario+generation+for+autonomous+vehicles%22&max_results=3",
+        "Crossref PDF: Source did not return PDF"
+      ]
+    },
+    {
+      "paperId": "ra015a9e3f849",
+      "candidateIds": [
+        "ra015a9e3f849"
+      ],
+      "identity": "arxiv:2410.24164",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "fbdfba56258bdbd220207ba63410c6c943e43a73e97a7a5a47ca0bc74204f821",
+      "errors": []
+    },
+    {
+      "paperId": "r7cc7dfa9b9ff",
+      "candidateIds": [
+        "r7cc7dfa9b9ff"
+      ],
+      "identity": "arxiv:2412.14415",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "677fe8995bdf8928a3af41edcfed0403e080704083ed320c39d6eefe3cf8277f",
+      "errors": []
+    },
+    {
+      "paperId": "re9319a397d7e",
+      "candidateIds": [
+        "re9319a397d7e"
+      ],
+      "identity": "arxiv:2505.19381",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0e32a78aa6b9961a94eb4bb3acc902e47cfbe0277daf0665d9f0a5d06d044084",
+      "errors": []
+    },
+    {
+      "paperId": "r0849c89a600b",
+      "candidateIds": [
+        "r0849c89a600b"
+      ],
+      "identity": "arxiv:2402.16720",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8ad50c498512580b8c3c2c8946b8123576723db33e1054a2b361cf456e9f97c1",
+      "errors": []
+    },
+    {
+      "paperId": "r202082132f19",
+      "candidateIds": [
+        "r202082132f19"
+      ],
+      "identity": "arxiv:2506.18234",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "895a71c75661ce1b1831cd5a968a382f9b3016c6a5000331917fb5b7f49731ac",
+      "errors": []
+    },
+    {
+      "paperId": "r3bcbac477411",
+      "candidateIds": [
+        "r3bcbac477411"
+      ],
+      "identity": "arxiv:2412.18607",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d0d9b8e4d5d847c3f63680fe04afc8f18f84bff2398fa3bc18c972bd4530c027",
+      "errors": []
+    },
+    {
+      "paperId": "r083289811b25",
+      "candidateIds": [
+        "r083289811b25"
+      ],
+      "identity": "arxiv:2410.10429",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "512b700e790315e1b4a54f52d71b00e91659f81699bc0454eb323a68778ccbe7",
+      "errors": []
+    },
+    {
+      "paperId": "r4d7507e5b218",
+      "candidateIds": [
+        "r4d7507e5b218"
+      ],
+      "identity": "arxiv:2404.10595",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "2dd01fcf995537b04699478d562a97dd6ef1dcff56fea10f294c14861ba65135",
+      "errors": []
+    },
+    {
+      "paperId": "r1b444b1e742b",
+      "candidateIds": [
+        "r1b444b1e742b"
+      ],
+      "identity": "arxiv:2303.04137",
+      "metadataVerified": true,
+      "citationCount": 5,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b65c474b696a4802d8f1457d86b637ce2c5521412570d3aa928cd54563babc8f",
+      "errors": []
+    },
+    {
+      "paperId": "r25eb24a729d2",
+      "candidateIds": [
+        "r25eb24a729d2"
+      ],
+      "identity": "arxiv:2306.12241",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "3da40add3a5b3c7ad9045d83b064e5d983868a9151d2785e429bf8e2cc77cb10",
+      "errors": []
+    },
+    {
+      "paperId": "r2823c7dccf5d",
+      "candidateIds": [
+        "r2823c7dccf5d"
+      ],
+      "identity": "arxiv:1706.06083",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2017,
+      "libraryYear": 2017,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "cbf9bf68f543aa351c3ea6aac7b159d58860b0993df2f9b8f938d8594b2601e1",
+      "errors": []
+    },
+    {
+      "paperId": "r0101dcaa7c37",
+      "candidateIds": [
+        "r0101dcaa7c37"
+      ],
+      "identity": "arxiv:2303.17651",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "81e44592314d80218ad108d3490cd0b84ba5962fefd5c84819987afd77a57087",
+      "errors": []
+    },
+    {
+      "paperId": "rab1c96cac45a",
+      "candidateIds": [
+        "rab1c96cac45a"
+      ],
+      "identity": "arxiv:2205.13542",
+      "metadataVerified": true,
+      "citationCount": 6,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8b2d5d3d07fdafa38119e6876487226ceeaac1e02e664f4c4f3f2d77206b428f",
+      "errors": []
+    },
+    {
+      "paperId": "rd4270d1f3f7b",
+      "candidateIds": [
+        "rd4270d1f3f7b"
+      ],
+      "identity": "doi:10.1609/aaai.v39i9.33040",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "87a9cfc690be472b31a393e62a4e8ca9cce1b350edbf4ce45445855fd6e851cd",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AEnd+AND+ti%3Ato+AND+ti%3Aend+AND+ti%3Aautonomous+AND+ti%3Adriving+AND+ti%3Athrough+AND"
+      ]
+    },
+    {
+      "paperId": "rcc6e44d6d0e3",
+      "candidateIds": [
+        "rcc6e44d6d0e3"
+      ],
+      "identity": "doi:10.52202/079017-3622",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "8f046a016472038c0363114567ac0416fa8d3066e6ab7c3f6ca1377f68e6a03e",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3A%22SMART%3A+Scalable+multiagent+real-time+motion+generation+via+next-token+prediction%22&max_results=3"
+      ]
+    },
+    {
+      "paperId": "r4a18bb71822c",
+      "candidateIds": [
+        "r4a18bb71822c"
+      ],
+      "identity": "arxiv:2109.13333",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "48ce7bc8ed63b329427095f24f57b6e184d827dafb01306cf5a2f1f6a2d97bc8",
+      "errors": []
+    },
+    {
+      "paperId": "r7cbef3e39c25",
+      "candidateIds": [
+        "r7cbef3e39c25"
+      ],
+      "identity": "arxiv:2402.10828",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "1cd25acd600a30a86aa1546a909b2db13b5a4be9726936a5e18972cc807ad269",
+      "errors": []
+    },
+    {
+      "paperId": "rceae4dadd5cd",
+      "candidateIds": [
+        "rceae4dadd5cd"
+      ],
+      "identity": "arxiv:1312.6114",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2013,
+      "libraryYear": 2013,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "bdcb63b79ed88f64f8ee2d43a721930d01dde5441a4dba20ecaa2342b34e017c",
+      "errors": []
+    },
+    {
+      "paperId": "r6fb1c158d3da",
+      "candidateIds": [
+        "r6fb1c158d3da"
+      ],
+      "identity": "arxiv:2309.04379",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "354e5ada1ac6bf95048e2575bb8e26fb43bae1bed47946e47883ce1bbf925d5a",
+      "errors": []
+    },
+    {
+      "paperId": "rc142f7179bb4",
+      "candidateIds": [
+        "rc142f7179bb4"
+      ],
+      "identity": "doi:10.1609/aaai.v39i8.32951",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "c0fc192a142a2d07b3f7e0917371f47c1d93bf745f1f4efda7116e0ad124876d",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ADiffscene+AND+ti%3ADiffusion+AND+ti%3Abased+AND+ti%3Asafety+AND+ti%3Acritical+AND+ti%3"
+      ]
+    },
+    {
+      "paperId": "ra3259f59168e",
+      "candidateIds": [
+        "ra3259f59168e"
+      ],
+      "identity": "arxiv:2501.09757",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "0236b6722cc82429af08f28116d254e1620db0b2dd48f6c92e4b58714485f407",
+      "errors": []
+    },
+    {
+      "paperId": "rbde6c3583319",
+      "candidateIds": [
+        "rbde6c3583319"
+      ],
+      "identity": "arxiv:2412.05435",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e1e9b3bb8d200b745c4745c0efb51d38b8811a48fc17fdc897e5030acb985fe1",
+      "errors": [
+        "Optional full abstract unavailable during final metadata refresh; verified PDF, title, authors and year retained."
+      ]
+    },
+    {
+      "paperId": "ra4ddc4cd6a05",
+      "candidateIds": [
+        "ra4ddc4cd6a05"
+      ],
+      "identity": "arxiv:2411.11921",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "b7256a776a002d22ef3331a6369980b8a5006c36cb638f6fac16d712557f8b78",
+      "errors": []
+    },
+    {
+      "paperId": "rf1b10e6cef78",
+      "candidateIds": [
+        "rf1b10e6cef78"
+      ],
+      "identity": "arxiv:2410.13571",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "7662f39898542685d811793e920f778df4bc7a866794658cf41e82ca89df96bf",
+      "errors": []
+    },
+    {
+      "paperId": "r284dc3676840",
+      "candidateIds": [
+        "r284dc3676840"
+      ],
+      "identity": "arxiv:2303.05499",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ba1c64ec2ac4fedeb50b269eadc994456a8428dbe64a8dba2673f22df0fa20b3",
+      "errors": []
+    },
+    {
+      "paperId": "r0ac1e593e3e9",
+      "candidateIds": [
+        "r0ac1e593e3e9"
+      ],
+      "identity": "arxiv:2207.05844",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "e88a7d97f145a27e94d3dcf47c8282fd99f52695728b01909cdf34f22f01c3f5",
+      "errors": []
+    },
+    {
+      "paperId": "r684c215dbecd",
+      "candidateIds": [
+        "r684c215dbecd"
+      ],
+      "identity": "arxiv:2412.19437",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2025,
+      "libraryYear": 2025,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "812a3fd645c80725354de9d831a6785503007a60681461407f64e97305fa9330",
+      "errors": []
+    },
+    {
+      "paperId": "r7c7c8ab88748",
+      "candidateIds": [
+        "r7c7c8ab88748"
+      ],
+      "identity": "arxiv:2210.02747",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "5eeb39ba516396924aba4787452f9d0abdee88467a4d0c264d9f66cad0c5ee14",
+      "errors": []
+    },
+    {
+      "paperId": "r56cd13694282",
+      "candidateIds": [
+        "r56cd13694282"
+      ],
+      "identity": "arxiv:2209.03003",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2022,
+      "libraryYear": 2022,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "d81790cb6988ef480002adcc84000d4f44855b11fb868001fd53aad133bc3a74",
+      "errors": []
+    },
+    {
+      "paperId": "r51ad0490ed5a",
+      "candidateIds": [
+        "r51ad0490ed5a"
+      ],
+      "identity": "arxiv:2010.02502",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "07cb8796d7c100bf7c02bc575f16aab72c32630a8f85abd54ad45dc4f63e80fb",
+      "errors": []
+    },
+    {
+      "paperId": "rf280988bc1cd",
+      "candidateIds": [
+        "rf280988bc1cd"
+      ],
+      "identity": "arxiv:2312.02934",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "f2ef0212bed561d8bc58f510912e9a2eeae5c2fade46bee8d9b248fed230eb10",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3AWovogen+AND+ti%3AWorld+AND+ti%3Avolume+AND+ti%3Aaware+AND+ti%3Adiffusion+AND+ti%3Afor+"
+      ]
+    },
+    {
+      "paperId": "r7d2b514aa458",
+      "candidateIds": [
+        "r7d2b514aa458"
+      ],
+      "identity": "arxiv:2302.07817",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2023,
+      "libraryYear": 2023,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "95380a84045e0c67f3af9f885e257abe0bf523f218c668aa53b62ff5826ee882",
+      "errors": [
+        "arxiv search: 429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=ti%3ATri+AND+ti%3Aperspective+AND+ti%3Aview+AND+ti%3Afor+AND+ti%3Avision+AND+ti%3Abased+AND"
+      ]
+    },
+    {
+      "paperId": "r2bff2afbc2cd",
+      "candidateIds": [
+        "r2bff2afbc2cd"
+      ],
+      "identity": "arxiv:2211.10581",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "234cf4825d8b2f96b33f3f73e0f33a2750c8b8c2463f4853353907a17ef5072d",
+      "errors": []
+    },
+    {
+      "paperId": "rfd8153c08ba0",
+      "candidateIds": [
+        "rfd8153c08ba0"
+      ],
+      "identity": "arxiv:2110.06922",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2021,
+      "libraryYear": 2021,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "23fa1174fdd2a2cc1a821f7a68171dd9e1dd66c9f384ef38a5fd2b973ee3b0a5",
+      "errors": []
+    },
+    {
+      "paperId": "rc5f617547b8e",
+      "candidateIds": [
+        "rc5f617547b8e"
+      ],
+      "identity": "arxiv:1910.10683",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2020,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+      "errors": []
+    },
+    {
+      "paperId": "rea8b96822c8c",
+      "candidateIds": [
+        "rea8b96822c8c"
+      ],
+      "identity": "arxiv:2301.04634",
+      "metadataVerified": true,
+      "citationCount": 4,
+      "citationYear": 2024,
+      "libraryYear": 2024,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "9df15296be556424f4c86c7f0066c9768e6c72c4e8c960b5d52d24668162b71c",
+      "errors": []
+    },
+    {
+      "paperId": "r417a9cfffd80",
+      "candidateIds": [
+        "r417a9cfffd80"
+      ],
+      "identity": "arxiv:2005.14165",
+      "metadataVerified": true,
+      "citationCount": 3,
+      "citationYear": 2005,
+      "libraryYear": 2020,
+      "pdfStatus": "downloaded",
+      "pdfSha256": "97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+      "errors": []
+    }
+  ]
+}

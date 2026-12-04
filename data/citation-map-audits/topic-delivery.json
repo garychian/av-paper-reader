@@ -1,0 +1,110 @@
+{
+  "web": [
+    {
+      "topic": "仿真与数据",
+      "papers": 13,
+      "ok": true
+    },
+    {
+      "topic": "端到端 / VLA / 世界模型",
+      "papers": 10,
+      "ok": true
+    },
+    {
+      "topic": "V2X / 协同感知",
+      "papers": 10,
+      "ok": true
+    },
+    {
+      "topic": "控制",
+      "papers": 7,
+      "ok": true
+    },
+    {
+      "topic": "感知",
+      "papers": 12,
+      "ok": true
+    },
+    {
+      "topic": "规划",
+      "papers": 13,
+      "ok": true
+    },
+    {
+      "topic": "基础模型 / 驾驶VLM",
+      "papers": 7,
+      "ok": true
+    },
+    {
+      "topic": "预测 / 轨迹",
+      "papers": 4,
+      "ok": true
+    },
+    {
+      "topic": "系统与其他",
+      "papers": 1,
+      "ok": true
+    },
+    {
+      "topic": "安全 / 验证",
+      "papers": 11,
+      "ok": true
+    },
+    {
+      "topic": "地图与定位",
+      "papers": 4,
+      "ok": true
+    }
+  ],
+  "desktop": [
+    {
+      "topic": "仿真与数据",
+      "ok": true
+    },
+    {
+      "topic": "端到端 / VLA / 世界模型",
+      "ok": true
+    },
+    {
+      "topic": "V2X / 协同感知",
+      "ok": true
+    },
+    {
+      "topic": "控制",
+      "ok": true
+    },
+    {
+      "topic": "感知",
+      "ok": true
+    },
+    {
+      "topic": "规划",
+      "ok": true
+    },
+    {
+      "topic": "基础模型 / 驾驶VLM",
+      "ok": true
+    },
+    {
+      "topic": "预测 / 轨迹",
+      "ok": true
+    },
+    {
+      "topic": "系统与其他",
+      "ok": true
+    },
+    {
+      "topic": "安全 / 验证",
+      "ok": true
+    },
+    {
+      "topic": "地图与定位",
+      "ok": true
+    }
+  ],
+  "ui": "仿真与数据：588节点654边；搜索nuScenes被引8次，半径23.409；筛选引用文献后仅13源论文。",
+  "desktopMapsIdentical": 92,
+  "desktopTranslationAvailable": true,
+  "appImageSha256": "6af501b79ef94287b6cc5c97870b1efec3830691e3a44d5b081c3c62a5e29f51",
+  "desktopDataDir": "/home/gary/.config/driving-paper-notes/local-documents"
+}

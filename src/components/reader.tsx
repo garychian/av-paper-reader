@@ -7,7 +7,7 @@ import { FullTextReader } from "@/components/full-text-reader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { CitationGraphData } from "@/lib/citation-map";
-import { paperLinks } from "@/lib/papers";
+import { getPaper, paperLinks } from "@/lib/papers";
 import { READING_STORAGE_KEY } from "@/lib/prefs";
 import type { Paper, PaperBrief } from "@/lib/types";
 import { cn } from "cn";
@@ -49,12 +49,12 @@ function AbstractPane({
     <article className={cn("rounded-2xl border p-4 sm:p-5", translation ? "translation-panel" : "border-border bg-card")}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <h2 className="font-serif text-lg">{translation ? "中文译文" : "原文摘要"}</h2>
-        <Badge variant={translation ? "default" : "outline"}>{translation ? "数据集提供 · 忠实译文" : "英文原文"}</Badge>
+        <Badge variant={translation ? "default" : "outline"}>{!text ? "尚未提供" : translation ? "数据集提供 · 忠实译文" : "英文原文"}</Badge>
       </div>
-      {translation ? (
+      {translation && text ? (
         <p className="mb-3 text-xs leading-5 text-muted-foreground">引用请以英文原文为准。译文随论文数据提供。</p>
       ) : null}
-      <p className="reading-copy whitespace-pre-wrap">{text}</p>
+      <p className="reading-copy whitespace-pre-wrap">{text || (translation ? "尚未制作中文译文。可以在全文阅读中导入已有译文。" : "尚未获取原文摘要，请阅读 PDF 原文或打开论文来源。")}</p>
     </article>
   );
 }
@@ -110,7 +110,7 @@ export function Reader({
         </div>
 
         <h1 className="mt-4 font-serif text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">{paper.title_zh}</h1>
-        <p className="mt-3 text-lg leading-7 text-foreground/80">{paper.title}</p>
+        {paper.title !== paper.title_zh ? <p className="mt-3 text-lg leading-7 text-foreground/80">{paper.title}</p> : null}
         <p className="mt-4 text-sm leading-6 text-muted-foreground">{paper.authors}</p>
         <p className="mt-2 text-sm text-muted-foreground">
           {paper.venue} · {paper.date}
@@ -128,10 +128,20 @@ export function Reader({
 
         <FullTextReader paperId={paper.id} hasSource={Boolean(paper.pdf_url || paper.official_pdf_url)} />
 
-        <aside className="mt-6 rounded-2xl border border-translation/30 bg-translation-soft px-4 py-3">
+        {paper.referenceImport ? <aside className="mt-6 rounded-2xl border border-border bg-card px-4 py-3">
+          <p className="text-sm font-medium">从引用图谱收录 · 被原始文库 {paper.referenceImport.citationCount} 篇不同论文引用</p>
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">书目与原文来源已尽可能核对；尚未自动制作中文全文译文。新增论文自己的参考文献尚未扩展为图谱。</p>
+          {paper.referenceImport.pdfNote ? <p className="mt-2 text-sm">{paper.referenceImport.pdfNote}</p> : null}
+          <details className="mt-3 text-sm"><summary className="cursor-pointer">查看哪些论文引用了它</summary>
+            <ul className="mt-2 space-y-2">{paper.referenceImport.citedBy.map((source) => <li key={source.paperId}>
+              <Link className="underline underline-offset-4" href={`/papers/${source.paperId}#citation-graph-heading`}>{getPaper(source.paperId)?.title_zh ?? source.paperId}</Link>
+              {source.pages.length ? <span className="text-xs text-muted-foreground"> · 原 PDF 第 {source.pages.join("、")} 页</span> : null}
+            </li>)}</ul>
+          </details>
+        </aside> : <aside className="mt-6 rounded-2xl border border-translation/30 bg-translation-soft px-4 py-3">
           <p className="text-xs font-medium text-translation">一句话要点 · 数据集提供</p>
           <p className="mt-1 text-base leading-7">{paper.key_idea_zh}</p>
-        </aside>
+        </aside>}
 
         {paper.summary_zh ? (
           <aside className="mt-4 rounded-2xl border border-border bg-card px-4 py-3">

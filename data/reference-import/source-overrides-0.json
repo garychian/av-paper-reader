@@ -1,0 +1,75 @@
+{
+  "r766715f137d4": {
+    "verifiedTitle": "PARA-Drive: Parallelized Architecture for Real-time Autonomous Driving",
+    "absUrl": "https://openaccess.thecvf.com/content/CVPR2024/html/Weng_PARA-Drive_Parallelized_Architecture_for_Real-time_Autonomous_Driving_CVPR_2024_paper.html",
+    "pdfUrl": "https://openaccess.thecvf.com/content/CVPR2024/papers/Weng_PARA-Drive_Parallelized_Architecture_for_Real-time_Autonomous_Driving_CVPR_2024_paper.pdf",
+    "metadataSource": "https://xinshuoweng.github.io/paradrive/",
+    "verifiedAuthors": [
+      "Xinshuo Weng",
+      "Boris Ivanovic",
+      "Yan Wang",
+      "Yue Wang",
+      "Marco Pavone"
+    ],
+    "verifiedYear": 2024,
+    "doi": "10.1109/CVPR52733.2024.01463"
+  },
+  "ra955571cc4d2": {
+    "verifiedTitle": "CIDEr: Consensus-based Image Description Evaluation",
+    "arxivId": "1411.5726",
+    "absUrl": "https://arxiv.org/abs/1411.5726",
+    "pdfUrl": "https://arxiv.org/pdf/1411.5726",
+    "metadataSource": "https://arxiv.org/abs/1411.5726"
+  },
+  "r807918bc41d2": {
+    "verifiedTitle": "ROUGE: A Package for Automatic Evaluation of Summaries",
+    "absUrl": "https://aclanthology.org/W04-1013/",
+    "pdfUrl": "https://aclanthology.org/W04-1013.pdf",
+    "metadataSource": "https://aclanthology.org/W04-1013/",
+    "verifiedAuthors": [
+      "Chin-Yew Lin"
+    ],
+    "verifiedYear": 2004
+  },
+  "rc3f2ffa5de6f": {
+    "verifiedTitle": "SECOND: Sparsely Embedded Convolutional Detection",
+    "absUrl": "https://www.mdpi.com/1424-8220/18/10/3337",
+    "pdfUrl": "https://mdpi-res.com/d_attachment/sensors/sensors-18-03337/article_deploy/sensors-18-03337.pdf",
+    "metadataSource": "https://www.mdpi.com/1424-8220/18/10/3337",
+    "verifiedAuthors": [
+      "Yan Yan",
+      "Yuxing Mao",
+      "Bo Li"
+    ],
+    "verifiedYear": 2018,
+    "doi": "10.3390/s18103337"
+  },
+  "r1ab2430432ba": {
+    "verifiedTitle": "HiVT: Hierarchical Vector Transformer for Multi-Agent Motion Prediction",
+    "absUrl": "https://openaccess.thecvf.com/content/CVPR2022/html/Zhou_HiVT_Hierarchical_Vector_Transformer_for_Multi-Agent_Motion_Prediction_CVPR_2022_paper.html",
+    "pdfUrl": "https://openaccess.thecvf.com/content/CVPR2022/papers/Zhou_HiVT_Hierarchical_Vector_Transformer_for_Multi-Agent_Motion_Prediction_CVPR_2022_paper.pdf",
+    "metadataSource": "https://openaccess.thecvf.com/content/CVPR2022/html/Zhou_HiVT_Hierarchical_Vector_Transformer_for_Multi-Agent_Motion_Prediction_CVPR_2022_paper.html",
+    "verifiedYear": 2022,
+    "verifiedAuthors": [
+      "Zikang Zhou",
+      "Luyao Ye",
+      "Jianping Wang",
+      "Kui Wu",
+      "Kejie Lu"
+    ]
+  },
+  "r6ecbc195bbdd": {
+    "verifiedTitle": "An Environment for Autonomous Driving Decision-Making",
+    "absUrl": "https://github.com/Farama-Foundation/HighwayEnv",
+    "metadataSource": "https://highway-env.farama.org/v1.11/",
+    "verifiedYear": 2018,
+    "verifiedAuthors": [
+      "Edouard Leurent"
+    ],
+    "resourceType": "software",
+    "errors": [
+      "Official citation is a GitHub software repository, not a paper; no original paper PDF exists."
+    ],
+    "recordType": "resource"
+  }
+}

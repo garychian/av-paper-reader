@@ -6,7 +6,7 @@ import { getPaper } from "@/lib/papers";
 
 // Each paper's directory is its own durable record; fixed filenames avoid trusting uploads.
 const root = process.env.APP_DATA_DIR || join(process.cwd(), "data", "local-documents");
-export const MAX_SIZE = 50 * 1024 * 1024;
+export const MAX_SIZE = 100 * 1024 * 1024;
 export type Kind = "pdf" | "translation";
 export type StoredType = "pdf" | "text";
 
@@ -74,7 +74,7 @@ export async function readDocument(id: string, kind: Kind) {
   return { bytes: await readFile(path(id, kind, found.type)), type: found.type };
 }
 export async function saveDocument(id: string, kind: Kind, type: StoredType, bytes: Uint8Array) {
-  if (bytes.byteLength === 0 || bytes.byteLength > MAX_SIZE) throw new Error("文件为空或超过 50 MB");
+  if (bytes.byteLength === 0 || bytes.byteLength > MAX_SIZE) throw new Error("文件为空或超过 100 MB");
   if (type === "pdf") {
     if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") throw new Error("文件不是有效的 PDF");
   } else {
@@ -115,13 +115,13 @@ export function safeMutation(request: Request) {
 export function error(message: string, code = 400) { return Response.json({ error: message }, { status: code }); }
 export async function upload(request: Request, id: string, kind: Kind) {
   const length = Number(request.headers.get("content-length"));
-  if (length > MAX_SIZE + 1024 * 1024) return error("文件超过 50 MB", 413);
+  if (length > MAX_SIZE + 1024 * 1024) return error("文件超过 100 MB", 413);
   const form = await request.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return error("请选择文件");
   const type: StoredType = kind === "pdf" || file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf" ? "pdf" : "text";
   if (kind === "translation" && type === "text" && !file.name.toLowerCase().endsWith(".txt")) return error("请选择 PDF 或 UTF-8 文本文件（.txt）");
-  if (file.size > MAX_SIZE) return error("文件超过 50 MB", 413);
+  if (file.size > MAX_SIZE) return error("文件超过 100 MB", 413);
   await saveDocument(id, kind, type, new Uint8Array(await file.arrayBuffer()));
   return Response.json({ ok: true, type });
 }
@@ -138,13 +138,13 @@ export async function download(id: string) {
   // Do not follow redirects: the dataset determines the destination, not the caller.
   const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30000) });
   if (!response.ok || !response.body) throw new Error(`下载失败（${response.status}）`);
-  if (Number(response.headers.get("content-length")) > MAX_SIZE) throw new Error("PDF 超过 50 MB");
+  if (Number(response.headers.get("content-length")) > MAX_SIZE) throw new Error("PDF 超过 100 MB");
   const reader = response.body.getReader();
   const chunks: Uint8Array[] = []; let size = 0;
   try {
     while (true) {
       const { done, value } = await reader.read(); if (done) break;
-      size += value.byteLength; if (size > MAX_SIZE) { await reader.cancel(); throw new Error("PDF 超过 50 MB"); }
+      size += value.byteLength; if (size > MAX_SIZE) { await reader.cancel(); throw new Error("PDF 超过 100 MB"); }
       chunks.push(value);
     }
   } finally { reader.releaseLock(); }
