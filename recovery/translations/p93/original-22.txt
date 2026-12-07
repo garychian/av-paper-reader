@@ -1,0 +1,3 @@
+Figure 18. A qualitative example of the feature-level information predicted by the representation produced by GASP, showcasing its
+capability of contrasting otherwise diffuse scene elements such as the lane-dividers (marked A.) or the person carrying a bag (marked B.)
+from the background.

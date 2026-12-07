@@ -1,0 +1,59 @@
+                                                         Input and  Feature  Extraction.   As  input,  we
+                                                             consider  image  vectors  [xCt−1, xCt ],  where xCt  =
+                                                                                      [xCleftt    , xCcentret      , xCrightt     ] are RGB images captured from three
+      (a) Input images from left, centre and right cameras respectively
+                                                           cameras. Each image is processed by a ResNet [15] back-    when there is no attack.
+                                                     bone with two residual blocks and a linear layer, producing
+                                                          a compact feature vector vt ∈R64 corresponding to each
+                                                                xt. ResNet is chosen as the feature extractor due to its em-
+     (b) Images from left, centre and right cameras under Poltergeist.           pirical success in various computer vision tasks [41].
+                                                          Consistency Modules. To capture both spatial and tem-
+                                                               poral consistency, we employ transformer blocks inspired
+                                                    by Vision Transformers (ViT) [9].  While convolutional
+        (c) Images from left, centre and right cameras under SNAL.          backbones are effective for local feature extraction, they are
+                                                                limited by their fixed receptive fields and inductive biases
+                                                         toward locality.  In contrast, transformers naturally model
+                                                             global dependencies via self-attention [37], allowing fea-
+        (d) Images from left, centre and right cameras under ESIA.            tures from different cameras or time-steps to directly inter-
+                                                                   act regardless of spatial distance. This property is particu-
+Figure 3. Example images from cameras of Transfuser. The 3      larly advantageous for adversarial detection: perturbations
+cameras in Transfuser, Interfuser have overlapping fields of view.                                                               often appear as localized high-frequency noise, whereas at-
+                                                                 tention mechanisms emphasize coherent global structure.
+                                          We therefore introduce two transformer blocks:
+using overlapping fields from multiple cameras.  This is
+                                                                          • The  spatial  transformer  models  consistency amongbased on consistency in environment perception from mul-
+                                                                                        [vCleftt    , vCcentret      , vCrightt     ], corresponding to the images fromtiple cameras.  (ii) Temporal consistency, referring to co-
+                                                                  the respective cameras, ensuring that overlapping viewsherence in perception across consecutive time-steps under
+                                                          produce aligned representations. As per the AD systemsnormal driving conditions. We expect that, depending on
+                                                                     in our study, we used three cameras for our architecture.the sampling rate of the sensor, within a small time interval
+                                                        However, the spatial transformer module can maintainthere would be aspects of consistency.
+                                                               consistency for more camera inputs.  By jointly modeling these consistencies, we aim to
+                                                                          • The temporal transformer models consistency acrossidentify adversarial perturbations that disrupt either spatial
+                                                               consecutive frames vt−1 and vt, capturing abrupt shiftsalignment or temporal evolution. Our approach has the fol-
+                                                           caused by adversarial perturbations.  The transformerlowing novel design elements.
+                                                            block can help capture consistency dependency across a1. Use of muti-camera inputs with overlapping fields of
+                                                               longer time-frame. However, the model was empirically   view to ascertain consistency in spatial perception. The
+                                                         found to perform well with two frames, thus avoiding the   information is processed using transformer based mod-
+                                                                increased computational and memory complexity of pro-   ule on feature representations from three cameras cap-
+                                                                cessing more frames.   turing left, right and centre fields of view.
+                                                    Each transformer block follows the ViT design: a learnable2. Use  of  visual  perception  inputs  from  successive
+                                                                      classification token is appended to the input sequence, com-   timesteps to check for temporal consistency.  The in-
+                                                          bined with positional encodings, and processed through a   formation is concatenated from the three camera mod-
+                                                                 single layer of multi-head self-attention (four heads). The   ules for two successive timesteps and processed through
+                                                                      classification token output provides a compact summary en-   a temporal transformer module.
+                                                         coding of inter-camera or inter-frame relationships.We will now explain each element from our proposed archi-
+tecture in the following sub-section.                               Classification Head.  Since our objective is to deter-
+                                                    mine whether the current driving scene is benign or un-
+3.2.3. AD2: A Real-time Adversarial Attack Detector for     der one of the three adversarial attack categories, lxt ∈
+    AD systems                                         {benign, Poltergeist, SNAL, ESIA}, the final stage of the
+Our  detector, D,  is a deep neural network  that  inte-     model is naturally formulated as a multi-class classification
+grates convolutional feature extraction with transformer-     problem. To this end, we introduce a classification head
+based reasoning modules (Figure 4).  The pipeline con-      that maps the aggregated representation from the consis-
+sists of:  (1) a feature extraction backbone;  (2) trans-     tency modules into a prediction score.
+former blocks for spatial and temporal consistency mod-      By detecting perturbed inputs in real-time, the AD sys-
+elling; and (3) a classification head for predicting lxt ∈     tem can issue alarms or take remedial actions such as ini-
+{benign, Poltergeist, SNAL, ESIA}.                                tiating a safe halt, thereby reducing the risk of catastrophic
+
+
+
+                                                     1698

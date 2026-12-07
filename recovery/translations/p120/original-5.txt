@@ -1,0 +1,75 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+policy πref. This is achieved by adding a KL-divergence term DKL(· ∥·) to the loss function:
+
+                                   G
+                                        1
+ LGRP O(θ) = −E[q~P(Q), {oi}Gi=1πθold(O|q)] X
+                          G
+                                                 i=1                                         (2)
+                                               !           πθ(oi|q)                 πθ(oi|q)
+  min           ∗Advi, clip            1 −ϵ, 1 + ϵ ∗Advi  −βDKL(πθ||πref)   ,          πθold(oi|q)               πθold(oi|q),
+
+
+                                        πref(oi|q)       πref(oi|q)
+                   DKL(πθ||πref) =         −log        −1,                     (3)
+                                         πθ(oi|q)         πθ(oi|q)
+where β acts as a hyperparameter to trade-off between exploration and stability during optimization.
+
+
+2.3  PHYSICS-GROUNDED ACCURACY REWARDS IN GRPO
+
+In autonomous driving, traditional reward function designs often focus solely on trajectory position
+error, while neglecting the complex constraints in geometric, dynamical, and temporal dimensions.
+To address this issue, we propose a physics-grounded reward framework that integrates spatial align-
+ment, vehicle dynamics, and temporal continuity to comprehensively guide the model in generating
+safe, feasible, and comfortable driving strategies. This multi-dimensional approach not only ensures
+geometric accuracy but also explicitly incorporates the physical limitations of real-world vehicles
+and the perceptual requirements for motion smoothness, creating a holistic optimization objective.
+
+Spatial Alignment: Balancing Global Maneuverability. The foundation of any trajectory reward
+function lies in its ability to align predicted paths with target routes. We define a spatial accuracy
+term rpos as the mean squared Euclidean distance between predicted and ground-truth coordinates:
+
+                         N
+                             1
+                                rpos = X  (xi −xigt)2 + (yi −yigt)2  ,                          (4)                  N
+                                    i=1
+
+where N denotes the number of time steps, xi, yi represent predicted coordinates at the i-th time
+step, while xigt, yigt correspond to the ground-truth values. This formulation prioritizes global path ad-
+herence by penalizing deviations across all time steps, ensuring the vehicle remains on the intended
+route.  However, focusing only on minimizing position error may produce physical-implausible
+results. For instance, strictly following the shortest path might bring about abrupt steering or ac-
+celeration, which not only violate vehicle kinematics but also compromise passenger comfort. To
+balance geometric precision with practical feasibility, we introduce additional constraints derived
+from vehicle dynamics.
+
+Vehicle Dynamics: Bridging Perception and Control. Autonomous driving systems must respect
+the real-world physical limitations, which are governed by steering kinematics and longitudinal
+dynamics. Ignoring them may result in trajectories that are impossible to execute (e.g., requiring
+infinite torque for abrupt steering changes) or uncomfortable for passengers. To ensure kinematic
+feasibility, we penalize deviations in steering angles through the following term rste:
+
+
+                              N
+                                   1                2
+                                                rste = X  θj −θigt    ,                                   (5)                      N
+                                        j=1
+where θj and θjgt respectively denotes the predicted and corresponding ground-truth steering angle
+at j-th time step. Additionally, we address unphysical acceleration/braking patterns by introducing
+an additional velocity constraint term:
+
+                              N
+                                   1                2
+                                             rvel = X vk −vkgt    ,                                  (6)                      N
+                                      k=1
+where vk and vjgt respectively represents the predicted and corresponding ground-truth velocity at
+the k-th time step. In summary, both rste and rvel enforce compliance with vehicle-specific con-
+straints, ensuring generated trajectories are both physically realizable and socially acceptable in
+
+
+                                       5

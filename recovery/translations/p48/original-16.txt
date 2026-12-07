@@ -1,0 +1,41 @@
+The state of the Motor Vehicle Light in the blue box is green. 
+How many seconds are left?
+The state of the Pedestrian Crossing Light in the blue box is green. 
+How many seconds are left?
+Figure 7. Examples of Traffic Light.
+The input image sequence is captured from the front view of ego 
+vehicle, the object in the red box is SUV. Determine the right of way 
+at the current road. [Choice List]
+In an unsignalized intersection, the ego vehicle makes a left turn 
+while vehicles in the oncoming lane make a right turn. Determine the 
+right of way at the current road. [Choice List]
+Figure 8. Examples of Right Of Way.
+for vulnerable road users (VRUs).
+There are 8 types of
+VRUs: moped, tricycle, cart, cyclist, bicycle, stroller, mo-
+torcycle, and wheelchair. Note that these VRUs are selected
+from corner cases. Examples are shown in Fig. 9.
+Vehicle Recognition refers to the classification and detec-
+tion for 5 types of corner-case level vehicles, including car,
+construction vehicle, truck, bus, and sanitation vehicle. Ex-
+amples are shown in Fig. 10.
+Obstruction Recognition refers to the classification and
+detection for the 19 types of corner-case level obstacles, in-
+cluding debris, suitcase, concrete block, plastic bag, chair,
+machinery, phone booth, dustbin, basket, stone, garbage,
+tire, carton, cardboard, garbage bag, traffic cone, traffic box,
+Figure 9. Examples of VRU Recognition.
+Figure 10. Examples of Vehicle Recognition.
+Figure 11. Examples of Obstruction Recognition.
+traffic island, and dog. These obstacles, often found unex-
+pectedly on the road or in parking areas, pose significant
+risks to the safety and efficiency of autonomous vehicles.
+The ability to accurately detect and classify such obstruc-
+tions is critical for ensuring smooth navigation and avoiding
+accidents in dynamic environments. Examples are shown in
+Fig. 11.
+Lane Recognition involves identifying various types of
+lanes, such as motorized vehicle lanes, non-motorized ve-
+hicle lanes, emergency lanes, dedicated bus lanes, ETC-
+exclusive lanes, and sidewalks. Additionally, we increase
+4

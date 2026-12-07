@@ -1,0 +1,218 @@
+{
+  "source": "data/local-documents/p1/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        58,
+        240,
+        555,
+        303
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        132,
+        73,
+        469,
+        292
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        83,
+        73,
+        273,
+        252
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 6,
+      "rect": [
+        64,
+        73,
+        555,
+        256
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 8,
+      "rect": [
+        61,
+        72,
+        292,
+        170
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 8,
+      "rect": [
+        319,
+        72,
+        555,
+        285
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 7,
+      "rect": [
+        59,
+        71,
+        552,
+        267
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        320,
+        304,
+        552,
+        377
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        336,
+        380,
+        555,
+        402
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        344,
+        402,
+        555,
+        419
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        329,
+        419,
+        555,
+        451
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        116,
+        164,
+        296,
+        183
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        72,
+        294,
+        296,
+        322
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        106,
+        400,
+        296,
+        419
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 5,
+      "rect": [
+        354,
+        350,
+        555,
+        367
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 5,
+      "rect": [
+        378,
+        412,
+        555,
+        432
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 5,
+      "rect": [
+        329,
+        488,
+        555,
+        507
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 5,
+      "rect": [
+        350,
+        541,
+        555,
+        570
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 6,
+      "rect": [
+        78,
+        448,
+        296,
+        477
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 6,
+      "rect": [
+        63,
+        563,
+        296,
+        585
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-8 including Acknowledgement. References pages9-10 excluded.",
+    "Main captions excluded; figures1/4/5/6 retain original embedded subcaptions; provide Chinese explanations separately.",
+    "Paper reports improvements in percent but table differences are percentage points (mIoU+7.43, IoU+3.09).",
+    "Best ablation IoU73.45% uses R-EFormer; highest mIoU43.43% uses recursive R2-EFormer with lower IoU72.87%. Do not combine these into same-model metrics.",
+    "Original step1 describes forward projection 30% occupancy despite preceding statement that90% of grid voxels are empty; numbers refer to potentially different feature/mask stages and should be preserved without inventing equivalence."
+  ]
+}

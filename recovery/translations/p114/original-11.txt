@@ -1,0 +1,23 @@
+Yuan, et al.
+Dair-v2x: A large-scale dataset for vehicle-
+infrastructure cooperative 3d object detection. In Proceed-
+ings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, pages 21361–21370, 2022. 2, 3, 6
+[46] Haibao Yu, Wenxian Yang, Hongzhi Ruan, Zhenwei Yang,
+Yingjuan Tang, Xu Gao, Xin Hao, Yifeng Shi, Yifeng Pan,
+Ning Sun, et al. V2x-seq: A large-scale sequential dataset for
+vehicle-infrastructure cooperative perception and forecast-
+ing. In Proceedings of the IEEE/CVF Conference on Com-
+puter Vision and Pattern Recognition, pages 5486–5495,
+2023. 2, 3
+[47] Ekim Yurtsever, Jacob Lambert, Alexander Carballo, and
+Kazuya Takeda. A survey of autonomous driving: Common
+practices and emerging technologies. IEEE access, 8:58443–
+58469, 2020. 1
+[48] Walter Zimmer, Gerhard Arya Wardana, Suren Sritharan,
+Xingcheng Zhou, Rui Song, and Alois C Knoll.
+Tum-
+traf v2x cooperative perception dataset. In Proceedings of
+the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 22668–22677, 2024. 2, 3, 6
+11

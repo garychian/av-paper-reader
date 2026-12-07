@@ -1,0 +1,33 @@
+camera streams independently, the BEV-based tokeniza-    S3. More Qualitative Results
+tion establishes a unified spatial coordinate system that
+                                                          This section presents further qualitative results of HER-inherently preserves geometric relationships across views
+                                             MES on controllability and the unification ability of under-while maintaining object interaction patterns. This spatial
+                                                             standing and generation.consolidation addresses the inherent limitations of vision-
+                                                                Potential for Controlled Scene Generation. As shown
+language models in interpreting multi-perspective scenar-
+                                                                   in Fig. S1, we observe the capability of HERMES to generateios, where disconnected 2D projections fail to capture the
+                                                                 future point cloud evolution conditioned on specific ego-holistic 3D environment context.  By strategically com-
+                                                       motion information, such as “stop” or “turn right”.  Thispressing high-resolution multi-view inputs (1600×900 per
+                                                        showcases the potential of HERMES as world simulator andview, for example) into a compact BEV latent space through
+                                                                                  its ability to understand complex world scenarios deeply.our downsampling block, we achieve efficient token uti-
+                                                               Unification of understanding and generation. Morelization (2,500 tokens vs.  ∼47,000 tokens for raw view
+                                                                    qualitative results on future generations and scene under-processing) without exceeding standard LLM context win-
+                                                             standing are illustrated in Fig. S2. Our HERMES effectivelydows. Crucially, the spatial-aware BEV features enable syn-
+                                                              captures future scene evolution (with the ground truth ego-ergistic knowledge transfer between scene understanding
+                                                       motion information for better comparison), such as the cor-and generation tasks through our world query mechanism,
+                                                             ner of the building keeps moving backward, noted in thei.e., the positional correspondence between text descrip-
+                                                             red circle in Fig. S2b. While HERMES achieve an encour-
+tions and geometric features permits causal attention pat-
+                                                          aging integration of understanding and generation, it facesterns that enrich future predictions with linguistic context.
+                                                              challenges in complex scenes (e.g., significant left turns andOur experiments on nuScenes demonstrate that this spatial-
+                                                              occlusions as in Fig. S2a) and low-quality visible light con-textual alignment contributes substantially to the 32.4% re-
+                                                                   ditions (e.g., nighttime driving as in Fig. S2c). Despite theduction in generation error and 8.0% CIDEr improvement,
+                                                          complexity of the scenarios, HERMES still makes reason-validating BEV’s dual role as both information compressor
+                                                              able predictions about the emerging parts of future scenes.
+and cross-modal interface.
+
+
+
+
+
+                                                 11

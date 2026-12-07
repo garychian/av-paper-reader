@@ -1,0 +1,68 @@
+References                                                      [12] Tim Fingscheidt, Hanno Gottschalk, and Sebastian Houben,
+                                                                                    editors.  Deep Neural Networks and Data for Automated
+ [1] Bakary Badjie, Jos´e Cecilio, and Antonio Casimiro. Adver-                                                                        Driving:  Robustness, Uncertainty Quantification, and In-
+      sarial attacks and countermeasures on image classification-                                                                                sights Towards Safety.  Springer International Publishing,
+     based deep learning models in autonomous driving systems:                                                           Cham, 2022. 1
+     a systematic review. Acm Computing Surveys, 57(1), 2024.                                                                     [13] Ian J. Goodfellow, Jonathon Shlens, and Christian Szegedy.
+    Number of pages: 52 Place: New York, NY, USA Pub-                                                                       Explaining and Harnessing Adversarial Examples. In 3rd In-
+      lisher: Association for Computing Machinery tex.articleno:                                                                             ternational Conference on Learning Representations, ICLR
+    20 tex.issue date: January 2025. 1                                                                     2015, San Diego, CA, USA, May 7-9, 2015, Conference
+ [2] Nicholas Carlini and David Wagner. Adversarial examples           Track Proceedings, 2015. 3
+     are not easily detected: Bypassing ten detection methods. In      [14] Amira Guesmi and Muhammad Shafique.   Navigating
+     Proceedings of the 10th ACM workshop on artificial intelli-                                                                                    threats: a survey of physical adversarial attacks on LiDAR
+     gence and security, pages 3–14, New York, NY, USA, 2017.           perception systems in autonomous vehicles. arXiv preprint
+     Association for Computing Machinery. Number of pages:           arXiv:2409.20426, 2024. 1
+    12 Place: Dallas, Texas, USA. 2, 7                                                                     [15] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+ [3] Erh-Chung Chen, Pin-Yu Chen, I Chung, Che-Rung Lee, and         Deep residual learning for image recognition.  In Proceed-
+      others. Steal now and attack later: Evaluating robustness of           ings of the IEEE Conference on Computer Vision and Pattern
+     object detection against black-box adversarial attacks. arXiv           Recognition (CVPR), 2016. 4
+     preprint arXiv:2404.15881, 2024. 3, 5, 7                         [16] Xiaoyu Ji, Yushi Cheng, Yuepeng Zhang, Kai Wang, Chen
+ [4] Li Chen, Penghao Wu, Kashyap Chitta, Bernhard Jaeger, An-          Yan, Wenyuan Xu, and Kevin Fu. Poltergeist: Acoustic ad-
+     dreas Geiger, and Hongyang Li.  End-to-end autonomous            versarial machine learning against cameras and computer vi-
+      driving: Challenges and frontiers. IEEE Transactions on Pat-            sion. In 2021 IEEE symposium on security and privacy (SP),
+      tern Analysis and Machine Intelligence, pages 1–20, 2024. 1,          pages 160–175, 2021. 3, 5, 7
+    2                                                               [17] Qinhong Jiang, Xiaoyu Ji, Chen Yan, Zhixin Xie, Haina
+ [5] Lijun Chi, Mounira Msahli, Qingjie Zhang, Han Qiu, Tian-          Lou, and Wenyuan Xu.  GlitchHiker: Uncovering vulner-
+     wei Zhang, Gerard Memmi, and Meikang Qiu.  Adversar-             abilities of image signal transmission with IEMI.  In 32nd
+       ial attacks on autonomous driving systems in the physical        USENIX Security Symposium (USENIX Security 23), pages
+     world: a survey. IEEE Transactions on Intelligent Vehicles,          7249–7266, Anaheim, CA, 2023. USENIX Association. 3
+     pages 1–22, 2024. 1, 2                                          [18] Junae Kim and Amardeep Kaur. A survey on adversarial
+                                                                          robustness of lidar-based machine learning perception in au- [6] Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu,
+                                                               tonomous vehicles. arXiv preprint arXiv:2411.13778, 2024.     Katrin Renz, and Andreas Geiger.  TransFuser:  Imitation
+                                                              1     with transformer-based sensor fusion for autonomous driv-
+      ing. IEEE Transactions on Pattern Analysis and Machine      [19] Zhenxin Li, Shihao Wang, Shiyi Lan, Zhiding Yu, Zux-
+      Intelligence, 45(11):12878–12895, 2023. 2, 5                      uan Wu,  and Jose M  Alvarez.    Hydra-next:  Robust
+                                                                         closed-loop driving with open-loop training. arXiv preprint
+ [7] Amit  Chougule,  Vinay  Chamola,  Aishwarya  Sam,
+                                                                      arXiv:2503.12030, 2025. 2
+     Fei Richard Yu, and Biplab Sikdar.  A comprehensive
+                                                                     [20] Wenhao Liao, Sineng Yan, Youqian Zhang, Xinwei Zhai,     review on limitations of autonomous driving and its impact
+                                                              Yuanyuan Wang, and Eugene Fu.  Is your autonomous ve-    on accidents and collisions. IEEE Open Journal of Vehicular
+                                                                                hicle safe? understanding the threat of electromagnetic sig-     Technology, 5:142–161, 2024. 1
+                                                                            nal injection attacks on traffic scene perception. In Proceed-
+ [8] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Antonio
+                                                                           ings of the AAAI Conference on Artificial Intelligence, pages
+     Lopez, and Vladlen Koltun. CARLA: An open urban driving
+                                                                 27464–27472, 2025. 3, 5, 7
+      simulator.  In Proceedings of the 1st annual conference on
+                                                                     [21] Jiang Liu, Alexander Levine, Chun Pong Lau, Rama Chel-
+     robot learning, pages 1–16, 2017. 2, 5
+                                                                             lappa, and Soheil Feizi. Segment and complete: Defending
+ [9] Alexey Dosovitskiy, Lucas Beyer, Alexander Kolesnikov,                                                                            object detectors against adversarial patch attacks with robust
+     Dirk Weissenborn,  Xiaohua  Zhai, Thomas  Unterthiner,                                                                        patch detection.  In 2022 IEEE/CVF Conference on Com-
+     Mostafa Dehghani, Matthias Minderer, Georg Heigold, Syl-                                                                          puter Vision and Pattern Recognition (CVPR), pages 14953–
+     vain Gelly, Jakob Uszkoreit, and Neil Houlsby. An image is                                                                    14962, Los Alamitos, CA, USA, 2022. IEEE Computer So-
+     worth 16x16 words: Transformers for image recognition at                                                                                        ciety. 2
+      scale. In International Conference on Learning Representa-                                                                     [22] Aleksander Madry, Aleksandar Makelov, Ludwig Schmidt,
+      tions, 2021. 4                                                                           Dimitris Tsipras, and Adrian Vladu. Towards deep learning
+[10] Kun Fang, Qinghua Tao, Kexin Lv, Mingzhen He, Xiaolin          models resistant to adversarial attacks. In 6th international
+     Huang, and JIE YANG. Kernel PCA for out-of-distribution           conference on learning representations, ICLR 2018, van-
+      detection. In The thirty-eighth annual conference on neural            couver, BC, canada, april 30 - may 3, 2018, conference
+     information processing systems, 2024. 2, 7, 8                          track proceedings. OpenReview.net, 2018.  tex.bibsource:
+[11] Reuben Feinman, Ryan R. Curtin, Saurabh Shintre, and An-           dblp  computer  science  bibliography,   https://dblp.org
+     drew B. Gardner. Detecting adversarial samples from arti-             tex.biburl: https://dblp.org/rec/conf/iclr/MadryMSTV18.bib
+      facts, 2017. arXiv: 1703.00410 [stat.ML]. 2                          tex.timestamp: Thu, 25 Jul 2019 14:25:44 +0200. 3
+
+
+
+                                                     1703

@@ -1,0 +1,50 @@
+                                                        TruckScenes correspond to its mini dataset version. We                        2             N
+             Y1            Y                                N−1                limit the number of sequences because of the intractable
+        2        1                                       amount of computation time that would be needed to correct
+
+            2                               ϵmN                complete datasets with our method, and because the main    +∆Y   ϵm
+                                                            goal of our work is to raise and quantify an underexplored
+                                                       problem rather than solving it completely or efficiently.   X1         X2          XN
+                                                    The reason why we choose these datasets is that they pro-
+                                                            vide a sufficient amount of information, including explicit                          N   ϵd  ϵs1   ϵd1      ϵs            2   ϵd2          ϵs                       N          time offset per individual LiDAR detection and 3D box an-
+                                                                notations along multiple frames within the sequences. Most
+   P1   E1      P2   E2        PN  EN         other datasets mentioned in Sec. 1 do not provide this re-
+                                                             quired information and thus make the systematic annotation
+                                                                   errors that we tackle very difficult to even diagnose at all.
+Figure 2. A diagram that illustrates the full optimization problem.                                                          Also note that all the datasets to which our method is
+The states to estimate, Xi, are within circles, whereas the vari-
+                                                              applied in this work happen to be multi-LiDAR. However,ables that are used to compute the error are within squares. The
+                       i+1                                    our method is general enough to handle single or multipleCTRA motion model, Yi     , aims to enforce a physically plausi-
+ble trajectory by minimizing the difference between the predicted    LiDAR and any other active sensor datasets.
+states from the ith to the (i + 1)th time step and the optimization
+                                                               4.1. Implementationvariable at the (i + 1)th time step. In turn, the point cloud, Pi, and
+distance to ego, Ei, error terms are applied at every time step and    As discussed in Sec. 2, the PS [16] algorithm is the most
+aim to place the corrected boxes coherently with the sensor data.      reasonable choice for our experiments, since our problem
+                                                                    setting allows us to provide a reasonably good initial guess
+                                                     from the original annotations. This algorithm is gradient-
+Naturally, a functioning annotation correction method is ex-                                                                   free and therefore we use it to accommodate the objective
+pected to produce a positive IPD, which means that the                                                              function of Eq. (17). Any other gradient-free optimization
+corrected boxes capture more compensated points than the                                                             algorithms (see Sec. 2) can accommodate the same objec-
+original boxes and thus are more appropriately positioned.                                                                       tive function and are compatible for solving this problem as
+                                                                  well. Our method was developed in Python relying on the
+Error distribution and correlation. Once the corrected                                               PS implementation from the pymoo [21] library.
+boxes are estimated, the difference between them and the                                                    The states x, y, and θ of the original box annotations
+original boxes can be calculated and regarded as a measure                                                     were used as the initial value for the corresponding opti-
+of the error of the original boxes. Our proposed metrics                                                           mization variables, while the initial value for speed was es-
+compute the Euclidean Distance Error (EDE) and its proba-                                                                 tablished by naively dividing the distance by the time differ-
+bility distribution; as well as the Decoupled Euclidean Dis-                                                         ence in the original box annotations, and the initial values
+tance Error (DEDE) along the box’s x and y axes, to deter-                                                                   for yaw rate and acceleration were set at zero.
+mine if the error of the original boxes is correlated with their                                                                   Additionally, the search space was bounded from the
+traveling direction, which would reveal systematic errors                                                                              initial values with  m for x and y;       rad for θ;due to incorrect handling of object dynamics. We propose                ±5                ±π/16                                  m s−1  for speed;      rad s−1  for yaw  rate;  anda quantification of the latter, namely Spread of Decoupled    ±40                ±π/8                                  m s−2 for acceleration.Euclidean Distance Error (SDEDE), calculated as 3 times    ±20                                                                        Finally, the optimization weights were set as follows:the standard deviation [20] of the respective distributions.
+                                   βm =         with fa being the box annotation frequencyAdditionally, we propose computing the EDE against a set            10·fa·I6                                                          (10 Hz for Argoverse 2 and our proprietary dataset and 2 Hzof speed and distance to ego intervals to discover eventual
+                                                                   for MAN TruckScenes), βs = 103, and βd = 10−4 m−1; socorrelations in the datasets between error, on the one hand,
+                                                                the ratio and placement of points within the boxes are theand speed and distance, respectively, on the other hand.
+                                                     most influential, followed by the CTRA motion model, fol-
+                                                      lowed by the distance of boxes to ego.
+4. Experiments
+                                                               4.2. Qualitative resultsOur experiments are carried out on 10 sequences of each
+of Argoverse 2, MAN TruckScenes, and our proprietary     In the first experiment, we test our method in the samples
+datasets. The 10 chosen sequences of Argoverse 2 are the      that correspond to Fig. 1. The resulting corrected boxes
+ones with the highest average object speed, calculated by     can be seen in Fig. 1 as dashed-line boxes along with the
+naively dividing box distances by time differences, and can      points compensated for the track’s motion as translucent
+be found in our code; while the 10 sequences of MAN     blue points. The corrected boxes are much closer to their

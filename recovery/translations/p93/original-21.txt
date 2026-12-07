@@ -1,0 +1,2 @@
+Figure 17. Ego path along with the first and second three most important features, highlighting the complementing aiding properties of the
+ego path task and the DINO feature prediction task in encoding information about drivable area in the representation.

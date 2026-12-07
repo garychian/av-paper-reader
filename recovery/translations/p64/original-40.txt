@@ -1,0 +1,129 @@
+In IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 26296–26306, 2024. 7, 9, 10, 18, 20
+[44] Haotian Liu, Chunyuan Li, Yuheng Li, Bo Li, Yuanhan
+Zhang, Sheng Shen, and Yong Jae Lee.
+Llava-next: Im-
+proved reasoning, ocr, and world knowledge, 2024. 2, 3,
+7, 9, 10, 13, 18
+[45] Yinhong Liu, Han Zhou, Zhijiang Guo, Ehsan Shareghi, Ivan
+Vuli´c, Anna Korhonen, and Nigel Collier. Aligning with hu-
+man judgement: The role of pairwise preference in large lan-
+guage model evaluators. arXiv preprint arXiv:2403.16950,
+2024. 3
+[46] Zuyan Liu, Yuhao Dong, Ziwei Liu, Winston Hu, Ji-
+wen Lu, and Yongming Rao.
+Oryx mllm: On-demand
+spatial-temporal understanding at arbitrary resolution. arXiv
+preprint arXiv:2409.12961, 2024. 7, 10
+[47] Zuyan Liu, Yuhao Dong, Yongming Rao, Jie Zhou, and Ji-
+wen Lu. Chain-of-spot: Interactive reasoning improves large
+vision-language models. arXiv preprint arXiv:2403.12966,
+2024. 3
+[48] Yingzi Ma, Yulong Cao, Jiachen Sun, Marco Pavone, and
+Chaowei Xiao. Dolphins: Multimodal language model for
+driving. arXiv preprint arXiv:2312.00438, 2023. 2, 3, 6, 7,
+10, 12, 18
+[49] Srikanth Malla, Chiho Choi, Isht Dwivedi, Joon Hee Choi,
+and Jiachen Li. Drama: Joint risk localization and captioning
+in driving. In IEEE/CVF Winter Conference on Applications
+of Computer Vision, pages 1043–1052, 2023. 5
+[50] Jiageng Mao, Yuxi Qian, Junjie Ye, Hang Zhao, and Yue
+Wang. Gpt-driver: Learning to drive with gpt. arXiv preprint
+arXiv:2310.01415, 2023. 2, 6
+[51] Thao Nguyen, Gabriel Ilharco, Mitchell Wortsman, Se-
+woong Oh, and Ludwig Schmidt.
+Quality not quantity:
+On the interaction between dataset design and robustness of
+clip. Advances in Neural Information Processing Systems,
+35:21455–21469, 2022. 4, 5
+[52] OpenDriveLab. Foundation models for autonomous systems,
+2024. Accessed: 2024-11-11. 4
+[53] Chenbin Pan, Burhaneddin Yaman, Tommaso Nesti, Abhirup
+Mallik, Alessandro G Allievi, Senem Velipasalar, and Liu
+Ren. Vlp: Vision language planning for autonomous driving.
+In IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 14760–14769, 2024. 2
+[54] Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing
+Zhu. Bleu: a method for automatic evaluation of machine
+translation. In Annual Meeting of the Association for Com-
+putational Linguistics, pages 311–318, 2002. 3, 7, 9, 14, 17
+[55] Tianwen Qian, Jingjing Chen, Linhai Zhuo, Yang Jiao, and
+Yu-Gang Jiang. Nuscenes-qa: A multi-modal visual ques-
+tion answering benchmark for autonomous driving scenario.
+In AAAI Conference on Artificial Intelligence, pages 4542–
+4550, 2024. 2, 3, 5, 12
+[56] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya
+Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,
+Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen
+Krueger, and Ilya Sutskever.
+Learning transferable visual
+models from natural language supervision. In International
+Conference on Machine Learning, pages 8748–8763. PMLR,
+2021. 3, 5
+[57] Enna Sachdeva, Nakul Agarwal, Suhas Chundi, Sean
+Roelofs, Jiachen Li, Mykel Kochenderfer, Chiho Choi, and
+Behzad Dariush. Rank2tell: A multimodal driving dataset
+for joint importance ranking and reasoning. In IEEE/CVF
+Winter Conference on Applications of Computer Vision,
+pages 7513–7522, 2024. 5
+[58] Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song,
+Steven L Waslander, Yu Liu, and Hongsheng Li. Lmdrive:
+Closed-loop end-to-end driving with large language models.
+In IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 15120–15130, 2024. 2, 6
+[59] Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen,
+Hanxue Zhang, Chengen Xie, Jens Beißwenger, Ping Luo,
+Andreas Geiger, and Hongyang Li. Drivelm: Driving with
+graph visual question answering. In European Conference
+on Computer Vision, pages 256–274, 2024. 2, 3, 4, 5, 6, 7, 9,
+10, 12, 13, 14, 15, 17, 18, 19, 37
+[60] Austin Stone, Ted Xiao, Yao Lu, Keerthana Gopalakrish-
+nan, Kuang-Huei Lee, Quan Vuong, Paul Wohlhart, Sean
+Kirmani, Brianna Zitkovich, Fei Xia, et al. Open-world ob-
+ject manipulation using pre-trained vision-language models.
+arXiv preprint arXiv:2303.00905, 2023. 3
+[61] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien
+Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,
+Yuning Chai, Benjamin Caine, et al. Scalability in perception
+for autonomous driving: Waymo open dataset. In IEEE/CVF
+Conference on Computer Vision and Pattern Recognition,
+pages 2446–2454, 2020. 2
+[62] Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang,
+Zhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and
+Hang Zhao.
+Drivevlm: The convergence of autonomous
+driving and large vision-language models.
+arXiv preprint
+arXiv:2402.12289, 2024. 2, 3, 5, 6, 12
+[63] Ngoc Tran, Hieu Tran, Son Nguyen, Hoan Nguyen, and Tien
+Nguyen.
+Does bleu score work for code migration?
+In
+IEEE/ACM International Conference on Program Compre-
+hension, pages 165–176, 2019. 3
+[64] Haoqin Tu, Chenhang Cui, Zijun Wang, Yiyang Zhou,
+Bingchen Zhao, Junlin Han, Wangchunshu Zhou, Huaxiu
+Yao, and Cihang Xie. How many unicorns are in this im-
+age? a safety evaluation benchmark for vision llms. arXiv
+preprint arXiv:2311.16101, 2023. 6
+[65] Ramakrishna Vedantam, C Lawrence Zitnick, and Devi
+Parikh.
+Cider: Consensus-based image description evalu-
+ation.
+In IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, pages 4566–4575, 2015. 3
+[66] Junyang Wang, Yiyang Zhou, Guohai Xu, Pengcheng Shi,
+Chenlin Zhao, Haiyang Xu, Qinghao Ye, Ming Yan, Ji
+Zhang, Jihua Zhu, et al.
+Evaluation and analysis of hal-
+lucination in large vision-language models. arXiv preprint
+arXiv:2308.15126, 2023. 6
+[67] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan,
+Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin
+Ge, et al. Qwen2-vl: Enhancing vision-language model’s
+perception of the world at any resolution.
+arXiv preprint
+arXiv:2409.12191, 2024. 2, 3, 7, 9, 10, 15, 18, 20
+[68] Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min
+Shi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Alvarez.
+40

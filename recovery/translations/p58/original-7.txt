@@ -1,0 +1,50 @@
+      +5s
+
+ Sunny  +10s
+
+
+      +15s
+
+
+
+      +20s
+
+
+
+ Rainy
+      +15s
+
+
+
+
+Figure 8. MagicDrive-V2 generates high-resolution (e.g., 424×800 here) street-view videos for 241 frames (i.e., the full length of nuScenes
+videos, approximately 20 seconds at 12 FPS) with multiple controls (i.e., road map, object boxes, ego trajectory, and text). Notably, the
+241-frame length at 424×800 is unseen during training, demonstrating our method’s generalization capability to video length. We annotate
+the ego-vehicle trajectory and selected objects to aid localization, with same-color boxes denoting the same object. Due to space constraints,
+the “rainy” example includes only two frames; additional examples can be found in Appendix L and on our project page.
+
+global temporal dimension reduction (Reduce) and tem-           0.17
+                                                                                                                  Reduce
+poral dimension interpolation (Interp.)  for alignment.  In                                                                                                                                                        Interp.
+over-fitting training with 16 samples, the 4× downsampling                                                                                                        4×downtechnique (4× down, ours) accelerates convergence and                      (log-scale)
+achieves the lowest final validation loss [10], as shown in        Loss
+Figure 9. Furthermore, Figure 10 illustrates that, unlike the
+                                                                                0.10
+global reduction baseline, 4× down reduces artifacts and
+                                                                                0.09maintains accurate motion trajectories. These results con-                                                                                                                                                                                                                                  Validation 0.08firm the spatial-temporal encoder’s capability to enhance
+data encoding and improve video generation performance             600             1200            1800            2400
+using spatial-temporal latents.                                                                  Training Steps
+                                                                  Figure 9. Validation Loss through Training with Different ST
+Variable Length and Resolution Training. As presented     Encodings. 4×down (our methods in MagicDrive-V2) can help
+in Section 4.5, MagicDrive-V2 adopts a training strategy by      the model converge, performing the best among all the encodings.
+mixing different length and resolution videos. Our abla-
+                                                              (both mAP and mIoU are higher), while incorporating high-tion study demonstrates the effectiveness of this strategy.
+                                                                 resolution videos enhances overall quality (all three metricsAs shown in Table 4, the limitations of VAE (as discussed
+                                                                are notably improved).in Section 5.2) are evident when using only low-resolution
+videos (17×224×400), indicated by worse FVD and lower       Although mixing different frame lengths slightly de-
+mAP and mIoU scores compared to other settings. Incor-     grades FVD, it is crucial for enabling the model to generate
+porating longer videos improves the model’s controllability     videos of various lengths and extrapolate to unseen lengths
+
+
+
+                                                     28141

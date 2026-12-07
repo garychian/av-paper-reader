@@ -1,0 +1,80 @@
+Occlusion
+Should an object be labeled if it is only
+visible on 2D sensors and not on 3D
+sensors?
+Minimum of 10 points
+Minimum of 10 points
+Occlusion
+Should an object be labeled with the same
+track ID if it re-enters a scene or becomes
+unoccluded again?
+Yes
+Yes
+Extremities
+Should fixed extremities / protruding
+parts be included in the cuboid?
+Custom ...
+Include: side mirrors, larger
+protruding parts such as bonnet
+Exclude: small protruding parts
+such as antenna
+Custom ...
+Include: side mirrors, larger
+protruding parts such as bonnet
+Exclude: small protruding parts
+such as antenna
+Extremities
+Should variable/articulating extremities
+be included in the current cuboid, or be
+annotated with separate cuboids?
+Custom ...
+Include: rider, people in/on
+vehicles, non-vehicle objects on
+trucks
+Exclude: vehicles on trucks
+Custom ...
+Include: rider, cars on trailers,
+people in/on vehicles
+Exclude (only when a relevant
+category is available): person
+trolley, car trailer, …
+Extremities
+Include relational tracker for variable
+extremities?
+No
+No
+If yes: if a car has object ID 10, and a trailer is
+attached to this car, the trailer will be annotated
+separately and receive a relational attribute with
+value 10
+Issues/exceptions
+Can cuboids overlap?
+Only in reasonable cases
+Only in reasonable cases
+Reasonable cases: articulating objects (turning
+truck with trailer attached, …), bicycles standing
+very close to each other, …
+Issues/exceptions
+What to do with unclear objects?
+Use 'unsure' category
+Use 'unsure' category
+Issues/exceptions
+In case of bad calibration, how should the
+cuboid be fitted? should the cuboid be
+fitted to the 3D point cloud or rather to
+the most confident reference images?
+Fit to 3D
+Fit to 3D
+Issues/exceptions
+In case of bad ego poses and data drift,
+what should happen?
+Fit on each frame
+Fit on each frame
+Specific rules for 3D polygon/polyline labeling
+Type
+Rule
+Answer
+Default assumption going
+forward without explicit answer
+from customer
+Comments

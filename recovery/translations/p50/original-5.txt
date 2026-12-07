@@ -1,0 +1,65 @@
+  Method              Multi-view  Video  Duration  FID↓  FVD↓  mAPobj↑  mIoUroad↑   mIoUvehicle↑
+
+  Oracle                            -             -            -            -          -       35.56       73.67         31.86
+                     √
+  DriveGAN [24]       ×                   3s       73.4    502.3         -               -                  -                     √
+  DriveDreamer [50]     ×                   4s       52.6    452.0         -               -                  -               √     √
+  MagicDrive [12]                                5s       19.1    218.1     12.30       61.05         27.01               √     √
+  Drive-WM [51]                               20s      15.2    122.7     20.66       65.07               -               √     √
+  DriveDreamer-2 [63]                            7s       11.2    55.7          -               -                  -               √     √
+  DreamForge [30]                             20s      16.0    224.8     13.80            -                  -               √     √
+  DiVE [23]                                   20s          -      94.6     24.55            -                  -
+               √     √
+  Ours                                        20s       5.8     36.1     22.50       70.81         29.12
+
+
+Table 1. Comparison of the generation quality and condition-following metrics on nuScenes validation set. ↑/↓indicates that a
+higher/lower value is better. The best results are in bold, while the second best results are in underlined (when other methods are available).
+
+3.4. Multi-stage                                               clusively used for Stage I, while nuScenes, Waymo, and
+                                                        Argoverse2 are divided into training and validation sets
+UniMLVG  utilizes a wide range of currently available
+                                                            following their original splits.  The training duration to-
+datasets, including both single-view and multi-view street
+                                                                           tals 1, 498 hours, comprising 1, 486 hours from OpenDV-
+scene videos, to impart driving scene priors to the model.
+                                                          Youtube, 4.6 hours from nuScenes, 4.4 hours from Waymo,
+Considering that single-view and multi-view data differ in
+                                                      and 3.1 hours from Argoverse2. We leverage available
+the number of viewpoints and annotation information, we
+                                                                 dataset annotations, including 3Dboxes, HDmaps and cam-
+implement a multi-stage training strategy to ensure stable
+                                                                era parameters. Meanwhile, nuScenes with 12 Hz interpo-
+and efficient model convergence. It is worth noting that our
+                                                                   lated annotations [2] is used. Additionally, text descriptions
+multi-stage training does not follow the typical approach of
+                                                                   for all frames and views are generated at 2 Hz using [49].
+first training on images and then fine-tuning on videos as
+                                                        Evaluation Metrics.  To assess the effectiveness of ourin previous works.  Instead, all stages of our training are
+                                                    method in terms of realism, continuity, and precise control,conducted using video data.
+                                             we selected four key metrics to compare against existingStage I. Empowering the model with the capability to an-
+                                                            multi-view image and video generation methods. For real-ticipate future driving scenarios from a forward-facing per-
+                                                             ism, we use the widely recognized Fr´echet Inception Dis-spective. We train T on a substantial collection of pub-
+                                                              tance (FID) [17]. To estimate temporal coherence in ourlicly available forward-facing driving videos [58].  This
+                                                                videos, we measure consistency using Fr´echet Video Dis-dataset,  notable for  its large-scale,  high-resolution and
+                                                              tance (FVD) [46]. For a fair comparison, we conduct eval-multi-scenario, helps the model generate temporal coherent
+                                                              uation following [12], using 150 scenes from the nuScenesframes. During this phase, we freeze the initial weights of
+                                                                 validation set, with 6 viewpoints per scene and 16 framesSD3 [10] and bypass the cross-view modules.
+                                                             per viewpoint, totaling 900 videos for FVD and FID compu-Stage II. Infusing the model with the ability to gener-
+                                                                        tation. For controllability, we evaluate two perception tasks:ate from multiple viewpoints and effectively follow condi-
+                                           3D object detection [28] and BEV segmentation [65], fol-tional inputs. We train C and T using several multi-view
+                                                         lowing the approach MagicDrive [12].datasets [5, 44, 53].  These datasets provide multi-view
+                                                  Implement Details. We use 3 frames as reference for au-videos, camera calibration parameters, and 3D annotations.
+                                                                 toregressive prediction. A fixed learning rate of 8 × 10−5 isDuring this phase, only the temporal and cross-view mod-
+                                                              applied across all stages and optimized with AdamW [29].ules are trained, while the backbone remains frozen.
+                                                  The conditions dropping rate is set uniformly at 20%, andStage III. To further improve generation quality, we per-
+                                                                        classifier-free guidance scale is 3. The inference steps setform full fine-tuning in this phase. With the model’s gener-
+                                                              50. All experiments are conducted on A800 GPUs.ation capabilities well-developed from the first two stages,
+this phase typically requires 1 or 2 training epochs.
+                                                               4.2. Experiment Results
+4. Experiments                                         Quantitative Results. We report quantitative experimental
+                                                              metrics on the nuScenes validation set, as shown in Tab. 1.
+4.1. Experiment Details                                                                Overall, our model achieves quite promising results, with
+Datasets.  We use  the  single-view  dataset OpenDV-     a significant improvement of 48.2% in FID and 35.2% in
+Youtube [58] and the multi-view datasets nuScenes [5],   FVD compared to the second-best method.  As demon-
+Waymo [44], and Argoverse2 [53]. OpenDV-Youtube is ex-      strated in the ablation study 4.3, the multi-task, multi-

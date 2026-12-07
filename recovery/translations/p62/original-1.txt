@@ -1,0 +1,48 @@
+                   CoLMDriver: LLM-based Negotiation Benefits
+                            Cooperative Autonomous Driving
+
+
+              Changxing Liu1,3*  Genjia Liu1,3*  Zijun Wang1,3   Jinchang Yang1,3   Siheng Chen1,2,3†
+
+                            1Shanghai Jiao Tong University   2Shanghai AI Laboratory
+                             3Multi-Agent Governance & Intelligence Crew (MAGIC)
+                            {cx-liu,LGJ1zed,wzjinsjtu,andreo y,sihengc}@sjtu.edu.cn2025
+
+
+                          AbstractMar
+11        Vehicle-to-vehicle (V2V) cooperative autonomous driv-           ing holds great promise for improving safety by address-
+           ing the perception and prediction uncertainties inherent
+            in single-agent systems. However, traditional cooperative
+          methods are constrained by rigid collaboration protocols
+          and limited generalization to unseen interactive scenar-
+             ios.  While LLM-based approaches offer generalized rea-[cs.CV]     soning capabilities, their challenges in spatial planning
+          and unstable inference latency hinder their direct applica-
+            tion in cooperative driving. To address these limitations,
+         we propose CoLMDriver, the first full-pipeline LLM-based
+           cooperative driving system, enabling effective language-
+          based negotiation and real-time driving control. CoLM-
+           Driver features a parallel driving pipeline with two key
+          components:   (i) an LLM-based negotiation module un-      Figure 1. Negotiation with critic feedback. CoLMDriver refines
+           der an actor-critic paradigm, which continuously refines      cooperation policy by evaluating the latest negotiation outcomes.
+           cooperation policies through feedback from previous de-
+            cisions of all vehicles; and (ii) an intention-guided way-      hicles.  Unlike single-vehicle autonomous driving [1–5],
+            point generator, which translates negotiation outcomes into     where each vehicle makes driving decisions based solely
+           executable waypoints.  Additionally, we introduce Inter-     on the observations from its own sensors, cooperative driv-
+           Drive, a CARLA-based simulation benchmark comprising     ing enables vehicles to exchange driving-related data [6, 7].
+          10 challenging interactive driving scenarios for evaluating     This collaborative information-sharing mechanism helpsarXiv:2503.08683v1
+        V2V cooperation.  Experimental results demonstrate that     autonomous vehicles surmount the inherent limitations in
+         CoLMDriver significantly outperforms existing approaches,      single-vehicle driving, such as incomplete environmental
+           achieving an 11% higher success rate across diverse highly     perception [8–11] and uncertainty in forecasting the future
+            interactive V2V driving scenarios. Code will be released on      states of surrounding traffic participants [12, 13].
+        https://github.com/cxliu0314/CoLMDriver.                                                                                Traditional cooperative driving approaches can be gener-
+                                                                                  ally categorized into optimization-based and learning-based
+           1. Introduction                                        methods.  Optimization-based cooperative driving meth-
+                                                                  ods [12, 14, 15] formulate multi-vehicle planning as con-
+            Vehicle-to-vehicle (V2V) cooperative autonomous driving                                                                              strained optimization problems to determine optimal ac-
+         (AD) aims to improve driving performance by allowing au-                                                                                    tions. However, these methods depend on precise environ-
+          tonomous vehicles to communicate with surrounding ve-                                                                    mental modeling and require task-specific optimization ob-
+                *Equal contribution                                                 jectives and constraints, making them inherently limited in
+                †Corresponding author                                        handling unknown scenarios. Learning-based methods [16–
+
+
+                                                           1

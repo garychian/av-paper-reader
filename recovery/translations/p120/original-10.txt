@@ -1,0 +1,68 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+4  RELATED WORK (EXTENDED VER. IN APPX. B)
+
+Autonomous Driving The evolution of autonomous driving systems has transitioned from modular
+architectures to end-to-end learning paradigms. Early works like UniAD (Hu et al., 2023) pioneered
+the integration of sub-tasks into a unified framework. Concurrently, other methods addressed core
+challenges in prediction and efficiency; for example, Flash (Antonello et al., 2022) focused on cre-
+ating fast models for real-time application, while DiPA (Knittel et al., 2023) tackled the complex,
+multi-modal nature of agent interactions. These works highlighted the need for a holistic evaluation
+beyond simple L2 error, inspiring our new analyses on collision rate and closed-loop performance.
+Subsequent methods like Para-Drive (Weng et al., 2024a) and BEV-Planner (Li et al., 2024) contin-
+ued to refine these integrated approaches.
+
+The advent of vision-language models (VLMs) has further transformed the field. DriveVLM (Tian
+et al., 2024) and DriveMLM (Wang et al., 2023) enabled systems to incorporate linguistic reason-
+ing for decision-making and rationale generation. Alongside performance, explainability has be-
+come a critical concern. A systematic review in (Kuznietsov et al., 2024) provides a comprehensive
+overview of techniques for building trustworthy systems, while works like Interpretable Goal-based
+Prediction and Planning (Albrecht et al., 2021) explored generating explanations by making the
+model’s goals explicit.  In contrast to these post-hoc or explicit-goal methods, our AutoDrive-R²
+introduces a novel form of intrinsic explainability, representing a significant step towards inherently
+trustworthy AI for autonomous driving.
+
+General VLMs The development of general vision-language models (VLMs) has been driven by the
+success of large language models (LLMs) in understanding textual data. CLIP (Radford et al., 2021)
+established a foundational approach by aligning image and text features through contrastive learning,
+enabling zero-shot generalization. Building on this, BLIP (Li et al., 2022) and its successor BLIP-
+2 (Li et al., 2023) refined multimodal alignment using contrastive and matching losses to improve
+contextual grounding. More recent models, such as LLaVA (Liu et al., 2023) and Qwen2.5VL (Bai
+et al., 2025), have integrated robust LLMs with vision encoders to enhance representation capa-
+bilities. The OmniGen2 (Wu et al., 2025) framework further advanced this by introducing dual
+decoding pathways for text and image generation, while DeepSeek-V3 (Liu et al., 2025) demon-
+strated efficient inference through a Mixture-of-Experts (MoE) architecture with auxiliary-loss-free
+load balancing. These advancements highlight the growing synergy between vision and language
+modalities in multimodal learning.
+
+Reinforcement Learning for Post-Training Reinforcement learning (RL) has emerged as a criti-
+cal tool for refining model capabilities post-training. Techniques like Proximal Policy Optimiza-
+tion (PPO) (Schulman et al., 2017) have been instrumental in fine-tuning models for complex
+tasks, as seen in the optimization of GPT (Achiam et al., 2024).  Direct Preference Optimiza-
+tion (DPO) (Rafailov et al., 2023) introduces a sampling-free parameterization for reward mod-
+els, streamlining the fine-tuning process.  Reward Fine-Tuning (RFT) (Yuan et al., 2023) has
+shown particular efficacy in mathematical reasoning, while Guided Reward Policy Optimization
+(GRPO) (Shao et al., 2024b) enables robust reasoning improvements without external toolkits. The
+DeepSeek-R1 (Guo et al., 2025) model exemplifies the application of GRPO, achieving state-of-
+the-art results through physics-informed reward design. These methodologies underscore the im-
+portance of RL in aligning model outputs with real-world constraints and user preferences.
+
+5  CONCLUSION
+
+In this work, we propose AutoDrive-R², a novel VLA framework designed for reasoning-guided tra-
+jectory planning in autonomous driving. AutoDrive-R² effectively balances semantic understanding
+with real-world constraints through a two-stage training framework: (1) a SFT stage adopting the
+nuScenesR²-6K dataset, which employs a four-step CoT process to cultivate structured reasoning
+and self-reflection for validation, and (2) a RL stage leveraging GRPO training to refine trajectory
+planning under physics-grounded rewards. Experiments validate the effectiveness of AutoDrive-R²,
+achieving SOTA performance on nuScenes (34.5% reduction vs. EMMA+) and Waymo (90.7%
+reduction vs. Qwen2.5-VL-7B), demonstrating strong zero-shot generalization. Future efforts will
+focus on multi-agent coordination and real-time sensor fusion integration to further improve adapt-
+ability in complicated environments.
+
+
+
+                                       10

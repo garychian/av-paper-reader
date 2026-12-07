@@ -1,0 +1,62 @@
+   Sunny                                                     Method           FVD↓  mAP↑  mIoU↑
+
+                                                         MagicDrive [12] (16f)   218.12   11.86    18.34
+                                                         MagicDrive [12] (60f)   217.94   11.49    18.27
+                                                       MagicDrive3D [11]     210.40   12.05    18.27
+🌄 Twilight
+                                                         MagicDrive-V2         94.84    18.17    20.40
+
+                                                                  Table 2. Comparison with Baselines for Controllable Video
+                                                              Generation. Videos are generated according to conditions from
+🌳 More trees, fewer buildings                                         the nuScenes validation set. Only first 16 frames are kept for eval-
+                                                                         uation, as in [7]. ↑/↓indicates that a higher/lower value is better.
+
+
+                                                                   tion [12, 27, 41], to evaluate MagicDrive-V2. We adhere
+                                                                   to the official splits, using 700 multi-view videos for train-
+Figure 5.  MagicDrive-V2 supports more diverse text control                                                             ing and 150 for validation. Our primary baseline is Mag-
+by enriching the textual description of driving datasets  (e.g.,                                                             icDrive [12], comprising three models: MagicDrive (16f)
+nuScene [4], Waymo [34]) than previous works (e.g., [12]). Please
+                                                                   for 16-frame video generation; MagicDrive (60f), which
+see the full videos on our project page.
+                                                            extends MagicDrive (16f) to 60 frames, both from Gao
+timodal Large Language Model (MLLM) [18]. By prompt-      et al. [12]; and MagicDrive3D, a 16-frame model from
+ing MLLM to focus on aspects beyond object categories,    Gao et al. [11]. Moreover, we employed the Waymo Open
+trajectories, and road structures, we ensure efficiency and     Dataset [34] to further fine-tune the model, aiming to vali-
+consistency. Specifically, first, it eliminates the need for the     date its scalability and to facilitate the generation of videos
+MLLM to describe dynamics, thus only the middle frame of     with diverse environmental styles and different numbers of
+each video is used; second, it avoids potential conflicts be-      perspectives. Further details are provided in Appendix E.
+tween multiple control signals. Figure 5 shows the diverse     Evaluation Metrics. We evaluate both realism and con-
+contextual description supports of MagicDrive-V2.                trollability in street-view generation for videos and images.
+                                                         For video generation, we follow benchmarks from [7], uti-
+4.5. Progressive Training with Mixed Video Types       lizing FVD for video quality; mAP from 3D object detec-
+To accelerate model convergence, we employ a three-stage      tion and mIoU from BEV segmentation for controllability,
+training strategy: starting with low-resolution images, tran-     using BEVFormer [21] for both tasks, which is a video-
+sitioning to high-resolution short videos, and finally using     based perception model. For image generation, we adopt
+high-resolution long videos.  This approach is based on      the metrics from Gao et al. [12], employing FID for image
+two key insights.  First, in controllable generation, mod-      quality; mAP with BEVFusion [26] and road mIoU with
+els prioritize content quality before learning controllability,   CVT [49] for controllability assessment. BEVFusion and
+also observed by Gao et al. [13]. Our progressive training   CVT are image-based models.
+enables faster controllability acquisition. Second, models    Model Setup. In accordance with Section 4.2, we adopt the
+adapt more quickly to high resolution than to long videos,    3D VAE framework from CogVideoX [43] and train diffu-
+so we emphasize short-video training early on. Details of     sion models for street-view video generation from scratch3.
+the mixing method are provided in the Appendix B.                Initially, the model comprises only spatial blocks for base
+   In the third stage, we mix videos up to 241 frames (the     and control blocks, focusing on image generation. Tempo-
+maximum frame count of the dataset) at 224×400 and a      ral blocks are incorporated in the second stage, forming the
+resolution of up to 848×1600 (the maximum resolution       full architecture of MagicDrive-V2. Further training details
+of nuScenes [4]) at 33 frames. This mixed-resolution and     can be found in Appendix F.
+mixed-length training allows the model to generalize across
+dimensions, supporting flexible generation and extrapola-     5.2. Results and Analysis
+tion beyond training configurations (e.g., up to 848×1600 at     Generation Quality. MagicDrive-V2 excels in both video
+241 frames as demonstrated in Section 6). Ablation studies     and image generation tasks. In video tasks, it significantly
+in Section 5.3 further validate this approach.                   reduces FVD compared to MagicDrive (Table 2), due to
+                                                                the DiT architecture enhancing inter-frame consistency and
+5. Experiments                                             spatial-temporal condition encoding for precise control of
+                                                                object motion and positioning.  Further illustrated in Fig-5.1. Experimental Setups
+                                                             ure 6, MagicDrive-V2 generates high-resolution videos that
+Dataset and  Baselines.   We employ  the  nuScenes
+dataset [4], a prominent dataset for street-view genera-         3For more discussion on this choice, see Section 5.3 and Appendix J.
+
+
+
+                                                     28139

@@ -1,0 +1,74 @@
+                                                                                                                                      Error Metric ↓
+                                                                  (b) Previous Paradigm (Retrieve)
+                                                                    VLM                                      Marginal
+                                                      Need images with                              1%  10%
+                                                                  {Missed Object}
+          Find                                                                                         Retrieve
+         Failures            Failure Case  Missed Object Finder           Text Prompt                                         Limited
+                                                                              Database
+                                                                                                                        Duplicated Data     L2    Col.
+Evaluate        Prepare
+                Data                                        (c) Our CorrectAD (Customize + Generate)
+
+        Update                                                                                                                                             Significant
+        Model                                       Customize                                  Generate              ...
+                                                                                                        (a) Scene Captions                             5%  39%
+   (a) The Workflow                                                                                                                                           ...         ...
+  of Model Iteration      Failure Case
+                                                                                           DriveSora
+                                      PM-Agent                           (b) BEV Layouts
+                                                                                                                     Unlimited and Diverse     L2     Col.
+                                                                  Multimodal Requirement                        Generated Data
+
+
+Figure 1: (a): The workflow of one model iteration consists of 4 steps: finding failure cases, preparing training data, model updating, followed
+by evaluation and iteration again. The key issue is how to prepare specific training data to correct the failure cases. (b): Previous paradigm
+was retrieval-based, i.e., retrieving similar data from the existing dataset and auto-labeling them, which severely limits the diversity of training
+data. (c): Our proposed agentic system, CorrectAD, is custom-generated. We first propose PM-Agent, similar to the role of Product Manager,
+to formulate data requirements by analyzing failure cases. Then, we propose a generative model DriveSora, similar to the role of Data
+Department, to generate high-fidelity training data aligned with the data requirements requested by PM-Agent. Our approach outperforms
+previous methods in L2 and collision rate (Col.) for end-to-end planning models.
+
+
+   by self-correcting failure cases.                                  dition, through fully automated iterative cycles, CorrectAD
+  • We propose PM-Agent that links failure cases and gener-     can continuously optimize performance.
+    ative model, by analyzing failure causes and formulating                                                      End-to-end Autonomous Driving. E2E models have gar-
+   multimodal requirements for data generation.                                                             nered significant attention in autonomous driving by integrat-
+  • We propose DriveSora, a controllable video generation      ing perception, prediction, decision-making, and planning
+   model that surpasses prior works by 10.6% in FVD and       into a single framework (Hu et al. 2023b; Chen et al. 2024b;
+   5.8% in NDS.                                          Cui et al. 2025). STP3 (Hu et al. 2022) employs spatiotempo-
+  • We validate CorrectAD across datasets and planners,       ral feature learning to boost perception, prediction, and plan-
+   showcasing its E2E model-agnostic nature and substantial       ning. UniAD (Hu et al. 2023b) combines multiple perception
+   performance gains.                                    and prediction tasks to improve planning. VAD(Jiang et al.
+                                                        2023) leverages vectorized scene representation to stream-
+               Related work                             line planning, eliminating the need for dense maps, while
+                                                VADv2(Chen et al. 2024b) uses probabilistic planning and
+Self-correction in Autonomous Driving.  Self-correction
+                                                              multi-view image sequences to predict control actions. In this
+involves a system detecting  its errors and refining  its
+                                                                 paper, we utilize the notable and open-sourced UniAD (Hu
+decision-making ability to meet task requirements more ef-
+                                                                        et al. 2023b) and VAD (Jiang et al. 2023), along with our
+fectively (Mitchell et al. 2018; Valmeekam, Marquez, and
+                                                               in-house E2E model to verify the effectiveness of our Correc-
+Kambhampati 2023). Vision language models (VLMs), with
+                                              tAD framework.
+strong semantic and reasoning abilities, can assist in error
+validation and correction (Pan et al. 2023; Madaan et al. 2024;      Multi-view Video Generation.  Video generation is cru-
+Pich´e et al. 2024; Zhang et al. 2025b,a,c). In autonomous driv-       cial for visual understanding. Recent advances in diffusion
+ing, VLMs have improved decision reliability by providing      models for image generation (Nichol et al. 2021; Rombach
+external feedback to adjust autonomous driving outputs (Fu       et al. 2022; Ruiz et al. 2023) have led to their use in video
+et al. 2024; Yang et al. 2023c; Cui et al. 2023; Wen et al.      generation (Harvey et al. 2022; H¨oppe 2022; Ma et al. 2024;
+2023a). However, this paradigm does not update the training      Jiang et al. 2024; Tang et al. 2025), improving realism, con-
+data within the autonomous driving model, thus not to imple-        trol, and consistency. BEVGen (Swerdlow, Xu, and Zhou
+ment targeted optimizations based on failure cases. Recently,      2023) first generates street images based on bird’s-eye-view
+AIDE (Liang et al. 2024) mitigates novel object detection     (BEV) layouts, while BEVControl (Yang et al. 2023a) cre-
+by retrieving and auto-labeling data from existing datasets.      ates foregrounds and backgrounds in two stages with a dif-
+However, it is limited to detection models, and retrieval alone      fusion model. Magicdrive (Gao et al. 2023) applies Control-
+may lack data diversity. Contemporary works (Li et al. 2025)      Net (Zhang and Agrawala 2023) to inject BEV layouts. Later
+train specialized transformers to analyze driving accident     methods (Wen et al. 2023b; Wang et al. 2023b; Zhao et al.
+causes but do not use these insights to improve E2E models.      2024) extend this for videos with cross-frame attention. Some
+In contrast, our CorrectAD identifies failure causes from E2E     works (Wang et al. 2023b; Wen et al. 2023b; Lu et al. 2025;
+reasoning results, including perception, prediction, and plan-     Xie et al. 2025; Gao et al. 2025) introduce layout-conditioned
+ning. This enables data generation tailored to these failure      video generation to diversify training data for perception mod-
+points, enhancing model diversity and effectiveness. In ad-        els. GAIA-1 (Hu et al. 2023a) and ADriver-I (Jia et al. 2023)

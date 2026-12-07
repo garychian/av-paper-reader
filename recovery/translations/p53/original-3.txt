@@ -1,0 +1,68 @@
+current-frame occupancy with a temporal cost volume con-
+structed from past images, thereby leveraging multi-view
+images across time for improved depth estimation. In the
+cooperative autonomous driving domain, CoHFF [49] ex-
+plores cooperative prediction from a multi-connected vehi-
+cle (CAV) setting by having each CAV share its perception
+information.
+                                                                   Figure 2. Comparison of object-level flow and voxel-level flow.
+2.3. Occupancy Forecasting                                                          3. UniOcc Framework
+Beyond static occupancy reconstruction, a growing line
+                                                               3.1. Unified Data Format and Features
+of work tackles temporal occupancy prediction, inferring
+how 3D grids evolve over time.  Several recent methods    Our benchmark supports a wide range of occupancy-centric
+predict future occupancy either from historical occupancy      tasks, including occupancy forecasting, single-frame occu-
+grids [2, 13, 20, 41, 56, 59, 65, 85], often conditioned on     pancy prediction, and flow estimation. Our framework de-
+ego trajectories or high-level navigation intents. By cap-      fines the following task-agnostic data formats:
+turing future scene states, these models facilitate proactive     Semantic Occupancy Label. We represent the scene as
+planning and safer driving in dynamic environments.           a 3D voxel grid G ∈{0, . . . , C}L×W ×H, where C de-
+                                                              notes the number of classes (see Table 10 in supplementary
+2.4. Occupancy Flow                                          materials), and L, W, H are the grid’s dimensions along
+                                                                the ego vehicle’s heading, lateral, and vertical axes, respec-
+Early works on flow-driven occupancy forecasting primar-
+                                                                           tively.  This grid is centered on the ego vehicle, with the
+ily focused on 2D grids, using object bounding boxes and
+                                                       +x-axis aligned to the direction of travel, +y-axis to the
+map information to predict future occupancy and flow [34,
+                                                                                  left, and +z-axis upward. For certain 2D tasks (e.g., mo-
+35, 44].  While LetOccFlow [37] extends flow to 3D,  it
+                                                                   tion planning), we collapse the height dimension via a pri-
+only considers horizontal directions and thus cannot capture
+                                                                     ority scheme (e.g., Pedestrian > Car > Road), such that
+rich object rotations. CarlaSC [68] provides per-object flow
+                                                         each vertical pillar adopts the label of its highest-priority
+by assigning each voxel the object’s velocity, but this ap-
+                                                                voxel.  This approach prevents occlusion of essential ob-
+proach similarly neglects rotational motion. In contrast, our
+                                                                        ject classes (like pedestrians) by lower-priority labels in the
+method annotates each voxel with its unique 3D displace-
+                                                   same grid column, ensuring meaningful representation for
+ment for the next time step, thereby preserving full rotation
+                                                     downstream tasks.
+and translation. We show their difference in Figure 2.
+                                             Camera Images. We store raw RGB images in a 4D tensor
+                                                           I ∈{0, . . . , 255}Kcam×Imgx×Imgy×3, where Kcam denotes2.5. Occupancy vs. Trajectory Representations
+                                                                the number of onboard cameras and each image has reso-
+Trajectory  prediction has been widely  studied  in  au-      lution Imgx × Imgy.
+tonomous driving and robotics [4–6, 12, 16, 21, 26, 27,    Camera Field-of-View (FOV) Mask. A binary 3D tensor
+38, 39, 46, 47, 58, 62, 66, 69, 77, 78, 84, 86], which aims   U ∈{0, 1}L×W ×H indicates which voxels lie within each
+to predict the future trajectory of dynamic agents (e.g.,     camera’s observable frustum (U = 1 for visible voxels and
+vehicles, pedestrians, cyclists).  However, the trajectory-   U = 0 otherwise). This mask is crucial for camera-based
+based methods rely on precise location and are difficult     occupancy methods that require explicit delineation of oc-
+to represent obstacles with arbitrary shapes or geometries     cluded regions or unobserved space.
+[22, 23, 25, 40, 50]. In contrast, occupancy representations    Camera Intrinsics and Extrinsics. We represent camera
+model the probabilistic spatial extent of agents over time,      intrinsics as Int ∈RKcam×3, while extrinsic transforma-
+naturally capturing multi-modality, uncertainty, and agent-      tions (from each camera to the ego frame) are given by
+environment interactions [58]. This motivates the need for a     Ext ∈SE(3)Kcam, where SE(3) denotes the group of 3D
+unified benchmark that evaluates forecasting in this richer,    homogeneous transformation. These parameters unify the
+more expressive representation space.                           projection from 3D ego coordinates onto 2D image planes.
+  Most prior approaches adopt a forward flow convention     Ego-to-World Transformation. A homogeneous transfor-
+(a vector pointing from the current voxel to its next loca-     mation matrix T ew ∈SE(3) denotes the pose of the ego
+tion). Liu et al. [35] introduce an alternative reverse flow      vehicle in a global world frame, enabling precise alignment
+that points backward in time to simplify multi-future train-     of data from multiple sensors and coordinate systems.
+ing. To accommodate both conventions, we provide both    Forward Occupancy Flow. We define a 4D tensor F ∈
+forward and reverse flows in our unified dataset, enabling   RL×W ×H×3 that records per-voxel forward-motion vec-
+versatile modeling of complex, fully 3D motion dynamics.       tors. Unlike prior methods [68] that assign a single velocity
+
+
+                                                 3

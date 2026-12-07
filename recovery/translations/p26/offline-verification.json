@@ -1,0 +1,9 @@
+{
+  "pages": 12,
+  "images": 24,
+  "expected_assets": 24,
+  "font": "embedded TrueType UMing",
+  "all_pages_rendered": true,
+  "visual_review": "All 12 rendered pages visually reviewed in contact sheets; no clipping, overlap or missing assets.",
+  "imported": true
+}

@@ -1,0 +1,63 @@
+5. Conclusion                                                       puter Vision and Pattern Recognition, pages 17222–17231,
+                                                                     2022. 1, 2
+Summary.  In this paper, we introduce SceneCrafter, a        [7] Long Chen, Lukas Platinsky,  Stefanie Speichert,  Bła˙zej
+unified simulator designed for training and testing vision-             Osi´nski, Oliver Scheel, Yawei Ye, Hugo Grimmett, Luca
+based end-to-end autonomous driving models. By lever-          Del Pero, and Peter Ondruska.  What data do we need
+aging 3DGS, SceneCrafter  efficiently generates  spatial-            for training an av motion planner?   In 2021 IEEE Inter-
+temporally consistent images, which is crucial for both data           national Conference on Robotics and Automation (ICRA),
+generation and closed-loop evaluation. To enhance realism,          pages 1066–1072. IEEE, 2021. 1, 2
+SceneCrafter integrates an adaptive kinematic model and        [8] Yurui Chen, Junge Zhang, Ziyang Xie, Wenye Li, Feihu
+high-fidelity foreground rendering. Additionally, it creates          Zhang, Jiachen Lu, and Li Zhang. S-nerf++: Autonomous
+                                                                            driving simulation via neural reconstruction and generation.an interactive and responsive environment using heuristic
+                                                                      arXiv preprint arXiv:2402.02112, 2024. 3
+vehicle placement and actor models, enabling real-world-
+                                                                            [9] Kashyap Chitta, Aditya Prakash, and Andreas Geiger. Neat:
+level interactions.  Experimental results demonstrate the
+                                                                     Neural attention fields for end-to-end autonomous driving.
+high fidelity of our framework and highlight its potential to                                                                           In Proceedings of the IEEE/CVF International Conference
+improve the generalization capability of autonomous driv-         on Computer Vision, pages 15793–15803, 2021. 1, 2
+ing models in real-world scenarios.                                [10] Kashyap Chitta, Aditya Prakash, Bernhard Jaeger, Zehao Yu,
+Limitation and future work.   Current types of  traf-           Katrin Renz, and Andreas Geiger.  Transfuser:  Imitation
+fic  participants  are  limited.   Future work  will focus           with transformer-based sensor fusion for autonomous driv-
+on increasing the agent  diversity, such as  cyclist and            ing. IEEE Transactions on Pattern Analysis and Machine
+pedestrian, to further enrich  traffic scenarios and make            Intelligence, 45(11):12878–12895, 2022. 1, 2
+the interaction more challenging.   Besides, We aim to      [11] Nathaniel Chodosh, Deva Ramanan, and Simon Lucey. Re-
+enhance this by incorporating lightweight local diffusion           evaluating lidar scene flow for autonomous driving, 2023. 4
+models to address unseen scenarios, thereby expanding the      [12] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Anto-
+rendering range and improving overall rendering quality.           nio Lopez, and Vladlen Koltun. Carla: An open urban driv-
+                                                                         ing simulator. In Conference on robot learning, pages 1–16.
+                                                    PMLR, 2017. 2, 3, 4, 6
+References                                                      [13] Xiaobiao Du, Haiyang Sun, Shuyun Wang, Zhuojie Wu,
+                                                           Hongwei Sheng, Jiaying Ying, Ming Lu, Tianqing Zhu,
+ [1] Mohammadhossein  Bahari,  Saeed  Saadatnejad, Ahmad                                                       Kun Zhan, and Xin Yu.   3drealcar: An in-the-wild rgb-
+     Rahimi,  Mohammad  Shaverdikondori,  Amir  Hossein                                                              d  car  dataset with 360-degree views.    arXiv  preprint
+     Shahidzadeh,   Seyed-Mohsen   Moosavi-Dezfooli,   and                                                                      arXiv:2406.04875, 2024. 4, 7, 2
+     Alexandre Alahi.    Vehicle  trajectory prediction works,
+                                                                     [14] Martin A. Fischler and Robert C. Bolles. Random sample
+     but not everywhere.   In Proceedings of the IEEE/CVF
+                                                                        consensus: a paradigm for model fitting with applications to
+     Conference on Computer Vision and Pattern Recognition,                                                                image analysis and automated cartography. Commun. ACM,
+     pages 17123–17133, 2022. 3
+                                                                      24(6):381–395, 1981. 4
+ [2] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,                                                                     [15] Harsh Goel, Sai Shankar Narasimhan, Oguzhan Akcin, and
+     Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-                                                                Sandeep Chinchali.  Syndiff-ad: Improving semantic seg-
+     ancarlo Baldan, and Oscar Beijbom.  nuscenes: A multi-                                                                      mentation and end-to-end autonomous driving with synthetic
+    modal dataset for autonomous driving.  In Proceedings of                                                                           data from latent diffusion models, 2024. 3
+     the IEEE/CVF conference on computer vision and pattern                                                                     [16] David Gonz´alez, Joshu´e P´erez, Vicente Milan´es, and Fawzi
+      recognition, pages 11621–11631, 2020. 3, 6                                                                         Nashashibi. A review of motion planning techniques for au-
+ [3] Holger Caesar, Juraj Kabzan, Kok Seang Tan, Whye Kit          tomated vehicles. IEEE Transactions on intelligent trans-
+     Fong, Eric Wolff, Alex Lang, Luke Fletcher, Oscar Beijbom,           portation systems, 17(4):1135–1145, 2015. 1, 2
+     and Sammy Omari. nuplan: A closed-loop ml-based plan-                                                                     [17] Niklas Hanselmann, Katrin Renz, Kashyap Chitta, Apra-
+     ning benchmark for autonomous vehicles.  arXiv preprint                                                                      tim Bhattacharyya, and Andreas Geiger. King: Generating
+     arXiv:2106.11810, 2021. 3                                                                                     safety-critical driving scenarios for robust imitation via kine-
+ [4] Wei-Jer Chang, Francesco Pittaluga, Masayoshi Tomizuka,           matics gradients. In European Conference on Computer Vi-
+    Wei  Zhan,  and Manmohan  Chandraker.     Safe-sim:            sion, pages 335–352. Springer, 2022. 2, 3
+      Safety-critical closed-loop traffic simulation with diffusion-      [18] Anthony Hu, Zak Murez, Nikhil Mohan, Sof´ıa Dudas, Jef-
+      controllable adversaries. In European Conference on Com-            frey Hawke, Vijay Badrinarayanan, Roberto Cipolla, and
+     puter Vision, pages 242–258. Springer, 2025. 2, 3                   Alex Kendall.  Fiery: Future instance prediction in bird’s-
+ [5] Raphael Chekroun, Marin Toromanoff, Sascha Hornauer,          eye view from surround monocular cameras. In Proceedings
+     and Fabien Moutarde.   Gri:  General reinforced imita-            of the IEEE/CVF International Conference on Computer Vi-
+      tion and its application to vision-based autonomous driving.            sion, pages 15273–15282, 2021. 2
+     Robotics, 12(5):127, 2023. 1, 2                                  [19] Shengchao Hu, Li Chen, Penghao Wu, Hongyang Li, Junchi
+ [6] Dian Chen and Philipp Kr¨ahenb¨uhl. Learning from all vehi-          Yan, and Dacheng Tao. St-p3: End-to-end vision-based au-
+      cles. In Proceedings of the IEEE/CVF Conference on Com-          tonomous driving via spatial-temporal feature learning.  In

@@ -1,0 +1,54 @@
+                𝑋       LLM   𝜙     Feasible    𝒀𝒃𝒂𝒄     Current State                                                              Safety-critical Scenario
+                               Behavior          Trajectory  𝑋= (𝑊, 𝑆ଵ:௧௘௚௢, 𝑆ଵ:௧௕௔௖)                                                  𝐶𝑌௘௚௢, 𝒀𝒃𝒂𝒄= 1                                 Analyzer         Generation
+
+
+                                                          For Novel Behavior:             Prompt               Few-shot examples                                  Offline
+
+   # Role
+                               …   # Task Description                                            Code      Simulation    Code
+   # Structure of Input Variable                Input       Analysis and      Generator    feedback     Modifier
+   # Analysis Requirements                   variable     output results
+    ## Behavior Library   Automatically
+       <-- {Behavior_library} -->  update                                      Memory bank (𝜙௝, 𝑓థೕ)
+    ## Required Analysis Steps                                         Output                                                          For Existing Behavior:    Online      Step 1: Current State Assessment.                                                    Online
+      Step 2: Map Feature Recognition.                                                                        Behavior 𝜙& Current State 𝑋      Step 3: Ego Intent Recognition.                 - behavior_type: "[Library Item]",
+      Step 4: Dangerous Behavior Identification.   - risk_level: ["Low", "Medium",                                                                              Pre-defined Code Blocks 𝑓థ      Step 5: Acceleration Assignment.
+                                                    "High", "Critical"]
+   ## Rules for Reference
+   # Output Requirements                        - acceleration: "-5.00-5.00",             Safety-critical Trajectory 𝒀𝒃𝒂𝒄
+
+
+Fig. 2.  Overview of the proposed LLM-driven framework for safety-critical scenario generation. Given the current state X = (W, Sego1:t , Sbac1:t ), an
+LLM-based Behavior Analyzer uses structured prompts and few-shot examples to infer dangerous behavior types, risk levels, and acceleration profiles. These
+are used to generate feasible trajectories and incur safety-critical scenarios where C(Y ego, Y bac) = 1. Offline, code blocks for behavior types are generated
+and refined through simulation; online, these memories are matched with real-time behaviors and retrieved to augment the generation of similar scenarios.
+
+
+B. Overall Framework                                      Eq. 9 can be extended to an iterative manner to dynamically
+                                                                      interact with the ego vehicle, which can build a closed-loop  Based on above formulation, we elaborate our safety-critical
+                                                                     testing environment [13]. We will detail the implementationscenario generation method that exploits the generative power
+                                                               of each component in the following.of LLMs and an explicit memorization and retrieval process.
+Directly prompting LLMs to generate raw trajectories can be
+challenging, as LLMs are trained in textual corpus and less                                                          C. LLM-based Analyzer for Safety-critical Behavioral Intent
+effective at dealing with numeric data. In our approach, we
+further decompose the generation of bYbac into two stages:      To automatically  identify dangerous behaviors of back-
+  1) Behavioral-Intent Inference: We use an LLM-based be-   ground vehicles that may threaten the ego vehicle under test
+havior analyzer agent gθ to analyze the observed history into   in the scenarios, we design an LLM-based behavior ana-
+a discrete intent label for the background vehicles:               lyzer. This module leverages LLMs with carefully engineered
+                                                       prompt and reasoning process to output the most safety-critical
+             ϕ = gθ X),  ϕ ∈Ψ,                 (7)                                                               behavioral intent in the given scenario.
+where Ψ is the library of dangerous behavioral-intent types.     As shown in Fig. 2, the prompt is structured into six blocks:
+  2) Safety-critical Trajectory Generation:  Conditioned on   Role, Task  Description, Structure  of  Input  Variables,
+the intent ϕ and current states X, we then generate the safety-   Analysis Requirements, Rules for Reference and Output
+critical future trajectories:                                 Requirements. Role and Task Description assign the LLM
+                                                                 the role of a safety behavior analyzer and instruct the model
+                    bYbac = fω ϕ, X  ,                   (8)   to predict behavioral intent in the system prompt.
+                                                            Structure of Input Variables clarifies the input format,where fω denotes trajectory generator conditioned on ϕ, which
+                                                               including state features of both ego and surrounding vehiclesis chosen to maximize the collision likelihood with the ego
+                                                       and road layout. Recent studies suggest that the spatial reason-vehicle.
+                                                              ing and recognition capabilities of LLMs are limited [24]. To  Overall, our online objective can be written as:
+                                                             help them handle arbitrary map geometries in a unified frame,
+     max P C = 1  X, Y ego, fω gθ(X), X    .     (9)  we transform all positions into the ego-centered frame. The
+           θ, ω                                                  transform of the coordinate denoted as:
+  In this way, normal histories are transformed into safety-
+critical scenarios through intent-guided trajectory synthesis.                              ˜s = R −θegot=0  s −segot=0  ,             (10)

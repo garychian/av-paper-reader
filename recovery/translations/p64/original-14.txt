@@ -1,0 +1,161 @@
+A: Based on the images, the 
+important objects for driving 
+decision-making are:
+•
+Vehicles, visible in the 
+lane ahead, parked or 
+moving slowly on the left 
+side of the road, and
+visible behind.
+•
+Traffic signals, visible in 
+the distance.
+•
+Road conditions, which is
+wet and indicating the 
+need for cautious driving.
+Brief Summary: 
+The predicted answer 
+provides a detailed list of 
+important objects in the 
+current scene, aligning well 
+with the driving context and 
+demonstrating good 
+situational awareness. 
+However, there is a lack of 
+motion precision and failure 
+to mention all objects 
+mentioned in the answer.
+Q: What are the important objects in the 
+current scene? Those objects will be 
+considered for the future reasoning and 
+driving decision making.
+Ground Truth: In this scene, there is a 
+black SUV to the front, a black SUV to the 
+back, a black sedan to the front, a 
+pedestrian riding a bike to the front, and a 
+red light to the front of the ego vehicle . . .
+LLaVA-NeXT
+GPT4-o
+Qwen2-VL
+DriveLM-Agent
+A: In the current scene, the 
+important objects are:
+•
+Vehicles, there are 
+multiple on the road, 
+which are moving and 
+need to be tracked for 
+safe navigation.
+•
+Traffic lights, which will 
+dictate when it is safe to 
+proceed or stop.
+•
+Pedestrians, who may 
+cross the road and need 
+to be accounted for.
+A: In the current scene, the 
+important objects include:
+•
+The car in the foreground, 
+which is the vehicle the 
+autonomous driving 
+assistant is controlling.
+•
+The traffic lights, which 
+are relevant for traffic 
+rules and signals.
+•
+The pedestrians, which 
+are important for 
+ensuring safety.
+•
+The other vehicles.
+A: There is a black car to the 
+back of the ego vehicle, a 
+black sedan to the front of 
+the ego vehicle, a black 
+sedan to the front of the ego 
+vehicle, and a white sedan to 
+the front of the ego vehicle.
+1. Action Alignment:15
+2. Motion Precision: 0
+3. Driving Context 
+Appropriateness: 10
+4. Situational Aware: 10
+5. Concise & Clarity: 15
+6. Grammar: 10
+Total Score: 60/100
+1. Action Alignment:15
+2. Motion Precision: 0
+3. Driving Context 
+Appropriateness: 10
+4. Situational Aware: 10
+5. Concise & Clarity: 15
+6. Grammar: 10
+Total Score: 60/100
+Brief Summary: 
+The predicted answer 
+provides a detailed list of 
+important objects in the 
+scene, aligning well with the 
+driving context and 
+demonstrating good 
+situational awareness. 
+However, there is a lack of 
+specific motion predictions 
+and inaccuracies in 
+identifying all the objects.
+1. Action Alignment:15
+2. Motion Precision: 0
+3. Driving Context 
+Appropriateness: 10
+4. Situational Aware: 10
+5. Concise & Clarity: 15
+6. Grammar: 8
+Total Score: 58/100
+1. Action Alignment:10
+2. Motion Precision: 0
+3. Driving Context 
+Appropriateness: 5
+4. Situational Aware: 5
+5. Concise & Clarity: 10
+6. Grammar: 10
+Total Score: 40/100
+Brief Summary: 
+The predicted answer 
+provides a detailed list of 
+important objects in the 
+scene, aligning well with the 
+driving context and 
+demonstrating situational 
+awareness. However, the 
+predicted motion is missing.
+Brief Summary: 
+The predicted answer 
+accurately identified some of 
+the important objects in the 
+scene but missed crucial 
+details such as the presence 
+of a pedestrian riding a bike 
+and a red light. The motion 
+precision was completely off, 
+as it did not mention any 
+motion-related information.
+Figure 17. Examples of different VLM responses under the water splash condition. We observe that, under severe visual corruptions,
+VLMs respond with ambiguous and general answers based on their learned knowledge, without referring to the visual information. Most
+responses include traffic signals and pedestrians, even though they are not visible in the provided images.
+tions using GPT APIs, traditional language metrics, such as
+BLEU [54] and ROUGE-L [40] remain widely employed
+in existing benchmarks [29, 59]. To better understand their
+applicability, we evaluate the validity of these metrics in
+the context of language-based driving decision tasks. In
+Fig. 11, we present the prediction task performance un-
+der clean image inputs, evaluated across different metrics.
+As anticipated, the language metrics demonstrate high in-
+ternal consistency: models with high BLEU scores also
+tend to achieve high ROUGE-L scores, as both metrics
+emphasize pattern-matching between predicted responses
+and ground-truth answers. Furthermore, we visualize how
+14

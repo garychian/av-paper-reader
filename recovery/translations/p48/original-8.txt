@@ -1,0 +1,239 @@
+Table 5. Motion planning performance. The metrics are following the setting in UniAD [25] and ST-P3 [23].
+Models
+ST-P3
+UniAD
+L2(m)↓
+Collision(%)↓
+L2(m)↓
+Collision(%)↓
+1s
+2s
+3s
+Avg.
+1s
+2s
+3s
+Avg.
+1s
+2s
+3s
+Avg.
+1s
+2s
+3s
+Avg.
+ST-P3
+1.28
+2.03
+2.81
+2.04
+0.14
+0.72
+1.28
+0.71
+-
+-
+-
+-
+-
+-
+-
+-
+UniAD
+-
+-
+-
+-
+-
+-
+-
+-
+0.47
+1.80
+3.73
+3.00
+0.13
+0.53
+1.50
+0.72
+TKU
+0.30
+0.67
+1.15
+0.70
+0.13
+0.25
+0.82
+0.40
+0.43
+1.28
+2.41
+1.37
+0.13
+0.51
+2.53
+1.06
+GER
+0.28
+0.61
+1.04
+0.65
+0.06
+0.26
+0.69
+0.34
+0.41
+1.16
+2.16
+1.24
+0.13
+0.52
+2.07
+0.91
+TGG
+0.34
+0.78
+1.31
+0.81
+0.00
+0.38
+0.95
+0.44
+0.50
+1.50
+2.66
+1.55
+0.00
+0.88
+2.40
+1.10
+TAC
+0.35
+0.83
+1.43
+0.87
+0.00
+0.28
+1.09
+0.46
+0.53
+1.62
+2.94
+1.70
+0.00
+0.76
+3.40
+1.39
+EDP
+0.28
+0.71
+1.25
+0.75
+0.13
+0.25
+0.77
+0.38
+0.41
+1.42
+2.66
+1.50
+0.13
+0.50
+2.51
+1.05
+All
+0.27
+0.60
+1.04
+0.64
+0.13
+0.25
+0.61
+0.33
+0.39
+1.15
+2.15
+1.23
+0.13
+0.51
+1.65
+0.76
+data, indicating that selecting an appropriate ratio could
+yield improved performance.
+4.2.3. Contribution of Key Domains for Motion Planning
+In VLADBench, tasks for comprehension dominate the
+evaluation.
+After assessing the 5 key domains for AD
+understanding tasks, we finally evaluate the contributions
+of 5 key domains for trajectory prediction. Note that the
+goal is not to pursue the state-of-the-art results. For train-
+ing, we construct about 4K dataset from nuScenes [6],
+which includes scene analysis and trajectory points, and
+then train the model by incorporating individual domain-
+specific data. The quantitative motion planning results are
+shown in Tab. 5. It can be observed that the GER is the
+most important domain for trajectory prediction, followed
+by EDP domain. The results from TKU domain are com-
+parable to those from EDP domain, suggesting that the un-
+derstanding of traffic knowledge plays a crucial role, which
+is a capability that traditional models are unable to achieve.
+Although the experimental results from TGG and TAC do-
+mains perform poorly in terms of L2 distance, they signif-
+icantly reduce the collision rate in the short term. More
+details about the trajectory dataset and results from open-
+source and domain-specific models are presented in the sup-
+plement materials.
+4.3. Further Analysis
+Bottlenecks in Traffic Graph Generation. In TGG do-
+main, analyzing the relations between elements presents
+significant challenges. As discussed above in Sec. 3.3, we
+further incorporate additional descriptive guidance about
+the traffic elements as tips within the instructions. Exper-
+iments after and before adding these tips showcase a 10%
+improvement in the light-lane relation task and a 20% im-
+provement in the lane change relation task, suggesting that
+embedding traffic-related knowledge can directly enhance
+knowledge graph construction. Nevertheless the accuracy
+remains at approximately 60%, indicating that spatial rea-
+soning ability is still limited. The detailed experimental re-
+sults are listed in the supplementary material.
+The larger, the better? OV-7B [34] and LV-7B [81] per-
+form as the top models at the small scale. However, when
+the language model is scaled up to 72B, the vision encoder,
+SigLIP [79], remains unchanged, and the observed superi-
+ority no longer holds. Specifically, OV-72B [34] shows only
+marginal improvement, and LV-72B even [81] experiences
+a performance decline. In contrast, IVL2-76B[81], with a
+significantly larger vision encoder (scaled from 300M to 6B
+parameters), achieved first place across two aspects. QW2-
+72B[69] and QW2.5-72B[4], featuring a larger vision en-
+coder than OV[34] and LV[81] and employing a dynamic
+resolution mechanism to avoid visual information loss, ap-
+proaches the performance of closed-source models, achiev-
+ing a well-balanced performance across cognitive and rea-
+soning tasks. These findings suggest that a large or spe-
+cialized vision encoder may be more critical than merely
+scaling up the language model for AD.
+5. Conclusion and Limitation
+Conclusion. In this paper, we present a fine-grained bench-
+mark for evaluating large vision-language models on au-
+tonomous driving. The proposed VLADBench covers 5
+key domains, 11 aspects and 29 tasks, addressing criti-
+cal gaps in current datasets, including coarse-grained cat-
+egories, and a lack of dynamic element analysis and diver-
+sity. Extensive experiments on general and domain-specific
+models uncover the significant performance gaps across a
+wide range of tasks. Our in-depth experiments further re-
+veals the interactions among the five key domains, and the
+individual contribution for motion planning performance.
+Limitations.
+There are still several limitations: 1) The
+current benchmark focuses on evaluating the understanding
+and reasoning capabilities from the perspective view.
+Future research will incorporate multi-view inputs to
+further assess the 3D spatial perception capabilities of
+these models. 2) The training of domain-specific models
+in this paper is straightforward. Exploring the scalability
+of domain-specific models and optimizing data sampling
+strategies are the crucial directions for future researches.
+8

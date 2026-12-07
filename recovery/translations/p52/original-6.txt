@@ -1,0 +1,127 @@
+mulation preserves DoF-speciﬁc parameters (e.g., varying
+𝑁𝑥, 𝑁𝑦, 𝑁𝜑) while maintaining physical consistency with
+individual uncertainty metrics.
+Coarse Pose Regression and 3D Joint Distribution. The
+3DoF distributions are concatenated and fed to an MLP to
+regress coarse pose estimates (𝑥𝑐, 𝑦𝑐, 𝜑𝑐). Simultaneously,
+we construct a joint probability space via Cartesian product:
+Puncert(𝑖, 𝑗, 𝑘) = p(𝑖)
+𝑥·p( 𝑗)
+𝑦
+·p(𝑘)
+𝜑,
+Puncert ∈R𝑁𝑥×𝑁𝑦×𝑁𝜑.
+(11)
+Localization Uncertainty-Guided Pose Registration. As
+shown in Fig. 4, based on the coarse pose (𝑥𝑐, 𝑦𝑐,𝜑𝑐)
+and joint prior Puncert, we deﬁne a 3D solution space Ω
+centered around the coarse pose, with ranges [𝑥𝑐± Δ𝑥],
+[𝑦𝑐± Δ𝑦], and [𝜑𝑐± Δ𝜑]. This space is discretized into
+(𝐻𝑠,𝑊𝑠, 𝐷𝑠) candidates, indexed by (𝑖, 𝑗, 𝑘), with resolu-
+tions (𝛿𝑥,𝛿𝑦,𝛿𝜑) = ( 2Δ𝑥
+𝐻𝑠, 2Δ𝑦
+𝑊𝑠, 2Δ𝜑
+𝐷𝑠). Consequently, visual
+features F′BEV
+𝑣
+undergo 3DoF geometric transformations in
+solution space Ω:
+F𝑇
+𝑣(ℎ,𝑤,𝑐,𝑖, 𝑗, 𝑘) = T𝜃𝑖, 𝑗,𝑘(FBEV
+𝑣
+(ℎ,𝑤,𝑐)),
+𝜃𝑖, 𝑗,𝑘= (𝑥𝑐−Δ𝑥+𝑖𝛿𝑥, 𝑦𝑐−Δ𝑦+ 𝑗𝛿𝑦, 𝜑𝑐−Δ𝜑+ 𝑘𝛿𝜑),
+(12)
+where T𝜃(·) denotes the 3DoF transform operator. Map fea-
+tures F′BEV
+𝑚
+are aligned and broadcast to match dimensions
+as F𝐵
+𝑚. The feature diﬀerence tensor Dcost is computed as
+the L2 norm between the transformed visual features F𝑇
+𝑣and
+the aligned map features F𝐵
+𝑚.
+Subsequently, the joint probability Puncert is fused with
+the feature diﬀerence tensor Dcost via gating, serving as a
+prior for the pose registration:
+Dfused = Dcost +𝜆·repeat(unsqueeze(Puncert)).
+(13)
+where 𝜆is a learnable parameter. After convolutional pro-
+cessing of Dfused, the cost tensor in cost space tensor C ∈
+R𝐻𝑠×𝑊𝑠×𝐷𝑠is obtained, and the reﬁned pose (𝑥𝑓, 𝑦𝑓,𝜑𝑓) is
+obtained via softmax-weighted fusion:
+(𝑥𝑓, 𝑦𝑓, 𝜑𝑓) =
+
+𝑖, 𝑗,𝑘
+𝜎(C+ 𝛾Puncert)𝑖, 𝑗,𝑘· (𝑥𝑐−Δ𝑥+𝑖𝛿𝑥,
+𝑦𝑐−Δ𝑦+ 𝑗𝛿𝑦, 𝜑𝑐−Δ𝜑+ 𝑘𝛿𝜑),
+(14)
+where 𝛾controls prior strength and 𝜎(·) denotes 3D soft-
+max. The parameter 𝛾dynamically modulates the balance
+of weights between the probabilistic coarse pose prior and
+data-driven signals during pose reﬁnement, enabling the
+model to adaptively adjust its reliance on prior knowledge
+according to the uncertainty inherent in the input scene.
+4. Experiment
+4.1. Experimental Setup
+Datasets.
+We evaluate our method on three datasets:
+nuScenes [5], a widely used autonomous driving dataset
+containing 1,000 scenarios with over 28,000 frames for train-
+ing and 6,000 frames for validation; KITTI [11], which
+includes 39.2 km of visual odometry sequences; and our
+self-collected SRoad dataset, which contains over 500,000
+frames and features more complex road structures: over
+60% of the scenarios present speciﬁc challenges, such as
+intersections, merging/diverging zones, congested areas, or
+areas under viaducts (details in Appendix).
+Tasks, Metrics and Comparison Methods. We compre-
+hensively compared previous studies across various datasets
+and map sources. The localization tasks are divided into
+two categories: (a) Fine-grained Localization:
+We con-
+ducted experiments using the nuScenes and SRoad datasets,
+utilizing their respective HD maps, and employed an ICP
+method as the rule-based baseline (details in Appendix).
+Our method was compared with BEV-Locator and Ori-
+enterNet, using MAE and RMSE to evaluate localization
+performance. (b) Large-scale Relocalization:
+We used
+nuScenes, KITTI, and SRoad datasets with OSM map input.
+Following Shi et al. [41], we computed recall rates for Lat-
+eral, Longitudinal, and Orientation at ﬁxed thresholds. On
+nuScenes, we evaluated recall for position and orientation
+to align with metrics of previous methods.
+Implementation Details.
+Aligned with previous work, in
+ﬁne-grained localization, small random transformations (ro-
+tation 𝜃∈[−2◦,2◦], translation 𝑡∈[−2m,2m]) are applied
+to HD maps to simulate GPS noise, followed by extracting a
+120m × 120m search region centered on the ego vehicle. For
+relocalization, larger perturbations (rotation 𝜃∈[−30◦,30◦],
+translation 𝑡∈[−30m,30m]) are introduced to address sig-
+niﬁcant pose deviations, processing a 128m × 128m search
+area on the navigation map (details in Appendix).
+4.2. Results
+Fine-grained Localization.
+Table 1 presents the exper-
+imental results of centimeter-level localization tasks using
+diﬀerent datasets and their corresponding HD maps. The
+MAE and RMSE metrics demonstrate the superiority of our
+approach.
+Notably, on the nuScenes dataset, we signiﬁ-
+cantly reduced horizontal and vertical MAE compared to
+BEV-Locator, with an 85.3% decrease in Orientation MAE
+(0.075 v.s.
+0.510).
+Compared to the monocular version
+of OrienterNet, our errors were comprehensively reduced,
+particularly the diﬀerence in RMSE, reﬂecting the stability
+of our localization method. Our method shows signiﬁcant
+advantages over traditional ICP-based industrial standard
+methods for the challenging SRoad dataset.
+Large-scale Relocalization.
+As shown in Table 2 and
+6
+24894

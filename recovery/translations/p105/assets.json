@@ -1,0 +1,171 @@
+{
+  "source": "data/local-documents/p105/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 3,
+      "rect": [
+        128,
+        500,
+        485,
+        618
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        107,
+        303,
+        505,
+        470
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 9,
+      "rect": [
+        306,
+        571,
+        505,
+        678
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 7,
+      "rect": [
+        108,
+        410,
+        505,
+        503
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 8,
+      "rect": [
+        108,
+        124,
+        505,
+        201
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 8,
+      "rect": [
+        108,
+        561,
+        505,
+        732
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 9,
+      "rect": [
+        324,
+        459,
+        488,
+        508
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 5,
+      "rect": [
+        229,
+        254,
+        505,
+        286
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 5,
+      "rect": [
+        223,
+        482,
+        505,
+        514
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 5,
+      "rect": [
+        207,
+        664,
+        505,
+        697
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 6,
+      "rect": [
+        193,
+        132,
+        505,
+        165
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 6,
+      "rect": [
+        223,
+        355,
+        505,
+        376
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 6,
+      "rect": [
+        251,
+        448,
+        505,
+        465
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 6,
+      "rect": [
+        251,
+        557,
+        505,
+        576
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 9,
+      "rect": [
+        212,
+        240,
+        505,
+        261
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-10; references11-13; appendix14-16 excluded.",
+    "Main figure/table captions excluded from crops.",
+    "Table1 UniV2X L2 entries2.60,3.44,4.36 have mean3.4667, not printed3.00. Preserve source values with translator note.",
+    "Table1 transmission cost1.51x10^5 bytes versus V2X-VLM1.24x10^7 yields98.78% reduction; over80% in abstract is conservative.",
+    "Text claims best short horizon and competitive average, not best all horizons: ours mean1.47m versus V2X-VLM1.21m.",
+    "Table1 mean collision ours.04% versus V2X-VLM.03%, so do not call uniquely safest.",
+    "Comfort formula source uses acceleration/jerk notation on v that is inconsistent with prose; preserve original formula and explain local definition, not recompute derivative order.",
+    "Table4 only Qwen3B augmented1.5851 exceeds its7B base1.3699, despite generic claim smaller model can approach larger. Qwen32B1.2671 does beat72B base1.3241."
+  ]
+}

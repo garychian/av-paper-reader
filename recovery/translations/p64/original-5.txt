@@ -1,0 +1,186 @@
+Table 1. Comparisons among evaluation benchmarks for driving. “Per.”, “Pre.”, “Beh.”, “Pla.”, “Rob.” refer to the Perception,
+Prediction, Behavior, Planning, and Robustness tasks, respectively. GPTctx represents GPT scores augmented with context information.
+Benchmark
+# Frames
+# QA Pairs
+Logic
+Evaluation Metrics
+Per.
+Pre.
+Beh.
+Pla.
+Rob.
+(Test)
+(Test)
+BDD-X [29]
+✓
+✗
+✗
+✗
+✗
+-
+-
+None
+Language
+BDD-OIA [72]
+✓
+✗
+✓
+✗
+✗
+-
+-
+None
+F1 Score
+nuScenes-QA [55]
+✓
+✗
+✗
+✗
+✗
+36, 114
+83, 337
+None
+Acc
+Talk2Car [16]
+✓
+✗
+✗
+✓
+✗
+∼1.8k
+2, 447
+None
+Acc
+nuPrompt [70]
+✓
+✗
+✗
+✗
+✗
+∼36k
+∼6k
+None
+AMOTA
+DRAMA [49]
+✓
+✗
+✗
+✓
+✗
+-
+∼14k
+Chain
+Language
+Rank2Tel [57]
+✓
+✗
+✗
+✓
+✗
+-
+-
+Chain
+Acc, Language
+DirveMLLM [23]
+✓
+✗
+✗
+✗
+✗
+880
+-
+None
+Acc
+DriveVLM [62]
+✓
+✗
+✓
+✓
+✗
+-
+-
+None
+GPTctx
+DriveLM [59]
+✓
+✓
+✓
+✓
+✗
+4, 794
+15, 480
+Graph
+Language, GPT
+DriveBench
+✓
+✓
+✓
+✓
+✓
+19, 200
+20, 498
+Graph
+Acc, Language, GPT, GPTctx
+Figure 6. The word cloud collected from the QA pairs in the
+proposed benchmark, highlighting the main focus on different au-
+tonomous driving tasks in DriveBench. The larger the font size,
+the higher the frequency of occurrence.
+siderable difficulty in accurately interpreting cues that rely
+on temporal information or subtle visual indicators, leading
+to a disproportionate number of negative outcomes in eval-
+uations. To prevent such samples from skewing our find-
+ings, we eliminate instances highly dependent on temporal
+context or present significant interpretive challenges for cur-
+rent VLMs. Our data selection strategy prioritizes instances
+that GPT-4o [2] can correctly interpret, thereby indicating
+the availability of sufficient visual cues for single-frame-
+based predictions. We also analyze other failure cases of
+GPT-4o [2], as shown in Fig. 7. In these examples, hu-
+mans can answer with correct answers while GPT-4o [2]
+heavily relies on the object relation position to the frames
+for decision-making. Thus, we keep those examples in our
+dataset.
+3.2. Driving Tasks
+Our DriveBench covers four mainstream driving tasks, in-
+cluding
+perception,
+prediction,
+planning, and
+behavior, examples are shown in Fig. 1.
+The perception task focuses on identifying the mov-
+ing status of targeted objects and analyzing the surround-
+ing environments. The prediction task focuses on predict-
+ing the future movement of these objects. The planning
+task focuses on suggesting actions to navigate the vehicle
+safely and efficiently in complex driving scenarios. Finally,
+the behavior task is designed to predict the future steering
+and speed of the ego vehicles. By addressing these tasks,
+the dataset ensures comprehensive coverage of the critical
+aspects required for evaluating the capabilities of driving
+VLMs in handling complex and dynamic scenarios.
+3.3. Corruption Data
+Autonomous driving is an application where numerous
+types of corruption can exist [24, 30–32, 37, 71]. Previous
+works find that task-specific models are inherently vulner-
+able to OoD corruptions, which prohibit precise perception
+of surroundings. On the other hand, large models [19, 51]
+are shown to be resilient toward OoD corruption, given
+their vast amount of training data [56]. Therefore, given
+the safety-critical applications and promising robustness of
+large models, one natural question is, how reliable are ex-
+isting VLMs towards visual corruption in driving?
+Our DriveBench crafts a total of 15 different cor-
+ruption types (cf. Fig. 1), spanning across
+weather
+conditions (1Brightness, 2Dark, 3Fog, 4Snow, and
+5Rain),
+external disturbances (6Water Splash
+and 7Lens Obstacle),
+sensor failures (8Camera
+Crash, 9Frame Lost, and 10Saturate),
+motion
+blurs (11Motion Blur and 12Zoom Blur), and
+data
+transmission errors (13Bit Error, 14Color Quant,
+5

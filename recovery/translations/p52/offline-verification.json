@@ -1,0 +1,51 @@
+{
+  "paper_id": "p52",
+  "title": "U-ViLAR",
+  "translation_pages": 15,
+  "original_body_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "page_map": [
+    1,
+    1,
+    2,
+    3,
+    3,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    8
+  ],
+  "sha256": "a586752b2c402ce483e8f18b546ce93bb30833fed65e230070cb48810cdaa1f7",
+  "assets": {
+    "figures": 6,
+    "tables": 6,
+    "equations": 16,
+    "algorithms": 0
+  },
+  "offline_visual_checked": true,
+  "assets_visual_checked": true,
+  "original_pages_visual_checked": true,
+  "font_embedded": "UMing TrueType subfont0; strict cmap check passed",
+  "pdfjs_checked": false,
+  "imported": false,
+  "verified": false,
+  "scope": "Original PDF pages 1-8; references pages 9-10 excluded. No appendix present in source PDF.",
+  "notes": [
+    "Original unnumbered formulas use internal asset numbers 15 and 16; captions identify them as unnumbered.",
+    "Original pose/SE(2) shorthand, independent joint prior and additive gating expression retained, with clearly labeled translator notes."
+  ]
+}

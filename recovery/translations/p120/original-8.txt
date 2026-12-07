@@ -1,0 +1,64 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+
+VL
+ Qwen2.5
+
+ EMMA+
+
+   AutoDrive-R²
+
+                    (a)                                               (b)                                                 (c)                                               (d)
+
+
+VL
+ Qwen2.5
+
+ EMMA+
+
+  AutoDrive-R²
+
+                    (e)                                                  (f)                                                (g)                                                (h)
+
+
+VL
+ Qwen2.5
+
+ EMMA+
+
+  AutoDrive-R²
+
+                        (i)                                                       (j)                                                (k)                                                              (l)
+
+Figure 2:  Qualitative comparison of trajectory planning performance across Qwen2.5-VL-7B,
+EMMA+, and our AutoDrive-R² on the nuScenes dataset. Note that blue lines denote predicted
+trajectories while green lines represent ground truth trajectories.
+
+The most significant advantage is observed in the Planner-Diverse Motion Score (PDMS), where
+our score of 90.3 surpasses the next-best competitor by over 6 points, showcasing superior human-
+like planning. These comprehensive results confirm our model’s ability to translate its predictive
+accuracy into robust, safe, and efficient real-world driving actions.
+
+                      Table 3: Performance on the Closed-loop NAVSIM.
+
+                    Methods       NC↑DAC↑TTC↑Comfort↑EP↑PDMS↑
+
+              TransFuser (Chitta et al., 2022)  97.7  92.8   92.8    100    79.2   84.1
+             UniAD (Hu et al., 2023)     97.8  91.9   92.9    100    78.8   83.4
+              Para-Drive (Weng et al., 2024b)  97.9  92.4   93.0     99.8    79.3   84.0
+
+                   AutoDrive-R² 7B        98.5  95.9   95.4    100    82.7   89.1
+
+
+Visualization In Fig. 2, we present a comparative analysis of our method against other approaches
+in the nuScenes dataset. Notably, Qwen2.5-VL-7B fails to generate accurate predictions in specific
+scenarios (e.g., (b) and (d)), whereas EMMA+ exhibits significant trajectory deviation. In contrast,
+our method consistently achieves more reliable and physically feasible trajectory planning under
+varying illumination environments and complex motion patterns.
+
+
+
+                                       8

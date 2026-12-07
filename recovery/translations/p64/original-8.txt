@@ -1,0 +1,117 @@
+4.2. Observations & Discussions
+4.2.1. Corruption Resilience
+The primary results, evaluated using GPT, are summarized
+in Tab. 2 and Fig. 9. These findings reveal that, even in the
+presence of image corruption, the model performance re-
+mains largely unaffected, demonstrating notable resilience
+to such perturbations. Specifically, as illustrated in Fig. 9,
+the performance trends align closely with those observed
+in other benchmarks. For instance, GPT-4o and Qwen2-
+VL72B consistently achieve state-of-the-art results.
+Fur-
+thermore, when evaluating the resilience against corrup-
+tion, most vision-language models (VLMs) maintain com-
+parable performance to that observed with clean image in-
+puts, even in open-ended visual question answering (VQA)
+tasks. To understand the source of this resilience, we in-
+vestigate whether it stems from the inherent robustness of
+these VLMs, due to their pre-training on extensive web-
+scale datasets, or if other factors contribute to this phe-
+nomenon.
+Human Evaluations. To further validate that the applied
+corruptions indeed impact the driving scenario and to ex-
+plore the performance gap between humans and VLMs, we
+conduct a human evaluation. Specifically, we sub-sample
+the dataset and design a user interface to facilitate human
+performance assessment (more details in Appendix C.4).
+The results are shown in Tab. 2. Since human responses
+include only a choice without a time-intensive written ex-
+planation, GPT scores, which we design to reward de-
+tailed explanations, may introduce unfairness in compar-
+ison. Therefore, we also report accuracy degradation, as
+shown in Fig. 8. Interestingly, we observe a significant ac-
+curacy drop for human participants under corrupted condi-
+tions, whereas most VLMs exhibit subtle performance vari-
+ations across different corruption types. We next explore if
+it is due to model robustness [19] or other possible reasons.
+Text-Only Prompts.
+Given the above results, we fur-
+ther investigate the effects of extreme corruption by pro-
+viding VLMs with fully black images, reducing the input
+to text-only prompts with no visual information. The re-
+sults, shown in Tab. 2, reveals an intriguing pattern: GPT
+scores for text-only prompts are closely aligned with those
+obtained with clean image inputs. This trend persists across
+different tasks and models, suggesting that the phenomenon
+is not solely due to model robustness.
+Considering the GPT score also takes the quality of ex-
+planations into account in addition to answer correctness,
+we further analyze accuracy on MCQs to isolate the po-
+tential scoring advantages due to explanations (discussed
+in Sec. 3.4). Given that MCQs in perception tasks have
+three answer choices and MCQs in behavior tasks have four,
+the expected random-guessing accuracy would be approxi-
+mately 33% and 25%, respectively. We report results only
+InternVL
+DriveLM
+LLaVA-1.513B
+Dolphin
+Phi-3.5
+Qwen2-VL72B
+GPT4-o
+Fog
+Snow
+Dark
+Bright
+Clean
+(Base)
+H.265
+Compress
+Color
+Quant
+Bit Error
+Zoom Blur
+Motion
+Blur
+Saturate
+Frame
+Lost
+Crash
+Water
+Splash
+Lens
+Obstacle
+Rain
+Figure 9. Radar chart comparisons among different models.
+The performance for each input corruption type is averaged across
+all the 1, 261 questions spanning four different driving tasks. The
+evaluation metric used here is the GPT score.
+for models that exceed this random baseline on clean in-
+puts, as shown in Tab. 3. Interestingly, a significant por-
+tion of the models show minimal or no accuracy degrada-
+tion, even in the absence of visual cues. The results are
+even more concerning when considering open-ended ques-
+tions (i.e., prediction and planning). For instance, responses
+from the state-of-the-art GPT-4o [2] under text-only condi-
+tions maintain approximately 95% of the performance seen
+with clean image prompts.
+Upon further examination shown in Fig. 10, we observe
+that the high performance of VLMs under text-only condi-
+tions is likely influenced by the extensive general knowl-
+edge acquired during training. For instance, the models can
+guess the moving status of one surrounding object based on
+text cues referring to which camera it has been seen and
+the corresponding position in that image (examples can be
+found in Fig. 2). These observations yield two key insights:
+• VLMs are capable of producing plausible responses to
+driving-related questions based solely on natural lan-
+guage prompts. This capability is likely attributed to the
+extensive general knowledge and common sense reason-
+ing capabilities developed during their pre-training.
+• The current evaluation protocols for assessing VLMs
+in autonomous driving reveal significant shortcomings.
+Even advanced evaluation methods, such as those lever-
+aging GPT-based scoring, fail to capture the nuances of
+the reliability of VLMs’ responses.
+To investigate the first insight further, we pose the ques-
+8

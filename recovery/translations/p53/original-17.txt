@@ -1,0 +1,61 @@
+Table 6. Occupancy forecasting performance of OccWorld [85] after mixing into the training data with either full-speed-range (Unbiased)
+CARLA scenes or highway-only CARLA scenes.
+
+
+             Train Sources                 Test Source                             mIoUgeo\delimiter"3222378                                                IoUgeo\delimiter"3222378                            IoUbg\delimiter"3222378   IoUcar\delimiter"3222378     Pcar\delimiter"3222378
+                                                       0 s     1 s     2 s     3 s     0 s     1 s     2 s     3 s     Average over 0 s to 3 s
+
+      nuScenes + Unbiased CARLA           nuScenes       71.47   31.70   22.69   18.11   62.94   35.83   28.29   21.03   55.07    77.87    82.97
+      nuScenes + Highway CARLA           nuScenes       72.63   31.89   22.21   21.85   63.70   36.24   28.68   21.15   61.40    85.59    82.89
+
+     Waymo + Highway CARLA       Highway CARLA   84.02   54.12   53.07   52.40   74.32   28.11   24.15   23.05   87.43    92.53    81.62
+  nuScenes + Waymo + Highway CARLA  Highway CARLA   87.50   67.15   61.86   59.75   74.85   28.57   25.20   23.61   88.14    98.41    82.54
+
+
+Algorithm 1 PCA-Based Coordinate Transformation with      sim-to-real compatibility and investigate principled ways to
+Consistent Handedness                                      adapt or calibrate simulation data for improved generaliza-
+Input: V^ t: A set of 3D points at timestep  t, \protect\text{pca}^{t-1}(if avail-      tion to real-world domains.
+        able)
+Output:    \protect\hat{V}^ t: Transformed coordinates with consistent ori-     9. Unified Quality Score
+         entation
+                                                   Even though our proposed metrics do not depend on ex-
+Step 1: Fit the PCA to the current timestep.                       isting pseudo-labels, we retain the current widely used la-
+ \protect \  text{pca}^t.\mathrm{fit}(V^t)                                                   bels/metrics to keep comparability with prior works, while
+ pcaref = pcat                                             our novel metrics provide further insights into shape realism
+Step 2: Transform coordinates into the principal component     and consistency of voxels.
+ space.                                               To facilitate direct comparison across methods and eval-
+  \p r o tect \hat {V}^ t   \leftarrow\text{pca}^t.\mathrm{transform}(\bar{V}^t)                                   uation settings, we introduce a composite metric, UniOcc
+                                                           Score, which aggregates multiple specialized metrics via a
+for t   \in  \ { t _ 2,\dotst_n\ } do                                                         weighted average:
+    Step 3: Ensure consistent handedness using PCA from
+     previous timestep.                                                                                                                           {                                                                 \begin {a l igned}  \textUni
+                                               O ccScore} =\ ; & \lambda    (a) Compute diagonal sign vector.
+     k^ t  = \text  {pca}^t.\mathrm{components}                                _ {\text {R ec o n}} ot\cd
+
+       ref      k_{ } ^{t-1}= \text   {pca}^{t-1}_{\mathrm{ref}}.\mathrm{components}^T                                               \ text {IoU }^ { t=0\text {
+          c   \ p rote            t \b o ld s ymbol   {\sigma\leftarrow{sign}\Big{diag}\bigk_{ref}^{t-1}\big\Big                            s }}_{\ te x t {ge
+    (b) Apply sign correction to maintain consistency.                    o }} \\  &+  \lambd
+      \p r o te c t  ;       // Hadamard product                                               a   _{\te xt  {  Forecast\_1s}}\cdot\text{IoU}^{t=1\text{s}}_{\text{geo}}&+\lambda_{\text{Forecast\_2s}}\cdot\text{IoU}^{t=2\text{s}}_{\text{geo}}&+\lambda_{\text{Forecast\_3s}}\cdot\text{IoU}^{t=3\text{s}}_{\text{geo}}&+\lambda_{\text{Temp\_bg}}\cdot\text{IoU}_{\text{bg}}&+\lambda_{\text{Temp\_car}}\cdot\text{IoU}_{\text{car}}&+\lambda_{\text{Probs\_car}}\cdot\text{P}_{\text{car}}\end{aligned}
+   ensures consistent PCA orientation                                                                                                        .
+end                                                          Here, each            \lambdaweight controls the contribution of a par-
+return   \protect\hat{V}^ t                                                            ticular aspect of performance: reconstruction quality, fore-
+                                                                casting accuracy at various horizons, temporal consistency
+                                                                   for background and dynamic objects, and the realism prob-
+moving agents compared to those in nuScenes or Waymo.      ability for predicted cars.
+A comparative analysis of speed distributions is shown in       While the weights may be adjusted depending on the
+Figure 7.                                              downstream application (e.g., emphasizing forecasting met-
+  To quantify the impact of this discrepancy, we conducted      rics in long-horizon prediction tasks), we provide a refer-
+additional experiments using a subset of CARLA scenes     ence configuration that balances reconstruction and fore-
+focused on highway driving, generated with the Town06      casting:
+map, which supports speeds up to 55 mph (24.5 m/s). As
+                                                                   Weight Component   Valueshown in Table 6, incorporating these high-speed scenes
+into training yields notable improvements: +11% in back-                     λRecon               0.20
+ground consistency (\protect\text{IoU}_\text{bg}) and +9% in object-level consis-                          λForecast 1s            0.15
+tency (\protect\text{IoU}_\text{car}). These results suggest that higher-speed sim-                          λForecast 2s            0.10
+ulated environments lead to more realistic motion dynamics                          λForecast 3s            0.05
+and improved temporal coherence when used for joint train-                    λTemp bg             0.30
+ing.                                                                       λTemp car             0.20
+   In our future work, we plan to further explore the role of                       λProbs car             0.10
+
+
+                                                 5

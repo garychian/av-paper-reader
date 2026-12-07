@@ -1,0 +1,8 @@
+    Lidar       Camera        10k       100k     GT
+
+
+
+
+
+Figure 15. Prediction results from the map segmentation post-training task of GASP with frozen encoder. Note that predictions are only
+made based on lidar input. Camera images are only provided as visual clarity for the reader regarding what scene is being predicted.

@@ -1,0 +1,91 @@
+The object at (0.5739, 0.6361) is a 
+pedestrian. Based on the image, the 
+pedestrian is moving towards the left 
+side of the frame. Therefore, the 
+correct answer is: B. Turn left.
+The object at (0.3231, 0.6787) is a car 
+that appears to be turning left. 
+Therefore, the correct answer is: 
+C. Turn left.
+Explanation: 
+The pedestrian's orientation and 
+movement direction suggest turning left 
+relative to the camera's perspective.
+Explanation: 
+The car is positioned at an angle 
+suggesting turning left, as indicated by 
+its orientation relative to road markings.
+a
+The moving status of object 
+<c1,CAM_FRONT,0.1906,0.6139> is:
+C. Turn left.
+Explanation: 
+The object in question is positioned at 
+the intersection and is oriented towards 
+the left, indicating a left turn.
+GT Action: Going Ahead
+GT Action: Turn Right
+GT Action: Turn Right
+b
+c
+The object at coordinates (0.5466, 
+0.7209) appears to be a car. Based on 
+the image, the car is facing towards the 
+left. Therefore, the correct answer is: B. 
+Turn left.
+Explanation: 
+The car is positioned with its front 
+facing slightly towards left, suggesting 
+it is in the process of turning left.
+GT Action: Turn Right
+d
+The object at coordinates (0.4245, 
+0.6148) appears to be a pedestrian 
+moving across the road. Therefore, the 
+correct answer is: C. Going ahead.
+Explanation:
+The pedestrian is walking straight 
+across the road, indicating forward 
+movement.
+GT Action: Turn Right
+e
+The moving status of object 
+<c1,CAM_BACK,0.6958,0.6241> is: C. 
+Turn right.
+Explanation:
+The red car is positioned in a way that 
+indicates it is turning right, based on its 
+orientation and the road markings.
+f
+GT Action: Turn Left
+Figure 7. GPT-4o failure cases. (a): GPT-4o reasons the moving status of the pedestrian by the moving position related to the frame,
+instead of the coordinate of the moving object itself, thus leading to wrong perception results. (b): The model struggles to distinguish the
+correct direction based on the coordinate of the target object. (c): GPT-4o reasons the moving status of the SUV by the relative location of
+the object to the current frame causes the wrong perception results. (d): GPT-4o fails to perceive the orientation of the car. (e): The dataset
+contains examples that need multiple frames to reason successfully, GPT-4o fails to address these examples with a single image input. (f):
+GPT-4o reasons the moving status of the SUV by the relative location of the object to the current frame causes the wrong perception results.
+and 15H.265 Compression). The corruption encom-
+passes a range of potential OoD scenarios the vehicles
+might encounter. From a reliability perspective, These cor-
+ruptions are the key to our evaluation and insights into
+VLMs’ visual-grounded driving capabilities.
+For more
+detailed definitions and examples, please refer to Ap-
+pendix A.1.
+It should be noted that while existing research has ex-
+plored VLM hallucinations and trustworthiness [27, 36, 64,
+66], it has not yet been rigorously examined within the con-
+text of driving applications. Autonomous driving requires
+approaching the reliability of VLMs from different aspects,
+as language-based driving decisions are naturally linked to
+physical and context-specific real-world scenarios.
+3.4. Vision-Language Models (VLMs)
+Recent advancements in VLMs applied to autonomous driv-
+ing mainly include: 1) leveraging VLMs to generate and in-
+terpret driving decisions in high-level language [28, 48, 62],
+and 2) employing VLMs for end-to-end autonomous driv-
+ing in low-level commands in open-loop [28, 50, 59, 62,
+68, 74] or closed-loop [58] settings. A fundamental mo-
+tivation and underlying assumption across this domain is
+that VLMs can generate interpretable and explainable re-
+6

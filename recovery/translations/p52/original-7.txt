@@ -1,0 +1,246 @@
+Methods
+Inputs
+Lateral Error ↓
+Longitudinal Error ↓
+Orientation Error ↓
+MAE(m)
+RMSE(m)
+MAE(m)
+RMSE(m)
+MAE(◦)
+RMSE(◦)
+BEV-Locator-M
+nuScenes + HD map
+0.076
+-
+0.178
+-
+0.510
+-
+Ours-M
+nuScenes + HD map
+0.040
+0.049
+0.140
+0.158
+0.075
+0.089
+OrienterNet-S
+nuScenes + HD map
+0.079
+0.154
+0.279
+0.473
+0.114
+0.143
+Ours-S
+nuScenes + HD map
+0.069
+0.134
+0.223
+0.324
+0.092
+0.105
+ICP-based-M
+SRoad + HD map
+0.204
+0.320
+0.614
+1.106
+0.186
+0.204
+Ours-M
+SRoad + HD map
+0.110
+0.136
+0.284
+0.322
+0.090
+0.124
+OrienterNet-S
+SRoad + HD map
+0.186
+0.241
+0.492
+0.724
+0.160
+0.245
+Ours-S
+SRoad + HD map
+0.165
+0.193
+0.390
+0.484
+0.122
+0.154
+Table 1. Centimeter-level localization results on nuScenes and SRoad using their respective HD maps as input. We use bold font to
+highlight the best results. S and M represent monocular and multi-view inputs, respectively.
+Methods
+Inputs
+Lateral Recall@Xm ↑
+Longitudinal Recall@Xm ↑
+Orientation Recall@X◦↑
+1m
+3m
+5m
+1m
+3m
+5m
+1◦
+3◦
+5◦
+OrienterNet-S
+KITTI + OSM
+51.26
+84.77
+91.81
+22.39
+46.79
+57.81
+20.41
+52.24
+73.53
+Ours-S
+KITTI + OSM
+69.12
+91.25
+93.68
+32.04
+63.00
+70.20
+64.92
+94.84
+97.44
+OrienterNet-S
+SRoad + OSM
+35.23
+76.38
+84.51
+15.20
+35.40
+48.91
+16.21
+40.12
+62.77
+Ours-S
+SRoad + OSM
+52.90
+86.20
+88.03
+27.94
+45.53
+55.84
+49.91
+82.50
+86.01
+Table 2. Localization results on KITTI and SRoad dataset using OSM as the map input. We use bold font to highlight the best results.
+S and M represent monocular and multi-view inputs, respectively.
+Methods
+Position Recall@Xm ↑
+Orientation Recall@X◦↑
+1m
+3m
+5m
+1◦
+3◦
+5◦
+OrienterNet-S
+5.83
+18.92
+52.83
+32.13
+41.56
+65.63
+MapLocNet-S
+8.96
+27.05
+64.57
+40.36
+65.31
+89.66
+Ours-S
+23.98
+39.43
+68.73
+44.40
+70.02
+91.39
+U-BEV [7]-M
+16.89
+41.60
+71.33
+-
+-
+-
+MapLocNet-M
+20.10
+45.54
+77.70
+58.61
+84.10
+96.23
+Ours-M
+34.53
+56.21
+82.21
+60.32
+86.28
+97.00
+Table 3.
+Localization results on the nuScenes dataset using
+OSM as the map input. We compared our method with existing
+approaches based on both mono-view and multi-view. Similarly,
+we use bold font to highlight the best results. S and M represent
+monocular and multi-view inputs, respectively.
+Table 3, we compared our method with previous approaches
+on the KITTI, nuScenes, and SRoad datasets to evaluate
+large-scale relocalization capabilities using OSM as the map
+input.
+Our method consistently outperforms existing ap-
+proaches when the threshold is set to 1m, 3m, and 5m,
+demonstrating its robust capability in both coarse relocation
+and ﬁne-grained localization.
+Runtime Analysis.
+We deploy our model on an NVIDIA
+V100 GPU, achieving an impressive 28 frames per second
+(FPS). This high eﬃciency stems from our training-only
+optimizations, which enhance model performance with-
+out introducing additional latency.
+On NVIDIA Orin, a
+widely used autonomous driving platform, we apply Ten-
+sorRT INT8 quantization to the BEV encoder, optimizing
+eﬃciency and achieving a 15 FPS runtime for the entire
+model.
+4.3. Ablation Study
+To assess the eﬀectiveness of each component of our
+method, we performed a series of ablation experiments us-
+ing the nuScenes dataset along with its corresponding HD
+map. The experimental results on other datasets and our
+experiments using a Kalman ﬁlter to validate the value of
+localization uncertainty output further are provided in Ap-
+pendix.
+PU-Guided Association and LU-Guided Registration.
+We conducted experiments using multi-view images as
+shown in Table 4. Comparing S2 and S3 with S1 shows that
+PU-Guided Association signiﬁcantly impacts localization
+more than LU-Guided Registration. Removing all compo-
+nents (S4) results in severe performance degradation. These
+ﬁndings underscore the necessity of combining PU-Guided
+Association and LU-Guided Registration to optimize local-
+ization.
+Local Association, Global Association and Perceptual
+Uncertainty.
+As shown in Table 5, when Perceptual Un-
+certainty is removed and the original Similarity Matrix is
+used instead of the PU-aware Similarity Matrix, a signiﬁ-
+cant increase in localization error is observed, underscoring
+the crucial role of Perceptual Uncertainty in the process.
+Conversely, Local Association has a relatively small impact
+on localization accuracy.
+Pose Uncertainty Prior.
+Based on Table 6, it is clear
+that omitting the Pose Uncertainty Prior as input informa-
+tion for Registration results in some deterioration of our
+primary metric, MAE, reﬂecting a decline in localization
+performance. Notably, RMSE experiences an even more
+24895

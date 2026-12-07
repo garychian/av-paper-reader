@@ -1,0 +1,191 @@
+{
+  "source": "data/local-documents/p3/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PDF points top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        251,
+        554,
+        389
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        58,
+        71,
+        555,
+        378
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        317,
+        71,
+        555,
+        201
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        58,
+        71,
+        555,
+        250
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 9,
+      "rect": [
+        58,
+        65,
+        555,
+        199
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 9,
+      "rect": [
+        58,
+        241,
+        295,
+        360
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        96,
+        102,
+        503,
+        464
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        102,
+        101,
+        511,
+        223
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 8,
+      "rect": [
+        59,
+        300,
+        293,
+        361
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 8,
+      "rect": [
+        317,
+        300,
+        552,
+        371
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        344,
+        393,
+        518,
+        443
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        340,
+        697,
+        556,
+        719
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        80,
+        162,
+        298,
+        182
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        348,
+        350,
+        556,
+        425
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        79,
+        92,
+        298,
+        150
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        122,
+        438,
+        298,
+        457
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        354,
+        655,
+        556,
+        680
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 6,
+      "rect": [
+        75,
+        639,
+        298,
+        662
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+  Despite these advances, most safety-critical generators re-   real-time behavior. Existing adversarial and adaptive methods
+main largely offline or computationally heavy. Many are for-   either require handcrafting or heavy computation, and do not
+mulated as optimizations or RL that require extensive training.   leverage rich external knowledge.
+They often rely on hand-tuned priors or optimization targets,
+                                                                                                   III. METHODOLOGYwhich may still miss unforeseen extreme cases. Furthermore,
+few fully integrate with the AVs in online settings. However,     In this section, we present an online, intent-driven frame-
+AV testing should ideally be adaptive: the scenario should  work for the safety-critical scenario generation. Our method
+evolve in response to the behavior of the ego vehicle. Scripted   proceeds in three stages: (1) safety-critical background vehicle
+or replay-based scenarios inherently cannot adapt, and even   behavior inference, where an LLM analyzes historical state
+closed-form RL generators do not interact with the AV in real   to assign an  intent  label;  (2) intent-conditioned  trajectory
+time. Non-interactive tests cannot fully expose AV weaknesses.   synthesis, in which an LLM-based code agent produces a
+In practice, there is a lack of online safety-critical scenario   planner that generates dangerous trajectories according to the
+generation method that reacts continuously to the AV’s actions.   intent; and (3) dynamic memorization and retrieval, which
+                                                       augments the LLM with a structured cache of previously
+C. LLM-Enhanced Scenario Generation                       generated planners to mitigate forgetting and accelerate online
+  Emerging work uses LLMs to facilitate scenario design.   operation. Together, these components enable adaptive genera-
+These methods leverage the world knowledge and flexible rea-   tion of hazardous yet feasible background vehicle maneuvers,
+soning ability of LLMs to synthesize scenarios from high-level   allowing us to convert safe driving histories into safety-critical
+instructions or demonstartions. For example, LLMScenario   future scenarios online.
+[14] designs chain-of-thought prompts to generate scenarios
+                                                             A. Problem Formulation
+and score them for realism and  rarity, explicitly targeting
+uncommon events. OmniTester [22] uses LLM prompts to-      Definition 1 (Traffic Scenario): We consider an autonomous
+gether with tools like SUMO to generate controllable  test   driving scenario at time t defined by
+cases. These methods  highlight  that LLMs can  interpret
+                                         X =  W, Sego1:t , Sbac1:t   ,                (1)user specifications and world knowledge to create diverse,
+structured scenarios. Notably, some works integrate LLMs  where W denotes the static road geometry (lane center-lines,
+with knowledge retrieval frameworks to bridge language and    etc.), Sego1:t =  sego1   , sego2   , . . . , segot     is the observed states of
+simulation. ChatScene [16] uses an LLM agent with a retrieval   the ego vehicle up to time t, Sbac1:t = { Si1:t}Mi=1 collects the
+database of scenario-description/code pairs to  first generate   trajectories of the M background vehicles up to time t.
+high-level adversarial scenario descriptions and then translate     Future trajectories from t to horizon T are denoted as:
+them into executable simulator code. RealGen [23] retrieves
+similar traffic examples and in-context learns to compose new           Y ego = Segot:T ,  Ybac = { Y i}Mi=1,          (2)
+scenario layouts. These LLM-based methods have broadened                 i                                                      where Y = Sit:T .
+the scope of scenario generation. They can compose unseen                                                                     Definition 2 (Safety-Critical Scenario): Given an observed
+scenario  variations by mixing and matching examples or                                                               scenario X, a complete scenario is formulated as:
+crafting new narratives, potentially mitigating the overfitting
+issue of pure IL approaches.                                                   τ =  X, Y ego, Ybac  .                (3)
+  Nevertheless, almost  all existing LLM-driven approaches
+                                          We define τ as safety-critical if a collision occurs between
+still operate in a mostly offline fashion: the LLM produces
+                                                                 the ego and at least one background vehicle in the future
+a scenario (or code) which is then run in simulation, but the
+                                                                        rollout:
+scenario itself is not adapted in the loop. Recent work by Mei
+et al. [13] begins to close this loop. However, it is an early step  C Y ego, Ybac = Ih ∃i, ∃κ ∈{t, . . . , T} : ∥yegoκ  −yiκ∥≤ϵi
+in closed-loop generation and does not incorporate retrieval-
+                                           = 1,augmented knowledge.
+                                                                                                                                  (4)
+D. Summary of Challenges                               where ∥·∥is the Euclidean distance, I is an indicative function,
+                                                       and ϵ the collision threshold.
+  Across these domains, several common limitations emerge.
+                                                                    Equivalently, in a probabilistic view, the collision can be
+(a) Overfitting to naturalistic data: Generators trained on real
+                                                       formed as:
+driving data reproduce common scenarios but rarely sample                                                      P C = 1 | X, Y ego, Ybac  .               (5)
+the rare corner cases needed for safety assurance. (b) Offline
+generation: Both traditional and LLM-based methods typically      Definition 3 (Perturbation-based Safety-Critical Scenario
+generate scenarios in advance. Rare exceptions aside, they do   Generation): Given the current state X, the task is to find
+not adapt scenarios during a simulation run, which means that   proper futures of the background vehicle bYbac that induce a
+the AV is not tested in a truly interactive manner. (c) Lack   safety-critical event according to the definition in Eq. 4.
+of closed-loop interaction: There is no unified framework to
+dynamically adjust scenario parameters based on the AV’s         bYbac = arg maxYbac P C = 1  X, Y ego, Ybac  .    (6)

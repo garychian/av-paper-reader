@@ -1,0 +1,71 @@
+we apply the following steps in Blender:                          NeuroNCAP[30] DriveArena[47] Street Gaussians[45] SceneCrafter
+
+                                                       FPS      1.282           0.198            18.922           11.574
+1. Creating a Colored Initial Mesh. We first create a new
+   variable in Data - Color Attributes - Color, setting its      Table 6. Quantitative runtime results on different closed-loop sim-
+  domain to Vertex and its data type to Color. Then, using      ulation platform renderer.
+   Render - Bake, we transfer the original material’s color
+   to the newly added color variable.                   C. Experiment Settings on Runtime Efficiency
+2. Enabling Transparent Backgrounds. To ensure that
+                                                              In this section, we validate that SceneCrafter achieves real-
+   the rendered images contain only the vehicle and require
+                                                          time rendering capabilities and demonstrates significantly
+  no additional segmentation before training, we enable
+                                                                      faster performance compared to other simulation platforms
+   the Render - Film - Transparent option.
+                                                                     that generate high-fidelity images.
+3. Adjusting Lighting for Balanced Exposure. To avoid
+                                                                All 3D Gaussian Models in SceneCrafter are trained
+   overly dark or overexposed images, we configure the en-
+                                                    on a single NVIDIA GeForce RTX 4090 GPU. For Street   vironment lighting under World - Surface by setting the
+                                                           Gaussians[45] and SceneCrafter  , we train a scene with-
+   background’s HSV values to H=0,S=0,V=0.75.
+                                                             out any dynamic foreground objects from the Waymo Open
+4. Remove Reflection. We set the roughness of reflective
+                                                               Dataset[38].  During rendering, Street Gaussians gener-
+   and metallic material to be 1.0. This ensures that the ren-
+                                                                   ate images using the original settings, while SceneCrafter
+   dering appearance of objects remains consistent across
+                                                              includes additional foreground models.   Rendering for
+   different perspectives, producing identical visual results
+                                                 NeuroNCAP[30] and DriveArena[47] is performed directly
+   at the same position regardless of the viewpoint.
+                                                            using their provided checkpoints.  All rendering experi-
+5. Ensuring Quality Across Varying Distances. To main-
+                                                      ments are conducted on a single NVIDIA GeForce RTX
+   tain consistent rendering quality of foreground models
+                                                    4090 GPU. Frame rates are calculated based on the time
+   at different distances, we use BlenderNeRF[33] to ren-
+                                                              required  to render  all views  for a  single frame.   In
+   der images of the same 3D asset at 4m, 10m, and 15m
+                                                            SceneCrafter and NeuroNCAP, we render six 1600×900 im-
+   distances. For each distance, 150 images are rendered.
+                                                          ages per frame. In DriveArena, a 2400×224 image is ren-
+Following the above setup, for each 3D asset, we gener-     dered, but unlike the original DriveArena setup, we do not
+ate a total of 450 images captured from different distances      further divide it into six 400×224 images or upsample them
+and angles, along with the corresponding camera transforms      to a 1600×900 resolution.
+for each image.  Besides, we obtain an initial mesh with     Results.   SceneCrafter demonstrates a clear advantage
+color attributes. The number of vertices in this mesh de-      in balancing real-time performance with high-fidelity ren-
+pends on the original vehicle model’s resolution, ranging      dering.  While the introduction of additional foreground
+from 100,000 to 600,000 vertices.                          models and the model fusion process slightly increases
+                                                           computational demand compared  to  Street  Gaussians,
+Virtual Asset Library Model Training. We use all the                                                            SceneCrafter effortlessly maintains real-time rendering ca-
+rendered images, camera parameters, and the initial mesh                                                                         pabilities. Compared to existing methods based on NeRF
+from the above process as training data. The initial mesh                                                      and diffusion models, SceneCrafter delivers significantly
+is downsampled to a maximum of 100,000 vertex to ensure                                                                      faster rendering speeds along with spatial-temporal consis-
+the resulting model remained compact. For each model, the                                                                   tency.  This unique combination of efficiency and quality
+training process follows that of 3D Gaussian Splatting[23].                                                                 positions SceneCrafter as a potential method for real-time,
+Specifically, we trained the model for 30,000 iterations.                                                                high-resolution simulation.  It not only meets the demands
+                                                              of real-time simulation platforms, reaffirming its superior3DRealCar Library Model Training. We followed the
+                                                                  capability in rendering dynamic, interactive scenarios.preprocessing steps provided by 3DRealCar to process the
+raw images, obtaining the vehicle’s initial mesh and mask.
+The model training pipeline is consistent with 3D Gaus-    D. Ego Speed Alteration and Interaction Rate
+sian Splatting. However, as noted in 3DRealCar [13], re-                                                       D.1. Ego Speed Alteration
+flection in the original dataset impact the training qual-
+ity. To address this issue easily, we set the original image     For each planning frame  t, we calculate the future tra-
+backgrounds to green and purple, alternately using different      jectory  offset between two consecutive  future  frames,
+backgrounds during training. Throughout the process, we     {(wtx, wty), (wt+1x   , wt+1y   ), . . . , (wt+5x   , wt+5y   )}.   For each
+progressively removed background color points to obtain     timestamp i from 0 to 6, we compute the difference between
+the final 3DGS model at every 1,500 iteration. In the fu-      the magnitudes of consecutive waypoints,  wt+i+1  2 −
+ture, we plan to explore more efficient methods for rapidly      wt+i  2, to determine whether the vehicle is accelerating
+generating clean foreground vehicle models.                    or decelerating. When the trend switches from acceleration

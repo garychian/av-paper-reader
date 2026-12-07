@@ -1,0 +1,162 @@
+Fine-Grained Evaluation of Large
+Vision-Language Models in Autonomous Driving
+Yue Li 1
+Meng Tian 2
+Zhenyu Lin 2
+Jiangtong Zhu 2
+Dechang Zhu 2
+Haiqiang Liu 2
+Zining Wang 3
+Yueyi Zhang 1
+Zhiwei Xiong 1*
+Xinhai Zhao 2*
+1 University of Science and Technology of China
+2 Huawei Noah’s Ark Lab
+3 University of California, Berkeley
+{yueli65@mail., zixiong@}ustc.edu.cn
+{tianmeng25, zhaoxinhai1}@huawei.com
+∗
+Abstract
+Existing benchmarks for Vision-Language Model (VLM)
+on autonomous driving (AD) primarily assess interpretabil-
+ity through open-form visual question answering (QA)
+within coarse-grained tasks, which remain insufficient to
+assess capabilities in complex driving scenarios. To this
+end, we introduce VLADBench, a challenging and fine-
+grained dataset featuring close-form QAs that progress
+from static foundational knowledge and elements to ad-
+vanced reasoning for dynamic on-road situations. The elab-
+orate VLADBench spans 5 key domains: Traffic Knowl-
+edge Understanding, General Element Recognition, Traffic
+Graph Generation, Target Attribute Comprehension, and
+Ego Decision-Making and Planning. These domains are
+further broken down into 11 secondary aspects and 29 ter-
+tiary tasks for a granular evaluation. A thorough assess-
+ment of general and domain-specific (DS) VLMs on this
+benchmark reveals both their strengths and critical limita-
+tions in AD contexts. To further exploit the cognitive and
+reasoning interactions among the 5 domains for AD under-
+standing, we start from a small-scale VLM and train the DS
+models on individual domain datasets (collected from 1.4M
+DS QAs across public sources). The experimental results
+demonstrate that the proposed benchmark provides a cru-
+cial step toward a more comprehensive assessment of VLMs
+in AD, paving the way for the development of more cog-
+nitively sophisticated and reasoning-capable AD systems.
+The benchmark and DS model will be available at https:
+//github.com/Depth2World/VLADBench.
+1. Introduction
+Large Vision-Language Models (VLMs) are rapidly trans-
+forming numerous fields, demonstrating their potential to
+∗Corresponding author. The work was done during Yue Li’s internship
+at Huawei Noah’s Ark Lab.
+Traffic 
+Knowledge 
+Understand
+-ing
+Road Traffic 
+Signals
+Pavement 
+Marking
+Traffic Sign
+Traffic Light
+Road 
+Passage 
+Provisions
+Right Of 
+Way
+General 
+Element 
+Recognition
+Background
+Light
+Weather
+Foreground
+Vehicle 
+Recognition
+VRU 
+Recognition
+Obstruction 
+Recognition
+Lane 
+Recognition
+Vehicle 
+Status
+Traffic 
+Graph 
+Generation
+Signal 
+Element 
+Relation
+Sign-Sign 
+Relation
+Sign-Lane 
+Relation
+Light-Lane  
+Relation
+Lane 
+Element 
+Relation
+Lane Speed 
+Relation
+Lane Change 
+Relation
+Target 
+Attribute 
+Comprehen
+-sion
+Intention 
+Judgment
+VRU Cut-in
+Vehicle 
+Cut-in
+VRU Cross
+Long-Short 
+Parking
+Behavior 
+Understanding
+Vehicle
+VRU
+Ego 
+Decision 
+Planning
+Ego  Action  
+Reasoning
+Key Object 
+Detection
+Drive 
+Efficiency
+Risk 
+Prediction
+Spatio-
+Temporal 
+Reasoning
+Meta 
+Decision-
+making
+Longitudinal
+Lateral
+Ego 
+Trajectory 
+Planning
+Trajectory
+VLADBench
+Figure 1. A sunburst chart of VLADBench categories. The pro-
+posed dataset spans 5 key domains, 11 secondary aspects and 29
+tertiary tasks, including about 2,000 static scenes and 3000 dy-
+namic scenarios, comprising 12,000 close-form questions.
+revolutionize how we interact with information and technol-
+ogy. Their ability to seamlessly integrate visual and textual
+data unlocks new possibilities across diverse applications,
+including visual content generation [2, 37, 42], medical im-
+age analysis [11, 51, 77], robotic control [29, 84], and au-
+tonomous driving (AD) [15, 16, 61, 64, 74].
+Recent VLM-based AD algorithms address the limita-
+tions of end-to-end AD approaches, including interpretabil-
+ity and long-tail problem, which refers to the limited gener-
+alization to new scenarios, unexpected events, and diverse
+traffic patterns [10, 63]. State-of-the-art models [49, 50, 52,
+61, 64, 74] demonstrate promising results in scene percep-
+tion, description, and decision-making with analysis in open
+form visual question answers (VQA) task. Most existing
+arXiv:2503.21505v1  [cs.CL]  27 Mar 2025

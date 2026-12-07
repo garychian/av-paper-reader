@@ -1,0 +1,251 @@
+{
+  "source": "data/local-documents/p149/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 2,
+      "rect": [
+        48,
+        48,
+        563,
+        242
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        313,
+        48,
+        562,
+        186
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        48,
+        49,
+        563,
+        319
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 6,
+      "rect": [
+        48,
+        49,
+        563,
+        190
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 6,
+      "rect": [
+        48,
+        212,
+        563,
+        350
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        70,
+        550,
+        276,
+        620
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 2,
+      "rect": [
+        390,
+        545,
+        563,
+        575
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 2,
+      "rect": [
+        350,
+        618,
+        565,
+        640
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        80,
+        78,
+        302,
+        119
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 3,
+      "rect": [
+        105,
+        197,
+        302,
+        217
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 3,
+      "rect": [
+        70,
+        329,
+        302,
+        349
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 3,
+      "rect": [
+        70,
+        630,
+        302,
+        671
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 3,
+      "rect": [
+        312,
+        78,
+        565,
+        114
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 3,
+      "rect": [
+        350,
+        187,
+        563,
+        228
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 3,
+      "rect": [
+        332,
+        301,
+        563,
+        352
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 3,
+      "rect": [
+        375,
+        533,
+        563,
+        553
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 3,
+      "rect": [
+        310,
+        594,
+        567,
+        671
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 4,
+      "rect": [
+        48,
+        146,
+        303,
+        277
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 4,
+      "rect": [
+        342,
+        281,
+        565,
+        316
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 4,
+      "rect": [
+        348,
+        333,
+        563,
+        377
+      ]
+    },
+    {
+      "id": "equation15",
+      "page": 2,
+      "rect": [
+        79,
+        513,
+        276,
+        535
+      ]
+    },
+    {
+      "id": "equation16",
+      "page": 2,
+      "rect": [
+        78,
+        564,
+        281,
+        587
+      ]
+    },
+    {
+      "id": "equation17",
+      "page": 4,
+      "rect": [
+        126,
+        612,
+        221,
+        629
+      ]
+    }
+  ],
+  "algorithms": [],
+  "notes": [
+    "Body pages1–6 beforeReferences; numbered equations1–14, plus15–16terrainangle definitions p2 and17truncated normal p4.",
+    "Original Eq8a/8b notation appears inconsistent with standard recursive posterior update; retained image without correction.",
+    "Eq14 denominator original uses state superscript(s) with control(j); retained and flagged.",
+    "Terminal weight Eq11 Q_H vsfollowing Q_T preserved.",
+    "Upward normal projection points downhill for a graph h under usual convention; original steepest-ascent claim is preserved with note.",
+    "Figure4 plots violin distributions, although prose calls them histograms.",
+    "50Hz is a general observed target, not a universal proven deadline; simulation only."
+  ]
+}

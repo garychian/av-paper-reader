@@ -1,0 +1,210 @@
+{
+  "source": "data/local-documents/p35/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        290,
+        554,
+        453
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 2,
+      "rect": [
+        317,
+        71,
+        554,
+        226
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        58,
+        71,
+        554,
+        292
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        58,
+        70,
+        554,
+        286
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        76,
+        102,
+        538,
+        264
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        58,
+        102,
+        554,
+        184
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        136,
+        225,
+        477,
+        344
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        329,
+        381,
+        541,
+        466
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 7,
+      "rect": [
+        329,
+        497,
+        554,
+        552
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        71,
+        350,
+        284,
+        412
+      ]
+    },
+    {
+      "id": "table7",
+      "page": 8,
+      "rect": [
+        317,
+        350,
+        554,
+        438
+      ]
+    },
+    {
+      "id": "table8",
+      "page": 8,
+      "rect": [
+        330,
+        478,
+        542,
+        533
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        377,
+        463,
+        554,
+        497
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        85,
+        384,
+        295,
+        419
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        317,
+        474,
+        554,
+        507
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        58,
+        163,
+        295,
+        215
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        323,
+        128,
+        554,
+        180
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 5,
+      "rect": [
+        351,
+        299,
+        554,
+        343
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 5,
+      "rect": [
+        357,
+        507,
+        554,
+        526
+      ]
+    }
+  ],
+  "notes": [
+    "Main text pages1-8 plus Acknowledgment p9 before References;references9-10 excluded.",
+    "MAC normally Motion-Aware Coherence but p5 once calls Motion-Agnostic Constraint; note same acronym inconsistent expansion.",
+    "Equation5 R_i=diag(cos theta_i,sin theta_i) called rotation matrix; not standard planar rotation, preserve original.",
+    "Table7 WOMD2s bestMR/mAP but3s betterminFDE/minADE; textclaim2sbestoverall not allmetrics.",
+    "Table6 dualstage minAHE.085 worsensbaseline.083; temporalbridging/MACimprove, do not claim every stage improves heading.",
+    "Table3 caption says all singlemodel, prose calls ensemble-based competitors; preserve and annotate.",
+    "Table1 ensemble minFDE1ours3.71 worseDeMo3.70, MR6ours.13 worseDeMo.12; avoidallmetricsbest."
+  ]
+}

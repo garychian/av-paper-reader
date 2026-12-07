@@ -1,0 +1,61 @@
+(Fig. 1(a)), they are hard to interpret and describe the en-      the separate processing of these tasks hinders the optimiza-
+vironment, answer questions about it, or provide relevant      tion process, resulting in suboptimal performance. To ad-
+contextual information (i.e., VQA, scene description).           dress this, we propose to initialize a set of world queries us-
+   Recently, vision-language models (VLMs) [6, 27, 31]     ing the raw BEV features (before LLM processing). These
+have achieved remarkable advancements in general vision     queries are then enhanced with world knowledge from text
+tasks by leveraging world knowledge and causal reason-     tokens through causal attention in the LLM. As a result,
+ing capabilities and have been successfully applied in au-     by using the world-knowledge-enhanced queries to inter-
+tonomous driving scenes [44, 50]. As shown in Fig. 1(b),      act with the LLM-processed BEV features via a current to
+these driving VLMs are capable of performing tasks such as      future link, we ensure that the generated scene evolutions
+answering complex queries about the driving environment,      are enriched with world knowledge, effectively bridging the
+generating descriptions of scenes, and reasoning about the     gap between generation and understanding.
+relationships between various entities.  However, while      By consolidating 3D scene understanding and future
+they improve understanding of the current driving envi-     scene generation within a single framework, HERMES es-
+ronment, they still lack predictive capabilities for how the      tablishes a unified representation that seamlessly accom-
+scene will evolve. This gap limits their effectiveness in au-     modates both tasks, offering a holistic perspective on driv-
+tonomous driving, where both 3D scene understanding and     ing environments. This marks a significant step toward a
+future scene prediction are necessary for informed decision-      unified DWM, demonstrating the feasibility of integrated
+making. This naturally gives rise to the question: how can      driving understanding and generation.  Extensive experi-
+world knowledge and future scene evolutions be seamlessly     ments validate the effectiveness of our HERMES in terms
+integrated into a unified world model?                         of both tasks.  Notably, our method significantly reduces
+                                                                the error by 32.4% compared to the current state-of-the-   Driven by the above motivation, in this paper, we pro-
+                                                                          art (SOTA) method [65] for generation.   Additionally,pose a unified world model that connects both understand-
+                                                                   for the understanding task, our approach outperforms theing and generation tasks. Our method is referred to as HER-
+                                          SOTA [50] by 8.0% under the CIDEr metric on the chal-MES, as illustrated in Fig. 1(d), distinguishes itself from
+                                                             lenging OmniDrive-nuScenes dataset [50].conventional methods, which typically specialize in either
+                                                    Our major contributions can be summarized as follows:generation or scene understanding (e.g., VQA and caption).
+                                                              1) In this paper, we propose HERMES, which tames theHERMES extends the capabilities of large language mod-
+                                     LLM to understand the autonomous driving scene and pre-els (LLMs) to simultaneously predict future scenes and un-
+                                                                     dict its evolutions simultaneously. To the best of our knowl-derstand large-scale spatial environments, particularly those
+                                                             edge, this is the first world model that can unify the 3Dencountered in autonomous driving. However, constructing
+                                                            understanding and generation task; 2) We introduce worldsuch a unified model is a highly non-trivial problem, as it
+                                                               queries to capture and integrate world knowledge from textrequires overcoming several key challenges:
+                                                                tokens, ensuring that the generated scene evolutions are
+  Large spatiality in multi-view. LLMs typically face
+                                                             not only contextually aware but also enriched with world
+max token length limits, especially in autonomous driving,
+                                                        knowledge.  This scheme effectively bridges the gap be-
+where multiple surrounding views must be processed (e.g.,
+                                                      tween the understanding and generation tasks, enabling a
+six-view images in the nuScenes dataset [4]). Directly con-
+                                                   more coherent and accurate prediction of future scenes.
+verting these multi-view images into tokens would exceed
+the token limit and fail to capture the interactions among
+                                                          2. Related Workdifferent views. To address this, we propose to tokenize the
+input via a Bird’s-Eye View (BEV) representation. It offers    World  Models  for  Driving. Driving  World  Models
+two key benefits: 1) BEV effectively compresses the sur-    (DWMs) [14] have gained considerable attention in au-
+rounding views into a unified latent space, thus overcoming     tonomous driving for obtaining comprehensive environ-
+the token length limitation while retaining key spatial infor-     mental representation and predicting future states based on
+mation. 2) BEV preserves geometric spatial relationships      action sequences. Current research mainly focuses on the
+between views, allowing the model to capture interactions      generation, whether in 2D [35, 53, 73] or 3D [36, 37].
+between objects and agents across multiple perspectives.            Specifically, most pioneering 2D world models perform
+  The integration between understanding and genera-     a video generation for driving scenarios.  GAIA-1 [16]
+tion. A straightforward way to unify scene understanding       first introduced a learned simulator based on an autore-
+and generation would be to share the BEV features and ap-      gressive model.  Recent work further leverages the large
+ply separate models for understanding (via LLMs) and gen-      scale of data [21, 63, 68] and more powerful pre-training
+eration (via a future generator), as presented in Fig. 1(c).     models, significantly enhancing generation quality regard-
+However, this approach fails to leverage the potential inter-     ing consistency [11, 54], resolution [12, 21], and control-
+actions between understanding and generation. Moreover,      lability [25, 34, 56, 70].  Concurrently, some studies aim
+
+
+                                                 2

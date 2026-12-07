@@ -1,0 +1,57 @@
+    (a) Transfuser: No attack.               (b) Transfuser: Poltergeist.              (c) Transfuser: SNAL, ϵ = 8.            (d) Transfuser: ESIA (high).
+
+
+
+
+
+    (e) Interfuser: No attack.                   (f) Interfuser: Poltergeist.              (g) Interfuser: SNAL, ϵ = 8.             (h) Interfuser: ESIA (high).
+
+Figure 5. Ldev plots for AD agents. Attacks are with interval d = 1. Left side of the lane centre is positive. We have different x-axis (Frame
+number or Timestep) and y-axis (Distance) scales for different configurations. This is due to the different sequence of actions undertaken
+by the AD system leading to varying driving times. Under strong poltergeist attack on both agents and ESIA on Transfuser, the vehicle
+deviation is very high. In such cases, the agent goes outside the lane and ultimately gets blocked by some obstacle. Deviation under SNAL
+for both agents and under ESIA for Interfuser are comparatively minor.
+
+
+SNAL and ESIA, largely due to higher-magnitude pertur-      tion attacks, even under restricted black-box settings. This
+bations that induce visible distortions. They are sufficient     underlines the need for reliable detection mechanisms.
+to disrupt end-to-end control policies, leading to large lane
+deviations and unsafe maneuvers. However, such perturba-
+tions are easier for human observers to notice. The attack     4.2. Evaluation of AD2
+effectiveness of SNAL increases with ϵ-bound. In case of
+                                                  To evaluate the proposed detection model, we construct
+ESIA, trend with respect to severity is not uniform, which
+                                                          a dataset with continuous multi-camera image streams in
+may be due to the variance in the positions of colour distor-
+                                           CARLA. The driving agent (Transfuser) is deployed on
+tion at critical or non-critical points in the images in differ-
+                                                                  specified routes from the Longest6 benchmark, and images
+ent simulation runs.
+                                                                are recorded at 20Hz. For each sample, we use a pair of
+Effect of attack intervals.   For Poltergeist, reducing the                                                            three-camera frames at time t −1 and t, with pairs col-
+attack interval monotonically worsens performance, with                                                                 lected at 1s intervals to ensure scene variability.  Follow-
+continuous attacks yielding the most catastrophic outcomes.                                                             ing combinations of pairs are present in the dataset: (clean,
+For SNAL and ESIA, the trend is less regular: performance                                                                    clean), (clean, attack), (attack, clean), and (attack, attack).
+sometimes degrades even at longer attack intervals, suggest-                                                             Adversarial perturbations from Poltergeist [16], SNAL [3],
+ing complex interactions between perturbation timing and                                                      and ESIA [20] are added to generate adversarial data. This
+environment dynamics. The effectiveness of these attack                                                                 yields four classes: benign, Poltergeist, SNAL, and ESIA.
+seems to depend on whether perturbations appear over crit-                                                         For each pair, the class label corresponds to the images
+ical elements in the perceived scene. Importantly, we find                                                                        at timestep t.  Train and test splits are kept disjoint by
+that attacks as sparse as twice per second (at 20 Hz control)                                                            using different routes (RouteScenario19 for training and
+can destabilize driving leading to hazardous outcomes.                                                         RouteScenario0 for testing). The class distribution is re-
+Comparison between agents.  There are differences in the     ported in Table 5.
+architectures of the driving agents; Interfuser also includes                                          We report overall accuracy, along with class-wise True
+a safety controller that applies safety constraints in the pre-                                                                 Positive Rate (TPR), False Positive Rate (FPR), and Area
+diction of control actions. Therefore the performance degra-                                                    Under the ROC Curve (AUC). These metrics have been
+dation was less for Interfuser compared to the Transfuser,                                                         widely used in prior work [2] to evaluate adversarial de-
+owing to the safety controller in Interfuser. However, we                                                                       tectors. We compare against three representative detection
+also note that this cautious driving with safety constraints                                                                  baselines:  (i) focus measure operators for per pixel focus
+resulted in timeout of Interfuser agent under normal con-                                                         computation [28], (ii) Kernel PCA based anomaly detection
+ditions (with only 74.24% of route completed) as it drove                                                                    [10], and (iii) CyberDet [29], a ResNet-based adversarial
+slowly with non-essential pre-emptive stops.                                                                    detector. For fairness, multi-camera inputs are handled con-
+   These results together highlight that existing end-to-end      sistently across methods. Further details of baseline imple-
+AD systems remain highly vulnerable to adversarial percep-     mentations are provided in the Supplementary Material.
+
+
+
+                                                     1701

@@ -1,0 +1,60 @@
+                                                       Output
+
+       Feed Forward                                 Unpachify
+       AdaLN-Single                  N×                                              ×N/2      +2.5s
+
+         Cross-view        Neighbor            STDiT3-t             STDiT3-t
+           Attention         Views                                                                                           +5s
+       AdaLN-Single
+                                MVDiT             STDiT3-s         Multi-Head        Seq. Cond.                                                                                                                      #frame                                                                                                                  #box        Cross-attention       Emb.                                            Base Blocks         Control Blocks
+
+         Multi-Head                                                                                          Temporal Transformer with RoPE
+          Self-attention                            Pachify           Seq. Cond. Emb.          Pachify                  Aligned Downsample
+       AdaLN-Single                                                           Text
+                                 Noisy ST Latent  View    Traj.        3D Box BEVMap                                                                invisible obj.
+   MVDiT block                           MagicDrive-V2                   Spatial-Temporal Box Encoder
+Figure 3. Architecture Overview of MagicDrive-V2. To incorporate different conditions for video generation, MagicDrive-V2 adopts a
+two-branch architecture as in [44] with basic STDiT3 blocks from [6, 47]. We propose the MVDiT block for multi-view consistency and
+Spatial-Temporal (Box/Traj.) Encoder to inject condition into the Spatial-Temporal (ST) Latent.
+
+attention layers from LDM [31] and ControlNet’s [44] ad-    \mat h bf{T r}^{0}_{t}=[\mb{R}_{t}^{0},\mb{t}_{t}^{0} ]. All geometric data, except \mathbf{Tr}_{t}^{0}, is param-
+ditive encoding for grid-shaped control signals are lead-      eterized in the ego car’s local LiDAR frame.
+ing methods in controllable diffusion-based generation. In   LDMs and Flow Matching.  For high-resolution image
+the street-view generation, MagicDrive [12] and Magic-      generation, Rombach et al. [31] propose Latent Diffusion
+Drive3D [11] integrate 3D bounding boxes, BEV maps, ego     Models (LDMs), using a pre-trained VAE for image down-
+trajectories, and camera poses for multi-view street scene     sampling and diffusion models for latent generation. This
+synthesis. However, these methods are limited to spatial en-     manner is widely adopted in both image generation [6, 10]
+coding and are not directly applicable to spatial-temporal la-     and video generation [2, 3, 47].  MagicDrive-V2 is also
+tents from 3D VAE [43], as shown in Figure 2. MagicDrive-     based on the VAE+diffusion formulation. With the latest
+V2 presents a novel control paradigm for spatial-temporally     advancement on diffusion models, Esser et al. [10] propose
+compressed latents from 3D VAE, enabling the controllable      to train large scale diffusion models through simulation-free
+generation of high-resolution long videos.                         rectified flow [24, 25] and v-prediction loss [10]:
+
+                                         \ mb { z} _ {t}                        &=
+3. Preliminary
+                                                   t \ m b {z}_{1} +  (1-t )\ e psi l on \\   \mathcal{L}_{CFM}&=\mathbb{E}_{\epsilon\sim\mathcal{N}(0,I)}\|v_{\Theta}(\mb{z}_{t},t)-(\mb{z}_{1}-\epsilon)\|_{2}^{2}\text{,}    (2)
+Problem Formulation.   This paper addresses control-                                                     where z1  is the  latent of video from the VAE,  t ∼
+lable high-resolution and long video generation for street                                                       lognorm(0, 1) is timestep and vΘ is the model.
+views. Given a sequence of frame descriptions  \ifmmode\lbrace\textbraceleft\fi{S}_{t}\},t\in\dots}
+                  , the goal is to generate corresponding street-
+                                                          4. Methodsview videos from latent variables \ m  athb f{I} ),  i.e.,
+\ifmmo d e \lbra ce\textbraceleft{I}_{c,t}\}\mathcal{S}_{t}\},{z} ), where c    \in  \ { 0 ,\dotsC\ } denotes the     4.1. Overview of MagicDrive-V2
+C camera views. Here, high resolution indicates that  \mathbf{I}has
+                                                            Figure 3 illustrates an overview of the model architec-a high resolution, and long video implies that T is large.
+                                                                        ture.  Based on the STDiT-3 blocks Zheng et  al. [47],  To describe a street-view video, we adopt the condi-
+                                             we introduce Multi-View DiT (MVDiT) block for multi-tions outlined in [11, 12].   Specifically, frame descrip-
+                                                      view generation and employ cross-attention [31] for text,tions \m a thb f { S}_ {t }=\{\mb{C},{M}_{t},{B}_{t},{Tr}_{t}^{0}\ } include the camera poses
+                                                             boxes, camera views, and trajectories, alongside an addic-\ifm m ode    \lbrace\textbraceleft\fi{C}_{c}\}=[\mb{R}_{c},\mb{t}_{c} ]1, a road map \m a thb f{M}_{t}\in\{0,1\}^{w\timesh\times}        repre-
+                                                                       tive branch [44] for maps to inject control signals.senting a w  \times h meter road area in BEV with c semantic
+                                                                  Nevertheless, the spatial encoding of control signals [12,classes, 3D bounding boxes \m a thbf     {B}_{t}=\{(c_i,b_i)\}_{i=1}^{N}   where each
+                                                              27, 39, 40, 46] is incompatible with spatial-temporal la-object is described by a box b_ i =\{(x _j,   y_j,z_j)\}_{j=1}^{8}\in\mathbb{R}^{8\times3}
+                                                                         tents, as illustrated in Figure 2. Consequently, the encoderand class c_ i  \in{C}, text  \mathbf{L}adding information for the whole
+                                                                   for each control signal is reformulated, exemplified by thevideo (e.g., weather and time of day), and the ego vehi-
+cle trajectory \mathbf{Tr}_{t}^{0} which describes the transformation from      spatial-temporal box encoder on the right of Figure 3. Fur-
+                                                                   ther details are provided in Section 4.3.the LiDAR coordinate of each frame to the first frame, i.e.,
+                                                                 Besides, MagicDrive-V2 enriches text control beyond
+   1Typically, cameras are fixed throughout the video.                    previous works (e.g. [12]) by generating contextual descrip-
+
+
+
+                                                     28137

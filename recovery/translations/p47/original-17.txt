@@ -1,0 +1,60 @@
+     Deng, Zhiqi Li, et al.  Drivemlm:  Aligning multi-modal      [64] Senqiao Yang, Jiaming Liu, Ray Zhang, Mingjie Pan, Zoey
+      large language models with behavioral planning states for          Guo, Xiaoqi Li, Zehui Chen, Peng Gao, Yandong Guo, and
+     autonomous driving. arXiv:2312.09245, 2023. 3                   Shanghang Zhang.  Lidar-llm: Exploring the potential of
+[53] Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jia-            large language models for 3d lidar understanding.  arXiv
+     gang Zhu, and Jiwen Lu. Drivedreamer: Towards real-world-            preprint arXiv:2312.14074, 2023. 10
+     driven world models for autonomous driving.  In Proc. of      [65] Zetong Yang, Li Chen, Yanan Sun, and Hongyang Li. Visual
+     European Conference on Computer Vision, 2024. 2                    point cloud forecasting enables scalable autonomous driving.
+[54] Yuqi Wang, Jiawei He, Lue Fan, Hongxin Li, Yuntao Chen,           In Proc. of IEEE Intl. Conf. on Computer Vision and Pattern
+     and Zhaoxiang Zhang.  Driving into the future: Multiview           Recognition, 2024. 1, 2, 3, 6, 10
+      visual forecasting and planning with world model for au-      [66] Dingyuan Zhang, Dingkang Liang, Zichang Tan, Xiaoqing
+     tonomous driving. In Proc. of IEEE Intl. Conf. on Computer           Ye, Cheng Zhang, Jingdong Wang, and Xiang Bai. Make
+     Vision and Pattern Recognition, 2024. 1, 2                          your vit-based multi-view 3d detectors faster via token com-
+[55] Julong Wei,  Shanshuai Yuan,  Pengfei  Li, Qingda Hu,            pression. In Proc. of European Conference on Computer Vi-
+    Zhongxue Gan,  and Wenchao Ding.    Occllama:  An            sion, pages 56–72, 2024. 4
+     occupancy-language-action generative world model for au-      [67] Lunjun Zhang, Yuwen Xiong, Ze Yang, Sergio Casas, Rui
+     tonomous driving. arXiv:2409.03272, 2024. 3                     Hu, and Raquel Urtasun. Learning unsupervised world mod-
+[56] Yuqing Wen, Yucheng Zhao, Yingfei Liu, Fan Jia, Yan-             els for autonomous driving via discrete diffusion. In Proc. of
+     hui Wang, Chong Luo, Chi Zhang, Tiancai Wang, Xiaoyan              Intl. Conf. on Learning Representations, 2023. 1, 3
+     Sun, and Xiangyu Zhang. Panacea: Panoramic and control-      [68] Yumeng Zhang, Shi Gong, Kaixin Xiong, Xiaoqing Ye, Xiao
+      lable video generation for autonomous driving. In Proc. of           Tan, Fan Wang, Jizhou Huang, Hua Wu, and Haifeng Wang.
+    IEEE Intl. Conf. on Computer Vision and Pattern Recogni-          Bevworld: A multimodal world model for autonomous driv-
+      tion, 2024. 2                                                        ing via unified bev latent space.  arXiv:2407.05679, 2024.
+[57] Xinshuo Weng, Junyu Nan, Kuan-Hui Lee, Rowan McAllis-         2
+       ter, Adrien Gaidon, Nicholas Rhinehart, and Kris M Kitani.      [69] Zheng Zhang, Yeyao Ma, Enming Zhang, and Xiang Bai.
+     S2net: Stochastic sequential pointcloud forecasting. In Proc.          Psalm:  Pixelwise segmentation with  large multi-modal
+      of European Conference on Computer Vision, 2022. 1, 3              model.  In Proc. of European Conference on Computer Vi-
+                                                                                 sion, 2024. 3[58] Jiannan Wu, Muyan Zhong,  Sen  Xing,  Zeqiang  Lai,
+    Zhaoyang Liu, Wenhai Wang, Zhe Chen, Xizhou Zhu, Lewei      [70] Guosheng  Zhao,  Xiaofeng Wang,  Zheng  Zhu,  Xinze
+     Lu, Tong Lu, et al.  Visionllm v2: An end-to-end general-          Chen, Guan Huang,  Xiaoyi Bao, and Xingang Wang.
+       ist multimodal large language model for hundreds of vision-           Drivedreamer-2: Llm-enhanced world models for diverse
+     language tasks. In Proc. of Advances in Neural Information            driving video generation. arXiv:2403.06845, 2024. 1, 2
+     Processing Systems, 2024. 3                                     [71] Zongchuang Zhao, Haoyu Fu, Dingkang Liang, Xin Zhou,
+[59] Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo,          Dingyuan Zhang, Hongwei Xie, Bing Wang, and Xiang Bai.
+    Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao.          Extending large vision-language model for diverse interac-
+     Drivegpt4: Interpretable end-to-end autonomous driving via             tive tasks in autonomous driving. arXiv:2505.08725, 2025.
+      large language model. IEEE Robotics and Automation Let-             5, 9
+      ters, 2024. 3                                                    [72] Wenzhao Zheng, Weiliang Chen, Yuanhui Huang, Borui
+                                                                  Zhang, Yueqi Duan, and Jiwen Lu. Occworld: Learning a[60] Ziyang Yan, Wenzhen Dong, Yihua Shao, Yuhang Lu, Liu
+                                                              3d occupancy world model for autonomous driving. In Proc.     Haiyang, Jingwen Liu, Haozhe Wang, Zhe Wang, Yan Wang,
+                                                                                of European Conference on Computer Vision, 2024. 3     Fabio Remondino, et al.  Renderworld: World model with
+      self-supervised 3d label. arXiv:2409.11356, 2024. 3             [73] Wenzhao Zheng, Zetian Xia, Yuanhui Huang, Sicheng Zuo,
+                                                                                    Jie Zhou, and Jiwen Lu. Doe-1: Closed-loop autonomous[61] Chenyu Yang, Yuntao Chen, Hao Tian, Chenxin Tao, Xizhou
+                                                                            driving with large world model. arXiv:2412.09627, 2024. 2     Zhu, Zhaoxiang Zhang, Gao Huang, Hongyang Li, Yu Qiao,
+    Lewei Lu, et al.  Bevformer v2: Adapting modern image      [74] Yunsong Zhou, Linyan Huang, Qingwen Bu,  Jia Zeng,
+     backbones to bird’s-eye-view recognition via perspective su-          Tianyu Li, Hang Qiu, Hongzi Zhu, Minyi Guo, Yu Qiao, and
+      pervision. In Proc. of IEEE Intl. Conf. on Computer Vision         Hongyang Li. Embodied understanding of driving scenarios.
+    and Pattern Recognition, 2023. 3, 9                                   In Proc. of European Conference on Computer Vision, pages
+                                                                  129–148, 2024. 3[62] Honghui Yang, Sha Zhang, Di Huang, Xiaoyang Wu, Haoyi
+     Zhu, Tong He, Shixiang Tang, Hengshuang Zhao, Qibo Qiu,      [75] Haoyi Zhu, Honghui Yang, Xiaoyang Wu, Di Huang, Sha
+     Binbin Lin, et al. Unipad: A universal pre-training paradigm          Zhang, Xianglong He, Tong He, Hengshuang Zhao, Chun-
+      for autonomous driving. In Proc. of IEEE Intl. Conf. on Com-          hua Shen, Yu Qiao, et al.  Ponderv2: Pave the way for
+     puter Vision and Pattern Recognition, 2024. 3, 4                   3d foundation model with a universal pre-training paradigm.
+                                                                      arXiv:2310.08586, 2023. 3, 4[63] Jiazhi Yang, Shenyuan Gao, Yihang Qiu, Li Chen, Tianyu Li,
+                                                                     [76] Vlas Zyrianov, Henry Che, Zhijian Liu, and Shenlong Wang.    Bo Dai, Kashyap Chitta, Penghao Wu, Jia Zeng, Ping Luo,
+                                                                   Lidardm: Generative lidar simulation in a generated world.      et al. Generalized predictive model for autonomous driving.
+                                                                      arXiv:2404.02903, 2024. 1, 3     In Proc. of IEEE Intl. Conf. on Computer Vision and Pattern
+     Recognition, 2024. 2
+
+
+                                                 17

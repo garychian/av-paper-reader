@@ -1,0 +1,70 @@
+                      This ICCV paper is the Open Access version, provided by the Computer Vision Foundation.
+                                 Except for this watermark, it is identical to the accepted version;
+                                the final published version of the proceedings is available on IEEE Xplore.
+
+
+
+
+
+           MagicDrive-V2: High-Resolution Long Video Generation
+                 for Autonomous Driving with Adaptive Control
+
+
+          Ruiyuan Gao1, Kai Chen2, Bo Xiao3, Lanqing Hong4, Zhenguo Li4, Qiang Xu1
+            1CUHK 2HKUST  3Huawei Cloud  4Huawei Noah’s Ark Lab
+                     {rygao,qxu}@cse.cuhk.edu.hk, kai.chen@connect.ust.hk,
+                        {xiaobo15,honglanqing,li.zhenguo}@huawei.com
+
+
+                 Abstract                               Resolution Comparison
+
+  The rapid advancement of diffusion models has greatly             DriveDreamer    GAIA-1          MagicDrive                   Vista
+improved video synthesis, especially in controllable video               128×192       225×512          224×400×6             576×1024
+generation, which is vital for applications like autonomous
+driving. Although DiT with 3D VAE has become a standard
+framework for video generation, it introduces challenges in
+controllable driving video generation, especially for frame-
+wise geometric control, rendering existing methods inef-
+fective. To address these issues, we propose MagicDrive-
+V2, a novel approach that integrates the MVDiT block
+                                                                                                                      MagicDrive-V2 848×1600×6
+and spatial-temporal conditional encoding to enable multi-
+view video generation and precise geometric control. Ad-                  VistaGAIA-125 fr.26 fr.                   Frame Count Comparison(1 inference only)
+ditionally, we introduce an efficient method for obtain-                 DriveDreamerMagicDrive32 fr. 60 fr.
+ing contextual descriptions for videos to support diverse                                                                      MagicDrive-V2 241 fr.
+                                                                  Figure 1.  MagicDrive-V2 generates high-resolution and longtextual control, along with a progressive training strat-
+                                                                  videos with multi-view and control supports, significantly exceed-
+egy using mixed video data to enhance training efficiency
+                                                                    ing the limitation of previous works [12, 13, 16, 36].
+and generalizability.  Consequently, MagicDrive-V2 en-
+ables multi-view driving video synthesis with 3.3× resolu-
+                                                    The introduction of DiT [29, 47] and 3D VAE [43, 47]
+tion and 4× frame count (compared to current SOTA), rich
+                                                          has substantially alleviated these challenges.  3D VAE
+contextual control, and geometric controls.  Extensive ex-
+                                                            reduces computational overhead by performing  spatial-
+periments demonstrate MagicDrive-V2’s ability, unlocking
+                                                          temporal compression, effectively decreasing the computa-
+broader applications in autonomous driving. Project page:
+                                                                    tional cost of video generation by an order of magnitude.
+flymin.github.io/magicdrive-v2/
+                                                DiT enables quality improvements in generation with more
+                                                    model parameters and extensive data. Consequently, many
+1. Introduction                                                                  text-to-video methods leverage DiT with 3D VAE for high-
+                                                                 quality generation [43, 47]. However, autonomous drivingThe rapid advancements in diffusion models and control-
+                                                                 requires multi-view generation with geometry control. Howlable generation has substantially broadened its range of ap-
+                                                                   to effectively leverage the DiT with 3D VAE to achieve suchplications [20, 38]. Especially for autonomous driving, con-
+                                                                 controllable generation remains an open problem.trollable generation of high-resolution and long videos has
+become a critical research focus [27, 42]. High resolution      One of the most critical issue from controllable genera-
+facilitates the identification of fine details [22], while long      tion in autonomous driving is geometry control, which in-
+videos provide richer interaction for evaluating and improv-     volves the positioning of objects and the road structures.
+ing algorithms [42]. These capabilities are indispensable for     These geometric conditions are typically time-dependent,
+enhancing the performance and reliability of autonomous     meaning they correspond to individual video frames in a
+systems [12, 36]. However, due to limitations in model scal-     one-to-one manner. With 2D VAEs [2, 31], this characteris-
+ability and the compression capability of VAEs [2, 31], ex-       tic allows control methods designed for images [44] to be
+isting methods [12, 13] are significantly constrained by both     seamlessly extended to video generation [12].  However,
+resolution and frame count, as shown in Figure 1.          3D VAE [43, 47] disrupts this alignment, as illustrated in
+
+
+
+                                                     28135

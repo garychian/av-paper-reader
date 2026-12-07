@@ -1,0 +1,290 @@
+{
+  "source": "data/local-documents/p25/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        316,
+        246,
+        555,
+        465
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        58,
+        72,
+        555,
+        247
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        58,
+        73,
+        555,
+        241
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 8,
+      "rect": [
+        59,
+        92,
+        555,
+        153
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 8,
+      "rect": [
+        59,
+        196,
+        555,
+        262
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 8,
+      "rect": [
+        317,
+        311,
+        555,
+        360
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 6,
+      "rect": [
+        87,
+        683,
+        297,
+        719
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 6,
+      "rect": [
+        385,
+        102,
+        556,
+        125
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 6,
+      "rect": [
+        387,
+        155,
+        556,
+        193
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 6,
+      "rect": [
+        340,
+        276,
+        556,
+        316
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 6,
+      "rect": [
+        370,
+        371,
+        556,
+        405
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 6,
+      "rect": [
+        323,
+        425,
+        556,
+        446
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 6,
+      "rect": [
+        392,
+        470,
+        556,
+        508
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 6,
+      "rect": [
+        367,
+        510,
+        556,
+        532
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 6,
+      "rect": [
+        319,
+        647,
+        565,
+        718
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 7,
+      "rect": [
+        81,
+        105,
+        297,
+        141
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 7,
+      "rect": [
+        70,
+        237,
+        297,
+        275
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 7,
+      "rect": [
+        147,
+        456,
+        297,
+        477
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 7,
+      "rect": [
+        138,
+        537,
+        297,
+        558
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 7,
+      "rect": [
+        122,
+        641,
+        297,
+        677
+      ]
+    },
+    {
+      "id": "equation15",
+      "page": 7,
+      "rect": [
+        142,
+        699,
+        297,
+        720
+      ]
+    },
+    {
+      "id": "equation16",
+      "page": 7,
+      "rect": [
+        361,
+        156,
+        556,
+        178
+      ]
+    },
+    {
+      "id": "equation17",
+      "page": 3,
+      "rect": [
+        384,
+        680,
+        491,
+        701
+      ]
+    },
+    {
+      "id": "equation18",
+      "page": 4,
+      "rect": [
+        390,
+        350,
+        487,
+        367
+      ]
+    },
+    {
+      "id": "equation19",
+      "page": 4,
+      "rect": [
+        367,
+        412,
+        513,
+        440
+      ]
+    },
+    {
+      "id": "equation20",
+      "page": 7,
+      "rect": [
+        112,
+        577,
+        245,
+        603
+      ]
+    },
+    {
+      "id": "equation21",
+      "page": 7,
+      "rect": [
+        345,
+        104,
+        536,
+        122
+      ]
+    }
+  ],
+  "notes": [
+    "Mainbody1–8 beforeReferences;references8–10excluded,noappendix.",
+    "Equations17–21 are unnumbered originals:actionset,centerline,boundary,deviationthreshold,navigationaccuracy.",
+    "OriginalstageM8N10 definitionNrollouts Mroundscontradictsprose8rollouts10interactions; retain.",
+    "OriginalRL learningrate1x10^3 unusual, not silentlycorrected.",
+    "Table1Avg columns not simplemeanof1/2/3s, aggregation unspecified.",
+    "Eq1minhasnoexplicitminimizationindex; Eq7/10upperlimituses t as summationbound, originalpreserved;Eq9textcrossref11 notobjective.",
+    "Table2oursnotbestEVarrival/exitnavigation; keepmetric-specificclaims."
+  ]
+}

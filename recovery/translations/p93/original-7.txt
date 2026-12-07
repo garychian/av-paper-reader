@@ -1,0 +1,66 @@
+                          min6          min1                           Components     4D-occ ↑  Sem. Forecasting ↑    Map Seg. ↑
+      Enc.  Pre-training                                                         Enc.   Occ.   E.p.  Sem.              Labeled samples     Labeled samples
+                ADE ↓FDE ↓ADE ↓FDE ↓                                                    n/a      102   103   105   102   103   105
+          UnO     0.834   1.43   1.84   3.70              ✓                    79.4     50.3   56.7   58.4   18.5   27.8   34.1
+                                                   ✓   ✓             78.9     60.2   62.3   63.4   20.9   28.9   35.8
+          GASP    0.617   1.06   1.39   2.87              ✓      ✓      81.9     60.8   63.5   64.0   22.0   30.2   35.6
+                                                   ✓   ✓   ✓      81.6     59.3   64.5   64.1   30.6   35.2   40.0
+                      -       0.880   1.64   1.70   3.58
+          UnO     0.902   1.51   1.62   3.15              ✓                      n/an/a     19.350.5   51.765.4   76.776.8   10.120.2   34.134.2   45.644.9
+          GASP    0.706   1.27   1.42   2.74              ✓   ✓               n/a     60.1   68.1   77.0   25.4   35.1   43.7
+                                                   ✓      ✓        n/a     60.6   67.3   77.3   23.7   37.1   43.9
+                                                   ✓   ✓   ✓        n/a     59.8   68.3   77.0   29.1   40.0   45.7
+Table 1.  Ego-trajectory prediction the full Argoverse 2 sensor
+dataset, using frozen (   ) and unfrozen (   ) encoders.                                                                  Table 2.  Ablation over the pre-training components of GASP.
+                                            We show performance directly obtained from pre-training (4D
+                                                                      occ. P@R70) and its generalization to downstream tasks (Seman-
+Results: While lidar-only map segmentation is underex-
+                                                                                       tic BEV Forecasting and Map Segmentation) when finetuned on
+plored, we note that GASP outperforms SotA camera-only                                                                            different amounts of labeled samples. We ablate each component
+setups [34]. As shown in Fig. 6a, when freezing the encoder     added to UnO with the sensor encoder frozen (   ) and unfrozen (
+and training only the map segmentation head, GASP con-          ) as well as performance with no pre-training.
+sistently outperforms the baseline across all training set
+sizes. Our method reaches saturation at 104 training sam-
+ples, indicating that it learned highly generalizable features.     4.6. Ablations
+The trend persists when unfreezing the encoder, shown
+in Fig. 6b.                                          To understand the key contributors to our pre-training strat-
+                                                                egy, we systematically ablate its components and analyze
+  The results suggest that our pre-trained model captures                                                                       their individual impact. See Appendix C for details.
+essential features for online mapping, even pedestrian cross-
+ings, despite never being trained to detect them. The perfor-     Loss terms: We introduce different loss terms incremen-
+mance gap between the frozen and unfrozen models at 105      tally and measure their effect on final performance. The
+training samples is only 5 mIoU, highlighting that much of      results, summarized in Tab. 2, highlight the relative con-
+the necessary information for map segmentation is encoded      tribution of each term and show a significant boost when
+during pre-training. For exact metrics, see Appendix B.2.       combined.
+
+                                                        Rotation augmentation: We vary the maximum rotation
+                                                            angle for data augmentation to determine its influence on
+4.5. Ego-trajectory prediction                                                    model robustness. The results are presented in Tab. 3. This
+                                                         augmentation yields significant and consistent improve-
+To evaluate the model’s understanding of the ego vehicle’s
+                                                      ments for both UnO and GASP between ±5° and ±45°.
+future trajectory under our proposed pre-training scheme,
+                                        We opt to use ±20° as a default. Additionally, we investi-
+we start by inspecting its predicted paths.  In Fig. 7 the
+                                                               gate the effect of translation and jitter augmentations, which
+model proposes multiple plausible modes, indicating an
+                                                    do not yield meaningful improvements, see Appendix C.3.
+awareness of multi-modal future motion and drivable ar-
+eas. To further assess its learned motion understanding in a     Missing rays: We examine the effect of adding supervision
+structured geometric representation, including velocity, we      for missing lidar rays. Quantitative results in Appendix C.2,
+employ a simple trajectory decoder as a post-training step.     do not show a significant impact, as the effect of missing
+The decoder aggregates information from the feature map,     rays is not explicitly captured by the current metrics. How-
+Z, via deformable attention [65] into latent template tra-      ever, the primary benefit is visually apparent in Fig. 8. Miss-
+jectories that are later decoded into 2D coordinates with an     ing ray supervision reduces prediction noise in regions with
+MLP. It is trained with an imitation-learning objective be-     sparse supervision, such as near region-of-interest bound-
+tween the predicted and recorded trajectory.                      aries or towards an unobstructed horizon. Additionally, we
+                                                            note a reduction in occupancy halos above vehicles, which
+Results: In Tab. 1 we report minADE1&6, and minFDE1&6,
+                                                     were reported as a failure case in previous work [2].
+standard  metrics  for motion  forecasting  in Argoverse.
+These metrics are analogous to L2-planning metrics re-    DINOv2 components: To evaluate the role of DINOv2 fea-
+ported in end-to-end driving works [24, 52], whilst still al-      tures, we alter the number of components (8, 16, and 32)
+lowing for multiple trajectory proposals. The results show     and observe the impact on performance. We conclude that
+that GASP captures future ego motion better than UnO in      learning to predict the 16 most important components yields
+both settings, and significantly outperforms training from     good results across all three tasks with the full results re-
+scratch, despite using the full amount of trajectory labels.       ported in Appendix C.1.

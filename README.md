@@ -2,6 +2,10 @@
 
 以 92 篇精选自动驾驶论文（2025-10 至 2026-09）为起点，扩展收录被文库至少3篇不同论文引用的文献。原始精选有中文译文，新增引用文献的译文状态单独显示。界面是简体中文。
 
+## 恢复已有论文（Mac）
+
+实际的 **92篇原文PDF和92篇中文全文译文**保存在 `recovery/local-documents/<论文ID>/`，由 Git LFS 管理；不是只有翻译完成记录。请先安装 Git LFS，再拉取大文件并按照 [Mac恢复说明](recovery/README.md) 校验、创建全新文档库。恢复压缩包以20个 LFS 分卷保存，运行 `python3 recovery/assemble-archive.py` 可合并为 `paper-reader-recovery.zip`。数据库和个人标注不上传 Git，已有文档库不会被恢复脚本覆盖或合并。
+
 ## 运行
 
 需要 Node.js 20 或更高。

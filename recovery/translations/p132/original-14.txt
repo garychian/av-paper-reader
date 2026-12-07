@@ -1,0 +1,61 @@
+                                     (a) UniAD                                                               (b) CorrectAD
+
+
+
+
+
+                         Drive off the road                                            Decelerate and stop
+
+
+
+
+
+                     Bypass when approaching                                        Bypass in advance
+
+Figure 17: Visualization of two examples before and after self-correction on nuScenes validation set. (a) We show two hard examples
+from the validation set, “a low-visibility night”, “bypass in dense traffic flow”. (b) Our framework can fix these examples.
+
+
+ Multimodal  Multi-view                                             et al. 2022) on the NAVSIM navtest (Dauner et al. 2024)
+                      FID ↓CLIP ↑FVD ↓NDS ↑
+   Prompt    Spatial Attn                                     closed-loop benchmark, indicating better planning robust-
+                                                                    ness.   %     %       25.65   72.28   97.32   25.23
+   !     %       17.23    79.5    95.18   36.37
+                                                    Method    NC↑DAC↑TTC↑Comf.↑EP↑  PDMS↑
+   !     !       15.08   86.73   94.51   36.58
+                                                LTF         97.4  92.8   92.4   100   79.0    83.8
+Table 8: Ablation of the Multimodal prompt and Multi-view Spatial      +CorrectAD 98.0  93.2   93.3   100   79.3 84.7 (+0.9)
+Attn in DriveSora.
+                                                                     Table 10: Closed-loop results on NAVSIM navtest benchmark.
+
+     Method     FVD↓  Object mAP↑Map mIoU↑
+                                                     Case study of CorrectAD.  Tab. 11 presents a case study of CFGT ext,F ore,Back  94.60      24.55        35.96
+                                                                       failure scenarios concerning UniAD in the nuScenes valida-   CFGT ext,F ore     89.12      24.70        34.40
+                                                                    tion set over three iterations. It tracks the model’s ability to    CFGT ext       83.63      20.05        34.26
+                                                               address previously unresolved cases and handle new failures.  CFGMagicDrive   164.48     26.18        35.02
+                                                                                 Initially, there were 22 total failures (Iteration 0). Throughout
+                                                                  the iterations, the number of old unresolved cases decreases,
+        Table 9: Ablation on the classifier-free guidance.
+                                                       and by Iteration 3, the model reduces the total failures to 14
+                                                           with 10 unresolved old cases and 4 new ones. This demon-
+                                                                        strates a model improvement with a 62.5% error resolution
+leading to the lowest FID of 15.08 and the highest CLIP and                                                                              rate. The rate of new errors (“forgetting rate”) remains within
+NDS scores of 86.73 and 36.58, respectively, demonstrating                                                             a manageable range, indicating effective model updates. With
+the complementary effects of these features in enhancing                                                   more iterations, it’s hopeful that the model will get even
+DriveSora’s performance.                                                                 stronger and more adaptable, leading to better accuracy and
+Ablation of Classifier-free Guidance. We compared various                                                                           reliability in future model versions.
+CFG methods, considering both conditional and uncondi-
+tional foreground and background elements, as summarized
+in Tab. 9. Our proposed method, CFGT ext,F ore,Back, was
+evaluated alongside other approaches. When we excluded
+the unconditional sketch (CFGT ext,F ore) or both sketch and              Iteration    Old ↓   New ↓     Total ↓
+background (CFGT ext), we observed slightly better FVD                                                               0              -             -        22
+scores, but these configurations exhibited more significant                                                               1         18        1        19
+differences in BEV segmentation and 3D object detection.                                                               2         13        3        16
+Additionally, we tested CFGMagicDrive from MagicDrive                                                               3         10        4        14
+(Gao et al. 2023), which performed well in terms of con-
+trollability but showed only satisfactory FVD. In conclusion,                                                                  Table 11: Case study of failure scenarios about UniAD (Hu et al.
+CFGT ext,F ore,Back achieved the best overall performance      2023b) in the nuScenes validation set. “Total” refers to the total
+across all evaluated criteria.                                  number of failures. “Old” indicates the number of unresolved cases
+Closed-loop Evaluation.  As shown below, CorrectAD      from the previous iteration’s failure set. “New” refers to newly failed
+achieves a 0.9 PDMS improvement over LTF baseline (Chitta       cases not part of the previous iteration’s failure set.

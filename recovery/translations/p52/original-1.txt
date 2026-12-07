@@ -1,0 +1,77 @@
+U-ViLAR: Uncertainty-Aware Visual Localization for Autonomous
+Driving via Diﬀerentiable Association and Registration
+Xiaofan Li*, Zhihao Xu*, Chenming Wu†, Zhao Yang, Yumeng Zhang†, Jiang-Jiang Liu,
+Haibao Yu, Xiaoqing Ye, Yuan Wang, Shirui Li, Xun Sun, Ji Wan, Jun Wang
+Baidu Inc.
+Abstract
+Accurate localization using visual information is a crit-
+ical yet challenging task, especially in urban environments
+where nearby buildings and construction sites signiﬁcantly
+degrade GNSS (Global Navigation Satellite System) sig-
+nal quality.
+This issue underscores the importance of
+visual localization techniques in scenarios where GNSS
+signals are unreliable. This paper proposes U-ViLAR, a
+novel uncertainty-aware visual localization framework de-
+signed to address these challenges while enabling adap-
+tive localization using high-deﬁnition (HD) maps or nav-
+igation maps.
+Speciﬁcally, our method ﬁrst extracts fea-
+tures from the input visual data and maps them into Bird’s-
+Eye-View (BEV) space to enhance spatial consistency with
+the map input.
+Subsequently, we introduce: a) Percep-
+tual Uncertainty-guided Association, which mitigates er-
+rors caused by perception uncertainty, and b) Localization
+Uncertainty-guided Registration, which reduces errors in-
+troduced by localization uncertainty. By eﬀectively balanc-
+ing the coarse-grained large-scale localization capability of
+association with the ﬁne-grained precise localization capa-
+bility of registration, our approach achieves robust and ac-
+curate localization. Experimental results demonstrate that
+our method achieves state-of-the-art performance across
+multiple localization tasks. Furthermore, our model has un-
+dergone rigorous testing on large-scale autonomous driving
+ﬂeets and has demonstrated stable performance in various
+challenging urban scenarios.
+1. Introduction
+Autonomous vehicles rely signiﬁcantly on Global Nav-
+igation Satellite Systems (GNSS) for outdoor localization.
+However, GNSS signals are susceptible to noise caused by
+obstructions from buildings, tunnels, and bridges, which
+∗Equal contribution.
+†Corresponding authors.
+Figure 1. In Fine-grained Localization (left) and Large-scale
+Relocalization (right), U-ViLAR outperforms all existing meth-
+ods across all metrics. Lat.’, Lon.’, and Ori.’ represent Lateral,
+Longitudinal, and Orientation, respectively, while R.’ denotes Re-
+call.
+complicates the accuracy of GNSS-based localization. In
+this context, visual localization using imprecise GNSS data
+is becoming increasingly critical. In autonomous driving
+systems, localization typically demands centimeter-level ac-
+curacy [2], whether using high-deﬁnition (HD) maps or
+lightweight navigation maps. Both types of maps are cru-
+cial for autonomous driving due to their precision or cost-
+eﬀectiveness. In this regard, an end-to-end visual localiza-
+tion system that can adapt to both map types and coarse
+GNSS signals is essential.
+Classical methods for visual localization rely on estab-
+lishing 2D-3D correspondences between keypoint visual
+descriptors in images and 3D points in Structure-from-
+Motion (SfM) models.
+Traditional image feature extrac-
+tion techniques, such as SIFT [29], SURF [3], ORB [36],
+FREAK [1, 4], and BRIEF [6, 25], tend to perform poorly
+under signiﬁcant changes in viewpoint or illumination. Al-
+though learnable features like SuperPoint [9], R2D2 [34],
+and GIFT [26] have enhanced robustness to some extent,
+they still face challenges with variations in weather and ap-
+pearance. Moreover, constructing large-scale 3D maps is
+highly expensive, and these maps require frequent updates
+to reﬂect environmental changes. The cost of storing 3D
+maps in vehicles further complicates their implementation
+This ICCV paper is the Open Access version, provided by the Computer Vision Foundation.
+Except for this watermark, it is identical to the accepted version;
+the final published version of the proceedings is available on IEEE Xplore.
+24889

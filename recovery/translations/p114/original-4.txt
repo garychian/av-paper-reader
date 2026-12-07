@@ -1,0 +1,90 @@
+where the roadside unit is located. The vehicles recorded
+LiDAR data for two hours during peak rush hour. Through-
+out this period, the three vehicles repeatedly passed through
+the intersection. This allowed them to capture interactions
+between the vehicles and other agents on the road, such as
+pedestrians, cyclists, and other vehicles.
+3.2.1. Synchronization and Localization
+Synchronization and localization are crucial for cross-
+sensor point cloud alignment. Our dataset employs proven
+techniques from robotics to achieve precise sensor synchro-
+nization and agent localization. The end result is superior
+point cloud alignment compared to previous V2X datasets
+(Figure 4). We describe the details below.
+Synchronization refers to the temporal alignment of data
+streams, ensuring that synchronized sensors capture the
+same events simultaneously within their overlapping fields
+of view (FOV). We use GPS time to timestamp point clouds
+captured by our LiDARs at a frequency of 10 Hz. Even if
+two vehicles are GPS-synchronized, cross-sensor synchro-
+nization still needs to be considered. For example, since
+the LiDAR scans the environment in a rotating fashion, the
+data collected at different spatial locations are captured at
+slightly different moments. We defined data samples by
+setting a time window to match the closest available times-
+tamps from each LiDARs. A maximum timestamp mis-
+match of 50 milliseconds between point clouds was set to
+achieve minimal spatial discrepancies. For additional de-
+tails, refer to Appendix C.1.
+Localization, i.e., estimating vehicle position relative to
+a global reference frame, is one of the most critical tasks
+for CAV. To overcome inherent problems of Global Nav-
+igation Satellite System (GNSS) in urban environments,
+we use dense and accurate point cloud maps [31] as refer-
+ences for our localization algorithm. Both the vehicles and
+the roadside units are localized within a common reference
+frame, referred to as the map frame, which serves as the
+origin of our map. The localization algorithm employs a
+scan-matching technique [3] to estimate the vehicles’ poses
+within this map, achieving a maximum positioning error of
+15 cm and a heading error of 0.4 degrees. This allows for
+consistent spatial alignment between the vehicles and the
+roadside infrastructure. The vehicles’ localization estimates
+their positions within the map frame, while the roadside
+unit is static. We leave details about map construction and
+usage in Appendix C.2.
+3.2.2. Scene Selection
+In total, 37 scenes –each consisting of a 30-second snippet–
+were carefully selected for inclusion in the dataset due to
+their rich diversity of vehicles, pedestrians, and cyclists.
+The primary goal was to capture various vehicles and vul-
+nerable road users. These scenes encompass a broad spec-
+Figure 4. Localization and synchronization quality of Mixed
+Signals and existing datasets. Different colors correspond to dif-
+ferent sensors. In the lateral view, existing datasets visually exhibit
+vertical inconsistencies, where one point cloud is tilted due to lo-
+calization errors. In contrast, point clouds in Mixed Signals are all
+accurately aligned.
+trum of interactions, including between different types of
+vehicles and between vehicles and vulnerable road users.
+The selected scenes feature intersections of the FOV of the
+LiDARs of 3 vehicles and the RSU. Among 37 scenes of
+our dataset, we select 33 scenes for training and 4 scenes of
+testing. The size of the training set and test set are 9553 and
+1164 data samples, respectively. Our selection ensures that
+there is no temporal overlap between the training set and
+test set and among scenes of the test set.
+3.3. Dataset Annotation
+The task of 3D object detection for autonomous vehicles
+requires annotations in the form of 3D bounding boxes,
+usually parameterized by the center location, three dimen-
+sions (length, width, height), and rotation (represented as
+a quaternion). To generate such annotations for each data
+sample, we first aggregate the point clouds of every agent
+in the coordinate of the roadside unit’s top (TOP) LiDAR
+to focus the annotators’ attention to the intersection of in-
+terest. Then, professional annotators from FlipSideAI [34]
+employ the SegmentsAI [35] annotation tool to label ob-
+jects and localize them with a 3D bounding box. Classes
+labeled belong to 10 categories, consisting of: car, truck,
+pedestrians, bus, electric vehicle, trailer, motorcycle/bike,
+bicycle, portable personal mobility, and emergency vehi-
+cle. Figure 1 depicts the annotations applied to the dataset,
+where each object is enclosed within a cuboid.
+Annotations. Our annotation process involved cycles of
+monitoring, reviewing, and adjusting labels to meet defined
+quality objectives. This allows Mixed Signals dataset to ex-
+tend the quality of the pioneering datasets in the field, which
+are generally labeled by lay annotators, as shown in Fig-
+ure 5. Here, we reproject the bounding box of a vehicle, as
+4

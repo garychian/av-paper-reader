@@ -1,0 +1,53 @@
+  UniMLVG: Unified Framework for Multi-view Long Video Generation with
+        Comprehensive Control Capabilities for Autonomous Driving
+
+                           Supplementary Material
+
+6. Details on Explicit Perspective Modeling         8. Details on Image-level Description
+
+Explicit perspective modeling aims to inject spatial infor-     In previous works [12, 23, 51, 63], scene descriptions were
+mation into UniMLVG to enhance the coherence of gener-      exclusively used as textual conditions for multi-view video
+ated videos. Specifically, we utilize the camera’s intrinsic      generation.  However, such descriptions often lack the
+parameters K ∈RB×T ×V ×3×3 and the extrinsic transfor-      fine-grained details necessary for high-quality and consis-
+mations E ∈RB×T ×V ×3×4 to obtain ray maps that match      tent generation.  To address this limitation, we incorpo-
+the size of the images. Importantly, we establish a unified      rate image-level descriptions, enabling more precise con-
+coordinate system with the optical center of the forward-       trol over the generation process and improving the consis-
+facing camera in the first frame as the origin. In this way,     tency and realism of multi-view videos.  Specifically, we
+we can obtain the camera’s origin coordinates Ray o = E4,     leverage the multimodal model Drivemlm [49]. For each
+where E4 ∈RB×T ×V ×3 represent the latest columns of     view, we input the image along with two question prompts:
+the camera extrinsic matrices. We extend the camera ori-     ”Describe the time, weather, environment, objects, and each
+gins to RB×T ×V ×3×H×W to match the number of pixels.     value should be a single string and less than 20 words.” and
+We then define a three-dimensional pixel index plane (in     ”Describe objects in this image within about 30 words.”
+homogeneous coordinates) P ∈RB×T ×V ×3×H×W with      to generate detailed annotations of the time, weather, en-
+the same dimensions as the image latent space. Using the     vironment, and objects present in the viewpoint. Figure 8
+scaled camera intrinsic parameters and transformations, the      presents the statistical information on time, weather, and en-
+ray directions from the origin to the plane can be computed     vironment annotations across the four datasets. We can ob-
+as follows: Ray d = E:3,:3 × K−1 × P, E:3,:3 refers to the     serve that daytime scenes dominate across all four datasets,
+upper-left 3 × 3 rotation matrix of the extrinsic matrix E.     accounting for more than 80% of the data.  In terms of
+After transforming the encoded Ray o and Ray d through     weather, the two most frequently occurring descriptors are
+an MLP, the resulting features are added to the image latent     overcast and clear sky. It is worth noting that snowy scenes
+before feeding it into the cross-view and temporal modules.      in Argoverse2 constitute less than 2.6%. However, UniM-
+                                        LVG can still modify weather text conditions to transform
+7. Details on fusion of Cross-view and Tempo-     scenes under other weather conditions into snowy scenes,
+    ral Information                                     demonstrating its robust generalization and semantic under-
+                                                             standing capabilities.  In terms of environmental descrip-
+The fusion of cross-view and temporal information is es-                                                                       tions, we can observe the primary focus of data collection
+sential to this task. We believe that the original text-to-                                                                   for each dataset. or instance, nuScenes, Waymo, and Argov-
+image generation model [10] already possesses strong im-                                                              erse2 primarily capture urban street environments, whereas
+age generation capabilities, requiring only minor modifica-                                                   OpenDV-Youtube exhibits a broader range of scenes, in-
+tions to the image latent to achieve cross-view consistency                                                             cluding highways and deserts.
+and temporal coherence. Therefore, we simply use a learn-
+able parameter to perform a weighted summation of the     9. More Qualitative Results
+outputs from the cross-view or temporal models with the                                        We provide additional examples to further demonstrate
+backbone’s image latent. Specifically, both the cross-view                                                                the capabilities of UniMLVG in generating long-duration,
+and temporal modules are GPT-2-style self-attention mech-                                                            multi-view consistent videos. Figures 9, 10 and 11 show-
+anisms [35]. The fusion process can be formulated as:                                                            case multi-view long video samples under various weather
+                                                              conditions and times,  utilizing reference frames.  Con-   zl = Sigmoid(α) · z′l + (1 −Sigmoid(α)) · Fl(z′l),   (3)
+                                                                    versely, Figures 12, 13 and 14 illustrate multi-view long
+where α is a learnable parameter, initially set to 2 to facil-     video samples under similar conditions but without refer-
+itate gradual model training, z′l denotes the output image     ence frames. Additionally, Figures 15, 16 and 17 demon-
+latent from the backbone at the l-th layer, and F represents      strate the transformation of scenes with different times and
+either the cross-view module or the temporal module.  In     weather conditions into snowy scenes through text editing.
+addition, we found that it is not necessary to add these two      Finally, Figures 18, 19, and 20 showcase the model’s gen-
+modules after every layer of the backbone; adding them at      eralization capability, enabling the generation of realistic
+intervals does not affect performance.                         scenes based on conditions from virtual simulations.

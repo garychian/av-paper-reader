@@ -1,0 +1,251 @@
+Table 3. Results evaluated on different VLMs. TKU: Traffic Knowledge Understanding, GER: General Element Recognition, TGG:
+Traffic Graph Generation, TAC: Target Attribute Comprehension, EDP: Ego Decision-Making and Planning. The gray, yellow and purple
+cell color denotes the open-source, closed-source, and domain-specific VLMs. The best score for each aspect in red. The detailed results
+about the 29 tasks are listed in the supplement. Note our baseline is excluded for comparison with existing models.
+IXC2.5
+CV
+LoV
+QW IVL2 MCV IVL2 QW2
+OV
+QW2.5
+LV
+GEM GPT Senna Dols DriLM DriMM DriLM-B
+Ours
+Domains
+Aspects
+8B
+8B
+8B
+7B
+4B
+8B
+8B
+7B
+7B
+7B
+7B
+1.5pro
+4o
+7B
+9 B
+4B
+7B
+4B
+4B
+Road Traffic Signals
+24.89 47.00 37.46 47.40 48.97 43.91 54.97 54.77 56.89 62.45 57.49 67.56 69.09 10.29 28.39 55.04
+57.15
+52.56
+65.65
+TKU
+Road Passage Provisions 32.69 59.35 49.45 79.22 80.58 22.72 69.45 71.52 70.81 80.32 74.11 42.98 78.96 15.53 21.10 81.36
+42.33
+73.85
+80.58
+Background
+22.54 58.79 63.93 63.97 66.83 70.76 70.49 71.07 69.11 69.29 69.11 65.71 68.35 25.36 58.75 64.46
+70.31
+68.21
+71.61
+GER
+Foreground
+26.20 29.10 38.16 38.09 51.73 45.00 49.34 50.88 53.40 53.64 53.03 52.00 53.82 15.51 29.24 52.80
+60.52
+51.68
+60.47
+Signal Element Relation
+10.34 19.06 32.26 19.04 26.41 30.04 31.83 32.15 30.46 28.78 30.58 36.36 41.25 3.14 22.55 22.44
+30.97
+30.56
+43.37
+TGG
+Lane Element Relation
+29.82 43.27 38.12 29.83 38.39 46.60 39.26 39.78 51.54 40.14 53.61 54.49 51.18 41.22 26.29 19.22
+21.59
+44.06
+44.48
+Intention Judgment
+67.47 38.98 34.76 68.23 41.56 60.08 46.79 60.62 57.60 53.42 59.52 55.95 47.79 52.79 57.64 47.13
+43.27
+60.89
+52.97
+TAC
+Behavior Understanding
+30.61 33.74 17.99 28.60 44.13 37.54 46.82 41.79 41.68 42.23 43.13 50.61 52.63 12.96 0.11
+40.78
+40.11
+42.91
+42.91
+Ego Action Reasoning
+45.91 36.89 52.03 64.24 46.47 58.85 61.91 54.93 47.35 58.87 56.50 61.20 65.75 12.96 58.72 55.95
+52.99
+56.60
+69.73
+EDP
+Meta Decision-Making
+55.60 22.98 18.45 23.87 47.62 35.65 40.83 35.24 36.61 35.48 41.19 56.43 48.04 15.00 13.69 37.26
+50.00
+46.31
+57.14
+Total
+30.93 35.85 38.67 43.24 44.97 45.45 48.58 49.40 49.97 50.75 51.73 54.23 56.00 20.21 33.87 44.86
+47.45
+49.83
+57.39
+QWen-VL (QW)[3], MiniCPM-V-2.6 (MCV) [76], In-
+ternVL2 (IVL2) [13], Qwen2-VL (QW2) [69], OneVi-
+sion (OV) [34], LLaVA-Video (LV) [81], QW2.5-VL
+(QW2.5)[4], the closed-source VLMs:
+Gemini-1.5-pro
+(GEM) [62], GPT-4o∗, and the domain-specific VLMs:
+Dolphins (Dols) [46], Senna [28] (VLM part), DriveLM
+[61](trained on DriveLM [61] (DriLM) and trained on
+BDD [30] (DriLM-B)), and DriveMM (DriMM) [26].
+Settings. For the sequence data, we adjust the frames ex-
+traction to ensure all the frames are fed into the model. To
+ensure a fair comparison, system prompts are not utilized
+for models that offer them. As mentioned above, each task
+employs 2 to 3 metrics, which are weighted to compute the
+final score for the task. The instruction compliance rate is
+weighted at 0.2, while accuracy is weighted differently: 0.8
+for most tasks, 0.5 for the TGG domain, and 0.7 for inten-
+tion judgment tasks. The mean aspect score is then com-
+puted as an average of the task scores, with weights propor-
+tional to the number of tasks within each aspect.
+Domain Data for Training. To further exploit the interac-
+tions among the 5 key domains for AD understanding, we
+start from a small-scale VLM, IVL2-4B [13], and train the
+DS models on individual domain datasets. These datasets,
+sourced from [7, 19, 31, 36, 45–47, 49, 50, 55, 61, 68, 74],
+contain a total of 1.4M QAs, covering perspectives from
+the ego vehicle, including single-view, sequential single-
+view, and multi-view. The type of each QA is classified
+using GPT-4. Besides, we also incorporate 1.3M QAs from
+general data for avoiding general ability loss. The IVL2-
+4B [13], trained on 2.7M QAs, serves as our baseline in this
+paper. More details are provided in the supplement.
+4.2. Experimental Results
+First, we assess the existing open-source, closed-source,
+and DS models. The qualitative results across 10 aspects of
+VLADBench for the small-scale VLMs and closed-source
+∗https://openai.com/index/hello-gpt-4o/
+Table 4. Results evaluated on Large-scale VLMs.
+Aspects
+VU
+OV
+LV
+IVL2
+QW2
+QW2.5
+40B
+72B
+72B
+76B
+72B
+72B
+Road Traffic Signals
+32.32
+54.15
+59.09
+59.94
+68.31
+70.76
+Road Passage Provisions
+46.34
+76.96
+80.06
+71.07
+81.36
+80.58
+Background
+65.13
+70.67
+71.43
+72.68
+70.00
+71.96
+Foreground
+42.37
+51.91
+52.27
+56.36
+60.56
+56.51
+Signal Element Relation
+32.06
+30.63
+31.72
+33.71
+29.91
+40.14
+Lane Element Relation
+39.40
+51.58
+55.69
+40.32
+49.95
+54.79
+Intention Judgment
+35.57
+50.30
+50.43
+53.57
+60.66
+54.26
+Behavior Understanding
+11.5
+41.56
+44.36
+47.49
+45.47
+50.28
+Ego Action Reasoning
+52.84
+56.26
+57.13
+65.72
+64.49
+67.15
+Meta Decision-Making
+19.29
+53.45
+38.45
+58.33
+53.81
+47.86
+Total
+38.76
+50.21
+51.62
+53.20
+56.51
+58.00
+VLMs, are listed in Tab. 3. Besides, we present the results
+of large-scale VLMs in Tab. 4 for a thorough assessment.
+For comparison with the existing VLMs, we exclude our
+baseline model which serves for the following exploration.
+Then, we conduct the domain experiments to explore the
+cognitive and reasoning interactions among the 5 key do-
+mains. The DS models trained on TKU data, GER data,
+TGG data, TAC data, EDP data, and the total data are com-
+pared with the base model for improvement visualization.
+Finally, we briefly discuss how the understanding of the
+five key domains by AD-specialized VLMs will impact the
+final trajectory prediction.
+4.2.1. Evaluation on VLADBench
+Holistic Results. The top score is held by the large-scale
+QW2.5-72B [69], which achieves 58.00%, and followed
+by GPT-4o. For small-scale VLM models, LV [81] leads
+with a score of 51.73%, which is 6.27% below the max-
+imum.
+Even state-of-the-art VLMs such as GPT-4o and
+QW2.5 [69] achieve less than 60% accuracy on our pro-
+posed benchmark, demonstrating the significant gap be-
+tween current VLMs and human-level capabilities in real-
+world driving scenarios.
+Granular Results. Through the results on 10 secondary
+aspects, the main findings are as follows:
+• In TKU, Road Traffic Signal represents a fundamental
+knowledge of AD. Existing open-source models, with the
+exception of large-scale QW series [4, 69], still remain a
+6

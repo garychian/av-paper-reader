@@ -1,0 +1,60 @@
+ Real Camera Views
+
+
+
+
+ MagicDrive
+
+
+
+
+ MagicDrive-V2
+
+
+
+
+
+Figure 6. Qualitative Comparison between MagicDrive-V2 and MagicDrive [12]. Frames are extracted from the generated videos. To
+conserve space, we only present the 3 (out of 6) perspectives that include the front view. Two crops from the generated views are magnified
+and shown on the right. By generating 4× resolution of MagicDrive, the synthesized street view of our model contains finer details.
+
+not only improve quality but also incorporate more intricate                        FID   Road   Vehicle mAP
+                                                   Methoddetails, closely resembling footage captured by real cam-                           ↓   mIoU↑  mIoU↑    ↑
+eras. This enhancement is achieved through our advanced
+                                                    BEVControl [41]       24.85  60.80   26.80   N/Atraining on variable lengths and resolutions, allowing for
+                                                       MagicDrive [12] (Img)  16.20  61.05   27.01   12.30more realistic and detailed outputs. We further conduct hu-
+man evaluation on consistency in Appendix G.                MagicDrive-V2        20.91  59.79   32.73   17.65
+   Beneficial  from   the  mixing   training  approach,      Table 3.  Comparison with Baselines for Controllable Im-
+MagicDrive-V2  is  capable  of image  generation.   As     age Generation.  All the annotations & camera views from the
+shown in Table 3, MagicDrive-V2 matches baseline per-     nuScenes validation set are used for evaluation. ↑/↓indicates that
+formance in multi-view street-view tasks and surpasses      a higher/lower value is better.
+baselines in vehicle segmentation mIoU and object de-
+tection mAP. This demonstrates the strong generalization
+capabilities of our spatial-temporal condition encoding.
+Controllability. The quantitative results presented in Ta-
+ble 2 and 3 demonstrate that the images and videos gener-           CogVAE (224)                  SD VAE (848)
+ated by MagicDrive-V2 effectively reflect the control con-
+ditions. Additionally, Figure 5 and 8 provide visual results,
+showing that multiple control conditions can independently
+influence the generated content. For instance, weather can
+                                                                        OpenSora 1.2 VAE (848)               CogVAE (848)be altered via text input (from sunny to rainy) while main-
+                                                                  Figure 7. Reconstruction Visualization from Different VAEs.taining road structure, and the trajectories of other vehicles
+                                                CogVAE [43] maintains most details compared with others and
+and the ego vehicle. By varying the combinations of con-
+                                                                         exhibits better performance for high-resolution content.
+ditions, MagicDrive-V2 is capable of producing a diverse
+range of high-quality street-view videos.                         ularly well-suited for long video generation tasks. Addi-
+                                                                        tionally, we found that all VAEs exhibit improved recon-
+5.3. Ablation Studies                                                                   struction capabilities with increasing resolution.  This in-
+VAE Comparison for Street Views. Before training the      sight is beneficial for advancing our model’s ability to gen-
+diffusion models, we evaluate the performance of open-      erate high-quality images and videos by focusing on higher-
+source 3D VAEs (i.e., CogVAE [43] and Open-Sora [47]) on      resolution outputs.  For more detailed quantitative results
+street views, in comparison with the 2D SD VAE [31]. As     and discussion, see Appendix I.
+illustrated in Figure 7, CogVAE consistently outperforms its     Spatial-Temporal Conditioning.  We demonstrate the
+counterparts on reconstruction ability. Besides, as presented      spatial-temporal encoder’s effectiveness by the validation
+in Appendix I, CogVAE demonstrates minimal performance      loss in over-fitting experiments (Figure 9) and visualiza-
+degradation over longer video sequences, making it partic-      tion comparison (Figure 10). We compare two baselines:
+
+
+
+                                                     28140

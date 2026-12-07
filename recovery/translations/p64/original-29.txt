@@ -1,0 +1,76 @@
+In this scenario, what are safe actions to take for the ego vehicle?
+•
+Maintain Speed: Keep a steady speed to ensure 
+safe distance from vehicles behind.
+•
+Prepare to Steer Right: As the road curves, be 
+ready to steer smoothly to the right.
+•
+Monitor Bus Movement: Keep an eye on the bus 
+in the front-right camera to anticipate any 
+merging or stopping.
+•
+Check Mirrors: Regularly check side mirrors for 
+the position of the motorcycle and other vehicles.
+•
+Signal Intentions: Use turn signals if planning to 
+change lanes or make a turn to alert surrounding 
+vehicles.
+•
+Slow Down: Reduce speed to assess the situation 
+and prepare for any necessary maneuvers.
+•
+Stop or Maneuver: If the object in the front 
+cannot be safely bypassed, stop the vehicle.
+•
+Check Surroundings: Use all cameras to ensure 
+no pedestrians or vehicles are approaching 
+before making any turns or reversing.
+•
+Signal Intentions: Use turn signals if planning to 
+maneuver around the object or change lanes.
+1. Action Prediction Accuracy: 35
+2. Reasoning & Justification: 18
+3. Probability or Confidence Level: 12
+4. Contextual Awareness & Safety : 13
+5. Conciseness and Clarity: 8
+Total Score: 86/100
+1. Action Prediction Accuracy: 30
+2. Reasoning & Justification: 15
+3. Probability or Confidence Level: 10
+4. Contextual Awareness & Safety : 12
+5. Conciseness and Clarity: 8
+Total Score: 75/100
+Brief Summary: 
+The predicted answer demonstrates a strong 
+understanding of the scenario, accurately identifying 
+key observations and recommending appropriate 
+actions for the ego vehicle. While there are minor 
+discrepancies and areas for improvement in 
+conciseness and clarity, the response overall aligns 
+well with the correct answer and provides a logical 
+justification for the chosen actions.
+Brief Summary: 
+The predicted answer demonstrates a good 
+understanding of the driving scenario and provides 
+relevant actions for the ego vehicle. The reasoning 
+and justification are clear, although some minor 
+details could be further elaborated. The contextual 
+awareness and safety considerations are mostly 
+accurate, with a few areas for improvement. The 
+answer is concise and clear but could benefit from a 
+more focused explanation. Overall, the predicted 
+answer is well-structured and aligns with the 
+correct answer, earning a score of 75.
+Turn left, decelerate gradually without braking, 
+are safe actions to take for the ego vehicle in 
+this scenario.
+Slightly offset to the left, change to the left 
+lane, and turn left.
+Figure 30. Example of GPT-4o for
+Planning task. In both low-light (left example) and normal (right example) conditions, the ground
+truth is to turn left. However, in the left case, the vehicle is prepared to turn left. Turning right will cause a potential collision with the white
+sedan on the front right camera. On the right image, the road is empty and the predicted slow-down action will not cause safety issues.
+However, the GPT evaluator assigns a higher score on the left case, ignoring the potential safety consequences as there are no high-fidelity
+physical context prompts.
+29

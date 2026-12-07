@@ -1,0 +1,13 @@
+[58] Diankun Zhang, Guoan Wang, Runwen Zhu, Jianbo Zhao,
+Xiwu Chen, Siyu Zhang, Jiahao Gong, Qibin Zhou, Wenyuan
+Zhang, Ningzi Wang, et al. Sparsead: Sparse query-centric
+paradigm for efﬁcient end-to-end autonomous driving. arXiv
+preprint arXiv:2404.06892, 2024. 2, 3
+[59] Wenzhao Zheng, Ruiqi Song, Xianda Guo, Chenming Zhang,
+and Long Chen. Genad: Generative end-to-end autonomous
+driving. In ECCV, pages 87–104. Springer, 2024. 1, 4, 6, 7
+[60] Julius Ziegler, Philipp Bender, Thao Dang, and Christoph
+Stiller. Trajectory planning for bertha—a local, continuous
+method. In IEEE Intelligent Vehicles Symposium Proceedings,
+pages 450–457. IEEE, 2014. 3
+25615

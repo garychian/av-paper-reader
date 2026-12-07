@@ -1,0 +1,46 @@
+                      (a)                                          (b)                                             (c)
+Figure 5. Examples of scene generation diversity under various weather conditions. (a) Under sunny conditions, the appearance and
+number of houses, cloud positions, and sunlight direction differ from the ground truth (GT). (b) Under cloudy conditions, the appearance
+of houses and the colors of nearby vehicles differ from GT. (c) Under rainy conditions, both the appearance of houses and vehicles deviate
+from GT. The top row displays the ground truth.
+
+                                           N  O W&A  FVD↓  FID↓
+                                     √
+                                                                                      58.26    8.83                                     √ √
+                                                                                      52.52    8.71                                     √ √  √
+                                                                                      44.43    6.78
+
+
+                                                                  Table 3.  Ablations of Multi-dataset.  N, O, W, A represent
+                                                                nuScenes, OpenDV-Youtube, Waymo and Argoverse2, respec-
+                                                                                   tively.
+
+
+                                                                     Stage    FVD↓  FID↓
+
+                                                                         Stage I    149.70   30.50
+                                                                         Stage II    44.43    6.78
+                                                                         Stage III   36.11    5.82
+
+Figure 6. Examples of scene generation consistency. The lane
+                                                                  Table 4. Ablations Studies of Multi-stage. Our multi-stage train-
+markings and bushes at the junction of viewpoints remain consis-
+                                                                    ing strategy can significantly improve the generation quality and
+tent both during the day and at night.
+                                                                        consistency.
+
+remain seamlessly continuous at the boundaries between                                                      and without integrating datasets other than the nuScenes [5]
+viewpoints. Please refer to the supplementary materials for                                                                     dataset. The results clearly demonstrate that leveraging a
+more diverse and consistent examples.                                                                  large amount of single-view data significantly enhances the
+                                                                continuity and quality of the videos. This indicates that sub-
+4.3. Ablation Studies
+                                                                        stantial unlabeled single-view street scene videos can effec-
+We conduct a series of ablation studies to evaluate the      tively enhance the model’s ability to imagine and predict
+distinct contributions of multi-condition, multi-task, multi-      future scenes. Additionally, by integrating two multi-view
+dataset and multi-stage training.  All the following evalu-     video datasets for joint training, we achieved a 15.4% im-
+ation metrics are reported on the nuScenes validation set.     provement in FVD. This demonstrates the model’s scalabil-
+Unless otherwise specified, the ablation experiments are      ity and highlights the critical role of diverse data in enhanc-
+conducted only on Stage 2. Additionally, the weights ob-     ing its understanding of driving scenes.
+tained from the Stage 1 are used as the initial weights for all     Multi-condition. Based on the ablation results from multi-
+experiments to enhance training efficiency.                      ple datasets, we use the weights trained on the OpenDV-
+Multi-dataset.  Table 3 presents the training results with     Youtube as initialization for the subsequent experiments.

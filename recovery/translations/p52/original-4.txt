@@ -1,0 +1,287 @@
+PU-Guided
+Association
+LU-Guided
+Registration
+Refined 3DoF Pose
+(∆, ∆y, ∆)
+
+Mono/Multi-View Images
+Map by Initial Pose
+Visual
+Encoder
+Map
+Encoder
+Map
+BEV
+Visual
+BEV
+Local Association 
+Enhanced Feature
+Pose
+Decoder
+Pose Registration
+
+
+
+
+Coarse 3DoF Pose
+(∆, ∆y, ∆)
+Global Association
+Perceptual Uncertainty
+
+
+3DoF Solution Space
+  
+
+  
+Enhanced
+Visual
+BEV
+3-DOF Uncertainty
+
+ 
+Or
+Cross-Modality
+Fusion
+Flattening
+Tileing
+
+  
+Conv
+PU-aware
+Similarity Matrix
+Enhanced
+Map
+BEV
+Pose Uncertainty Prior
+PU-Guided
+Association
+
+
+
+
+
+Mono/Multi-View Images
+Map by Initial Pose
+Visual
+Encoder
+Map
+Encoder
+Map
+BEV
+Visual
+BEV
+Local Association 
+Enhanced Feature
+Global Association
+Perceptual Uncertainty
+
+
+ 
+
+
+
+
+
+
+
+
+ 
+
+Enhanced
+Visual
+BEV
+
+
+
+
+
+
+
+ 
+
+
+Or
+Or
+O
+Cross-Modality
+Fusion
+tening
+Flatt
+F
+Til
+T eing
+
+
+
+
+
+
+
+ 
+
+Conv
+tion
+PU-
+U aware
+w
+Similarity
+ty Matrix
+Enhanced
+Map
+BEV
+LU-Guided
+Registration
+Refined 3DoF Pose
+(∆
+ , ∆y, ∆
+ )
+Pose
+Decoder
+Pose Registration
+
+
+
+
+Coarse 3DoF Pose
+(∆, ∆y, ∆)
+
+
+3DoF Solution Space
+3-DOF
+-
+Uncertainty
+Pose Uncertainty Prior
+Figure 2. An overview of the proposed U-ViLAR. First, we extract features from image and map inputs, then align these features into BEV
+space to obtain visual and map features. These features undergo cross-modal fusion to enhance visual and map features (Sec. 3.1). During
+the Perceptual Uncertainty-guided (PU-Guided) Association phase (Sec. 3.2), we construct a similarity matrix from the features above and
+reﬁne it through probabilistic guidance using perceptual uncertainty derived from visual features, yielding a Perceptual Uncertainty-aware
+(PU-aware) similarity matrix. During the Localization Uncertainty-guided (LU-Guided) Registration phase, this matrix is processed by the
+pose decoder to yield a coarse pose distribution and a coarse pose. These outputs serve as the pose uncertainty prior and the center of the
+solution space for Pose Registration. Finally, precise poses are obtained by registering the enhanced visual-map BEV (Sec. 3.3).
+a pixel-wise uncertainty ﬁeld UP ∈R𝐻BEV
+𝑣
+×𝑊BEV
+𝑣
+to guide the
+feature reﬁnement. The uncertainty loss is formulated as:
+L𝑝= exp(−UP)∥F−ˆF∥1 +2UP,
+(3)
+where ˆF denotes the BEV feature estimate reﬁned by road
+structure segmentation prediction, and UP models the het-
+eroscedasticity in feature prediction. This loss dynamically
+adjusts reconstruction weights through the exp(−UP) term,
+relaxing constraints in high-uncertainty regions (e.g., occlu-
+sion boundaries) while maintaining strict feature alignment
+in conﬁdent areas.
+Global Association.
+By computing the similarity matrix
+S ∈R(𝐻BEV
+𝑣
+𝑊BEV
+𝑣
+)×(𝐻BEV
+𝑚
+𝑊BEV
+𝑚
+) between the visual BEV fea-
+ture map FBEV
+𝑣
+and the map BEV feature map FBEV
+𝑚
+, we
+model the cross-modal similarity relationship:
+S(𝑖, 𝑗) =
+	
+FBEV
+𝑣
+(𝑖),FBEV
+𝑚
+( 𝑗)
+
+,
+(4)
+where 𝑖∈{1,...,𝐻BEV
+𝑣
+𝑊BEV
+𝑣
+} and 𝑗∈{1,...,𝐻BEV
+𝑚
+𝑊BEV
+𝑚
+}
+represent the spatial unit indices in the visual and map BEV,
+respectively.
+To incorporate perceptual uncertainty, we begin by ﬂat-
+tening the 2D uncertainty mask UP ∈R𝐻BEV×𝑊BEV into a 1D
+vector UPﬂat ∈R𝐻BEV
+𝑣
+𝑊BEV
+𝑣
+. This ﬂattened vector is then tiled
+to align with the spatial dimensions of S, resulting in a tiled
+matrix UPtile ∈R(𝐻BEV
+𝑣
+𝑊BEV
+𝑣
+)×(𝐻BEV
+𝑚
+𝑊BEV
+𝑚
+).
+Subsequently, we perform a channel-wise concatenation
+of the original similarity matrix S with the tiled uncertainty
+matrix UPtile. This concatenated result is then processed
+through a CNN, which consists of a lightweight network
+with a 1×1 convolutional layer and ReLU activation, ul-
+timately generating the perceptual uncertainty-aware sim-
+ilarity matrix Suncert.
+The ﬁnal association distribution
+P ∈R(𝐻BEV
+𝑣
+𝑊BEV
+𝑣
+)×(𝐻BEV
+𝑚
+𝑊BEV
+𝑚
+) is computed by applying Soft-
+max normalization to Suncert:
+P𝑖, 𝑗=
+exp (Suncert(𝑖, 𝑗))
+𝐻BEV
+𝑚
+𝑊BEV
+𝑚
+𝑘=1
+exp (Suncert(𝑖, 𝑘))
+.
+(5)
+As shown in Fig. 3, to avoid quantization errors caused
+by supervision with a hard binary mask, we construct a sim-
+ilarity soft supervision matrix G ∈R(𝐻BEV
+𝑣
+𝑊BEV
+𝑣
+)×(𝐻BEV
+𝑚
+𝑊BEV
+𝑚
+)
+using a multivariate Gaussian distribution:
+G𝑖, 𝑗=
+
+exp
+
+−𝑑2(𝑖, 𝑗)
+2𝜎2
+𝑖
+
+𝑑(𝑖, 𝑗) ≤3𝜎𝑖
+0
+otherwise,
+(6)
+where 𝑑(𝑖, 𝑗) represents the geometric oﬀset between the
+two spatial units, and 𝜎𝑖is an adaptive smoothing factor.
+4
+24892

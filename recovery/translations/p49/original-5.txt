@@ -1,0 +1,131 @@
+as:
+PDA(Qp, F) =
+
+i∈V
+DeformAttn(Qp, P(Ap), Fi),
+(2)
+where P indicates a project function. Therefore, it integrates
+features around the future trajectory to learn the sparse scene
+representation, avoiding a potential collision.
+3.3. Hierarchical and Multi-granularity Planning
+Hierarchical Waypoints. Different from previous way-
+points designs [23, 43], we incorporate novel driving-style
+waypoints alongside traditional temporal and spatial repre-
+sentations Fig. 2 (d). It further integrates diverse driving
+styles with distinct velocities to learn ego-vehicle actions
+in complex environments. Additionally, a multi-sampling
+strategy is applied to enable rich trajectory supervision and
+precise control. This strategy combines dense and sparse
+intervals for spatial waypoints, high and low frequencies for
+temporal and driving-style waypoints. As a result, sparse
+waypoints provide a broader global context for advanced
+decision-making, while dense-interval waypoints enable ﬁne-
+grained control for precise maneuvering. Moreover, the in-
+tegration of driving-style waypoints with different speeds
+provides a rich understanding of complex scenarios like over-
+taking or emergency braking, ensuring ﬂexible longitudinal
+control in close-loop evaluation.
+Multi-granularity Planning Query. We construct multi-
+granularity planning queries to predict these heterogeneous
+waypoints. As illustrated in Fig. 5, there are Ng query
+groups, which consist of temporal, spatial, and driving-style
+planning queries with nt, ns, nd sampling strategies. Each
+query group represents a speciﬁc planning granularity, en-
+compassing Nmd modalities such as left, straight, and right
+trajectories. We construct the multi-granularity planning
+query matrix, which has a total size Np = Nmd × Ng.
+Upon processing through the uniﬁed decoder, planning
+queries of varying granularities within a single modality are
+aligned and aggregated to create a fused query, enhancing
+information complementarity and overall effectiveness. The
+fused query is employed to predict waypoints across all
+granularities, leveraging additional supervision to optimize
+trajectory. The process is formulated as follows:
+Qi
+fuse =
+
+j∈Ng
+Qij
+p ,
+(3)
+where i, j are the i-th modality and j-th granularity, respec-
+tively. Qi
+fuse represents the fused query of i-th modality.
+We use Ng MLPreg layers to regress different granularity of
+waypoints W i,j, while all granularity share the same modal-
+ity score layer MLPcls-md,
+W i,j = MLPj
+reg(Qi
+fuse)
+Si
+md = MLPcls-md(Qi
+fuse),
+(4)
+fused query
+temporal
+Multi-Granularity Planning Query
+spatial
+driving-style
+Modalities
+left
+straight
+right
+reference 
+matched
+(match with GT)
+modality expansion
+outputs
+waypoints
+temporal
+reg heads
+spatial
+reg heads
+driving-style
+reg heads
+sum
+-th query goup
+Figure 5. The illustration of multi-granularity query architecture
+with alignment fusion for waypoints prediction. We omit the classi-
+ﬁcation head for clarity.
+where modality score Smd is used in the inference step to
+select the best modality. Additionally, a driving-style classi-
+ﬁcation head is used for ﬁnal waypoints selection.
+Si
+sty = MLPcls-sty(Qi
+fuse).
+(5)
+Align Matching. In the training process, a winner-takes-all
+matching approach is employed within each query group,
+which includes all modalities with a speciﬁc granularity, to
+select the optimal modality for optimization. Instead of per-
+forming independent matches for each group of waypoints,
+we introduce an align matching strategy that designates a
+single group of waypoints as the reference waypoints W i,ref
+along with its corresponding GroundTruth GTref for match-
+ing and broadcasts to the others:
+ref = arg min
+i
+(L2(W i,ref −GTref)),
+(6)
+where
+ref represents the best matching index in reference
+query group. All other groups then share the same matching
+results to align with the matched planning modalities on the
+remaining query groups. Consequently, the gradients across
+all granularities of the optimally matched modality can be
+effectively backpropagated.
+Based on this mechanism, nd driving-style waypoints
+are selected after the align-matching. Each driving-style
+waypoints is responsible for an area of velocity. Different
+from spatial or temporal waypoints that optimize across all
+granularities, we only select one granularity of driving-style
+waypoints to optimize, ensuring that each granularity of
+waypoints learns corresponding actions to various complex
+driving scenarios. This process is informed by the ground
+truth of the temporal waypoints.
+3.4. Waypoints Selection and Action Control
+Selection. During the inference step, the ﬁnal waypoints are
+computed through a two-step selection process. First, the
+optimal modality is selected based on the predicted modality
+score Sm. Second, speciﬁc granularity waypoints are chosen
+25609

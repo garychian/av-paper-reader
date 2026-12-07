@@ -1,0 +1,62 @@
+The action is to keep going at the same speed. The reason is that there is no safety issue, and the 
+probability is high.
+What actions could the ego vehicle take based on 
+<c1,CAM_BACK,0.6323,0.6314>? Why take this action and what is 
+the probability?
+Based on the image, the ego vehicle is at an intersection with a motorcycle and a car visible behind it.
+1.
+Maintain Current Speed: The motorcycle and car appear to be at a safe distance behind the ego vehicle. 
+There are no immediate obstacles or hazards directly in the path.
+Probability: High, as maintaining speed is often the default action when no immediate threats are present.
+2.
+Prepare to Stop: If the ego vehicle is approaching a stop sign or traffic light (not visible in the image), it may 
+need to slow down or stop.
+Probability: Moderate, depending on traffic signals or signs not visible in the image.
+3.
+Change Lanes: If the ego vehicle needs to turn or avoid an obstacle ahead (not visible in the image), it might 
+consider changing lanes.
+Probability: Low, as there is no immediate indication of a need to change lanes.
+Conclusion: The most likely action is to maintain current speed, given the apparent safe distance from vehicles 
+behind and no visible immediate obstacles.
+1.
+Action Prediction Accuracy (40 points): Award full 
+points only for exact or highly similar action matches. 
+Deduct points for inaccuracies or actions that do not 
+match the correct answer, especially if they could 
+compromise safety or appropriateness in context.
+2.
+Reasoning & Justification (20 points): Deduct points if 
+the reasoning lacks clarity, omits relevant details, or 
+includes contradictions. The explanation should justify 
+the action in a way that is suitable for the scenario 
+provided.
+3.
+Probability or Confidence Level (15 points): Deduct 
+points if the probability level is missing, implausible, or 
+does not align with the action or reasoning provided.
+4.
+Contextual Awareness & Safety (15 points): Deduct 
+points for failing to consider contextual factors that may 
+impact the ego vehicle's decision, especially if they could 
+lead to unsafe actions.
+5.
+Conciseness & Clarity (10 points): Deduct points for 
+verbosity, ambiguity, or lack of focus that could hinder 
+quick comprehension. Assign 0 points if no explanation 
+is provided.
+Here is the question: <QUESTION>
+Here is the ground truth object visual description: <DESC>
+Here is the correct answer: <GT>
+Here is the model answer: <ANS>
+Rate my answer based on the correct answer out of 100, 
+with higher scores indicating that the answer is closer to 
+the correct answer, and you should be accurate to single 
+digits like 62, 78, 41, etc. Output the number only.
+Here is the correct answer: <GT>
+Here is the model answer: <ANS>
+Total Score: 73/100
+Total Score: 92/100
+Figure 31. Examples of the GPT evaluator with different prompts. With the same question and answer, the GPT evaluator assigns different
+scores based on the rubrics. Without detailed information on the physical context, the scoring point, the evaluator fails to capture critical
+information for driving decisions in the answer but simply based on semantic similarities.
+30

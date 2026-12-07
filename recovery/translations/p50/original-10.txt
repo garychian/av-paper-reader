@@ -1,0 +1,57 @@
+[26] Yaron Lipman, Ricky TQ Chen, Heli Ben-Hamu, Maximil-           gan.  International Journal of Computer Vision, 128(10):
+     ian Nickel, and Matt Le. Flow matching for generative mod-          2586–2606, 2020. 2
+      eling. arXiv preprint arXiv:2210.02747, 2022. 3                 [40] Mehdi SM  Sajjadi, Henning Meyer,  Etienne  Pot,  Urs
+[27] Xingchao Liu, Chengyue Gong, and Qiang Liu.  Flow          Bergmann, Klaus Greff, Noha Radwan, Suhani Vora, Mario
+      straight and fast: Learning to generate and transfer data with               Luˇci´c, Daniel Duckworth, Alexey Dosovitskiy, et al. Scene
+      rectified flow. arXiv preprint arXiv:2209.03003, 2022. 3               representation transformer: Geometry-free novel view syn-
+[28] Zhijian Liu, Haotian Tang, Alexander Amini, Xinyu Yang,            thesis through set-latent scene representations. In Proceed-
+     Huizi Mao, Daniela L Rus, and Song Han. Bevfusion: Multi-           ings of the IEEE/CVF Conference on Computer Vision and
+      task multi-sensor fusion with unified bird’s-eye view repre-           Pattern Recognition, pages 6229–6238, 2022. 4
+      sentation. In 2023 IEEE international conference on robotics      [41] Mehdi SM  Sajjadi, Henning Meyer,  Etienne  Pot,  Urs
+    and automation (ICRA), pages 2774–2781. IEEE, 2023. 5           Bergmann, Klaus Greff, Noha Radwan, Suhani Vora, Mario
+[29] Ilya Loshchilov, Frank Hutter, et al.  Fixing weight decay               Luˇci´c, Daniel Duckworth, Alexey Dosovitskiy, et al. Scene
+      regularization in adam. arXiv preprint arXiv:1711.05101, 5,            representation transformer: Geometry-free novel view syn-
+     2017. 5                                                                    thesis through set-latent scene representations. In Proceed-
+[30] Jianbiao Mei, Yukai Ma, Xuemeng Yang, Licheng Wen,           ings of the IEEE/CVF Conference on Computer Vision and
+     Tiantian Wei, Min Dou, Botian Shi, and Yong Liu. Dream-           Pattern Recognition, pages 6229–6238, 2022. 4
+      forge:  Motion-aware autoregressive video generation for      [42] Younggyo Seo, Kimin Lee, Fangchen Liu, Stephen James,
+     multi-view driving scenes. arXiv preprint arXiv:2409.04003,          and Pieter Abbeel. Harp: Autoregressive latent video pre-
+     2024. 2, 3, 5                                                            diction with high-fidelity image generator. In 2022 IEEE In-
+[31] Chong Mou, Xintao Wang, Liangbin Xie, Yanze Wu, Jian            ternational Conference on Image Processing (ICIP), pages
+     Zhang, Zhongang Qi, and Ying Shan. T2i-adapter: Learning          3943–3947. IEEE, 2022. 2
+     adapters to dig out more controllable ability for text-to-image      [43] Ivan Skorokhodov, Sergey Tulyakov, and Mohamed Elho-
+      diffusion models. In Proceedings of the AAAI Conference on            seiny.  Stylegan-v: A continuous video generator with the
+      Artificial Intelligence, pages 4296–4304, 2024. 4                         price, image quality and perks of stylegan2. In Proceedings
+[32] Open-Sora. Open-sora. URL: https://github.com/            of the IEEE/CVF conference on computer vision and pattern
+    hpcaitech/Open-Sora, 2024. 2, 3                                recognition, pages 3626–3636, 2022. 2
+[33] Ethan Perez, Florian Strub, Harm De Vries, Vincent Du-      [44] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien
+     moulin, and Aaron Courville. Film: Visual reasoning with a          Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,
+     general conditioning layer. In Proceedings of the AAAI con-          Yuning Chai, Benjamin Caine, et al. Scalability in perception
+     ference on artificial intelligence, 2018. 4                                for autonomous driving: Waymo open dataset. In Proceed-
+                                                                           ings of the IEEE/CVF conference on computer vision and[34] Chenyang Qi, Xiaodong Cun, Yong Zhang, Chenyang Lei,
+                                                                           pattern recognition, pages 2446–2454, 2020. 5     Xintao Wang, Ying Shan, and Qifeng Chen. Fatezero: Fus-
+     ing attentions for zero-shot text-based video editing.   In      [45] Zineng Tang, Ziyi Yang, Chenguang Zhu, Michael Zeng, and
+     Proceedings of the IEEE/CVF International Conference on          Mohit Bansal. Any-to-any generation via composable diffu-
+    Computer Vision, pages 15932–15942, 2023. 2                          sion. Advances in Neural Information Processing Systems,
+[35] Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario           36, 2024. 2
+    Amodei, Ilya Sutskever, et al. Language models are unsu-      [46] Thomas Unterthiner, Sjoerd Van Steenkiste, Karol Kurach,
+     pervised multitask learners. OpenAI blog, 1(8):9, 2019. 1            Raphael Marinier, Marcin Michalski, and Sylvain Gelly. To-
+[36] Alec Radford, Jong Wook Kim,  Chris Hallacy, Aditya          wards accurate generative models of video: A new metric &
+    Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,            challenges. arXiv preprint arXiv:1812.01717, 2018. 5
+    Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learning      [47] A Vaswani. Attention is all you need. Advances in Neural
+      transferable visual models from natural language supervi-           Information Processing Systems, 2017. 3
+      sion. In International conference on machine learning, pages      [48] Ting-Chun Wang, Ming-Yu Liu, Jun-Yan Zhu, Guilin Liu,
+     8748–8763. PMLR, 2021. 4                                 Andrew Tao, Jan Kautz, and Bryan Catanzaro.  Video-to-
+[37] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee,           video synthesis. arXiv preprint arXiv:1808.06601, 2018. 2
+     Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and      [49] Wenhai Wang, Jiangwei Xie, ChuanYang Hu, Haoming Zou,
+     Peter J Liu. Exploring the limits of transfer learning with a           Jianan Fan, Wenwen Tong, Yang Wen, Silei Wu, Hanming
+      unified text-to-text transformer. Journal of machine learning          Deng, Zhiqi Li, et al. Drivemlm: Aligning multi-modal large
+     research, 21(140):1–67, 2020. 4                                   language models with behavioral planning states for au-
+[38] Robin Rombach, Andreas Blattmann, Dominik Lorenz,          tonomous driving. arXiv preprint arXiv:2312.09245, 2023.
+      Patrick Esser, and Bj¨orn Ommer.  High-resolution image             5, 1
+     synthesis with latent diffusion models.  In Proceedings of      [50] Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jia-
+     the IEEE/CVF conference on computer vision and pattern          gang Zhu, and Jiwen Lu. Drivedreamer: Towards real-world-
+      recognition, pages 10684–10695, 2022. 3                             driven world models for autonomous driving. arXiv preprint
+[39] Masaki Saito, Shunta Saito, Masanori Koyama, and So-           arXiv:2309.09777, 2023. 2, 3, 5
+     suke Kobayashi. Train sparsely, generate densely: Memory-      [51] Yuqi Wang, Jiawei He, Lue Fan, Hongxin Li, Yuntao Chen,
+      efficient unsupervised training of high-resolution temporal          and Zhaoxiang Zhang.  Driving into the future: Multiview

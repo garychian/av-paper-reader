@@ -1,0 +1,48 @@
+TBD
+Object-level attributes
+N/A
+Attribute
+Type
+Applicable categories
+Options
+Description
+Comments
+Motion State
+Select box
+All categories (Car, Truck,
+Emergency Vehicle, Bus,
+Motorcycle, Bike, Pedestrian,
+Portable Vehicle…)
+In-Motion / Static
+Select if the object is in motion
+during the frame. Either select that
+it is in-motion (currently moving) or
+static (waiting, parked, stopped,
+etc)
+Edge cases
+Edge Case
+How to handle it
+Example
+Extreme
+Version history of labeling specification document
+N/A
+Date
+Version
+Changes
+Additional Q&A
+Date
+Question status
+Question & assumptions
+Reference Image/ Link
+Answer
+03/02/2024
+Assumption
+I do not see only 4 colors, and
+instead see the default gradient
+point color scheme. How do I
+toggle off the gradient coloring?
+Click on the "Settings" tab, and
+make sure "Gradient coloring" is
+not selected. See Additional
+Resources: Getting Started
+instructions.

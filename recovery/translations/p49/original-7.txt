@@ -1,0 +1,218 @@
+Method
+L2 (m) ↓
+Collision (%) ↓
+Latency ↓
+FPS ↑
+1s
+2s
+3s
+Avg.
+1s
+2s
+3s
+Avg.
+VAD-Base [23]
+0.41
+0.70
+1.05
+0.72
+0.03
+0.19
+0.43
+0.21
+224.3
+4.5
+GenAD [59]
+0.28
+0.49
+0.78
+0.52
+0.08
+0.14
+0.34
+0.19
+149.2
+6.7
+SparseDrive-S [49]
+0.29
+0.58
+0.96
+0.61
+0.01
+0.05
+0.18
+0.08
+101.0
+9.9
+DiFSD-S [48]
+0.15
+0.31
+0.56
+0.33
+0.00
+0.06
+0.19
+0.08
+93.7
+10.7
+DriveTransformer-Large [22]
+0.16
+0.30
+0.55
+0.33
+0.01
+0.06
+0.15
+0.07
+221.7
+4.5
+HiP-AD
+0.28
+0.53
+0.87
+0.56
+0.01
+0.05
+0.15
+0.07
+109.9
+9.1
+Table 3. Open-loop planning evaluation results on the nuScenes validation dataset with the evaluation protocol [28]. Latency and FPS of
+DriveTransformer [22] are measured on NVIDIA H800 GPU while the others are measured on NVIDIA 3090 GPU.
+Method
+detection
+map
+track
+motion
+mAP↑
+NDS↑
+mAP↑
+AMOTA↑
+minADE↓
+UniAD [16]
+0.380
+0.359
+-
+-
+-
+VAD [23]
+0.276
+0.397
+0.476
+-
+-
+SparseDrive-S [49]
+0.418
+0.525
+0.551
+0.386
+0.62
+DiFSD [48]
+0.410
+0.528
+0.560
+-
+-
+HiP-AD
+0.424
+0.535
+0.571
+0.406
+0.61
+Table 4. Comparison of perception, mapping, tracking, and motion
+prediction performance on the nuScenes validation dataset.
+Variants
+PDA
+MG
+Closed-loop
+Driving Score↑
+Success Rate(%)↑
+Sequential
+✓
+✓
+73.2
+45.5
+Uniﬁed
+-
+-
+41.3
+16.4
+✓
+-
+49.7
+25.5
+-
+✓
+76.4
+47.2
+✓
+✓
+88.3
+72.7
+Table 5. Ablation study of the architecture and proposed modules.
+PDA: Planning Deformable Attention; MG: Multi-Granularity.
+Bench2Drive, which serves as the default dataset for our
+experiments. We establish ﬁxed quantities for hybrid task
+queries, consisting of 900 agents, 100 maps, and 480 plan-
+ning queries. The total planning query comprises 10 granu-
+larities, with each serving as a planning group encompassing
+48 modalities. These granularities include spatial waypoints
+sampled at uniform intervals of 2m and 5m, temporal way-
+points sampled at frequencies of 2Hz and 5Hz, and manual
+divisions of driving styles across three speed ranges: [0, 0.4),
+[0.4, 3), and [3, 10) m/s, each with two frequency settings.
+Target points and high-level commands are embedded into
+the planning query through MLPs before the regression head,
+while the ego status is excluded from inputs which is only
+used for supervision in training.
+The training process consists of two phases. Initially,
+we disable the driving-style head for 12 epochs, followed
+by 6 epochs of ﬁne-tuning with the driving-style head en-
+abled. We train the model on 8 NVIDIA 4090 GPUs with
+a total batch size of 32. The AdamW optimizer and Co-
+sine Annealing scheduler are utilized with an initial learning
+rate of 2 × 10−4 and a weight decay of 0.01. Training on
+the nuScenes dataset using a similar process. Additional
+implementation details are provided in the appendix.
+4.3. Main Results
+Bench2Drive. We evaluate HiP-AD against state-of-the-art
+end-to-end autonomous driving methods on the Bench2Drive
+dataset, with results presented in Tab. 1. HiP-AD achieves
+the best closed-loop performance, demonstrating superior
+Driving Score and Success Rate. Compared to the second-
+place method [22], it signiﬁcantly improves by over 20%
+in Driving Score and 30% in Success Rate. Furthermore,
+HiP-AD attains a comparable L2 error score when compared
+to other leading methods. The primary limitation of our
+approach is in Comfortness. However, we emphasize that
+comparing Comfortness is meaningful only among methods
+with similar Success Rate scores. Behaviors such as sudden
+braking or turning, while potentially reducing Comfortness,
+are often necessary to ensure the successful completion of
+the evaluation.
+Additionally, we present the multi-ability scores in Tab. 2,
+highlighting HiP-AD’s exceptional performance across di-
+verse driving scenarios. HiP-AD signiﬁcantly enhances capa-
+bilities in scenarios such as Merging, Overtaking, Emergency
+Brake, and Trafﬁc Sign, leading to an overall score improve-
+ment of over 25%. Give Way illustrates some rare driving
+scenarios that require ego vehicle to yield to an emergency
+vehicle coming from behind. Considering the imbalance
+datasets, making quick decisions is still a challenge for E2E-
+AD methods.
+NuScenes. We further evaluate HiP-AD’s performance on
+the open-loop dataset nuScenes, focusing on perception
+and motion prediction tasks. As shown in Tab. 3, HiP-AD
+achieves the lowest Collision Rate among all compared meth-
+ods while maintaining a competitive L2 error. The perception
+and prediction results, presented in Tab. 4, demonstrate that
+HiP-AD delivers strong performance in both tasks, highlight-
+ing the robustness and effectiveness of the proposed uniﬁed
+framework.
+4.4. Ablation Study
+In the ablation experiments, we use a small test set of
+Bench2Drive to save computational resources. This subset
+consists of 55 routes (25% of the total 220 routes), with 44
+routes selected one-to-one from 44 unique scenarios and the
+remaining 11 routes randomly chosen from the rest routes.
+25611

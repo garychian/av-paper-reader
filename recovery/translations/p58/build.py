@@ -1,0 +1,84 @@
+"""Build the Chinese reading edition with original figure/table/equation crops.
+Run with the bundled Python containing reportlab, after assets have been rendered.
+"""
+from pathlib import Path
+import json,re,html
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Image,PageBreak,KeepTogether
+from reportlab.lib.colors import HexColor
+from reportlab.lib.utils import ImageReader
+
+ROOT=Path(__file__).resolve().parents[2]
+HERE=Path(__file__).resolve().parent
+OUT=ROOT/'output/pdf/MagicDrive-V2-中文正文译文.pdf'
+OUT.parent.mkdir(parents=True,exist_ok=True)
+pdfmetrics.registerFont(TTFont('Chinese','/usr/share/fonts/truetype/arphic/uming.ttc',subfontIndex=0))
+body=ParagraphStyle('body',fontName='Chinese',fontSize=10,leading=13.5,spaceAfter=3,wordWrap='CJK',textColor=HexColor('#1e293b'))
+heading=ParagraphStyle('heading',parent=body,fontSize=13,leading=20,spaceBefore=6,spaceAfter=8,keepWithNext=True,textColor=HexColor('#183e61'))
+caption=ParagraphStyle('caption',parent=body,fontSize=10,leading=16,textColor=HexColor('#334155'))
+note=ParagraphStyle('note',parent=caption,fontSize=9,leading=14)
+meta=json.loads((HERE/'assets.json').read_text())
+assets={x['id']:x for k in ['figures','tables','equations','algorithms'] for x in meta[k]}
+source=(HERE/'translation.txt').read_text()
+font_chars=pdfmetrics.getFont('Chinese').face.charToGlyph
+missing=sorted({c for c in source if ord(c)>32 and ord(c) not in font_chars})
+if missing: raise ValueError(f'字体缺少字符: {missing}')
+parts=re.split(r'=== 原论文第\s*(\d+)\s*页 ===',source)
+story=[];used=set()
+def addasset(key):
+ if key in used:return
+ x=assets[key];p=ROOT/'tmp/pdfs'/f'p58-{key}.png'
+ w,h=ImageReader(str(p)).getSize()
+ maxwidth=499 if key.startswith('table') or (x['rect'][2]-x['rect'][0]>350) else (430 if key.startswith('figure') else 400)
+ maxheight={"figure1":190,"figure3":150,"figure4":210,"figure8":220,"figure9":190}.get(key,280)
+ scale=min(maxwidth/w,maxheight/h)
+ story.extend([Spacer(1,6),Image(str(p),width=w*scale,height=h*scale),Spacer(1,6)])
+ used.add(key)
+for n in range(1,len(parts),2):
+ page=int(parts[n]);text=parts[n+1]
+ if page!=1:story.append(PageBreak())
+ if page==1:
+  story.append(Paragraph('MagicDrive-V2 · 中文正文阅读版',heading))
+  story.append(Paragraph('AI 助手辅助译文。覆盖原 PDF 第 1–8 页完整正文及第 9 页致谢；第 9–10 页参考文献未译。源文件不含附录。图表和独立公式来自原文，图内英文保留；中文重新排版。',note))
+ story.append(Paragraph(f'原论文第 {page} 页',heading))
+ for para in text.strip().splitlines():
+  para=para.strip()
+  if not para:continue
+  alg=re.search(r'【算法(\d+)】',para)
+  if alg:
+   addasset('algorithm'+alg[1]);continue
+  eq=re.search(r'【公式\s*(\d+)[^】]*】',para)
+  if eq:
+   before=para[:eq.start()].strip();after=para[eq.end():].strip()
+   if before:story.append(Paragraph(html.escape(before).replace('\n','<br/>'),body))
+   addasset('equation'+eq[1])
+   if after:story.append(Paragraph(html.escape(after).replace('\n','<br/>'),body))
+   continue
+  asset=re.match(r'(图|表)\s*(\d+)\s*[：:.．]',para)
+  asset_start=len(story)
+  if asset:addasset(('figure' if asset[1]=='图' else 'table')+asset[2])
+  isheading=len(para)<65 and (re.match(r'^\d+(?:\.\d+)*[.、\s]',para) or para in ['摘要','致谢','译者注'])
+  style=heading if isheading else (caption if asset else body)
+  paragraph=Paragraph(html.escape(para).replace('\n','<br/>'),style)
+  if asset:
+   items=story[asset_start:]+[paragraph]
+   story[asset_start:]=[KeepTogether(items)]
+  else: story.append(paragraph)
+ for key,x in assets.items():
+  if x['page']==page and key not in used:
+   addasset(key)
+   label={'figure':'图','table':'表','equation':'公式','algorithm':'算法'}
+   kind=re.sub(r'\d','',key);num=re.search(r'\d+',key)[0]
+   story.append(Paragraph(f'{label[kind]} {num}（原件）',caption))
+
+
+def footer(c,d):
+ c.setFont('Chinese',8);c.setFillColor(HexColor('#64748b'))
+ c.drawString(48,23,'MagicDrive-V2 · 中文阅读版 | 图表与公式保留原件')
+ c.drawRightString(547,23,str(d.page))
+doc=SimpleDocTemplate(str(OUT),pagesize=(595,842),leftMargin=48,rightMargin=48,topMargin=40,bottomMargin=42,title='MagicDrive-V2 中文正文译文',author='AI 辅助译文')
+doc.build(story,onFirstPage=footer,onLaterPages=footer)
+assert used==set(assets),(set(assets)-used)
+print(OUT)

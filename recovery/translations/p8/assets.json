@@ -1,0 +1,202 @@
+{
+  "source": "data/local-documents/p8/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        211,
+        555,
+        460
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        58,
+        73,
+        555,
+        201
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 7,
+      "rect": [
+        59,
+        258,
+        295,
+        434
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        58,
+        73,
+        555,
+        164
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 8,
+      "rect": [
+        58,
+        218,
+        295,
+        383
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 8,
+      "rect": [
+        338,
+        216,
+        552,
+        383
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        59,
+        119,
+        295,
+        290
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        58,
+        97,
+        555,
+        242
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        325,
+        273,
+        546,
+        362
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        92,
+        590,
+        296,
+        625
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        90,
+        516,
+        296,
+        542
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        353,
+        288,
+        555,
+        325
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        352,
+        453,
+        555,
+        476
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        101,
+        104,
+        296,
+        125
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        58,
+        578,
+        302,
+        615
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 4,
+      "rect": [
+        320,
+        357,
+        551,
+        382
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 5,
+      "rect": [
+        350,
+        466,
+        521,
+        505
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "algorithm1",
+      "page": 3,
+      "rect": [
+        317,
+        72,
+        555,
+        311
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-8; references9-11 and supplementary12-21 excluded.",
+    "Local equation1-5 map to original numbered(1)-(5). Local equation6=unnumbered mixed utility gain definition(page4left), equation7=unnumbered single-domain utility gain(page4right), equation8=unnumbered EPDMS definition(page5right).",
+    "Algorithm includes original title and all14lines. Main captions excluded from other assets.",
+    "Budget labels differ Openscene250/1000/4000 vsNavtrain100/400/1600; use matching column when interpreting BRMR.",
+    "BRMR=B_method/B_random at equalperformance; <.4 means>60% reduction vsrandom, not metric score gain.",
+    "Source abstract says up to80%lessdata while introduction82%; preserve each rounded claim and contextual budget.",
+    "Figure5 shows61/52%less vsrandom at1600/2400 and42%less vsfulltraining data4141→2400, not same denominator."
+  ]
+}

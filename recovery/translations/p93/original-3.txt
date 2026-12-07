@@ -1,0 +1,57 @@
+                                                                         Geometric and Semantic Pretraining (GASP)                                      Post-training                  LiDAR                                                                     Implicit Decoders                                      Future DINOv2 features                      Encoder
+                                                                 DINO Query Past LiDAR Scans                                                                               Generator                                                                                                                                                                                                                                                                                                         Forecasting
+
+                                                                                    Ego Path Query
+                                                                                                  Generator                                                                                                                                                                                             Mapping
+                               BEV
+                                          Feature Map                                      Occupancy
+                                                                                    Query Generator              Future                                                                                                 LiDAR
+                                                                                                                     with Ego                                                                                                                               Path                                                                                                                                    Trajectory
+
+
+Figure 2. Overview of GASP. Past lidar scans are encoded into a BEV feature map. These features are used by implicit decoders to predict
+DINOv2 features ˆD, occupancy ˆO, and ego-path ˆE at the query points Q generated from future sensor data during pre-training. We also
+show that the learned representation is useful when transferred to an array of downstream AD tasks.
+
+
+mance on intermediate tasks, but also relies on expensive     use temporal lidar data as input in this work, but note that
+labeled data [24].  Trajectory prediction itself is a rich      the decoding architecture is sensor-agnostic.
+self-supervised signal that requires no human annotations.       The lidar encoder processes Kpast past lidar scans into a
+Therefore, we incorporate ego-path prediction as a pre-     bird’s-eye-view (BEV) feature map Z ∈RH×W ×C. Scans
+training task to integrate end-to-end path prediction with fu-      are aggregated with ego-motion compensation and vox-
+ture occupancy and semantic feature information, providing      elized [55] before being encoded by a ResNet-style [18]
+a richer understanding of driving scenes.                    backbone with deformable attention [65] and a Feature
+Lifting vision foundation models to 3D: Several works     Pyramid Network [35]. The decoders query the BEV fea-
+have explored lifting image features to 3D. Lifting CLIP      ture map Z to predict target values through a lightweight
+features into 3D [21, 51] can enhance semantic understand-      architecture based on deformable attention [65], residual
+ing, while [40] combine CLIP and SAM [30] for text-      blocks, and a final linear layer.  This design enables effi-
+promptable point cloud segmentation.  These approaches      cient parallel query decoding, while doing the heavy lifting
+rely on full feature dimensionality, while [57] demonstrate      in the encoder. We use the same architecture for all de-
+that a subset of DINOv2 features is sufficient to improve     coders heads to, for each query point qi predict occupancy
+semantic understanding and enable few-shot auto-labeling         ˆoi = Ho(qi), VFM feature ˆvi = Hv(qi), and ego path
+in scene reconstruction. With this insight, we distill posi-     query ˆei = He(qi).
+tional embedding-denoised DINOv2 features [59]. A key
+                                                               3.2. Pre-training procedure
+distinction is that we predict these features’ future evolu-
+tion, capturing the representations’ temporal dynamics.        For our self-supervised pre-training, we generalize the ap-
+                                                         proach of [2] and produce a set of 4D (3D + time) N
+3. Method                                                  data samples D = {⟨qi, ai⟩}Ni=0 comprising of queries qi
+                                                      and targets ai from future data at t ∈[0, Tmax]. We as-
+We propose GASP, a self-supervised method that trains a    sume temporal sequences of lidar data with known ego-
+model to reason about the evolution of geometry and se-      vehicle motion throughout the sequence, standard in AD
+mantics in temporal data. The model is trained to predict      datasets [3, 10, 11, 46, 53, 54]. We denote the set of M
+future occupancy (geometry and time), vision foundation      lidar points with their corresponding sensor origin P =
+model (VFM) features (semantics and time), and ego-path     {⟨pi, si⟩}Mi=1, where each lidar point pi = (xi, yi, zi) and
+(geometry and semantics) at any queried point in continu-      si = (xi, yi, zi) has a corresponding time ti at which the ray
+ous spacetime. We outline the model architecture in Sec. 3.1    was emitted. We extend the geometric occupancy supervi-
+and Fig. 2, explain the pre-training procedure in Sec. 3.2,      sion, using data samples DO, with vision foundation model
+and how to enhance the model’s usability by leveraging la-      feature supervision from DF and future ego path traversal
+beled data with post-training in Sec. 3.3.                         probabilities using DE. We elaborate on the training proce-
+                                                          dure below.
+3.1. Model architecture                            Occupancy data generation: We follow the methodology
+                                                              of [2] to create training samples for future occupancy pre-We adopt the model architecture in [1, 2]. The model uses
+                                                                     diction.  Unoccupied query points are sampled along thea lidar encoder to parametrize a feature field conditioned on
+                                                                       lidar ray up to the lidar return:past sensor data that can be queried for occupancy through a
+lightweight implicit decoder. In addition to that, we add ad-       D−O = {⟨si + r(pi −si), 0⟩| r ∈(0, 1)}Ni=0     (1)
+ditional decoders to predict VFM features, and ego-vehicle
+occupancy at any 4D point, see Fig. 2. We follow [2] and      Positive, occupied, queries are generated within a buffer

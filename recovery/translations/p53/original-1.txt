@@ -1,0 +1,43 @@
+          UniOcc: A Unified Benchmark for Occupancy Forecasting and Prediction
+                                     in Autonomous Driving
+
+
+             Yuping Wang1,2,4,∗Xiangyu Huang3,†   Xiaokang Sun1,†   Mingxuan Yan1   Shuo Xing4
+                                    Zhengzhong Tu4   Jiachen Li1,‡
+
+                       1University of California, Riverside               2University of Michigan
+                       3University of Wisconsin, Madison              4Texas A&M University
+2025
+Aug
+14
+[cs.CV]
+            Figure 1.  Our UniOcc framework incorporates various occupancy label generation methods from multiple data sources, provides the
+              training/testing pipeline & toolkit for a variety of occupancy tasks, and supports comprehensive evaluation metrics.
+
+
+                          Abstract                          1. Introduction
+
+                                                              Occupancy grid map (OGM) has been an effective represen-
+        We introduce UniOcc, a comprehensive, unified benchmark                                                                                 tation of traffic scenes. It provides a rasterized view of the
+          and toolkit for occupancy forecasting (i.e., predicting future                                                                   environment by discretizing the space into a grid of 2D or
+           occupancies based on historical information) and occu-                                                  3D cells, each indicating the presence or absence of objects
+          pancy prediction (i.e., predicting current-frame occupancy                                                                   such as vehicles, pedestrians, and static obstacles [81]. Ob-
+          from camera images. UniOcc unifies the data from multi-                                                                             taining robust occupancy representations of the dynamic en-
+            ple real-world datasets (i.e., nuScenes, Waymo) and high-                                                                    vironments is essential for safe motion planning, end-to-end
+              fidelity driving simulators (i.e., CARLA, OpenCOOD), pro-                                                                           driving systems, and various off-board applications (e.g.,
+           viding 2D/3D occupancy labels and annotating innova-                                                                          data generation for model development). There are two rep-arXiv:2503.24381v2      tive per-voxel flows.  Unlike existing studies that rely on                                                                               resentative tasks in the context of autonomous driving: a)
+           suboptimal pseudo labels for evaluation, UniOcc incor-                                                              Occupancy forecasting [2, 41, 59, 85] aims to predict future
+           porates novel evaluation metrics that do not depend on                                                                     occupancies based on historical occupancy/image observa-
+           ground-truth labels, enabling robust assessment on addi-                                                                                    tions, which enables autonomous systems to anticipate dy-
+            tional aspects of occupancy quality. Through extensive ex-                                                               namic changes in the environment; b) Occupancy prediction
+           periments on state-of-the-art models, we demonstrate that                                                                                     [1, 79] focuses on estimating the current occupancy grid
+            large-scale, diverse training data and explicit flow informa-                                                      map from raw sensor data, which reconstructs the surround-
+            tion significantly enhance occupancy prediction and fore-                                                                        ing scene in a structured and interpretable format. While
+            casting performance. Our data and code are available at                                                                            recent work has made significant progress, several critical
+             https://uniocc.github.io/.                                                                             issues have to be addressed.
+
+               ∗ypw@umich.edu, †Equal contribution                          Suboptimal Occupancy Labels and Metrics. Widely
+                   ‡jiachen.li@ucr.edu, Corresponding author                       used driving datasets (e.g., nuScenes [3] and Waymo [51])
+
+
+                                                           1

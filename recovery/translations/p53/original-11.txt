@@ -1,0 +1,69 @@
+     embodied intelligence ai alignment and mamba. In Proceed-          ban environments.  In 2022 IEEE/RSJ International Con-
+     ings of the Winter Conference on Applications of Computer           ference on Intelligent Robots and Systems (IROS), pages
+      Vision, pages 1010–1026, 2025. 1                                10836–10841. IEEE, 2022. 2
+[44] R. Mahjourian,  J. Kim, Y. Chai, M. Tan, B. Sapp, and      [56] M. Toyungyernsub, E. Yel, J. Li, and M. J. Kochenderfer.
+     D. Anguelov.  Occupancy flow fields for motion forecast-            Predicting future spatiotemporal occupancy grids with se-
+     ing in autonomous driving. IEEE Robotics and Automation           mantics for autonomous driving.  In 2024 IEEE Intelligent
+      Letters, 7(2):5639–5646, 2022. 3                                      Vehicles Symposium (IV), pages 2855–2861. IEEE, 2024. 3
+[45] R. Pan, S. Xing, S. Diao, W. Sun, X. Liu, K. Shum, J. Zhang,      [57] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones,
+     R. Pi, and T. Zhang.  Plum: Prompt learning using meta-          A. N. Gomez, Ł. Kaiser, and I. Polosukhin. Attention is all
+      heuristics. In Findings of the Association for Computational         you need. Advances in neural information processing sys-
+      Linguistics: ACL 2024, pages 2177–2197, 2024. 1                     tems, 30, 2017. 7
+[46] A. Rudenko, L. Palmieri, M. Herman, K. M. Kitani, D. M.      [58] L. Wang, M.-A. Lavoie,  S. Papais, B. Nisar, Y. Chen,
+      Gavrila, and K. O. Arras. Human motion trajectory predic-         W. Ding, B. Ivanovic, H. Shao, A. Abuduweili, E. Cook,
+      tion: A survey. The International Journal of Robotics Re-             et al.  Trends in motion prediction toward deployable and
+     search, 39(8):895–935, 2020. 3                                       generalizable autonomy: A revisit and perspectives. arXiv
+[47] T. Salzmann, B. Ivanovic, P. Chakravarty, and M. Pavone.            preprint arXiv:2505.09074, 2025. 3
+     Trajectron++:  Dynamically-feasible trajectory forecasting                                                                     [59] L. Wang, W. Zheng, Y. Ren, H. Jiang, Z. Cui, H. Yu,
+     with heterogeneous data. In Computer Vision–ECCV 2020:                                                                 and J. Lu.  Occsora: 4d occupancy generation models as
+     16th European Conference, Glasgow, UK, August 23–28,                                                                   world simulators for autonomous driving.  arXiv preprint
+     2020, Proceedings, Part XVIII 16, pages 683–700. Springer,                                                                      arXiv:2405.20337, 2024. 1, 3, 6
+     2020. 3                                                                     [60] X. Wang, Z. Zhu, W. Xu, Y. Zhang, Y. Wei, X. Chi, Y. Ye,
+[48] R. Song, C. Liang, H. Cao, Z. Yan, W. Zimmer, M. Gross,                                                                D. Du, J. Lu, and X. Wang. Openoccupancy: A large scale
+     A. Festag, and A. Knoll. Collaborative semantic occupancy                                                               benchmark for surrounding semantic occupancy perception.
+     prediction with hybrid feature fusion in connected automated                                                                           In Proceedings of the IEEE/CVF International Conference
+      vehicles.  In Proceedings of the IEEE/CVF Conference on                                                              on Computer Vision, pages 17850–17859, 2023. 2, 4
+    Computer Vision and Pattern Recognition, pages 17996–
+                                                                     [61] Y. Wang and J. Chen. Eqdrive: Efficient equivariant motion
+     18006, 2024. 2
+                                                                             forecasting with multi-modality for autonomous driving. In
+[49] R. Song, C. Liang, H. Cao, Z. Yan, W. Zimmer, M. Gross,
+                                                              2023 8th International Conference on Robotics and Automa-
+     A. Festag, and A. Knoll.   Collaborative semantic occu-
+                                                                                tion Engineering (ICRAE), pages 224–229. IEEE, 2023. 1
+     pancy prediction with hybrid feature fusion in connected au-
+                                                                     [62] Y. Wang and J. Chen.  Equivariant map and agent geome-
+     tomated vehicles. In 2024 IEEE/CVF International Confer-
+                                                                                    try for autonomous driving motion prediction.  In 2023 In-
+     ence on Computer Vision and Pattern Recognition (CVPR).
+                                                                             ternational Conference on Electrical, Computer and Energy
+    IEEE/CVF, 2024. 2, 3, 4, 9
+                                                                        Technologies (ICECET), pages 1–6. IEEE, 2023. 3, 1
+[50] F.-Y. Sun, I. Kauvar, R. Zhang, J. Li, M. J. Kochenderfer,
+                                                                     [63] Y. Wang,  S. Xing, C. Can, R.  Li, H. Hua, K. Tian,       J. Wu, and N. Haber.  Interaction modeling with multiplex
+                                                                        Z. Mo, X. Gao, K. Wu, S. Zhou, et al.  Generative ai for      attention. Advances in Neural Information Processing Sys-
+                                                                autonomous driving:  Frontiers and opportunities.  arXiv     tems, 35:20038–20050, 2022. 3
+                                                                             preprint arXiv:2505.08854, 2025. 1[51]  P. Sun, H. Kretzschmar, X. Dotiwalla, A. Chouard, V. Pat-
+                                                                     [64] Z. Wang, Y. Wang, Z. Wu, H. Ma, Z. Li, H. Qiu, and J. Li.      naik, P. Tsui, J. Guo, Y. Zhou, Y. Chai, B. Caine, V. Va-
+                                                        Cmp: Cooperative motion prediction with multi-agent com-     sudevan, W. Han, J. Ngiam, H. Zhao, A. Timofeev, S. Et-
+                                                                        munication. IEEE Robotics and Automation Letters, pages      tinger, M. Krivokon, A. Gao, A. Joshi, Y. Zhang, J. Shlens,
+                                                                       1–8, 2025. 2     Z. Chen, and D. Anguelov. Scalability in perception for au-
+     tonomous driving: Waymo open dataset. In Proceedings of      [65]  J. Wei, S. Yuan, P. Li, Q. Hu, Z. Gan, and W. Ding. Occllama:
+     the IEEE/CVF Conference on Computer Vision and Pattern        An occupancy-language-action generative world model for
+     Recognition (CVPR), June 2020. 1, 2, 4                          autonomous driving.   arXiv preprint arXiv:2409.03272,
+[52] X. Tian, T. Jiang, L. Yun, Y. Mao, H. Yang, Y. Wang,           2024. 3, 6
+     Y. Wang, and H. Zhao. Occ3d: A large-scale 3d occupancy      [66] L. Wei, Z. Li, J. Gong, C. Gong, and J. Li. Autonomous
+     prediction benchmark for autonomous driving. Advances in            driving strategies at intersections:  Scenarios, state-of-the-
+     Neural Information Processing Systems, 36, 2024. 2, 4, 5, 7               art, and future outlooks.  In 2021 IEEE International In-
+[53] W. Tong, C. Sima, T. Wang, L. Chen, S. Wu, H. Deng,             telligent Transportation Systems Conference (ITSC), pages
+     Y. Gu, L. Lu, P. Luo, D. Lin, et al.  Scene as occupancy.          44–51. IEEE, 2021. 3
+     In Proceedings of the IEEE/CVF International Conference      [67] Y. Wei, L. Zhao, W. Zheng, Z. Zhu, J. Zhou, and J. Lu.
+    on Computer Vision, pages 8406–8415, 2023. 2                      Surroundocc: Multi-camera 3d occupancy prediction for au-
+[54] G. T. Toussaint. Solving geometric problems with the rotat-          tonomous driving. In Proceedings of the IEEE/CVF Interna-
+     ing calipers. In Proc. IEEE Melecon, volume 83, page A10,            tional Conference on Computer Vision, pages 21729–21740,
+     1983. 5                                                         2023. 2, 4
+[55] M. Toyungyernsub, E. Yel, J. Li, and M. J. Kochenderfer.      [68]  J. Wilson, J. Song, Y. Fu, A. Zhang, A. Capodieci, P. Jayaku-
+     Dynamics-aware spatiotemporal occupancy prediction in ur-           mar, K. Barton, and M. Ghaffari.  Motionsc: Data set and
+
+
+                                                 11

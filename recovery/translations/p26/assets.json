@@ -1,0 +1,261 @@
+{
+  "source": "data/local-documents/p26/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        268,
+        554,
+        575
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 2,
+      "rect": [
+        87,
+        72,
+        527,
+        288
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        74,
+        77,
+        538,
+        274
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        57,
+        95,
+        555,
+        235
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 8,
+      "rect": [
+        58,
+        291,
+        295,
+        363
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        69,
+        105,
+        544,
+        245
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        76,
+        280,
+        536,
+        376
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        61,
+        479,
+        295,
+        565
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        70,
+        149,
+        540,
+        245
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        123,
+        459,
+        295,
+        496
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        98,
+        665,
+        295,
+        695
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        348,
+        88,
+        554,
+        118
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        365,
+        130,
+        554,
+        161
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        378,
+        249,
+        554,
+        268
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        350,
+        296,
+        554,
+        318
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 4,
+      "rect": [
+        331,
+        383,
+        554,
+        404
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 4,
+      "rect": [
+        363,
+        623,
+        554,
+        644
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 5,
+      "rect": [
+        110,
+        496,
+        295,
+        519
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 5,
+      "rect": [
+        116,
+        558,
+        295,
+        615
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 5,
+      "rect": [
+        68,
+        641,
+        295,
+        674
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 5,
+      "rect": [
+        377,
+        423,
+        554,
+        463
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 6,
+      "rect": [
+        100,
+        606,
+        295,
+        626
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 6,
+      "rect": [
+        400,
+        500,
+        554,
+        519
+      ]
+    },
+    {
+      "id": "equation15",
+      "page": 6,
+      "rect": [
+        365,
+        592,
+        554,
+        612
+      ]
+    }
+  ],
+  "notes": [
+    "Mainbody1-8;references9-10,supplement11-12excluded.",
+    "Eq12fixesallmixtureweights pi_k=1,unnormalized forK>1; preserve and annotate rather than silently1/K.",
+    "Text says8Gaussian/8sample trajectories,table4uses16proposals17afterARM;differentconfigsnotexplained.",
+    "Table1 GoalFlow85.7vsours89.0diff3.3points;Diffusion88.1diff.9.",
+    "Table3TotalFPS59vsGoalFlow10ratio5.9,Hydra20ratio2.95,Diffusion39ratio1.513;intro5.20/2.65/1.55mismatch.",
+    "PlanFPS434/11=39.45,434/75=5.79;compatibletext39.45/5.78rounding.",
+    "Table4M3drop17.8vsM289.0,notvsM188.2;preservecomparison.",
+    "Table1comfort100ties;Table2notallsubmetricsbest(EP87.6<88.4,DAC97.2<97.5)."
+  ]
+}

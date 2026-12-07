@@ -1,0 +1,61 @@
+Figure 16. Examples of Lane-Sign Relation.
+Lane-Sign Relation refers to the traffic graph about the
+lanes and traffic signs. In the image, the lanes are repre-
+sented by red lines, with the adjacent red numbers indicat-
+ing the lane identification. Traffic signs are depicted within
+blue boxes, with the nearest blue numbers indicating traffic
+sign numbers. The Lane-Sign Relation task focuses on de-
+termining which lane corresponds to a specified traffic sign,
+enabling the system to interpret lane-specific rules or guid-
+ance effectively. Examples are shown in Fig. 16.
+1
+0
+Figure 17. Examples of Light-Lane Relation.
+Light-Lane Relation refers to the traffic graph about the
+lanes and lights. In the image, the lanes are represented by
+red lines, with the adjacent red numbers indicating the lane
+identification. Traffic lights are represented by blue boxes,
+with the adjacent blue numbers indicating the traffic light
+identification. The Light-Lane Relation task analyzes which
+lane corresponds to a specified traffic light, facilitating an
+understanding of how traffic signals regulate specific lanes.
+Examples are shown in Fig. 17.
+Lane Speed Relation involves analyzing the low-speed and
+high-speed limits for a specified lane, based on the traffic
+signs present in the image. This task requires identifying
+the speed-related traffic signs and associating them with the
+relevant lanes to determine the permissible speed range. Ex-
+amples are shown in Fig. 18.
+Lane Change Relation analyzes the permissibility and
+rules governing lane changes. This task is based on road
+Figure 18. Examples of Lane Speed Relation.
+1. Legally, can the vehicle in No.0 Lane change lanes to No.1 Lane 
+in the image?
+2. No.0 Lane is Ego Vehicle Lane, Straight Lane, No.1 Lane is Ego 
+Vehicle Left Lane, Straight Lane, No.2 Lane is Ego Vehicle Right 
+Lane, Straight Lane. No.0 Road Marking is Left Road Line, White 
+Broken Line, No.1 Road Marking is Right Road Line, White  Broken 
+Solid Line. Legally, can the vehicle in No.0 Lane change lanes to 
+No.1 Lane in the image?
+Figure 19. Examples of Lane Change Relation.
+markings, represented here by a blue box, and involves de-
+termining whether a lane change from one lane to another
+is allowed. Understanding lane-change relationships is crit-
+ical for autonomous systems to safely navigate dynamic
+traffic environments, such as highways or multi-lane roads,
+where precise adherence to road markings is necessary to
+avoid collisions and ensure smooth traffic flow. Examples
+are shown in Fig. 19.
+Vehicle Cut-in refers to the task of judging whether a target
+vehicle intends to merge from an adjacent lane or other ar-
+eas into the lane of the ego vehicle, and analyzing the moti-
+vation behind the behavior. Examples are shown in Fig. 20.
+VRU Cut-in refers to the task of judging whether a target
+VRU intends to merge from a different lane into the lane
+of the ego vehicle, and analyzing the motivation behind the
+behavior. Examples are shown in Fig. 21.
+VRU Cross refers to determining whether a VRU intends
+to cross laterally from one side to the other across the ego
+vehicle’s path of travel, and analyzing the motivation behind
+the behavior. Examples are shown in Fig. 22.
+6

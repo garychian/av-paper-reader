@@ -1,0 +1,12 @@
+{
+  "pages": 13,
+  "assets": {
+    "figures": 6,
+    "tables": 7,
+    "equations": 13,
+    "algorithms": 0
+  },
+  "font": "Embedded TrueType UMing; cmap strict checked",
+  "visual_review": "All asset crops and all final pages inspected; no clipping or overlap.",
+  "imported": true
+}

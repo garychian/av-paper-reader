@@ -1,0 +1,39 @@
+Figure 3. The figure illustrates the denoising process employed by World Dreamer. Beginning with randomly sampled noise, the au-
+toregressive model utilizes various conditions—such as multi-view layout, BEV map, text prompt, reference image, relative pose, camera
+parameters, and 3D bounding boxes—to enhance the denoising procedure. The encoders depicted in the figure are distinct, with the color
+indicating whether each one utilizes a pre-trained network and is frozen. Additionally, we incorporate ControlNet to introduce conditional
+control into the diffusion model.
+
+
+ence frame into the conditional encoder to capture the mo-     such as appearance and scene diversity persist between
+tion change trend of the background. The relative pose em-     these simulations and the dynamic real world. To bridge this
+bedding erel is encoded by Fourier embedding. By incor-     gap, our DRIVEARENA provides a realistic simulation plat-
+porating the above control conditions, we can effectively     form with the corresponding interfaces for camera-based
+control the generation of surround images.                      driving agents [14, 16, 43] to perform more comprehensive
+Auto-regressive generation. To facilitate online inference      evaluations, including both open-loop and closed-loop test-
+and streaming video generation while maintaining temporal      ing. Moreover, by changing the input conditions, such as
+coherence, we have developed an auto-regressive genera-      the road and vehicle layouts, DRIVEARENA could gener-
+tion pipeline. Specifically, during the inference phase, the      ate corner cases and facilitate these driving agents’ evalua-
+previously generated images and the corresponding relative      tion on out-of-distribution scenarios. Without loss of gen-
+ego pose are used as reference conditions. This approach       erality, we select a representative end-to-end driving agent,
+guides the diffusion model to generate current surround im-     namely UniAD [14], to conduct both open-loop and closed-
+ages with enhanced consistency, ensuring a smoother tran-     loop testing in our DRIVEARENA. UniAD utilizes surround
+sition and coherence with the previously generated frames.     images to predict motion trajectories for the ego vehicle and
+  What we designed in this paper is just a simple im-     other agent vehicles, which can be seamlessly integrated
+plementation of the World Dreamer. We also verify that     with the API of our dynamic simulator for evaluation. Fur-
+extending the auto-regressive generation to a multi-frame     thermore, the perceptual outputs, such as 3D detection and
+version (using multiple past frames as references and out-    map segmentation, contribute to enhancing the validation of
+putting multi-frame images) and adding additional temporal     realism in our environment generation.
+modules can improve temporal consistency.
+                                                               3.4. Ego Control Modes and Evaluation Metrics
+3.3. Driving Agent
+                                              DRIVEARENA inherently supports “closed-loop” simu-
+   Recent works [40,41] have demonstrated the challenges      lation mode of driving agents. That is, the system adopts the
+in justifying the planning behavior of driving agents through      trajectory output by the agent at each timestep, updates the
+open-loop evaluation on public datasets [20], primarily     ego vehicle’s state based on this trajectory, and simulates
+due to the simplistic nature of driving scenarios presented.      the actions of background vehicles. Subsequently, it gen-
+While some studies [42] have conducted closed-loop eval-      erates multi-view images for the next timestep, thus main-
+uations using simulators like CARLA [26], discrepancies      taining a continuous feedback closed-loop.  Additionally,
+
+
+                                                 5

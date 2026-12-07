@@ -1,0 +1,78 @@
+                                                                                                                                                                                                                               Block
+                                                                                                                                                                                                                                                      Input
+
+                                                                                                         "time": "daytime",                                                                                                                                  3D      HD
+                                                                                                   "weather":                                                                                                                          "overcast,                                                                                                                   wet                                                                                                                                   road",
+                                                                                                 "environment":                                                                                                             "urban                                                                                                                                                    street                                                                                                                                                  intersection",                                                                                                                                       Boxes     Maps
+                                                                                                              "objects": "cars, traffic lights, pedestrian
+                                                                                                               crossing,                                                                                                                   construction                                                                                                                               cones,                                                                                                                                                                        tall                                                                                                                                                buildings",                                                                                                                                                                                                                         Text                                                                                                                                                                                                                       Video
+                                                                                                     "image_description":                                                                                                       "A                                                                                                                                                       city                                                                                                                                                          street                                                                                                                                    scene                                                                                                                                                                                                                                                     Adapter                                                                                                                                              with                                                                                                                   Latent                                                                                                                                                                                                                                           Latent                                                                                                                               traffic lights,                                                                                                                                 vehicles,                                                                                                                               pedestrians                                                                                                                                                                                                                                         ...                                                                                                                                                                                 ."
+                                                                                       3D                                                                                                                    Bounding           HDmaps                            Ref Frames                 Text Description          Camera Conditon                                                                                                           Boxes                                                                                                                                                                                                                                Timestamp
+                                                                                                                                                                                MM-DiT Block
+
+                                   Image Encoder                                                                                                                                                                                       EncoderText
+
+                                                                                                                                                                                                                Temporal Block               Text Description
+
+
+                                                                                                                                                                                                               Camera
+                                                                                                                                     Image                                                                                                                          Condition
+                                                                                                                                        Decoder
+                                                                                                                                                                                          Cross-view Block
+
+
+           Noisy Latent       Ref Latent
+                                                 Block * N
+
+Figure 2. Overall framework of the model.  left: The encoded reference frames are concatenated with the noisy latent as video latent
+and fed into N UniMLVG blocks. The diverse conditions including image-level descriptions, camera pose, and 3D conditions are injected
+into each UniMLGV block and interact with the video latent to guide the generated contents. Finally, the model outputs the subsequent
+frames, which can then be used as the reference frame for the next autoregressive generation. Note that our model can produce driving
+video based on those conditions only, where the reference frames are not required. right: Details of the UniMLVG block. A UniMLVG
+block comprises three distinct sub-blocks to perform attention across different dimensions, while the different conditions are integrated
+into the video latent in different positions during the forward passing.
+
+   Notably, unlike DriveDreamer-2 [63], which considers              Camera X-axis
+                                                                                                                                                                Field                                                                                                                                                                                    of view                                                                                                          Y-axisonly the VP and VG tasks, UniMLVG additionally incor-              Camera                                                                                                                                                             overlap                                                                                    Camera                                                                                                               Z-axis
+porates the IP and IG tasks. As shown in Tab. 5 and Fig.              Downward
+7, this contributes significantly to improving the quality of
+generated frames and mitigating autoregressive errors.
+
+3.3. Multi-condition
+
+To help the model grasp the physical dynamics of au-
+                                                                                 t-1                                     ttonomous driving scenes, we introduce both local condi-
+tions (such as 3Dboxes and HDmaps) and global conditions       Figure 3. Field of view overlap between cameras over time.
+(including view-specific text descriptions). Notably, we are
+                                                                        at the same moment and between the same view at differentthe first to explicitly model camera parameters to incorpo-
+                                                                time. Moreover, as shown in Figure 3, there is also a sig-rate physical spatial information for this task.
+                                                                     nificant field of view overlap between the current viewpoint
+Local Conditions. We unify local conditions as image-
+                                                              of the moving vehicle and one of previous viewpoint. These
+based conditions.  Similar to the approach used in T2I-
+                                                              overlaps help reduce uncertainty in generating scene images
+Adapter [31], we introduce a lightweight image adapter for
+                                                                        at new time steps. Meanwhile, modeling camera poses ex-
+efficient processing. By projecting 3Dboxes or HDmaps
+                                                                         plicitly has proven effective in recent works [13, 41] that
+and mapping the instance identity to the color space, we
+                         ×V ×H′×W                   generate multi-view images of static scenes. We believe thisgenerate sparse images Il ∈RT           ′×3, matching
+                                                                              is also applicable for generating consistent dynamic driv-
+the original image size. These conditional images are con-
+                                                             ing scenes.  Specifically, we set the optical center of the
+catenated and input into the adapter to obtain multi-level
+               ×V ×H×W                                forward-facing camera in the first frame as the origin to es-features Cl ∈Rk×T        ×C, which are then added to
+                                                                    tablish a unified coordinate system for all viewpoints across
+the latent representation at the corresponding layer.
+                                                                    different time steps. We encode the camera ray representa-
+Global Conditions. Building on the approach in [10], we                                                                   tion [40] to produce ray features, which are added as spatial
+utilize three text encoders [6, 36, 37] to extract multi-level                                                             information to the video latent. The formula for ray coordi-
+textual features, which are managed through joint attention                                                              nate encoding is as follows:
+mechanisms and AdaLN [33] with latent variables.  No-
+tably, we use image-level descriptions instead of scene-level        P(c) =[sin(20πc), cos(20πc), sin(21πc),
+ones, enabling more customized content generation. In our                 cos(21πc), . . . , sin(2j−1πc), cos(2j−1πc)]
+method, the primary global condition is text, but the frame-
+                                                 Enc(v) =MLP(Concat(P(v0), P(v1), . . . , P(vk))),work is also well-suited to incorporate additional informa-
+tion such as video frame rate and actions.                   where P denotes the encoding function applied to each
+Explicit Perspective Modeling.  Apparently, there exist     value of v (the center and direction of ray), j represents
+overlaps in the image contents between the adjacent views      the encoding dimension (set to 8 in this paper).

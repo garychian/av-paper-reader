@@ -1,0 +1,246 @@
+Vehicle AP@
+Bike AP@
+Pedestrian AP@
+Avg. Bandwidth
+(MB)
+IOU 0.5
+IOU 0.7
+IOU 0.5
+IOU 0.7
+IOU 0.3
+IOU 0.5
+No Fusion
+0.42
+0.42
+0.19
+0.19
+0.47
+0.41
+0.00
+Early Fusion (Adapting [43])
+0.24
+0.24
+–
+–
+–
+–
+7.79
+Early Fusion
+0.65
+0.65
+0.65
+0.65
+0.74
+0.67
+7.79
+Attentive Fusion [42]
+0.82
+0.82
+0.71
+0.71
+0.74
+0.68
+5.26
+V2V-Net [36]
+0.72
+0.72
+0.69
+0.69
+0.42
+0.32
+4.19
+F-Cooper [6]
+0.75
+0.75
+0.68
+0.68
+0.72
+0.65
+15.31
+V2X-ViT [41]
+0.84
+0.84
+0.71
+0.70
+0.77
+0.70
+19.36
+V2V-AM [21]
+0.83
+0.83
+0.79
+0.79
+0.69
+0.60
+16.78
+where2comm [14]
+0.77
+0.77
+0.74
+0.74
+0.31
+0.18
+16.78
+Laly Fusion [7]
+0.61
+0.61
+0.68
+0.68
+0.69
+0.62
+0.11
+Late Fusion (Adapting [43])
+0.12
+0.12
+–
+–
+–
+–
+0.11
+Late Fusion
+0.43
+0.43
+0.56
+0.56
+0.57
+0.48
+0.11
+Table 3. Benchmarking results for the Collaborative Object Detection task. All fusion methods outperform the No Fusion baseline,
+highlighting the advantage of collaborative perception. Each fusion method involves trade-offs between detection performance and com-
+munication bandwidth overhead. Models adapted from a premier R.H.S. V2V dataset [43] are shown in gray.
+Vehicle AP@
+Bike AP@
+Pedestrian AP@
+IOU 0.5
+IOU 0.7
+IOU 0.5
+IOU 0.7
+IOU 0.3
+IOU 0.5
+EV-1 + RSU
+No Fusion (EV-1 only)
+0.33
+0.33
+0.28
+0.28
+0.37
+0.30
+No Fusion (RSU only)
+0.22
+0.22
+0.20
+0.19
+0.26
+0.22
+Attentive Fusion
+0.53
+0.53
+0.60
+0.59
+0.57
+0.45
+V2V-Net
+0.46
+0.46
+0.47
+0.47
+0.32
+0.21
+Late Fusion
+0.29
+0.29
+0.43
+0.43
+0.52
+0.41
+EV-2 + RSU
+No Fusion (EV-2 only)
+0.33
+0.33
+0.16
+0.16
+0.08
+0.05
+No Fusion (RSU only)
+0.24
+0.24
+0.20
+0.19
+0.26
+0.23
+Attentive Fusion
+0.56
+0.56
+0.56
+0.56
+0.40
+0.27
+V2V-Net
+0.52
+0.52
+0.49
+0.48
+0.27
+0.18
+Late Fusion
+0.41
+0.41
+0.49
+0.49
+0.43
+0.31
+Laser + RSU
+No Fusion (Laser only)
+0.30
+0.30
+0.32
+0.32
+0.46
+0.44
+No Fusion (RSU only)
+0.17
+0.17
+0.18
+0.18
+0.25
+0.22
+Attentive Fusion
+0.71
+0.71
+0.66
+0.65
+0.58
+0.50
+V2V-Net
+0.63
+0.63
+0.55
+0.54
+0.37
+0.27
+Late Fusion
+0.46
+0.46
+0.52
+0.51
+0.66
+0.57
+Table 4. Benchmarking results for the Object Detection Enhanced by Communication to RSU task. Communication between the agent
+and RSU generally improves performance compared to single-agent perception. Performance varies across agents with different sensor
+configurations, suggesting future research opportunities to develop methods that work effectively with diverse sensor types.
+4.2. Benchmark
+Evaluation Settings. Since the annotations are made in the
+coordinate system of TOP, we define the region of inter-
+est for the two detection tasks as the range [−51.2, 51.2]
+meters along both the x and y axes of this coordinate sys-
+tem. For evaluation, we transform objects detected by each
+agent into this coordinate system. The visibility threshold is
+set to 5 points. Since timestamp mismatches and localiza-
+tion errors are inherent in real-world applications and con-
+sequently present in our dataset, we do not artificially intro-
+duce them into the messages exchanged among connected
+agents (something that is often done in synthetic datasets
+[41, 42]). We measure object detection performance using
+Average Precision (AP). Detected objects are matched with
+ground truth based on their Intersection over Union (IoU)
+7

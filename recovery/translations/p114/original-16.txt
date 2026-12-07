@@ -1,0 +1,17 @@
+Discrepancy Resolution
+Due to time synchronization issues, a single object may have different scans (discrepancy between sensors). This may occur for
+fast moving vehicles. When this happens, fit a bounding box onto a single sensor, prioritizing the point cloud colors in the order of:
+green, yellow, orange, pink, and (lastly) blue. For example, if there is a discrepancy between the blue points and green points, ignore
+the blue points and fit a bounding box only on the green points.
+Special Vehicle Cases
+We have 2 electric data-collection vehicles (EV). If they show up in other sensors, label them as Electric Vehicle (EV) category.
+They look like small golf cars.
+Link to external
+labeling guidelines
+N/A (see above)
+Link to reference
+labeled dataset
+https://mobility-lab.seas.ucla.edu/v2v4real/#dataannotation
+Link to initial unlabeled
+dataset
+TBD

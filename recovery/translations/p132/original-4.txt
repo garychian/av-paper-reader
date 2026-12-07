@@ -1,0 +1,61 @@
+   BEV Layout                                                     into the foreground layout efore and the background lay-
+                                                             out eback. efore = (B, M, U, V ) = {(bn, mn, un, vn)}|Nview|n=1   ,
+                      Project                    Enc              where bn ∈[0, 1]N box×4 means bbox coordinates, mn ∈
+                                                                                        box×1                                                        [−180, 180)N    means heading, un ∈[0, 1]Nbox×1 means
+                                                                instance id, vn ∈RNbox×1 means dense caption, and N box        Box         Road
+                                        STDiT (× N)           means the number of boxes. eback ∈RH×W ×3 means col-            Coordinates         Enc
+             Heading                                              ored lines for road maps. To obtain the box embedding βbox,                                                    Multi-view
+             Instance ID                               Spatial Attn             road embedding βroad and text embedding βtext, the encoding
+          Dense Caption                          +                                   process is:
+                                           Temporal Attn
+
+          Enc        ControlNet                                            Cross Attn                βbox = Mlp(Fe(B) + Fe(M) + Fe(U) + Etext(V)),
+                      Transformer                                                                                             (8)
+                                       Feed Forward                    βroad = Eimage(α),     βtext = Etext(c),
+                  C
+                                                        where Fe(·) is the Fourier Embedder (Mildenhall et al. 2021),
+          T5                                                          Etext is the T5 Encoder (Raffel et al. 2020), and Eimage is
+                                         Dec                 the VAE (Rombach et al. 2022). We concatenate box embed-
+      "The environment suggests                                  ding βbox and text embedding βtext to enable text and vehicle
+      an overcast day, potentially
+       early as the light seems ..."                                    control through cross-attention (CA) in STDiT:
+          Scene Caption                Generated Video            q = Lin(zin), k = Lin([βbox, βtext]), v = Lin([βbox, βtext]),
+Figure 3: The framework of DriveSora, which performs data                                                        · kTgeneration tasks, aiming to produce high-quality, diverse new data.          CA(q, k, v) = Softmax(q √   ) · v,
+                                                                             d
+                                                                                                                               (9)
+Generating Requirements.  These requirements are essen-     where Lin(·) is a linear layer, and zin ∼N(0, 1) is the
+                                                              noise latents. Following ControlNet (Zhang and Agrawalatial for understanding the context and the details surrounding
+                                                               2023), we add a trainable ControlNet-Transformer to STDiTthe failure, which will guide G to generate the desired data.
+                                                                   for precise layout control with road embedding βroad. TheFor each failure case, we generate a requirement q based on
+                                                STDiT block’s calculation process is formulated as:both the class hclass and description hdesc of the failure cause:
+                q = LLM(hclass, hdesc).               (6)        zout = STDiT(zin) + Zero(Control(zin + βroad)),  (10)
+Formulating Multimodal Requirements.  To better in-                                                     where Zero(·) is zero-initialized trainable convolution lay-
+terface with G, we select the top-K samples from Dtrain        ers, and Control(·) is the ControlNet-Transformer, which is
+whose scene captions c are most similar to q and extract the       detailed in Appendix.
+corresponding BEV layouts e to assemble the multimodal                                                           Parameter-free Multi-view Spatial Attention. To enhance
+requirements ˆr:                                                                       spatial consistency, we extend STDiT’s Self-Attention with
+           ˆr = VLM(q, Dtrain) = {(c, e) | s(c, q) ≥δ},     (7)      Multi-View Self-Attention (MVA). Unlike prior works us-
+                                                             ing additional cross-view attention (Gao et al. 2023; Wen
+where s(·, ·) represents the similarity calculation, δ is the
+                                                                        et al. 2023b), our parameter-free approach reshapes zin ∈
+similarity threshold. Finally, the union of all ˆr, denoted as
+                                                  R(BV ) × (T S) × C to z′in ∈R(BT ) × (V S) × C (S is embed-
+R = {ˆri}|R|i=1, serves as the set of multimodal requirements      ding resolution) and applies self-attention directly:
+for the current iteration.
+                                                                                          z′in = Reshape(zin),
+DriveSora
+Since previous generative works struggle with the quality          q = Lin(z′in), k = Lin(z′in), v = Lin(z′in),     (11)
+of generated data, we propose DriveSora G, akin to a data                                                                · kTdepartment, by specifically generating high-fidelity train-          MVA(q, k, v) = Softmax(q √   ) · v.
+                                                                                 ding data Dgen to enhance the ability of the E2E model F
+against complex scenario. As shown in Fig. 3, DriveSora
+                                                            Multi-conditional Classifier-free Guidance. We improve
+takes the multimodal prompt R as input, based on the Spatial-
+                                                                the condition-content alignment by conditional and uncon-
+Temporal Diffusion Transformer (STDiT) architecture to gen-
+                                                                    ditional denoising mode. Unlike (Gao et al. 2023), which
+erate videos Xgen = {xgeni  }|Xgen|i=1   , where xgeni   represents gen-      concurrently sets all conditions to null ϕ in the unconditional
+erated video which consists of Tframe frames and Nview views.     mode, we alternately nullify each condition to strengthen
+Multimodal Control Generation.   We  first improve       individual guidance. The generator Gθ(zin, efore, eback, c)
+generation fidelity by encoding more fine-grained condi-      takes box, road, and text conditions with guidance scales
+tions. The input multimodal prompt includes the scene cap-       λfore, λback, λtext. During training, we set each condition to ϕ
+tion c and the BEV layout e, where e is first decoupled      independently with a 5% probability, and all jointly with the

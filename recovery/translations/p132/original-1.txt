@@ -1,0 +1,53 @@
+                    CorrectAD: A Self-Correcting Agentic System to
+                 Improve End-to-end Planning in Autonomous Driving
+
+          Enhui Ma1*†, Lijun Zhou2*, Tao Tang2†, Jiahuan Zhang1‡, Junpeng Jiang2†, Zhan Zhang1‡,
+        Dong Han1‡, Kun Zhan2, Xueyang Zhang2, Xianpeng Lang2, Haiyang Sun2, Xia Zhou2, Di Lin3,
+                                           Kaicheng Yu1§
+                                       1Autolab, Westlake University 2Li Auto Inc. 3Tianjin University
+                                                 {maenhui, kyu}@westlake.edu.cn
+
+
+
+                               Abstract                                    risky, especially for dangerous situations. This problem leads2025                                                                          to the emergence of an agentic system that helps E2E models
+             End-to-end planning methods are the de-facto standard of the
+                                                                                    self-correct, keeping them adaptable and effective.              current autonomous driving system, while the robustness of
+               the data-driven approaches suffers due to the notorious “long-         To address this, we draw inspiration from the current dataNov         tail” problem (i.e., rare but safety-critical failure cases). In this        development paradigm of autonomous driving companies,
+             work, we explore whether recent diffusion-based video genera-       which usually consists of the following steps: product man-
+               tion methods (a.k.a. world models), paired with structured 3D         agers receive failure case feedback from the deployment team,17       layouts, can enable a fully automated pipeline to self-correct         then they formulate data requirements and task the data team
+             such failure cases. We first introduce an agent to simulate the        with collecting and annotating similar scenarios to augment
+               role of product manager, dubbed PM-Agent, which formu-                                                                           the training set (see Fig. 1(a)). While effective, this manual
+                lates data requirements to collect data similar to the failure
+                                                                       process incurs drastically high costs in both data collection
+               cases. Then, we use a generative model that can simulate both
+                                                                and annotation, often taking weeks and thousands of dollars              data collection and annotation. However, existing generative
+            models struggle to generate high-fidelity data conditioned on         per scenario. Alternative solutions (Liang et al. 2024) (see[cs.CV]     3D layouts. To address this, we propose DriveSora, which can         Fig. 1(b)) attempt to retrieve and auto-labeling similar data
+              generate spatiotemporally consistent videos aligned with the       from the existing training dataset, but this severely limits
+         3D annotations requested by PM-Agent. We integrate these        scene diversity and cannot handle unseen failure cases.
+            components into our self-correcting agentic system, Correc-           In this paper, we propose a fully agentic system to simulate
+            tAD. Importantly, our pipeline is end-to-end model agnostic        such process towards a self-correcting loop. As illustrated
+            and can be applied to improve any end-to-end planner. Eval-                                                                              in Fig. 1(c), to substitute the data department’s collection
+             uated on both nuScenes and a more challenging in-house
+                                                                and annotation work, we use a generative model, dubbed as               dataset across multiple end-to-end planners, CorrectAD cor-
+                                                                  DriveSora, which can simulate the data collection and an-               rects 62.5% and 49.8% of failure cases, reducing collision
+                rates by 39% and 27%, respectively.                               notation process by generating multi-view videos controlled
+                                                              by precise 3D scene annotation. Unlike prior works that ran-
+                                                           domly generate scenes (Gao et al. 2023; Wen et al. 2023b;
+                        Introduction                                                             Yang et al. 2023a), our system focuses on generating targeted
+          End-to-end (E2E) autonomous driving has garnered increas-      data tailored to failure correction. Yet, the generative model
+          ing attention (Hu et al. 2023b; Jiang et al. 2023; Yang et al.      cannot directly take a failure case video to generate such data.
+          2023b), which directly learns to plan motions from raw sen-     To this end, we build an agent to simulate product manager,
+           sor inputs, thereby reducing heavy reliance on hand-crafted     dubbed PM-Agent. This agent focuses on analyzing failurearXiv:2511.13297v1    rules and avoiding cascading modules. Deploying robust E2E      causes using VLM’s reasoning abilities, and then formulates
+         model is critical for real-world autonomy. However, long-tail      multimodal requirements (including bird’s-eye-view layouts
+           scenarios encountered on the road can cause catastrophic fail-     and scene descriptions) to interact with the generative model.
+          ures due to limited representation in training data. To adapt       Finally, by incorporating the generated data into the training
+           to diverse and evolving driving environments, E2E models       dataset, our self-correcting agentic system, CorrectAD, sig-
+         must be continuously refined. Yet, manually collecting high-       nificantly improves the robustness of downstream E2E mod-
+           quality data for such failure scenarios remains costly and        els. Importantly, our approach is agnostic to E2E models and
+                                                                  can be applied across diverse planners. We demonstrate the
+                *Co-first authors
+                                                                                effectiveness of CorrectAD on both nuScenes and a challeng-            †Work done during an internship at Li Auto Inc.
+                                                                        ing in-house dataset, correcting 62.5% and 49.8% of failure            ‡Work done during their visiting at Autolab, Westlake University.
+                                                                        cases respectively, and reducing collision rates by 39% and              §Corresponding Author
+          Copyright © 2026, Association for the Advancement of Artificial     27%. Our contributions can be summarized as follows:
+            Intelligence (www.aaai.org). All rights reserved.                            • We introduce an agentic system to improve the E2E model

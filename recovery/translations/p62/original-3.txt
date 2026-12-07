@@ -1,0 +1,64 @@
+leading to better generalization. However, the IL approach     4.1. Overall Architecture
+struggles with low generalization to unseen scenarios and
+lacks causal reasoning. To overcome these issues, we pro-    As illustrated in Fig. 2, CoLMDriver operates through a par-
+pose an LLM-based method to achieve generalized reason-       allel driving pipeline designed to tackle the latency chal-
+ing ability in diverse interactive scenarios.                     lenges of negotiation without disrupting the normal execu-
+                                                                   tion of the downstream planner. The high-level guidance
+2.2. MLLMs-based Driving                               generation pipeline conducts deep reasoning at a relatively
+                                                     low frequency to formulate comprehensive and consensus-
+In  the  field  of autonomous  driving (AD),  recent  re-
+                                                              driven driving intentions, while the low-level perception-
+search [26, 35–37] has integrated LLMs into AD systems to
+                                                              planning-control pipeline runs at high frequency to ensure
+improve interpretability and facilitate human-like interac-
+                                                                 real-time vehicle control.
+tions. Some studies [28, 38–40] leverage VLMs to process
+multi-modal input data, providing both descriptive text and       The   high-level   pipeline   orchestrates   cooperative
+control signals suited to driving scenarios. LMDrive [27]     decision-making  through two  core components:    i)  a
+integrates multi-modal sensor data with textual instructions,    LLM-based  negotiation module under  the  Actor-Critic
+leveraging LLMs for closed-loop end-to-end AD.              paradigm, where LLMs enable multi-round negotiation
+  Most current research focuses on using LLMs to en-     between vehicles to reach a consensus on driving policy,
+hance individual driving capabilities, while a few works ex-     guided by feedback from the evaluator; ii) a VLM-based
+plore driving cooperation. AgentsCoDriver [36] promotes      intention planner, which generate high-level driving inten-
+lifelong learning through interaction with the environment,      tions by synthesizing multi-modal environmental context.
+enabling simple negotiations between agents.  CoDriv-    The VLM intention planner continuously refines driving
+ingLLM [41] centered around roadside units for vehicle-to-      intentions based on textual descriptions of the current state,
+vehicle negotiations to resolve conflicts. However, these ap-     detected objects from the low-level perception module and
+proaches are limited to discrete decisions and cannot gener-      the front camera input. If conflicts are predicted, the LLM
+ate executable control signals. They also overlook the infer-      negotiation module first conduct dynamic graph grouping
+ence latency of LLM, making real-world deployment chal-     with surrounding vehicles  to form negotiation groups,
+lenging. To bridge these gaps, we propose CoLMDriver,     and then takes current driving intention and engages in
+an LLM-based cooperative system that generates real-time     a multi-round  negotiation process with guidance from
+driving signals through a parallel framework.                    evaluator. The negotiation results and intention guidance
+                                                                are then fed back into the low-level waypoint planner to
+3. Problem Formulation                               guide precise planning.
+
+Consider N agents participate in the cooperation. Let Xi       The low-level pipeline follows the perception-planning-
+and Di be the observation and the destination of the ith      control structure. When receiving the sensor data, the per-
+agent. The objective of collaborative driving is to achieve     ception module generates object-level 3D information and
+the maximized driving performance of all agents; that is,     BEV perception features, conducting spatial understand-
+               N                                      ing as auxiliary inputs for planning tasks.  To translate
+           arg max X d(Φθ(Xi, Di, Mki ))           (1)     language-based information into actionable waypoints, the
+             θ,M                     i=1                                 key component is the intention-guided waypoint planner,
+                                                     which leverages both perception features and high-level
+where d(·) is the driving performance metric, Φ is the driv-
+                                                           planning intentions to generate waypoints. These waypoints
+ing framework with trainable parameter θ. Mi is the mes-
+                                                                are converted into control signals by the control module, re-
+sage exchange between agent i and other agents, which can
+                                                                   sulting in improved cooperative driving outcomes.
+iterate k rounds. Here we focus on leveraging the flexibil-
+ity of language to achieve planning consensus and improve
+overall performance, where Mki = [{Mi↔j}Nj=1]k repre-                                                               4.2. High-level Guidance Layer
+sents a multi-round language-based negotiation process.
+4. Methodology                                   The high-level guidance pipeline is responsible for strate-
+                                                                gic decision-making and cooperative negotiation, enhanc-
+This section introduces CoLMDriver, a cooperative driving     ing driving adaptability through semantic reasoning and
+system that leverages language-based negotiation and plan-     multi-agent consensus. It consists of two core components:
+ning to enhance the collective driving capabilities of mul-      the VLM-based intention planner and the LLM-based nego-
+tiple autonomous vehicles. We start by outline the overall      tiation module. The negotiation results guide the low-level
+system architecture in Sec. 4.1, followed by detailed com-     planner during the negotiation process, while the VLM out-
+position of two parallel pipelines in Sec. 4.2, 4.3.              put takes precedence when no negotiation is activated.
+
+
+                                                 3

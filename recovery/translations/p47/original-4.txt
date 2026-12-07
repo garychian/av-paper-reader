@@ -1,0 +1,65 @@
+      Current scene prediction                Scene understanding                          Scene evolution (generation)
+                                      A1: “The images present a daytime driving
+                                         scenario in an urban setting. To the front-                     ⋯
+                                                        left, there’s an outdoor waiting area …”                      𝑃"$%              𝑃"$&               𝑃"$'"
+                                      A2:                               𝑃"              “Directly behind, the road is clear with
+                                  no vehicles in immediate proximity ...”                             Shared Render
+                                  ……
+           Shared Render             An: “The driver’s intention in this scenario
+                                    would likely be to maintain lane …”                  …
+
+                                               Current to future link          …       …  ……   …
+
+
+
+                                                         Large Language Model
+
+
+                                                                                       World queries 𝓠#           Flattened BEV 𝓕𝒕                        Text tokens 𝓣
+                                       …       …  ……   …
+
+        BEV Tokenizer                         Text Tokenizer              𝑡+ 1        𝑡+ 2        𝑡+ Δ𝑡
+
+                                     Q1: “Please provide a summary on what              …
+                                       does the multi-view images show?”
+                                     Q2: “What’s the situation regarding the                          Max pooling
+                         𝐼"                           traffic that are situated directly behind?”                           Flattened BEV 𝓕𝒕
+                                  ……
+                                    Qn:  “What  action  should be taken                         : Ego-motion           : Frame embedding
+                                      based on the current driving scenario?”
+
+Figure 2. The pipeline of our HERMES. The BEV tokenizer converts multi-view It into flattened BEV F t, which are fed into the large
+language model (LLM). The LLM interprets user instructions T and generates textual responses by leveraging its understanding of driving
+scenes as world knowledge. A group of world queries Qw are appended to the LLM input sequence. Encoded BEV Bt and world queries
+generate future BEV (Bt+1, · · · , Bt+∆t) via a current to future link, and the shared Render generates point clouds evolution.
+
+tail, and c is the channel dimension of BEV. However, such       plicit signed distance function (SDF) field to capture in-
+a feature, often containing tens of thousands of tokens, is      tricate geometric details accurately [48, 62, 75]. Given a
+too large for the LLM [66]. To address this, we implement     ray rk originating from o and directed along tk, we dis-
+a down-sampling block that reduces Fbevt  by two times, re-      cretize it into n sampled points {pi = o + ditk  |  i =
+sulting in a compressed shape of R w4 × h4 ×(c×4). When the      1, · · · , n and 0 ≤di < di+1}, where pi corresponds to a
+LLM is required, the down-sampled feature will be flattened      location in 3D space, determined by its depth di along the
+and projected to Ft ∈RLbev×C, where Lbev = w4 × h4 .          ray. For each sampled point, we retrieve a local feature em-
+                                                        bedding fi from the volumetric representation Fvolt   via tri-BEV-to-Point Render. We introduce a simple BEV-to-
+                                                                    linear interpolation. Subsequently, a shallow MLP ϕSDF is
+Point Render R, aiming to map the aforementioned down-
+                                                         used to predict the SDF value si = ϕSDF(pi, fi). With the
+sampled feature to the scene point cloud Pt.  Specifically,                                                               predicted SDF values, the rendered depth ˜d(rk) is computed
+we first up-sample the compressed BEV feature (or encoded
+                                                          through a weighted integration of all sampled depths by
+BEV Bt ∈RLbev×(c×4) after processing of the LLM and an                                                                     ˜d(rk) = Pni=1 widi, where wi = Tiαi [48] represents anout-projection) to the shape of Rw×h×c using nearest neigh-
+                                                             unbiased, occlusion-aware weight. The transmittance Ti =
+bor interpolation and convolutions. To address the absence    Qi−1j=1(1 −αj) accumulates the survival probability of pho-of height information in the BEV feature, we reshape the
+input to Rw×h×z× zc by adding an extra height dimension.     tons up to the j-th sample, αi = max( σt(si)−σt(si+1)σt(si)       , 0)
+We then apply a series of 3D convolutions to reconstruct      indicates the opacity, and σt(x) = (1 + e−tx)−1 is a sig-
+the volumetric feature Fvolt  ∈Rw×h×z×c′, where z is the    moid modulated by a learnable parameter t.
+height and c′ is the output channel dimension. Finally, we
+construct rays {rk}Kk=1 according to the LiDAR setup of the     4.2. Unification
+dataset and use differentiable volume rendering to compute
+                                                          This section introduces the unification of world understand-
+the depth for each ray.
+                                                             ing and future scene generation within our HERMES. The
+  The rendering process models the environment as an im-     Large Language Model (LLM) interprets driving scenarios
+
+
+                                                 4

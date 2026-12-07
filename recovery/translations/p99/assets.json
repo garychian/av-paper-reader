@@ -1,0 +1,130 @@
+{
+  "source": "data/local-documents/p99/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 3,
+      "rect": [
+        59,
+        73,
+        554,
+        245
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        58,
+        71,
+        555,
+        398
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        58,
+        71,
+        555,
+        431
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        317,
+        72,
+        555,
+        149
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        61,
+        102,
+        552,
+        208
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        58,
+        115,
+        296,
+        332
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        58,
+        363,
+        296,
+        399
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 8,
+      "rect": [
+        58,
+        92,
+        555,
+        185
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        58,
+        225,
+        296,
+        282
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        98,
+        463,
+        255,
+        482
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        369,
+        585,
+        501,
+        614
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-8 plus Acknowledgement left column page9 above References(y211.9); references9-10 and supplementary11-15 excluded.",
+    "Paper has two unnumbered display equations in page4. Numbered locally as equation1(candidate road set), equation2(road rank selection); no original equation numbers added.",
+    "Captions excluded except figure2/3 original embedded scenario prompt subcaptions retained.",
+    "Table1 collision values are fractions, not printed percentages; .035 means3.5%.",
+    "Table2 average columns are not simple unweighted averages of visible scenario columns (likely unequal cases); preserve source values.",
+    "Lower collision in generated safety-critical scenes is interpreted as safety improvement but may also reflect changed scene difficulty. Avoid claiming controlled causal comparison beyond source setup.",
+    "Table4 SA average .800 matches source; critical pedestrian collision case SA.4 is not a success rate for collision avoidance. SA measures prompt scene fidelity."
+  ]
+}

@@ -1,0 +1,70 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+
+Zhijian Huang, Chengjian Fen, Feng Yan, Baihui Xiao, Zequn Jie, Yujie Zhong, Xiaodan Liang, and
+  Lin Ma. Drivemm: All-in-one large multimodal model for autonomous driving. arXiv preprint
+  arXiv:2412.07689, 2024.
+
+Jyh-Jing Hwang, Runsheng Xu, Hubert Lin, Wei-Chih Hung, Jingwei Ji, Kristy Choi, Di Huang,
+  Tong He, Paul Covington, Benjamin Sapp, et al. Emma: End-to-end multimodal model for au-
+  tonomous driving. arXiv preprint arXiv:2410.23262, 2024.
+
+Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie Chen, Helong Zhou, Qian Zhang, Wenyu
+  Liu, Chang Huang, and Xinggang Wang. Vad: Vectorized scene representation for efficient au-
+  tonomous driving. In 2023 IEEE/CVF International Conference on Computer Vision (ICCV), pp.
+  8306–8316, 2023. doi: 10.1109/ICCV51070.2023.00766.
+
+Bo Jiang, Shaoyu Chen, Qian Zhang, Wenyu Liu, and Xinggang Wang. Alphadrive: Unleashing
+  the power of vlms in autonomous driving via reinforcement learning and reasoning, 2025. URL
+  https://arxiv.org/abs/2503.07608.
+
+Alex Kendall, Jeffrey Hawke, David Janz, Przemyslaw Mazur, Daniele Reda, John-Mark Allen,
+  Vinh-Dieu Lam, Alex Bewley, and Amar Shah. Learning to drive in a day. In 2019 International
+  Conference on Robotics and Automation (ICRA), pp. 8248–8254. IEEE, 2019.
+
+Anthony Knittel, Majd Hawasly, Stefano V Albrecht, John Redford, and Subramanian Ramamoor-
+   thy.  Dipa:  probabilistic multi-modal interactive prediction for autonomous driving.  IEEE
+  Robotics and Automation Letters, 8(8):4887–4894, 2023.
+
+Anton Kuznietsov, Balint Gyevnar, Cheng Wang, Steven Peters, and Stefano V Albrecht. Explain-
+  able ai for safe and trustworthy autonomous driving: A systematic review. IEEE Transactions on
+   Intelligent Transportation Systems, 2024.
+
+Nathan Lambert. Reinforcement learning from human feedback, 2025. URL https://arxiv.
+  org/abs/2504.12501.
+
+Junnan Li, Dongxu Li, Caiming Xiong, and Steven Hoi.  BLIP: Bootstrapping language-image
+   pre-training for unified vision-language understanding and generation.  In Kamalika Chaud-
+   huri, Stefanie Jegelka, Le Song, Csaba Szepesvari, Gang Niu, and Sivan Sabato (eds.), Pro-
+  ceedings of the 39th International Conference on Machine Learning, volume 162 of Proceed-
+  ings of Machine Learning Research, pp. 12888–12900. PMLR, 17–23 Jul 2022. URL https:
+  //proceedings.mlr.press/v162/li22n.html.
+
+Junnan Li, Dongxu Li, Silvio Savarese, and Steven Hoi. BLIP-2: Bootstrapping language-image
+   pre-training with frozen image encoders and large language models. In Andreas Krause, Emma
+   Brunskill, Kyunghyun Cho, Barbara Engelhardt, Sivan Sabato, and Jonathan Scarlett (eds.),
+  Proceedings of the 40th International Conference on Machine Learning, volume 202 of Pro-
+  ceedings of Machine Learning Research, pp. 19730–19742. PMLR, 23–29 Jul 2023. URL
+  https://proceedings.mlr.press/v202/li23q.html.
+
+Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong Lu, and Jose M. Alvarez. Is ego status
+   all you need for open-loop end-to-end autonomous driving?  In Proceedings of the IEEE/CVF
+  Conference on Computer Vision and Pattern Recognition (CVPR), pp. 14864–14873, June 2024.
+
+Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao,
+  Chengqi Deng, Chenyu Zhang, and et al. Deepseek-v3 technical report, 2025. URL https:
+  //arxiv.org/abs/2412.19437.
+
+Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee. Visual instruction tuning. In NeurIPS,
+  2023.
+
+Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh, Sandhini Agar-
+  wal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen Krueger, and Ilya
+  Sutskever. Learning transferable visual models from natural language supervision, 2021. URL
+  https://arxiv.org/abs/2103.00020.
+
+
+                                       13

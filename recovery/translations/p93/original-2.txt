@@ -1,0 +1,54 @@
+highly successful [9, 15, 43].  Researchers have explored     Generative methods: Generative methods withhold or al-
+predictive learning for AD, e.g. by predicting future point      ter parts of an input data sample and aim to reconstruct this
+clouds [27, 60], occupancy [24, 64], or video [58]. These      part from the remaining data. Such methods learn features
+methods have shown promise but may struggle to model      that generalize across a multitude of tasks. Masked input
+the continuous and dynamic nature of the driving envi-     models have been applied to text [8, 15, 44], images [5, 6,
+ronment, as they focus on predicting sensor observations     16, 19, 42], videos [50] and point clouds [20, 37, 41, 62].
+rather than the underlying structure of the world. Recent     These methods have been tailored to AD by jointly encod-
+works [1, 2] address this by learning a representation in con-     ing multiple sensors and recovering masked inputs by neu-
+tinuous spacetime. By predicting future occupancy from      ral rendering techniques [56, 63]. Predicting future raw sen-
+past lidar data, these methods offer a more accurate model     sory data, such as point cloud forecasting [27, 60] and video
+of the inherently continuous real world.  However, while     frame forecasting [58], as a pre-training step can also be
+future occupancy prediction provides strong geometric and     seen in the light of masked input modeling. While such
+temporal cues, it lacks the semantic richness needed com-     models learn relevant patterns in the data, they are also
+prehensive scene understanding and complex reasoning in     forced to learn details that are irrelevant for AD tasks: sen-
+downstream tasks.                                              sor intrinsics such as the scan pattern of a lidar, and low-
+  To overcome this limitation, we propose GASP, a self-      level stochastic information such as the lighting of each re-
+supervised  pre-training method  that  integrates multiple     constructed pixel.
+sources of readily available signals in AV development: Fu-     Implicit generative methods: Alternatively, sensory data
+ture lidar scans, camera images, and ego poses. By leverag-      forecasting can be rephrased as generic occupancy forecast-
+ing supervision from diverse sensor modalities, our method     ing [2]. This has two advantages compared to direct gener-
+results in a richer representation of the environment and im-      ative methods: Future occupancy depends on the dynamics
+proves geometric, temporal, and semantic understanding.     of the environment but not on that of the sensors, and oc-
+Specifically, GASP learns to predict occupancy, ego-path,     cupancy is directly useful for downstream tasks in AD. By
+and features from a vision foundation model (VFM) in a     encoding past sensory information (e.g., lidar [1, 2, 27, 64]
+continuous 4D (3D + time) representation. The learned rep-     or images [38, 60]) into a latent representation they rea-
+resentation is useful on an array of downstream AD tasks,     son about the future at discrete [22, 24, 27, 64] or contin-
+outperforming prior works as illustrated in Fig. 1.             uous [1, 2] times. We follow this trend, taking inspiration
+   Additionally, we introduce and demonstrate the efficacy     from [2], to implicitly predict a 4D continuous occupancy
+of practical improvements: 1) harvesting, negative informa-       field that can be queried at 4D coordinates q = (x, y, z, t)
+tion [31], from missing lidar rays for additional supervision,      to yield a local occupancy probability. Our method predicts
+and 2) a rotation augmentation strategy that significantly     a continuous occupancy field, but extends this by implicitly
+improves model generalization. Our main contributions are:      predicting both the future path of the ego vehicle and the
+• Propose a self-supervised pre-training method, GASP,     flow of a rich latent representation in a unified way.
+  designed to learn a structured, generalizable 4D repre-                                             Embedded predictions: By operating directly in the do-
+  sentation in continuous time by integrating geometric,                                                    main of abstract representations, unimportant and noisy
+  temporal, and semantic supervision from multiple read-                                                               low-level details can be ignored. Methods in this category
+  ily available signals.                                                               often rely on contrastive learning [14] or feature alignment
+• Demonstrate that GASPpre-training leads to improved                                                       between augmented views of the same input, as done in
+  generalization across multiple downstream autonomous                                          DINO [12, 39]. An alternative is to use latent information
+  driving tasks, significantly outperforming uni-modal pre-                                                                   to reconstruct missing parts of the input, which has shown
+  training on tasks such as semantic occupancy forecasting,                                                          promising results for images [4] and videos [7]. Building
+  online mapping, and ego-trajectory prediction.                                                    on these ideas, we encourage our model to implicitly pre-
+• Provide open-source code, including custom CUDA ker-                                                                     dict high-level abstract features in the future, forcing it to
+  nels for accelerated query generation and reimplemen-                                                            reason about semantics and dynamics. Rather than training
+  tation of previously closed-source baselines, to facilitate                                                          a new image encoder, we distill features generated by DI-
+  further research in self-supervised learning for AD.                                           NOv2 [39], a model pre-trained on a large-scale dataset to
+                                                        produce generalizable image representations.
+2. Related work
+                                                         Trajectory planning: Predicting a desirable future trajec-
+Self-supervised learning has gained traction due to its abil-      tory is the ultimate goal of an AV. Contemporary meth-
+ity to capture meaningful patterns without requiring expen-     ods typically follow an end-to-end design, where interme-
+sive labels [12, 39, 45], enabling greater scalability. We ap-      diate outputs contribute to predicting a final drivable tra-
+ply these ideas to AD and provide an overview of the most      jectory [13, 24, 25, 32, 49, 52]. This structured approach
+relevant developments.                                    improves ego trajectory forecasting and increases perfor-

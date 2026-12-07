@@ -1,0 +1,43 @@
+{
+  "translation_pages": 16,
+  "original_body_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "page_map": [
+    1,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9
+  ],
+  "sha256": "75a7e39d42deb3205df0a169c14836b298d3dc0ffea88abf0053bc9a9d88e142",
+  "assets": {
+    "figures": 7,
+    "tables": 4,
+    "equations": 13
+  },
+  "pdfjs_checked": true,
+  "sync_check": {
+    "original_page": 6,
+    "translation_page": 10
+  }
+}

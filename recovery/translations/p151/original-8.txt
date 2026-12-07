@@ -1,0 +1,74 @@
+                    V. CONCLUSION                               [10] K. Hao, W. Cui, Y. Luo, L. Xie, Y. Bai,  J. Yang, S. Yan, Y. Pan,
+                                                                         and Z. Yang, “Adversarial  safety-critical scenario generation using
+  In  this work, we present a novel framework for online          naturalistic human driving priors,” IEEE Transactions on Intelligent
+safety-critical scenario generation that leverages retrieval aug-          Vehicles, 2023.
+mented LLMs. By decomposing the task into behavioral-intent    [11] Y. Mei, T. Nie, J. Sun, and Y. Tian, “Bayesian fault injection safety test-
+                                                                                   ing for highly automated vehicles with uncertainty,” IEEE Transactions
+inference,  trajectory  synthesis, and  memorization–retrieval        on Intelligent Vehicles, vol. 9, no. 12, pp. 7660–7674, 2024.
+mechanism, our method supports dynamically adaptation to    [12] B.  Stoler,  I. Navarro,  J.  Francis, and  J. Oh,  “Seal: Towards  safe
+evolving AV behaviors and novel driving contexts. Exper-        autonomous driving via skill-enabled adversary learning for closed-loop
+                                                                                     scenario generation,” arXiv preprint arXiv:2409.10320, 2024.
+iments demonstrate  that our approach  identifies  the most    [13] Y. Mei, T. Nie, J. Sun, and Y. Tian, “Llm-attacker: Enhancing closed-
+dangerous background behaviors with over 80% accuracy and         loop adversarial scenario generation for autonomous driving with large
+produces scenarios with significantly higher collision rates        language models,” IEEE Transactions on  Intelligent Transportation
+                                                                                   Systems, pp. 1–9, 2025.
+compared to both data-driven and fixed-library baselines.         [14] C. Chang, S. Wang, J. Zhang, J. Ge, and L. Li, “Llmscenario: Large
+  There are several directions for further enhancing  inter-        language model driven scenario generation,” IEEE Transactions on
+active scenario generation. First, the uncertainty within the         Systems, Man, and Cybernetics: Systems, 2024.
+                                                                               [15]  T. Nie,  J. Sun, and W. Ma, “Exploring the roles of large language
+intent inference can be integrated. The current deterministic        models in reshaping transportation systems: A survey, framework, and
+intent inference could be extended by leveraging the inherent        roadmap,” Artificial Intelligence for Transportation, vol. 1, p. 100003,
+stochasticity of LLMs. Second, extending the memory bank        2025.
+                                                                               [16]  J. Zhang, C. Xu, and B. Li, “Chatscene: Knowledge-enabled safety-
+to support hierarchical intents and multi-agent coordination           critical scenario generation for autonomous vehicles,” in Proceedings of
+may yield more complex adversarial interactions. Third, while         the IEEE/CVF Conference on Computer Vision and Pattern Recognition,
+our current experiments are based on the Waymo dataset,        2024, pp. 15 459–15 469.
+                                                                               [17]  J. Ransiek, J. Plaum, J. Langner, and E. Sax, “Goose: Goal-conditioned
+the design of our framework allows for generalization, which         reinforcement learning for safety-critical scenario generation,” arXiv
+should be extended to industry-standard simulators such as         preprint arXiv:2406.03870, 2024.
+CARLA.                                                                    [18]  S. Tan, K. Wong, S. Wang, S. Manivasagam, M. Ren, and R. Urtasun,
+                                                                              “Scenegen: Learning to generate realistic traffic scenes,” in Proceedings
+  DECLARATION OF GENERATIVE AI AND AI-ASSISTED              of the IEEE/CVF Conference on Computer Vision and Pattern Recogni-
+                                                                                                  tion, 2021, pp. 892–901.
+       TECHNOLOGIES IN THE WRITING PROCESS               [19]  S. Choi, J. Kim, and H. Yeo, “Trajgail: Generating urban vehicle tra-
+  During  the  preparation  of  this work,  the authors used          jectories using generative adversarial imitation learning,” Transportation
+                                                                             Research Part C: Emerging Technologies, vol. 128, p. 103091, 2021.
+ChatGPT (an AI-assisted tool) to improve language clarity    [20] Y. Li, F. Zeng, C. Han, and S. Feng, “Vehicle lane-changing scenario
+and readability. After using this tool, the authors reviewed and         generation using time-series generative adversarial networks with an
+edited the content as needed and take full responsibility for         adaptative parameter optimization strategy,” Accident Analysis & Pre-
+                                                                                        vention, vol. 205, p. 107667, 2024.
+the content of the published article.                                   [21] C. Xu, A. Petiushko, D. Zhao, and B.  Li, “Diffscene: Diffusion-
+                                                                             based safety-critical scenario generation for autonomous vehicles,” in
+                 REFERENCES                                    Proceedings of the AAAI Conference on Artificial Intelligence, vol. 39,
+ [1] D. Chen, M. Zhu, H. Yang, X. Wang, and Y. Wang, “Data-driven traffic         no. 8, 2025, pp. 8797–8805.
+      simulation: A comprehensive review,” IEEE Transactions on Intelligent    [22] Q. Lu, X. Wang, Y. Jiang, G. Zhao, M. Ma, and S. Feng, “Multimodal
+      Vehicles, 2024.                                                                    large language model driven scenario testing for autonomous vehicles,”
+                                                                               arXiv preprint arXiv:2409.06450, 2024. [2] L. Feng, Q. Li, Z. Peng, S. Tan, and B. Zhou, “Trafficgen: Learning to
+     generate diverse and realistic traffic scenarios,” in 2023 IEEE interna-    [23] W. Ding, Y. Cao, D. Zhao, C. Xiao, and M. Pavone, “Realgen: Retrieval
+      tional conference on robotics and automation (ICRA).  IEEE, 2023, pp.        augmented generation for controllable traffic scenarios,” in European
+                                                                             Conference on Computer Vision.  Springer, 2024, pp. 93–110.     3567–3575.
+ [3] E. Pronovost, M. R. Ganesina, N. Hendy, Z. Wang, A. Morales,    [24] B. Chen, Z. Xu, S. Kirmani, B. Ichter, D. Sadigh, L. Guibas, and F. Xia,
+     K. Wang, and N. Roy, “Scenario diffusion: Controllable driving scenario         “Spatialvlm: Endowing vision-language models with spatial reasoning
+     generation with diffusion,” Advances in Neural Information Processing          capabilities,” in Proceedings of the IEEE/CVF Conference on Computer
+     Systems, vol. 36, pp. 68 873–68 894, 2023.                                     Vision and Pattern Recognition, 2024, pp. 14 455–14 465.
+ [4] W. Ding, C. Xu, M. Arief, H. Lin, B. Li, and D. Zhao, “A survey on    [25]  J. Wei, X. Wang, D. Schuurmans, M. Bosma, F. Xia, E. Chi, Q. V. Le,
+      safety-critical driving scenario generation—a methodological perspec-        D. Zhou et al., “Chain-of-thought prompting elicits reasoning in large
+       tive,” IEEE Transactions on Intelligent Transportation Systems, vol. 24,        language models,” Advances in neural information processing systems,
+     no. 7, pp. 6971–6988, 2023.                                                         vol. 35, pp. 24 824–24 837, 2022.
+ [5] H. X. Liu and S. Feng, “Curse of rarity for autonomous vehicles,” nature    [26]  S. Ettinger, S. Cheng, B. Caine, C. Liu, H. Zhao, S. Pradhan, Y. Chai,
+     communications, vol. 15, no. 1, p. 4808, 2024.                              B. Sapp, C. R. Qi, Y. Zhou, Z. Yang, A. Chouard, P. Sun, J. Ngiam,
+ [6] W. Ding, B. Chen, M. Xu, and D. Zhao, “Learning to collide: An         V. Vasudevan, A. McCauley, J. Shlens, and D. Anguelov, “Large scale
+     adaptive safety-critical scenarios generating method,” in 2020 IEEE/RSJ          interactive motion forecasting for autonomous driving: The waymo
+      International Conference on Intelligent Robots and Systems (IROS).        open motion dataset,” in Proceedings of the IEEE/CVF International
+                                                                             Conference on Computer Vision (ICCV), October 2021, pp. 9710–9719.     IEEE, 2020, pp. 2243–2250.
+ [7]  J. Wang, A. Pun, J. Tu, S. Manivasagam, A. Sadat, S. Casas, M. Ren,    [27] Z. Zhou, L. Ye, J. Wang, K. Wu, and K. Lu, “Hivt: Hierarchical vector
+     and R. Urtasun, “Advsim: Generating safety-critical scenarios for self-         transformer for multi-agent motion prediction,” in Proceedings of the
+      driving  vehicles,”  in Proceedings  of the IEEE/CVF Conference on       IEEE/CVF Conference on Computer Vision and Pattern Recognition
+     Computer Vision and Pattern Recognition, 2021, pp. 9909–9918.             (CVPR), June 2022, pp. 8823–8833.
+ [8] D. Rempe, J. Philion, L. J. Guibas, S. Fidler, and O. Litany, “Generating
+      useful accident-prone driving scenarios via a learned traffic prior,” in
+     Proceedings of the IEEE/CVF Conference on Computer Vision and
+     Pattern Recognition, 2022, pp. 17 305–17 315.
+ [9] L. Zhang, Z. Peng, Q. Li, and B. Zhou, “Cat: Closed-loop adversarial
+      training for safe end-to-end driving,” in Conference on Robot Learning.
+    PMLR, 2023, pp. 2357–2372.

@@ -1,0 +1,54 @@
+2. Related work                                     randomly initializes a population of candidate solutions and
+                                                                       iteratively improves them based on their momentum and the
+The problem of distorted 3D box annotations was first high-                                                                 currently best known solution locally and globally.
+lighted by [8]. The authors pointed out that the annotations                                             Among these algorithms, PS [16] is the most suitable one
+on their proprietary dataset suffered from distortion issues,                                                when a reliable initial guess can be provided, and has been
+more so in highly dynamic environments. They provided                                                  shown to slightly outperform the other mentioned gradient-
+a method that improved the longitudinal placement of the                                                                   free methods in some applications [19].
+boxes by estimating their speed. However, this method is
+limited in that it assumes rectilinear trajectories, it does not
+                                                          3. Methodologyenforce consistency with sensor data, and quantitative eval-
+uations are absent.                                                          This section describes the methodology used to solve the
+  More recently, [9] pointed out that the multiple LiDAR                                                          problem. Section 3.1 formulates the problem to solve. Sec-
+distortion is visible also in popular public datasets, and pro-                                                                   tions 3.2 to 3.4 define the three terms of the tailored ob-
+vided a scene flow method to compensate LiDAR points for                                                                     jective function, respectively. Section 3.5 aggregates these
+target motion so that they become coherent with each other.                                                          terms into one single objective function. Finally, Sec. 3.6
+However, that work focused on the point clouds only; and                                                                defines the evaluation metrics for the problem.
+did not analyze the box annotations, nor did it attempt to
+improve them. Their metrics, Chamfer Distance Error and     3.1. Problem formulation
+Mean Point Error, are applicable to point matching but not
+                                                  The goal of this work is to correct the pose of existing boxto correction of box annotations.
+                                                                annotations, so that they better match the collection of sen-   Therefore, to the best of the authors’ knowledge, there
+                                                                sor (typically, LiDAR) detections associated with the ob-have been no attempts to holistically correct the 3D bound-
+                                                                        ject over time and compensated for object dynamics, whileing box annotations from any automotive dataset nor pro-
+                                                            maintaining a physically feasible trajectory of the boxes.posed metrics for this problem.
+                                                          Although size attributes might also carry errors, they are
+                                                           expected to be orders of magnitude lower and less rele-Motion models. In the object tracking domain [10] there
+                                                                   vant.  Furthermore, their annotation is not always possi-exist multiple motion models that allow estimation of ob-
+                                                                ble to do based on sensor data; e.g. when only a fractionject dynamics such as speed, yaw rate, and acceleration
+                                                              of an object is observed, and thus some dimensions are[11]. Among these, those that can be utilized in a two-
+                                                            unobservable; some expected standard sizes are typicallydimensional curvilinear trajectory are of particular interest
+                                                            annotated instead.  Therefore, we focus on the errors thatto the autonomous driving domain [12]; according to which
+                                                                are caused purely by mishandling of temporal sensor data,the best-performing motion model for such applications is
+                                                     namely those in the poses, and leave the size attributes as is.the Constant Turn Rate and Acceleration (CTRA) model
+                                                    The inputs to the problem are three:  the original box[13]. For complex vehicles, such as vehicles with trailers
+                                                                annotations, the sensor 3D point clouds, and the ego ve-or articulated vehicles, dedicated motion models can also
+                                                                   hicle poses. First, let the annotated bounding boxes for ev-be found in the literature [14].
+                                                             ery track ID α (constant along the whole sequence for each
+                                                            given object) and annotation sample i,Optimization methods. A suitable way to estimate the
+states of the box annotations is by means of an optimiza-                                                    T
+tion formulation.  Due to the complexity of the annota-     Bα,i =  xα,i   yα,i   zα,i   θα,i  Lα,i  Wα,i  Hα,i     ,
+tion correction problem, which may include continuous and                                                                (1)
+discrete variables as well as non-differentiable functions,     where x, y and z refer to the 3D coordinates of the centroid
+a number of global metaheuristic optimization algorithms     of the box, θ refers to the orientation of the box about the
+[15] shall be considered. All of them can deal with non-      z-axis (i.e., yaw angle) and L, W and H refer to length,
+differentiable functions (derivative free) and have mecha-     width, and height, respectively.
+nisms to escape local optima.                                  Second, let the sensor data, expressed in the global frame
+  The most commonly used such algorithms are as fol-     of reference to prevent distortion due to ego motion,
+lows. Pattern Search (PS) [16] requires the search bound-
+aries to be defined. It starts from an initial guess and itera-                Pi,k = pxi,k  pyi,k  pzi,k  ∆ti,k T ,         (2)
+tively steps towards a better solution, shrinking the step size
+if no better solution is reachable. Genetic Evolution [17]      for every annotation sample i and detection k, where px, py,
+randomly initializes a population of candidate solutions and     and pz refer to the 3D coordinates of a point, and ∆t refers
+iteratively evolves them using mechanisms such as selec-      to the time difference between the time at which a point was
+tion, crossover, and mutation. Finally, Particle Swarm [18]     captured and the annotation reference timestamp.

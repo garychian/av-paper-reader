@@ -1,0 +1,55 @@
+scale of YouTube videos as data to pretrain data and divides      to our UniMLVG block to achieve an optimal balance of
+the training process into two stages, allowing the model     generation quality, scalability, model size, and flexibility in
+to progressively learn image and video denoising. Despite      text-based control. For our diffusion model’s optimization,
+their success, these methods generate single-view videos,    we employ the conditional rectified flows [10, 26, 27] loss
+which are less useful compared to multi-view videos, as au-     as the primary objective:
+tonomous vehicles need to perceive the surroundings rather
+                                                                           hthan just the front view information only.                  L = Eϵ∼N(0,I)  ∥vθ(zt, t, c) −(z0 −ϵ)∥2i ,    (1)
+
+2.2. Multi-view Video Generation                     where v is the model, z is the video latent, θ is the learnable
+                                                              parameters, t is the timestep and c is the condition.Compared to standard video generation, multi-view video
+                                                    The temporal and cross-view modules are positioned di-generation remains relatively underexplored, due to the
+                                                                    rectly after the Multimodal Diffusion Transformer (MM-challenges in ensuring the consistency across perspectives
+                                                     DiT) block to maintain consistency across time and view-and time series initial trials simply adopts the video diffu-
+                                                                   points. Specifically, we apply the same self-attention mod-sion architecture. For instance, MagicDrive [12] encodes
+                                                                ule while adjusting input dimensions to suit the specific
+high-level controls such as text and bounding boxes inde-                                ×V ×H×W ×C                                                                      task. Given the noisy latent zt ∈RT                       , wherependently and flatten those conditions into an embedding
+                                            T  is the frame length and V  represents the number ofsequence. In contrast, DreamForge [30] employs a Control-
+                                                              viewpoints, we adjust the attention sequence lengths dif-Net [62] to fuse multi-modality condition. Drive-WM [51]
+                                                                   ferently for the temporal and cross-view modules.  In thegenerates videos from a few views using a diffusion model
+                                                          temporal module, we flatten the dimensions V HW, re-in the first stage and then utilizes multi-view factorization
+                                                                   sulting in a shape of T × (V HW) × C.  In contrast,to predict additional views conditioned on the pre-generated
+                                                                   in the cross-view module, we combine THW, producingones. DiVE [23] leverages the DiT structure within its dif-
+                                             V × (THW) × C. Additionally, we use an absolute posi-fusion model and applies a view-inflated attention mech-
+                                                                    tional encoding method [47] that employs sine and cosineanism to compute attention across features from all view-
+                                                               functions at varying frequencies to separately encode thepoints. Extending the design of [50], DriveDreamer-2 [63]
+                                                                  positional information of both frames and viewpoints.concatenates all images per frame into a large single image,
+and only cross-frame modules are adopted in the forward     3.2. Multi-task
+pass. Despite these approaches, they usually rely on a ref-
+                                        We observe that when using only the video prediction task,erence frame to generate subsequent content and the quality
+                                                                the quality of the generated video deteriorates significantlyof the videos significantly degrades as the sequence length
+                                                                       after a few autoregressive iterations. We believe this isincreases. Additionally, they struggle to address inconsis-
+                                                      due to the model’s excessive reliance on reference frames,tencies across views and timestamps. Based on the afore-
+                                                     which leads to accumulated autoregressive errors. To ad-mentioned issues, we introduce our unified model, which
+                                                               dress this issue, we propose a multi-task training strategycan provide precise control, generate high-quality videos
+                                                                   to improve long-term video quality and coherence. Specifi-and guarantee the spatial and temporal consistency.
+                                                                         cally, we design four training tasks: video prediction (VP),
+3. Method                                          image prediction (IP), video generation (VG), and image
+                                                              generation (IG). In VP, we utilize the embeddings of the
+Fig. 2 illustrates the overall architecture of our proposed       first k frames from n viewpoints as reference frames, set-
+UniMLVG. Our method enhances the DiT-based image gen-      ting their timestep to 0. In IP, we mask 50% of the reference
+eration model [10] with two additional modules: the tempo-     frames, requiring the model to use the remaining discrete
+ral module T and the cross-view module C. UniMLVG is     reference information to generate images at the masked po-
+capable of generating extended street-view videos and per-      sitions.  In VG, the model generates the next l frames of
+forming text-based and 3D-conditioned editing by using a     a multi-view video based solely on the given conditions,
+multi-task, multi-condition and multi-stage training strategy     without any reference frames. In IG, we drop the temporal
+across diverse datasets. Importantly, we introduce explicit     module to prevent the model from overly relying on tempo-
+perspective modeling for the first time to incorporate phys-      ral continuity, thus preserving its ability to maintain cross-
+ical spatial information, enabling smoother and more con-     view consistency. During training, the first three tasks are
+sistent multi-view autonomous driving scene videos.           executed by sampling a mask M ∈RT ×V based on a pre-
+                                                              defined ratio, with the loss calculation excluding predictions
+3.1. Unified Framework
+                                                              of reference frames, as described below:
+We choose the DiT-based model [10] as the backbone for
+                                                                     himage generation over alternatives like [3, 11, 32, 38] and   L = Eϵ∼N(0,I) ∥(1 −M) ⊙(vθ(zt, t, c) −(z0 −ϵ))∥2i .
+extend the MM-DiT block, shown in the rigth of Figure 2                                                                (2)

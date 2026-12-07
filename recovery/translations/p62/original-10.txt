@@ -1,0 +1,84 @@
+[23] Dibya Ghosh, Jad Rahme,  Aviral Kumar, Amy Zhang,      [37] Hao Sha, Yao Mu, Yuxuan Jiang, Li Chen, Chenfeng Xu,
+    Ryan P Adams, and Sergey Levine. Why generalization in          Ping Luo, Shengbo Eben Li, Masayoshi Tomizuka, Wei
+       rl is difficult: Epistemic pomdps and implicit partial observ-          Zhan, and Mingyu Ding.  Languagempc: Large language
+      ability. Advances in neural information processing systems,          models as decision makers for autonomous driving.  arXiv
+     34:25502–25515, 2021. 2                                              preprint arXiv:2310.03026, 2023. 3
+[24] Xinyi Li, Sai Wang, Siqi Zeng, Yu Wu, and Yi Yang. A      [38] Katrin  Renz,  Long  Chen,  Ana-Maria  Marcu,   Jan
+     survey on llm-based multi-agent systems: workflow, infras-          H¨unermann,  Benoit  Hanotte,  Alice  Karnsund,  Jamie
+      tructure, and challenges. Vicinagearth, 1(1):9, 2024. 2                 Shotton, Elahe Arani, and Oleg Sinavski. Carllava: Vision
+[25] Shanshan Han, Qifan Zhang, Yuhang Yao, Weizhao Jin,          language models for camera-only closed-loop driving. arXiv
+    Zhaozhuo Xu, and Chaoyang He.  Llm multi-agent sys-            preprint arXiv:2406.10165, 2024. 3
+     tems:  Challenges and open problems.   arXiv preprint      [39] Wenhai Wang, Jiangwei Xie, ChuanYang Hu, Haoming Zou,
+     arXiv:2402.03578, 2024. 2                                          Jianan Fan, Wenwen Tong, Yang Wen, Silei Wu, Hanming
+[26] Licheng Wen, Daocheng Fu, Xin  Li, Xinyu Cai, Tao          Deng, Zhiqi Li, et al. Drivemlm: Aligning multi-modal large
+    Ma, Pinlong Cai, Min Dou, Botian Shi, Liang He, and          language models with behavioral planning states for au-
+    Yu Qiao.   Dilu: A knowledge-driven approach to au-          tonomous driving. arXiv preprint arXiv:2312.09245, 2023.
+     tonomous driving with  large language models.   arXiv      [40] Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang,
+     preprint arXiv:2309.16292, 2023. 2, 3                            Zhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and
+[27] Hao Shao, Yuxuan Hu,  Letian Wang,  Guanglu Song,         Hang Zhao.  Drivevlm: The convergence of autonomous
+     Steven L Waslander, Yu Liu, and Hongsheng Li. Lmdrive:            driving and large vision-language models.  arXiv preprint
+     Closed-loop end-to-end driving with large language models.           arXiv:2402.12289, 2024. 3
+     In Proceedings of the IEEE/CVF Conference on Computer      [41] Shiyu Fang, Jiaqi Liu, Mingyu Ding, Yiming Cui, and Chen
+     Vision and Pattern Recognition, pages 15120–15130, 2024.           Lv.  Towards interactive and learnable cooperative driving
+      3, 7, 8                                                             automation: a large language model-driven decision-making
+[28] Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen,          framework. arXiv preprint arXiv:2409.12812, 2024. 3
+    Hanxue Zhang, Chengen Xie, Jens Beißwenger, Ping Luo,                                                                     [42] Pengxiang Wu, Siheng Chen, and Dimitris N Metaxas. Mo-
+     Andreas Geiger, and Hongyang Li.   Drivelm:  Driving                                                                                 tionnet:  Joint perception and motion prediction for au-
+     with graph  visual question answering.   arXiv preprint                                                               tonomous driving based on bird’s eye view maps.  In Pro-
+     arXiv:2312.14150, 2023. 2, 3                                                                       ceedings of the IEEE/CVF conference on computer vision
+[29] Jiageng Mao, Yuxi Qian, Junjie Ye, Hang Zhao, and Yue         and pattern recognition, pages 11385–11395, 2020. 6
+    Wang. Gpt-driver: Learning to drive with gpt. arXiv preprint                                                                     [43] CARLA leaderboard. https://leaderboard.carla.org/leaderboard/.
+     arXiv:2310.01415, 2023. 2                                                              6
+[30] Alexey Dosovitskiy, Germ´an Ros, Felipe Codevilla, Anto-
+                                                                     [44] Alex H. Lang, Sourabh Vora, Holger Caesar, Lubing Zhou,
+     nio M. L´opez, and Vladlen Koltun.  Carla: An open urban
+                                                                        Jiong Yang, and Oscar Beijbom. Pointpillars: Fast encoders
+     driving simulator. In Conference on Robot Learning, 2017.
+                                                                                for object detection from point clouds.  2019 IEEE/CVF
+      2, 7                                                                    Conference on Computer Vision and Pattern Recognition
+[31] Kashyap Chitta, Aditya Prakash, and Andreas Geiger. Neat:                                                                (CVPR), pages 12689–12697, 2018. 7
+     Neural attention fields for end-to-end autonomous driving.
+                                                                     [45] Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-
+    2021 IEEE/CVF International Conference on Computer Vi-
+                                                                   Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen.
+     sion (ICCV), pages 15773–15783, 2021. 2
+                                                                        Lora: Low-rank adaptation of large language models. arXiv
+[32] Sergio Casas, Abbas Sadat, and Raquel Urtasun. Mp3: A
+                                                                             preprint arXiv:2106.09685, 2021. 7
+      unified model to map, perceive, predict and plan.  2021
+                                                                     [46] Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen,
+    IEEE/CVF Conference on Computer Vision and Pattern
+                                                              Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu,
+     Recognition (CVPR), pages 14398–14407, 2021. 2
+                                                               Lewei Lu, et al. Internvl: Scaling up vision foundation mod-
+[33] Dian Chen and Philipp Kr¨ahenb¨uhl. Learning from all vehi-
+                                                                                    els and aligning for generic visual-linguistic tasks. In Pro-
+      cles. 2022 IEEE/CVF Conference on Computer Vision and
+                                                                       ceedings of the IEEE/CVF Conference on Computer Vision
+     Pattern Recognition (CVPR), pages 17201–17210, 2022. 2
+                                                              and Pattern Recognition, pages 24185–24198, 2024. 7
+[34] Peng Wu, Xiaosong Jia, Li Chen, Junchi Yan, Hongyang Li,
+                                                                     [47] An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui,
+     and Yu Qiao. Trajectory-guided control prediction for end-
+                                                     Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu, Fei
+     to-end autonomous driving: A simple yet strong baseline.
+                                                                Huang, Haoran Wei, Huan Lin, Jian Yang, Jianhong Tu, Jian-
+     Advances in Neural Information Processing Systems, 2022.
+                                                                 wei Zhang, Jianxin Yang, Jiaxi Yang, Jingren Zhou, Junyang
+      2, 7, 8
+                                                                            Lin, Kai Dang, Keming Lu, Keqin Bao, Kexin Yang, Le Yu,
+[35] Jiageng Mao, Junjie Ye, Yuxi Qian, Marco Pavone, and Yue
+                                                          Mei Li, Mingfeng Xue, Pei Zhang, Qin Zhu, Rui Men, Runji
+    Wang. A language agent for autonomous driving.  arXiv
+                                                                            Lin, Tianhao Li, Tingyu Xia, Xingzhang Ren, Xuancheng
+     preprint arXiv:2311.10813, 2023. 3
+                                                                   Ren, Yang Fan, Yang Su, Yichang Zhang, Yu Wan, Yuqiong
+[36] Senkang Hu, Zhengru Fang, Zihan Fang, Yiqin Deng, Xian-
+                                                                            Liu, Zeyu Cui, Zhenru Zhang, and Zihan Qiu. Qwen2.5 tech-
+     hao Chen, and Yuguang Fang. Agentscodriver: Large lan-
+                                                                                nical report. arXiv preprint arXiv:2412.15115, 2024. 7
+     guage model empowered collaborative driving with lifelong
+      learning. arXiv preprint arXiv:2404.06345, 2024. 3
+
+
+                                                 10

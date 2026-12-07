@@ -1,0 +1,46 @@
+                  3DOD       BEV Segmentation mIoU (%)          L2 (m) ↓           Col. Rate (%) ↓
+     Source of test data
+               mAP ↑NDS ↑Lanes ↑Drivable ↑Divider ↑Crossing ↑1.0s  2.0s  3.0s Avg.  1.0s  2.0s  3.0s Avg.
+
+      ori nuScenes       37.98  49.85   31.31    69.14     25.93     14.36    0.51 0.98 1.65 1.05  0.10 0.15 0.61 0.29
+     MagicDrive        12.92  28.36   21.95    51.46     17.10      5.25    0.57 1.14 1.95 1.22  0.10 0.25 0.70 0.35
+    DRIVEARENA     16.06  30.03   26.14    59.37     20.79      8.92    0.56 1.10 1.89 1.18  0.02 0.18 0.53 0.24
+
+
+Table 1. Comparison of generation fidelity. The data synthesis conditions are from the nuScenes validation set. All results are computed by
+using the official implementation and checkpoints of UniAD. Bold represents the best results, underline represents the second best results.
+
+
+
+
+
+Figure 6. Comparison between MagicDrive and DRIVEARENA. Both are used to generate realistic images on the same Carla Town05
+Map, with corresponding ground truth lane lines projected onto the images for demonstration. For such large curvatures and wide roads
+in CARLA, which are atypical scenarios in nuScenes dataset, MagicDrive struggles to generate images that accurately fit the network. It
+incorrectly generates pavements and fails to match the road curvature (indicated by yellow arrows). In contrast, DRIVEARENA successfully
+generates images that accurately represent the road structure.
+
+
+images and choose three scenes from OpenStreetMap and     ing and can maintain their own styles during the continuous
+Carla. We perform inference on them with World Dreamer      iteration process.
+respectively. It can be seen that the source and style of the                                                                   Scalability. The Traffic Manager can accept any map down-
+road network are very different from the scope of the orig-                                                          loaded from OpenStreetMap and seamlessly connect to the
+inal nuScenes dataset. The pictures show that the gener-                                                            Carla road network. Combined with Dreamer’s excellent
+ated vehicles and road networks conform closely to control                                                            following capability, the entire framework demonstrates ro-
+conditions, demonstrating strong control capabilities. The                                                               bust scalability.  The specific results are shown in Fig-
+style and weather of the generated pictures can also be con-                                                             ure 6. We used both MagicDrive and our World Dreamer
+sistent with the reference images. In other words, besides                                                                   to generate realistic images on the same Carla road net-
+maintaining image generation continuity through reference                                                         work, with the corresponding lane lines projected onto the
+images, we can also regulate image style accordingly.                                                           images. The road style in Carla differs significantly from
+                                                                     that of nuScenes.  It is rare to encounter roads with such   Figure 5 presents images generated using different text
+                                                                  large curvature and such wide roads in nuScenes. Conse-prompts and reference images on the same road network.
+                                                                 quently, the performance of MagicDrive, which is based onEach set of images portrays the surrounding scenery at in-
+                                                                the nuScenes BEV map, is slightly inferior in these condi-tervals of 8.5 seconds and 24 seconds respectively, with the
+                                                                       tions. As indicated by the yellow arrow, MagicDrive strug-layout projected on the image. The images clearly illustrate
+                                                                gles to generate curved roads and fit wide roads accurately.that the road structure and vehicles strictly adhere to the
+                                              DRIVEARENA, however, can produce reasonable picturesgiven control conditions while maintaining excellent con-
+                                                                     that follow the road structure.sistency in the surround view. In addition, the four sets of
+images exhibit significant differences in weather and light-     We also demonstrate additional cases using data from
+
+
+                                                 9

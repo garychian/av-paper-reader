@@ -1,0 +1,92 @@
+Fine-Grained Evaluation of Large
+Vision-Language Models in Autonomous Driving
+Supplementary Material
+In the supplementary, we present more details about the
+benchmark, training setting, and results on each tasks. Then
+we conduct additional experimental results related to the
+tips in instructions for Traffic Graph Generation aspect.
+Also, we compare the domain-specific model Dols [46]
+and the underlying foundation model Openflamingo [2] on
+static tasks. Finally, we provide a detailed definition of each
+task in the proposed dataset VLADBench, illustrated with
+examples, including the images and corresponding ques-
+tions. Note that the visual prompts and the choice lists are
+omitted.
+6. Benchmark details
+Following the selection principle, we first choose scenar-
+ios, annotate the visual elements with descriptions, design
+the questions, and then annotate the correct answers. 5 hu-
+man annotators perform fine-grained annotations, with 2 re-
+searchers verifying the results. Each instance takes about 5
+to annotate. The instance counts for the five domains TKU,
+GER, TGG, TAC, and EDP are 2369, 2812, 3090, 1303,
+and 2418. The instance numbers of Traffic Light, Pave-
+ment Marking, Traffic Sign, Right Of Way, VRU Recog-
+nition, Vehicle Recognition, Vehicle Status, Lane Recog-
+nition, Obstruction Recognition, Light, Weather, Sign-Sign
+Relation, Light-Lane Relation, Sign-Lane Relation, Lane-
+Change Relation, Road-Speed Relation, VRU Cut-in, VRU
+Cross, Vehicle Cut-in, Long-Short Parking, VRU Bahavior,
+Vehicle Bahavior, Key Obstruction Detection, Risk Predic-
+tion, Drive Efficiency, Spatio-Temporal Reasoning, Lateral,
+Longitudinal, and Trajectory tasks are 795, 564, 701, 309,
+424, 223, 257, 780, 680, 200, 248, 192, 702, 1072, 784,
+340, 267, 276, 261, 320, 99, 80, 547, 272, 303, 161, 235,
+101, and 799, respectively.
+7. Training Setting
+Training Data. The domain-specific dataset are collected
+from [7, 8, 19, 31, 45–47, 49, 50, 55, 61, 68, 74], includ-
+ing DriveLM-nuscenes [61] (377956 QAs), LingoQA [50]
+(413829 QAs), CODA-LM [8] (20495 QAs), Dolphins [46]
+(102025 QAs), IDKB [45] (188486 QAs), MapLM [7]
+(143252 QAs), DriveGPT4 [74] (26751 QAs). Besides, we
+employ structured rules to generate 109309 QAs, using the
+original annotations from [19, 31, 47, 55]. Then we use
+GPT-4o to increase the diversity of the 109309 QAs.
+For the trajectory training data, we selected 4,072 sam-
+ples from nuScenes [6]. To generate analytical data for each
+scenario, we first collect questions related to each sample
+from [16, 61]. Then, we utilize GPT-4o to summarize these
+questions and transform them into declarative statements.
+Finally, by incorporating images, we use GPT-4o to gener-
+ate detailed scenario analyses. We will publicly release this
+dataset to support research in the autonomous driving field.
+Training Details. The training framework is inherited from
+IVL2 [13]. We finetune the pre-trained IVL2-4B with full
+parameters (including the vision encoder) for 2 epochs, with
+a batch size of 1 and a learning rate of 1e-5. The max token
+length is set to 4096. All experiments are conducted on 16
+nodes, each equipped with 8 V100 GPUs, with each task
+taking approximately 24 hours.
+8. Bottlenecks in Traffic Graph Generation
+As discussed, traffic graph generation is challenging, even
+with the provision of visual prompts. To dig into underly-
+ing reasons further, we incorporate descriptive guidance on
+traffic knowledge, including the meaning of signs, types of
+lights, and lane characteristics. Tab. 6 and Tab. 7 list the ac-
+curacy improvement across the five tasks. Almost all mod-
+els show improvement, suggesting that embedding traffic-
+related knowledge aids in graph construction. For exam-
+ple, GPT-4o demonstrates a 10.63% improvement in sign-
+lane relation and a 17.21% improvement in lane speed rela-
+tion tasks. However, accuracy remains around 60%, high-
+lighting ongoing limitations in relational reasoning. The
+marginal improvement in the sign-sign relation task fur-
+ther underscores these constraints. Put things together, two
+points can be drawn: 1) Current Visual Language Models
+(VLMs) still lack sufficient perception and understanding
+of traffic knowledge. 2) Even when provided with all the
+relevant knowledge, existing VLMs still exhibit weak rea-
+soning capabilities in traffic graph tasks.
+9. Dols versus Base Model
+Dols [46] focuses on autonomous vehicle behavior under-
+standing and achieves state-of-the-art performance in the
+vehicle cut-in intention judgment task. However, Dols [46]
+perform quite worse on most other tasks. One reason for
+this is the poor performance of the underlying foundation
+model (Openflamingo [2]), as demonstrated by the results
+on the static parts of our proposed dataset in Tab. 8. Addi-
+tionally, we observe a notable performance drop in the road
+traffic signals aspect, with no improvements in recognition
+tasks or graph construction. These phenomenons highlight
+1

@@ -1,0 +1,124 @@
+multimodal medical few-shot learner. In Machine Learning
+for Health (ML4H), pages 353–367. PMLR, 2023. 1
+[52] Ming Nie, Renyuan Peng, Chunwei Wang, Xinyue Cai,
+Jianhua Han, Hang Xu, and Li Zhang.
+Reason2drive:
+Towards interpretable and chain-based reasoning for au-
+tonomous driving.
+In European Conference on Computer
+Vision. Springer, 2024. 1, 3
+[53] Chenbin Pan, Burhaneddin Yaman, Tommaso Nesti, Abhirup
+Mallik, Alessandro G Allievi, Senem Velipasalar, and Liu
+Ren. Vlp: Vision language planning for autonomous driving.
+In Conference on Computer Vision and Pattern Recognition,
+2024. 3
+[54] Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing
+Zhu. Bleu: a method for automatic evaluation of machine
+translation. In Proceedings of the 40th annual meeting of the
+Association for Computational Linguistics, 2002. 3
+[55] Chirag Parikh, Rohit Saluja, CV Jawahar, and Ravi Ki-
+ran Sarvadevabhatla.
+Idd-x:
+A multi-view dataset for
+ego-relative important object localization and explanation
+in dense and unstructured traffic.
+In 2024 IEEE Inter-
+national Conference on Robotics and Automation (ICRA),
+pages 14815–14821. IEEE, 2024. 6, 1
+[56] SungYeon Park, MinJae Lee, JiHyuk Kang, Hahyeon Choi,
+Yoonah Park, Juhwan Cho, Adam Lee, and DongKyu Kim.
+Vlaad: Vision and language assistant for autonomous driv-
+ing. In Winter Conference on Applications of Computer Vi-
+sion Workshop, pages 980–987, 2024. 3
+[57] Tianwen Qian, Jingjing Chen, Linhai Zhuo, Yang Jiao, and
+Yu-Gang Jiang. Nuscenes-qa: A multi-modal visual question
+answering benchmark for autonomous driving scenario. In
+AAAI Conference on Artificial Intelligence, 2024. 3
+[58] Amir Rasouli, Iuliia Kotseruba, Toni Kunic, and John K
+Tsotsos. Pie: A large-scale dataset and models for pedes-
+trian intention estimation and trajectory prediction. In Inter-
+national Conference on Computer Vision, 2019. 3
+[59] Enna Sachdeva, Nakul Agarwal, Suhas Chundi, Sean
+Roelofs, Jiachen Li, Mykel Kochenderfer, Chiho Choi, and
+Behzad Dariush. Rank2tell: A multimodal driving dataset
+for joint importance ranking and reasoning. In Winter Con-
+ference on Applications of Computer Vision, 2024. 3
+[60] Hao Shao, Yuxuan Hu, Letian Wang, Guanglu Song,
+Steven L Waslander, Yu Liu, and Hongsheng Li. Lmdrive:
+Closed-loop end-to-end driving with large language models.
+In Conference on Computer Vision and Pattern Recognition,
+2024. 3
+[61] Chonghao Sima, Katrin Renz, Kashyap Chitta, Li Chen,
+Hanxue Zhang, Chengen Xie, Ping Luo, Andreas Geiger,
+and Hongyang Li. Drivelm: Driving with graph visual ques-
+tion answering. In European Conference on Computer Vi-
+sion, 2024. 1, 3, 6, 7
+[62] Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-
+Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk,
+Andrew M Dai, Anja Hauth, Katie Millican, et al. Gemini: a
+family of highly capable multimodal models. arXiv preprint
+arXiv:2312.11805, 2023. 6
+[63] Siyu Teng, Xuemin Hu, Peng Deng, Bai Li, Yuchen Li,
+Yunfeng Ai, Dongsheng Yang, Lingxi Li, Zhe Xuanyuan,
+Fenghua Zhu, et al. Motion planning for autonomous driv-
+ing: The state of the art and future perspectives. IEEE Trans-
+actions on Intelligent Vehicles, 8(6):3692–3711, 2023. 1, 3
+[64] Xiaoyu Tian, Junru Gu, Bailin Li, Yicheng Liu, Yang Wang,
+Zhiyong Zhao, Kun Zhan, Peng Jia, Xianpeng Lang, and
+Hang Zhao.
+Drivevlm: The convergence of autonomous
+driving and large vision-language models.
+arXiv preprint
+arXiv:2402.12289, 2024. 1, 3
+[65] Shengbang Tong, Ellis Brown, Penghao Wu, Sanghyun
+Woo, Manoj Middepogu, Sai Charitha Akula, Jihan Yang,
+Shusheng Yang, Adithya Iyer, Xichen Pan, et al. Cambrian-
+1: A fully open, vision-centric exploration of multimodal
+llms. arXiv preprint arXiv:2406.16860, 2024. 2
+[66] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier
+Martinet, Marie-Anne Lachaux, Timoth´ee Lacroix, Baptiste
+Rozi`ere, Naman Goyal, Eric Hambro, Faisal Azhar, et al.
+Llama:
+Open and efficient foundation language models.
+arXiv preprint arXiv:2302.13971, 2023. 2
+[67] Ramakrishna Vedantam, C Lawrence Zitnick, and Devi
+Parikh. Cider: Consensus-based image description evalua-
+tion. In Conference on Computer Vision and Pattern Recog-
+nition, 2015. 3
+[68] Huijie Wang, Tianyu Li, Yang Li, Li Chen, Chonghao
+Sima, Zhenbo Liu, Bangjun Wang, Peijin Jia, Yuting Wang,
+Shengyin Jiang, et al. Openlane-v2: A topology reasoning
+benchmark for unified 3d hd mapping. Advances in Neural
+Information Processing Systems, 36:18873–18884, 2023. 6,
+1
+[69] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao Fan,
+Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin
+Ge, et al. Qwen2-vl: Enhancing vision-language model’s
+perception of the world at any resolution.
+arXiv preprint
+arXiv:2409.12191, 2024. 2, 6, 8
+[70] Shihao Wang, Zhiding Yu, Xiaohui Jiang, Shiyi Lan, Min
+Shi, Nadine Chang, Jan Kautz, Ying Li, and Jose M Alvarez.
+Omnidrive: A holistic llm-agent framework for autonomous
+driving with 3d perception, reasoning and planning. arXiv
+preprint arXiv:2405.01533, 2024. 3
+[71] Benjamin Wilson, William Qi, Tanmay Agarwal, John Lam-
+bert, Jagjeet Singh, Siddhesh Khandelwal, Bowen Pan, Rat-
+nesh Kumar, Andrew Hartnett, Jhony Kaesemodel Pontes,
+Deva Ramanan, Peter Carr, and James Hays. Argoverse 2:
+Next generation datasets for self-driving perception and fore-
+casting. In Neural Information Processing Systems Track on
+Datasets and Benchmarks, 2021. 3
+[72] Yecheng Wu, Zhuoyang Zhang, Junyu Chen, Haotian Tang,
+Dacheng Li, Yunhao Fang, Ligeng Zhu, Enze Xie, Hongxu
+Yin, Li Yi, et al. Vila-u: a unified foundation model inte-
+grating visual understanding and generation. arXiv preprint
+arXiv:2409.04429, 2024. 5
+[73] Shaoyuan Xie, Lingdong Kong, Yuhao Dong, Chonghao
+Sima, Wenwei Zhang, Qi Alfred Chen, Ziwei Liu, and Liang
+Pan. Are vlms ready for autonomous driving? an empiri-
+cal study from the reliability, data, and metric perspectives.
+arXiv preprint arXiv:2501.04003, 2025. 3
+[74] Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo,
+Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao.
+11

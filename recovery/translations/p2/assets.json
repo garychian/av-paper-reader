@@ -1,0 +1,187 @@
+{
+  "source": "data/local-documents/p2/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        257,
+        554,
+        399
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        78,
+        72,
+        535,
+        240
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 3,
+      "rect": [
+        318,
+        342,
+        554.5,
+        441
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 4,
+      "rect": [
+        345,
+        72,
+        521,
+        140
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 7,
+      "rect": [
+        323,
+        71,
+        548,
+        168
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 8,
+      "rect": [
+        84,
+        71,
+        531,
+        456
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        59.5,
+        91,
+        295,
+        260
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        59.5,
+        303,
+        295,
+        373
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        316,
+        91,
+        555,
+        227
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 6,
+      "rect": [
+        320.5,
+        281,
+        555,
+        406
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 7,
+      "rect": [
+        58.5,
+        91,
+        295,
+        162
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 7,
+      "rect": [
+        59.5,
+        192,
+        295,
+        252
+      ]
+    },
+    {
+      "id": "table7",
+      "page": 7,
+      "rect": [
+        59.5,
+        282,
+        295,
+        343
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        322,
+        325,
+        555,
+        361
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 5,
+      "rect": [
+        123.5,
+        235,
+        296,
+        254
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 5,
+      "rect": [
+        70.5,
+        416,
+        296,
+        434
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        69.5,
+        465,
+        296,
+        483
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages 1–8 only; references 9–10 and supplementary 11–15 excluded.",
+    "Captions excluded from all figure/table crops. Table footnotes excluded and must be translated separately.",
+    "Equation1 includes equation number on its own line.",
+    "Figure6 intentionally preserves explanatory Q/A text inside original figure; translate it separately as explanation if necessary."
+  ]
+}

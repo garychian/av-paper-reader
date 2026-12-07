@@ -1,0 +1,150 @@
+{
+  "source": "data/local-documents/p10/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 2,
+      "rect": [
+        107,
+        71,
+        505,
+        358
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        80,
+        270,
+        532,
+        443
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 6,
+      "rect": [
+        58,
+        282,
+        554,
+        399
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        81,
+        268,
+        532,
+        520
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 4,
+      "rect": [
+        64,
+        102,
+        548,
+        260
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        87,
+        103,
+        525,
+        275
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        98,
+        124,
+        514,
+        259
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 8,
+      "rect": [
+        74,
+        112,
+        539,
+        221
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        64,
+        280,
+        288,
+        331
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        319,
+        258,
+        553,
+        316
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 5,
+      "rect": [
+        322,
+        153,
+        555,
+        171
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 5,
+      "rect": [
+        390,
+        257,
+        555,
+        275
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "algorithm1",
+      "page": 5,
+      "rect": [
+        58,
+        71,
+        296,
+        333
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages 1-9 only; page 9 contains conclusion continuation. References pages 10-12 and supplementary pages 13-23 excluded.",
+    "Figure/table captions excluded; Algorithm1 includes original title and pseudocode to preserve complete executable logic.",
+    "Figure4 contains substantial embedded English reasoning text; requires a separate Chinese explanation or translation.",
+    "Original abstract claims 21% L2 reduction on nuScenes; body gives 0.34m versus BEV-Planner 0.55m and DriveVLM0.40m, so no clear 21% denominator.",
+    "Algorithm typography and variable naming differ slightly from surrounding prose. Preserve original source without inventing missing definitions."
+  ]
+}

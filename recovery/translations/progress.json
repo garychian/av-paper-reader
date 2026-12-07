@@ -1,0 +1,837 @@
+{
+  "completed": 92,
+  "remaining": 0,
+  "papers": [
+    {
+      "id": "p128",
+      "title": "ScenePilot: Controllable Boundary-Driven Critical Scenario Generation for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 19,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p130",
+      "title": "DynVLA: Learning World Dynamics for Action Reasoning in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 18,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p126",
+      "title": "DriveWorld-VLA: Unified Latent-Space World Modeling with Vision-Language-Action for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p131",
+      "title": "AutoMoT: A Unified Vision-Language-Action Model with Asynchronous Mixture-of-Transformers for End-to-End Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 17,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p129",
+      "title": "Ask Less, See More: Communication-Conditioned Token Pruning for Vehicle-to-Vehicle Cooperative Autonomous Driving with Multimodal Large Language Models",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p142",
+      "title": "ViLaD: A Large Vision Language Diffusion Framework for End-to-End Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p144",
+      "title": "Shift & Drift: A Zero-Shot Benchmark for Generalizable and Robust Autonomous Driving Motion Planning",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p145",
+      "title": "Revisiting Direct Control: A Field Evaluation of Sensor Fusion Efficacy in Teleoperating Full-Scale Autonomous Vehicles via Bird’s Eye View",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p143",
+      "title": "Distilling Vision-Language Models for Robust Traffic Sign Perception in Autonomous Vehicles",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p75",
+      "title": "UniFlow: Zero-Shot LiDAR Scene Flow for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p69",
+      "title": "UniDrive-WM: Unified Understanding, Planning and Generation World Model For Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 18,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p77",
+      "title": "Less is More: A Simple yet Effective Object-Centric Prompting Strategy for Vision-Language Reasoning in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p73",
+      "title": "CritiqueDriveVLM: From Verifier-Guided Reinforcement Learning to Latent Thought Distillation for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p112",
+      "title": "CooperScene: Multi-Modal Cooperative Autonomy Benchmark with C-V2X Communication Characterization",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 21,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p81",
+      "title": "Comprehensive Robustness Analysis of LiDAR-based 3D Object Detection in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 21,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p154",
+      "title": "Vec-QMDP: Vectorized POMDP Planning on CPUs for Real-Time Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 18,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p155",
+      "title": "QuickLAP: Quick Language–Action Preference Learning for Autonomous Driving Agents",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 19,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p148",
+      "title": "nuPlan-R: A Closed-Loop Planning Benchmark for Autonomous Driving via Reactive Multi-Agent Simulation",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 11,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p11",
+      "title": "VGGDrive: Empowering Vision-Language Models with Cross-View Geometric Grounding for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p105",
+      "title": "V2X-UniPool: Unifying Multimodal Perception and Knowledge Reasoning for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p119",
+      "title": "V2U4Real: A Real-world Large-scale Dataset for Vehicle-to-UAV Cooperative Perception",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p137",
+      "title": "TransDiffuser: Diverse Trajectory Generation with Decorrelated Multi-modal Representation for End-to-end Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p99",
+      "title": "Traffic Scene Generation from Natural Language Description for Autonomous Vehicles with Large Language Model",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p43",
+      "title": "Sensor2Sensor: Cross-Embodiment Sensor Conversion for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p29",
+      "title": "SearchAD: Large-Scale Rare Image Retrieval Dataset for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 17,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p8",
+      "title": "Scaling-Aware Data Selection for End-to-End Autonomous Driving Systems",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p14",
+      "title": "SafeDrive: Fine-Grained Safety Reasoning for End-to-End Driving in a Sparse World",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p3",
+      "title": "SGDrive: Scene-to-Goal Hierarchical World Cognition for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p118",
+      "title": "Roadside LiDAR for Cooperative Safety Auditing at Urban Intersections: Toward Auditable V2X Infrastructure Intelligence",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 18,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p5",
+      "title": "Reliable Policy Transfer for Safety-Aware End-to-End Driving with Deep Reinforcement Learning",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p19",
+      "title": "RecEdit-Drive: 3D Reconstruction-Guided Spatiotemporal Video Editing for Autonomous Driving Scenes",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p24",
+      "title": "Prune2Drive: A Plug-and-Play Framework for Accelerating Vision-Language Models in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p140",
+      "title": "Personalized Autonomous Driving via Optimal Control with Clearance Constraints from Questionnaires",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p35",
+      "title": "Perceiving the Near, Reasoning the Distant: Coherent Long-Horizon Trajectory Prediction for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p27",
+      "title": "ParkGaussian: Surround-view 3D Gaussian Splatting for Autonomous Parking",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p4",
+      "title": "PanDA: Unsupervised Domain Adaptation for Multimodal 3D Panoptic Segmentation in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p39",
+      "title": "Open-Ended Instruction Realization with LLM-Enabled Multi-Planner Scheduling in Autonomous Vehicles",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p149",
+      "title": "Nonplanar Model Predictive Control for Autonomous Vehicles with Recursive Sparse Gaussian Process Dynamics",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 10,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p18",
+      "title": "Neuro-Cognitive Reward Modeling for Human-Centered Autonomous Vehicle Control",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p26",
+      "title": "MeanFuser: Fast One-Step Multi-Modal Trajectory Generation and Adaptive Reconstruction via MeanFlow for End-to-End Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p6",
+      "title": "LiDAR Prompted Spatio-Temporal Multi-View Stereo for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p147",
+      "title": "Large Language Model-assisted Autonomous Vehicle Recovery from Immobilization",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 6,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p23",
+      "title": "KnowVal: A Knowledge-Augmented and Value-Guided Autonomous Driving System",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 10,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p139",
+      "title": "ImagiDrive: A Unified Imagination-and-Planning Framework for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 11,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p0",
+      "title": "HybridDriveVLA: Vision-Language-Action Model with Visual CoT reasoning and ToT Evaluation for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 9,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p7",
+      "title": "Efficient Equivariant Transformer for Self-Driving Agent Modeling",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 11,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p12",
+      "title": "EE-RL: Vision Language Guided Reinforcement Learning with Explorer and Expert model for End-to-End Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p9",
+      "title": "DynamicVGGT: Learning Dynamic Point Maps for 4D Scene Reconstruction in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p25",
+      "title": "DriveVLN: Towards Mapless Vision-and-Language Navigation in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p40",
+      "title": "DrivePI: Spatial-aware 4D MLLM for Unified Autonomous Driving Understanding, Perception, Prediction and Planning",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 11,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p138",
+      "title": "DriveCritic: Towards Context-Aware, Human-Aligned Evaluation for Autonomous Driving with Vision-Language Models",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p107",
+      "title": "Drive Like Humans, Plan Like Machines: An Explicit Sense and Safety Aware Autonomous Driving Framework",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p1",
+      "title": "Dr.Occ: Depth- and Region-Guided 3D Occupancy from Surround-View Cameras for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p20",
+      "title": "Diffusion Forcing Planner: History-Annealed Planning with Time-Dependent Guidance for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p10",
+      "title": "CogDriver: Integrating Cognitive Inertia for Temporally Coherent Planning in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p102",
+      "title": "CogAD: Cognitive-Hierarchy Guided End-to-End Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p2",
+      "title": "CausalVAD: De-confounding End-to-End Autonomous Driving via Causal Intervention",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p45",
+      "title": "Beyond Rule-Based Agents: Active Markov Games for Realistic Multi-Agent Interaction in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 17,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p16",
+      "title": "An Instance-Centric Panoptic Occupancy Prediction Benchmark for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p141",
+      "title": "An HMDP-MPC Decision-making Framework with Adaptive Safety Margins and Hysteresis for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 21,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p110",
+      "title": "4-D Radar Meets LiDAR and Camera: Cooperative Perception under Adverse Weather",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": false,
+      "verification_status": "prior_session"
+    },
+    {
+      "id": "p124",
+      "title": "WorldSplat: Gaussian-Centric Feed-Forward 4D Scene Generation for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 10,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p121",
+      "title": "OccDriver: Future Occupancy Guided Dual-branch Trajectory Planner in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p123",
+      "title": "Detecting Temporal Misalignment Attacks in Multimodal Fusion for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p122",
+      "title": "COOPERTRIM: Adaptive Data Selection for Uncertainty-Aware Cooperative Perception",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p120",
+      "title": "AutoDrive-R²: Incentivizing Reasoning and Self-Reflection Capacity for VLA Model in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p127",
+      "title": "CorrectionPlanner: Self-Correction Planner with Reinforcement Learning in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 11,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p136",
+      "title": "SparseCoop: Cooperative Perception with Kinematic-Grounded Queries",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 10,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p134",
+      "title": "ReflexDiffusion: Reflection-Enhanced Trajectory Planning for High-lateral-acceleration Scenarios in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p132",
+      "title": "CorrectAD: A Self-Correcting Agentic System to Improve End-to-end Planning in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p94",
+      "title": "WorkZone3D: A Multimodal Dataset for 3D Work Zone Perception in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p97",
+      "title": "VLMs Guided Interpretable Decision Making in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p91",
+      "title": "SVS-GAN for Semantic Synthesis of Traffic Videos for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p93",
+      "title": "GASP: Unifying Geometric and Semantic Self-Supervised Pre-training for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p96",
+      "title": "Correcting and Quantifying Systematic Errors in 3D Box Annotations for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p92",
+      "title": "AD2: Analysis and Detection of Adversarial Threats in Visual Perception for End-to-End Autonomous Driving Systems",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p151",
+      "title": "Seeking to Collide: Online Safety-Critical Scenario Generation for Autonomous Driving with Retrieval Augmented Large Language Models",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 14,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p152",
+      "title": "Predictive Planner for Autonomous Driving with Consistency Models",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 11,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p150",
+      "title": "LeAD: The LLM Enhanced Planning System Converged with End-to-end Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p153",
+      "title": "LVLM-MPC Collaboration for Autonomous Driving: A Safety-Aware and Task-Scalable Control Architecture",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 17,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p57",
+      "title": "Unraveling the Effects of Synthetic Data on End-to-End Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p53",
+      "title": "UniOcc: A Unified Benchmark for Occupancy Forecasting and Prediction in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p50",
+      "title": "UniMLVG: Unified Framework for Multi-view Long Video Generation with Comprehensive Control Capabilities for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p52",
+      "title": "U-ViLAR: Uncertainty-Aware Visual Localization for Autonomous Driving via Differentiable Association and Registration",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p114",
+      "title": "Mixed Signals: A Diverse Point Cloud Dataset for Heterogeneous LiDAR V2X Collaboration",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 15,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p58",
+      "title": "MagicDrive-V2: High-Resolution Long Video Generation for Autonomous Driving with Adaptive Control",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p49",
+      "title": "HiP-AD: Hierarchical and Multi-Granularity Planning with Deformable Attention for Autonomous Driving in a Single Decoder",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 13,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p47",
+      "title": "HERMES: A Unified Self-Driving World Model for Simultaneous 3D Scene Understanding and Generation",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 12,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p48",
+      "title": "Fine-Grained Evaluation of Large Vision-Language Models in Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 11,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p55",
+      "title": "DriveArena: A Closed-loop Generative Simulation Platform for Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 16,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p62",
+      "title": "CoLMDriver: LLM-based Negotiation Benefits Cooperative Autonomous Driving",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 10,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    },
+    {
+      "id": "p64",
+      "title": "Are VLMs Ready for Autonomous Driving? An Empirical Study from the Reliability, Data and Metric Perspectives",
+      "original_pdf": true,
+      "translated": true,
+      "pages": 21,
+      "verified": true,
+      "verification_status": "pdfjs_checked"
+    }
+  ],
+  "note": "completed表示已导入PDF，验证进度见各篇verification.json和tasks/todo.md",
+  "current_pdfjs_checked": 72,
+  "verified_total_including_prior_sessions": 92
+}

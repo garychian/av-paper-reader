@@ -1,0 +1,71 @@
+Published as a conference paper at ICLR 2026
+
+
+
+
+3  EXPERIMENT
+
+3.1  EXPERIMENTAL SETTINGS
+
+Datasets. For training, we adopt nuScenesR2-6K dataset, which contains 6k image-trajectory sam-
+ple pairs, each includes a front-view image and a 3-second trajectory planning with 0.5-second inter-
+vals. The Qwen2.5-VL-7B model is fine-tuned on these samples for SFT to establish foundational
+perception capabilities before RL. For evaluation, our method is tested on nuScenes and Waymo
+datasets, both offering comprehensive autonomous driving data. The nuScenes dataset contains
+1,000 urban driving scenes with six synchronized camera views to support planning tasks. Waymo
+dataset includes 4,021 driving segments, capturing eight camera views and ego-vehicle trajectories.
+
+Details. We implement experiments on both Qwen2.5-VL-3B and Qwen2.5-VL-7B models.  In
+both stages, the learning rate is set to 5e-7 with an accumulated total batch size of 8. The GRPO
+is configured with a maximum completion length of 4,096 tokens and samples 6 responses per
+input. For training, the reinforcement learning (RL) pipeline utilized the TRL framework, and was
+executed for a total of 750 training iterations and 1 epoch for 18 hours.
+
+Evaluation Metrics. We evaluate performance using both accuracy and safety metrics. For accu-
+racy, we adopt the L2 distance (in meters) between the predicted and ground truth trajectories at 1s,
+2s, and 3s, along with the average error. To assess safety, we also report the Collision Rate (%),
+which measures the frequency of collisions in the predicted paths. For all models, we utilize the of-
+ficial checkpoints and conduct evaluations under the same evaluation codes to ensure fairness. Note
+that the best and second-best results are highlighted in all tables.
+
+
+3.2  EVALUATION RESULTS
+
+Results on nuScenes Datasets Table 1 compares the prediction errors among our method and ex-
+isting approaches on the nuScenes dataset. Notably, our approach consistently achieves the best
+performance across all time intervals, surpassing current leading methods such as EMMA+, which
+are trained on substantially larger internal datasets with 103k scenarios. In contrast, our training
+data consists of only 6k curated CoT samples for stage 1 and another 6k for stage 2, approximately
+11.65% the size of EMMA+’s dataset. Furthermore, our model demonstrates significant improve-
+ments over Qwen2-VL-7B, reducing L2 errors by 86.9%, despite having less parameter.
+
+Zero-shot performance on Waymo Datasets                                                  Table 2: Trajectory L2 errors on Waymo.
+Moreover, Tab. 2 demonstrates the robust zero-
+shot  capabilities  of our model.    Specifically,
+                                                           L2 Error (m) ↓our method respectively reduces L2 errors by   Method
+33.3% and 90.7% compared to the latest EMMA+                       1s   2s   3s     Avg.
+method and Qwen2-VL-72B  baseline models.     Generalist VLMs + Specialized Driving Models
+Overall, our model consistently delivers precise
+                                               Qwen-2.5-VL-3B  2.98 5.05 7.38    5.14
+trajectory predictions across multiple datasets, es-
+                                               Qwen-2.5-VL-7B  1.66 1.82 2.92    2.13
+tablishing its state-of-the-art performance and gen-                                           DriveVLM        0.17 0.34 0.75    0.42
+eralization capability.                               EMMA           0.12 0.28 0.61    0.34
+Model Size In Tab. 1 and Tab. 2, we compare 3B   EMMA+         0.11 0.25 0.53    0.30
+and 7B variants of Qwen2.5-VL within our two-    AutoDrive-R² 3B 0.23 0.36 0.51    0.37
+stage training framework to analyze impact of dif-    AutoDrive-R² 7B 0.11 0.19 0.29    0.20
+ferent model size. While the 7B model achieves
+superior performance with an average L2 error of
+0.19m, the 3B version demonstrates a notable improvement than its baseline. The disparity high-
+lights that larger models inherently capture more complex patterns, but the two-stage framework
+(SFT + GRPO) effectively compensates for the 3B model’s limited capacity by enforcing strict tra-
+jectory constraints and contextual logic synthesis.
+
+Closed-loop Experiment To evaluate our model’s practical decision-making, we conducted closed-
+loop experiments on the NAVSIM benchmark. As detailed in Table 3, our method sets a new state-of-
+the-art by outperforming all prior approaches across every metric. Specifically, our model achieves
+top scores in safety, with a Navigation Completion of 98.3 and Time-to-Collision of 95.6, while also
+excelling in driving quality by leading in Driving Agent Comfort (94.4) and Ego-Progress (81.6).
+
+
+                                       7

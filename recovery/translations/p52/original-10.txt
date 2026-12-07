@@ -1,0 +1,76 @@
+[32] Jonah Philion and Sanja Fidler. Lift, splat, shoot: Encoding
+images from arbitrary camera rigs by implicitly unprojecting
+to 3d. In ECCV, pages 194–210, 2020. 2
+[33] Lennart Reiher, Bastian Lampe, and Lutz Eckstein.
+A
+sim2real deep learning approach for the transformation of
+images from multiple vehicle-mounted cameras to a seman-
+tically segmented image in bird’s eye view. In International
+Conference on Intelligent Transportation Systems (ITSC),
+pages 1–7, 2020. 2
+[34] Jerome Revaud, Philippe Weinzaepfel, Ce´esar de Souza,
+Noe´e Pion, Gabriela Csurka, Yann Cabon, and Martin Hu-
+menberger.
+R2d2: Reliable and repeatable detectors and
+descriptors. In Advances in Neural Information Processing
+Systems (NeurIPS), pages 12405–12415, 2019. 1, 2
+[35] Olaf Ronneberger, Philipp Fischer, and Thomas Brox. U-
+net: Convolutional networks for biomedical image segmen-
+tation. In Medical Image Computing and Computer-Assisted
+Intervention–MICCAI, pages 234–241, 2015. 3
+[36] Ethan Rublee, Vincent Rabaud, Kurt Konolige, and Gary
+Bradski. Orb: An eﬃcient alternative to sift or surf. In 2011
+International conference on computer vision, pages 2564–
+2571. Ieee, 2011. 1
+[37] Noe Samano, Mengjie Zhou, and Andrew Calway. You are
+here: Geolocation by embedding maps and images. In ECCV,
+pages 502–518. Springer, 2020. 2
+[38] Paul-Edouard Sarlin, Daniel DeTone, Tomasz Malisiewicz,
+and Andrew Rabinovich. Superglue: Learning feature match-
+ing with graph neural networks. In CVPR, pages 4938–4947,
+2020. 2
+[39] Paul-Edouard Sarlin, Daniel DeTone, Tsun-Yi Yang, Armen
+Avetisyan, Julian Straub, Tomasz Malisiewicz, Samuel Rota
+Bul`o, Richard Newcombe, Peter Kontschieder, and Vasileios
+Balntas. Orienternet: Visual localization in 2d public maps
+with neural matching. In CVPR, pages 21632–21642, 2023.
+2, 3
+[40] Torsten Sattler, Laura Leal-Taix´e, and Marc Pollefeys. Large-
+scale direct monocular slam. In Proceedings of the IEEE
+International Conference on Computer Vision (ICCV), 2017.
+2
+[41] Yujiao Shi and Hongdong Li.
+Beyond cross-view image
+retrieval: Highly accurate vehicle localization using satellite
+image. In CVPR, pages 17010–17020, 2022. 6
+[42] Jamie Shotton, Ben Glocker, Christopher Zach, Shahram
+Izadi, Antonio Criminisi, and Andrew Fitzgibbon. Scene co-
+ordinate regression forests for camera relocalization in rgb-d
+images. In Proceedings of the IEEE conference on computer
+vision and pattern recognition, pages 2930–2937, 2013. 2
+[43] Jae Kyu Suhr, Jeungin Jang, Daehong Min, and Ho Gi Jung.
+Sensor fusion-based low-cost vehicle localization system for
+complex urban environments. 18(5):1078–1086, 2016. 2
+[44] Jiaming Sun, Zehong Shen, Yuang Wang, Hujun Bao, and
+Xiaowei Zhou. Loftr: Detector-free local feature matching
+with transformers. In CVPR, pages 8922–8931, 2021. 2
+[45] Huayou Wang, Changliang Xue, Yanxing Zhou, Feng Wen,
+and Hongbo Zhang. Visual semantic localization based on
+hd map for autonomous vehicles in urban scenarios. pages
+11255–11261, 2021. 2
+[46] Yue Wang, Vitor Campagnolo Guizilini, Tianyuan Zhang,
+Yilun Wang, Hang Zhao, and Justin Solomon. Detr3d: 3d
+object detection from multi-view images via 3d-to-2d queries.
+pages 180–191, 2022. 2
+[47] Hang Wu, Zhenghao Zhang, Siyuan Lin, Xiangru Mu, Qiang
+Zhao, Ming Yang, and Tong Qin. Maplocnet: Coarse-to-ﬁne
+feature registration for visual re-localization in navigation
+maps. pages 13198–13205. IEEE, 2024. 2
+[48] Haoqiang Zhang, Wenhan Luo, Wenxiu Yu, and Xiaoyong
+Yang. Uncertainty-aware learning for video frame interpola-
+tion. pages 10543–10554, 2022. 3
+[49] Zhihuang Zhang, Meng Xu, Wenqiang Zhou, Tao Peng,
+Liang Li, and Stefan Poslad. Bev-locator: An end-to-end
+visual semantic localization network using multi-view im-
+ages. In ECCV, 2022. 2, 3
+24898

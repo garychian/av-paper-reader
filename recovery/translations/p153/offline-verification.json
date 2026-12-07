@@ -1,0 +1,54 @@
+{
+  "translation_pages": 17,
+  "original_body_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "page_map": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7,
+    7,
+    8
+  ],
+  "sha256": "75b7973a28066a51fcfbe2d5cca175c029722ab90c9d82f76a725e00585b57b1",
+  "assets": {
+    "figures": 8,
+    "tables": 3,
+    "equations": 13,
+    "algorithms": 2
+  },
+  "offline_visual_checked": true,
+  "assets_visual_checked": true,
+  "original_pages_visual_checked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "font": "embedded TrueType UMing CN; cmap checked",
+  "pdfjs_checked": false,
+  "imported": false
+}

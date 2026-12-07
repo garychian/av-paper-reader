@@ -1,0 +1,58 @@
+[59] P. Dhariwal and A. Nichol, “Diffusion models beat     [69] C. Qin, S. Zhang, N. Yu, Y. Feng, X. Yang, Y. Zhou,
+     gans on image synthesis,” Advances in neural infor-         H. Wang, J. C. Niebles, C. Xiong, S. Savarese, et al.,
+     mation processing systems, vol. 34, pp. 8780–8794,           “Unicontrol: A unified diffusion model for control-
+     2021. 13                                                          lable visual generation in the wild,” arXiv preprint
+                                                               arXiv:2305.11147, 2023. 13
+[60] C. Meng, Y. He, Y. Song, J. Song, J. Wu, J.-Y. Zhu,
+                                                              [70]  J. Yang, S. Gao, Y. Qiu, L. Chen, T. Li, B. Dai,     and S. Ermon, “Sdedit: Guided image synthesis and
+                                                          K. Chitta, P. Wu, J. Zeng, P. Luo, et al., “Generalized     editing with stochastic differential equations,” arXiv
+                                                                       predictive model for autonomous driving,” in Pro-     preprint arXiv:2108.01073, 2021. 13
+                                                                ceedings of the IEEE/CVF Conference on Computer
+[61] A.  Nichol,  P. Dhariwal,  A. Ramesh,  P. Shyam,           Vision and Pattern Recognition, pp. 14662–14672,
+      P. Mishkin, B. McGrew, I. Sutskever, and M. Chen,          2024. 13
+     “Glide: Towards photorealistic image generation and                                                              [71] P. Li, Z. Liu, K. Chen, L. Hong, Y. Zhuge, D.-Y. Ye-
+     editing with text-guided  diffusion models,”  arXiv                                                                ung, H. Lu, and X. Jia, “Trackdiffusion: Multi-object
+     preprint arXiv:2112.10741, 2021. 13                                                                     tracking data generation via diffusion models,” arXiv
+                                                                     preprint arXiv:2312.00651, 2023. 13
+[62] D.  Podell,  Z.  English, K. Lacey, A. Blattmann,
+      T. Dockhorn,  J.  M¨uller,  J. Penna, and R. Rom-     [72] A. Swerdlow, R. Xu, and B. Zhou, “Street-view im-
+     bach,  “Sdxl:  Improving  latent  diffusion models          age generation from a bird’s-eye view layout,” IEEE
+      for high-resolution image synthesis,” arXiv preprint          Robotics and Automation Letters, 2024. 13
+     arXiv:2307.01952, 2023. 13
+                                                              [73] K. Yang, E. Ma,  J. Peng, Q. Guo, D. Lin, and
+                                                          K. Yu, “Bevcontrol:  Accurately controlling street-[63] A.  Ramesh,   P.  Dhariwal,  A.  Nichol,  C.  Chu,
+                                                           view elements with multi-perspective consistency via     and M. Chen,  “Hierarchical  text-conditional im-
+                                                           bev sketch layout,” arXiv preprint arXiv:2308.01661,     age  generation with  clip  latents,”  arXiv  preprint
+                                                               2023. 13     arXiv:2204.06125, vol. 1, no. 2, p. 3, 2022. 13
+                                                              [74] Y. Wen, Y. Zhao, Y. Liu, F. Jia, Y. Wang, C. Luo,
+[64] Y. He, T. Yang, Y. Zhang, Y. Shan, and Q. Chen,                                                             C. Zhang, T. Wang, X. Sun, and X. Zhang, “Panacea:
+     “Latent video diffusion models for high-fidelity long                                                           Panoramic and controllable video generation for au-
+     video generation,” arXiv preprint arXiv:2211.13221,                                                         tonomous driving,” in Proceedings of the IEEE/CVF
+     2022. 13                                                              Conference on Computer Vision and Pattern Recogni-
+                                                                              tion, pp. 6902–6912, 2024. 13
+[65] Y. Guo, C. Yang, A. Rao, Y. Wang, Y. Qiao, D. Lin,
+     and B. Dai, “Animatediff: Animate your personalized     [75] X.  Li,  Y. Zhang, and X. Ye,  “Drivingdiffusion:
+     text-to-image diffusion models without specific tun-          Layout-guided multi-view driving scene video gen-
+      ing,” arXiv preprint arXiv:2307.04725, 2023. 13                eration with latent diffusion model,” arXiv preprint
+                                                               arXiv:2310.07771, 2023. 13
+[66] Y. Li, H. Liu, Q. Wu, F. Mu, J. Yang, J. Gao, C. Li,
+                                                              [76] G. Ros, L. Sellart, J. Materzynska, D. Vazquez, and     and Y. J. Lee, “Gligen: Open-set grounded text-to-
+                                                          A. M. Lopez, “The synthia dataset: A large collec-    image generation,” in Proceedings of the IEEE/CVF
+                                                                        tion of synthetic images for semantic segmentation of     Conference on Computer Vision and Pattern Recogni-
+                                                              urban scenes,” in Proceedings of the IEEE conference      tion, pp. 22511–22521, 2023. 13
+                                                        on computer vision and pattern recognition, pp. 3234–
+[67] C. Mou, X. Wang, L. Xie, Y. Wu, J. Zhang, Z. Qi, and          3243, 2016. 14
+     Y. Shan, “T2i-adapter: Learning adapters to dig out                                                              [77] S. R. Richter, V. Vineet, S. Roth, and V. Koltun, “Play-
+    more controllable ability for text-to-image diffusion                                                                  ing for data: Ground truth from computer games,” in
+     models,” in Proceedings of the AAAI Conference on                                                        Computer Vision–ECCV 2016: 14th European Con-
+      Artificial Intelligence, vol. 38, pp. 4296–4304, 2024.                                                                        ference, Amsterdam, The Netherlands, October 11-14,
+    13                                                               2016, Proceedings, Part II 14, pp. 102–118, Springer,
+                                                               2016. 14
+[68] S. Zhao, D. Chen, Y.-C. Chen, J. Bao, S. Hao, L. Yuan,
+     and K.-Y. K. Wong, “Uni-controlnet: All-in-one con-     [78] T. Sun, M. Segu, J. Postels, Y. Wang, L. Van Gool,
+      trol to text-to-image diffusion models,” Advances in          B. Schiele, F. Tombari, and F. Yu, “Shift:  a syn-
+     Neural Information Processing Systems, vol. 36, 2024.            thetic driving dataset for continuous multi-task do-
+    13                                                  main adaptation,” in Proceedings of the IEEE/CVF
+
+
+                                                 18

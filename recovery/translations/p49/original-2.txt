@@ -1,0 +1,123 @@
+ego-query
+waypoints
+multiple ego-query
+temporal waypoints
+spatial waypoints (path)
+driving-style waypoints
+ multi-granularity query
+waypoints
+temporal waypoints
+driving-style waypoints
+spatial waypoints
+Head
+Heads
+Heads
+(a)
+(c)
+(b)
+(d)
+BEV
+Outputs
+Inputs
+ego-car
+agnet-car
+ego-car
+agnet-car
+ego-car
+agnet-car
+temporal waypoints
+spatial waypoints (path)
+(dense-interval, sparse-interval)
+(high-frequency, low-frequency)
+(fast-speed, slow-speed)
+Hierarchical Waypoints
+Evolution
+(a)
+(b)
+(c) 
+Figure 2. This diagram compares earlier methods (a-b) for predict-
+ing waypoints with our proposed multi-granularity planning design
+(c), where nt, ns, and nd represent different number of granularity
+in each waypoints type in terms of frequency, interval, and speed.
+Part (d) illustrates the evolution of hierarchical waypoints with
+instantiated granularity based on different sampling strategies.
+We argue that the potential of planning in query design
+and interaction has not been fully explored in these E2E-AD
+methods. First, most methods [16, 22, 23, 54, 58] formulate
+E2E-AD as an imitation learning task via a trajectory regres-
+sion (Fig. 2 (a)) with sparse supervision, focusing primarily
+on the trajectory ﬁtting itself rather than closed-loop control.
+In contrast, closed-loop oriented methods [9, 18, 42, 45]
+encounter several other challenges, such as non-convex prob-
+lems [6] and steering errors [43]. CarLLaVA [43] greatly
+alleviates these issues by decoupling standard waypoints
+into time-conditioned and space-conditioned waypoints for
+longitudinal and lateral control, as shown in Fig. 2 (b). How-
+ever, it is built upon a pre-trained large language model
+without intermediate perceptual results, which lacks inter-
+pretability, and it has not investigated the diversiﬁcation of
+trajectories. In this paper, we propose multi-granularity plan-
+ning query representation with hierarchical waypoints pre-
+dictions for E2E-AD, as shown in Fig. 2 (c-d). Speciﬁcally,
+we disentangle the waypoints into temporal, spatial (path),
+and driving-style waypoints predictions with corresponding
+planning queries1. Additionally, we further diversify each
+type of waypoints into multiple granularities with different
+sampling strategies, such as frequency, distance, and speed,
+enriching additional supervision during training. They can
+be effectively aggregated to facilitate interaction between
+the different characteristics. As a result, sparse waypoints
+provide global information, and dense waypoints outputs are
+1some works refer to this as ego query
+more suitable for ﬁne-grained control. Moreover, the multi-
+granularity dramatically reduces the ego hesitation issue that
+the ego vehicle keeps waiting in some scenarios until the
+closed-loop simulation times out. It encourages behavior
+learning in complex scenarios (e.g., trafﬁc signs, overtaking)
+without introducing causal clues.
+Second, sequential paradigms like UniAD [16] and
+VAD [23] formulate interaction only between learnable ego
+queries and the perception transformer outputs. While the
+parallel approach of Para-Drive [54] applies the ego query
+interacting solely with BEV features. These approaches lack
+the comprehensive interaction for planning to effectively
+engage with both perception and scene features (e.g., image
+or BEV features). In contrast, DriveTransformer [22] allows
+ego query to fully interact with both perception and image
+features within a single Transformer. However, it remains
+challenging for the ego query to effectively extract valuable
+information from multi-view images throgh global attention
+without the prior context of the planning trajectory. To ad-
+dress this issue, we employ planning deformable attention
+with physical locations to dynamically sample relevant im-
+age features in proximity to the planning trajectory. It can be
+easily integrated into a uniﬁed framework alongside percep-
+tion tasks. Speciﬁcally, we employ a uniﬁed decoder with
+hybrid task queries as inputs, which combines queries from
+detection tasks (including motion prediction), map under-
+standing tasks, and planning tasks. It enables planning and
+perception tasks to exchange information in the BEV space
+and allows planning query to interact with the image space
+by leveraging the geometric priors of their waypoints.
+With both strategies, we propose a novel end-to-end au-
+tonomous driving framework, termed HiP-AD. It is evalu-
+ated the on closed-loop benchmark Bench2Drive [21] and
+open-loop dataset nuScenes [2], achieving outstanding re-
+sults on both planning and perception tasks. Our main con-
+tributions are as follows:
+• We propose a multi-granularity planning query representa-
+tion that integrates various characteristics of waypoints to
+enhance the diversity and receptive ﬁeld of the planning
+trajectory, enabling additional supervision and precise con-
+trol in a closed-loop system.
+• We propose a planning deformable attention mechanism
+that explicitly utilizes the geometric context of the plan-
+ning trajectory, enabling dynamic retrieving image fea-
+tures from the physical neighborhoods of waypoints to
+learn sparse scene representations.
+• We propose a uniﬁed decoder where a comprehensive
+interaction is iteratively conducted on planning-perception
+and planning-images, making an effective exploration of
+end-to-end driving in both BEV and perspective view,
+respectively.
+25606

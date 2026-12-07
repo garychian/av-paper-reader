@@ -1,0 +1,201 @@
+{
+  "source": "data/local-documents/p139/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 2,
+      "rect": [
+        54,
+        51,
+        557,
+        184
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        54,
+        53,
+        557,
+        317
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        55,
+        49,
+        300,
+        189
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        54,
+        53,
+        558,
+        185
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 7,
+      "rect": [
+        54,
+        206,
+        558,
+        329
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        116,
+        81,
+        493,
+        199
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        132,
+        72,
+        478,
+        178
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        103,
+        246,
+        507,
+        383
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 6,
+      "rect": [
+        70,
+        424,
+        282,
+        485
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 6,
+      "rect": [
+        96,
+        524,
+        255,
+        595
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        376,
+        482,
+        560,
+        505
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 4,
+      "rect": [
+        134,
+        252,
+        300,
+        273
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        124,
+        718,
+        300,
+        740
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        340,
+        373,
+        560,
+        419
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        354,
+        596,
+        560,
+        641
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        363,
+        668,
+        560,
+        708
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 5,
+      "rect": [
+        95,
+        224,
+        300,
+        245
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 5,
+      "rect": [
+        103,
+        245,
+        300,
+        267
+      ]
+    }
+  ],
+  "algorithms": [],
+  "notes": [
+    "Mainbody1–7includingacknowledgements; References7–8excluded.",
+    "Eq2singlelambda vsimplementationlambda1/lambda2 unexplained; preserve.",
+    "Eq5averageofunitincrementsisnotnecessarilyunitvector, Eq7angle not normalizedv(i); preserve.",
+    "ESSalone0.39to0.28 improvescollision versusbaseline, contraryprosetext saysincreases; preserveandflag.",
+    "SmoothnessstrategycalledMaxCons inprosebutSmoothSelintable; flag.",
+    "Collisionreduction7.34and3.67 arepercentagepoints, notrelativepercentage.",
+    "NAVSIMnonreactivesimulation metric notfullyreactiveclosedloop; preserveauthorlabelandexplain."
+  ]
+}

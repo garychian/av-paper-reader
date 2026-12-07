@@ -1,0 +1,65 @@
+                 Real    ST      Real   Interactive DataGen        correct z-axis map offsets based on LiDAR points, ensuring
+     Name
+              Time Consistency Images Traffic Flow For E2E        precise vehicle positioning and rendering consistency.
+   CARLA[12]   ✓    ✓      ✗     ✓     ✓            Unlike existing closed-loop simulators [53] that focus
+   SUMO[32]   ✓    ✓      ✗     ✓       ✗         on agent-to-ego interactions, SceneCrafter models bidirec-
+  MetaDrive[24]  ✓    ✓      ✗     ✓     ✓
+                                                                    tional interactions between the ego vehicle and surround- NeuroNCAP[30]  ✗    ✓     ✓       ✗       ✗
+   UniSim[48]    ✗    ✓     ✓       ✗       ✗          ing agents in Scene Controller. By dynamically updating
+  DriveArena[47]  ✗      ✗     ✓     ✓     ✓          agent behaviors through heuristic vehicle placement and ac-
+   HugSim[53]   ✓    ✓     ✓       ✗       ✗                                                                      tor models, it generates diverse and reasonable driving pat-
+      Ours     ✓    ✓     ✓     ✓     ✓           terns to improve end-to-end model generalization.
+Table 1. Comparison of existing and proposed simulation plat-        Beides, SceneCrafter leverages 3D Gaussian Splatting
+forms  for autonomous  driving.  ST Consistency  represents    (3DGS) to model dynamic driving scenes.  It achieves sig-
+Spatial-Temporal Consistency.  DataGen For E2E represents      nificantly higher efficiency and lower computational costs
+Data Generation for end-to-end models.                        compared to NeRF-based [30, 48], or diffusion-based [4,
+                                                              31, 44, 47] approaches, allowing the potential for large-Nonetheless, current closed-loop simulators struggle to bal-
+                                                                 scale synthetic data generation and evaluation.ance realism, efficiency, and interaction modeling, limiting
+                                                    Our experiments demonstrate that the synthetic data gen-high-quality synthetic data generation. Game engine-based
+                                                                erated by SceneCrafter closely matches real-world sensorapproaches [12, 17, 24, 29, 32, 43] provide extensive cus-
+                                                       images and vehicle dynamics from the perspective of end-tomization for scene editing; however, the sim-to-real gap
+                                                             to-end models. We also assess the interactivity and effi-in sensor realism limits their transferability.  In contrast,
+                                                            ciency of our method. Furthermore, we show that augment-diffusion-based methods [4, 31, 44, 47] enhance image re-
+                                                             ing real-world datasets with our synthetic data enhancesalism but are constrained by high computational and time
+                                                    model generalization in interactive, closed-loop driving en-costs, as well as spatial-temporal inconsistencies in gen-
+                                                            vironments, achieving 18% higher Route Completion rate.erated images.   [53] utilizes Gaussian Splatting for real-
+                                                              In summary, our main contributions are as follows:time image rendering but lacks reasonable interaction mod-
+                                                                          • Efficient and Reliable Synthetic Data Generation.eling for foreground objects. These limitations hinder cur-
+                                                              SceneCrafter achieves superior efficiency and realismrent simulators from effectively generating synthetic data or
+                                                           based on 3D Gaussian Splatting (3DGS). This approachfully evaluating end-to-end models.
+                                                               ensures efficient and reliable synthetic data production.
+  To address these challenges, we present SceneCrafter,
+                                                                          • Interactive   Closed-Loop   Simulation   Platform.
+a unified simulation framework designed for high-quality
+                                                              SceneCrafter provides an interactive simulation envi-
+synthetic data generation as well as closed-loop evalua-
+                                                        ronment with precise control over agent vehicles which
+tion for end-to-end models. Fig. 2 shows the overview of
+                                                              allows comprehensive assessment of model robustness
+SceneCrafter.  It consists of two key components: Scene
+                                                                across diverse traffic interactions.
+Controller and Scene Renderer. Scene Controller initializes
+                                                                          • Enhanced End-to-End Models Generalization. With
+the simulation with real-world road map data and generates
+                                                              SceneCrafter , we examine the influence of synthetic data
+diverse, interactive traffic flows. Scene Renderer then inte-
+                                                      on the training of the models. Our insights contribute to
+grates these foreground traffic agents into the reconstructed
+                                                           enhancing both model performance and generalization.
+background, producing high-fidelity images that capture the
+evolving traffic scenario. Compared with existing methods,
+                                                          2. Related WorkSceneCrafter improves realism, interactivity and efficiency
+to better bridge the gap between simulation and real-world    End-to-End Model.  Recent attention in AD has shifted
+driving. Tab. 1 shows the comparison between our method     from modular paradigms [7, 16, 22, 42] to end-to-end so-
+and existing driving simulators.                                  lutions [5, 6, 9, 10, 19–21, 36, 37, 51]. These models in-
+  To achieve realistic simulation, we enhance ego agent      tegrate perception [26], prediction [18], and planning [34]
+dynamics, vehicle appearance and vehicle placement in im-      into a single framework, addressing issues such as infor-
+ages through several innovations. To capture real agents     mation loss, error accumulation, and feature misalignment
+movement, our Scene Controller integrates an adaptive     between modules [20].
+kinematic model trained on real-world IMU sensor data,        Vision-based end-to-end models [19–21, 51] trained on
+ensuring realistic vehicle displacement and dynamics. Ad-     real-world datasets attempt to extract more valuable infor-
+ditionally, our Scene Renderer incorporates global illumi-     mation to enhance model performance. UniAD [20] inte-
+nation estimation to generate directional shadow Gaussian      grates information from preceding modules to achieve sig-
+models, enhancing sensor image realism in dynamic scenes.      nificant improvements in planning performance. VAD [21]
+To improve spatial modeling accuracy, we introduce an     leverages the potential of vectorized scene representation,
+optimization-based ground height estimation algorithm that     simplifying the input data and makes the model more ef-

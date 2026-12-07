@@ -1,0 +1,281 @@
+{
+  "source": "data/local-documents/p134/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 4,
+      "rect": [
+        77,
+        52,
+        535,
+        291
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 6,
+      "rect": [
+        60,
+        58,
+        292,
+        172
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 6,
+      "rect": [
+        330,
+        54,
+        555,
+        193
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        54,
+        58,
+        559,
+        227
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        74,
+        52,
+        538,
+        233
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        63,
+        240,
+        283,
+        300
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        327,
+        253,
+        552,
+        302
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        58,
+        278,
+        290,
+        326
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 7,
+      "rect": [
+        57,
+        380,
+        290,
+        429
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 7,
+      "rect": [
+        324,
+        278,
+        557,
+        337
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        76,
+        91,
+        295,
+        111
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        357,
+        144,
+        560,
+        178
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        342,
+        195,
+        560,
+        214
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 3,
+      "rect": [
+        333,
+        239,
+        560,
+        257
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 3,
+      "rect": [
+        328,
+        458,
+        560,
+        490
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 3,
+      "rect": [
+        344,
+        492,
+        560,
+        526
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 4,
+      "rect": [
+        61,
+        466,
+        295,
+        502
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 4,
+      "rect": [
+        66,
+        558,
+        295,
+        593
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 4,
+      "rect": [
+        61,
+        635,
+        295,
+        706
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 4,
+      "rect": [
+        333,
+        411,
+        560,
+        447
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 4,
+      "rect": [
+        390,
+        568,
+        560,
+        590
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 4,
+      "rect": [
+        323,
+        629,
+        560,
+        661
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 5,
+      "rect": [
+        66,
+        554,
+        295,
+        597
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 5,
+      "rect": [
+        93,
+        624,
+        295,
+        681
+      ]
+    },
+    {
+      "id": "equation15",
+      "page": 5,
+      "rect": [
+        326,
+        332,
+        560,
+        365
+      ]
+    },
+    {
+      "id": "equation16",
+      "page": 3,
+      "rect": [
+        66,
+        413,
+        280,
+        476
+      ]
+    }
+  ],
+  "notes": [
+    "Body1–7plusack8;refs8–9excluded,noprovidedappendix.",
+    "Eq1–15originalnumbered,eq16originalunnumberedjointtrajectorymatrix.",
+    "Eq3/4trainingobjectiveomits explicitnetworkprediction;retainoriginal.",
+    "Eq10P2x2notdemonstratedorthogonalprojection,highdimtrajectorymappingunspecified;strictphysicalguaranteenotestablished.",
+    "Bestlambda2=0removesconditionaldifferenceinEq9;retainandnote.",
+    "Table4Hard57.41R/Random71.60NRmixmodes;RandomRours71.57<baseline82.88.",
+    "Overallconfidencecombinationweightsnotgiven;componentformulascannegative,notautomatic0–1.",
+    "Inference-onlyclaimrequiresconditionaldropoutretraining,includingDiffusion-es50epochs;retainlimit."
+  ]
+}

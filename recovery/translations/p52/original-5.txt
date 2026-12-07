@@ -1,0 +1,211 @@
+Local-Association
+
+
+
+
+
+
+
+
+
+Local
+Map
+Encoder
+Local
+Visual
+Encoder
+Global-Association
+ 
+
+Product
+PU- aware Similarity Matrix
+      
+    
+   
+2D Gaussian Mixture
+Visual
+Map
+Visual BEV
+Map BEV
+Fuse
+Training Only
+Point Pairs within a
+Local Window
+Figure 3. Illustration of Local Association and Global Associ-
+ation.
+The BEV features in the upper and lower parts are the
+original and the enhanced ones, respectively.
+For each visual unit 𝑖, normalization is performed along the
+map dimension to obtain ˜G𝑖, 𝑗. The supervision loss is de-
+ﬁned as the cross-entropy between the predicted association
+distribution P and the soft target ˜G:
+LGM = −
+𝐻BEV
+𝑣
+𝑊BEV
+𝑣
+
+𝑖=1
+𝐻BEV
+𝑚
+𝑊BEV
+𝑚
+
+𝑗=1
+˜G𝑖, 𝑗logP𝑖, 𝑗.
+(7)
+Local Association.
+Initially, we leverage the pose ground
+truth to create spatial correspondences between the visual
+BEV features, FBEV
+𝑣
+, and the map BEV features, FBEV
+𝑚
+. Fol-
+lowing this, M anchorpoints areuniformlydistributed across
+the space, with each anchor overseeing a local window of
+dimensions [H𝑝,W𝑝]. For each of these anchors, K pairs
+of ground-truth points are sampled, with features Fmap
+𝑖
+and
+Fvis
+𝑖
+extracted by train-only encoders. Subsequently, a sym-
+metric local similarity matrix S ∈RK×K is constructed in
+the BEV local space using contrastive learning principles,
+where elements are computed as:
+S𝑖𝑗=
+Fvis
+𝑖
+·Fmap
+𝑗
+∥Fvis
+𝑖∥∥Fmap
+𝑗
+∥
+,
+∀𝑖, 𝑗∈{1,...,K}.
+(8)
+The similarity of positive sample pairs is optimized via a
+symmetric cross-entropy loss:
+LLM = 1
+2K
+K
+
+𝑖=1
+
+−log
+𝑒S𝑖𝑖
+K
+𝑗=1 𝑒S𝑖𝑗−log
+𝑒S𝑖𝑖
+K
+𝑗=1 𝑒S𝑗𝑖
+
+.
+(9)
+Project
+3-DOF
+Transform
+
+      
+3D Softmax
+Weighted Sum
+Project
+Repeat
+
+   
+
+  
+
+
+	
+3DOF Solution Space
+Similarity 
+Estimation
+
+
+	
+
+       
+
+
+
+
+
+      
+
+
+	
+3DOF Cost Space
+
+
+	
+3D CNN
+
+
+	
+
+3-DOF Solution Space
+Enhanced
+Map & Visual
+BEV
+Pose Uncertainty Prior
+
+
+
+Figure 4. Illustration of the Pose Registration.
+The solution
+space is constructed centered around the coarse pose, and the pre-
+cise pose is obtained by estimating the probability of each candidate
+pose by the coarse prior.
+3.3. Localization Uncertainty-guided Registration
+Overview.
+Most second-stage coarse-to-ﬁne localization
+approaches rely heavily on the initial coarse pose input,
+yielding reﬁned results that remain closely tied to the ini-
+tial estimation. This oversight neglects potential degener-
+acy in speciﬁc degrees of freedom or multimodal distribu-
+tions, where poor-quality coarse poses would render sub-
+sequent local regression meaningless. To address this, we
+construct the pose solution space not only from the coarse
+pose but also model a 3D joint probability distribution from
+the coarse 3DoF pose estimates, enabling error correction
+through probabilistic-guided pose registration and weighted
+fusion.
+Localization Uncertainty.
+As shown in the lower part
+of Fig. 2, we regress 3DoF probability distributions via a
+pose decoder from the perceptual uncertainty-aware simi-
+larity matrix Suncert. Speciﬁcally, we discretize each DoF:
+𝑥∈[𝑥𝑐
+min,𝑥𝑐
+max] into 𝑁𝑥bins, 𝑦∈[𝑦𝑐
+min, 𝑦𝑐
+max] into 𝑁𝑦bins,
+and orientation 𝜑∈[𝜑𝑐
+min,𝜑𝑐
+max] into 𝑁𝜑bins. The decoder
+outputs independent probability distributions p𝑥∈R𝑁𝑥,
+p𝑦∈R𝑁𝑦, and p𝜑∈R𝑁𝜑(with p∗= 1). Supervision is
+provided by Gaussian distributions centered at ground truth
+with standard deviations controlling distribution widths, nor-
+malized to form probability targets.
+The uncertainty for each DoF (lateral 𝑥, longitudinal 𝑦,
+and rotational 𝜑) is quantiﬁed via Shannon entropy:
+U𝑑= −
+𝑁𝑑
+
+𝑛=1
+p(𝑛)
+𝑑
+logp(𝑛)
+𝑑,
+𝑑∈{𝑥, 𝑦,𝜑}
+(10)
+where 𝑁𝑑denotes bin count for DoF 𝑑, and p(𝑛)
+𝑑
+repre-
+sents the 𝑛-th bin probability. This generalized entropy for-
+5
+24893

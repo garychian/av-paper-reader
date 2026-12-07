@@ -1,0 +1,67 @@
+C. Additional ablations                                                    Rotation augmentation (4D-occupancy ↑)
+                                                    PT
+                                                            ±0°   ±5°  ±10°  ±20°  ±45°  ±90°
+For completeness, we present the full results of our ablation
+studies, highlighting the contribution of each component to      UnO    77.6   79.2   78.3    79.4    78.7    74.1
+                                                GASP   78.1   80.1   81.7    81.6    78.1    77.2the final performance.
+
+C.1. DINOv2 feature dimensions                               Table 12. Rotation augmentation. Recall at precision 70%
+
+We vary the number of the principal component analysis
+reduced components (8, 16, and 32) from DINOv2 that we     displayed the recall at precision 70%. We don’t see any ma-
+train to predict. Tab. 10 reports the impact on performance.      jor improvements using this augmentation and opt to use
+We conclude that learning to predict the 16 most important      the more impactful rotation augmentation. We hypothesize
+components yields good results across all three tasks.            that the data already includes a large variety of lateral and
+                                                                longitudinal shifts.
+
+               4D-occ ↑  Sem. Forecasting ↑    Map Seg. ↑
+   Enc.  dim               Labeled samples     Labeled samples                               Translation augmentation
+                          102   103    105    102   103   105            PT
+                                           −   ±0.5m  ±1.5m  ±3.0m
+          8      81.1     50.4   54.7   54.4   28.5   36.8   40.7
+          16      81.6     59.3   64.5   64.1   30.6   35.2   40.0          GASP   78.1    79.0     78.3     76.0
+          32      80.2     59.3   62.5   63.0   26.9   34.7   38.6
+          8       n/a     53.4   62.7   76.4   29.7   39.3   44.7           Table 13. Translation augmentation. Recall at precision 70%
+          16       n/a     59.8   67.3   77.0   29.1   40.0   45.7
+          32       n/a     60.4   67.1   76.7   29.1   38.8   45.3         Jitter augmentation: We also experiment with jitter aug-
+                                                             mentation, which aims to up-sample negative queries close
+Table 10.  Performance across different downstream task when
+                                                                   to the positive queries by adding a jitter parameter τ to the
+varying the number of DINOv2 dimensions used in the regression
+                                                              negative query equation:objective.
+C.2. Missing rays                                        q−i = oi + (pi −oi)dτ               (7)
+
+Here, we ablate the use of inferred missing rays during pre-                                                     where d ∼U(0, 1).
+training. We measure performance on geometric 4D oc-                                                    Our initial intuition—that increasing jitter would lead to
+cupancy using the recall at precision 70% and report the                                                              sharper geometry learning—did not hold, as performance
+numbers in Tab. 11. As noted in the main manuscript, we                                                               declines with higher jitter values. Conversely, reducing jit-
+do not see any quantitative improvements, but rather qual-                                                                          ter also appears to negatively impact model performance.
+itative ones. We hypothesize that this is because the met-
+ric inherently disregards the regions where this supervision
+                                                                                                                    Jitter
+helps.                                           PT
+                                                                          0.6    0.8    1.0    1.2    2.0    3.0
+
+              Missing rays   ✗   ✓                 GASP   80.0   80.1   81.6   80.7   75.0   68.5
+
+          GASP         81.6   81.0                                                                             Table 14. Jitter. Recall at precision 70%
+
+        Table 11. Missing rays. Recall at precision 70%
+                                                       C.4. DINO loss
+C.3. Augmentation
+                                        We ablate the loss function used to learn our DINOv2 fea-
+In addition to the rotation augmentation outlined in the main      tures in Tab. 15. We again compare performance on geomet-
+manuscript, we also experiment with translation, jitter aug-      ric 4D occupancy using the recall at precision 70% metric.
+mentations, and the number of feature dimensions in the    The Smooth-L1 loss reduces the performance and we opt to
+DINOv2 features. We measure geometric 4D occupancy     use the L1-loss.
+performance as measured by the recall at precision 70%.
+Rotation augmentation: For completeness, we, apart from                             Smooth-L1 (β)
+                                                    PT     L1
+GASP, also show that UnO benefits from rotation augmen-                                 0.1    0.5    1.0
+tation in Tab. 12.
+                                                GASP   81.6   78.9   79.3   79.3
+Translation augmentation: Similarly to the rotation aug-
+mentation, we can augment the training data such that the
+                                                                     Table 15. Dino-loss. Smooth L1. Recall at precision 70%
+vehicle is translated in x and y directions. We ablate the ef-
+fects of adding such translation augmentation, and Tab. 13

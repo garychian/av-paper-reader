@@ -1,0 +1,68 @@
+              Ego Vehicle      Blocking Agent     Other Agent        AKM updates vehicle states using Eq. (1).
+
+                                                                                                      lr
+                                                              βt = arctan         tan(δt)   ,   vt+1 = vt + at∆t,
+                                                                                                lf + lr
+                                                                                vt
+                  (a) Original                 (b) Following               φt+1 = φt +   sin(βt)∆t,  vu = (1 −u1) vt + u1vt+1,                                                                                            lf
+                                                       xt+1 = xt + vu cos(φt + u2 · βt)∆t,
+                                                          yt+1 = yt + vu sin(φt + u2 · βt)∆t.
+                                                                                                                             (1)
+                   (c) Left Turn               (d)Right Turn               where βt is the slip angle, vt is the vehicle velocity, φt is the
+Figure 3.  (a) illustrates the original scenario, where no vehicles    yaw angle, δ is the steering angle and xt, yt represent the
+are present except ego vehicle, which simply maintains a constant      vehicle position. Compared with standard bicycle model,
+speed. In contrast, (b), (c), and (d) demonstrate how ego vehicle’s        it incorporates two learnable parameters, u1 and u2, esti-
+behavior is altered due to the influence of the blocking agent, while     mated from real-world IMU sensor data. These parameters
+ego vehicle impact the surrounding agents. Example video is given                                                            help prevent unrealistic displacements by adjusting veloc-
+in supplementary material.
+                                                                          ity and orientation dynamically. By ensuring smoother and
+[38], we build a map topological representation M, which                                                   more natural vehicle movement, this approach enhances the
+enables both precise navigation and localization.                                                              realism and continuity of the simulation environment.
+  With map topology, we can spawn N agent vehicles by
+                                                               3.2. Scene Rendererfollowing two types of approaches: route-based and trigger-
+based. Agents are initialized with states (sj)0j=1:N and be-     Scene Renderer generates high-fidelity driving scenes that
+haviors (bj)0j=1:N.                                                    reflect dynamic traffic flows with spatial-temporal consis-
+• Route-based. Spawn points with a higher likelihood of      tency.  It builds a Model Library using Gaussian Splatting
+  interaction with ego vehicle are prioritized as initializa-      for editable background and dynamic foreground models.
+  tion conditions for agents.  Then, we generate diverse   We also propose ground height estimation and directional
+  global trajectories for agent vehicles, ensuring that the    shadow rendering to enhance rendering realism. Figure 1
+  routes closely resemble real-world driving patterns.          demonstrates example images from Scene Renderer.
+• Trigger-based. By selecting specific points along ego ve-     Gaussian-Splatting-Based Model Library. Model library
+  hicle’s trajectory as trigger points, we identify potential      consists of two components: background model and fore-
+  spawn points with map topology where agents could in-     ground model, both are built based on Gaussian Splatting.
+  teract with ego vehicle. Once ego vehicle reaches a trig-     For background, we train models by Street Gaussians [39]
+  ger point, the corresponding agent vehicles are activated     with only static elements are retained to provide a stable
+  to execute their trajectories. This approach can facilitate     background free from motion artifacts and allow for clean
+  customized safety-critical test scenarios.                       integration of dynamic foreground models. For foreground,
+                                                      due to the limited available angles of vehicles in the orig-Appendix A explain these approaches in detail.
+                                                                     inal scenario, we construct our virtual vehicle assets with
+Bi-interactive Agent Control.  For status and behavior
+                                                   BlenderNeRF [33] and 3DRealCar [13] to build two fore-
+control, we adopt an approach inspired by CARLA [12], in-
+                                                       ground model libraries through training with 3DGS to meet
+corporating control factors such as speed limits and safe fol-
+                                                                the demands of various scenes. The explicit nature of Gaus-
+lowing distances derived from the original scenario. Agents
+                                                                sian Splatting allows direct editing of the scene using mod-
+determine driving behaviors btj based on their interaction                                                                      els from the library.  Detailed construction steps are pro-
+with other agents at each time, which establishes a bidirec-
+                                                          vided in Appendix B.
+tional interactive relation between ego and agent vehicles.
+                                              Ground Height Estimation.  To prevent artifacts from
+Fig. 3 shows some common interaction scenes. Beyond reg-
+                                                              sinking into or floating above the ground in environments
+ular driving scenarios, we also introduce dangerous behav-
+                                                          with large elevation variations, we propose learning a global
+ior modes for agent vehicles, which can trigger actions such
+                                                       ground model defined as ˆz = f(x, y).  Inspired by [11],
+as lane changes, aggressive overtakes, emergency stops, or
+                                             we extract ground LiDAR points from each frame using
+disregarding safe distances when interacting with ego vehi-
+                                       RANSAC [14] and fit a ground model for the entire scene,
+cle, providing potential for long-tail scenario evaluation.
+                                                       implemented as a three-layer MLP, to predict the z-axis off-
+Adaptive Kinematic Model.  We propose an Adaptive                                                                      set during object placement. The loss is designed as follows
+Kinematic Model (AKM) to refine vehicle control signals,                                                                   to penalize less those LIDAR points above the ground:
+addressing the discrepancy between simulated and real ego
+                                             (dynamics during simulation, which can significantly impact                                          (ˆz −z)2         ˆz > z                                                                                      Lheight (ˆz, z) =                                (2)
+planning [27].  Given front length lf and rear length lr,                               Huber(ˆz, z)    ˆz ≤z

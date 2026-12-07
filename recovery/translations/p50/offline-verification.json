@@ -1,0 +1,46 @@
+{
+  "paper_id": "p50",
+  "title": "UniMLVG",
+  "translation_pages": 12,
+  "original_body_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "page_map": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8
+  ],
+  "sha256": "ab0561bc9247b112a14f467c521ee99f8eec0565a1fe80682a32a2a6cddee612",
+  "assets": {
+    "figures": 7,
+    "tables": 5,
+    "equations": 3,
+    "algorithms": 0
+  },
+  "offline_visual_checked": true,
+  "assets_visual_checked": true,
+  "original_pages_visual_checked": true,
+  "font_embedded": "UMing TrueType subfont 0",
+  "font_cmap_checked": true,
+  "pdfjs_checked": false,
+  "imported": false,
+  "verified": false,
+  "scope": "Original pages 1-8 complete main body; references pages 9-11 and supplementary pages 12-25 excluded",
+  "note": "Equation 3 is originally unnumbered ray encoding. Reader assigns local identifier only."
+}

@@ -1,0 +1,238 @@
+{
+  "source": "data/local-documents/p107/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        316,
+        244,
+        557,
+        365
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        118,
+        70,
+        493,
+        376
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 6,
+      "rect": [
+        117,
+        72,
+        494,
+        337
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 6,
+      "rect": [
+        60,
+        529,
+        295,
+        619
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 7,
+      "rect": [
+        129,
+        69,
+        482,
+        173
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 7,
+      "rect": [
+        128,
+        188,
+        482,
+        426
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        59,
+        388,
+        558,
+        514
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        316,
+        551,
+        560,
+        623
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 8,
+      "rect": [
+        58,
+        91,
+        298,
+        613
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 8,
+      "rect": [
+        317,
+        90,
+        561,
+        157
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        317,
+        191,
+        562,
+        261
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        316,
+        291,
+        557,
+        351
+      ],
+      "whiten_adjacent_prose_rects": []
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        57,
+        640,
+        308,
+        668
+      ],
+      "segments": [
+        [
+          214,
+          641,
+          296,
+          655
+        ],
+        [
+          57,
+          655,
+          308,
+          667
+        ]
+      ],
+      "clear_top_pixels": 10
+    },
+    {
+      "id": "equation2",
+      "page": 5,
+      "rect": [
+        57,
+        252,
+        299,
+        285
+      ],
+      "segments": [
+        [
+          134,
+          254,
+          299,
+          273
+        ],
+        [
+          57,
+          270,
+          91,
+          286
+        ]
+      ],
+      "clear_top_pixels": 7
+    },
+    {
+      "id": "equation3",
+      "page": 5,
+      "rect": [
+        57,
+        298,
+        299,
+        328
+      ],
+      "segments": [
+        [
+          250,
+          299,
+          299,
+          314
+        ],
+        [
+          57,
+          313,
+          189,
+          327
+        ]
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 5,
+      "rect": [
+        57,
+        384,
+        145,
+        401
+      ],
+      "whiten_adjacent_prose_rects": []
+    },
+    {
+      "id": "equation5",
+      "page": 5,
+      "rect": [
+        57,
+        423,
+        188,
+        437
+      ],
+      "whiten_adjacent_prose_rects": []
+    }
+  ],
+  "algorithms": [],
+  "notes": [
+    "Main1–8,9ack; refs9–12excluded.",
+    "Originalequationsunnumbered; local1STL p4,2ADE,3collisioncriterion,4weightedcollision,5totalloss p5; inline originals include small adjacenttext where equation wraps.",
+    "Weightedrobustnesspositiveamplification doesnotunconditionallyincreasecaution; minaggregationnotexplicitfullyspecified.",
+    "Nonreactivesimulation850scenes3sec notinteractiveclosedloop.",
+    "Score.94vsExpert.95; highest amongtestedplanners excludesexpertupperbound.",
+    "Tiny3seccollision.22worseotherplanners e.gSparseAD.15; Basezero onlydatasetprotocol.",
+    "AblationrobustnessaloneNC.90worsebaseline.93 despiteoverallscoreimprovement."
+  ]
+}

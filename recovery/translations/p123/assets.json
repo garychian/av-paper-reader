@@ -1,0 +1,151 @@
+{
+  "source": "data/local-documents/p123/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 4,
+      "rect": [
+        131,
+        80,
+        485,
+        200
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 9,
+      "rect": [
+        110,
+        93,
+        502,
+        244
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 9,
+      "rect": [
+        109,
+        287,
+        502,
+        360
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 10,
+      "rect": [
+        109,
+        97,
+        502,
+        282
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 7,
+      "rect": [
+        106,
+        101,
+        504,
+        189
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 10,
+      "rect": [
+        309,
+        440,
+        503,
+        500
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 5,
+      "rect": [
+        264,
+        530,
+        504,
+        562
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 2,
+      "rect": [
+        255,
+        604,
+        357,
+        634
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        246,
+        177,
+        370,
+        200
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 3,
+      "rect": [
+        246,
+        433,
+        370,
+        459
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 6,
+      "rect": [
+        266,
+        491,
+        350,
+        507
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 6,
+      "rect": [
+        204,
+        528,
+        409,
+        561
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 6,
+      "rect": [
+        198,
+        594,
+        415,
+        627
+      ]
+    }
+  ],
+  "algorithms": [],
+  "notes": [
+    "Main1–10plus11ack,reproducibility,LLMdisclosure; refs11–13andappendices13–20excluded.",
+    "Onlyoriginalnumberedequation1;local2DTWcost,3synchronizer,4attackedsync,5idealsimilarity,6benignreward,7maliciousreward.",
+    "DTW rewardmaxwithoutpathlengthnormalizationdoesnotprove diagonaloptimal; paperassumptionnotgeneraltheorem.",
+    "Allmodalitiesidenticallydelayednotreliablydetectable: ConstantAUROC.1274/.0983,Reversal.5218/.5095.",
+    "Abstract.9195 excludescoordinatedconstant/reversal; mustqualify mostattacks.",
+    "AUROC notprecisionoraccuracy; noendtoendcontrolrecoveryguarantee.",
+    "Author daggersaffiliationsnotroles."
+  ]
+}

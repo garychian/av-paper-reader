@@ -1,0 +1,55 @@
+H. Adaptive Kinematic Model Estimation              Method       All Test Scenes          Turn Scenes
+                                                            RC↑  VC↓  LCR↓  RC↑  VC↓  LCR↓
+Given real world IMU data from two consecutive frames                                                   VAD      29.88   8.35    8.62    19.44   7.92    11.67
+(xt, yt, φt, vt, xt+1, yt+1, φt+1, vt+1) in waymo with ∆t =         VADft     39.02   6.93    5.67    31.15   5.71    4.53
+0.1s, we can obtain based on the second line of Eq. (1) that:                                                                  Table 7.  Closed-Loop Evaluation of different models across
+                                                                   Srecon. Performance metrics include: RC (Route Completion),
+                                 lf                     VC (Vehicle Collision Rate, and LCR (Layout Collision Rate).
+           βt = arcsin  vt∆t(φt+1 −φt)
+
+where βt is the slip angle, vt is the vehicle velocity, φt is the
+yaw angle and xt, yt represent the vehicle position. Then
+we aim to obtain the best value of u1 and u2 by solving the
+following optimization problem:
+
+
+         N  Tn
+     min X X (xt+1 −ˆxt+1)2 + (yt+1 −ˆyt+1)2
+      u1,u2
+           n=1 t=1
+ subject to:
+         vu = (1 −u1)vt + u1vt+1,
+         ˆxt+1 = xt + vu cos(φt + u2 · βt)∆t,
+          ˆyt+1 = yt + vu sin(φt + u2 · βt)∆t.
+
+Where N represent the number of scenes and Tn represent
+the number of frame pairs in the n th scene.
+
+
+I. End-to-End Model Training Details
+
+The training of the E2E model follows the official reposi-
+tories of VAD and GenAD. To align with the Waymo Open
+Dataset settings, we use five cameras and set the output di-
+mension of the detection classification head to four, corre-
+sponding to the four categories in the dataset. Training is
+stopped at epoch 30, as the validation loss begins to increase
+beyond this point. For fine-tuning on real data, we use the
+same configuration as the initial training while adjusting the
+initial learning rate to lr = 5e−5
+
+
+J. Additional Closed-Loop Results
+
+ Tab. 7 presents the performance of original and fine-tuned
+models on scenes from Srecon.  Surprisingly, the origi-
+nal model performs poorly in closed-loop evaluation, de-
+spite being trained on real-world logs from the same scenes.
+We attribute this to a distributional bias in the training set,
+where approximately one-third of samples involve only ac-
+celeration or deceleration without phase changes. As a re-
+sult, imitation-learning-based E2E models tend to adopt a
+flawed pattern—either continuously accelerating until a col-
+lision with other agents or decelerating to a stop. Our results
+show that synthetic data helps mitigate this bias, leading
+model to learn more reasonable driving patterns.

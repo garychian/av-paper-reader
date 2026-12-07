@@ -1,0 +1,272 @@
+{
+  "source": "data/local-documents/p7/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 3,
+      "rect": [
+        52,
+        73,
+        552,
+        304
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 7,
+      "rect": [
+        79,
+        230,
+        540,
+        348
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 8,
+      "rect": [
+        88,
+        66,
+        527,
+        239
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        137,
+        70,
+        475,
+        161
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        78,
+        71,
+        537,
+        188
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 8,
+      "rect": [
+        57,
+        307,
+        309,
+        355
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 2,
+      "rect": [
+        108,
+        664,
+        298,
+        697
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 2,
+      "rect": [
+        388,
+        226,
+        558,
+        256
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        111,
+        450,
+        298,
+        480
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 3,
+      "rect": [
+        365,
+        429,
+        558,
+        460
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        64,
+        551,
+        298,
+        568
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        82,
+        568,
+        299,
+        587
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 4,
+      "rect": [
+        363,
+        359,
+        558,
+        377
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 4,
+      "rect": [
+        363,
+        377,
+        558,
+        393
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 4,
+      "rect": [
+        363,
+        393,
+        558,
+        409
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 4,
+      "rect": [
+        363,
+        409,
+        558,
+        425
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 4,
+      "rect": [
+        337,
+        463,
+        558,
+        484
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 4,
+      "rect": [
+        377,
+        665,
+        558,
+        686
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 5,
+      "rect": [
+        61,
+        341,
+        298,
+        380
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 5,
+      "rect": [
+        75,
+        491,
+        298,
+        529
+      ]
+    },
+    {
+      "id": "equation15",
+      "page": 5,
+      "rect": [
+        404,
+        250,
+        559,
+        284
+      ]
+    },
+    {
+      "id": "equation16",
+      "page": 5,
+      "rect": [
+        368,
+        329,
+        558,
+        383
+      ]
+    },
+    {
+      "id": "equation17",
+      "page": 5,
+      "rect": [
+        368,
+        382,
+        558,
+        435
+      ]
+    },
+    {
+      "id": "equation18",
+      "page": 5,
+      "rect": [
+        320,
+        543,
+        559,
+        578
+      ]
+    },
+    {
+      "id": "equation19",
+      "page": 6,
+      "rect": [
+        68,
+        150,
+        298,
+        171
+      ]
+    }
+  ],
+  "algorithms": [],
+  "notes": [
+    "Main1–8; refs9and supplement10–21remainoriginal.",
+    "19originalnumberedequations.",
+    "Table3IA/DArows: IAonly.7408/1.6176, DAonly.7483/1.6053, both.7478/1.5798; overallRMMclaim notstrictmonotone.",
+    "2%improvementoverBehaviorGPT isrelative .7620/.7438−1=2.45%; absolute1.82percentagepoints.",
+    "Attentionremainsquadraticforfullpairs; avoidsadditionalexplicitRPEoverhead notallquadraticcomplexity.",
+    "OriginalFigure4refp7actuallyFigure3p8; annotate.",
+    "Formalexactequivariancevsnumericalepsilonandfiniteprecision caveat.",
+    "DianChenKionFallahdaggermeansworkatWaabi notcorrespondingauthors."
+  ]
+}

@@ -1,0 +1,59 @@
+References                                                 [10] T. Yin, X. Zhou, and P. Krahenbuhl, “Center-based 3d
+                                                                     object detection and tracking,” in Proceedings of the
+ [1]  J. Ayoub, F. Zhou, S. Bao, and X. J. Yang, “From                                                    IEEE/CVF conference on computer vision and pattern
+    manual driving to automated driving: A review of 10                                                                      recognition, pp. 11784–11793, 2021. 2
+     years of autoui,” in Proceedings of the 11th interna-
+      tional conference on automotive user interfaces and     [11] Z. Guo, X. Gao,  J. Zhou, X. Cai, and B. Shi,
+      interactive vehicular applications, pp. 70–90, 2019. 2         “Scenedm: Scene-level multi-agent trajectory genera-
+                                                                        tion with consistent diffusion models,” arXiv preprint [2] L. Chen, Y. Li, C. Huang, Y. Xing, D. Tian, L. Li,
+                                                               arXiv:2311.15736, 2023. 2     Z. Hu, S. Teng, C. Lv, J. Wang, et al., “Milestones
+      in autonomous driving and intelligent vehicles—part                                                              [12] X. Li, T. Ma, Y. Hou, B. Shi, Y. Yang, Y. Liu, X. Wu,
+        i: Control, computing system design, communication,                                                          Q. Chen, Y. Li, Y. Qiao, et al., “Logonet: Towards ac-
+    hd map, testing, and human behaviors,” IEEE Trans-                                                                     curate 3d object detection with local-to-global cross-
+     actions on Systems, Man, and Cybernetics: Systems,                                                        modal fusion,” in Proceedings of the IEEE/CVF Con-
+      vol. 53, no. 9, pp. 5831–5847, 2023. 2                                                                    ference on Computer Vision and Pattern Recognition,
+ [3] Y. Xing, C. Lv, D. Cao, and  P. Hang, “Toward           pp. 17524–17534, 2023. 2
+     human-vehicle collaboration:  Review and perspec-
+                                                              [13] X. Li, B. Shi, Y. Hou, X. Wu, T. Ma, Y. Li, and      tives on human-centered collaborative automated driv-
+                                                                 L. He, “Homogeneous multi-modal feature fusion and      ing,” Transportation research part C: emerging tech-
+                                                                        interaction for 3d object detection,” in European Con-     nologies, vol. 128, p. 103199, 2021. 2
+                                                                    ference on Computer Vision, pp. 691–707, Springer,
+ [4] T. Ma, X. Yang, H. Zhou, X. Li, B. Shi,  J. Liu,          2022. 2
+     Y. Yang, Z. Liu, L. He, Y. Qiao, et al., “Detzero:
+     Rethinking offboard 3d object detection with long-     [14] Y. Hu, J. Yang, L. Chen, K. Li, C. Sima, X. Zhu,
+     term sequential point clouds,” in Proceedings of the           S. Chai, S. Du, T. Lin, W. Wang, et al., “Planning-
+    IEEE/CVF International Conference on Computer Vi-           oriented autonomous driving,” in Proceedings of the
+      sion, pp. 6736–6747, 2023. 2                          IEEE/CVF Conference on Computer Vision and Pat-
+                                                                      tern Recognition, pp. 17853–17862, 2023. 2, 5, 7, 10,
+ [5] X. Yang, H. Zou, X. Kong, T. Huang, Y. Liu, W. Li,                                                        14
+      F. Wen, and H. Zhang, “Semantic segmentation-
+      assisted scene completion for lidar point clouds,” in     [15] T. Ye, W. Jing, C. Hu, S. Huang, L. Gao,  F. Li,
+    2021 IEEE/RSJ International Conference on Intel-              J. Wang, K. Guo, W. Xiao, W. Mao, et  al., “Fu-
+      ligent Robots and Systems (IROS), pp. 3555–3562,           sionad: Multi-modality fusion for prediction and plan-
+    IEEE, 2021. 2                                             ning tasks of autonomous driving,” arXiv preprint
+                                                               arXiv:2308.01006, 2023. 2, 14
+ [6]  J. Mei, Y. Yang, M. Wang, J. Zhu, X. Zhao, J. Ra,
+     L. Li, and Y. Liu, “Camera-based 3d semantic scene                                                              [16] B. Jiang, S. Chen, Q. Xu, B. Liao, J. Chen, H. Zhou,
+     completion with sparse guidance network,”  arXiv                                                          Q. Zhang, W. Liu, C. Huang, and X. Wang, “Vad: Vec-
+     preprint arXiv:2312.05752, 2023. 2                                                                       torized scene representation for efficient autonomous
+ [7]  J. Mei, Y. Yang, M. Wang, Z. Li, X. Hou, J. Ra, L. Li,           driving,” in Proceedings of the IEEE/CVF Interna-
+    and Y. Liu, “Centerlps: Segment instances by cen-           tional Conference on Computer Vision, pp. 8340–
+      ters for lidar panoptic segmentation,” in Proceedings          8350, 2023. 2, 5, 14
+      of the 31st ACM International Conference on Multi-
+                                                              [17] X. Li, Y. Bai,  P. Cai, L. Wen, D. Fu, B. Zhang,
+     media, pp. 1884–1894, 2023. 2
+                                                          X. Yang,  X.  Cai,  T. Ma,  J. Guo,  et  al.,  “To-
+ [8]  J. Mei, Y. Yang, M. Wang, T. Huang, X. Yang, and         wards knowledge-driven autonomous driving,” arXiv
+     Y. Liu, “Ssc-rs: Elevate lidar semantic scene comple-           preprint arXiv:2312.04316, 2023. 2, 14
+      tion with representation separation and bev fusion,” in
+    2023 IEEE/RSJ International Conference on Intelli-     [18] L. Wen, D. Fu, X. Li, X. Cai, T. Ma, P. Cai, M. Dou,
+     gent Robots and Systems (IROS), pp. 1–8, IEEE, 2023.          B. Shi, L. He, and Y. Qiao, “Dilu: A knowledge-driven
+    2                                                        approach to autonomous driving with large language
+                                                                models,” arXiv preprint arXiv:2309.16292, 2023. 2
+ [9]  J. Mei, Y. Yang, M. Wang, Z. Li, J. Ra, and Y. Liu,
+     “Lidar video object segmentation with dynamic ker-     [19] D. Fu, X. Li, L. Wen, M. Dou, P. Cai, B. Shi, and
+     nel refinement,” Pattern Recognition Letters, vol. 178,          Y. Qiao, “Drive like a human: Rethinking autonomous
+     pp. 21–27, 2024. 2                                             driving with large language models,” in Proceedings
+
+
+                                                 15

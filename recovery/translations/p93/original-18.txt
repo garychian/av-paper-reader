@@ -1,0 +1,23 @@
+     Lidar        Camera        Prediction    GT
+
+ A.
+                                                                                         t+
+
+
+
+ B.
+
+
+
+
+ C.
+
+                                                                                                   t0
+
+
+
+
+
+Figure 14. BEV segmentation forecasting results showing A) a typical scenario, B) a scenario with uncommon road users (in this case
+an excavator), and C) a more complex scenario. An unfrozen GASP representation with 100 samples available in the post-training task is
+used.

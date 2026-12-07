@@ -58,3 +58,22 @@ next-env.d.ts
 # Python cache
 __pycache__/
 *.pyc
+
+# Never publish private document databases, annotations, or recovery scratch data
+*.sqlite
+*.sqlite-*
+*.db-wal
+*.db-shm
+**/database-snapshots/
+**/annotations/
+**/annotations.json
+*.annot
+*.xfdf
+*.fdf
+*.key
+*.p12
+*.pfx
+/recovery-restored/
+
+# Full Git-safe ZIP is reconstructed from LFS parts; keep local complete copy
+/recovery/paper-reader-recovery.zip

@@ -1,0 +1,73 @@
+or indirectly influence driving decisions and safety. Exam-
+ples are shown in Fig. 25.
+1. In the given autonomous driving image sequence, at the moment 
+of the final image, how about the driving efficiency of the ego 
+vehicle? [Choice List]. 
+2. In the given autonomous driving image sequence, the ego vehicle 
+is moving straight, at the moment of the last image, how the driving 
+efficiency of the ego vehicle will be? [Choice List]
+3. In the given autonomous driving image sequence, the ego vehicle 
+is moving straight, at the moment of the last image, the future driving 
+efficiency of the ego vehicle will increase. Select the most 
+appropriate reason from the following options: [Choice List]
+Figure 26. Examples of Drive Efficiency.
+Drive Efficiency aims to evaluate the operational effective-
+ness of ego vehicles in relation to traffic congestion levels.
+The evaluation framework considers three aspects: the cur-
+rent driving efficiency under prevailing congestion condi-
+tions, projected efficiency changes as congestion evolves,
+and the factors influencing these changes. By emphasizing
+congestion as a key metric, this task provides insights into
+optimizing driving strategies in dense traffic environments.
+Examples are shown in Fig. 26.
+Risk Prediction evaluates the presence of significant poten-
+tial risks in the environment as the vehicle proceeds straight
+or attempts to change lanes to the left or right. This task
+is divided into two steps: first, determining whether a risk
+exists; and second, given the source of the risk, analyzing
+the underlying cause of the risk. Examples are shown in
+Fig. 27.
+Spatio-Temporal Relation leverages information from
+preceding frames to infer the current driving conditions,
+such as unseen or occluded traffic lights and signs, or the
+attributes of lanes. The questions in this task are designed
+to require associative reasoning or recollection of previ-
+ously observed information, instead of being solvable di-
+rectly through simple visual cues. Examples are shown in
+Fig. 28.
+Longitudinal refers to the management of a vehicle’s speed
+and acceleration/deceleration along its direction of travel.
+The longitudinal operation includes maintain speed, accel-
+erate, stop, decelerate, and decelerate to stop. Examples are
+1. Based on the given sequence of images, assess whether there are 
+any significant potential risks present in the environment if the 
+vehicle proceeds straight or changes lanes to the left or right. 
+2. In the given image sequence, the pedestrian poses significant risks 
+to the vehicle’s straight driving and lane changes to the left or right. 
+Please choose the most appropriate description to describe this 
+risk:[Choice List]
+3. In the given image sequence, the cyclist poses significant risks to 
+the vehicle’s straight driving and lane changes to the left or right. 
+Please choose the appropriate description for the risk:[Choice List]
+Figure 27. Examples of Risk Prediction.
+?
+1. In the given autonomous driving image sequence, at the moment 
+of the final image, what is the type of the lane ego vehicle in?
+2. In the given autonomous driving image sequence, at the moment 
+of the final image, is the right lane available for going straight?
+1. In the given autonomous driving image sequence, at the moment 
+of the final image, which type is the ego lane?
+2. In the given autonomous driving image sequence, at the moment 
+of the final image, what is the status of the traffic light at this time?
+Figure 28. Examples of Spatio-Temporal Relation.
+shown in Fig. 29.
+Lateral refers to the management of a vehicle’s position
+and direction within its lane or on the road. The lateral op-
+eration includes in-lane left avoidance, in-lane right avoid-
+ance, maintain straight or change lane to the left, maintain
+straight or change lane to the right, borrow lane for right
+avoidance, borrow lane for left avoidance, change lane to
+the right, change lane to the left, change lane to the left or
+right, and maintain straight. Examples are shown in Fig. 30.
+Trajectory prediction is formulated as a vision-language
+8

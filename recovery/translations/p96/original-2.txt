@@ -1,0 +1,50 @@
+                                                                                                 100
+
+
+                                                                                                 80
+
+
+                                                                                                 60
+           y                                                                                      40 (ms)                                       y                            y
+                                                                                                 20 offset
+                        x                                                x                        x                                                                                                                                                                     Time
+                                                                                                 0
+           z                            z                              z
+                                                                                  −20
+                        x                       x                        x
+                                                                                  −40
+                  (a) Argoverse 2.                           (b) MAN TruckScenes.                      (c) Our proprietary dataset.
+
+Figure 1. Examples of 3D annotation errors in various datasets. The original LiDAR points are colored by capture time offset relative to
+the reference time at which the boxes were annotated (see color bar at the right of the figure). The translucent, blue points show where
+these LiDAR detections would have been at the annotation reference time. Our proposed annotations (dashed-line boxes) are aligned with
+points with zero time offset, while the original annotations (solid-line boxes) are aligned with point clouds with large time offsets. The
+position offset between them is an indication of the annotation error that we aim to correct.
+
+
+lar situation in the MAN TruckScenes dataset. The posi-      to better performance in downstream tasks, as the detectors
+tion of the box corresponds to the location where the ob-     would only need to find a box around existing sensor data,
+ject was at about −35 ms offset, hence significantly more to      instead of implicitly estimating motion and compensatingthe left than where the object really was at the annotation      the sensor data to a predefined timestamp.
+timestamp. Finally, Fig. 1c shows an equivalent setting in
+our proprietary dataset. The box is aligned with LiDAR de-        In the case we focus on, the position of the box shall
+tections offset     ms, hence significantly more to the left     be extrapolated to the sample annotation timestamp using          −20than where the               object was at the annotation timestamp. In      the object’s dynamics. Since the object dynamics are not
+all these cases, the boxes should have been placed at the    known apriori, such mechanism requires estimating several
+location where hypothetical LiDAR detections offset with      states of the object dynamics, including speed, yaw rate, and
+0 ms w.r.t. the annotation timestamp (the translucent blue      acceleration; by using several frames from the sequence. As
+points in Fig. 1) would have hit the moving objects, i.e.     exemplified above, this estimation may imply a large box
+where the dashed-line boxes are drawn.                        displacement, and in general it may come across as if the
+                                                                   original detections were not fitting the extrapolated box.  From inspecting these and more annotations in the
+datasets, we hypothesize that the original annotations were                                                    The novelty of our work is three-fold.  First, we intro-
+made by arbitrarily choosing one reference set of sensor de-                                                       duce a principled, motion-model-based annotation correc-
+tections to fit the boxes to, without taking into consideration                                                                   tion framework that accounts for actors’ motion, enabling
+neither the time at which those points were captured nor the                                                               physically plausible 3D box placement, a capability absent
+dynamics of the objects.                                                                   in current datasets and prior methods. Second, we define,
+  An accurate annotation would either place the boxes      for the first time, quantitative metrics tailored to assess the
+where the objects were at the annotation timestamp or      quality of dynamic object annotations, allowing for system-
+should have indicated the exact timestamp when each ob-      atic diagnosis of annotation errors and benchmarking of
+ject’s position was annotated. We focus on the former, as      correction techniques. Finally, we demonstrate the signif-
+annotating multiple boxes at a common, pre-defined sample      icant sensitivity of commonly accepted benchmarks to the
+timestamp has been the standard in the autonomous driving     annotation errors studied. These contributions not only aim
+field. However, the latter, i.e. annotating each individual      to improve annotation fidelity, but also lay the foundation
+box at the exact location and timestamp that matches the      for future studies on the impact of annotation errors on au-
+sensor data, has the potential to be more accurate and lead     tonomous driving pipelines.

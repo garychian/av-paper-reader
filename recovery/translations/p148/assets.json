@@ -1,0 +1,110 @@
+{
+  "source": "data/local-documents/p148/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 3,
+      "rect": [
+        76,
+        53,
+        536,
+        196
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 4,
+      "rect": [
+        54,
+        212,
+        558,
+        312
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        54,
+        64,
+        558,
+        261
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 2,
+      "rect": [
+        315,
+        113,
+        557,
+        234
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 4,
+      "rect": [
+        65,
+        91,
+        547,
+        189
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 6,
+      "rect": [
+        54,
+        102,
+        558,
+        266
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        144,
+        672,
+        300,
+        692
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        363,
+        260,
+        559,
+        284
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        314,
+        515,
+        559,
+        542
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1-6 plus left column of page7 (including Conclusion through y734). Right column page7 begins References at y54; page8 references excluded.",
+    "Table1/2/3 correspond to source Roman TABLE I/II/III. Main captions excluded from crops; embedded figure subcaptions retained.",
+    "Table1 reactive ticks have semantic color coding: orange=rule-based, green=learning-based. Chinese caption must explain colors.",
+    "Table2 TTC JSD scale is x10^-2; lower is better for JSD/FID and behavior violation rates, higher for Shannon entropy.",
+    "Original equation1 left variable is x superscript t although text noise assigned k; preserve screenshot rather than silently renaming.",
+    "Original selection term uses 1-abs(cos(delta heading)): 0 for both aligned and opposing headings, maximal at right angles. Do not describe this as monotonic heading difference.",
+    "Authors discuss lowest collision rates for IDM collectively, but table2 ego-other collision2.33% is not lowest; later text acknowledges higher ego-other collisions. Preserve source discussion with clarification if needed."
+  ]
+}

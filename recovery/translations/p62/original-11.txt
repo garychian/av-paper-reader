@@ -1,0 +1,59 @@
+             CoLMDriver: LLM-based Negotiation Benefits
+                     Cooperative Autonomous Driving
+
+                           Supplementary Material
+
+8. Model Details                                    from data in CARLA towns 1, 2, 3, 4, and 6, while data
+                                                     from towns 7, 8, and 10 are used for validation, and town 5
+8.1. VLM-based Intention Planner                                                                              is reserved for testing. The original training dataset consists
+Dataset and Training.  As described in Sec. 4.2.2, we     of approximately 25k records. We extend the dataset into
+adopted a three-stage training approach for the VLM plan-     four categories—STOP, SLOWER, KEEP, and FASTER.
+ner.  In the first stage, Driving Knowledge Enhancement     This is done by first polynomial fitting the original trajec-
+Training, we utilized a sampled DriveLM-CARLA dataset      tory and then sample waypoints according to the intention
+containing 64k image-QA pairs focused on driving-related     and environmental information. Then the actual training
+knowledge for perception, prediction, and planning. This      dataset grows to approximately 93k records. This number
+stage was completed in a single epoch. In the second stage,       is slightly less than four times the original dataset size, as
+Intention Tuning, the VLM was fine-tuned on 50k samples      in certain cases, the original trajectory is too short for poly-
+of our collected intention dataset. For each frame, the in-     nomial fitting. The perception module processes the last
+put query was structured by incorporating the transformed      five frames of data, and outputs BEV features and BEV oc-
+GT perception information, GT navigation instructions and     cupancy. The BEV occupancy contains six channels with a
+speed into the VLM prompt. The response combined nav-      resolution of 192×96, while the BEV feature comprises 128
+igation and speed intentions.  Finally, in the third stage,     channels at the same resolution. Intentions are represented
+Consensus Tuning, we enriched the second-stage dataset     as indexing tensors corresponding to the category of the
+by adding negotiation information.  The VLM was fine-     given extended record. Training the generator on 8 NVIDIA
+tuned for five epochs in the second stage and one epoch     3090 GPUs takes approximately 9 hours per epoch, with
+in the third stage. Key training parameters included LoRA     convergence typically achieved after 10 epochs.
+tuning, DeepSpeed ZeRO-3 optimization, a batch size of
+1, and learning rates of 1 × 10−4 for stages one and two,     9. InterDrive Benchmark Details
+and 1 × 10−5 for stage three. For reference, we trained the
+                                                              In the current iteration of the InterDrive Benchmark, we
+InternVL2-4B model on 8 NVIDIA 3090 GPUs, with each
+                                                        have meticulously selected 46 routes from the Town05,
+epoch taking approximately 5 hours.
+                                                    Town06, and Town07 scenarios within the CARLA simu-
+                                                                             lator.
+8.2. Intention-guided Waypoint Planner
+                                                   Route distribution. In the InterDrive Benchmark, which
+Model Structure. The Occupancy Encoder and the Fea-      consists of 46 routes, 10 scenario types and 3 categories.
+ture Encoder each comprise two convolutional layers with   We integrate the characteristics of the scenarios with the
+32 output channels. The MotionNet Encoder includes two      specific conditions of each Carla Town to ensure that each
+Spatial-Temporal Convolution blocks followed by a stan-     route is both challenging to complete and practically valu-
+dard convolutional block.  Each Spatial-Temporal block      able. Town05, characterized by an urban environment, is
+consists of two 2D convolutional layers and one 3D con-      the most representative of the model’s target application en-
+volutional layer. The MotionNet Encoder generates an out-     vironment, hence its higher number of routes. Town06 is
+put with 256 channels.  Both the speed intention and di-      distinguished by its multi-lane highways, whereas Town07
+rection intention are embedded into 256-dimensional vec-     primarily features rural scenarios with narrow roads. We
+tors, matching the output channels of the MotionNet En-     have designed a variety of scenarios by varying the num-
+coder. Similarly, the target point is transformed into a 256-     ber of vehicles and the surrounding environments, which
+dimensional vector using a three-layer MLP. Then the MLP     include different towns and diverse intersections, as shown
+Fuser combines the concatenated vector into 256 dimen-      in Tab. 4. Their inclusion in the benchmark is crucial for
+sions. The Transformer Decoder, which includes three lay-     enhancing its diversity and significantly raises the complex-
+ers, applies cross-attention and self-attention mechanisms      ity of driving tasks, particularly in terms of vehicle-vehicle
+to BEV Tokens and Command Tokens. Finally, a two-layer      interactions.
+MLP decoder predicts 10 waypoints, which are used as con-     Scenario Settings. In order to enhance the fidelity of the
+trol signals.                                                  simulation environment to real-world scenarios, we have in-
+Dataset. The dataset used for training and testing the gener-     troduced a certain number of additional traffic participants.
+ator is derived from CARLA. The training set is constructed      Specifically, we set the number of vehicles, pedestrians, and
+
+
+                                                 1

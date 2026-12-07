@@ -1,0 +1,56 @@
+                                                                       45                                                       65
+               Rotation angle (4D-occupancy ↑)
+      ±0°   ±5°  ±10°  ±20°  ±45°  ±90°                 40                                                       60
+        78.1   80.1   81.7    81.6    78.1    77.2                                                                                                                                                                                                                                                                                                                    Precision 35                                                       55                                                                                                                                                                                                                                                                                                                                  R@P70
+Table 3.  Rotation augmentation for GASP. Recall at precision        30                                                       50
+                                                                                                                     Semantic Forecasting70% for different angles.                                                                                                                                                            Average
+                                                                                                4D Occupancy
+
+                                                                           1k                10k              100k           1M     w/o missing rays       w missing rays                25                                                       45
+                                                                        Number of pre-training samples
+
+                                                                  Figure 9. Scaling properties. We vary the number of pre-training
+                                                               samples and evaluate performance (red ↑) and generalization (blue
+                                                                               ↑), demonstrating GASP’s remarkably predictable, logarithmic,
+ t=0.0                                                                scaling behavior.
+
+                                                                vision foundation model, and 3) ego-path traversal proba-
+                                                                          bility at any continuous point q = (x, y, z, t) in spacetime.
+                                                              In doing so, GASP learns a rich and generalizable represen-
+                                                                    tation of the environment that can be used directly or fine-
+ t=3.0
+                                                          tuned for a variety of downstream tasks. We demonstrate
+                                                                     that our pre-training strategy greatly improves the general-Figure 8. Effect of pre-training with/without missing rays. With-
+out missing rays we observe artifacts in regions where the model      ization on tasks such as semantic forecasting, online map-
+is never supervised. Using missing rays as unoccupied supervi-      ping, and ego-motion forecasting when compared to strate-
+sion, these artifacts are greatly reduced. Geometries are colored      gies that only utilize geometric and temporal supervision.
+by height; blue down and red up.                           Our results suggest that GASP is a promising approach for
+                                                               learning sensor agnostic and generalizable representations
+4.7. Scaling pre-training                                      for autonomous driving in a scalable manner. We release
+                                                                the code to support further research in this area.One of the most important qualities of self-supervision is
+that  it continues to show benefits when applied to huge     Limitations and future work
+amounts of data. To demonstrate this, we train GASP on
+                                                     While we only use GASP to pre-train a lidar-based model,varying number of pre-training samples and evaluate on
+                                                                the approach  is directly applicable to any BEV model,4D-occupancy and fine-tuned semantic forecasting (on 1k
+                                                    making setups with alternative sensors or complementarylabeled samples with frozen encoder). Here, we opt to use
+                                                          multi-modal configurations a promising direction for fu-the Zenseact Open Dataset (ZOD) [3] to study the scaling
+                                                                   ture work. Furthermore, leveraging other foundation mod-behaviour beyond the ∼100k training samples available in
+                                                                      els (e.g. CLIP [45], SAM [29], or SAL [40]) or tapping inArgoverse 2 Sensor [53]. The results in Fig. 9 show that
+                                                                   to other sources of self-supervision (e.g. flow-consistency)our method scales predictably with no sign of saturation,
+                                                          could further enrich the learned representations.  Finally,even when trained on the combined Frames, Sequences, and
+                                                          while GASP shows powerful scaling properties, under theDrives of ZOD. Furthermore, this experiment shows that
+                                                                current trend we would require roughly 300,000 years ofGASP is dataset-agnostic. The generally lower scores are
+                                                               driving to reach near-perfect 4D occupancy prediction –expected as ZOD has a greater focus on highway driving
+                                                                highlighting the need for further improvements in pre-with higher average velocities than the predominantly inner
+                                                                   training efficiency.city driving in AV2.
+                                              Acknowledgements
+5. Conclusion                                        We thank Georg Hess for fruitful discussions and valuable
+Autonomous driving (AD) generates vast amounts of spa-     feedback on the manuscript. We also thank Luca Calta-
+tiotemporal data, alluding to the possibility of harnessing     girone for help with visualizations and Boris Ivanovic in-
+scale to learn the underlying geometric and semantic struc-      sightful discussions and inspiring ideas.  This work was
+ture of the environment and its evolution over time.  To      partially supported by the Wallenberg AI, Autonomous
+this end, we introduce GASP, a self-supervised pre-training     Systems and Software Program (WASP) funded by the
+strategy that enables scalable representation learning for     Knut and Alice Wallenberg Foundation. Computational re-
+AD using geometric, semantic, and temporal supervision     sources were provided by NAISS at NSC Berzelius and
+signals.  Conditioned on past sensory input, GASP is su-    C3SE Alvis,  partially funded by the Swedish Research
+pervised to predict 1) future occupancy, 2) features from a     Council, grant agreement no. 2022-06725.

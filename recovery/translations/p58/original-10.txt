@@ -1,0 +1,61 @@
+[24] Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maxim-           ready for vision-centric driving streaming perception?  the
+      ilian Nickel, and Matthew Le. Flow matching for generative           asap benchmark. In CVPR, 2023. 2
+     modeling. In ICLR, 2023. 3                                     [38] Yibo Wang, Ruiyuan Gao, Kai Chen,  Kaiqiang Zhou,
+[25] Xingchao Liu, Chengyue Gong, et al. Flow straight and fast:           Yingjie Cai, Lanqing Hong, Zhenguo Li, Lihui Jiang, Dit-
+     Learning to generate and transfer data with rectified flow. In         Yan Yeung, Qiang Xu, et al. Detdiffusion: Synergizing gen-
+     ICLR, 2023. 3                                                            erative and perceptive models for enhanced data generation
+[26] Zhijian Liu, Haotian Tang, Alexander Amini, Xingyu Yang,          and perception. In CVPR, 2024. 1, 2
+     Huizi Mao, Daniela Rus, and Song Han. Bevfusion: Multi-      [39] Yuqi Wang, Jiawei He, Lue Fan, Hongxin Li, Yuntao Chen,
+      task multi-sensor fusion with unified bird’s-eye view repre-          and Zhaoxiang Zhang.  Driving into the future: Multiview
+      sentation. In ICRA, 2023. 5                                             visual forecasting and planning with world model for au-
+[27] Enhui Ma, Lijun Zhou, Tao Tang, Zhan Zhang, Dong          tonomous driving. In CVPR, 2024. 2, 3
+     Han, Junpeng Jiang, Kun Zhan, Peng Jia, Xianpeng Lang,      [40] Yuqing Wen, Yucheng Zhao, Yingfei Liu, Fan Jia, Yanhui
+     Haiyang Sun, et al. Unleashing generalization of end-to-end         Wang, Chong Luo, Chi Zhang, Tiancai Wang, Xiaoyan Sun,
+     autonomous driving with controllable long video generation.          and Xiangyu Zhang. Panacea: Panoramic and controllable
+     arXiv preprint arXiv:2406.01349, 2024. 1, 2, 3, 5                    video generation for autonomous driving. In CVPR, 2024. 2,
+[28] Chenlin Meng, Yutong He, Yang Song, Jiaming Song, Jia-             3, 4
+     jun Wu, Jun-Yan Zhu, and Stefano Ermon. SDEdit: Guided      [41] Kairui Yang, Enhui Ma, Jibin Peng, Qing Guo, Di Lin, and
+     image synthesis and editing with stochastic differential equa-          Kaicheng Yu.  Bevcontrol:  Accurately controlling street-
+      tions. In ICLR, 2022. 4                                         view elements with multi-perspective consistency via bev
+[29] William Peebles and Saining Xie. Scalable diffusion models           sketch layout.  arXiv preprint arXiv:2308.01661, 2023.  5,
+     with transformers. In ICCV, 2023. 1, 2, 4                        6
+[30] Xuanchi Ren, Yifan Lu, Tianshi Cao, Ruiyuan Gao, Shengyu      [42] Xuemeng Yang, Licheng Wen, Yukai Ma, Jianbiao Mei, Xin
+     Huang, Amirmojtaba Sabour, Tianchang Shen, Tobias Pfaff,            Li, Tiantian Wei, Wenjie Lei, Daocheng Fu, Pinlong Cai,
+     Jay Zhangjie Wu, Runjian Chen, Seung Wook Kim, Jun Gao,         Min Dou, et al. Drivearena: A closed-loop generative sim-
+     Laura Leal-Taixe, Mike Chen, Sanja Fidler, and Huan Ling.            ulation platform for autonomous driving.  arXiv preprint
+     Cosmos-drive-dreams: Scalable synthetic driving data gen-           arXiv:2408.00415, 2024. 1, 2
+      eration with world foundation models, 2025. 2                   [43] Zhuoyi Yang, Jiayan Teng, Wendi Zheng, Ming Ding, Shiyu
+[31] Robin Rombach, Andreas Blattmann, Dominik Lorenz,          Huang, Jiazheng Xu, Yuanming Yang, Wenyi Hong, Xiao-
+      Patrick Esser, and Bj¨orn Ommer. High-resolution image syn-          han Zhang, Guanyu Feng, et al. Cogvideox: Text-to-video
+      thesis with latent diffusion models. In CVPR, 2022. 1, 2, 3,            diffusion models with an expert transformer. arXiv preprint
+      4, 6                                                              arXiv:2408.06072, 2024. 1, 2, 3, 4, 5, 6
+[32] Yang Song, Jascha Sohl-Dickstein, Diederik P Kingma, Ab-      [44] Lvmin Zhang, Anyi Rao, and Maneesh Agrawala. Adding
+     hishek Kumar, Stefano Ermon, and Ben Poole. Score-based            conditional control to text-to-image diffusion models.  In
+     generative modeling through stochastic differential equa-         ICCV, 2023. 1, 3, 4
+      tions. In ICLR, 2020. 2                                         [45] Guosheng Zhao, Chaojun Ni, Xiaofeng Wang, Zheng Zhu,
+[33] Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen         Guan Huang, Xinze Chen, Boyuan Wang, Youyi Zhang,
+     Bo, and Yunfeng Liu. Roformer: Enhanced transformer with         Wenjun Mei, and Xingang Wang. Drivedreamer4d: World
+      rotary position embedding.  Neurocomputing, 568:127063,          models are effective data machines for 4d driving scene rep-
+     2024. 4                                                                   resentation. arXiv preprint arXiv:2410.13571, 2024. 2
+[34] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien      [46] Guosheng  Zhao,  Xiaofeng Wang,  Zheng  Zhu,  Xinze
+     Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,          Chen, Guan Huang,  Xiaoyi Bao, and Xingang Wang.
+     Yuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han,           Drivedreamer-2: Llm-enhanced world models for diverse
+     Jiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Et-            driving video generation. arXiv preprint arXiv:2403.06845,
+      tinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang,           2024. 2, 3
+     Jonathon Shlens, Zhifeng Chen, and Dragomir Anguelov.      [47] Zangwei Zheng, Xiangyu Peng, Tianji Yang, Chenhui Shen,
+      Scalability in perception for autonomous driving: Waymo          Shenggui Li, Hongxin Liu, Yukun Zhou, Tianyi Li, and Yang
+     open dataset. In CVPR, 2020. 5, 8, 2                              You. Open-sora: Democratizing efficient video production
+                                                                                for all, 2024. 1, 2, 3, 4, 6, 5[35] Peize Sun, Yi Jiang, Shoufa Chen, Shilong Zhang, Bingyue
+     Peng, Ping Luo, and Zehuan Yuan.  Autoregressive model      [48] Ziyang Zheng, Ruiyuan Gao, and Qiang Xu. Non-cross dif-
+     beats diffusion: Llama for scalable image generation. arXiv           fusion for semantic consistency. In WACV, 2025. 2
+     preprint arXiv:2406.06525, 2024. 4                             [49] Brady Zhou and Philipp Kr¨ahenb¨uhl. Cross-view transform-
+[36] Xiaofeng Wang, Zheng Zhu, Guan Huang, Xinze Chen, Jia-            ers for real-time map-view semantic segmentation. In CVPR,
+     gang Zhu, and Jiwen Lu. Drivedreamer: Towards real-world-           2022. 5
+     driven world models for autonomous driving. arXiv preprint
+     arXiv:2309.09777, 2023. 1, 2
+[37] Xiaofeng Wang, Zheng Zhu, Yunpeng Zhang, Guan Huang,
+    Yun Ye, Wenbo Xu, Ziwei Chen, and Xingang Wang. Are we
+
+
+
+                                                     28144

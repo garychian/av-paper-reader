@@ -1,0 +1,210 @@
+{
+  "source": "data/local-documents/p6/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 4,
+      "rect": [
+        65,
+        71,
+        542,
+        322
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 7,
+      "rect": [
+        69,
+        71,
+        553,
+        359
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 8,
+      "rect": [
+        59,
+        192,
+        296,
+        315
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        317,
+        71,
+        554,
+        195
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 8,
+      "rect": [
+        317,
+        254,
+        554,
+        349
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        317,
+        124,
+        554,
+        219
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        59,
+        113,
+        554,
+        369
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        59,
+        471,
+        296,
+        536
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        317,
+        460,
+        554,
+        538
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 8,
+      "rect": [
+        59,
+        111,
+        296,
+        180
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        114,
+        435,
+        296,
+        458
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        338,
+        297,
+        555,
+        316
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        317,
+        353,
+        555,
+        402
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        88,
+        494,
+        296,
+        546
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        132,
+        665,
+        296,
+        684
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        346,
+        419,
+        555,
+        440
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 5,
+      "rect": [
+        61,
+        186,
+        296,
+        206
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 5,
+      "rect": [
+        88,
+        397,
+        296,
+        452
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 5,
+      "rect": [
+        61,
+        626,
+        296,
+        646
+      ]
+    }
+  ],
+  "notes": [
+    "Mainbody1-8+Limitations/Acknowledgmentp9;references9-11,supplement12-21excluded.",
+    "Figure1 callsmodelMVS-Pro whereasmaintextDriveMVS;preservenameandnote.",
+    "Equation8 numerator log(dmetric−log(dmin)missingclosingparenthesis versus expected log(dmetric)−log(dmin); preserve source screenshot.",
+    "Table3 TAElabelallpercentages but temporalreprojectionerror unitnotexplainedfully; retain.",
+    "Table2KITTI MVSAnywhereAbsRel10.48tau90.91 versusTable310.37/91.05;configsnotfullyclarified.",
+    "AbsoluteBounds dmin,dmax notgiveninmainbody;do notinvent.",
+    "Table5DarkOurs4.97Static4.93, differentfromsingleFigure3example2.10."
+  ]
+}

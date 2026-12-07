@@ -1,0 +1,74 @@
+5.4. Simulator-Driven Scenario Generation              presents an initial implementation of DRIVEARENA. As the
+                                                                                   first high-fidelity closed-loop simulator, we still have a few
+  Autonomous vehicle development is significantly en-
+                                                                   limitations for future improvement:
+hanced by driving simulators, which provide controlled en-
+                                                                 1) Data Diversity:  The current generative model  is
+vironments for realistic simulation. Prominent research ef-
+                                                                 trained solely on the nuScenes dataset, which limits the
+forts have concentrated on generating virtual imagery and
+                                                                    diversity and emergence capabilities. We plan to expand
+annotations, with some studies expanding to incorporate en-
+                                                                   training to include more varied datasets to enhance the
+vironmental variations and construct safety-critical scenar-
+                                                         model’s robustness and versatility.
+ios for training based on real-world data logs.  Neverthe-
+                                                                 2) Temporal Consistency: While we can generate con-
+less, these simulated images frequently fall short of achiev-
+                                                              tinuous videos with an autoregression strategy, maintain-
+ing true realism, as evidenced by previous works [76–78].
+                                                             ing motion trends and temporal consistency between frames
+While SimGen [54] made a breakthrough as the first work
+                                                         remains challenging.   Future work will explore multi-
+to generate diverse driving scenarios following conditions
+                                                        frame autoregressive networks and more scalable architec-
+from a simulated environment,  it mainly focused on the
+                                                                   tures [80] to address these issues.
+quality of the generated content with only front-view im-
+                                                                 3) Runtime Efficiency: Like many generative models,
+ages, neglecting the exploration of closed-loop systems.
+                                                    World Dreamer requires significant runtime. Investigating
+Our research aims to bridge this gap by developing a sys-
+                                                                      faster sampling methods [81] and model quantization may
+tem that can not only generate realistic scenarios but also
+                                                                      alleviate these problems.
+allow agents to interact with them in a closed-loop manner.
+                                                                 4) Expanded Agent Testing: We plan to incorporate
+5.5. Closed-Loop Driving in Simulation                 a broader range of driving agents within DRIVEARENA,
+                                                                        facilitating  the  continuous  learning  and  evolution  of
+   End-to-end vehicle control algorithms [14, 15, 43], are     knowledge-driven driving agents in the closed-loop envi-
+typically trained and evaluated on open-loop datasets [20].     ronment [17].
+However, these algorithms lack the capability to general-        5) A Real Arena: DRIVEARENA can not only evaluate
+ize directly to simulators for closed-loop evaluation, which      the performance of different driving agents, but also act as
+hinders the demonstration of their true performance poten-     a testing ground for AD generative models. By using the
+tial. Recent studies have increasingly recognized the signif-    same driving agent as a referee, it can fairly assess the sim-
+icance of closed-loop evaluation, as exemplified by [16,42].      to-real gap of different generative models. This approach
+Moreover, simulation environments offer a wealth of train-     even provides a more credible and convincing evaluation
+ing data, a stark contrast to models trained on datasets that     compared to traditional metrics like FID and FVD.
+are constrained by data distribution [40]. A significant chal-     We recognize that practical application may still be a
+lenge arises due to the discrepancy between the simulated    way off, but the potential and promise shown by this work
+scene’s appearance and real-world conditions, complicat-      are evident. We hope this research will advance closed-
+ing the generalization of models trained on simulation data     loop exploration in highly realistic environments and of-
+to actual scenarios. This creates a paradox: the desire to      fer a valuable platform for developing and assessing driving
+utilize simulation data for its diversity and editability, while     agents across a range of challenging scenarios. We encour-
+also seeking data that closely mirrors reality. Our approach     age the community to collaborate in advancing this field.
+effectively addresses this issue by enhancing the realism of    The era of open loops is transitioning, and autonomous driv-
+the simulator for certain closed-loop learning methods [79].     ing evaluation and learning are set to enter a new era of
+                                                             closed-loop systems.
+6. Conclusions and Future Works
+                                         Acknowledgments
+   This paper introduces a novel closed-loop simulation
+platform named DRIVEARENA for vision-based driving       The research was supported by Shanghai Artificial In-
+agents. DRIVEARENA integrates a Traffic Manager that      telligence Laboratory, the National Key R&D Program of
+generates human-like traffic flow and a high-fidelity gener-     China (Grant No. 2022ZD0160104) and the Science and
+ative World Dreamer with infinite generation. This combi-     Technology Commission of Shanghai Municipality (Grant
+nation allows realistic interaction and continuous feedback     Nos. 22DZ1100102 and 23YF1462900).
+between the driving agent and the simulation environment.
+The system provides a valuable platform for developing and
+testing autonomous driving agents in a variety of scenarios,
+marking a substantial leap in driving simulation technology.
+  DRIVEARENA is designed with a modular architecture,
+allowing for easy replacement of each module. This paper
+
+
+                                                 14

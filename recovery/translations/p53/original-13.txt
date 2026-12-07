@@ -1,0 +1,59 @@
+   UniOcc: A Unified Benchmark for Occupancy Forecasting and Prediction
+                             in Autonomous Driving
+
+                           Supplementary Material
+
+6. Broader Impacts                                    7. Algorithm Details
+
+                                                               7.1. Occupancy Flow Computation
+Our unified occupancy framework, UniOcc, holds signif-                                        We discuss the details of our occupancy flow computation
+icant promise for improving safety and efficiency in au-                                                             introduced in Section 3.1.
+tonomous driving systems. By standardizing occupancy la-                                                                     1. Dynamic Foreground. At time t, we gather all vox-
+bels and providing voxel-level flow annotations across real                                                                          els coordinates V n,dt  ∈Rn×3 that belong to a labeled
+and simulated domains, UniOcc supports a broad spectrum                                                               agent a. We also have the agent-to-ego transformations
+of perception and forecasting tasks. This paves the way for                                                    e,t       e,t+1
+                                                                           at times t and t + 1, namely T a,t and T a,t+1, as well as
+more robust multi-modal reasoning and trajectory planning.                                          e,t+1    w      w                                                                   the ego-to-ego transformation T e,t  = (T e,t+1)−1T e,t.
+                                          We compute the agent’s frame transformation as:
+   Large multi-modal foundation models become increas-
+ingly influential in autonomous driving [72, 73].  How-
+                                                                                                   ,t}                                                                                    T_{a ^ { a ,t+1}= \b igl   ,t+(T_{a 1 e,t+1}\bigr}^{                      )^{-1}\;T_{e,t}^{e,t+1}\;T_{a,t}^{e,t},     (13)
+ever, their training requires a large amount of data [19].
+Our dataset, by unifying large-scale occupancy-image data,       whose inverse gives the per-voxel motion in the a, t
+enables the deeper exploration of occupancy-image based        frame:
+foundation models [14, 36].  Furthermore, by enabling                                  ,t}                                                                                           M_{a ^ { a ,t+1}=    \bigl(T_{a,t}^{a,t+1}\bigr(14)
+cross-domain evaluation and providing the toolkit for oc-                                                      t                                          We then transform each voxel V n,d to predict its position
+cupancy understanding, our dataset establishes a more in-  ]t+1
+teractive, transparent, and trustworthy [71, 74] framework      V n,d  at t + 1:
+for next-generation autonomous driving.
+                                                                    \wi i l _{n,dde {V } }}^{t+1 = ,t+T_{a 1 e,t}^{ + }1 \;T_{a,t}^{a,t+1}\;M_{a,t}^{a,t+1}\;T_{e,t}^{a,t}\;V_{n,d}^t.   (15)                                                                              det
+  Our work aligns with a broader research agenda that
+                                                     The flow field is then given by:
+spans  generative and  discriminative modeling  for  au-
+tonomous driving.   For instance,  the incorporation of       e{f       e
+                                                                                           \la b l low _ d f}     F_{n,d}^t=\widetilde{V_{n,d}^{t+1}}V_{n,d}^t,           (16)
+occlusion-free LiDAR from  aerial-ground  collaborative
+platforms like AirV2X [10] and novel view synthesis [14]        expressed in the ego coordinate frame by default, though
+can further enhance scene understanding in the occupancy      we optionally provide an agent-centric flow variant for
+space. The ability to reason about partial observations, as         rotation-invariant models [61, 87].
+explored in point-based reasoning frameworks [7, 18, 31–      2. Static Background. For each static voxel V n,s,t  we com-
+33, 80, 82], complements UniOcc’s handling of voxel-        pute its coordinates at t + 1 using:
+level sparsity.  Moreover, the integration of large vision-
+language models (VLMs) for driving scene understand-                         det\wi i l d e{V_{ n,s } {t+^ 1 }} =     \bigl(T_{e,t+1}^{w}\bigr\;T_{e,t}^{w}\;V_{n,s}^t,       (17)
+ing [28, 43, 45, 70, 73, 74, 88] opens new directions for
+                                                         and obtain F n,st  as in Eq. (16).using language and retrieval-augmented feedback in occu-
+pancy prediction.  Relatedly, our efforts in benchmarking        For 2D flows, we begin with 2D grids and apply the same
+trustworthiness in VLMs for driving [11, 71, 72] can guide     transformation steps outlined above.
+future work on safety-critical deployment of such models in                                                               7.2. GMM for Shape Comparison
+open-world environments.
+                                        We discuss the details of the GMM model fitting process in
+                                                                        this section.   Finally, the unified occupancy modeling in UniOcc pro-
+                                                             Let Dc ∈Rn×3 be the n dimensions for a category c (forvides a strong foundation for generative world models [36,
+                                                      example Car). We wish to fit a GMM with K components.63] and equivariant scene reasoning [61, 62], which are
+                                                    Each GMM is parameterized by:essential for long-horizon forecasting and generalization
+across cities and sensor setups. We believe that UniOcc will                                                      \t e xt  { GMM }_c:\{\pi_k,\boldsymbol}_k,\mathbf{\Sigma}_k\}_{k=1}^K,
+accelerate the development and evaluation of both classical
+and foundation-model-driven autonomous driving systems.     where
+
+
+                                                 1

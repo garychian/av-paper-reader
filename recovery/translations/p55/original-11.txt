@@ -1,0 +1,8 @@
+Figure 8. Case studies of UniAD’s open-loop performance in DRIVEARENA. The figure presents two long-term open-loop simulation
+sequences: the upper sequence depicts a Singapore road network and style (left-hand drive), while the lower sequence shows a Boston road
+network and style (right-hand drive). Each subfigure displays, from left to right: Traffic Manager’s ground truth BEV; World Dreamer-
+generated image with corresponding UniAD detection bounding boxes and predicted trajectories; and UniAD-predicted BEV image. Click
+here for video demonstration.
+
+
+                                                 11

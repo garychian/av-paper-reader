@@ -1,0 +1,64 @@
+Table 7. Distribution of ego vehicle speeds in CARLA and nuScenes datasets. The standard CARLA scenes exhibit predominantly low-
+speed driving behavior, whereas nuScenes features a broader speed distribution. Our highway-focused CARLA subset (generated using
+the Town06 map) better matches the real-world speed range observed in nuScenes, improving sim-real compatibility for training.
+
+
+
+
+
+            Table 8. Occupancy forecasting performance of OccWorld [85] on Waymo datasets with different types of flow.
+
+     Train and Test Source      Flow Type                        mIoUgeo\delimiter"3222378                                                IoUgeo\delimiter"3222378                            IoUbg\delimiter"3222378   IoUcar\delimiter"3222378     Pcar\delimiter"3222378
+                                           0 s     1 s     2 s     3 s     0 s     1 s     2 s     3 s     Average over 0 s to 3 s
+
+         Waymo             None      68.24   30.40   24.03   21.79   70.89   34.41   28.85   26.33   56.06    88.10    83.55
+         Waymo                Object     67.66   30.65   24.41   21.93   71.26   34.03   29.18   26.60   55.56    88.11    84.30
+         Waymo                Voxel      71.35   32.04   25.77   23.76   72.69   36.04   30.48   27.96   58.26    89.30    86.68
+
+
+                                                                  Table 10.  Label correspondence across four different sources
+  The resulting UniOcc scores from our experiments are      (nuScenes, Waymo, CARLA, and UniOcc (Ours)). Empty cells
+reported in Table 9.                                                   indicate no direct counterpart.
+
+              Table 9. Reference UniOcc Score.                      ID   nuScenes        Waymo           Carla      UniOcc (Ours)
+                                                                             0    general object         general object       free          general object
+                                                                             1    barrier                vehicle              buildings     vehicle
+         Train Sources          Test Source  UniOcc Score           2    bicycle                pedestrian          fences        bicycle
+                                                                             3   bus                   sign                other        motorcycle
+           nuScenes             nuScenes        63.99               4    car                      cyclist              pedestrians   pedestrian
+         Waymo              nuScenes        57.26               5    construction vehicle    traffic light         poles           traffic cone
+        CARLA             nuScenes        40.10               6   motorcycle           pole                roadlines     vegetation
+                                                                             7    pedestrian             construction cone   roads        road
+           nuScenes          Waymo         65.36               8     traffic cone            bicycle             sidewalks     walkable/terrain
+         Waymo           Waymo         68.40               9     trailer                motorcycle          vegetation    building
+        CARLA           Waymo         41.70               10   truck                  building             vehicles       free
+           nuScenes         CARLA        71.48               11   drivable surface       vegetation          walls           -
+                                                                             12   other flat               tree trunk            trafficSigns    -
+         Waymo          CARLA        71.05               13   sidewalk             road               sky             -
+        CARLA          CARLA        46.39               14   terrain               walkable          ground         -
+                                                                             15  manmade                 -                        -                -
+       nuScenes + Waymo         nuScenes        65.53               16   vegetation                -                        -                -
+       nuScenes + Waymo       Waymo         68.86               17   free                        -                        -                -
+                                                                             23    -                       free                     -                -
+      nuScenes + CARLA        nuScenes        62.24
+     Waymo + CARLA         nuScenes        58.61
+      nuScenes + CARLA       Waymo         66.13
+                                                    11. Additional Dataset Details     Waymo + CARLA       Waymo         68.45
+      nuScenes + CARLA      CARLA        73.53                                                              In Table 10, we include a list of the different labels used in
+     Waymo + CARLA       CARLA        71.00
+                                                          our different data sources.
+  nuScenes + Waymo + CARLA    nuScenes        63.64
+  nuScenes + Waymo + CARLA   Waymo         70.11
+  nuScenes + Waymo + CARLA   CARLA        70.58
+
+
+
+
+10. Additional Experiments
+
+In Table 8, we show the results of using voxel-level flow
+on OccWorld [85] on the Waymo dataset. The performance
+gain is consistent with the nuScenes dataset in Table 2.
+
+
+                                                 6

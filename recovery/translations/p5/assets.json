@@ -1,0 +1,289 @@
+{
+  "source": "data/local-documents/p5/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 3,
+      "rect": [
+        58,
+        71,
+        554,
+        277
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 6,
+      "rect": [
+        58,
+        70,
+        554,
+        198
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 6,
+      "rect": [
+        317,
+        463,
+        554,
+        578
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 7,
+      "rect": [
+        58,
+        70,
+        295,
+        186
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 7,
+      "rect": [
+        58,
+        576,
+        295,
+        682
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 7,
+      "rect": [
+        317,
+        335,
+        554,
+        444
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 8,
+      "rect": [
+        58,
+        90,
+        554,
+        194
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 8,
+      "rect": [
+        58,
+        510,
+        295,
+        605
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        80,
+        659,
+        295,
+        699
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        327,
+        630,
+        554,
+        660
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 3,
+      "rect": [
+        320,
+        700,
+        554,
+        719
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        125,
+        150,
+        295,
+        173
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        80,
+        449,
+        295,
+        490
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        371,
+        128,
+        554,
+        150
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 4,
+      "rect": [
+        317,
+        216,
+        554,
+        254
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 4,
+      "rect": [
+        352,
+        322,
+        554,
+        342
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 4,
+      "rect": [
+        350,
+        594,
+        554,
+        614
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 5,
+      "rect": [
+        65,
+        166,
+        295,
+        184
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 5,
+      "rect": [
+        68,
+        257,
+        295,
+        276
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 5,
+      "rect": [
+        124,
+        323,
+        295,
+        344
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 5,
+      "rect": [
+        143,
+        405,
+        295,
+        423
+      ]
+    },
+    {
+      "id": "equation14",
+      "page": 5,
+      "rect": [
+        129,
+        591,
+        295,
+        612
+      ]
+    },
+    {
+      "id": "equation15",
+      "page": 5,
+      "rect": [
+        320,
+        88,
+        554,
+        106
+      ]
+    },
+    {
+      "id": "equation16",
+      "page": 5,
+      "rect": [
+        360,
+        436,
+        554,
+        471
+      ]
+    },
+    {
+      "id": "equation17",
+      "page": 5,
+      "rect": [
+        332,
+        545,
+        554,
+        577
+      ]
+    },
+    {
+      "id": "equation18",
+      "page": 5,
+      "rect": [
+        333,
+        630,
+        554,
+        652
+      ]
+    },
+    {
+      "id": "equation19",
+      "page": 5,
+      "rect": [
+        363,
+        207,
+        514,
+        229
+      ]
+    }
+  ],
+  "notes": [
+    "Main body pages 1-8 and page 9 Acknowledgements; References on pages 9-10 excluded.",
+    "equation1-18 preserve original numbered equations; equation19 is unnumbered actor-critic objective on page5.",
+    "Table1 Town02 DS188.6/205.7/214.3 exceeds100 while source/zero-shot DS94.1/94.6; preserve without inferred normalization.",
+    "Text says all rewards bounded, but equation12 negative quadratic comfort reward is unbounded without additional limits.",
+    "Equation7 weights use negative distance squared divided by variance: increasing variance can raise attention for fixed distance; narrative claim that it downweights noisy actors is not mechanically guaranteed.",
+    "Figure6 collision bars multiplied100 and stability scale distinct; do not read plotted .6 as raw collision/km."
+  ]
+}

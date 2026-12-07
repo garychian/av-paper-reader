@@ -1,0 +1,50 @@
+                                                       6
+         2
+                                     Argoverse2           Density 1.5                                                                                                                                                    Density 4                               Longitudinal                    MAN TruckScenes
+         1                              Proprietary                                                  Lateral
+                                                       2
+         0.5                  Probability   0                                                                                                                                                                                           Probability 0
+          0       0.5      1       1.5      2       2.5   −2      −1        0         1         2                     EDE (m)                            DEDE (m)
+                 (a) Distribution of EDE on the 3 studied datasets.                      (b) Distributions of DEDE on the Argoverse 2 dataset.
+           Density 64                               Longitudinal                 Density 64                               Longitudinal
+                                              Lateral                                                   Lateral
+        2                                              2
+                  Probability 0                                                                                                                                                                                                  Probability 0
+      −2      −1        0         1         2     −2      −1        0         1         2                  DEDE (m)                             DEDE (m)
+           (c) Distributions of DEDE on the MAN TruckScenes dataset.                 (d) Distributions of DEDE on our proprietary dataset.
+
+Figure 3.  Distributions of error of the original box annotations w.r.t. the corrected boxes in the selected sequences of the 3 examined
+datasets. Only boxes whose speed is at least 3 m/s are included in the plots.
+
+
+         3                                            3
+
+      (m) 2                                                   (m) 2
+      EDE 1                                                   EDE 1
+
+         0                                            0
+                   [3, 10) [10, 15) [15, 20) [20, 25) [25, ∞)                 [0, 50)   [50, 100) [100, 150) [150, ∞)                      Speed Interval (m/s)                             Distance to Ego Interval (m)
+
+                          (a) EDE grouped by speed intervals.                              (b) EDE grouped by distance to ego intervals.
+
+Figure 4. Box annotation error grouped by intervals. Within each interval, from left to right, the boxes represent the Argoverse 2 (blue),
+MAN TruckScenes (orange), and our proprietary (green) datasets, respectively. Within each box, from bottom to top, are represented: 5%
+percentile, 25% percentile, median, 75% percentile, and 95% percentile. Only objects whose speed is at least 3 m/s are included.
+
+
+5. Conclusion and future work                        However, a systematic evaluation of the impact on
+                                                               real-world performance would require correcting complete
+We have found that 3D box annotations from state-of-the-      datasets and retraining and testing models on them, which
+art automotive datasets carry an error of up to 2.5 m, caused       is left for future work. As future work also remains speed-
+by incomplete handling of temporal sensor scanning in dy-     ing up the optimization process by using gradient-based
+namic scenes. We have proposed an optimization method      optimization, expanding the method to correct potentially
+to correct them so that they better reflect the actual ground    wrong box size attributes, and integrating 3D motion into
+truth at the annotation timestamps provided in the datasets.      the optimization formulation. Potentially, our method can
+Its applicability extends to any dataset consisting of times-     be integrated into annotation pipelines, by taking an initial
+tamped 3D sensor detections and box annotations.  The     guess of the pose, size, and track ID of the boxes, e.g. pro-
+results show that such systematic annotation errors occur     vided by a tracking method or by humans, and letting our
+mainly along the traveling direction of the annotated ob-     method compute the optimally placed annotations.
+jects and that it scales with the objects’ speed. These errors
+appear to significantly affect benchmark metrics: their im-
+pact goes beyond the typical performance difference among
+different state-of-the-art methods in the benchmarks.

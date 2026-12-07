@@ -1,0 +1,58 @@
+4. Experiments                                               for the ego vehicle. The Traffic Manager, World Dreamer,
+                                                      and driving agent communicate via HTTP protocol, en-
+4.1. World Dreamer Setups                                                              abling deployment across different servers.
+Dataset.  For World Dreamer, we use the nuScenes [20]     Simulation Modes. As detailed in Section 3.4, we imple-
+dataset for training. Following the official configuration, we     ment two simulation modes. In the open-loop mode, all ve-
+employ 700 scenes for training and 150 for validation. We      hicles, including the ego vehicle, are controlled by Traffic
+focus on four road categories (lane boundary, lane divider,    Manager itself. The driving agent can predict the ego ve-
+pedestrian crossing, and drivable area) and ten object cate-      hicle’s trajectory, but its trajectory is not actually executed.
+gories. The nuScenes dataset contains data collected from     In the closed-loop mode, the ego vehicle is controlled by
+four different cities, covering various light and weather con-      the driving agent, and the simulation terminates if it crashes
+ditions, including daytime, night, sunny, cloudy, and rainy     with other vehicles or leaves the road.
+scenarios, enabling DRIVEARENA to conditionally imitate     Supported Maps. Currently, DRIVEARENA supports four
+diverse appearances. We additionally annotated each scene      different maps, which  are:  singapore-onenorth,
+using GPT-4V, providing detailed scene descriptions that in-    boston-seaport,   boston-thomaspark,   and
+clude elements like time, weather, street style, road struc-    carla-town05.  The first two maps closely resemble
+ture, and appearance.  These descriptions serve as text      the corresponding areas in the nuScenes dataset, while
+prompt conditions.                                             the last one replicates the road network of the Town05
+Model Setup. The model is initialized with the pre-trained    map in the CARLA simulator.  Notably, Traffic Manager
+Stable Diffusion v1.5 [46], with only the newly added pa-     can download road network data for any area directly
+rameters being trained. For various conditions, except for     from OpenStreetMap and perform simulations, enabling
+the encoding of reference images and text prompts, the    DRIVEARENA to simulate the road network of almost any
+encoders for other conditions are randomly initialized and      city worldwide.  OpenstreetMap also accepts customized
+trained from scratch. These conditions are then integrated      operations, and users can draw the desired road network
+into the UNet using a randomly initialized ControlNet [39]      structure for simulation testing.
+to control the denoising process.
+                                                               4.3. World Dreamer Fidelity Validation
+Training and Inference. To utilize the reference images
+and achieve temporal correlation, we employ ASAP [47] to       To assess the sim-to-real gap between our generated
+generate 12Hz interpolated annotations and crop them into     images and the original nuScenes images, we employ
+image clips of length L = 7. During training, we use the    UniAD [14] as an evaluator.  We generate videos for
+last frame of each clip as the current frame, select any frame     150 scenes based on the original layout provided by the
+from the clip as the reference frame, and calculate the rel-     nuScenes validation set with 2Hz. For comparative anal-
+ative pose between them to model the motion trend of the      ysis, we set MagicDrive as the baseline method and use its
+background. Accordingly, the surround images correspond-      official codes and checkpoints for inference. Subsequently,
+ing to the reference frame are input to the network as refer-    UniAD is performed on these images to compute various
+ence images. During inference, the generated result of the      metrics, including 3d object detection, BEV map segmenta-
+previous frame is used as the current reference images, en-      tion, and planning. The results are summarized in Table 1.
+abling unlimited length generation. The experiment is con-       It shows that all our indicators are higher than the baseline
+ducted on 8 NVIDIA A100 (80GB) GPUs with a batch size     method, and a few indicators even surpass the performance
+of 4×8 and 200K iterations of training. The AdamW opti-     on the original nuScenes. Furthermore, it demonstrates our
+mizer is used with a learning rate of 1e-4. The network fol-     model’s superior capability to accurately respond to control
+lows the same image resolution (224×400) as MagicDrive,      signals and strictly adhere to input conditions. These find-
+and when input to the driving agent, it will be upsampled to     ings establish a solid foundation for using our generator as
+the original image size of nuScenes (900×1600) through a     a reliable simulator.
+super-resolution algorithm [48].
+                                                               4.4. Visualization
+4.2. Traffic Manager Setups
+                                                                Controllability. In this section, we will comprehensively
+Operating Frequencies.  In our experiments, the Traffic     demonstrate the controllability of the model from various
+Manager operates at a frequency of 10Hz, while the con-     dimensions, including the control of lighting and weather,
+trol frequency is set to 2Hz. This configuration results in      the fit of object boxes and maps, change of street style, and
+the Traffic Manager sending the current layout to World     consistency over long periods of time.
+Dreamer every 0.5 simulation seconds, requesting surround     We demonstrate the impact of the reference image on the
+images.  These images are then forwarded to the driving     generated image, as shown in Figure 4. We randomly select
+agent, which predicts and plans the subsequent trajectory     one frame of images from the nuScenes dataset as reference
+
+
+                                                 7

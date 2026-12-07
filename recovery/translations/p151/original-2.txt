@@ -1,0 +1,57 @@
+and static by design. Methods based on adversarial learning,     3) Experiments using the Waymo Open Motion Dataset
+search-based perturbations, or risk-driven behavior modeling       show the effectiveness of both adversarial  trajectory
+have shown promise in constructing challenging scenarios;         generation and memorization-retrieval methods.
+however, they typically require pretraining and rely on fixed                                                     The remainder of this paper is organized as follows. Section
+objectives or hand-crafted heuristics. This limits their flex-                                                                               II reviews related work. Section III formulates the methodol-
+ibility to continuously adapt to the evolving behaviors of                                                               ogy. Section IV conducts experiments to verify effectiveness
+autonomous vehicles in real-world driving environments.                                                               of the proposed methodology. Section V concludes the work.
+  Recent advances in large language models (LLMs) offer a
+new paradigm for scenario generation [14], [15], especially                            II. RELATED WORK
+for  the scenario of  interests. By  interpreting  rich  natural
+language prompts and world knowledge, LLMs can flexibly   A. Data-Driven Realistic Traffic Scenario Generation
+compose traffic scenarios beyond the training set. For example,                                      A large amount of work has focused on learning driving be-
+ChatScene [16] leverages an LLM with a knowledge retrieval                                                               haviors from data. Imitation learning (behavior cloning, GAIL,
+module to translate textual scenario descriptions into domain-                                                                           etc.) uses naturalistic driving logs to train policies for traffic
+specific simulator code that reproduces rare events. These                                                              agents [2], [18], [19]. These methods can capture human-like
+LLM-driven methods can produce diverse and even safety-                                                        motion in isolation, but struggle with multi-agent coordination.
+critical scenarios, guided by human language instruction.                                                                    Joint trajectory optimization or inverse reinforcement learning
+  In summary, despite these advances, existing approaches   (IRL) can explicitly model interactions, but such methods
+still have two significant limitations, as illustrated by Fig. 1.   often do not scale to general scenes and require complex cost
+First, most scenario generators, whether IL-based or LLM-   design. Generative models have been applied to broaden sce-
+based, operate offline: they generate a fixed set of scenarios   nario diversity. GANs and variational models can synthesize
+to play out, without adapting to the AV’s real-time behavior.  new trajectories or  traffic scenes. For instance, conditional
+Without the  ability to  interact in online, these generators  GANs have been used to extrapolate highway lane-change
+risk missing unexpected failure modes, ultimately reducing   scenarios [20]. However, GANs are computationally expensive
+the effectiveness of safety validation [4]. Second, although  and heavily dependent on training data. Diffusion models have
+some works have explored online methods (e.g. reinforce-   also been proposed for traffic generation [3], [21]. They can
+ment learning to edit scenario parameters or introducing a   iteratively refine scenarios and allow controllable editing, but
+behavior model [9], [13], [17]), they largely obtain adver-   training such diffusion policies remains challenging and still
+sarial behavioral priors as a separate offline process,  e.g.,   anchors output to the training distribution. In particular,  if
+a learned  distribution or a prescribed behavior  dictionary.   corner cases are sparse or missing from the data, the learned
+As a result, current methods can face difficulty in out-of-   generator will simply not produce them. In summary, data-
+distribution (OOD) generalization to continuously tune and   driven generators tend to replicate the naturalistic distributions
+adapt new scenarios during testing. Addressing these gaps   they are trained on, and thus rarely produce truly novel or
+requires a new approach that can generate high-risk scenarios   dangerous events.
+online, dynamically adjusting to evolving behaviors to more
+rigorously stress test robustness.                               B. Safety-Critical Scenario Generation
+  While current LLM-based scenario generators only close
+                                      A parallel line of work focuses explicitly on generatingthe loop in limited ways. The challenge remains to integrate
+                                                                         rare, safety-critical scenarios for adversarial testing of AVs.LLMs flexibly into online and interactive scenario generation.
+                                                   To explicitly target high-risk cases, some methods formulateTo this end, this paper identifies the opportunity for an online
+                                                               scenario generation as a search or optimization problem. Theseand safety-critical scenario generation method. Specifically,
+                                                               “corner-case” generators often use adversarial or search-basedwe propose an agent framework by exploiting the power of
+                                                       methods [6]–[10], [12], [13]. For example, Hao et al. [10] com-retrieval-augmented LLMs. By analyzing behavioral intent in
+                                                             bine naturalistic driving models with a RL-based adversarialhistorical scenes, an initial LLM  first output the dangerous
+                                                                    training loop. They calibrate nominal human-driving behaviorsbehavior type and required parameters. These conditions are
+                                                      from real data and then fine-tune them to produce realisticused to prompt other LLM agents to generate and refine feasi-
+                                                                  adversarial scenarios. However,  it  still operates offline: theble future adversarial trajectories, thus forming an interactive
+                                         RL agent  is trained once and then generates scenarios forand safety-critical scenario. To further adapt the model to
+                                                                          later testing. Other works formulate scenario generation asboth familiar and novel scenarios during testing, a dynamic
+                                                                     trajectory perturbation or influence maximization (e.g. adver-memorization and retrieval mechanism is developed.
+                                                                         sarial agents [9], SEAL [12]), emphasizing worst-case driving
+  Our contributions are summarized as follows:
+                                                                  conditions. In particular, Zhang et al. [9] present a closed-
+  1) An LLM-based agent framework is proposed to generate   loop framework  for adversarial behavior generation. They
+      interactive and safety-critical scenarios online.           determine the behavior of adversarial agent by calculating the
+  2) A memorization and retrieval mechanism is developed   collide likelihood, then optimize agent parameters to reach
+      to continuously adapt LLMs to changing scenarios.       those boundary conditions.

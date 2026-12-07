@@ -1,0 +1,73 @@
+Category
+Definition
+Car
+Includes passenger vehicles such as sedans, hatchbacks, SUVs, and coupes that are designed primar-
+ily for the transportation of passengers.
+Truck
+Encompasses larger vehicles primarily used for transporting goods and materials. This category
+includes pickup trucks, delivery trucks, and heavy-duty trucks.
+Emergency Vehicle
+Vehicles designated for emergency response, including ambulances, fire trucks, police cars, and other
+vehicles equipped with sirens and emergency lights.
+Bus
+Large motor vehicles designed to carry numerous passengers. Buses include city transit buses, school
+buses, and intercity coaches. They usually have designated routes and schedules.
+Motorcycle
+Motorized Bike
+Two-wheeled motor vehicles, including motorcycles and motorized bikes. This category also
+covers scooters and mopeds.
+Portable Personal
+Mobility Vehicle
+Small, lightweight vehicles designed for personal mobility, including electric scooters, hoverboards,
+and segways.
+Bicycle
+Human-powered, pedal-driven vehicles with two wheels. Bicycles include standard bikes, mountain
+bikes, and road bikes. This category include motorized bicycles or electric bikes.
+Electric Vehicle
+Refers to small, golf car-like vehicles used for data collection purposes.
+Trailer
+Non-motorized vehicles designed to be towed by a motor vehicle.
+Pedestrian
+Individuals traveling on foot. This category includes people walking or running.
+Table A1. Definitions of the annotation classes.
+Figure A2. Distribution of LiDAR intensities from RSU TOP,
+DOME, and Laser car sensors. Each sensor shows different in-
+tensity ranges and distributions. EV-1 and EV-2 LiDAR sensors
+do not have intensity readings.
+rigorous quality control measures to guarantee accurate and
+consistent labeled data, minimizing errors, and maintaining
+high standards.
+B.1. Definitions of the Annotation Classes
+The Mixed Signals dataset categories road agents in dif-
+ferent vehicle types and pedestrians. Categories such as
+“Car” and “Truck” encompass common passenger and large
+transport vehicles, while “Emergency Vehicle” covers am-
+bulances, fire trucks, and police cars, highlighting their im-
+portance in urban scenarios. “Bus” labels are designated for
+large passenger vehicles typically used in public transporta-
+tion. The dataset also distinguishes between “Motorcycle”
+and “Motorized Bike,” and “Portable Personal Mobility Ve-
+hicle,” which includes modern personal transport devices
+like electric scooters and hoverboards. Traditional “Bicy-
+cle” labels account for both standard and electric bikes. La-
+bels for “Electric Vehicle” and “Trailer” ensure that smaller,
+often data-collection vehicles and towable units are accu-
+rately represented. Finally, we labeled humans as “Pedestri-
+ans”. In Table A1, we provide the definitions of the 10 fine-
+grained annotation classes in the Mixed Signals dataset.
+The breakdown of the fine-grain classes into the bench-
+marked classes can be found in the main text.
+B.2. Track Annotations and Multi-agent Tracking
+We benchmark the performance of the planned tracking
+task for our dataset. The Mixed Signals dataset has labels
+for track ID’s, as seen in Figure 10 of the main text. We
+hope to include and benchmark tracking methods as an ad-
+ditional task which is supported by our dataset. We report
+some initial benchmarking results on the AB3DMOT track-
+ing method [37] in Table A2. For further details about track
+labels, please explore the data itself; a distribution of the
+tracks are in Figure 9 of the main text.
+B.3. Annotation Details
+The annotation process for this multi-sensor dataset in-
+volves handling joint scenes and synchronization discrep-
+2

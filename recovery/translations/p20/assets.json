@@ -1,0 +1,190 @@
+{
+  "source": "data/local-documents/p20/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 3,
+      "rect": [
+        58,
+        71,
+        555,
+        320
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 7,
+      "rect": [
+        64,
+        226,
+        555,
+        504
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 8,
+      "rect": [
+        318,
+        72,
+        555,
+        260
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 5,
+      "rect": [
+        58,
+        125,
+        555,
+        308
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        58,
+        125,
+        555,
+        350
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        58,
+        92,
+        555,
+        217
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 3,
+      "rect": [
+        320,
+        559,
+        555,
+        579
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 3,
+      "rect": [
+        345,
+        697,
+        555,
+        718
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 4,
+      "rect": [
+        87,
+        128,
+        296,
+        148
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 4,
+      "rect": [
+        61,
+        275,
+        296,
+        347
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 4,
+      "rect": [
+        109,
+        667,
+        296,
+        686
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 4,
+      "rect": [
+        339,
+        123,
+        555,
+        141
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 4,
+      "rect": [
+        355,
+        193,
+        555,
+        213
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 4,
+      "rect": [
+        325,
+        241,
+        555,
+        260
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 4,
+      "rect": [
+        375,
+        579,
+        555,
+        596
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 5,
+      "rect": [
+        107,
+        435,
+        296,
+        451
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 5,
+      "rect": [
+        100,
+        499,
+        296,
+        515
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages 1-8 only. On page8 exclude References heading at y571.8 and all text beneath it in right column; left column remains body through y714. Pages9-10 references excluded.",
+    "All figure/table captions excluded from crops. Original equations preserved without reconstructing epsilon/timestep symbols from PDF text.",
+    "Original equation (1) uses S=number of trajectory states, while model architecture reuses S for token count. Preserve notation, annotate ambiguity if explaining dimensions.",
+    "Original inference uses large t for noisy and small t for clean, with t=(t_s)^beta and beta>=1; as t_s descends 1 to 0 history becomes clean, and larger beta accelerates this for intermediate t_s. Preserve source equations and local x0/x1 definitions; section3.1 probability-path notation differs from later clean/noisy trajectory notation.",
+    "Table1 labels Test14, implementation describes Test14-random; preserve source naming.",
+    "All scenario-specific metrics in Table2 are Boolean pass fractions (higher better); Collision is collision avoidance/safety score, not collision rate.",
+    "Original section4.3 reports Test14 +2.35 on NR but table1 gives this difference on R (81.96-79.61), suggesting a source label error. Preserve statement with translator note."
+  ]
+}

@@ -1,0 +1,71 @@
+References                                                                  Li.    Vista: A generalizable driving world model with
+                                                                      high fidelity and versatile controllability.  arXiv preprint
+ [1] Latte:  Latent diffusion transformer for video generation.                                                                      arXiv:2405.17398, 2024. 2
+     arXiv preprint arXiv:2401.03048, 2024. 2
+                                                                     [15] Yuwei Guo, Ceyuan Yang, Anyi Rao, Zhengyang Liang,
+ [2] Multimodal perception and comprehension of corner cases in
+                                                                  Yaohui Wang, Yu Qiao, Maneesh Agrawala, Dahua Lin,
+     autonomous driving. URL: https://coda-dataset.
+                                                                 and Bo Dai. Animatediff: Animate your personalized text-
+    github.io/w-coda2024/track2/, 2024. 5
+                                                                      to-image diffusion models without specific tuning.  arXiv
+ [3] Andreas Blattmann, Tim Dockhorn, Sumith Kulal, Daniel                                                                             preprint arXiv:2307.04725, 2023. 2
+     Mendelevitch, Maciej Kilian, Dominik Lorenz, Yam Levi,
+                                                                     [16] Jiawei He, Andreas Lehrmann, Joseph Marino, Greg Mori,
+     Zion English, Vikram Voleti, Adam Letts, et al. Stable video
+                                                                 and Leonid Sigal. Probabilistic video generation using holis-
+      diffusion:  Scaling latent video diffusion models to large
+                                                                                             tic attribute control. In Proceedings of the European Confer-
+      datasets. arXiv preprint arXiv:2311.15127, 2023. 3
+                                                                    ence on Computer Vision (ECCV), pages 452–467, 2018. 2
+ [4] Tim Brooks, Bill Peebles, Connor Holmes, Will DePue,
+                                                                     [17] Martin Heusel,  Hubert Ramsauer, Thomas  Unterthiner,
+     Yufei Guo, Li Jing, David Schnurr, Joe Taylor, Troy Luh-
+                                                                   Bernhard Nessler, and Sepp Hochreiter. Gans trained by a
+     man, Eric Luhman, Clarence Ng, Ricky Wang, and Aditya
+                                                               two time-scale update rule converge to a local nash equilib-
+    Ramesh.  Video generation models as world simulators.
+                                                                         rium. Advances in neural information processing systems,
+     2024. 2
+                                                                           30, 2017. 5
+ [5] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,
+                                                                     [18] Jonathan Ho, Tim Salimans, Alexey Gritsenko, William     Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-
+                                                                  Chan, Mohammad Norouzi, and David J Fleet. Video dif-     ancarlo Baldan, and Oscar Beijbom.  nuscenes: A multi-
+                                                                           fusion models. Advances in Neural Information Processing    modal dataset for autonomous driving.  In Proceedings of
+                                                                         Systems, 35:8633–8646, 2022. 2, 6     the IEEE/CVF conference on computer vision and pattern
+      recognition, pages 11621–11631, 2020. 5, 7                     [19] Jun-Ting Hsieh, Bingbin Liu, De-An Huang, Li F Fei-Fei,
+                                                                 and Juan Carlos Niebles. Learning to decompose and dis- [6] Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell
+                                                                         entangle representations for video prediction. Advances in     Wortsman, Gabriel Ilharco, Cade Gordon, Christoph Schuh-
+                                                                        neural information processing systems, 31, 2018. 2    mann, Ludwig Schmidt, and Jenia Jitsev. Reproducible scal-
+     ing laws for contrastive language-image learning.  In Pro-      [20] Anthony Hu, Lloyd Russell, Hudson Yeo, Zak Murez,
+     ceedings of the IEEE/CVF Conference on Computer Vision          George Fedoseev, Alex Kendall, Jamie Shotton, and Gian-
+    and Pattern Recognition, pages 2818–2829, 2023. 4                   luca Corrado.  Gaia-1: A generative world model for au-
+ [7] Aidan Clark, Jeff Donahue, and Karen Simonyan.  Adver-          tonomous driving. arXiv preprint arXiv:2309.17080, 2023.
+      sarial video generation on complex datasets. arXiv preprint         2
+     arXiv:1907.06571, 2019. 2                                      [21] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,
+ [8] Emily Denton and Rob Fergus. Stochastic video generation          Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai
+     with a learned prior. In International conference on machine         Wang, et al. Planning-oriented autonomous driving. In Pro-
+     learning, pages 1174–1183. PMLR, 2018. 2                         ceedings of the IEEE/CVF Conference on Computer Vision
+ [9] Alexey Dosovitskiy, German Ros, Felipe Codevilla, Anto-         and Pattern Recognition, pages 17853–17862, 2023. 2
+     nio Lopez, and Vladlen Koltun. Carla: An open urban driv-      [22] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie
+     ing simulator. In Conference on robot learning, pages 1–16.          Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,
+    PMLR, 2017. 6                                               and Xinggang Wang.  Vad:  Vectorized scene representa-
+[10] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim            tion for efficient autonomous driving. In Proceedings of the
+      Entezari, Jonas M¨uller, Harry Saini, Yam Levi, Dominik         IEEE/CVF International Conference on Computer Vision,
+     Lorenz, Axel Sauer, Frederic Boesel, et al.  Scaling recti-          pages 8340–8350, 2023. 2
+      fied flow transformers for high-resolution image synthesis.      [23] Junpeng Jiang, Gangyi Hong, Lijun Zhou, Enhui Ma, Heng-
+     In Forty-first International Conference on Machine Learn-           tong Hu, Xia Zhou,  Jie Xiang, Fan Liu, Kaicheng Yu,
+      ing, 2024. 2, 3, 4, 5, 1                                         Haiyang Sun, et al. Dive: Dit-based video generation with
+[11] Flux. Flux ai studio. URL: https://fluxai.studio/,          enhanced control. arXiv preprint arXiv:2409.01595, 2024.
+     2024. 3                                                                     2, 3, 5, 6, 1
+[12] Ruiyuan Gao, Kai Chen, Enze Xie, Lanqing Hong, Zhenguo      [24] Seung Wook Kim, Jonah Philion, Antonio Torralba, and
+      Li, Dit-Yan Yeung, and Qiang Xu. Magicdrive: Street view           Sanja Fidler. Drivegan: Towards a controllable high-quality
+     generation with diverse 3d geometry control. arXiv preprint           neural simulation.  In Proceedings of the IEEE/CVF Con-
+     arXiv:2310.02601, 2023. 2, 3, 5, 8, 1                                  ference on Computer Vision and Pattern Recognition, pages
+[13] Ruiqi Gao, Aleksander Holynski, Philipp Henzler, Arthur          5820–5829, 2021. 2, 5
+     Brussee,   Ricardo  Martin-Brualla,   Pratul   Srinivasan,      [25] Yitong Li, Zhe Gan, Yelong Shen, Jingjing Liu, Yu Cheng,
+     Jonathan T Barron, and Ben Poole. Cat3d: Create anything          Yuexin Wu, Lawrence Carin, David Carlson, and Jianfeng
+      in 3d with multi-view diffusion models.   arXiv preprint          Gao.  Storygan: A sequential conditional gan for story vi-
+     arXiv:2405.10314, 2024. 4                                               sualization. In Proceedings of the IEEE/CVF conference on
+[14] Shenyuan Gao,  Jiazhi Yang, Li Chen, Kashyap Chitta,          computer vision and pattern recognition, pages 6329–6338,
+     Yihang Qiu, Andreas Geiger, Jun Zhang, and Hongyang           2019. 2

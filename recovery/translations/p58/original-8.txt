@@ -1,0 +1,65 @@
+    Real Camera Views
+                                                              +3s
+
+
+
+    Generation w/ Box Reduce
+                                                              +3s
+
+
+
+    Generation w/ Box Spatial-Temporal Encoding (ours)
+                                                              +3s
+
+
+
+
+Figure 10. Visual Effect of Spatial-Temporal Encoding for Boxes. For videos with spatial-temporal latent encoding, a simple global
+reduce baseline can cause artifacts and trailing effects in object trajectories across viewpoints (we highlight them with red boxes). Our
+spatial-temporal encoding effectively resolves this, maintaining object clarity and accurate motion trajectories.
+
+
+Training Data            FVD↓  mAP↑  mIoU↑                      First-16-  Avg. of Per-16-Frame
+                                                              Resolution
+17×224×400                 97.21    10.17    12.42                  Frame   2×      3×      4×
+(1-65)-224×400              100.73   10.51    12.74                                                  424×800   530.65   562.99            /                /
+17×(224×440 - 424×800)     96.34    14.91    17.53
+                                                  848×1600   559.70   573.46     583.50    585.89
+1-65×(224×440 - 424×800)   99.66    15.44    18.26
+                                                                  Table 5. Generation Quality for Videos Longer than Training.
+Table 4. Comparison between Different Training Configura-                                            We randomly sample 10 sequences from the nuScenes validation
+tions. To test adaptation ability for higher resolution and longer                                                                              set and report FVD (the lower the better). n×: n times of maxi-
+videos, all the models load a pre-trained weight for short videos                                          mum training frame number, i.e., 129 frames for 424×800 and 33
+(9×424×800) and are trained with the same GPU hours.                                                                          for 848×1600. /: exceed the maximum frame of dataset.
+
+(see Section 6).  Thus, we combine both resolutions and      trollability (examples shown in Figure 5 and more videos
+frame lengths, effectively balancing the trade-offs between     can be found on our project page). Moreover, mixed train-
+video quality, controllability, and model functionality.          ing on Waymo and nuScenes datasets further enhanced the
+                                                         model’s ability to generate videos with varying perspec-
+6. Applications                                                    tives, improving overall quality. The final model achieved
+                                                       an FVD of 105.17 on Waymo and 74.30 on nuScenes, sur-
+Extrapolation for Longer Video Generation.  Through
+                                                             passing results in Table 2.
+variable  length and  resolution  training  (Section  4.5),
+MagicDrive-V2 effectively generates videos exceeding the                                                          7. Conclusion and Discussion
+training setup’s length.  Though trained on videos up to
+33×848×1600 and 241×224×400, MagicDrive-V2 suc-     In this paper, we presented MagicDrive-V2, an innova-
+cessfully produces 241×848×1600 videos (full length and      tive framework for high-resolution and long video synthe-
+full resolution of nuScenes), which are 8× the length of the      sis with precise control, specifically tailored for applica-
+training samples, as demonstrated in Figure 8 and videos      tions like autonomous driving.  By introducing MVDiT
+on our project page.  To further validate this capability,     block and spatial-temporal conditional encoding module,
+we compare the first-16-frame FVD for short videos (17     MagicDrive-V2 effectively addresses the challenges of scal-
+frames) and per-16-frame FVD for longer videos (65 frames      ability and geometry control in video generation with the
+and above). As shown in Table 5, the 16-frame FVDs re-    DiT architecture and 3D VAE. Our approach also introduces
+main consistent across both seen and extrapolated configu-      richer contextual description for driving video generation,
+rations, extending to 129×848×1600×6 generation (this is     and a progressive training strategy with variable length and
+not the upper limit; please see note in the Appendix). This      resolution adaption, enhancing the model’s generation abil-
+affirms the model’s robust generalization capability.                 ity.  Extensive experiments demonstrate that MagicDrive-
+Fast Generalization on Other Datasets. To evaluate the    V2 generates realistic videos that maintain spatial and tem-
+generalization of MagicDrive-V2, we fine-tuned the Stage     poral coherence, significantly surpassing previous methods
+3 model on the Waymo dataset [34], enabling rapid genera-      in resolution and frame count, opening new possibilities for
+tion of 3-view videos in 1 day (1k+ steps) with strong con-     simulations and other applications in autonomous driving.
+
+
+
+                                                     28142

@@ -1,0 +1,31 @@
+Figure 20. Examples of Vehicle Cut-in.
+Figure 21. Examples of VRU Cut-in.
+Figure 22. Examples of VRU Cross.
+Long-Short Parking focuses on analyzing the parking time
+of the target vehicle. Whether the target vehicle is consid-
+ered to be long-term or short-term parking (e.g., waiting for
+the traffic light, yielding, ever-changing passengers) is de-
+termined by whether the ego vehicle needs to perform a de-
+tour or execute an escape maneuver. Examples are shown
+in Fig. 23.
+Vehicle & VRU Behavior focuses on describing events that
+have occurred, with an emphasis on understanding and in-
+terpreting behaviors in the traffic environment. Vehicle be-
+Figure 23. Examples of Long-Short Parking.
+Figure 24. Examples of the pedestrian gesture of VRU Behavior.
+havior is characterized by longitudinal and lateral move-
+ments, capturing actions such as acceleration, braking, and
+lane changes. VRU behavior encompasses critical maneu-
+vers, including cut-in and crossing actions, which are essen-
+tial for predicting potential conflicts. Additionally, pedes-
+trian gesture analysis is incorporated to assess claims of
+right of way, providing a deeper evaluation of interactions
+between pedestrians and vehicles. Examples are shown in
+Fig. 24.
+Figure 25. Examples of Key Object Detection.
+Key Object Detection refers to the identification of objects
+that play a critical role in determining the vehicle’s abil-
+ity to maintain its current trajectory or safely execute lane
+changes to the left or right. These key objects may include
+vehicles, obstacles, or environmental elements that directly
+7

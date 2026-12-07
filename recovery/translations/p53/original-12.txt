@@ -1,0 +1,60 @@
+     network for real-time semantic mapping in dynamic environ-      [82] Z. Zhang, F. Lin, H. Liu, J. Morales, H. Zhang, K. Yamada,
+     ments. IEEE Robotics and Automation Letters, 7(3):8439–           V. B. Kolachalama, and V. Saligrama. Gps: A probabilis-
+     8446, 2022. 2, 3                                                                   tic distributional similarity with gumbel priors for set-to-set
+[69] S. Xie, J. Li, and J. Wang. A cognition-inspired trajectory           matching.  In The Thirteenth International Conference on
+     prediction method for vehicles in interactive scenarios. IET          Learning Representations, 2025. 1
+      Intelligent Transport Systems, 17(8):1544–1559, 2023. 3         [83] L. Zhao, X. Xu, Z. Wang, Y. Zhang, B. Zhang, W. Zheng,
+[70] S. Xing,  L. Guo,  H. Hua,  S. Lee,  P.  Li,  Y. Wang,          D. Du, J. Zhou, and J. Lu. Lowrankocc: tensor decompo-
+     Z. Wang, and Z. Tu. Demystifying the visual quality para-             sition and low-rank recovery for vision-based 3d semantic
+    dox in multimodal large language models.  arXiv preprint          occupancy prediction. In Proceedings of the IEEE/CVF Con-
+     arXiv:2506.15645, 2025. 1                                           ference on Computer Vision and Pattern Recognition, pages
+[71] S. Xing, H. Hua, X. Gao, S. Zhu, R. Li, K. Tian, X. Li,          9806–9815, 2024. 2
+     H. Huang, T. Yang, Z. Wang, et al. Autotrust: Benchmark-      [84] Z. Zhao, C. Hua, F. Berto, K. Lee, Z. Ma, J. Li, and J. Park.
+     ing trustworthiness in large vision language models for au-           Trajevo:  Trajectory prediction heuristics design via llm-
+     tonomous driving. arXiv preprint arXiv:2412.15206, 2024.           driven evolution.  arXiv preprint arXiv:2508.05616, 2025.
+    1                                                         3
+[72] S. Xing, C. Qian, Y. Wang, H. Hua, K. Tian, Y. Zhou, and      [85] W. Zheng, W. Chen, Y. Huang, B. Zhang, Y. Duan, and J. Lu.
+     Z. Tu.  Openemma:  Open-source multimodal model for          Occworld: Learning a 3d occupancy world model for au-
+     end-to-end autonomous driving. In Proceedings of the Win-          tonomous driving.  In European Conference on Computer
+      ter Conference on Applications of Computer Vision, pages            Vision, pages 55–72. Springer, 2025. 1, 3, 5, 6, 7, 8
+     1001–1009, 2025. 1                                            [86] R. Zhou, H. Zhou, H. Gao, M. Tomizuka, J. Li, and Z. Xu.
+[73] S. Xing, Z. Sun, S. Xie, K. Chen, Y. Huang, Y. Wang, J. Li,           Grouptron: Dynamic multi-scale graph convolutional net-
+     D. Song, and Z. Tu. Can large vision language models read          works for group-aware dense crowd trajectory forecasting.
+    maps like a human? arXiv preprint arXiv:2503.14607, 2025.           In 2022 International Conference on Robotics and Automa-
+    1                                                                         tion (ICRA), pages 805–811. IEEE, 2022. 3
+[74] S. Xing, Y. Wang, P. Li, R. Bai, Y. Wang, C. Qian, H. Yao,      [87] Z. Zhou, L. Ye, J. Wang, K. Wu, and K. Lu. Hivt: Hierar-
+     and Z. Tu. Re-align: Aligning vision language models via            chical vector transformer for multi-agent motion prediction.
+     retrieval-augmented direct preference optimization.  arXiv           In Proceedings of the IEEE/CVF Conference on Computer
+     preprint arXiv:2502.13146, 2025. 1                                   Vision and Pattern Recognition, pages 8823–8833, 2022. 1
+[75] R. Xu, H. Xiang, X. Xia, X. Han, J. Li, and J. Ma. Opv2v:      [88]  J. Zhuang, H. Jin, Y. Zhang, Z. Kang, W. Zhang, G. G.
+    An open benchmark dataset and fusion pipeline for percep-           Dagher, and H. Wang. Exploring the vulnerability of the con-
+      tion with vehicle-to-vehicle communication. In 2022 Inter-             tent moderation guardrail in large language models via intent
+     national Conference on Robotics and Automation (ICRA),           manipulation. arXiv preprint arXiv:2505.18556, 2025. 1
+     pages 2583–2589. IEEE, 2022. 2, 4, 9
+[76] R. X. Xu, Z. Tu, H. Xiang, W. Shao, B. Zhou, and J. Ma.
+     Cobevt: Cooperative bird’s eye view semantic segmentation
+     with sparse transformers. In Conference on Robot Learning
+     (CoRL), 2022. 2
+[77] Z. Xu, R. Zhou, Y. Yin, H. Gao, M. Tomizuka, and J. Li.
+     Matrix: Multi-agent trajectory generation with diverse con-
+      texts.  In 2024 IEEE International Conference on Robotics
+    and Automation (ICRA), pages 12650–12657. IEEE, 2024. 3
+[78]  J. Yao, X. Zhang, Y. Xia, A. K. Roy-Chowdhury, and J. Li.
+     Towards generalizable safety in crowd navigation via confor-
+    mal uncertainty handling. In Conference on Robot Learning
+     (CoRL), 2025. 3
+[79] Z. Ye, T. Jiang, C. Xu, Y. Li, and H. Zhao. Cvt-occ: Cost
+    volume temporal fusion for 3d occupancy prediction.  In
+     European Conference on Computer Vision, pages 381–397.
+     Springer, 2024. 1, 2, 6, 8, 9
+[80]  J. Zhang, W. Chen, Y. Wang, R. Vasudevan, and M. Johnson-
+     Roberson. Point set voting for partial point cloud analysis.
+    IEEE Robotics and Automation Letters, 6(2):596–603, 2021.
+    1
+[81] Y. Zhang, J. Zhang, Z. Wang, J. Xu, and D. Huang. Vision-
+     based 3d occupancy prediction in autonomous driving: a re-
+     view and outlook. arXiv preprint arXiv:2405.02595, 2024.
+    1
+
+
+                                                 12

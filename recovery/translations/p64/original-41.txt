@@ -1,0 +1,54 @@
+Omnidrive: A holistic llm-agent framework for autonomous
+driving with 3d perception, reasoning and planning. arXiv
+preprint arXiv:2405.01533, 2024. 2, 6
+[69] Licheng Wen, Daocheng Fu, Xin Li, Xinyu Cai, Tao Ma,
+Pinlong Cai, Min Dou, Botian Shi, Liang He, and Yu Qiao.
+Dilu: A knowledge-driven approach to autonomous driving
+with large language models. In International Conference on
+Learning Representations, 2024. 2, 3
+[70] Dongming Wu, Wencheng Han, Tiancai Wang, Yingfei Liu,
+Xiangyu Zhang, and Jianbing Shen.
+Language prompt
+for autonomous driving. arXiv preprint arXiv:2309.04379,
+2023. 3, 5
+[71] Shaoyuan Xie, Lingdong Kong, Wenwei Zhang, Jiawei Ren,
+Liang Pan, Kai Chen, and Ziwei Liu. Benchmarking and im-
+proving bird’s eye view perception robustness in autonomous
+driving. arXiv preprint arXiv:2405.17426, 2024. 3, 5, 10, 16
+[72] Yiran Xu, Xiaoyin Yang, Lihang Gong, Hsuan-Chu Lin, Tz-
+Ying Wu, Yunsheng Li, and Nuno Vasconcelos. Explain-
+able object-induced action decision for autonomous vehicles.
+In IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 9523–9532, 2020. 2, 3, 5
+[73] Yi Xu, Yuxin Hu, Zaiwei Zhang, Gregory P Meyer,
+Siva Karthik Mustikovela, Siddhartha Srinivasa, Eric M
+Wolff, and Xin Huang.
+Vlm-ad: End-to-end autonomous
+driving through vision-language model supervision. arXiv
+preprint arXiv:2412.14446, 2024. 3
+[74] Zhenhua Xu, Yujia Zhang, Enze Xie, Zhen Zhao, Yong Guo,
+Kwan-Yee K Wong, Zhenguo Li, and Hengshuang Zhao.
+Drivegpt4: Interpretable end-to-end autonomous driving via
+large language model. IEEE Robotics and Automation Let-
+ters, 9(10):8186–8193, 2024. 2, 3, 6
+[75] Jingkang Yang, Yuhao Dong, Shuai Liu, Bo Li, Ziyue Wang,
+Haoran Tan, Chencheng Jiang, Jiamu Kang, Yuanhan Zhang,
+Kaiyang Zhou, et al. Octopus: Embodied vision-language
+programmer from environmental feedback.
+In European
+Conference on Computer Vision, pages 20–38. Springer,
+2025. 3
+[76] Zhenjie Yang, Xiaosong Jia, Hongyang Li, and Junchi Yan.
+A survey of large language models for autonomous driving.
+arXiv preprint arXiv:2311.01043, 2023. 2, 3, 4
+[77] Chenyu Yi, Siyuan Yang, Haoliang Li, Yap-peng Tan, and
+Alex Kot. Benchmarking the robustness of spatial-temporal
+models against corruptions. In Advances in Neural Informa-
+tion Processing Systems, 2021. 16
+[78] Fisher Yu, Haofeng Chen, Xin Wang, Wenqi Xian, Yingying
+Chen, Fangchen Liu, Vashisht Madhavan, and Trevor Dar-
+rell. Bdd100k: A diverse driving dataset for heterogeneous
+multitask learning. In IEEE/CVF Conference on Computer
+Vision and Pattern Recognition, pages 2636–2645, 2020. 2,
+3, 12
+41

@@ -1,0 +1,8 @@
+{
+  "pages": 14,
+  "images": 15,
+  "expected_assets": 15,
+  "font": "embedded TrueType UMing; cmap checked",
+  "visual_review": "All source asset crops and all 14 final pages visually inspected; no missing content, clipping or overlap",
+  "imported": true
+}

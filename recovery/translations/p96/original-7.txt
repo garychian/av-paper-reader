@@ -1,0 +1,53 @@
+ideal position than the original annotated box, as they fit the     can be seen in Fig. 3b. In contrast, when a box was fitted to a
+auxiliary motion-compensated sensor detections tightly.          set of LiDAR points with negative time offsets, it means that
+                                                                                             it is behind where it should have been (as in Figs. 1b and 1c),
+4.3. Quantitative results                                                                   resulting in a negative original minus corrected longitudinal
+Table 1 shows results for the mentioned datasets and se-      distance error, which can be seen in Figs. 3c and 3d.
+quences. All cases show a clear improvement in the IPD.            Finally, Fig. 4 shows the relationship between the EDE
+                                                      and both the speed of the annotated tracks and the distance
+                        Average                      between the tracks and the ego vehicle, for the 3 studied           Dataset                 IPD
+                        Speed                             datasets.  Specifically, in Fig. 4a it can be observed that
+         Argoverse 2      11.12 m/s   +17.53 %            the annotation error tends to increase with speed.  This,
+    MAN TruckScenes   13.58 m/s   +30.45 %            again, confirms the hypothesis that the error is systematic
+           Proprietary      15.61 m/s   +27.99 %          and caused by not considering object dynamics during the
+                                                              annotation process, as it is amplified the more dynamic the
+Table 1. Average Speed and IPD on 10 sequences of each of 3      objects are. Additionally, Fig. 4b shows that the annotation
+datasets. Only boxes whose speed is at least 3 m/s are included.       error is not correlated with the object distance to ego. More
+                                                                 notably, near objects, which are typically more critical to an
+   Figure 3 shows the distribution of EDE (Fig. 3a) and                                                     autonomous driving task than farther objects, are as suscep-
+DEDE along the x and y axes of the boxes (Figs. 3b to 3d,                                                                         tible to annotation errors as any other object in the scene.
+respectively, for each dataset), taken as the position of the
+original boxes minus the position of the corrected boxes.     4.4. Impact on downstream tasks and benchmarks
+Moreover, Tab. 2 shows the SDEDE along the x and y axes
+                                                     While it is beyond the scope of this paper to evaluate orof the boxes. From Fig. 3a, it can be seen that the boxes in
+                                                                 correct the annotation error in complete datasets, we designthe original datasets are incorrectly placed by up to 2.5 m.
+                                                       an experiment to get an indication of the impact that theIn addition, according to Figs. 3b to 3d and Tab. 2, the
+                                                                   errors may have on downstream tasks and benchmarks.strongest component of the errors is observed along the x
+axes of the boxes, which define their direction of travel.       Based on the limited sequences studied, the annotation
+This confirms the hypothesis that most of the error is intro-      error could be on the order of magnitude indicated in Tab. 2.
+duced due to incomplete handling of sensor data in dynamic     In our experiment, we take as an example the Argoverse
+objects during the annotation process.                      2 dataset and the object detection network VoxelNeXt [22]
+                                                          with its public checkpoint weights. We assume that the orig-
+           Dataset      SDEDE-x  SDEDE-y             inal annotations are error-free, then check if and how much
+         Argoverse 2         1.36 m      0.55 m            the object detection benchmark metrics [23] change when
+   MAN TruckScenes      2.54 m      1.19 m            the validation annotations are modified by injecting random
+          Proprietary          2.17 m      0.69 m            errors according to the distribution of Tab. 2.
+
+Table 2. SDEDE on 10 sequences of each of 3 datasets. Only        Method       Val. data  AP   ATE   CDS
+boxes whose speed is at least 3 m/s are included.                  VoxelNeXt [22]    Original   30.5   0.461 m   23.0
+                                              FSD [24]       Original   28.2             -   22.7
+   Furthermore, Figs. 3b to 3d show that the longitudinal      VoxelNeXt [22]   Modified   26.0   0.650 m   18.7
+error is skewed towards different directions for different
+datasets. For Argoverse 2, it is skewed towards positive er-      Table 3. The impact that modifying the Argoverse 2 validation
+rors; whereas for MAN TruckScenes and our proprietary       split according to the error distribution of Tab. 2 has on metrics
+dataset, it is skewed towards negative errors.  This is ex-     and benchmarks is larger than the amount by which VoxelNeXt
+plained by the fact that the annotation samples in the Argo-     became state-of-the-art ahead of FSD.
+verse 2 dataset include sensor detections with time offsets
+between 0 ms and 100 ms; whereas the MAN TruckScenes       The results can be seen in Tab. 3: the Argoverse 2 metrics
+and our proprietary dataset’s are between −50 ms and     Average Precision (AP), Average Translation Error (ATE),50 ms, but scanning the road section where most traffic par-     and Composite Detection Score (CDS) are degraded by
+ticipants are (left of ego vehicle) at negative time offsets and     an amount greater than the margin by which this network
+outside of the road (right of ego vehicle) at positive time off-    became state-of-the-art on the Argoverse 2 object detec-
+sets. Whenever a box was fitted to a set of LiDAR points      tion benchmark. Likewise, one could arguably expect the
+with positive time offsets, it means that it is ahead of where     performance in real scenarios to be degraded by similar
+it should have been (as in Fig. 1a), resulting in a positive     amounts due to the existing errors in the training splits of
+original minus corrected longitudinal distance error, which      datasets with which networks are trained.

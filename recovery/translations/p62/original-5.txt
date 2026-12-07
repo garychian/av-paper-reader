@@ -1,0 +1,61 @@
+      Ct = [ DFS(V t, {(vi, vj) | Ss(vi, vj) ≥θ})    (3)      points, calculated by the carefully designed formula:
+
+            k
+                                                                    n                     n
+                                                  Skc = LLMc( [ OLLMkj ), [Sks , Ske ] = F( [ Wj)   (5)
+where safety score Ss determines edges and Φ(·) merges all                    j=0                     j=0
+groups that intersect between history group Ht−1 and cur-
+rent group Ct. Negotiations are then carried out within each     where W is the predicted waypoints and F the score calcu-
+group, allowing for local optimization of driving policies,      lation formula. Finally, the evaluator provides feedback R
+which contributes to improved overall performance.            through a classifier Ψ, criticizing scores that fail to meet the
+LLM-based negotiator.  The LLM-based negotiator con-     required standards.
+ducts human-like language negotiation with other vehicles
+                                        R = Ψ(Skc , Sks , Ske )                 (6)in the group.  Inputs include ego vehicle’s current speed,
+intention, other cars’ broadcast information, history conver-
+                                                          This criticism is used as input for the next round of negoti-
+sation and critic’s suggestion if exist. Since the inference
+                                                                     ation, guiding the system towards an optimal driving policy
+time of an LLM is proportional to the output length, we have
+                                                    by encouraging faster convergence.
+carefully designed the prompts to ensure concise informa-
+tion transmission and employed prompt caching techniques      4.2.2. VLM-based Intention Planner
+to maintain timeliness.  The LLM-based negotiator inte-                                                  The VLM-based intention planner utilizes the generalized
+grates the shared information from group members, con-                                                      knowledge embedded in language models to recognize un-
+sider past conversations, and combine feedback from eval-                                                              usual objects and deal with complex scenes, providing more
+uators to output information that may include self actions,                                                                       holistic decision support. The focus is to provide optimal
+requests or responses to others. In a group that has n vehi-                                                                 high-level driving intention to accurately guide the down-
+cles, the negotiator output of the ith vehicle at round K is:     stream planner. To comprehensively and efficiently activate
+                                                                the understanding and decision-making capabilities of the
+                    n   K  n                    VLM-based intention planner, we have carefully designed
+  OLLMKi = LLMi(fP( [ Ij, [ [ OLLMkj , SK−1)  (4)     a hierarchical prompt generation process and limited output
+                     j=0   k=0 j=0                         format. The prompt contains perception results written in
+                                                       an intelligible format, providing accurate environment in-
+  where I denotes the current information shared by vehi-                                                              formation. To collect reasonable driving intention in differ-
+cles in the group, including speed, intention, and position,                                                                ent environments, we use V2Xverse [8] platform and em-
+and S the evaluator’s suggestion, fP the prompt generation                                                           ploy an expert agent [1] to record driving data, capturing a
+process. Since the used LLM is not trained on a specific                                                     wide range of urban scenarios. Driving intentions are de-
+domain, this paradigm differs from previous multi-vehicle                                                                 fined as navigation intentions and speed intentions. Navi-
+cooperative driving approaches by not requiring each vehi-                                                              gation intentions are derived from the ground truth naviga-
+cle to be equipped with a specific model, demonstrating the                                                                   tion instructions, while speed intentions are extracted from
+versatility and broad applicability of LLM.                                                                the expert’s driving speed. To adapt the VLM to the spe-
+Negotiation Quality Evaluator.  The negotiation quality       cific task of driving intention assessment, we utilize the pro-
+evaluator acts as a critic, assessing the negotiation perfor-     cessed driving data for transfer learning based on LoRA.
+mance based on future planning and generating feedback
+related to consensus, safety, and efficiency concerns. The     4.3. Low-level Planning Layer
+evaluation process follows three key steps: sum, score, and    The low-level planning layer focuses on real-time exe-
+criticize. To initiate the evaluation, the evaluator can be ac-      cution, translating high-level intentions into geometrically
+tivated on a random vehicle within the group. Based on the      feasible trajectories and control commands. The key com-
+current round conversation, the evaluator first sums each ve-     ponent is the intention-guided waypoint planner, operating
+hicle’s actions using LLM, transforming them into driving      at high frequency to conduct precise planning guided by
+intention formats, and then distributes the results to all vehi-      driving intentions.
+cles. Each vehicle’s waypoint planner uses the summed in-
+                                                                     4.3.1. Intention-guided Waypoint Plannertentions as input, generates planned waypoints, and broad-
+casts these plans to assist in the evaluation. The evaluator    The Intention-guided waypoint planner acts a bridge con-
+conducts the scoring process by assessing three key aspects     necting high-level driving intentions and low-level imple-
+— consensus, safety, and efficiency. Consensus score Sc     mentation paths. The challenge lies in how to precisely map
+is judged by LLM, indicating whether every vehicle in the      high-level intentions to specific scenarios as usable way-
+group is willing to execute the reached policy. Both safety      points. Our design consists of two main parts: intention-
+score Ss and efficiency score Se are derived from the way-     to-waypoint data generation and the model structure.
+
+
+                                                 5

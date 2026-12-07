@@ -1,0 +1,68 @@
+     European Conference on Computer Vision, pages 533–549.          Conference on Computer Vision, pages 161–177. Springer,
+     Springer, 2022. 1, 2                                              2025. 2, 3
+[20] Yihan Hu, Jiazhi Yang, Li Chen, Keyu Li, Chonghao Sima,      [31] Enhui Ma, Lijun Zhou, Tao Tang, Zhan Zhang, Dong
+     Xizhou Zhu, Siqi Chai, Senyao Du, Tianwei Lin, Wenhai          Han, Junpeng Jiang, Kun Zhan, Peng Jia, Xianpeng Lang,
+    Wang, et al. Planning-oriented autonomous driving. In Pro-          Haiyang Sun, et al. Unleashing generalization of end-to-end
+     ceedings of the IEEE/CVF Conference on Computer Vision          autonomous driving with controllable long video generation.
+    and Pattern Recognition, pages 17853–17862, 2023. 2, 6             arXiv preprint arXiv:2406.01349, 2024. 2, 3
+[21] Bo Jiang, Shaoyu Chen, Qing Xu, Bencheng Liao, Jiajie      [32] Zhongjian Qiao,  Jiafei Lyu, Kechen  Jiao, Qi Liu, and
+     Chen, Helong Zhou, Qian Zhang, Wenyu Liu, Chang Huang,         Xiu Li.  Sumo:  Search-based uncertainty estimation for
+     and Xinggang Wang.  Vad:  Vectorized scene representa-          model-based offline reinforcement learning. arXiv preprint
+      tion for efficient autonomous driving. In Proceedings of the           arXiv:2408.12970, 2024. 2, 3
+    IEEE/CVF International Conference on Computer Vision,      [33] Maxime Raafat. BlenderNeRF, 2024. 4, 7, 2
+     pages 8340–8350, 2023. 1, 2, 6                                  [34] Katrin Renz, Kashyap Chitta, Otniel-Bogdan Mercea, A
+[22] Alex Kendall,  Jeffrey Hawke, David Janz, Przemyslaw          Koepke, Zeynep Akata, and Andreas Geiger. Plant: Explain-
+     Mazur, Daniele Reda, John-Mark Allen, Vinh-Dieu Lam,           able planning transformers via object-level representations.
+                                                                      arXiv preprint arXiv:2210.14222, 2022. 2     Alex Bewley, and Amar Shah. Learning to drive in a day.
+     In 2019 international conference on robotics and automation      [35] Andrew Sanders. An introduction to Unreal engine 4. AK
+     (ICRA), pages 8248–8254. IEEE, 2019. 1, 2                        Peters/CRC Press, 2016. 3
+                                                                     [36] Hao Shao, Letian Wang, Ruobing Chen, Hongsheng Li, and[23] Bernhard Kerbl, Georgios Kopanas, Thomas Leimk¨uhler,
+                                                        Yu Liu.  Safety-enhanced autonomous driving using inter-     and George Drettakis.  3d gaussian splatting for real-time
+                                                                             pretable sensor fusion transformer. In Conference on Robot     radiance field rendering. ACM Trans. Graph., 42(4):139–1,
+                                                                       Learning, pages 726–737. PMLR, 2023. 1, 2     2023. 2
+                                                                     [37] Hao Shao, Letian Wang, Ruobing Chen, Steven L Waslan-
+[24] Quanyi  Li, Zhenghao Peng, Lan Feng, Qihang Zhang,
+                                                                                    der, Hongsheng Li, and Yu Liu. Reasonnet: End-to-end driv-
+     Zhenghai Xue, and Bolei Zhou.  Metadrive: Composing
+                                                                         ing with temporal and global reasoning. In Proceedings of
+     diverse driving scenarios for generalizable reinforcement
+                                                                            the IEEE/CVF conference on computer vision and pattern
+      learning. IEEE transactions on pattern analysis and machine
+                                                                             recognition, pages 13723–13733, 2023. 1, 2
+      intelligence, 45(3):3461–3475, 2022. 2, 3
+                                                                     [38] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien
+[25] Quanyi Li, Zhenghao Mark Peng, Lan Feng, Zhizheng Liu,
+                                                                   Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,
+    Chenda Duan, Wenjie Mo, and Bolei Zhou.  Scenarionet:
+                                                                 Yuning Chai, Benjamin Caine, et al. Scalability in perception
+     Open-source platform for large-scale traffic scenario simula-
+                                                                                for autonomous driving: Waymo open dataset. In Proceed-
+      tion and modeling. Advances in neural information process-
+                                                                           ings of the IEEE/CVF conference on computer vision and
+     ing systems, 36, 2024. 3
+                                                                           pattern recognition, pages 2446–2454, 2020. 3, 4, 6, 1, 2
+[26] Zhiqi Li, Wenhai Wang, Hongyang Li, Enze Xie, Chong-                                                                     [39] Alexander Swerdlow, Runsheng Xu, and Bolei Zhou. Street-
+     hao Sima, Tong Lu, Yu Qiao, and Jifeng Dai. Bevformer:                                                                 view image generation from a bird’s-eye view layout. IEEE
+     Learning bird’s-eye-view representation from multi-camera                                                                       Robotics and Automation Letters, 2024. 3, 4
+     images via spatiotemporal transformers.  In European con-                                                                     [40] Wenwen Tong, Jiangwei Xie, Tianyu Li, Yang Li, Han-
+     ference on computer vision, pages 1–18. Springer, 2022. 2                                                            ming Deng, Bo Dai, Lewei Lu, Hao Zhao, Junchi Yan, and
+[27] Zhiqi Li, Zhiding Yu, Shiyi Lan, Jiahan Li, Jan Kautz, Tong         Hongyang Li. 3d data augmentation for driving scenes on
+     Lu, and Jose M Alvarez. Is ego status all you need for open-           camera. In Chinese Conference on Pattern Recognition and
+     loop end-to-end autonomous driving?   In Proceedings of         Computer Vision (PRCV), pages 46–63. Springer, 2024. 3
+     the IEEE/CVF Conference on Computer Vision and Pattern                                                                     [41] Yuqing Wen, Yucheng Zhao, Yingfei Liu, Fan Jia, Yanhui
+     Recognition, pages 14864–14873, 2024. 3, 4, 6                                                             Wang, Chong Luo, Chi Zhang, Tiancai Wang, Xiaoyan Sun,
+[28] Carl Lindstr¨om, Georg Hess, Adam Lilja, Maryam Fatemi,          and Xiangyu Zhang. Panacea: Panoramic and controllable
+     Lars Hammarstrand,  Christoffer Petersson, and Lennart           video generation for autonomous driving. In Proceedings of
+     Svensson.  Are nerfs ready for autonomous driving?  to-            the IEEE/CVF Conference on Computer Vision and Pattern
+     wards closing the real-to-simulation gap. In Proceedings of           Recognition, pages 6902–6912, 2024. 3
+     the IEEE/CVF Conference on Computer Vision and Pattern      [42] Wenda Xu, Qian Wang, and John M Dolan. Autonomous ve-
+     Recognition, pages 4461–4471, 2024. 3                                 hicle motion planning via recurrent spline optimization. In
+[29] Genjia Liu, Yue Hu, Chenxin Xu, Weibo Mao, Junhao Ge,         2021 IEEE International Conference on Robotics and Au-
+     Zhengxiang Huang, Yifan Lu, Yinda Xu, Junkai Xia, Yafei           tomation (ICRA), pages 7730–7736. IEEE, 2021. 1, 2
+    Wang, et al.  Towards collaborative autonomous driving:      [43] Guohang Yan, Jiahao Pi, Jianfei Guo, Zhaotong Luo, Min
+     Simulation platform and end-to-end system. arXiv preprint          Dou, Nianchen Deng, Qiusheng Huang, Daocheng Fu,
+     arXiv:2404.09496, 2024. 2, 3                                    Licheng Wen, Pinlong Cai, et al.  Oasim:  an open and
+[30] William Ljungbergh, Adam Tonderski, Joakim Johnan-           adaptive simulator based on neural rendering for autonomous
+      der, Holger Caesar, Kalle ˚Astr¨om, Michael Felsberg, and            driving. arXiv preprint arXiv:2402.03830, 2024. 2, 3
+      Christoffer Petersson.  Neuroncap:  Photorealistic closed-      [44] Tianyi Yan, Dongming Wu, Wencheng Han, Junpeng Jiang,
+     loop safety testing for autonomous driving.  In European          Xia Zhou, Kun Zhan, Cheng zhong Xu, and Jianbing Shen.

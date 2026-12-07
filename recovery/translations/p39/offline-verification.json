@@ -1,0 +1,19 @@
+{
+  "pages": 13,
+  "source_pages": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "images": 13,
+  "expected_assets": 13,
+  "font": "embedded TrueType UMing",
+  "rendered_pages": 13,
+  "visual_review": "all contact-sheet pages inspected; no clipping, overlap or missing assets found",
+  "imported": true
+}

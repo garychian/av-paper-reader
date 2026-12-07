@@ -1,0 +1,62 @@
+B. Additional results                                                               Labeled data samples
+                                                                  Enc.  PT
+                                                                       1      10      102    103  104  105
+Here, we show additional results from our evaluation. For
+completeness we also report the numbers visualized as          UnO  4.7±2.2  4.9±1.9  17.6±0.7  26.4 31.0 34.1
+                                                  GASP  9.6±3.1  12.1±3.7  28.7±0.8  35.2 39.1 40.0graphs in the main manuscript.
+                                                          ✗    3.3±0.2  4.1±0.7  10.6±3.6  34.1 42.7 45.6
+B.1. Semantic BEV forecasting                                                  UnO  4.8±2.4  5.0±1.8  17.9±1.0  34.2 37.5 44.9
+First, in Tab. 6, we show the performance of GASP and         GASP  9.2±3.4  12.5±3.0  28.6±0.9  40.0 43.2 45.7
+UnO on the semantic BEV forecasting task using the Soft-
+IoU metric. The results follow the same trend as the Aver-      Table 8. Map segmentation mIoU (mean and std. dev) across a
+                                                         number of labeled samples with frozen (   ) and unfrozen (   ) sen-age Precision metrics shown in Tab. 7.
+                                                                       sor encoder. GASP outperforms the baseline across all amounts of
+                                                                          training samples indicating that the BEV features contain a richer
+                          Labeled data samples
+  Enc.  PT                                    BEV representation.
+                1       10      102    103  104  105
+
+      UnO  11.6±1.8  14.8±2.0  21.3±1.4  21.3 22.3 22.6
+     GASP  19.0±2.6  23.1±4.5  28.0±0.9  30.5 29.4 31.4                              Labeled data samples
+                                                                Enc.  PT
+      UnO  16.6±2.4  22.5±3.9  25.6±2.2  27.4 39.9 39.5                          100   103   104   105
+     GASP  26.8±2.2  27.9±1.4  29.0±2.8  36.0 39.6 41.0
+                                                                          Scratch   18.4   38.7   44.6   54.7
+Table 6. Semantic BEV forecasting performance (Soft-IoU) for             UnO     29.1   43.4   45.6   59.9
+GASP and UnO across different number of fine-tuning samples             GASP    41.3   47.1   49.0   60.9
+with frozen (   ) and unfrozen (   ) sensor encoder.
+
+                                                                  Table 9.  Average Precision (AP) for Semantic 4D Occupancy
+   For completeness, we show the detailed numbers from      Forecasting. We evaluate performance across different numbers
+Fig. 5 in Tab. 7                                                     of fine-tuning samples and report results for vehicle segmentation.
+
+
+                          Labeled data samples
+  Enc.  PT
+                1       10      102    103  104  105
+
+      UnO  17.8±3.2  34.8±2.1  52.4±0.8  55.6 57.7 57.8
+     GASP  30.0±7.3  52.7±2.0  61.2±0.4  65.7 66.2 66.1
+      UnO  25.6±3.7  41.4±4.2  52.4±0.8  61.1 72.1 73.3
+     GASP  45.7±2.3  56.0±0.9  61.1±0.9  68.8 73.6 74.7
+
+
+Table 7. BEV semantic forecasting performance (AP) showed
+across number of fine-tuning samples with frozen (    ) and un-
+frozen (   ) sensor encoder.
+
+
+B.2. Map segmentation
+
+In Tab. 8 we report detailed results for the map segmentation
+task showed in Sec. 4.2.
+
+B.3. Semantic 4D occupancy
+
+As an extension to the 3D semantic occupancy (BEV fore-
+casting) in Sec. 4.3 we can post-train the model on also in-
+cluding the height in the prediction, namely 4D (3D+time)
+occupancy.  Tab. 9 reports the Average Precision perfor-
+mance for UnO and GASP on the vehicle class. We note
+that GASP outperforms the baseline for all number of la-
+beled samples.

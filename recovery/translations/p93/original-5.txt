@@ -1,0 +1,49 @@
+           Images for reference                   Depth / Semantics                 Semantics / Height
+
+
+
+
+
+Figure 3. Predicted occupancy (colored by depth and height respectively) and DINOv2 features (mapped to RGB using the three most
+important features) projected into camera views, as well as a holistic view from slightly above and behind the ego vehicle. Different type of
+objects such as road, vehicles, buildings, and trees have different features, indicating the model has semantic understanding of the objects
+in the scene. The injected white box represents the ego vehicle for clarity.
+
+
+Feature evaluation (    ); We freeze the learned encoder and     improvements, such as better schedule, rotation augmenta-
+train only the head. This allows us to measure how relevant      tion, and missing ray supervision, boost performance be-
+the information encoded in the BEV features is. 2) Full net-     yond the originally reported numbers. For a fair compari-
+work adaptation (   ); We train both the encoder and heads.      son, we use our improved UnO as the baseline in all exper-
+This helps us assess how well the pre-trained model serves     iments.See Appendix A for more details.
+as a starting point for downstream tasks.  Last, we ablate                                          We evaluate performance using different amounts of la-
+the importance of different components of our pre-training                                                            beled samples n ∈[1, 105]. For low amounts of labeled data
+strategy in Sec. 4.6 and verify that downstream performance     (n ≤102), we observe significant variance in performance
+scales with the amount of unlabeled data in Sec. 4.7.                                                        depending on the samples used during training. Therefore,
+                                             we train with 10 different random seeds and report the mean
+                                                      and standard deviation of the evaluation results. At larger
+                                                       sample sizes (n ≥103), the variance is negligible.
+
+                                                            Unless specified otherwise, the point cloud input range
+                                                                              is x, y ∈±70m and z ∈[−2, 6] m with a pillar size of
+                                                   0.16×0.16 m2. We use Kpast = 3 lidar scans at an interval
+                                                              of 0.5 s. We train for 100, 000 steps with the Adam opti-
+                                                         mizer [28], a cosine annealing learning rate schedule with
+                                                          a maximum learning rate of 4 · 10−4 warming up for 2000
+                                                                     steps, and an effective batch size of 8. We follow [2] and
+                                                          use a buffer size of δ = 0.1 m for positive occupancy and
+                                             DINOv2 queries. For each training sample, NO+ = NO− =
+                                                0.9M queries are used from D+O and D−O respectively. DI-
+      0.0s         +0.5s         +1.0s         +1.5s       NOv2 features are reduced to their d = 16 principal com-
+                                                              ponents, determined on a randomly sampled subset of the
+Figure 4. Predicted future VLM features from a Bird’s Eye View.      training data. The features are cached for each image prior
+The model correctly predicts the car taking a right turn as well as      to training. Each sample uses NF = 100k queries from
+those going straight through the crossing.                 DF . For ego path we use buffers wego = 1m and sample
+                                NE+ = NE− = 10k queries from D+E and D−E. Rotation aug-
+                                                           mentations are sampled from θ ∈U(−20°, 20°). The loss
+4.1. Experimental setup and implementation details
+                                                          weights are set to λocc = 1.0, λdino = 0.5, and λego = 0.1.
+We reimplement UnO [2] as the baseline for our experi-   We train and evaluate our model using the Argoverse 2 [53]
+ments. To verify the correctness of our implementation, we      dataset. For online mapping, results are based on pre- and
+train and evaluate the model using the training schedule and      post-training on the geographically disjoint splits proposed
+evaluation protocol reported in the paper, and achieve per-      in [34] while other tasks use the original training and vali-
+formance on par with the published results. Our applicable     dation splits.

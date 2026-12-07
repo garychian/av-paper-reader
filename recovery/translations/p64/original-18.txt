@@ -1,0 +1,129 @@
+0
+5
+10
+15
+20
+25
+30
+35
+Actions
+0
+250
+500
+750
+1000
+1250
+1500
+1750
+2000
+Frequency
+is stopped
+is driving forward
+accelerates
+slows down
+slows to a stop
+nan
+stops
+is not moving
+is stopping
+is slowing to a stop
+is accelerating
+slows
+is driving down the street
+moves forward then comes to a stop
+drives forward
+is stopped at an intersection
+is slowing
+is slowing down
+heads down the street
+comes to a stop
+is turning right
+brakes and comes to a stop
+proceeds down the street
+is travelling down the road.
+is stopped.
+is driving forward slowly
+is turning left
+is stationary
+heads down the road
+has stopped
+accelerates to a constant speed
+turns right
+accelerates down the road
+is travelling down the road
+turns left
+is heading down the street
+is driving down the highway
+maintains speed
+Distribution of Car Actions
+Figure 19. BDD-X dataset [29]: detailed distribution of car actions. Only the actions with a frequency larger than 80 are visualized. The
+Stop actions and Turn actions are highlighted. We observe similar data distribution in balance as those in DriveLM [59], where turning
+actions only account for a small portion of all actions.
+• Phi-3 [1] is a language model developed by Microsoft,
+focusing on efficiency and performance in natural lan-
+guage understanding and generation tasks. It is designed
+to handle a wide range of applications, from conversa-
+tional agents to content creation.
+• Phi-3.5 [1] is an advanced version of Microsoft’s Phi se-
+ries, offering improved reasoning and mathematical capa-
+bilities comparable to larger models like GPT-4o. It main-
+tains efficiency while managing complex AI tasks across
+different languages.
+• LLaVA-1.5 [43] is an open-source large multimodal
+model that integrates vision and language understanding.
+With 13 billion parameters, it achieves state-of-the-art
+performance across multiple benchmarks, rivaling mod-
+els like GPT-4.
+• LLaVA-NeXT [44] is an evolution of the LLaVA series,
+enhancing multimodal capabilities by supporting multi-
+image, video, and 3D tasks within a unified large lan-
+guage model. It achieves state-of-the-art performance on
+a wide range of benchmarks, demonstrating strong video
+understanding through task transfer from images.
+• InterVL [12] is an open-source multimodal dialogue
+model developed by OpenGVLab.
+It closely approxi-
+mates the performance of proprietary models like GPT-
+4o, excelling in tasks that integrate visual and linguistic
+information, such as visual question answering and im-
+age captioning.
+• Oryx [17] is a unified multimodal architecture created by
+researchers from Tsinghua University and Tencent. It is
+designed for spatial-temporal understanding of images,
+videos, and multi-view 3D scenes, offering on-demand
+processing of visual inputs with arbitrary spatial sizes and
+temporal lengths.
+• Qwen2-VL [5, 67] is a large language model developed
+by Alibaba Cloud, available in both chat and pretrained
+versions. It delivers high-quality language generation and
+understanding capabilities, optimized for tasks requiring
+nuanced comprehension and generation of human lan-
+guage.
+• DriveLM-Agent [59] is a model from OpenDriveLab tai-
+lored for autonomous driving applications, focusing on
+graph-based visual question answering. It addresses chal-
+lenges in driving scenarios by integrating language un-
+derstanding with visual perception, enhancing decision-
+making processes in autonomous systems.
+• Dolphins [48] is a multimodal language model developed
+by NVIDIA for driving applications. It adeptly processes
+inputs such as video data, text instructions, and historical
+control signals to generate informed outputs, facilitating
+a comprehensive understanding of complex driving sce-
+narios.
+C.2. VLM Prompts
+We use the same system prompt for all the candidate VLMs,
+as shown in Fig. 20. We prompt the VLMs to explain for
+MCQs to facilitate the GPT evaluation based on their expla-
+nations.
+C.3. GPT Evaluations
+We include the detailed prompt we used for GPT evaluation
+here, we use the following prompt to evaluate MCQ ques-
+tions in the perception task as shown in Fig. 22. The DESC
+is used to prompt context information for accurate evalua-
+tion. Limited to the current drive-with-language dataset, we
+extract the natural language description of critical objects in
+the current environment to provide context information.
+The prompt for the open-ended perception task is shown
+in Fig. 23. Since the ground truth for open-ended questions
+18

@@ -1,0 +1,48 @@
+{
+  "paper_id": "p58",
+  "title": "MagicDrive-V2",
+  "translation_pages": 13,
+  "original_body_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "page_map": [
+    1,
+    2,
+    2,
+    3,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8,
+    9
+  ],
+  "sha256": "ba95447c6b45fb7c61d93acf565cdf04be7a9f233c248c874eb87d62ffe2338b",
+  "assets": {
+    "figures": 10,
+    "tables": 5,
+    "equations": 2,
+    "algorithms": 0
+  },
+  "offline_visual_checked": true,
+  "assets_visual_checked": true,
+  "original_pages_visual_checked": true,
+  "font_embedded": "UMing TrueType subfont 0",
+  "font_cmap_checked": true,
+  "pdfjs_checked": false,
+  "imported": false,
+  "verified": false,
+  "scope": "Original pages 1-8 complete body and page 9 acknowledgment; references pages 9-10 excluded; source contains no appendices",
+  "note": "Source resolution typo 224x440 retained in table; relative-to-interval interpretation of approx 8x marked translator note."
+}

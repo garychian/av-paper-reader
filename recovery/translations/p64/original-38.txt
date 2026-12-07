@@ -1,0 +1,125 @@
+References
+[1] Marah Abdin, Sam Ade Jacobs, Ammar Ahmad Awan, Jyoti
+Aneja, Ahmed Awadallah, Hany Awadalla, Nguyen Bach,
+Amit Bahree, Arash Bakhtiari, Harkirat Behl, et al. Phi-3
+technical report: A highly capable language model locally
+on your phone. arXiv preprint arXiv:2404.14219, 2024. 2,
+3, 7, 9, 10, 18, 20
+[2] Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ah-
+mad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida,
+Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al.
+Gpt-4 technical report.
+arXiv preprint arXiv:2303.08774,
+2023. 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 17, 19, 20
+[3] Mousumi Akter, Naman Bansal, and Shubhra Kanti Kar-
+maker. Revisiting automatic evaluation of extractive summa-
+rization task: Can we do better than rouge? In Findings of
+the Association for Computational Linguistics, pages 1547–
+1560, 2022. 3
+[4] Peter Anderson, Basura Fernando, Mark Johnson, and
+Stephen Gould. Spice: Semantic propositional image cap-
+tion evaluation. In European Conference on Computer Vi-
+sion, pages 382–398, 2016. 3
+[5] Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xi-
+aodong Deng, Yang Fan, Wenbin Ge, Yu Han, Fei Huang,
+Binyuan Hui, Luo Ji, Mei Li, Junyang Lin, Runji Lin, Day-
+iheng Liu, Gao Liu, Chengqiang Lu, Keming Lu, Jianxin
+Ma, Rui Men, Xingzhang Ren, Xuancheng Ren, Chuanqi
+Tan, Sinan Tan, Jianhong Tu, Peng Wang, Shijie Wang, Wei
+Wang, Shengguang Wu, Benfeng Xu, Jin Xu, An Yang,
+Hao Yang, Jian Yang, Shusheng Yang, Yang Yao, Bowen
+Yu, Hongyi Yuan, Zheng Yuan, Jianwei Zhang, Xingxuan
+Zhang, Yichang Zhang, Zhenru Zhang, Chang Zhou, Jingren
+Zhou, Xiaohuan Zhou, and Tianhang Zhu. Qwen technical
+report. arXiv preprint arXiv:2309.16609, 2023. 2, 3, 18
+[6] Anthony Brohan, Noah Brown, Justice Carbajal, Yevgen
+Chebotar, Xi Chen, Krzysztof Choromanski, Tianli Ding,
+Danny Driess, Avinava Dubey, Chelsea Finn, et al. Rt-2:
+Vision-language-action models transfer web knowledge to
+robotic control. arXiv preprint arXiv:2307.15818, 2023. 3
+[7] Holger Caesar, Varun Bankiti, Alex H Lang, Sourabh Vora,
+Venice Erin Liong, Qiang Xu, Anush Krishnan, Yu Pan, Gi-
+ancarlo Baldan, and Oscar Beijbom.
+nuscenes: A multi-
+modal dataset for autonomous driving. In IEEE/CVF Con-
+ference on Computer Vision and Pattern Recognition, pages
+11621–11631, 2020. 4
+[8] Boyuan Chen, Zhuo Xu, Sean Kirmani, Brain Ichter, Dorsa
+Sadigh, Leonidas Guibas, and Fei Xia. Spatialvlm: Endow-
+ing vision-language models with spatial reasoning capabili-
+ties. In IEEE/CVF Conference on Computer Vision and Pat-
+tern Recognition, pages 14455–14465, 2024. 3
+[9] Kai Chen, Yanze Li, Wenhua Zhang, Yanxin Liu, Pengxi-
+ang Li, Ruiyuan Gao, Lanqing Hong, Meng Tian, Xinhai
+Zhao, Zhenguo Li, Dit-Yan Yeung, Huchuan Lu, and Xu Jia.
+Automated evaluation of large vision-language models on
+self-driving corner cases. arXiv preprint arXiv:2404.10595,
+2024. 2
+[10] Long Chen, Oleg Sinavski, Jan H¨unermann, Alice Karnsund,
+Andrew James Willmott, Danny Birch, Daniel Maund, and
+Jamie Shotton. Driving with llms: Fusing object-level vector
+modality for explainable autonomous driving. In IEEE In-
+ternational Conference on Robotics and Automation, pages
+14093–14100, 2024. 3, 7
+[11] Yuntao Chen, Yuqi Wang, and Zhaoxiang Zhang. Driving-
+gpt: Unifying driving world modeling and planning with
+multi-modal autoregressive transformers.
+arXiv preprint
+arXiv:2412.18607, 2024. 3
+[12] Zhe Chen, Jiannan Wu, Wenhai Wang, Weijie Su, Guo Chen,
+Sen Xing, Muyan Zhong, Qinglong Zhang, Xizhou Zhu,
+Lewei Lu, Bin Li, Ping Luo, Tong Lu, Yu Qiao, and Jifeng
+Dai.
+Internvl: Scaling up vision foundation models and
+aligning for generic visual-linguistic tasks. arXiv preprint
+arXiv:2312.14238, 2023. 2, 7, 10, 18, 20
+[13] Zhe Chen, Weiyun Wang, Hao Tian, Shenglong Ye, Zhang-
+wei Gao, Erfei Cui, Wenwen Tong, Kongzhi Hu, Jiapeng
+Luo, Zheng Ma, et al. How far are we to gpt-4v? closing
+the gap to commercial multimodal models with open-source
+suites. arXiv preprint arXiv:2404.16821, 2024. 2
+[14] DriveLM contributors.
+Drivelm: Driving with graph vi-
+sual question answering.
+https://github.com/
+OpenDriveLab/DriveLM, 2023. 4, 7
+[15] Can Cui, Yunsheng Ma, Xu Cao, Wenqian Ye, and Ziran
+Wang. Drive as you speak: Enabling human-like interac-
+tion with large language models in autonomous vehicles. In
+Proceedings of the IEEE/CVF Winter Conference on Appli-
+cations of Computer Vision, pages 902–909, 2024. 3
+[16] Thierry Deruyttere, Simon Vandenhende, Dusan Grujicic,
+Luc Van Gool, and Marie-Francine Moens. Talk2car: Taking
+control of your self-driving car. In Conference on Empirical
+Methods in Natural Language Processing, pages 2088–2098,
+2019. 3, 5
+[17] Yuhao Dong, Zuyan Liu, Hai-Long Sun, Jingkang Yang,
+Winston Hu, Yongming Rao, and Ziwei Liu. Insight-v: Ex-
+ploring long-chain visual reasoning with multimodal large
+language models. arXiv preprint arXiv:2411.14432, 2024.
+3, 18
+[18] Mikhail Evtikhiev, Egor Bogomolov, Yaroslav Sokolov, and
+Timofey Bryksin. Out of the bleu: how should we assess
+quality of the code generation models? Journal of Systems
+and Software, 203:111741, 2023. 3
+[19] Alex Fang, Gabriel Ilharco, Mitchell Wortsman, Yuhao Wan,
+Vaishaal Shankar, Achal Dave, and Ludwig Schmidt. Data
+determines distributional robustness in contrastive language
+image pre-training (clip).
+In International Conference on
+Machine Learning, pages 6216–6234. PMLR, 2022. 4, 5,
+8
+[20] Daocheng Fu, Xin Li, Licheng Wen, Min Dou, Pinlong Cai,
+Botian Shi, and Yu Qiao.
+Drive like a human: Rethink-
+ing autonomous driving with large language models.
+In
+IEEE/CVF Winter Conference on Applications of Computer
+Vision, pages 910–919, 2024. 2, 3
+[21] Peng Gao, Jiaming Han, Renrui Zhang, Ziyi Lin, Shijie
+Geng, Aojun Zhou, Wei Zhang, Pan Lu, Conghui He, Xi-
+angyu Yue, et al. Llama-adapter v2: Parameter-efficient vi-
+sual instruction model.
+arXiv preprint arXiv:2304.15010,
+2023. 7, 9
+38

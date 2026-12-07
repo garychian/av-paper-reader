@@ -1,0 +1,9 @@
+{
+  "pages": 13,
+  "images": 19,
+  "expected_assets": 19,
+  "font": "embedded TrueType UMing",
+  "all_pages_rendered": true,
+  "visual_review": "All 13 rendered pages visually reviewed; no clipping, overlap or missing assets.",
+  "imported": true
+}

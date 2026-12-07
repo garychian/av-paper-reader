@@ -1,0 +1,65 @@
+        CAM_FRONT_LEFT                    CAM_FRONT                          CAM_FRONT_RIGHT
+
+
+
+
+
+        CAM_BACK_LEFT                    CAM_BACK                          CAM_BACK_RIGHT
+
+
+
+
+
+         GT point cloud at 0s     GT point cloud at 1s     GT point cloud at 2s     GT point cloud at 3s
+
+
+
+
+
+               Generated 0s              Generated 1s              Generated 2s              Generated 3s
+
+
+
+
+           Chamfer Distance: 0.29     Chamfer Distance: 0.35   Chamfer Distance: 0.38      Chamfer Distance: 0.55
+
+ Q: Can you provide a summary of the current driving scenario based on the input images?
+  A: The vehicle is currently navigating through an urban environment, seemingly a business district with modern architecture and office buildings. On
+  the left, the view is dominated by a Starbucks Coffee shop with a large glass façade and a lush greenery barrier, while on the right, an open plaza
+  with more green spaces and seated areas suggests a pedestrian-friendly zone. The road ahead is clear, marked with well-defined lane lines, and there are
+  no visible traffic signals or signs indicating any immediate need to stop or yield. The weather appears overcast, providing soft lighting without the glare of
+  direct sunlight. Looking behind, the street is equally clear, with no vehicles or pedestrians in close proximity, indicating a low traffic condition.
+ Q: Is there a traffic signal in sight that the vehicle should be aware of?
+  A: No, there is no traffic signal visible in the front or rear views that the vehicle should be aware of at this moment.
+ Q: Are there any pedestrians close to the vehicle's path?
+  A: No, there are no pedestrians close to the vehicle's path on the sidewalks or crossing the streets.
+ Q: Can you see any vehicles in your rearview that you should be aware of?
+  A: The rear view is clear of any close following vehicles, allowing for a comfortable driving distance.
+ Q: Is there any oncoming traffic that might affect your driving?
+  A: There is no oncoming traffic visible that would affect the current driving conditions.
+ Q: What action should be taken in the current driving scenario?
+  A: Given the clear road ahead and the current driving conditions, the vehicle should maintain a moderate speed and stay in the current lane. \n- Continue
+  to monitor the surroundings for any unexpected pedestrians that may enter the roadway from the right side where the pedestrian plaza is located.\n-
+  Regularly check the rearview and side mirrors to stay aware of any vehicles that may approach from behind, although the current rear view shows no
+  immediate traffic.\n- Be prepared to react to any traffic signals or signs that may come into view, even though none are currently visible.
+
+Figure 4. Qualitative results for future generation and scene understanding. From top to bottom, we display the multi-view input of the
+current scene, the ground truth scene evolution, the generated scene evolution, and the scene understanding result.
+
+HERMES effectively captures future scene evolution, such      large language models. Extensive experiments validate the
+as the van keeping close to the ego vehicle, noted in the red      effectiveness of the proposed HERMES, demonstrating sig-
+circle. Furthermore, HERMES exhibits a strong understand-      nificant improvements in future scene prediction accuracy
+ing of BEV inputs, as indicated by the green text, accurately     and understanding metrics. We believe this work is a signif-
+identifying objects such as “Starbucks”.                          icant step toward a stronger unified Driving World Model.
+                                                           Limitation. Although HERMES achieves promising results
+6. Conclusion                                                 in unifying 3D scene understanding and generation, there
+                                                                are some limitations: 1) We have not explored perception
+This paper introduces HERMES, a simple yet effective uni-      tasks for autonomous driving within our framework. 2) Fu-
+fied Driving World Model that integrates 3D scene under-      ture image is also an important generation modality but is
+standing and future scene generation within a single frame-        still under exploration. We left these in our future work.
+work. We effectively bridge the gap between understand-    Acknowledgment. This work was supported by the NSFC
+ing and generation by leveraging a Bird’s-Eye View repre-     (62225603, 62441615, and 623B2038).
+sentation and incorporating world queries enhanced through
+
+
+                                                 8

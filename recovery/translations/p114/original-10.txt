@@ -1,0 +1,125 @@
+cooperative perception under lossy communication. IEEE
+Transactions on Intelligent Vehicles, 8(4):2650–2660, 2023.
+7, 8
+[22] Yiming Li, Shunli Ren, Pengxiang Wu, Siheng Chen, Chen
+Feng, and Wenjun Zhang. Learning distilled collaboration
+graph for multi-agent perception. Advances in Neural Infor-
+mation Processing Systems, 34:29541–29552, 2021. 3, 5, 8
+[23] Yiming Li, Dekun Ma, Ziyan An, Zixun Wang, Yiqi Zhong,
+Siheng Chen, and Chen Feng. V2x-sim: Multi-agent col-
+laborative perception dataset and benchmark for autonomous
+driving. IEEE Robotics and Automation Letters, 7(4):10914–
+10921, 2022. 2
+[24] Yiming Li, Zhiheng Li, Nuo Chen, Moonjun Gong, Zonglin
+Lyu, Zehong Wang, Peili Jiang, and Chen Feng.
+Mul-
+tiagent multitraversal multimodal self-driving: Open mars
+dataset.
+In Proceedings of the IEEE/CVF Conference on
+Computer Vision and Pattern Recognition (CVPR), pages
+22041–22051, 2024. 2
+[25] Yifan Lu, Quanhao Li, Baoan Liu, Mehrdad Dianati, Chen
+Feng, Siheng Chen, and Yanfeng Wang. Robust collabora-
+tive 3d object detection in presence of pose errors. In 2023
+IEEE International Conference on Robotics and Automation
+(ICRA), pages 4812–4818. IEEE, 2023. 8
+[26] Cong Ma, Lei Qiao, Chengkai Zhu, Kai Liu, Zelong
+Kong, Qing Li, Xueqi Zhou, Yuheng Kan, and Wei Wu.
+Holovic:large-scale dataset and benchmark for multi-sensor
+holographic intersection and vehicle-infrastructure coopera-
+tive.
+In 2024 IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR), page 22129–22138. IEEE,
+2024. 2
+[27] Will Maddern, Geoffrey Pascoe, Chris Linegar, and Paul
+Newman. 1 year, 1000 km: The oxford robotcar dataset.
+The International Journal of Robotics Research, 36(1):3–15,
+2017. 2
+[28] Jiageng Mao, Minzhe Niu, Chenhan Jiang, Xiaodan Liang,
+Yamin Li, Chaoqiang Ye, Wei Zhang, Zhenguo Li, Jie Yu,
+Chunjing Xu, et al. One million scenes for autonomous driv-
+ing: Once dataset. 2021. 2
+[29] Jaswanth Nidamanuri, Chinmayi Nibhanupudi, Rolf Ass-
+falg, and Hrishikesh Venkataraman. A progressive review:
+Emerging technologies for adas driven solutions.
+IEEE
+Transactions on Intelligent Vehicles, 7(2):326–341, 2021. 1
+[30] Matthew Pitropov, Danson Evan Garcia, Jason Rebello,
+Michael Smart, Carlos Wang, Krzysztof Czarnecki, and
+Steven Waslander.
+Canadian adverse driving conditions
+dataset. The International Journal of Robotics Research, 40
+(4-5):681–690, 2021. 2
+[31] Tixiao Shan, Brendan Englot, Drew Meyers, Wei Wang,
+Carlo Ratti, and Rus Daniela. Lio-sam: Tightly-coupled lidar
+inertial odometry via smoothing and mapping. In IEEE/RSJ
+International Conference on Intelligent Robots and Systems
+(IROS), pages 5135–5142. IEEE, 2020. 4, 3
+[32] National Road Safety Strategy.
+Who are vulnerable road
+users? https://www.roadsafety.gov.au/nrss/
+fact-sheets/vulnerable-road-users, 2024. 2
+[33] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien
+Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,
+Yuning Chai, Benjamin Caine, et al. Scalability in perception
+for autonomous driving: Waymo open dataset. In Proceed-
+ings of the IEEE/CVF conference on computer vision and
+pattern recognition, pages 2446–2454, 2020. 2
+[34] Flipside.ai Development Team. Flipside.ai: data labeling for
+computer vision. https://flipside.ai/, 2024. 4
+[35] Segments.ai Development Team. Segments.ai: Multi-sensor
+data labeling platform for robotics and autonomous vehicles.
+https://segments.ai/, 2024. 4
+[36] Tsun-Hsuan Wang, Sivabalan Manivasagam, Ming Liang,
+Bin Yang, Wenyuan Zeng, and Raquel Urtasun.
+V2vnet:
+Vehicle-to-vehicle communication for joint perception and
+prediction.
+In Computer Vision–ECCV 2020: 16th Euro-
+pean Conference, Glasgow, UK, August 23–28, 2020, Pro-
+ceedings, Part II 16, pages 605–621. Springer, 2020. 3, 5, 7,
+8
+[37] Xinshuo Weng, Jianren Wang, David Held, and Kris Kitani.
+3D Multi-Object Tracking: A Baseline and New Evaluation
+Metrics. IROS, 2020. 2
+[38] Hao Xiang, Zhaoliang Zheng, Xin Xia, Runsheng Xu,
+Letian Gao, Zewei Zhou, Xu Han, Xinkai Ji, Mingxi Li,
+Zonglin Meng, et al.
+V2x-real: a largs-scale dataset for
+vehicle-to-everything cooperative perception. arXiv preprint
+arXiv:2403.16034, 2024. 2, 3, 6
+[39] Pengchuan Xiao, Zhenlei Shao, Steven Hao, Zishuo Zhang,
+Xiaolin Chai, Judy Jiao, Zesong Li, Jian Wu, Kai Sun,
+Kun Jiang, et al. Pandaset: Advanced sensor suite dataset
+for autonomous driving.
+In 2021 IEEE International In-
+telligent Transportation Systems Conference (ITSC), pages
+3095–3101. IEEE, 2021. 2
+[40] Jiawei Xu, Kun Guo, Xiaoqin Zhang, and Poly ZH Sun. Left
+gaze bias between lht and rht: a recommendation strategy to
+mitigate human errors in left-and right-hand driving. IEEE
+Transactions on Intelligent Vehicles, 2023. 2
+[41] Runsheng Xu, Hao Xiang, Zhengzhong Tu, Xin Xia, Ming-
+Hsuan Yang, and Jiaqi Ma. V2x-vit: Vehicle-to-everything
+cooperative perception with vision transformer. In European
+conference on computer vision, pages 107–124. Springer,
+2022. 2, 3, 7, 8
+[42] Runsheng Xu, Hao Xiang, Xin Xia, Xu Han, Jinlong Li, and
+Jiaqi Ma. Opv2v: An open benchmark dataset and fusion
+pipeline for perception with vehicle-to-vehicle communica-
+tion. In 2022 International Conference on Robotics and Au-
+tomation (ICRA), pages 2583–2589. IEEE, 2022. 1, 2, 3, 7,
+8
+[43] Runsheng Xu, Xin Xia, Jinlong Li, Hanzhao Li, Shuo Zhang,
+Zhengzhong Tu, Zonglin Meng, Hao Xiang, Xiaoyu Dong,
+Rui Song, et al. V2v4real: A real-world large-scale dataset
+for vehicle-to-vehicle cooperative perception. In Proceed-
+ings of the IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, pages 13712–13722, 2023. 2, 3, 7, 8
+[44] Tianwei Yin, Xingyi Zhou, and Philipp Krahenbuhl. Center-
+based 3d object detection and tracking. In Proceedings of
+the IEEE/CVF conference on computer vision and pattern
+recognition, pages 11784–11793, 2021. 1
+[45] Haibao Yu, Yizhen Luo, Mao Shu, Yiyi Huo, Zebang Yang,
+Yifeng Shi, Zhenglong Guo, Hanyu Li, Xing Hu, Jirui
+10

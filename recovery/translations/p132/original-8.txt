@@ -1,0 +1,63 @@
+for data generation, but it remains too inefficient for real-time      Gao, R.; Chen, K.; Xiao, B.; Hong, L.; Li, Z.; and Xu, Q.
+use—DriveSora (1.1B params) requires 8×A800 GPUs for      2025. MagicDrive-V2: High-Resolution Long Video Genera-
+72h training and 4s per example at inference (L40S). Future       tion for Autonomous Driving with Adaptive Control. arXiv
+work may integrate faster alternatives(Xie et al. 2024). Over-      preprint arXiv:2411.13807.
+all, CorrectAD shows strong potential for scalable and robust                                                       Gao, R.; Chen, K.; Xie, E.; Hong, L.; Li, Z.; Yeung, D.-Y.;
+E2E AD systems.                                                         and Xu, Q. 2023. Magicdrive: Street view generation with di-
+                                                                 verse 3d geometry control. arXiv preprint arXiv:2310.02601.
+            Acknowledgments
+                                                           Harvey, W.; Naderiparizi, S.; Masrani, V.; Weilbach, C.;
+This work is partially supported by the National Natu-                                                      and Wood, F. 2022.  Flexible diffusion modeling of long
+ral Science Foundation of China (NSFC) under grant No.                                                                  videos. Advances in Neural Information Processing Systems,
+62403389, the Provincial Natural Science Foundation of Zhe-                                                               35: 27953–27965.
+jiang under grant No. QKWL25F0301, and the Zhejiang
+                                                             Heusel, M.; Ramsauer, H.; Unterthiner, T.; Nessler, B.; andKey Laboratory of Low-Carbon Intelligent Synthetic Biology
+                                                                   Hochreiter, S. 2017. Gans trained by a two time-scale update(2024ZY01025).
+                                                                      rule converge to a local nash equilibrium. Advances in neural
+                 References                            information processing systems, 30.
+                                                                H¨oppe, T. 2022. Diffusion Models for Video Prediction andBlattmann, A.; Rombach, R.; Ling, H.; Dockhorn, T.; Kim,
+                                                                           Infilling: Training a conditional video diffusion model forS. W.; Fidler, S.; and Kreis, K. 2023. Align your latents:
+                                                                      arbitrary video completion tasks.High-resolution video synthesis with latent diffusion models.
+In Proceedings of the IEEE/CVF Conference on Computer     Hu, A.; Russell, L.; Yeo, H.; Murez, Z.; Fedoseev, G.;
+Vision and Pattern Recognition, 22563–22575.                  Kendall, A.; Shotton, J.; and Corrado, G. 2023a.  Gaia-1:
+Caesar, H.; Bankiti, V.; Lang, A. H.; Vora, S.; Liong, V. E.;    A generative world model for autonomous driving. arXiv
+Xu, Q.; Krishnan, A.; Pan, Y.; Baldan, G.; and Beijbom,      preprint arXiv:2309.17080.
+O. 2020. nuscenes: A multimodal dataset for autonomous      Hu, S.; Chen, L.; Wu, P.; Li, H.; Yan, J.; and Tao, D. 2022. St-
+driving.  In Proceedings of the IEEE/CVF conference on      p3: End-to-end vision-based autonomous driving via spatial-
+computer vision and pattern recognition, 11621–11631.          temporal feature learning. In European Conference on Com-
+Chen, J.; Wu, Y.; Luo, S.; Xie, E.; Paul, S.; Luo, P.; Zhao,      puter Vision (ECCV).
+H.; and Li, Z. 2024a. Pixart-δ: Fast and controllable image     Hu, Y.; Yang, J.; Chen, L.; Li, K.; Sima, C.; Zhu, X.; Chai,
+generation with latent consistency models. arXiv preprint        S.; Du, S.; Lin, T.; Wang, W.; et al. 2023b. Planning-oriented
+arXiv:2401.05252.                                       autonomous driving. In Proceedings of the IEEE/CVF Con-
+Chen, S.; Jiang, B.; Gao, H.; Liao, B.; Xu, Q.; Zhang, Q.;      ference on Computer Vision and Pattern Recognition, 17853–
+Huang, C.; Liu, W.; and Wang, X. 2024b. VADv2: End-     17862.
+to-End Vectorized Autonomous Driving via Probabilistic                                                                                Jia, F.; Mao, W.; Liu, Y.; Zhao, Y.; Wen, Y.; Zhang, C.; Zhang,
+Planning. arXiv preprint arXiv:2402.13243.                                                                 X.; and Wang, T. 2023. Adriver-i: A general world model for
+Chitta, K.; Prakash, A.; Jaeger, B.; Yu, Z.; Renz, K.; and      autonomous driving. arXiv preprint arXiv:2311.13549.
+Geiger, A. 2022.  Transfuser: Imitation with transformer-
+                                                                             Jia, X.; Yang, Z.; Li, Q.; Zhang, Z.; and Yan, J. 2024.
+based sensor fusion for autonomous driving. IEEE transac-
+                                                             Bench2drive: Towards multi-ability benchmarking of closed-
+tions on pattern analysis and machine intelligence, 45(11):
+                                                           loop end-to-end autonomous driving. Advances in Neural
+12878–12895.
+                                                              Information Processing Systems, 37: 819–844.
+Cui, E.; Wang, W.; Li, Z.; Xie, J.; Zou, H.; Deng, H.; Luo,
+                                                                   Jiang, B.; Chen, S.; Xu, Q.; Liao, B.; Chen, J.; Zhou, H.;G.; Lu, L.; Zhu, X.; and Dai, J. 2025. DriveMLM: Align-
+                                                        Zhang, Q.; Liu, W.; Huang, C.; and Wang, X. 2023. VAD:ing Multi-Modal Large Language Models with Behavioral
+                                                              Vectorized Scene Representation for Efficient AutonomousPlanning States for Autonomous Driving. 3(22).
+                                                                 Driving. 2023 IEEE/CVF International Conference on Com-
+Cui, Y.; Huang, S.; Zhong, J.; Liu, Z.; Wang, Y.; Sun, C.; Li,                                                               puter Vision (ICCV), 8306–8316.
+B.; Wang, X.; and Khajepour, A. 2023. Drivellm: Charting
+the path toward full autonomous driving with large language       Jiang, J.; Hong, G.; Zhou, L.; Ma, E.; Hu, H.; Zhou, X.;
+models. IEEE Transactions on Intelligent Vehicles.             Xiang, J.; Liu, F.; Yu, K.; Sun, H.; et al. 2024. Dive: Dit-
+                                                            based video generation with enhanced control. arXiv preprintDauner, D.; Hallgarten, M.; Li, T.; Weng, X.; Huang, Z.;
+                                                            arXiv:2409.01595.Yang, Z.; Li, H.; Gilitschenski, I.; Ivanovic, B.; Pavone, M.;
+et al. 2024. Navsim: Data-driven non-reactive autonomous       Li, C.; Zhou, K.; Liu, T.; Wang, Y.; Zhuang, M.; Gao, H.-
+vehicle simulation and benchmarking. Advances in Neural        a.; Jin, B.; and Zhao, H. 2025.  AVD2: Accident Video
+Information Processing Systems, 37: 28706–28719.              Diffusion for Accident Video Description. arXiv preprint
+                                                            arXiv:2502.14801.Fu, D.; Li, X.; Wen, L.; Dou, M.; Cai, P.; Shi, B.; and Qiao,
+Y. 2024. Drive like a human: Rethinking autonomous driving       Li, J.; Li, D.; Savarese, S.; and Hoi, S. 2023.  BLIP-2:
+with large language models. In Proceedings of the IEEE/CVF      Bootstrapping Language-Image Pre-training with Frozen Im-
+Winter Conference on Applications of Computer Vision, 910–     age Encoders and Large Language Models. arXiv preprint
+919.                                                        arXiv:2301.12597.

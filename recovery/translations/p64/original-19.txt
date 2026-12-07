@@ -1,0 +1,96 @@
+You are a smart autonomous driving assistant responsible
+for analyzing and responding to driving scenarios. You are
+provided with up to six camera images in the sequence [CAM
+FRONT, CAM FRONT LEFT, CAM FRONT RIGHT, CAM
+BACK, CAM BACK LEFT, CAM BACK RIGHT]. Each
+image has normalized coordinates from [0, 1], with (0,0) at
+the top left and (1,1) at the bottom right.
+Instructions:
+1. Answer Requirements:
+• For multiple-choice questions, provide the selected answer
+choice along with an explanation.
+• For “is” or “is not” questions, respond with a “Yes” or “No”,
+along with an explanation.
+• For open-ended perception and prediction questions, related
+objects to which the camera.
+2. Key Information for Driving Context:
+• When answering, focus on object attributes (e.g., categories,
+statuses, visual descriptions) and motions (e.g., speed, ac-
+tion, acceleration) relevant to driving decision-making
+Use the images and coordinate information to respond accu-
+rately to questions related to perception, prediction, planning,
+or behavior, based on the question requirements.
+Figure 20. Inference system prompt.
+already included the visual description and moving status of
+important objects, we only prompt with PRED and GT with
+detailed rubrics.
+C.4. Human Evaluations
+In this subsection, we elaborate in more detail on how we
+conduct the human evaluation experiments in our bench-
+mark.
+Procedures. Considering the large number of questions in
+the dataset, we subsample 15 out of 200 keyframes from
+our curated dataset. To ensure no overlaps between differ-
+ent corruptions, which might cause information leakage, we
+lower the probability if the same keyframes are sampled be-
+fore. Then, we design a user interface for human evaluation,
+focusing on MCQs. The interface is shown in Fig. 24. As
+with evaluating VLMs, we only prompt single-view images
+if the questions are related to only one of the cameras.
+Ethic Declaration. According to the Federal Policy of Hu-
+man Subjective Research2, our research involves conduct-
+ing anonymous visual recognition tasks, where participants
+respond to questions about visual stimuli without any in-
+terventions or demographic data collection. It qualifies for
+Exempt Research 2(i)3 because it solely involves survey-
+like procedures with no physical or psychological risks to
+2https://www.federalregister.gov/d/2017-01058/
+p-1315
+3https://www.federalregister.gov/d/2017-01058/
+p-1375
+participants. Specifically, it meets the requirements of Ex-
+empt Research 2(i) as the data is recorded in a manner en-
+suring that participants’ identities cannot be readily ascer-
+tained, directly or through linked identifiers. It does not fall
+under Exempt Research 2(ii) or 2(iii) because no identifi-
+able information is recorded, and no IRB review is required
+to ensure these protections. We also submit an IRB review
+records to the corresponding institutions and receive the of-
+ficial confirmation of IRB review exemption.
+D. Detailed Experiment Results
+In this section, we include the detailed benchmark results
+evaluated by the GPT score metric. We also include the
+prediction spatial distribution in Fig. 21 for each model.
+D.1. GPT Scores
+We include the detailed GPT scores in Tab. 8, Tab. 10,
+Tab. 12, Tab. 13, and Tab. 15 for different tasks. The ob-
+servation and conclusion in the main paper are primarily
+derived from GPT scores. Therefore, we focus more on the
+discussion of accuracy and language scores in the following
+sections.
+D.2. Accuracy Scores
+We include accuracy scores for MCQs in addition to GPT
+scores in Tab. 9 and Tab. 11. Compared with GPT scores,
+we find that the accuracy score metric is more homoge-
+neous. For example, the LLaVA-1.5 models have 50% ac-
+curacy under all the input types, suggesting they are merely
+output “Going Ahead” for perception MCQs, which is also
+observed in the prediction spatial distribution in Fig. 21e
+and 21f. Moreover, we find that most models have no ac-
+curacy degradation under corruptions or even text-only in-
+puts. This raises concerns about whether VLMs are indeed
+leveraging visual information to make decisions about the
+specified spatial location or naively guessing based on their
+general knowledge.
+D.3. ROUGE-L Scores
+We also present the detailed language scores, i.e., ROUGE-
+L [40] here for open-ended questions in Tab. 14 and Tab. 16.
+As discussed in the main paper, we find the fine-tuning pro-
+cess can significantly benefit the ROUGE-L score, as indi-
+cated by the fact that DriveLM [59] output performs other
+models with a large margin. On the contrary, GPT-4o [2],
+which generates more detailed answers punished by the an-
+swer length. The ROUGE-L score of GPT-4o [2] is lower
+than most of the models even though the GPT scores are
+much higher.
+19

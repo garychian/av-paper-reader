@@ -1,0 +1,64 @@
+Drivegpt4: Interpretable end-to-end autonomous driving via
+large language model. IEEE Robotics and Automation Let-
+ters, 2024. 1, 3, 6
+[75] Fuzhao Xue, Yukang Chen, Dacheng Li, Qinghao Hu,
+Ligeng Zhu, Xiuyu Li, Yunhao Fang, Haotian Tang, Shang
+Yang, Zhijian Liu, et al.
+Longvila: Scaling long-context
+visual language models for long videos.
+arXiv preprint
+arXiv:2408.10188, 2024. 5
+[76] Yuan Yao, Tianyu Yu, Ao Zhang, Chongyi Wang, Junbo Cui,
+Hongji Zhu, Tianchi Cai, Haoyu Li, Weilin Zhao, Zhihui He,
+et al. Minicpm-v: A gpt-4v level mllm on your phone. arXiv
+preprint arXiv:2408.01800, 2024. 6
+[77] Jiabo Ye, Anwen Hu, Haiyang Xu, Qinghao Ye, Ming Yan,
+Yuhao Dan, Chenlin Zhao, Guohai Xu, Chenliang Li, Jun-
+feng Tian, et al. mplug-docowl: Modularized multimodal
+large language model for document understanding.
+arXiv
+preprint arXiv:2307.02499, 2023. 1
+[78] Jiang-Tian Zhai, Ze Feng, Jinhao Du, Yongqiang Mao,
+Jiang-Jiang Liu, Zichang Tan, Yifu Zhang, Xiaoqing Ye,
+and Jingdong Wang. Rethinking the open-loop evaluation of
+end-to-end autonomous driving in nuscenes. arXiv preprint
+arXiv:2305.10430, 2023. 3
+[79] Xiaohua Zhai, Basil Mustafa, Alexander Kolesnikov, and
+Lucas Beyer. Sigmoid loss for language image pre-training.
+In International Conference on Computer Vision, pages
+11975–11986, 2023. 8
+[80] Pan Zhang,
+Xiaoyi Dong,
+Bin Wang,
+Yuhang Cao,
+Chao Xu, Linke Ouyang, Zhiyuan Zhao, Haodong Duan,
+Songyang Zhang,
+Shuangrui Ding,
+et al.
+Internlm-
+xcomposer: A vision-language large model for advanced
+text-image comprehension and composition. arXiv preprint
+arXiv:2309.15112, 2023. 2, 5
+[81] Yuanhan Zhang, Bo Li, haotian Liu, Yong jae Lee, Liangke
+Gui, Di Fu, Jiashi Feng, Ziwei Liu, and Chunyuan Li. Llava-
+next: A strong zero-shot video understanding model. 2024.
+6, 7, 8
+[82] Yi-Fan Zhang, Huanyu Zhang, Haochen Tian, Chaoyou Fu,
+Shuangqing Zhang, Junfei Wu, Feng Li, Kun Wang, Qing-
+song Wen, Zhang Zhang, et al.
+Mme-realworld: Could
+your multimodal llm challenge high-resolution real-world
+scenarios that are difficult for humans?
+arXiv preprint
+arXiv:2408.13257, 2024. 3
+[83] Deyao Zhu, Jun Chen, Xiaoqian Shen, Xiang Li, and Mo-
+hamed Elhoseiny.
+Minigpt-4: Enhancing vision-language
+understanding with advanced large language models. arXiv
+preprint arXiv:2304.10592, 2023. 2
+[84] Brianna Zitkovich, Tianhe Yu, Sichun Xu, Peng Xu, Ted
+Xiao, Fei Xia, Jialin Wu, Paul Wohlhart, Stefan Welker,
+Ayzaan Wahid, et al. Rt-2: Vision-language-action models
+transfer web knowledge to robotic control. In Conference on
+Robot Learning, pages 2165–2183. PMLR, 2023. 1
+12

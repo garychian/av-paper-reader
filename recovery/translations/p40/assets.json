@@ -1,0 +1,130 @@
+{
+  "source": "data/local-documents/p40/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        317,
+        250,
+        553,
+        465
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        59,
+        62,
+        553,
+        184
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 5,
+      "rect": [
+        59,
+        77,
+        550,
+        246
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 8,
+      "rect": [
+        59,
+        224,
+        551,
+        445
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        59,
+        84,
+        552,
+        220
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        59,
+        255,
+        552,
+        413
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        59,
+        95,
+        552,
+        211
+      ]
+    },
+    {
+      "id": "table4",
+      "page": 7,
+      "rect": [
+        59,
+        260,
+        295,
+        360
+      ]
+    },
+    {
+      "id": "table5",
+      "page": 7,
+      "rect": [
+        59,
+        380,
+        295,
+        441
+      ]
+    },
+    {
+      "id": "table6",
+      "page": 8,
+      "rect": [
+        59,
+        106,
+        552,
+        208
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 4,
+      "rect": [
+        322,
+        700,
+        553,
+        717
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1–9 beforeReferences, no acknowledgments found; References9–11 and Supplement12–17 excluded.",
+    "Table1 flow mAVE is worse than F-Occ.491 and CascadeFlow.470 despite broad SOTA wording; particular ALOcc comparison .556to.509 correct.",
+    "Table2 planning gains depend on ego status; without status collision.38 is worse than VAD.22, L2.49 betterthan.72.",
+    "Table3 overall60.7vs58.2 gain2.5percentagepoints, notrelative2.5%.",
+    "Table5L2.50vsTable2.49 smalldifference retained; Table4 single-task occupancy notunified all-task model.",
+    "NuScenes split reported750/150/150 sums1050; retain reportednumbers and mark source count not independently verified.",
+    "Table6 prose calls final0.5B jointtextvision whilecaption mostlytexthead3B; preserve configdistinction."
+  ]
+}

@@ -1,0 +1,84 @@
+Cam Front Left
+Cam Front
+Cam Front Right
+Cam Back Left
+Cam Back
+Cam Back Right
+Going ahead
+Turn left
+Turn right
+(a) Ground Truth
+Cam Front Left
+Cam Front
+Cam Front Right
+Cam Back Left
+Cam Back
+Cam Back Right
+Going ahead
+Turn left
+Turn right
+(b) GPT-4o [2]
+Cam Front Left
+Cam Front
+Cam Front Right
+Cam Back Left
+Cam Back
+Cam Back Right
+Going ahead
+Turn left
+Turn right
+(c) Phi-3 [1]
+Cam Front Left
+Cam Front
+Cam Front Right
+Cam Back Left
+Cam Back
+Cam Back Right
+Going ahead
+Turn left
+Turn right
+(d) Phi-3.5 [1]
+Cam Front Left
+Cam Front
+Cam Front Right
+Cam Back Left
+Cam Back
+Cam Back Right
+Going ahead
+Turn left
+Turn right
+(e) LLaVA-1.57B [43]
+Cam Front Left
+Cam Front
+Cam Front Right
+Cam Back Left
+Cam Back
+Cam Back Right
+Going ahead
+Turn left
+Turn right
+(f) LLaVA-1.513B [43]
+Cam Front Left
+Cam Front
+Cam Front Right
+Cam Back Left
+Cam Back
+Cam Back Right
+Going ahead
+Turn left
+Turn right
+(g) Qwen2-VL72B [67]
+Cam Front Left
+Cam Front
+Cam Front Right
+Cam Back Left
+Cam Back
+Cam Back Right
+Going ahead
+Turn left
+Turn right
+(h) InterVL8B [12]
+Figure 21. Prediction spatial distributions from VLMs. The locations represent the object positions in the image within each camera, which
+is input to the model as a text description. We only visualize the data point where the model response aligns with the provided multiple
+choices (e.g., “Going ahead”, “Turn Left”, and “Turn Right”).
+20

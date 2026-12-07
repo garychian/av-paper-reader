@@ -1,0 +1,9 @@
+      Lidar           Camera            Prediction/GT
+
+
+
+
+
+Figure 16. Ego-trajectory prediction results using a frozen GASP representation. Expert trajectories, the groundtruth, are shown in green
+while predictions are shown in blue. Note that camera inputs are only provided as visual support for the reader and are not part of the
+prediction.

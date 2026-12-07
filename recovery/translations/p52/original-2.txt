@@ -1,0 +1,114 @@
+in city-scale areas.
+Recent approaches have transitioned from relying exclu-
+sively on appearance information to incorporating semantic
+data for localization in vectorized maps.
+These methods
+generally extract semantic features using pre-trained convo-
+lutional neural networks (CNNs) and then link these features
+through ﬁltering or optimization techniques to achieve pre-
+cise localization. However, semantic features can be aﬀected
+by artifacts or missing data, prompting the use of complex
+handcrafted strategies like graph matching [45] or distance
+transforms [31].
+These approaches often require careful
+tuning of various hyperparameters, making them cumber-
+some and diﬃcult to generalize. Notable works, such as
+BEV-Locator [49], focus on centimeter-level localization
+using HD maps, attempting to directly regress pose oﬀsets
+with transformer-basedmodels that jointlyencode image and
+map features. Nonetheless, the absence of explicit geomet-
+ric constraints results in limited accuracy and robustness in
+direct pose regression. OrienterNet [39], designed for relo-
+calization using navigation maps, introduces explicit 3-DoF
+(Degree-of-Freedom) pose probability modeling after fus-
+ing image and map features but still lacks clear modeling
+of matching relationships in BEV space. MapLocNet [47]
+enhances OrienterNet’s performance with a coarse-to-ﬁne
+pose regression model but does not address explicit image-
+map matching.
+To tackle the issues present in existing methods, this pa-
+per presents an uncertainty-aware, end-to-end visual local-
+ization framework that enables adaptive localization across
+diﬀerent map formats by integrating matching and search
+strategies.
+Speciﬁcally, drawing inspiration from end-to-
+end image feature matching [38,44], we establish both global
+and local associations between image features and BEV map
+features to create cross-modal relationships.
+Our design
+uniquely incorporates perceptual uncertainty as a guiding
+mechanism, leveraging multivariate Gaussian for global su-
+pervision and contrastive learning to enhance local asso-
+ciation robustness.
+Unlike traditional methods that opti-
+mize poses based on matches, we employ a pose decoder
+to regress pose distributions. This approach constructs re-
+ﬁned solution spaces centered around coarse localization
+uncertainty, enabling the search for precise poses. By in-
+tegrating these strategies, our method eﬀectively combines
+the large-scale localization capabilities of matching with the
+ﬁne-grained precision of registration within localized re-
+gions.
+Our contributions can be summarized as follows:
+(a) We introduce a novel uncertainty-aware progressive vi-
+sual localization framework, supporting various map for-
+mats and localization tasks.
+(b) We propose Perceptual
+Uncertainty-guided Association, which integrates percep-
+tion uncertainty into probabilistic modeling, to reduce the
+impact of low-quality regions. (c) We propose Localization
+Uncertainty-guided Registration, leveraging coarse pose un-
+certainty as a prior for ﬁne-grained localization, addressing
+non-unimodal pose distribution challenges. (d) Extensive
+experiments on centimeter-level localization in small areas
+and large-scale relocalization demonstrate that our proposed
+U-ViLAR achieves state-of-the-art performance across var-
+ious datasets.
+2. Related Work
+2.1. BEV Representation in Visual Perception
+Transforming image features into BEV space can be
+achieved through geometric or learning-based methods.
+Geometric approaches, such as Cam2BEV [33] and Vec-
+torMapNet [28], apply Inverse Perspective Mapping (IPM)
+to convert image features into BEV grids. Learning-based
+methods, such as LSS [32], predict depth to project image
+pixels into BEV space, further reﬁned by BEVDet [16] and
+BEVDepth [21] for improved 3D perception. Alternative
+approaches include query-based models like Detr3D [46],
+which sample image features using 3D queries for re-
+gression, and GitNet [12], which introduces a two-stage
+perspective-to-BEV transformation. Recent methods, such
+as BEVFormer [23] and PETR [27], leverage cross-attention
+and 3D position encoding to enhance 2D-to-BEV mapping.
+2.2. Visual Localization
+Traditional localization methods rely on geometric fea-
+ture matching, using hand-crafted descriptors such as SIFT,
+SURF, and ORB to associate 2D image pixels with 3D
+scene points [22, 42].
+However, these methods are sen-
+sitive to viewpoint and illumination variations.
+Deep
+learning improves robustness by replacing handcrafted fea-
+tures with learned representations [9, 34], yet computa-
+tional costs remain high.
+Semantic maps provide sta-
+ble environmental cues such as lane markings and poles,
+enabling localization through LiDAR-based map match-
+ing [19,20] and neural-based pose estimation [17]. Further
+improvements integrate sensor fusion [43] and monocular
+SLAM [40], enhancing accuracy and robustness.
+Large-
+scale localization has shifted towards lightweight naviga-
+tion maps, where semantic matching between urban images
+and 2D maps [30, 37] facilitates positioning. Cross-view
+approaches [10, 18] align ground-level and aerial imagery,
+while OrienterNet [39] achieves sub-meter precision using
+BEV-based neural matching with OpenStreetMap [13].
+2.3. End-to-End Localization
+End-to-end (E2E) localization methods directly infer
+poses from sensor inputs and prior maps, eliminating the
+need for explicit matching. PixLoc [24] introduces a dif-
+ferentiable optimization framework, aligning depth features
+with a reference 3D model to estimate poses in an E2E
+manner. I2D-Loc [8] further enhances eﬃciency by inte-
+24890

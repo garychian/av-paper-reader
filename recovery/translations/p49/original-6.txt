@@ -1,0 +1,211 @@
+Method
+Open-loop Metric
+Closed-loop Metric
+Avg. L2 ↓
+Driving Score ↑
+Success Rate(%) ↑
+Efﬁciency ↑
+Comfortness ↑
+AD-MLP [57]
+3.64
+18.05
+0.00
+48.45
+22.63
+UniAD-Tiny [16]
+0.80
+40.73
+13.18
+123.92
+47.04
+UniAD-Base [16]
+0.73
+45.81
+16.36
+129.21
+43.58
+VAD [23]
+0.91
+42.35
+15.00
+157.94
+46.01
+SparseDrive [49]
+0.87
+44.54
+16.71
+170.21
+48.63
+GenAD [59]
+-
+44.81
+15.90
+-
+-
+DiFSD [48]
+0.70
+52.02
+21.00
+178.30
+-
+DriveTransformer-Large [22]
+0.62
+63.46
+35.01
+100.64
+20.78
+TCP-traj* [55]
+1.70
+59.90
+30.00
+76.54
+18.08
+ThinkTwice* [20]
+0.95
+62.44
+31.23
+69.33
+16.22
+DriveAdapter* [19]
+1.01
+64.22
+33.08
+70.22
+16.01
+HiP-AD
+0.69
+86.77
+69.09
+203.12
+19.36
+Table 1. Open-loop and Closed-loop results of planning in Bench2Drive. Avg. L2 is averaged over the predictions in 2 seconds under 2Hz. *
+denotes expert feature distillation.
+Method
+Ability (%) ↑
+Merging
+Overtaking
+Emergency Brake
+Give Way
+Trafﬁc Sign
+Mean
+AD-MLP [57]
+0.00
+0.00
+0.00
+0.00
+4.35
+0.87
+UniAD-Tiny [16]
+8.89
+9.33
+20.00
+20.00
+15.43
+14.73
+UniAD-Base [16]
+14.10
+17.78
+21.67
+10.00
+14.21
+15.55
+VAD [23]
+8.11
+24.44
+18.64
+20.00
+19.15
+18.07
+DriveTransformer-Large [22]
+17.57
+35.00
+48.36
+40.00
+52.10
+38.60
+TCP-traj* [55]
+12.50
+22.73
+52.72
+40.00
+46.63
+34.92
+ThinkTwice* [20]
+13.72
+22.93
+52.99
+50.00
+47.78
+37.48
+DriveAdapter* [19]
+14.55
+22.61
+54.04
+50.00
+50.45
+38.33
+HiP-AD
+50.00
+84.44
+83.33
+40.00
+72.10
+65.98
+Table 2. Multi-Ability Results of E2E-AD Methods in Bench2Drive. * denotes expert feature distillation.
+according to predeﬁned rules: dense intervals are selected
+for spatial waypoints, and high-frequency waypoints are pre-
+ferred for temporal granularity. For driving-style waypoints,
+the selection is based on the highest score from the predicted
+style classiﬁcations.
+Control. We employ spatial waypoints for lateral control
+and driving-style waypoints for longitudinal control. An
+exception occurs when the current speed deviates from the
+chosen driving-style waypoints, in which case the driving-
+style waypoints will revert to default temporal waypoints for
+longitudinal control.
+3.5. Loss Functions
+HiP-AD can be end-to-end trained and optimized in a fully
+differentiable manner. The overall optimization function
+includes four primary tasks (detection, motion prediction,
+mapping, and planning) and an auxiliary task. Each pri-
+mary task can be optimized using both classiﬁcation and
+regression losses with corresponding weight. The overall
+loss function can be formulated as follows:
+Loverall = Ldet + Lmotion + Lmap + Lplan + Laux. (7)
+Speciﬁcally, the planning loss integrates a multi-granularity
+waypoint regression loss and classiﬁcation loss for modality
+and driving-style:
+Lplan =
+Ng
+
+j=1
+Lj
+reg + Lcls-md + Lcls-sty.
+(8)
+4. Experiments
+4.1. Dataset and Metrics
+Dataset. In order to comprehensively evaluate the perfor-
+mance of the end-to-end autonomous driving algorithm, our
+experiments are mainly conducted on challenging closed-
+loop benchmark Bench2Drive [21] dataset, which collects
+1000 short clips uniformly distributed under 44 interactive
+scenarios in CARLA v2 [12]. There are 950 clips for train-
+ing and 50 clips for open-loop validation. Furthermore, it
+provides closed-loop evaluation protocols under 220 test
+routes for fair comparison. We also evaluate the open-loop
+performance on the realistic dataset nuScenes [2], which
+comprises 1,000 videos divided into training, validation, and
+testing sets with 700, 150, and 150 videos, respectively.
+Metrics. For closed-loop evaluation, we employ the ofﬁcial
+evaluation metrics recommended in Bench2Drive: Driving
+Score (DS), Success Rate (SR), Efﬁciency (Eff.), and Com-
+fortness (Com.). For open-loop evaluation in both dataset,
+we follow previous works [16, 23], using L2 Displacement
+Error (L2) and Collision Rate (CR) to measure the planning
+trajectory. The results of 3D object detection, tracking, and
+online mapping on nuScenes dataset are also reported with
+commonly used metrics [2, 27, 30].
+4.2. Implementation Details
+We adopt ResNet50 as the backbone with 6 uniﬁed de-
+coder layers, utilizing an input resolution of 640 × 352 in
+25610

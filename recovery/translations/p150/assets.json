@@ -1,0 +1,97 @@
+{
+  "source": "data/local-documents/p150/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        313,
+        574,
+        565,
+        654
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        65,
+        60,
+        537,
+        295
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        56,
+        219,
+        300,
+        317
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 5,
+      "rect": [
+        55,
+        52,
+        556,
+        251
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 7,
+      "rect": [
+        53,
+        85,
+        308,
+        207
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 7,
+      "rect": [
+        81,
+        420,
+        277,
+        602
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        53,
+        68,
+        560,
+        134
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 6,
+      "rect": [
+        53,
+        163,
+        560,
+        239
+      ]
+    }
+  ],
+  "equations": [],
+  "notes": [
+    "Body1–7 beforeReferences;references7–8 excluded, no appendix; no standalone equations.",
+    "Fig4 input/object textual prompt mismatches object types and scenario; retained and annotated.",
+    "Fig6 English overlay text defects are already in original; Chinese full translation supplied.",
+    "Table2 gains do not directly reproduce claimed18.4% average route completion gain,23.7% travel time gain lacks raw timing data, monotonic difficulty gain claim not supported by per-town deltas.",
+    "Original calls GPT4o-mini zero-shot whilemethod includes example demonstrations; retain statements."
+  ]
+}

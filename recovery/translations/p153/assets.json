@@ -1,0 +1,281 @@
+{
+  "source": "data/local-documents/p153/pdf.pdf",
+  "page_numbering": "1-based",
+  "coordinate_system": "PyMuPDF PDF points; origin top-left",
+  "figures": [
+    {
+      "id": "figure1",
+      "page": 1,
+      "rect": [
+        313,
+        327,
+        563,
+        471
+      ]
+    },
+    {
+      "id": "figure2",
+      "page": 3,
+      "rect": [
+        48,
+        20,
+        564,
+        218
+      ]
+    },
+    {
+      "id": "figure3",
+      "page": 4,
+      "rect": [
+        47,
+        49,
+        301,
+        183
+      ]
+    },
+    {
+      "id": "figure4",
+      "page": 4,
+      "rect": [
+        311,
+        49,
+        564,
+        103
+      ]
+    },
+    {
+      "id": "figure5",
+      "page": 6,
+      "rect": [
+        312,
+        237,
+        564,
+        347
+      ]
+    },
+    {
+      "id": "figure6",
+      "page": 7,
+      "rect": [
+        50,
+        272,
+        299,
+        322
+      ]
+    },
+    {
+      "id": "figure7",
+      "page": 7,
+      "rect": [
+        339,
+        52,
+        539,
+        191
+      ]
+    },
+    {
+      "id": "figure8",
+      "page": 8,
+      "rect": [
+        51,
+        20,
+        298,
+        112
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "id": "table1",
+      "page": 6,
+      "rect": [
+        49,
+        64,
+        563,
+        219
+      ]
+    },
+    {
+      "id": "table2",
+      "page": 7,
+      "rect": [
+        66,
+        76,
+        282,
+        258
+      ]
+    },
+    {
+      "id": "table3",
+      "page": 7,
+      "rect": [
+        328,
+        270,
+        544,
+        403
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "id": "equation1",
+      "page": 2,
+      "rect": [
+        333,
+        652,
+        565,
+        667.5
+      ]
+    },
+    {
+      "id": "equation2",
+      "page": 2,
+      "rect": [
+        352,
+        668,
+        565,
+        683
+      ]
+    },
+    {
+      "id": "equation3",
+      "page": 2,
+      "rect": [
+        333,
+        684,
+        565,
+        720
+      ]
+    },
+    {
+      "id": "equation4",
+      "page": 3,
+      "rect": [
+        53,
+        283,
+        302,
+        296.5
+      ]
+    },
+    {
+      "id": "equation5",
+      "page": 3,
+      "rect": [
+        73,
+        298,
+        302,
+        312
+      ]
+    },
+    {
+      "id": "equation6",
+      "page": 3,
+      "rect": [
+        73,
+        313,
+        302,
+        340
+      ]
+    },
+    {
+      "id": "equation7",
+      "page": 3,
+      "rect": [
+        113,
+        489,
+        303,
+        505
+      ]
+    },
+    {
+      "id": "equation8",
+      "page": 3,
+      "rect": [
+        61,
+        596,
+        303,
+        632
+      ]
+    },
+    {
+      "id": "equation9",
+      "page": 3,
+      "rect": [
+        73,
+        669,
+        303,
+        719
+      ]
+    },
+    {
+      "id": "equation10",
+      "page": 4,
+      "rect": [
+        311,
+        631,
+        564,
+        720
+      ]
+    },
+    {
+      "id": "equation11",
+      "page": 5,
+      "rect": [
+        346,
+        131,
+        564,
+        145
+      ]
+    },
+    {
+      "id": "equation12",
+      "page": 5,
+      "rect": [
+        310,
+        427,
+        574,
+        452
+      ]
+    },
+    {
+      "id": "equation13",
+      "page": 6,
+      "rect": [
+        65,
+        279,
+        303,
+        309
+      ]
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "algorithm1",
+      "page": 4,
+      "rect": [
+        48,
+        222,
+        301,
+        433
+      ]
+    },
+    {
+      "id": "algorithm2",
+      "page": 5,
+      "rect": [
+        48,
+        14,
+        302,
+        260
+      ]
+    }
+  ],
+  "notes": [
+    "Body pages1–8 before References on8; no appendix.",
+    "Algorithm1 line14 comment says OB but equation uses OA constraints; preserve and note.",
+    "iOCP prose includes both cost functions whereas Algorithm1 only JA plus penalty; note discrepancy.",
+    "Equation10 writes endpoint set {0,N−2}; do not silently turn into complete index range.",
+    "Algorithm2 rejects on count>=nmax whereas prose says >nmax.",
+    "Safety claims are simulated, previous-input feasibility is heuristic and MPPI constraints penalized, not strict real-world guarantee."
+  ]
+}

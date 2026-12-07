@@ -1,0 +1,19 @@
+     Conference on Computer Vision and Pattern Recog-            els  with  transformers,”   in  Proceedings  of  the
+      nition, pp. 21371–21382, 2022. 14                      IEEE/CVF International Conference on Computer Vi-
+                                                                         sion, pp. 4195–4205, 2023. 14
+[79]  J. Mei, Y. Ma, X. Yang, L. Wen, X. Cai, X. Li,
+    D. Fu, B. Zhang, P. Cai, M. Dou, et al., “Continuously
+                                                              [81] C. Lu, Y. Zhou, F. Bao, J. Chen, C. Li, and J. Zhu,
+      learning, adapting, and improving: A dual-process
+                                                              “Dpm-solver: A fast ode solver for diffusion proba-
+     approach  to autonomous  driving,”  arXiv  preprint
+                                                                                   bilistic model sampling in around 10 steps,” Advances
+     arXiv:2405.15324, 2024. 14
+                                                                        in Neural Information Processing Systems, vol. 35,
+[80] W. Peebles and S. Xie, “Scalable diffusion mod-           pp. 5775–5787, 2022. 14
+
+
+
+
+
+                                                 19

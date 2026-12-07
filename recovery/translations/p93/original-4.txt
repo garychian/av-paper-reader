@@ -1,0 +1,55 @@
+zone with length δ behind the lidar return                        to be solved within our unified framework, alongside the
+                                                                prediction of evolving occupancy and semantic features.
+                    r(pi −si)                            Training loss: We train our model using a multi-task loss    D+O = {⟨pi +                 , 1⟩| r ∈(0, δ)}Ni=0    (2)
+                        ||pi −si||                                   that consists of binary cross-entropy terms for occupancy
+                      +     −                   Locc and ego-path probabilities Lego, and L1-loss for DI-
+In practice, we randomly select NO and NO from D+O and    NOv2 features Ldino. The total loss is defined as:
+D−O respectively to form the data samples DO to supervise
+future occupancy.                                 L = λoccLocc + λdinoLdino + λegoLego,        (6)
+Vision foundation model data generation: To generate
+                                                     where λocc, λdino, and λego are hyperparameters.
+training samples DF for learning temporal semantic fea-                                                        Rotation augmentation: Real-world driving is inherently
+tures, we project future lidar points to the images closest                                                       dominated by straight-road driving, where the motion of
+in time, while compensating for ego-motion, and fetch the                                                     most road participants is axis-aligned with the ego coordi-
+corresponding feature. Since the lidar is typically mounted                                                              nate system. This has been shown to induce a strong bias in
+higher than the camera, its rays can pass over objects – such                                                                         e.g. online mapping [36]. We observed similar tendencies
+as vehicles – and hit the ground or other surfaces behind                                                                   in the initial training of GASP and address this by randomly
+them.  Naively projecting onto the image, these may be                                                                   rotating the coordinate system by θ ∈[θmin, θmax] during
+assigned incorrect semantic features, leading to noisy su-                                                                      training. This reduces the directional bias and promotes a
+pervision. We therefore apply per-pixel min-depth filtering,                                                   more diverse representation of motion.
+ensuring that only the closest visible points, Pvis ⊆P, con-                                                       Missing lidar ray inference: A lidar is an active sensor that
+tribute to training. At the projected locations, we extract                                                        measures distances by emitting laser rays.  Unobstructed
+the feature Fi from the output of a frozen vision foundation                                                              rays do not return measurements (a.k.a. missing).  Disre-
+model as the semantic training target:                                                         garded in most applications and datasets [3, 10, 11, 46, 53,
+                                                                  54], missing rays carry valuable information about unoccu-
+             r(pi −si)                                    pied space. Following [48], where the utility of missing rays
+DF = {⟨pi +                 , Fi⟩| r ∈(0, δ), ⟨pi, si⟩∈Pvis}      for learning scene geometry was demonstrated, we infer                 ||pi −si||
+                                                          (3)     missing rays from lidar scans and leverage them to sample
+In  this work, we chose to use the denoising DINOv2     negative occupancy queries. Recovering individual missing
+model [59] to mitigate known issues in lifting DINOv2 fea-     rays is prone to false positives. To increase robustness, we
+tures with positional encodings [57].  However, we note     adapt the algorithm to focus on identifying extended regions
+that features from any vision foundation model could be     of missing rays.
+used. The proposed procedure lifts information present in                                                               3.3. Post-training procedure
+DINOv2 features from 2D to 3D, allowing for joint spatial
+and semantic reasoning.                          GASP aims to equip the model with a strong understanding
+Ego path data generation: We generate ego path training     of geometry, semantics, and dynamics. To assess the qual-
+samples from the future poses of the ego vehicle E = {ei =      ity of the learned representations, we adapt the model or in-
+(xi, yi, zi)}Mi=1,e  from which we define thee   set of positive     troduce additional task-specific heads during post-training
+queries Q+E = {q | ||q −ei|| ≤wego}Mi=1, as points closer      (see Fig. 2).  The learned representation Z can be used
+than, wego, to the vehicle. This gives us the positive data      in multiple ways: querying it similarly to the pre-training
+samples                                                      phase, or using Z directly (or resampled) as input to an-
+          D+E = {⟨q, 1⟩| q ∈Q+E}               (4)     other network. This flexibility enables the straightforward
+                                                               addition of task-specific heads for a variety of downstream
+Negative samples are instead located in the rest of the space      applications.
+within the region of interest RI:
+                                                          4. Experiments
+        D−E = {⟨q, 0⟩| q ∈RI \ Q+E}            (5)
+                                                              In this section, we evaluate the proposed self-supervised ob-
+  We emphasize the distinction between ego-path and ego-      jective and assess whether the model learns a generalizable
+trajectory. The former has no notion of time, only positions.      representation of the environment and its evolution.
+Focusing solely on the driven path avoids ambiguity that          First, we evaluate the performance of the pre-trained
+occurs when the ego-vehicle is stationary. The full posi-     model on Geometric 4D Occupancy Forecasting (Sec. 4.2).
+tive sampling volume could technically be a valid path for    The pre-trained model’s generalization capabilities are eval-
+the ego-vehicle to traverse. However, directly predicting it     uated on downstream AD tasks: Semantic BEV Forecast-
+forces the model to learn an explicit multi-modal distribu-     ing (Sec. 4.3), Map Segmentation (Sec. 4.4), and Ego Tra-
+tion of possible ego-paths. Our formulation allows the task      jectory Forecasting (Sec. 4.5). We study two settings: 1)

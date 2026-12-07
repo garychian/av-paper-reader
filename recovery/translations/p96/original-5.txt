@@ -1,0 +1,47 @@
+  The points that have been associated with a box are com-   A set of points that lie on either face of the box will result
+pensated for target motion using the estimated dynamics of      in ϵfitα,i = 0; whereas a set of points that lies in the center
+the box (Eq. (4)) at each time step, using the CTRA formu-     of the box will result in ϵfitα,i = 1, which is the local max-
+las from Eqs. (6a) and (6b) while setting ∆t to each point’s    imum within the box; and a point that lies outside of the
+time offset w.r.t. the annotation timestamp. This is,           box will result in ϵfitα,i > 0 and will quadratically increase
+              1                                           boundlessly with distance away from the box edges.
+   ˜pxi,k =pxi,k +      (stωα,i sin (θt) + aα,i cos (θt)
+            ω2α,i                                (10a)                                                         Overall sensor detections loss. Overall, the sensor detec-
+        −sα,iωα,i sin (θα,i) −aα,i cos (θα,i) ) ,                tions cost becomes the sum of Eqs. (13) and (14), weighted
+              1                                     by the constant βs, defined in Sec. 4.1. This reads   ˜pyi,k =pyi,k +              cos (θt) + aα,i sin (θt)            ω2α,i (−stωα,i                      (10b)                                                                                    ϵsα,i = βs   ϵinlierα,i + ϵfitα,i  .            (15)
+     + sα,iωα,i cos (θα,i) −aα,i sin (θα,i) ) ;               3.4. Distance to ego
+where
+                                                  To make the box placement more accurate, we add a term
+                  θt =θα,i + ωα,i · ∆ti,k,            (11a)      that penalizes the box from being close to the ego vehicle.
+                  st =sα,i + aα,i  ∆ti,k.            (11b)    The rationale is that the sensors, which are mounted on the                                                 ·                                                       ego vehicle, will detect the closest faces of the objects, and
+A similar set of equations can be derived for the approxima-                                                             not the farthest ones. Thus, this term prevents the previous
+tion for low yaw rates previously mentioned in this section.                                                          terms from fitting a wrong face of the boxes to the points,
+   This results in a motion compensated point cloud at the                                                                 especially in cases in which only one face of the box was
+annotation reference timestamp,                                                              sensed. The term reads
+      P˜i,kα =  ˜pxi,k    ˜pyi,k  pzi,k  ∆ti,k T ,       (12)           ϵdα,i =         xα,i   yα,i   Exi  Eyi         (16)                                                     −βd · ∥       −            ∥,
+for every sample i and point within the sample k.             where βd is a constant weight that should make this term
+                                                                     less influential than the other terms in the optimization, and
+Inlier ratio. The optimal box annotation will be such that      will be defined in Sec. 4.1.
+the ratio of associated, motion compensated points within
+itself is maximal. To this end, we define the cost                3.5. Objective function
+                                                  The overall objective function for a track α becomes the                P˜i,kα                       ∈Xα,i                                                               .          (13)     aggregation of Eqs. (9), (15) and (16) along its trajectory,
+                           α                      ϵinlierα,i = 1 −    P˜                                             i,k
+                                     Xαˆ = arg min X  ϵmα,i + X  ϵsα,i + ϵdα,i  .  (17)
+Fitness. Maximizing the inlier ratio alone is not enough            Xα                   Bα,i                                                                              Bα,i\Bα,1
+to guarantee optimal box placement. In addition, the boxes
+                                                          This objective function can be applied independently to dif-must fit the points as tightly as possible. Thus, we define a
+                                                                   ferent trajectories, even from different sequences.cost term that rewards the points being as close as possible
+                                                    The complete optimization problem  is  illustrated into any face of the box.
+                                                                  Fig. 2 for a track composed of N annotated boxes along   Let the two orthogonal vectors that define the box in the
+                                                                                  its trajectory.2D, bird’s-eye view space, cx and cy.  Project each point
+P˜i,kα  to both orthogonal vectors. By basic algebra, when     3.6. Metrics
+these projections are within the interval [0, 1], the point lies                                                          Since no metrics have been defined for the annotation cor-
+within the box. More importantly, the closer any of these                                                                 rection problem until the time of writing (see Sec. 2), we
+projections is to 0 or 1, the closer the point is to a face of                                                         propose the following as a basis for a quantitative evalu-
+the box. Because it is not known beforehand which face of                                                                 ation of both the performance of our method and 3D box
+the box the points should fit, only the best-fitting face of the                                                              annotation quality.
+four will be evaluated. Thus, the cost term is such that the
+average of fitness between the associated points and the box                                                                 Inlier points difference. The Inlier Points Difference (IPD)
+is maximized,                                                         proposed metric calculates the relative difference in the ab-
+          1                                                                 solute                                                        number                                                                             of sensor                                                                                        detections                                                                                    compensated                                                                                                                     for motion     X    ϵfitα,i =                                            i,k                                                        i,k          α                   2 · min P˜                           α  · cx, P˜                                  α  · cy,                                                                     that lie                                                                    within the                                                                                      original                                                                            and corrected                                                                                                   boxes,      P˜                 α                 i,k                ˜             P                          i,k                                                     (14)
+                                                   2                     P˜ X  P                                        ∈ˆ                                           −˜ ∈B .           (18)
+                                 i,k                                                    i,k                                                    P˜                1 −˜P                    α  · cx, 1 −˜P                                α  · cy       .                     IPD =                                           ∈B

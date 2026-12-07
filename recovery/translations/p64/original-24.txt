@@ -1,0 +1,93 @@
+0
+20
+40
+60
+80
+Clean
+Bright
+Dark
+Snow
+Fog
+Rain
+Lens
+Water
+Crash
+Frame
+Saturate
+Motion
+Zoom
+Bit
+Quant
+H.265
+(a) GPT-4o
+0
+20
+40
+60
+80
+(b) Phi3
+0
+20
+40
+60
+80
+(c) Phi-3.5
+0
+20
+40
+60
+80
+(d) LLaVA-1.57B
+0
+20
+40
+60
+80
+(e) LLaVA-1.513B
+0
+20
+40
+60
+80
+(f) LLaVA-NeXT
+0
+20
+40
+60
+80
+(g) InternVL8B
+0
+20
+40
+60
+80
+(h) Oryx
+0
+20
+40
+60
+80
+(i) Qwen2VL7B
+0
+20
+40
+60
+80
+(j) Qwen2VL72B
+0
+20
+40
+60
+80
+(k) Dolphin
+0
+20
+40
+60
+80
+(l) DriveLM
+Figure 25. Model performance comparisons using radar graphs. The performance for each input corruption type is averaged across
+all the 1, 261 questions spanning four different tasks using GPT scores. The gray dash line represents the performance of text-only input.
+We observe VLMs have subtle performance changes under corruptions. For some models, the GPT scores under only text input are even
+higher than the performance when the visual information is available.
+24
