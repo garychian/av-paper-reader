@@ -110,7 +110,13 @@ export function sourceUrl(id: string) {
 }
 export function safeMutation(request: Request) {
   const origin = request.headers.get("origin");
-  return !origin || origin === new URL(request.url).origin;
+  if (!origin) return true;
+  try {
+    const source = new URL(origin);
+    const target = new URL(request.url);
+    // Standalone Next may normalize request.url to localhost; Host retains the actual origin.
+    return source.protocol === target.protocol && source.host === (request.headers.get("host") || target.host);
+  } catch { return false; }
 }
 export function error(message: string, code = 400) { return Response.json({ error: message }, { status: code }); }
 export async function upload(request: Request, id: string, kind: Kind) {

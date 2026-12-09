@@ -1,0 +1,15 @@
+{
+  "description": "论文阅读与图文笔记预览 Demo",
+  "miniprogramRoot": "miniprogram/",
+  "projectname": "paper-reader-demo",
+  "appid": "wx1aa48b79bd136349",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "urlCheck": false,
+    "minifyWXML": true
+  },
+  "libVersion": "latest"
+}

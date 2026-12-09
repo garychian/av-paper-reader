@@ -88,7 +88,7 @@ async function start() {
   server.on('error', error => console.error('Local server error:', error));
   server.on('exit', () => { if (!quitting && window) { dialog.showErrorBox('阅读器服务已停止', '本地服务意外退出，请重新打开应用。'); app.quit(); } });
   await waitForServer(origin);
-  window = new BrowserWindow({ width: 1400, height: 950, minWidth: 800, minHeight: 600, title: '论文阅读器', webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  window = new BrowserWindow({ width: 1400, height: 950, minWidth: 800, minHeight: 600, title: '论文阅读器', webPreferences: { backgroundThrottling: false, contextIsolation: true, nodeIntegration: false, sandbox: true } });
   window.webContents.setWindowOpenHandler(({ url }) => { openExternal(url); return { action: 'deny' }; });
   window.webContents.on('will-navigate', (event, url) => {
     try { if (new URL(url).origin === origin) return; } catch { /* blocked */ }

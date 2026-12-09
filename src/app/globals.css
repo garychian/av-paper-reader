@@ -229,3 +229,30 @@
 ::selection {
   background: color-mix(in oklch, var(--translation) 28%, white);
 }
+
+/* PDF.js text geometry matches the rendered page; text stays selectable. */
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 1;
+}
+.pdf-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+.pdf-text-layer > :not(.markedContent), .pdf-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+}
+.pdf-text-layer ::selection { background: rgba(50, 120, 255, .3); }
+.pdf-text-layer .markedContent { display: contents; }

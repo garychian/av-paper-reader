@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  serverExternalPackages: ["sql.js"],
   experimental: { useTypeScriptCli: false },
   outputFileTracingExcludes: { "/*": ["./data/local-documents/**/*", "./.desktop-build/**/*", "./dist/**/*"] },
   outputFileTracingIncludes: {

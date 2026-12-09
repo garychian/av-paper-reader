@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { CitationGraphSection } from "@/components/citation-graph";
+import { PaperNotes } from "@/components/paper-notes";
 import { FullTextReader } from "@/components/full-text-reader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -127,6 +128,7 @@ export function Reader({
         </div>
 
         <FullTextReader paperId={paper.id} hasSource={Boolean(paper.pdf_url || paper.official_pdf_url)} />
+        <PaperNotes paperId={paper.id} />
 
         {paper.referenceImport ? <aside className="mt-6 rounded-2xl border border-border bg-card px-4 py-3">
           <p className="text-sm font-medium">从引用图谱收录 · 被原始文库 {paper.referenceImport.citationCount} 篇不同论文引用</p>

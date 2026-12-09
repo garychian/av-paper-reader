@@ -77,3 +77,9 @@ __pycache__/
 
 # Full Git-safe ZIP is reconstructed from LFS parts; keep local complete copy
 /recovery/paper-reader-recovery.zip
+
+# Local application bundles and generated mini-program exports
+/*.app/
+/wechat-paper-demo.zip
+/wechat-demo/.vscode/
+/wechat-demo/cloud-upload-manifest.json
