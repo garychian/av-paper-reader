@@ -10,6 +10,11 @@ test('mindmap blocks accept a tree and reject cycles, orphans and invalid coordi
  const root={id:'root',parent:null,text:'中心主题',x:180,y:200,color:0};const child={id:'a',parent:'root',text:'方法',x:480,y:200,color:1};
  const note=(nodes:unknown[])=>({title:'论文',blocks:[{id:'map',type:'mindmap',text:'脑图',mindmap:{nodes}}]});
  assert.equal(validNote(note([root,child])),true);
+ assert.equal(validNote(note([{...root,collapsed:true},child])),true);
+ assert.equal(validNote(note([{...root,collapsed:false},child])),true);
+ assert.equal(validNote(note([{...root,width:480,height:180},child])),true);
+ for(const dimensions of [{width:139},{width:901},{width:NaN},{height:59},{height:701},{height:'100'}])assert.equal(validNote(note([{...root,...dimensions},child])),false);
+ assert.equal(validNote(note([{...root,collapsed:'yes'},child])),false);
  assert.equal(validNote(note([root,{...child,parent:'missing'}])),false);
  assert.equal(validNote(note([root,{...child,parent:'a'}])),false);
  assert.equal(validNote(note([root,child,{...child}])),false);
@@ -17,3 +22,5 @@ test('mindmap blocks accept a tree and reject cycles, orphans and invalid coordi
  assert.equal(validNote(note([root,{...child,color:99}])),false);
  assert.equal(validNote(note([root,{...child,parent:null}])),false);
 });
+
+test('large mindmaps can grow past 250 nodes and reject more than 1000',()=>{const note=(count:number)=>({title:'容量',blocks:[{id:'map',type:'mindmap',text:'',mindmap:{nodes:Array.from({length:count},(_,i)=>({id:'n'+i,parent:i?'n0':null,text:'节点'+i,x:i*290,y:i*85,color:0}))}}]});assert.equal(validNote(note(251)),true);assert.equal(validNote(note(1000)),true);assert.equal(validNote(note(1001)),false);});

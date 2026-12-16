@@ -65,7 +65,8 @@ __pycache__/
 *.db-wal
 *.db-shm
 **/database-snapshots/
-**/annotations/
+/data/local-documents/**/annotations/
+/recovery/**/annotations/
 **/annotations.json
 *.annot
 *.xfdf
@@ -83,3 +84,6 @@ __pycache__/
 /wechat-paper-demo.zip
 /wechat-demo/.vscode/
 /wechat-demo/cloud-upload-manifest.json
+
+# Generated from the pinned KaTeX dependency by prebuild/predev.
+/public/vendor/katex/

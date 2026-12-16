@@ -7,17 +7,20 @@
     "build": "next build",
     "start": "next start --hostname 127.0.0.1 --port 43123",
     "lint": "eslint",
-    "test": "tsx --test src/lib/notes.test.ts src/lib/notes-api.test.ts src/lib/annotations.test.ts src/lib/annotations-api.test.ts src/lib/search.test.ts src/lib/page-sync.test.ts src/lib/citation-map.test.ts src/lib/topic-map.test.ts src/lib/reference-library.test.ts && node scripts/check-papers.mjs",
+    "test": "tsx --test src/lib/notes.test.ts src/lib/notes-api.test.ts src/lib/annotations.test.ts src/lib/annotations-api.test.ts src/lib/search.test.ts src/lib/page-sync.test.ts src/lib/citation-map.test.ts src/lib/topic-map.test.ts src/lib/reference-library.test.ts && node scripts/check-papers.mjs && node scripts/mindmap-tree.test.cjs",
     "desktop:prepare": "npm run build && node scripts/prepare-desktop.mjs",
     "desktop:start": "npm run desktop:prepare && electron .",
     "desktop:linux": "npm run desktop:prepare && electron-builder --linux AppImage",
-    "desktop:mac": "npm run desktop:prepare && electron-builder --mac dmg"
+    "desktop:mac": "npm run desktop:prepare && electron-builder --mac dmg",
+    "prebuild": "node scripts/prepare-math-assets.mjs",
+    "predev": "node scripts/prepare-math-assets.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "d3-force": "^3.0.1",
+    "katex": "0.19.1",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "pdfjs-dist": "^4.8.69",

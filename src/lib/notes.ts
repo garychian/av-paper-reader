@@ -1,12 +1,12 @@
-export type MindMapNode={id:string;parent:string|null;text:string;x:number;y:number;color:number};
+export type MindMapNode={id:string;parent:string|null;text:string;x:number;y:number;color:number;collapsed?:boolean;width?:number;height?:number};
 export type MindMap={nodes:MindMapNode[]};
 export type NoteBlock={id:string;type:'p'|'h2'|'bullet'|'todo'|'quote'|'image'|'mindmap';text:string;src?:string;checked?:boolean;mindmap?:MindMap};
 export type Note={title:string;blocks:NoteBlock[]};
 const safeId=(id:unknown):id is string=>typeof id==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(id);
 export function validMindMap(value:unknown):value is MindMap{
  if(!value||typeof value!=='object')return false;const nodes=(value as MindMap).nodes;
- if(!Array.isArray(nodes)||nodes.length<1||nodes.length>250)return false;
- if(!nodes.every(n=>n&&safeId(n.id)&&(n.parent===null||safeId(n.parent))&&typeof n.text==='string'&&n.text.length<=120&&Number.isFinite(n.x)&&Math.abs(n.x)<=100000&&Number.isFinite(n.y)&&Math.abs(n.y)<=100000&&Number.isInteger(n.color)&&n.color>=0&&n.color<=3))return false;
+ if(!Array.isArray(nodes)||nodes.length<1||nodes.length>1000)return false;
+ if(!nodes.every(n=>n&&safeId(n.id)&&(n.parent===null||safeId(n.parent))&&typeof n.text==='string'&&n.text.length<=120&&Number.isFinite(n.x)&&Math.abs(n.x)<=1000000&&Number.isFinite(n.y)&&Math.abs(n.y)<=1000000&&Number.isInteger(n.color)&&n.color>=0&&n.color<=3&&(n.collapsed===undefined||typeof n.collapsed==='boolean')&&(n.width===undefined||(Number.isFinite(n.width)&&n.width>=140&&n.width<=900))&&(n.height===undefined||(Number.isFinite(n.height)&&n.height>=60&&n.height<=700))))return false;
  const lookup=new Map(nodes.map(n=>[n.id,n]));if(lookup.size!==nodes.length||nodes.filter(n=>n.parent===null).length!==1)return false;
  for(const node of nodes){const seen=new Set<string>();let current:MindMapNode|undefined=node;while(current){if(seen.has(current.id))return false;seen.add(current.id);if(current.parent===null)break;current=lookup.get(current.parent);if(!current)return false;}}
  return true;
