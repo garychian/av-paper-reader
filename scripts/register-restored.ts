@@ -1,6 +1,6 @@
 /** Register validated originals without replacing existing documents or import audits. */
 import { readFile, stat } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { referencePapers } from "../src/lib/papers";
 import { status, saveDocument } from "../src/lib/local-documents";
 
@@ -13,7 +13,7 @@ async function register() {
       throw e;
     }
     if (!await status(paper.id,"pdf").then(s=>s.available)) {
-      if (process.env.APP_DATA_DIR) {
+      if (process.env.APP_DATA_DIR && resolve(process.env.APP_DATA_DIR) !== resolve("data","local-documents")) {
         try {
           await stat(join(process.env.APP_DATA_DIR,paper.id,"pdf.pdf"));
           console.warn(paper.id,"unregistered desktop PDF retained");
