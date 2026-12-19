@@ -37,3 +37,15 @@ Zhu, Jinguo, Wang, Weiyun, Chen, Zhe, Liu, Zhaoyang, Ye, Shenglong, Gu, Lixin, T
 Touvron, Hugo, Lavril, Thibaut, Izacard, Gautier, Martinet, Xavier, Lachaux, Marie-Anne, Lacroix, Timothée, Rozière, Baptiste, Goyal, Naman, Hambro, Eric, Azhar, Faisal, Rodriguez, Aurelien, Joulin, Armand, Grave, Edouard, Lample, Guillaume
 
 [出处](https://arxiv.org/abs/2302.13971v1) · [原文](https://arxiv.org/pdf/2302.13971v1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## [SECOND: Sparsely Embedded Convolutional Detection](rc3f2ffa5de6f.pdf)
+
+Yan Yan, Yuxing Mao, Bo Li. Sensors 18(10), 3337, 2018. © 2018 by the authors.
+
+[出处及原文许可](https://www.mdpi.com/1424-8220/18/10/3337) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## [A Survey on Safety-Critical Driving Scenario Generation -- A Methodological Perspective](rd79010618685.pdf)
+
+Ding, Wenhao, Xu, Chejian, Arief, Mansur, Lin, Haohong, Li, Bo, Zhao, Ding
+
+[出处](https://arxiv.org/abs/2202.02215v6) · [原文](https://arxiv.org/pdf/2202.02215v6) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
