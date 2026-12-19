@@ -6,12 +6,18 @@ import { PdfViewer } from "@/components/pdf-viewer";
 import { Button } from "@/components/ui/button";
 import { pageMapFromText, translationPageForOriginal } from "@/lib/page-sync";
 
+import { CloseReading, type Passage } from "./close-reading";
+
 type Status = { available: boolean; type?: "pdf" | "text" };
 type Kind = "pdf" | "translation";
 
 export function FullTextReader({ paperId, hasSource }: { paperId: string; hasSource: boolean }) {
   const [status, setStatus] = useState<Record<Kind, Status>>({ pdf: { available: false }, translation: { available: false } });
   const [loading, setLoading] = useState(true);
+  const [reading,setReading]=useState(false);
+  const [passage,setPassage]=useState<Passage|null>(null);
+  const [originalPdf,setOriginalPdf]=useState<PDFDocumentProxy|null>(null);
+  const [matched,setMatched]=useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -26,7 +32,11 @@ export function FullTextReader({ paperId, hasSource }: { paperId: string; hasSou
   const pdfInput = useRef<HTMLInputElement>(null);
   const translationInput = useRef<HTMLInputElement>(null);
   const base = `/api/papers/${encodeURIComponent(paperId)}`;
-  const originalLoaded = useCallback((doc: PDFDocumentProxy) => setOriginalCount(doc.numPages), []);
+  const originalLoaded = useCallback((doc: PDFDocumentProxy) => {const target = Number(new URLSearchParams(window.location.search).get("pdfPage"));
+    if (Number.isInteger(target) && target > 0 && target <= doc.numPages) {
+      setPages(current => ({ ...current, pdf: target }));
+    }
+    setOriginalPdf(doc);setOriginalCount(doc.numPages);setMatched(doc.fingerprints[0]==="28eb69c939ce5feaa8e19346281b033c");}, []);
   const translationLoaded = useCallback((doc: PDFDocumentProxy) => setTranslationDocument(doc), []);
 
   useEffect(() => {
@@ -109,6 +119,7 @@ export function FullTextReader({ paperId, hasSource }: { paperId: string; hasSou
       setMappingReady(false);
       setTranslationDocument(null);
       setOriginalCount(0);
+      setReading(false);setMatched(false);setOriginalPdf(null);setPassage(null);
       setVersion((n) => n + 1);
       setMessage(method === "DELETE" ? "已删除本地文件。" : "文件已保存到本地。 ");
     } catch (error) {
@@ -124,18 +135,19 @@ export function FullTextReader({ paperId, hasSource }: { paperId: string; hasSou
   }
 
   return (
-    <section id="full-text" className={focusMode ? "fixed inset-0 z-50 flex flex-col bg-background p-3 sm:p-4" : "mt-8"} aria-labelledby="full-text-heading">
+    <section id="full-text" style={{scrollMarginTop:88}} className={focusMode ? "fixed inset-0 z-50 flex flex-col bg-background p-3 sm:p-4" : "mt-8"} aria-labelledby="full-text-heading">
       <div className="flex shrink-0 flex-wrap items-center gap-3">
         <h2 id="full-text-heading" className="font-serif text-2xl">全文阅读</h2>
-        <Button size="sm" variant="outline" aria-pressed={showTranslation} onClick={() => setShowTranslation((value) => !value)}>{showTranslation ? "隐藏译文" : "显示译文"}</Button>
-        <Button size="sm" variant="outline" aria-pressed={focusMode} onClick={() => { if (!focusMode) setShowTranslation(true); setFocusMode((value) => !value); }}>{focusMode ? "退出铺满窗口" : "铺满窗口"}</Button>
+        <Button size="sm" variant="outline" aria-pressed={showTranslation} onClick={() => {setReading(false);setShowTranslation((value) => !value)}}>{showTranslation ? "隐藏译文" : "显示译文"}</Button>
+        {status.pdf.available && <Button size="sm" variant={reading?"default":"outline"} aria-pressed={reading} onClick={()=>{setShowTranslation(false);setReading(!reading);setPassage(null);}}>{reading?"关闭精读":"精读"}</Button>}
+        <Button size="sm" variant="outline" aria-pressed={focusMode} onClick={() => { if (!focusMode && !reading) setShowTranslation(true); setFocusMode((value) => !value); }}>{focusMode ? "退出铺满窗口" : "铺满窗口"}</Button>
         {showTranslation && status.pdf.available && status.translation.type === "pdf" && <Button size="sm" variant="outline" disabled={!pageMapping} aria-pressed={syncEnabled && !!pageMapping} onClick={() => { if (!syncEnabled && pageMapping) { const translated = translationPageForOriginal(pageMapping.pages, pages.pdf); if (translated !== null) setPages((current) => ({ ...current, translation: translated })); } setSyncEnabled((value) => !value); }}>{syncEnabled && pageMapping ? "同步翻页：开" : "同步翻页：关"}</Button>}
       </div>
       {showTranslation && status.translation.available && <p className="mt-2 shrink-0 text-xs text-muted-foreground" role="status">{status.translation.type !== "pdf" ? "文本译文不支持按页同步。" : !mappingReady ? "正在检查原文与译文的页码对应…" : !pageMapping ? "未找到可靠的页码对应，暂不能自动同步。" : !syncEnabled ? "同步翻页已关闭，两侧可以独立翻页。" : translationPageForOriginal(pageMapping.pages, pages.pdf) === null ? `原文第 ${pages.pdf} 页暂无对应译文。` : pageMapping.inferred ? "按相同页码同步，请核对两份 PDF 的分页是否一致。" : "按译文中的原文页码同步；译文续页可单独翻阅。"}</p>}
       {!focusMode && <p className="mt-2 text-sm text-muted-foreground">原文和译文保存在本机。中文全文需自行导入，支持 PDF 或 UTF-8 文本；现有摘要译文不会自动变成全文译文。</p>}
       {message && <p role="status" className="mt-3 text-sm">{message}</p>}
       {loading ? <p className="mt-4 text-sm">正在检查本地文件…</p> : (
-        <div className={`mt-4 grid gap-4 ${focusMode ? "min-h-0 flex-1 overflow-y-auto md:overflow-hidden" : ""} ${showTranslation ? (focusMode ? "md:grid-cols-2" : "lg:grid-cols-2") : ""}`}>
+        <div className={`mt-4 grid gap-4 ${focusMode ? "min-h-0 flex-1 overflow-y-auto md:overflow-hidden" : ""} ${reading ? "md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]" : showTranslation ? (focusMode ? "md:grid-cols-2" : "lg:grid-cols-2") : ""}`}>
           {(showTranslation ? ["pdf", "translation"] as const : ["pdf"] as const).map((kind) => {
             const original = kind === "pdf";
             const input = original ? pdfInput : translationInput;
@@ -150,11 +162,12 @@ export function FullTextReader({ paperId, hasSource }: { paperId: string; hasSou
                   {status[kind].available && <Button size="sm" variant="outline" disabled={busy} onClick={() => { if (window.confirm(`确定删除本地${original ? "原文 PDF" : "中文译文"}吗？`)) void run(kind, undefined, "DELETE"); }}>删除</Button>}
                 </div>
                 {status[kind].available ? (
-                  status[kind].type === "text" ? <iframe key={`${kind}-${version}`} title="中文全文译文" src={`${base}/${kind}?v=${version}`} className={`mt-4 w-full rounded border border-border bg-white ${focusMode ? "min-h-[300px] flex-1 md:min-h-0" : "h-[70vh] min-h-[480px]"}`} /> : <PdfViewer key={`${kind}-${version}`} label={original ? "论文 PDF 原文" : "中文全文译文"} url={`${base}/${kind}?v=${version}`} fill={focusMode} page={pages[kind]} onPageChange={(page) => changePage(kind, page)} onDocument={original ? originalLoaded : translationLoaded} />
+                  status[kind].type === "text" ? <iframe key={`${kind}-${version}`} title="中文全文译文" src={`${base}/${kind}?v=${version}`} className={`mt-4 w-full rounded border border-border bg-white ${focusMode ? "min-h-[300px] flex-1 md:min-h-0" : "h-[70vh] min-h-[480px]"}`} /> : <PdfViewer key={`${kind}-${version}`} label={original ? "论文 PDF 原文" : "中文全文译文"} url={`${base}/${kind}?v=${version}`} fill={focusMode} passage={original && reading ? passage : null} page={pages[kind]} onPageChange={(page) => {setPassage(null);changePage(kind, page)}} onDocument={original ? originalLoaded : translationLoaded} />
                 ) : <p className="mt-5 text-sm text-muted-foreground">{original ? "从论文来源保存，或导入已有 PDF。" : "导入已有中文译文后即可在此阅读。"}</p>}
               </article>
             );
           })}
+          {reading && <CloseReading pdf={originalPdf} page={pages.pdf} jump={n=>{setPassage(null);changePage("pdf",n)}} paperId={paperId} curated={matched && paperId==="p26"} locate={p=>{setPassage({...p});changePage("pdf",p.page)}} viewNotes={()=>{setFocusMode(false);requestAnimationFrame(()=>document.querySelector('section[aria-label="我的阅读笔记"]')?.scrollIntoView())}}/>}
         </div>
       )}
     </section>

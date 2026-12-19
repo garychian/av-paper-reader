@@ -5,7 +5,7 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 import { PdfAnnotations } from "@/components/pdf-annotations";
 import { Button } from "@/components/ui/button";
 
-export function PdfViewer({ url, label, fill = false, page, onPageChange, onDocument }: { url: string; label: string; fill?: boolean; page: number; onPageChange: (page: number) => void; onDocument: (document: PDFDocumentProxy) => void }) {
+export function PdfViewer({ passage, url, label, fill = false, page, onPageChange, onDocument }: { passage?: import("./close-reading").Passage|null; url: string; label: string; fill?: boolean; page: number; onPageChange: (page: number) => void; onDocument: (document: PDFDocumentProxy) => void }) {
   const [document, setDocument] = useState<PDFDocumentProxy | null>(null);
   const [pageInput, setPageInput] = useState<string | null>(null);
   const [zoom, setZoom] = useState(100);
@@ -89,6 +89,14 @@ export function PdfViewer({ url, label, fill = false, page, onPageChange, onDocu
     return () => { cancelled = true; renderTask?.cancel(); };
   }, [document, page, width, zoom]);
 
+  const marker=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if (!passage || passage.page!==page) return;
+    let active=true;
+    void renderDone.current.then(()=>{if(active)marker.current?.scrollIntoView({block:"center",inline:"nearest"});});
+    return ()=>{active=false};
+  },[passage,page,width,zoom,document]);
+
   function goToPage(next: number) {
     if (!document) return;
     const value = Number.isFinite(next) ? Math.min(document.numPages, Math.max(1, Math.trunc(next))) : page;
@@ -120,6 +128,7 @@ export function PdfViewer({ url, label, fill = false, page, onPageChange, onDocu
         <div className="flex min-w-fit justify-center">
           <div ref={setSheet} className="relative shrink-0" style={{lineHeight: 0}}>
           <canvas ref={canvas} className="block max-w-none shrink-0 bg-white shadow-sm" aria-label={`${label}，第 ${page} 页`} />
+          {passage?.page===page && <div ref={marker} aria-label={passage.label} className="pointer-events-none absolute z-10 rounded border-2 border-amber-600 bg-amber-300/15" style={{left:passage.box[0]+"%",top:passage.box[1]+"%",width:passage.box[2]+"%",height:passage.box[3]+"%"}}/>}
           <div ref={textLayer} className="pdf-text-layer" />
           </div>
         </div>

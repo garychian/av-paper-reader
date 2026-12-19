@@ -124,3 +124,22 @@ npm run dev
 小程序源码位于 `wechat-demo`。Linux可执行 `python3 wechat-demo/server.py` 并打开 http://127.0.0.1:43132/preview/ 查看浏览器预览。原生微信编译、扫码及发布使用Mac/Windows微信开发者工具；浏览器预览不等同于微信真机。当前AppID为测试号，云环境尚未开通，云下载代码待正式账号接通。
 
 Linux桌面版继续使用 `npm run desktop:linux` 在Linux机器上构建；Mac的`.app`不能直接在Linux运行。
+
+### 本机 AI 精读
+
+在项目根目录的 `.env.local` 设置 `PAPER_GLM_API_KEY` 后重启服务。默认使用智谱 `glm-4-flash`，可用 `PAPER_GLM_MODEL` 指定模型。若已有智谱 Anthropic 兼容配置，服务也可复用对应的环境变量。请勿提交密钥。
+
+从本机打开有文字层的 PDF，点击「精读」，选择生成论文精读或解读当前页。点击生成时会向智谱发送提取的原文，最多前 80 页、每页 6000 字符、合计 48000 字符。笔记和批注不随请求发送。最近一次结果缓存在当前浏览器。引用可跳回 PDF 对照，模型的解释和数字仍需自行核实。
+
+### 扩展论文恢复与对比
+
+在文库点击「论文对比」选择 2–4 篇。四篇示例附整理内容，其余按关键词检索摘要和本地原文前 30 页，点击出处核对。没有对应文件时仍可使用摘要。
+
+在项目根目录安装项目依赖后，使用 Python 3、curl 和 Poppler 的 pdftotext 恢复扩展论文。以下命令会跳过已存在文件，优先使用 open-papers 中随仓库分发的原文，其他文件从公开链接获取。中断后可重新运行，部分下载保存在 tmp/restore。请勿同时运行多个下载实例。
+
+```sh
+python3 scripts/restore-originals.py
+node --import tsx scripts/register-restored.ts
+```
+
+第二条命令将原文登记到网页版。另为桌面应用登记时，把 APP_DATA_DIR 设为该应用的 local-documents 目录。下载结果出现 check title 时请人工核验，未核对的文件不会自动导入。历史导入统计不代表当前电脑上的文件数量。下载脚本不会将原文自动上传到 Git。

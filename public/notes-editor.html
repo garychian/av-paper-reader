@@ -10,6 +10,13 @@ body{background:transparent;margin:0;padding:0 2px 5px}.editor{margin:0}.hint{wh
 const $=id=>document.getElementById(id),key='paper-notes-block-demo-v1';const uid=()=>crypto.randomUUID();let blocks=[],current=null,dragged=null,timer;const menu=$('menu');
 let revision=0,loaded=false,dirty=false,saving=false,again=false,version=0;
 const paper=new URLSearchParams(location.search).get('paper');const endpoint='/api/papers/'+encodeURIComponent(paper||'')+'/notes';
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='reading-excerpt'||event.data.paperId!==paper)return;
+ const reply=message=>event.ports[0]?.postMessage(message),text=event.data.text;
+ if(!loaded)return reply('笔记尚未就绪，请稍后重试');
+ if(typeof text!=='string'||!text.trim()||text.length>100000||blocks.length>=1000)return reply('摘录超出笔记容量');
+ blocks.push({id:uid(),type:'quote',text});render();changed();reply('已添加，请在笔记中查看保存状态');
+});
 async function save(){clearTimeout(timer);if(!loaded)return;if(saving){again=true;return}if(!dirty)return;saving=true;const snapshot=version;
 try{const response=await fetch(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:$('title').value,blocks,revision})});const result=await response.json();if(!response.ok)throw Error(result.error||'保存失败');revision=result.revision;dirty=version!==snapshot;parent.postMessage({type:'paper-notes-dirty',dirty},location.origin);$('status').textContent=dirty?'保存中…':'✓ 已保存到本机';mapStatus($('status').textContent);}
 catch(e){$('status').textContent=e.message+'（当前内容尚未保存）';mapStatus($('status').textContent);again=false;return}

@@ -219,6 +219,7 @@ export function Library() {
           </Button>
         </div>
 
+        <Link href="/compare" className="mt-4 mr-2 inline-flex rounded-lg border border-primary bg-primary px-3 py-2 text-sm font-medium text-primary-foreground">论文对比 →</Link>
         <Link
           href={topic ? `/topics/${encodeURIComponent(topic)}` : "/topics"}
           className="mt-4 inline-flex rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium hover:bg-muted"
